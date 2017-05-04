@@ -1,13 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.intermarche.moninter">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
+        android:name=".MonInterApplication"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
+        <meta-data
+            android:name="io.fabric.ApiKey"
+            android:value="43af9f7a640c2f8d96fb453a234a4476c696494f" />
 
     </application>
 

@@ -6,15 +6,15 @@ node {
     docker.withTool('docker') {
         withDockerServer([credentialsId: 'docker-server-credentials', uri: 'tcp://itm.docker:2376']) {
             docker.withRegistry('https://' + dockerRegistryUrl, 'docker-registry-credentials') {
-                docker.image(builderImageName).inside {
-                    stage("checkout") {
-                        checkout scm
-                    }
+#                docker.image(builderImageName).inside {
+#                    stage("checkout") {
+#                        checkout scm
+#                    }
 
                     stage('Build') {
                         sh "./gradlew clean testDebug assembleDebug --info --stacktrace"
                     }
-                }
+#                }
             }
         }
     }

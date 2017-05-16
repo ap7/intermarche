@@ -7,6 +7,9 @@ node {
     def dockerRegistryUrl = 'dockerhub.sandbox.pfex.digitas.fr/'
     def builderImageName = dockerRegistryUrl + "red/$projectName-builder"
 
+    stage("checkout"){
+        checkout scm
+    }
 
     docker.withTool('docker') {
         withDockerServer([credentialsId: 'docker-server-credentials', uri: 'tcp://itm.docker:2376']) {
@@ -22,7 +25,7 @@ node {
 
 
     stage("Clean Workspace") {
-        dir("$WOKSPACE") {
+        dir("$WORKSPACE") {
             deleteDir()
         }
     }

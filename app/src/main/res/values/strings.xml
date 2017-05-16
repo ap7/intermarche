@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Mon Inter</string>
+    <string name="home_action_search">Rechercher</string>
+    <string name="home_action_sopping_cart">Panier</string>
 </resources>

@@ -1,8 +1,13 @@
 package com.intermarche.moninter.home
 
 import android.content.Context
+import android.os.Bundle
+import android.support.v7.widget.Toolbar
+import android.view.Menu
+import android.view.MenuItem
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
+import com.intermarche.moninter.search.SearchActivity
 import com.intermarche.moninter.startActivity
 
 class HomeActivity : BaseActivity(R.layout.home_activity) {
@@ -12,4 +17,31 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
             source.startActivity<HomeActivity>()
         }
     }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setSupportActionBar((findViewById(R.id.home_toolbar) as Toolbar))
+        supportActionBar?.apply {
+            setDisplayShowTitleEnabled(false)
+        }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.home_menu, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.home_menu_action_search -> {
+                SearchActivity.start(this, disableAnimation = true)
+                true
+            }
+            R.id.home_menu_action_shopping_cart -> {
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+
 }

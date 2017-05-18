@@ -1,0 +1,48 @@
+package com.intermarche.moninter
+
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
+import okhttp3.logging.HttpLoggingInterceptor.Level.BODY
+import okhttp3.logging.HttpLoggingInterceptor.Level.NONE
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import java.util.concurrent.TimeUnit.SECONDS
+
+class HttpApiFactory(baseUrl: String) {
+
+    private object HttpClient {
+        val client: OkHttpClient = OkHttpClient.Builder()
+                .connectTimeout(5, SECONDS)
+                .readTimeout(5, SECONDS)
+                .addInterceptor(HttpLoggingInterceptor().apply {
+                    level = if (BuildConfig.DEBUG) BODY else NONE
+                })
+                .build()
+    }
+
+    private object HttpApiCache {
+        private val serviceCache = hashMapOf<Any, Any?>()
+
+        fun <T> getService(service: Class<T>): T? = serviceCache[service] as? T
+        fun <T> putService(key: Class<T>, service: T): T = serviceCache.put(key, service) as T
+        fun clear() = serviceCache.clear()
+    }
+
+
+    private val retrofit: Retrofit = Retrofit.Builder()
+            .client(HttpClient.client)
+            .baseUrl(baseUrl)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+
+    fun <T> createHttpAPi(service: Class<T>): T {
+        return HttpApiCache.getService(service) ?: retrofit.create(service).apply { HttpApiCache.putService(service, this) }
+    }
+
+    fun clearCache() = HttpApiCache.clear()
+
+
+    inline fun <reified T> createHttpAPi(): T {
+        return createHttpAPi(T::class.java)
+    }
+}

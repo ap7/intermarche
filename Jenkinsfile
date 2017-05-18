@@ -20,8 +20,8 @@ node {
                         exec(c, "./gradlew clean testDebug assembleDebug --info --stacktrace")
                     }
 
-                    if(branchName == "develop"){
-                        stage('Deploy'){
+                    if (branchName == "develop") {
+                        stage('Deploy') {
                             exec(c, "./gradlew crashlyticsUploadDistributionDebug")
                         }
                     }

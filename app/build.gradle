@@ -7,7 +7,7 @@ android {
     buildToolsVersion "25.0.3"
     defaultConfig {
         applicationId "com.intermarche.moninter"
-        minSdkVersion 19
+        minSdkVersion 21
         targetSdkVersion 25
         versionCode 1
         versionName "0.1"
@@ -40,19 +40,30 @@ android {
     }
 }
 
+configurations.all rootProject.ext.get("forceVersions")
 
 dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
-    compile 'com.android.support:appcompat-v7:25.3.1'
-    compile 'com.android.support.constraint:constraint-layout:1.0.2'
-    compile('com.crashlytics.sdk.android:crashlytics:2.6.8@aar') {
+    compile "com.android.support:appcompat-v7:$appcompat_version"
+    compile "com.android.support:design:$appcompat_version"
+    compile "com.android.support.constraint:constraint-layout:$constraint_layout_version"
+    compile("com.crashlytics.sdk.android:crashlytics:$crashlytics_version@aar") {
         transitive = true;
     }
+    compile "com.squareup.okhttp3:okhttp:$okhttp_version"
+    compile "com.squareup.okhttp3:logging-interceptor:$okhttp_version"
+    compile "com.squareup.retrofit2:retrofit:$retrofit_version"
+    compile "com.squareup.retrofit2:converter-gson:$retrofit_version"
+    compile "io.reactivex.rxjava2:rxjava:$rxjava_version"
     compile "org.jetbrains.kotlin:kotlin-stdlib-jre7:$kotlin_version"
 
 
-    testCompile 'junit:junit:4.12'
-    testCompile 'com.google.truth:truth:0.31'
+    testCompile "com.google.truth:truth:$truth_version"
+    testCompile "com.squareup.okhttp3:mockwebserver:$okhttp_version"
+    testCompile "junit:junit:$junit_version"
+    testCompile "org.mockito:mockito-core:$mockito_version"
+
+
 }
 
 def shouldApplyReleaseConfig = project.gradle.startParameter.taskNames.any {
@@ -62,4 +73,6 @@ if (shouldApplyReleaseConfig) {
     println "Applying signing configuration"
     apply from: "$rootDir/signingConfigRelease.gradle"
 }
+
+
 

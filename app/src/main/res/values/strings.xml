@@ -3,4 +3,6 @@
     <string name="home_action_search">Rechercher</string>
     <string name="home_action_sopping_cart">Panier</string>
     <string name="search_query_hint">Recherchez un article</string>
+    <string name="search_snackbar_no_network">Oups! Il semblerait que vous soyez coupé du monde :/</string>
+    <string name="searc_snackbar_cta">OK</string>
 </resources>

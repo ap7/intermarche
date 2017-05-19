@@ -12,10 +12,15 @@ import java.util.concurrent.TimeUnit.SECONDS
 
 class HttpApiFactory(baseUrl: String) {
 
+    companion object {
+        const val CONNECTION_TIMEOUT = 5L
+        const val READ_TIMEOUT = 5L
+    }
+
     private object HttpClient {
         val client: OkHttpClient = Builder()
-                .connectTimeout(5, SECONDS)
-                .readTimeout(5, SECONDS)
+                .connectTimeout(CONNECTION_TIMEOUT, SECONDS)
+                .readTimeout(READ_TIMEOUT, SECONDS)
                 .addInterceptor(HttpLoggingInterceptor().apply {
                     level = if (BuildConfig.DEBUG) BODY else NONE
                 })

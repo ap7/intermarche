@@ -45,9 +45,9 @@ class HttpApiFactoryTest {
     }
 
     @Test(expected = SocketTimeoutException::class)
-    fun should_timeout_after_5_seconds() {
+    fun should_timeout_after_configured_seconds() {
         mockServer.setDispatcher {
-            Thread.sleep(6000L)
+            Thread.sleep(HttpApiFactory.READ_TIMEOUT + 1)
             MockResponse().setResponseCode(200).setBody("success")
         }
         httpApiFactory.createHttpAPi<TestService>().query().execute()

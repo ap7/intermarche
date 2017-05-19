@@ -1,6 +1,8 @@
-package com.intermarche.moninter
+package com.intermarche.moninter.network
 
+import com.intermarche.moninter.BuildConfig
 import okhttp3.OkHttpClient
+import okhttp3.OkHttpClient.Builder
 import okhttp3.logging.HttpLoggingInterceptor
 import okhttp3.logging.HttpLoggingInterceptor.Level.BODY
 import okhttp3.logging.HttpLoggingInterceptor.Level.NONE
@@ -11,7 +13,7 @@ import java.util.concurrent.TimeUnit.SECONDS
 class HttpApiFactory(baseUrl: String) {
 
     private object HttpClient {
-        val client: OkHttpClient = OkHttpClient.Builder()
+        val client: OkHttpClient = Builder()
                 .connectTimeout(5, SECONDS)
                 .readTimeout(5, SECONDS)
                 .addInterceptor(HttpLoggingInterceptor().apply {

@@ -30,6 +30,6 @@
     </style>
 
     <style name="AppTheme.SearchView" parent="Widget.AppCompat.SearchView">
-        <item name="searchIcon">@null</item>
+            <item name="searchIcon">@drawable/ic_search_expanded</item>
     </style>
 </resources>

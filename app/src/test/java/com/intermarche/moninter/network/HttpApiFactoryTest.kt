@@ -1,6 +1,7 @@
-package com.intermarche.moninter
+package com.intermarche.moninter.network
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.utils.MockServer
 import okhttp3.mockwebserver.MockResponse
 import org.junit.After
 import org.junit.Before

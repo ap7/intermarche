@@ -8,7 +8,7 @@ import android.view.MenuItem
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.search.SearchActivity
-import com.intermarche.moninter.startActivity
+import com.intermarche.moninter.utils.startActivity
 
 class HomeActivity : BaseActivity(R.layout.home_activity) {
 

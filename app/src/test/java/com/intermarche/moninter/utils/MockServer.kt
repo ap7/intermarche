@@ -1,4 +1,4 @@
-package com.intermarche.moninter
+package com.intermarche.moninter.utils
 
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse

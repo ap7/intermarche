@@ -19,6 +19,7 @@ ext.set("forceVersions", {
     resolutionStrategy {
         failOnVersionConflict()
         force "junit:junit:$junit_version"
+        force "io.reactivex.rxjava2:rxjava:$rxjava_version"
     }
 })
 

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.search
+package com.intermarche.moninter.ui.search
 
 import android.app.Activity
 import android.content.Intent

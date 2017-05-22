@@ -3,6 +3,6 @@
     <item android:drawable="@color/white"/>
     <item>
         <bitmap android:gravity="center"
-                android:src="@drawable/logo_intermarche"/>
+                android:src="@drawable/logo_mon_inter"/>
     </item>
 </layer-list>

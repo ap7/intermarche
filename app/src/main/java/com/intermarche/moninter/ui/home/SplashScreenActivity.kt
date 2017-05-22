@@ -1,4 +1,4 @@
-package com.intermarche.moninter.home
+package com.intermarche.moninter.ui.home
 
 import com.intermarche.moninter.BaseActivity
 

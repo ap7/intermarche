@@ -1,4 +1,4 @@
-package com.intermarche.moninter.search
+package com.intermarche.moninter.ui.search
 
 import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.network.NetworkInfoService

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.home
+package com.intermarche.moninter.ui.home
 
 import android.content.Context
 import android.os.Bundle
@@ -7,7 +7,7 @@ import android.view.Menu
 import android.view.MenuItem
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.search.SearchActivity
+import com.intermarche.moninter.ui.search.SearchActivity
 import com.intermarche.moninter.utils.startActivity
 
 class HomeActivity : BaseActivity(R.layout.home_activity) {

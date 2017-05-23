@@ -20,18 +20,17 @@ class SearchAdapter(private val context: Context) : RecyclerView.Adapter<Product
 
     fun getItem(position: Int): Result = results[position]
 
-
-    class ProductViewHolder(private val view: TextView) : ViewHolder(view) {
-        fun bindProduct(result: Result) {
-            view.text = result.title
-        }
-    }
-
     fun setResults(results: List<Result>) {
         this.results.apply {
             clear()
             addAll(results)
         }
         notifyDataSetChanged()
+    }
+
+    class ProductViewHolder(private val view: TextView) : ViewHolder(view) {
+        fun bindProduct(result: Result) {
+            view.text = result.title
+        }
     }
 }

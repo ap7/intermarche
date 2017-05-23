@@ -13,8 +13,8 @@ import com.intermarche.moninter.utils.intentFor
 class HomeActivity : BaseActivity(R.layout.home_activity) {
 
     companion object {
-        fun start(source: Context, pdv: Int) {
-            val intent = source.intentFor<HomeActivity>().apply { putExtra(EXTRA_PDV, pdv) }
+        fun start(source: Context, pos: Int) {
+            val intent = source.intentFor<HomeActivity>().apply { putExtra(EXTRA_POS, pos) }
             source.startActivity(intent)
         }
     }
@@ -35,7 +35,7 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             R.id.home_menu_action_search -> {
-                SearchActivity.start(this, pdv, disableAnimation = true)
+                SearchActivity.start(this, pos, disableAnimation = true)
                 true
             }
             R.id.home_menu_action_shopping_cart -> {

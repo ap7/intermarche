@@ -7,7 +7,7 @@ class SplashScreenActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        HomeActivity.start(this, pdv = 0)
+        HomeActivity.start(this, pos = 0)
         finish()
     }
 }

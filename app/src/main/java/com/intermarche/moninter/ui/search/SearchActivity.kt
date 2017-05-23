@@ -29,10 +29,10 @@ class SearchActivity : BaseActivity(R.layout.search_activity) {
     companion object {
         private const val EXTRA_DISABLE_ANIMATION = "EXTRA_DISABLE_ANIMATION"
 
-        fun start(source: Activity, pdv: Int, disableAnimation: Boolean = false) {
+        fun start(source: Activity, pos: Int, disableAnimation: Boolean = false) {
             val intent = source.intentFor<SearchActivity>().apply {
                 putExtra(EXTRA_DISABLE_ANIMATION, disableAnimation)
-                putExtra(EXTRA_PDV, pdv)
+                putExtra(EXTRA_POS, pos)
                 if (disableAnimation) addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
             }
             source.startActivity(intent)
@@ -77,7 +77,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity) {
 
         searchView.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
-                viewModel.setSearchQuery(pdv, text)
+                viewModel.setSearchQuery(pos, text)
                 return true
             }
 

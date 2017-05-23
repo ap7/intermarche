@@ -24,8 +24,8 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
                 .map { products -> products.map { Result(it.articleLabel) } }
     }
 
-    fun setSearchQuery(pdv: Int, query: CharSequence) {
-        queryRelay.accept(Query(pdv, query.toString()))
+    fun setSearchQuery(pos: Int, query: CharSequence) {
+        queryRelay.accept(Query(pos, query.toString()))
     }
 
     data class Result(val title: String)

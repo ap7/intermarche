@@ -8,10 +8,10 @@ import kotlin.LazyThreadSafetyMode.NONE
 abstract class BaseActivity(private val layoutId: Int = 0) : AppCompatActivity() {
 
     companion object {
-        @JvmStatic protected val EXTRA_PDV = "EXTRA_PDV"
+        @JvmStatic protected val EXTRA_POS = "EXTRA_POS"
     }
 
-    protected val pdv by lazy(NONE) { intent.getIntExtra(EXTRA_PDV, 0) }
+    protected val pos by lazy(NONE) { intent.getIntExtra(EXTRA_POS, 0) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

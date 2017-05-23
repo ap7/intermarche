@@ -8,11 +8,11 @@ import io.reactivex.Single
 interface ProductRepository {
     fun searchProduct(query: Query): Single<List<Product>>
 
-    data class Query(val pdv: Int, val text: String)
+    data class Query(val pos: Int, val text: String)
 }
 
 class NetworkProductRepository(private val productApi: ProductApi) : ProductRepository {
     override fun searchProduct(query: Query): Single<List<Product>> {
-        return productApi.search(query.pdv, query.text).map { response -> response.results }
+        return productApi.search(query.pos, query.text).map { response -> response.results }
     }
 }

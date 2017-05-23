@@ -1,12 +1,13 @@
 package com.intermarche.moninter.ui.home
 
-import com.intermarche.moninter.BaseActivity
+import android.os.Bundle
+import android.support.v7.app.AppCompatActivity
 
-class SplashScreenActivity : BaseActivity() {
+class SplashScreenActivity : AppCompatActivity() {
 
-    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+    override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        HomeActivity.start(this)
+        HomeActivity.start(this, pdv = 0)
         finish()
     }
 }

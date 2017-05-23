@@ -4,16 +4,24 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import android.support.v7.widget.LinearLayoutManager
+import android.support.v7.widget.RecyclerView
+import android.support.v7.widget.SearchView
+import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.support.v7.widget.Toolbar
 import android.view.Menu
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.NetworkProductRepository
 import com.intermarche.moninter.network.AndroidNetworkInfoService
+import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.plusAssign
+import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.schedulers.Schedulers
 import kotlin.LazyThreadSafetyMode.NONE
 
 
@@ -21,9 +29,10 @@ class SearchActivity : BaseActivity(R.layout.search_activity) {
     companion object {
         private const val EXTRA_DISABLE_ANIMATION = "EXTRA_DISABLE_ANIMATION"
 
-        fun start(source: Activity, disableAnimation: Boolean = false) {
+        fun start(source: Activity, pdv: Int, disableAnimation: Boolean = false) {
             val intent = source.intentFor<SearchActivity>().apply {
                 putExtra(EXTRA_DISABLE_ANIMATION, disableAnimation)
+                putExtra(EXTRA_PDV, pdv)
                 if (disableAnimation) addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
             }
             source.startActivity(intent)
@@ -33,8 +42,15 @@ class SearchActivity : BaseActivity(R.layout.search_activity) {
         }
     }
 
-    private val viewModel by lazy(NONE) { SearchViewModel(AndroidNetworkInfoService(this)) }
+    private val viewModel by lazy(NONE) {
+        SearchViewModel(AndroidNetworkInfoService(this),
+                        NetworkProductRepository(HttpApiFactory("http://stub-recherche-produits.int.poc.itm-red.digitas.fr/").createHttpAPi()))
+    }
     private val disposables = CompositeDisposable()
+
+    private val searchView by bindView<SearchView>(R.id.search_toolbar_searchview)
+    private val recyclerView by bindView<RecyclerView>(R.id.search_recyclerview)
+    private val adapter by lazy(NONE) { SearchAdapter(this) }
 
 
     fun displayNoNetworkSnackbar() {
@@ -44,6 +60,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity) {
         }.show()
     }
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val searchToolbar by bindView<Toolbar>(R.id.search_toolbar)
@@ -52,6 +69,23 @@ class SearchActivity : BaseActivity(R.layout.search_activity) {
             setDisplayHomeAsUpEnabled(true)
             setHomeAsUpIndicator(R.drawable.ic_arrow_back)
         }
+
+        recyclerView.apply {
+            adapter = this@SearchActivity.adapter
+            layoutManager = LinearLayoutManager(this@SearchActivity, LinearLayoutManager.VERTICAL, false)
+        }
+
+        searchView.setOnQueryTextListener(object : OnQueryTextListener {
+            override fun onQueryTextSubmit(text: String): Boolean {
+                viewModel.setSearchQuery(pdv, text)
+                return true
+            }
+
+            override fun onQueryTextChange(text: String): Boolean {
+                return true
+            }
+
+        })
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -64,6 +98,11 @@ class SearchActivity : BaseActivity(R.layout.search_activity) {
         disposables += viewModel.observeNetworkInfo()
                 .filter { !it.isConnected }
                 .subscribe { displayNoNetworkSnackbar() }
+
+        disposables += viewModel.observeSearchResults()
+                .subscribeOn(Schedulers.io())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe { results -> adapter.setResults(results) }
     }
 
     override fun onPause() {

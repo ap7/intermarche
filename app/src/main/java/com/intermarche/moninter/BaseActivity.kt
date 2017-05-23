@@ -2,9 +2,16 @@ package com.intermarche.moninter
 
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
+import kotlin.LazyThreadSafetyMode.NONE
 
 
 abstract class BaseActivity(private val layoutId: Int = 0) : AppCompatActivity() {
+
+    companion object {
+        @JvmStatic protected val EXTRA_PDV = "EXTRA_PDV"
+    }
+
+    protected val pdv by lazy(NONE) { intent.getIntExtra(EXTRA_PDV, 0) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

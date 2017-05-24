@@ -8,13 +8,14 @@ import android.view.MenuItem
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.search.SearchActivity
-import com.intermarche.moninter.utils.startActivity
+import com.intermarche.moninter.utils.intentFor
 
 class HomeActivity : BaseActivity(R.layout.home_activity) {
 
     companion object {
-        fun start(source: Context) {
-            source.startActivity<HomeActivity>()
+        fun start(source: Context, pos: Int) {
+            val intent = source.intentFor<HomeActivity>().apply { putExtra(EXTRA_POS, pos) }
+            source.startActivity(intent)
         }
     }
 
@@ -34,7 +35,7 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             R.id.home_menu_action_search -> {
-                SearchActivity.start(this, disableAnimation = true)
+                SearchActivity.start(this, pos, disableAnimation = true)
                 true
             }
             R.id.home_menu_action_shopping_cart -> {

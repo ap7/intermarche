@@ -8,6 +8,7 @@ import android.support.v4.content.ContextCompat
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.InputMethodManager
 import com.intermarche.moninter.network.NetworkInfo
 
 inline fun <reified T> Context.intentFor() = Intent(this, T::class.java)
@@ -18,6 +19,9 @@ fun Context.inflate(resource: Int, parent: ViewGroup? = null, attachToRoot: Bool
 
 val Context.connectivityManager: ConnectivityManager
     get() = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+
+val Context.inputMethodManager:InputMethodManager
+    get() = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
 
 val Context.networkInfo: NetworkInfo
     get() {

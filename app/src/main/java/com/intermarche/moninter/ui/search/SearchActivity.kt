@@ -18,6 +18,7 @@ import com.intermarche.moninter.network.AndroidNetworkInfoService
 import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.plusAssign
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -63,7 +64,6 @@ class SearchActivity : BaseActivity(R.layout.search_activity) {
         }.show()
     }
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val searchToolbar by bindView<Toolbar>(R.id.search_toolbar)
@@ -80,6 +80,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity) {
 
         searchView.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
+                inputMethodManager.hideSoftInputFromWindow(currentFocus.windowToken, 0)
                 viewModel.setSearchQuery(pos, text)
                 return true
             }

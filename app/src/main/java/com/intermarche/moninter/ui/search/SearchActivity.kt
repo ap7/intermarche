@@ -11,6 +11,7 @@ import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.support.v7.widget.Toolbar
 import android.view.Menu
 import com.intermarche.moninter.BaseActivity
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.NetworkProductRepository
 import com.intermarche.moninter.network.AndroidNetworkInfoService
@@ -22,6 +23,7 @@ import com.intermarche.moninter.utils.plusAssign
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.schedulers.Schedulers
+import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE
 
 
@@ -44,7 +46,8 @@ class SearchActivity : BaseActivity(R.layout.search_activity) {
 
     private val viewModel by lazy(NONE) {
         SearchViewModel(AndroidNetworkInfoService(this),
-                        NetworkProductRepository(HttpApiFactory("http://stub-recherche-produits.int.poc.itm-red.digitas.fr/").createHttpAPi()))
+                        NetworkProductRepository(HttpApiFactory(BuildConfig.PRODUCT_API_BASE_URL).createHttpAPi()),
+                        Locale.getDefault())
     }
     private val disposables = CompositeDisposable()
 

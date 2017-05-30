@@ -24,10 +24,11 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         android:ellipsize="end"
         android:maxLines="3"
         app:layout_constraintBottom_toTopOf="@+id/search_result_cell_conditioning"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/search_result_cell_cart_button"
         app:layout_constraintHorizontal_weight="1"
         app:layout_constraintStart_toEndOf="@+id/search_result_cell_image"
         app:layout_constraintTop_toTopOf="parent"
@@ -65,5 +66,17 @@
         app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
         app:layout_constraintTop_toBottomOf="@id/search_result_cell_price"
         tools:text="36,00 €/Kg"/>
+
+    <ImageButton
+        android:id="@+id/search_result_cell_cart_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_chainStyle="spread_inside"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@android:color/transparent"
+        app:srcCompat="@drawable/ic_shopping_cart"
+        />
 
 </android.support.constraint.ConstraintLayout>

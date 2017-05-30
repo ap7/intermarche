@@ -5,13 +5,16 @@ import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
 import android.support.v4.content.ContextCompat
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import com.intermarche.moninter.network.NetworkInfo
 
 inline fun <reified T> Context.intentFor() = Intent(this, T::class.java)
 inline fun <reified T : Activity> Context.startActivity() = startActivity(intentFor<T>())
 
 inline fun <reified T : View?> Activity.bindView(viewId: Int): Lazy<T> = lazy(LazyThreadSafetyMode.NONE) { findViewById(viewId) as T }
+fun Context.inflate(resource: Int, parent: ViewGroup? = null, attachToRoot: Boolean = false) = LayoutInflater.from(this).inflate(resource, parent, attachToRoot)
 
 val Context.connectivityManager: ConnectivityManager
     get() = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager

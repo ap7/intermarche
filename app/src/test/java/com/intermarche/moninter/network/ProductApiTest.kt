@@ -1,6 +1,7 @@
 package com.intermarche.moninter.network
 
 import com.intermarche.moninter.network.product.Product
+import com.intermarche.moninter.network.product.Product.PriceType
 import com.intermarche.moninter.network.product.ProductApi
 import com.intermarche.moninter.network.product.ProductsSearchResponse
 import com.intermarche.moninter.utils.MockServer
@@ -27,6 +28,8 @@ class ProductApiTest {
         mockServer.stop()
     }
 
+
+
     @Test
     fun should_parse_search_response() {
         mockServer.setDispatcher { request ->
@@ -41,23 +44,16 @@ class ProductApiTest {
         val observer = TestObserver<ProductsSearchResponse>()
         api.search(0, "").subscribe(observer)
         observer.assertValue { (metadata) -> metadata.total == 99 }
-        observer.assertValue { value -> value.results.size == 12 }
+        observer.assertValue { value -> value.results.size == 5 }
         observer.assertValue { value ->
             value.results[0] == Product(ean13 = "3571492480009",
-                                        productTypeId = 1,
-                                        brandTypeId = 6,
-                                        priceUnitTypeId = 3,
-                                        measureUnit = 3,
-                                        weightVolume = 1,
-                                        nomenclatureCode = "40484818",
-                                        nomenclatureLabel = "MAQUILLAGE",
-                                        commercialLabel = "PRODUITS DE TOILETTE",
-                                        articleLabel = "PRODUITS DE TOILETTE",
-                                        cashierLabel = "PRODUITS DE TOILETTE",
-                                        universe = "to define",
-                                        etiquetteBrand = "",
-                                        tax = 550,
-                                        imageUrl = "Image1.png")
+                                        weightVolume = 130,
+                                        brand = "labeyrie",
+                                        label = "Saumon fumé BIO",
+                                        conditioning = "La barquette de 4 tranches ",
+                                        price = 7.43,
+                                        priceType = PriceType("€/Kilo"),
+                                        imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
         }
         observer.assertComplete()
     }

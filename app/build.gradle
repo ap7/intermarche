@@ -26,9 +26,11 @@ android {
 
     buildTypes {
         debug {
+            buildConfigField "String", "PRODUCT_API_BASE_URL", "\"http://stub-recherche-produits.int.poc.itm-red.digitas.fr/\""
             applicationIdSuffix ".debug"
             minifyEnabled false
             signingConfig signingConfigs.debug
+
         }
         release {
             minifyEnabled true
@@ -50,6 +52,9 @@ dependencies {
     compile("com.crashlytics.sdk.android:crashlytics:$crashlytics_version@aar") {
         transitive = true;
     }
+    compile "com.github.bumptech.glide:glide:$glide_version"
+    annotationProcessor "com.github.bumptech.glide:compiler:$glide_version"
+
     compile "com.jakewharton.rxrelay2:rxrelay:$rxrelay_version"
     compile "com.squareup.okhttp3:okhttp:$okhttp_version"
     compile "com.squareup.okhttp3:logging-interceptor:$okhttp_version"
@@ -67,6 +72,7 @@ dependencies {
     testCompile "com.squareup.okhttp3:mockwebserver:$okhttp_version"
     testCompile "junit:junit:$junit_version"
     testCompile "org.mockito:mockito-core:$mockito_version"
+    testCompile "org.robolectric:robolectric:3.3.2"
 
 
 }
@@ -75,7 +81,7 @@ def shouldApplyReleaseConfig = project.gradle.startParameter.taskNames.any {
     it.endsWith("signingReport") || it.endsWith("assemble") || it.toLowerCase().contains("release")
 }
 if (shouldApplyReleaseConfig) {
-    println "Applying signing configuration"
+    println "Applying Release signing configuration"
     apply from: "$rootDir/signingConfigRelease.gradle"
 }
 

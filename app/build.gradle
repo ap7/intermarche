@@ -30,6 +30,7 @@ android {
             applicationIdSuffix ".debug"
             minifyEnabled false
             signingConfig signingConfigs.debug
+            ext.betaDistributionGroupAliases = "RED"
 
         }
         release {

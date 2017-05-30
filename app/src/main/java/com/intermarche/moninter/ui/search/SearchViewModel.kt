@@ -15,13 +15,14 @@ import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.schedulers.Schedulers
 import java.text.NumberFormat
+import java.util.Currency
 import java.util.Locale
 
 class SearchViewModel(private val networkInfoService: NetworkInfoService,
                       private val productRepository: ProductRepository,
                       locale: Locale) {
 
-    private val priceFormatter = NumberFormat.getCurrencyInstance(locale)
+    private val priceFormatter = NumberFormat.getCurrencyInstance(locale).apply { currency = Currency.getInstance("EUR") }
     private val queryRelay = PublishRelay.create<Query>()
 
     fun observeNetworkInfo(): Single<NetworkInfo> {
@@ -31,11 +32,7 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
     fun observeSearchResults(scheduler: Scheduler = Schedulers.io()): Observable<List<Result>> {
         return queryRelay
                 .switchMap { query -> productRepository.searchProduct(query).subscribeOn(scheduler).toObservable() }
-                .map { products ->
-                    products.map {
-                        it.toSearchResult(priceFormatter)
-                    }
-                }
+                .map { products -> products.map { it.toSearchResult(priceFormatter) } }
     }
 
     fun setSearchQuery(pos: Int, query: CharSequence) {
@@ -48,7 +45,7 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
         }
         return Result(label,
                       conditioning,
-                      "${priceFormatter.format(price)}",
+                      priceFormatter.format(price),
                       "${priceFormatter.format(price * 1000 / weightVolume)}/${priceType.label}",
                       imageUrl)
     }

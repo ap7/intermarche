@@ -25,7 +25,7 @@ import java.util.Locale
 
 
 @RunWith(RobolectricTestRunner::class)
-@Config(constants = BuildConfig::class, minSdk = 21)
+@Config(constants = BuildConfig::class, sdk = intArrayOf(21))
 class SearchViewModelTest {
 
     @Rule @JvmField val mockitoRule = MockitoJUnit.rule()
@@ -92,7 +92,7 @@ class SearchViewModelTest {
                 description.toString() == "labeyrie Saumon fumé BIO"
                         && conditioning == "La barquette de 4 tranches "
                         && formattedPrice == "7,43 €"
-                        && formattedWeightVolumePrice == "57,15 €/€/Kilo"
+                        && formattedWeightVolumePrice == "57,15 €/Kilo"
                         && imageUrl == "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg"
             }
         }

@@ -1,9 +1,11 @@
 package com.intermarche.moninter.network.product
 
+import io.reactivex.Single
 import retrofit2.http.GET
+import retrofit2.http.Query
 
 interface ProductApi {
 
-    @GET("produits/recherche/v2/recherche")
-    fun search(@retrofit2.http.Query("pdv") posId: Int, @retrofit2.http.Query("recherche") query: String): io.reactivex.Single<ProductsSearchResponse>
+    @GET("produits/recherche/v0/recherche")
+    fun search(@Query("pdv") xposId: Int, @Query("recherche") query: String): Single<ProductsSearchResponse>
 }

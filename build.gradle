@@ -18,7 +18,7 @@ buildscript {
 ext.set("forceVersions", {
     resolutionStrategy {
         failOnVersionConflict()
-        force "com.google.guava:guava:19.0"
+        force "com.google.guava:guava:$guava_version"
         force "io.reactivex.rxjava2:rxjava:$rxjava_version"
         force "junit:junit:$junit_version"
         force "org.codehaus.plexus:plexus-utils:$plexus_utils_version"
@@ -31,6 +31,7 @@ ext {
     crashlytics_version = "2.6.8"
     constraint_layout_version = "1.0.2"
     glide_version="4.0.0-RC0"
+    guava_version ="20.0"
     junit_version = "4.12"
     mockito_version = "2.8.9"
     okhttp_version = "3.8.0"
@@ -39,7 +40,7 @@ ext {
     rxandroid_version = "2.0.1"
     rxjava_version = "2.1.0"
     rxrelay_version = "2.0.0"
-    truth_version = "0.31"
+    truth_version = "0.33"
 
 }
 

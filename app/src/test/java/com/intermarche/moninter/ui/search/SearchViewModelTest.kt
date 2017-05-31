@@ -78,7 +78,7 @@ class SearchViewModelTest {
                                                  label = "Saumon fumé BIO",
                                                  conditioning = "La barquette de 4 tranches ",
                                                  price = 7.43,
-                                                 priceType = PriceType("€/Kilo"),
+                                                 priceType = PriceType("Kilo"),
                                                  imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")))
             }
         }

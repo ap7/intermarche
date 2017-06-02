@@ -13,9 +13,12 @@ import android.view.Menu
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.ConcurrentShoppingCart
 import com.intermarche.moninter.data.NetworkProductRepository
+import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.network.AndroidNetworkInfoService
 import com.intermarche.moninter.network.HttpApiFactory
+import com.intermarche.moninter.ui.search.ProductCellLayout.ShoppingCartClickListener
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inputMethodManager
@@ -28,7 +31,7 @@ import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE
 
 
-class SearchActivity : BaseActivity(R.layout.search_activity) {
+class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClickListener {
     companion object {
         private const val EXTRA_DISABLE_ANIMATION = "EXTRA_DISABLE_ANIMATION"
 
@@ -48,13 +51,14 @@ class SearchActivity : BaseActivity(R.layout.search_activity) {
     private val viewModel by lazy(NONE) {
         SearchViewModel(AndroidNetworkInfoService(this),
                         NetworkProductRepository(HttpApiFactory(BuildConfig.PRODUCT_API_BASE_URL).createHttpAPi()),
+                        ConcurrentShoppingCart,
                         Locale.getDefault())
     }
     private val disposables = CompositeDisposable()
 
     private val searchView by bindView<SearchView>(R.id.search_toolbar_searchview)
     private val recyclerView by bindView<RecyclerView>(R.id.search_recyclerview)
-    private val adapter by lazy(NONE) { SearchAdapter(this) }
+    private val adapter by lazy(NONE) { SearchAdapter(this).apply { shoppingCartItemClickListener = this@SearchActivity } }
 
 
     fun displayNoNetworkSnackbar() {
@@ -62,6 +66,16 @@ class SearchActivity : BaseActivity(R.layout.search_activity) {
             setAction(R.string.searc_snackbar_cta) { dismiss() }
             setActionTextColor(getColorCompat(R.color.white))
         }.show()
+    }
+
+    override fun onAddToShoppingCartClick(view: ProductCellLayout, product: Product) {
+        val item = viewModel.addToShoppingCart(product)
+        view.quantity = item.quantity
+    }
+
+    override fun onRemoveFromShoppingCartClick(view: ProductCellLayout, ean13: String) {
+        val item = viewModel.removeFromShoppingCart(ean13)
+        view.quantity = item?.quantity ?: 0
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -106,7 +120,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity) {
         disposables += viewModel.observeSearchResults()
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe { results -> adapter.setResults(results) }
+                .subscribe { results -> adapter.setData(results) }
     }
 
     override fun onPause() {

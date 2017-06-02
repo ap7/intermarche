@@ -4,11 +4,12 @@ import android.graphics.Typeface
 import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
+import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.ProductRepository
 import com.intermarche.moninter.data.ProductRepository.Query
+import com.intermarche.moninter.data.ShoppingCart
 import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.network.NetworkInfoService
-import com.intermarche.moninter.network.product.Product
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Scheduler
@@ -20,6 +21,7 @@ import java.util.Locale
 
 class SearchViewModel(private val networkInfoService: NetworkInfoService,
                       private val productRepository: ProductRepository,
+                      private val shoppingCart: ShoppingCart,
                       locale: Locale) {
 
     private val priceFormatter = NumberFormat.getCurrencyInstance(locale).apply { currency = Currency.getInstance("EUR") }
@@ -29,31 +31,39 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
         return Single.create<NetworkInfo> { emitter -> emitter.onSuccess(networkInfoService.getNetworkInfo()) }
     }
 
-    fun observeSearchResults(scheduler: Scheduler = Schedulers.io()): Observable<List<Result>> {
+    fun observeSearchResults(scheduler: Scheduler = Schedulers.io()): Observable<List<ProductCellLayout.Model>> {
         return queryRelay
                 .switchMap { query -> productRepository.searchProduct(query).subscribeOn(scheduler).toObservable() }
-                .map { products -> products.map { it.toSearchResult(priceFormatter) } }
+                .flatMap { products ->
+                    Observable.fromIterable(products)
+                            .map { product ->
+                                val item = shoppingCart.get(product.ean13)
+                                val quantity = item?.quantity ?: 0
+                                val description = SpannableStringBuilder(if (product.brand != null) "${product.brand} ${product.label}" else product.label).apply {
+                                    setSpan(StyleSpan(Typeface.BOLD), 0, product.brand?.length ?: product.label.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+                                }
+                                ProductCellLayout.Model(product,
+                                                        description,
+                                                        product.conditioning,
+                                                        priceFormatter.format(product.price),
+                                                        "${priceFormatter.format(product.measureUnit.price)}/${product.measureUnit.label}",
+                                                        product.imageUrl,
+                                                        quantity)
+                            }
+                            .toList().toObservable()
+                }
     }
 
     fun setSearchQuery(pos: Int, query: CharSequence) {
         queryRelay.accept(Query(pos, query.toString()))
     }
 
-    private fun Product.toSearchResult(priceFormatter: NumberFormat): Result {
-        val label = SpannableStringBuilder(if (brand != null) "$brand $label" else label).apply {
-            setSpan(StyleSpan(Typeface.BOLD), 0, brand?.length ?: label.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
-        }
-        return Result(label,
-                      conditioning,
-                      priceFormatter.format(price),
-                      "${priceFormatter.format(price * 1000 / weightVolume)}/${priceType.label}",
-                      imageUrl)
+    fun addToShoppingCart(product: Product): ShoppingCart.Item {
+        return shoppingCart.add(product)
     }
 
-    data class Result(val description: CharSequence,
-                      val conditioning: CharSequence,
-                      val formattedPrice: CharSequence,
-                      val formattedWeightVolumePrice: CharSequence,
-                      val imageUrl: String)
+    fun removeFromShoppingCart(ean13: String): ShoppingCart.Item? {
+        return shoppingCart.remove(ean13)
+    }
 
 }

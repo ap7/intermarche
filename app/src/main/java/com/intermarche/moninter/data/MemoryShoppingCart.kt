@@ -9,11 +9,10 @@ class MemoryShoppingCart : ShoppingCart {
     override var total: Double = 0.0
         private set
 
-    override fun get(ean13: String) = shoppingCart[ean13]
+    override val size: Int
+        get() = shoppingCart.size
 
-    override fun getAll(): Collection<Item> {
-        return shoppingCart.values
-    }
+    override fun get(ean13: String) = shoppingCart[ean13]
 
     override fun contains(ean13: String) = get(ean13) != null
 
@@ -47,5 +46,6 @@ class MemoryShoppingCart : ShoppingCart {
         }
     }
 
-}
+    override fun iterator(): Iterator<Item> = shoppingCart.values.iterator()
 
+}

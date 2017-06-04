@@ -7,11 +7,16 @@ import kotlin.concurrent.write
 
 object ConcurrentShoppingCart : ShoppingCart {
 
+
     private val lock = ReentrantReadWriteLock()
     private val shoppingCart = MemoryShoppingCart()
 
     override val total: Double
         get() = lock.read { shoppingCart.total }
+
+    override val size: Int
+        get() = lock.read { shoppingCart.size }
+
 
     override fun add(product: Product): Item {
         return lock.write { shoppingCart.add(product) }
@@ -29,7 +34,7 @@ object ConcurrentShoppingCart : ShoppingCart {
         return lock.read { shoppingCart.contains(ean13) }
     }
 
-    override fun getAll(): Collection<Item> {
-        return lock.read { shoppingCart.getAll() }
+    override fun iterator(): Iterator<Item> {
+        return lock.read { shoppingCart.iterator() }
     }
 }

@@ -1,8 +1,8 @@
 package com.intermarche.moninter.network
 
+import com.intermarche.moninter.network.product.ProductApi
 import com.intermarche.moninter.network.product.ProductJson
 import com.intermarche.moninter.network.product.ProductJson.PriceTypeJson
-import com.intermarche.moninter.network.product.ProductApi
 import com.intermarche.moninter.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.network.product.ProductsSearchResponse
 import com.intermarche.moninter.utils.MockServer
@@ -34,8 +34,9 @@ class ProductApiTest {
         mockServer.setDispatcher { request ->
             when {
                 request.path.startsWith("/produits/recherche/v0/recherche") -> {
-                    val stream = ProductApiTest::class.java.classLoader.getResourceAsStream("search.json")
-                    MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
+                    ProductApiTest::class.java.classLoader.getResourceAsStream("search.json").use { stream ->
+                        MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
+                    }
                 }
                 else -> MockResponse().setResponseCode(404)
             }

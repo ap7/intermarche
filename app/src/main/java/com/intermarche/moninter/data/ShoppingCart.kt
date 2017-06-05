@@ -3,8 +3,9 @@ package com.intermarche.moninter.data
 import com.intermarche.moninter.data.ShoppingCart.Item
 
 interface ShoppingCart : Iterable<Item> {
-    val total: Double
-    val size: Int
+    val totalPrice: Double
+    val countUnique: Int
+    val countTotal: Int
 
     fun add(product: Product): Item
 

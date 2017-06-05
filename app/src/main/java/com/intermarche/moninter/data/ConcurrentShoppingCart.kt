@@ -11,11 +11,14 @@ object ConcurrentShoppingCart : ShoppingCart {
     private val lock = ReentrantReadWriteLock()
     private val shoppingCart = MemoryShoppingCart()
 
-    override val total: Double
-        get() = lock.read { shoppingCart.total }
+    override val totalPrice: Double
+        get() = lock.read { shoppingCart.totalPrice }
 
-    override val size: Int
-        get() = lock.read { shoppingCart.size }
+    override val countUnique: Int
+        get() = lock.read { shoppingCart.countUnique }
+
+    override val countTotal: Int
+        get() = lock.read { shoppingCart.countTotal }
 
 
     override fun add(product: Product): Item {

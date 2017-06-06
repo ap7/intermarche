@@ -2,9 +2,8 @@
       xmlns:compat="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/home_menu_action_shopping_cart"
-        android:icon="@drawable/ic_shopping_cart"
-        android:title="@string/home_action_sopping_cart"
+        android:id="@+id/search_menu_action_shopping_cart"
+        android:title="@string/menu_action_sopping_cart"
+        compat:actionLayout="@layout/shopping_cart_menu"
         compat:showAsAction="ifRoom"/>
-
 </menu>

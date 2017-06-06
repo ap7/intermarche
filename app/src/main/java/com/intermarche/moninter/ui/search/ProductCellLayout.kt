@@ -8,6 +8,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.utils.bindView
 import kotlin.properties.Delegates
 
@@ -23,7 +24,9 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private val removeFromShoppingCartView by bindView<ImageButton>(R.id.search_result_cell_dec_button)
     private val quantityTextView by bindView<TextView>(R.id.search_result_cell_quantity)
 
-    private var productQuantity: Int by Delegates.observable(0) { _, old, new ->
+    private var listener: ShoppingCartClickListener? = null
+
+    var quantity: Int by Delegates.observable(0) { _, old, new ->
         quantityTextView.text = "$new"
         when {
             new > old && old == 0 -> {
@@ -41,15 +44,34 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
     }
 
-    fun bind(result: SearchViewModel.Result) {
-        descriptionTextView.text = result.description
-        conditioningTextView.text = result.conditioning
-        priceTextView.text = result.formattedPrice
-        volumePriceTextView.text = result.formattedWeightVolumePrice
-        Glide.with(this).load(result.imageUrl).into(imageView)
+    fun bind(model: Model) {
+        descriptionTextView.text = model.description
+        conditioningTextView.text = model.conditioning
+        priceTextView.text = model.formattedPrice
+        volumePriceTextView.text = model.measureUnitPrice
+        quantity = model.quantity
+        Glide.with(this).load(model.imageUrl).into(imageView)
 
-        shoppingCartView.setOnClickListener { productQuantity++ }
-        addToShoppingCartView.setOnClickListener { productQuantity++ }
-        removeFromShoppingCartView.setOnClickListener { productQuantity-- }
+        shoppingCartView.setOnClickListener { listener?.onAddToShoppingCartClick(this, model.product) }
+        addToShoppingCartView.setOnClickListener { listener?.onAddToShoppingCartClick(this, model.product) }
+        removeFromShoppingCartView.setOnClickListener { listener?.onRemoveFromShoppingCartClick(this, model.product.ean13) }
     }
+
+
+    fun setOnShoppingCartClickListener(l: ShoppingCartClickListener) {
+        listener = l
+    }
+
+    interface ShoppingCartClickListener {
+        fun onAddToShoppingCartClick(view: ProductCellLayout, product: Product)
+        fun onRemoveFromShoppingCartClick(view: ProductCellLayout, ean13: String)
+    }
+
+    data class Model(val product: Product,
+                     val description: CharSequence,
+                     val conditioning: CharSequence,
+                     val formattedPrice: CharSequence,
+                     val measureUnitPrice: CharSequence,
+                     val imageUrl: String,
+                     val quantity: Int = 0)
 }

@@ -1,0 +1,23 @@
+package com.intermarche.moninter.data
+
+import com.intermarche.moninter.data.ShoppingCart.Item
+
+interface ShoppingCart : Iterable<Item> {
+    val totalPrice: Double
+    val countUnique: Int
+    val countTotal: Int
+
+    fun add(product: Product): Item
+
+    fun remove(ean13: String): Item?
+
+    fun get(ean13: String): Item?
+
+    fun contains(ean13: String): Boolean
+
+    data class Item(val product: Product,
+                    val quantity: Int,
+                    val price: Double)
+
+}
+

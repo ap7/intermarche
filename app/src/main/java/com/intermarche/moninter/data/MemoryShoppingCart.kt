@@ -1,0 +1,62 @@
+package com.intermarche.moninter.data
+
+import com.intermarche.moninter.data.Product.ProductType.PU
+import com.intermarche.moninter.data.Product.ProductType.PUP
+import com.intermarche.moninter.data.ShoppingCart.Item
+
+class MemoryShoppingCart : ShoppingCart {
+
+    private val items = hashMapOf<String, Item>()
+
+    override var totalPrice: Double = 0.0
+        private set
+
+    override val countUnique: Int
+        get() = items.size
+
+    override var countTotal: Int = 0
+        private set
+
+    override fun get(ean13: String) = items[ean13]
+
+    override fun contains(ean13: String) = get(ean13) != null
+
+    override fun add(product: Product): Item {
+        val item = items[product.ean13]?.let {
+            totalPrice -= it.price
+            val newQuantity = it.quantity + product.quantityInterval
+            val newPrice = product.computePrice(newQuantity)
+            it.copy(quantity = newQuantity, price = newPrice)
+        } ?: ShoppingCart.Item(product,
+                               product.minQuantity,
+                               product.price)
+
+        when (product.type) {
+            PU -> countTotal++
+            PUP -> if (!contains(product.ean13)) countTotal++
+        }
+        totalPrice += item.price
+        return item.apply { items[product.ean13] = this }
+    }
+
+    override fun remove(ean13: String): Item? {
+        val item = items[ean13]
+        return item?.let {
+            totalPrice -= it.price
+            val newQuantity = if (it.quantity == it.product.minQuantity) 0 else it.quantity - it.product.quantityInterval
+            if (newQuantity == 0) {
+                items.remove(ean13)
+                countTotal--
+                null
+            } else {
+                val newPrice = it.product.computePrice(newQuantity)
+                totalPrice += newPrice
+                if (item.product.type == PU) countTotal--
+                it.copy(quantity = newQuantity, price = newPrice).apply { items[ean13] = this }
+            }
+        }
+    }
+
+    override fun iterator(): Iterator<Item> = items.values.iterator()
+
+}

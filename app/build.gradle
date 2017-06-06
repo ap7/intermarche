@@ -31,7 +31,6 @@ android {
             minifyEnabled false
             signingConfig signingConfigs.debug
             ext.betaDistributionGroupAliases = "RED"
-
         }
         release {
             minifyEnabled true

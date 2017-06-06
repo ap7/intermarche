@@ -1,12 +1,15 @@
 package com.intermarche.moninter.ui.search
 
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.data.Product
+import com.intermarche.moninter.data.Product.MeasureUnit
+import com.intermarche.moninter.data.Product.ProductType
 import com.intermarche.moninter.data.ProductRepository
 import com.intermarche.moninter.data.ProductRepository.Query
+import com.intermarche.moninter.data.ShoppingCart
 import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.network.NetworkInfoService
-import com.intermarche.moninter.network.product.Product
-import com.intermarche.moninter.network.product.Product.PriceType
+import com.intermarche.moninter.network.product.ProductJson
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import io.reactivex.schedulers.Schedulers
@@ -32,13 +35,14 @@ class SearchViewModelTest {
 
     @Mock lateinit var networkInfoService: NetworkInfoService
     @Mock lateinit var productRepository: ProductRepository
+    @Mock lateinit var shoppingCart: ShoppingCart
 
     private lateinit var searchViewModel: SearchViewModel
 
     @Before
     fun before() {
         MockitoAnnotations.initMocks(SearchViewModelTest::class.java)
-        searchViewModel = SearchViewModel(networkInfoService, productRepository, Locale.FRANCE)
+        searchViewModel = SearchViewModel(networkInfoService, productRepository, shoppingCart, Locale.FRANCE)
     }
 
     fun after() {
@@ -48,10 +52,10 @@ class SearchViewModelTest {
     @Test
     fun should_compute_search_when_new_query_is_set() {
         given(productRepository.searchProduct(Query(0, "query"))).will {
-            Single.create<List<Product>> { emitter -> emitter.onSuccess(arrayListOf()) }
+            Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(arrayListOf()) }
         }
 
-        val observer = TestObserver<List<SearchViewModel.Result>>()
+        val observer = TestObserver<List<ProductCellLayout.Model>>()
         searchViewModel.observeSearchResults(Schedulers.trampoline()).subscribe(observer)
         searchViewModel.setSearchQuery(0, "query")
 
@@ -61,7 +65,7 @@ class SearchViewModelTest {
 
     @Test
     fun should_not_compute_search_when_no_query_is_set() {
-        val observer = TestObserver<List<SearchViewModel.Result>>()
+        val observer = TestObserver<List<ProductCellLayout.Model>>()
         searchViewModel.observeSearchResults(Schedulers.trampoline()).subscribe(observer)
 
         observer.assertNoValues()
@@ -73,17 +77,22 @@ class SearchViewModelTest {
         given(productRepository.searchProduct(Query(0, "query"))).will {
             Single.create<List<Product>> { emitter ->
                 emitter.onSuccess(listOf(Product(ean13 = "3571492480009",
-                                                 weightVolume = 130,
+                                                 volume = 130,
                                                  brand = "labeyrie",
                                                  label = "Saumon fumé BIO",
                                                  conditioning = "La barquette de 4 tranches ",
                                                  price = 7.43,
-                                                 priceType = PriceType("Kilo"),
+                                                 measureUnit = MeasureUnit("Kilo", 1000, 57.15),
+                                                 minQuantity = 1,
+                                                 maxQuantity = 99,
+                                                 stock = 500,
+                                                 quantityInterval = 1,
+                                                 type = ProductType.PU,
                                                  imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")))
             }
         }
 
-        val observer = TestObserver<List<SearchViewModel.Result>>()
+        val observer = TestObserver<List<ProductCellLayout.Model>>()
         searchViewModel.observeSearchResults(Schedulers.trampoline()).subscribe(observer)
         searchViewModel.setSearchQuery(0, "query")
 
@@ -92,7 +101,7 @@ class SearchViewModelTest {
                 description.toString() == "labeyrie Saumon fumé BIO"
                         && conditioning == "La barquette de 4 tranches "
                         && formattedPrice == "7,43 €"
-                        && formattedWeightVolumePrice == "57,15 €/Kilo"
+                        && measureUnitPrice == "57,15 €/Kilo"
                         && imageUrl == "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg"
             }
         }

@@ -1,8 +1,9 @@
 package com.intermarche.moninter.network
 
-import com.intermarche.moninter.network.product.Product
-import com.intermarche.moninter.network.product.Product.PriceType
 import com.intermarche.moninter.network.product.ProductApi
+import com.intermarche.moninter.network.product.ProductJson
+import com.intermarche.moninter.network.product.ProductJson.PriceTypeJson
+import com.intermarche.moninter.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.network.product.ProductsSearchResponse
 import com.intermarche.moninter.utils.MockServer
 import io.reactivex.observers.TestObserver
@@ -28,15 +29,14 @@ class ProductApiTest {
         mockServer.stop()
     }
 
-
-
     @Test
     fun should_parse_search_response() {
         mockServer.setDispatcher { request ->
             when {
                 request.path.startsWith("/produits/recherche/v0/recherche") -> {
-                    val stream = ProductApiTest::class.java.classLoader.getResourceAsStream("search.json")
-                    MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
+                    ProductApiTest::class.java.classLoader.getResourceAsStream("search.json").use { stream ->
+                        MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
+                    }
                 }
                 else -> MockResponse().setResponseCode(404)
             }
@@ -46,14 +46,20 @@ class ProductApiTest {
         observer.assertValue { (metadata) -> metadata.total == 99 }
         observer.assertValue { value -> value.results.size == 5 }
         observer.assertValue { value ->
-            value.results[0] == Product(ean13 = "3571492480009",
-                                        weightVolume = 130,
-                                        brand = "labeyrie",
-                                        label = "Saumon fumé BIO",
-                                        conditioning = "La barquette de 4 tranches ",
-                                        price = 7.43,
-                                        priceType = PriceType("€/Kilo"),
-                                        imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
+            value.results[0] == ProductJson(ean13 = "3571492480009",
+                                            weightVolume = 130,
+                                            brand = "labeyrie",
+                                            label = "Saumon fumé BIO",
+                                            conditioning = "La barquette de 4 tranches ",
+                                            price = 7.43,
+                                            priceType = PriceTypeJson("€/Kilo"),
+                                            minQuantity = 1,
+                                            maxQuantity = 99,
+                                            stock = 500,
+                                            unitRatio = 1000,
+                                            type = ProductTypeJson("PU"),
+                                            pvi = 1,
+                                            imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
         }
         observer.assertComplete()
     }

@@ -3,6 +3,8 @@ package com.intermarche.moninter.data
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.Product.ProductType.PUP
 import com.intermarche.moninter.data.ShoppingCart.Item
+import com.jakewharton.rxrelay2.BehaviorRelay
+import io.reactivex.Observable
 
 class MemoryShoppingCart : ShoppingCart {
 
@@ -16,6 +18,8 @@ class MemoryShoppingCart : ShoppingCart {
 
     override var countTotal: Int = 0
         private set
+
+    private val subjectRelay = BehaviorRelay.createDefault<Triple<Double, Int, Collection<Item>>>(Triple(totalPrice, countTotal, items.values))
 
     override fun get(ean13: String) = items[ean13]
 
@@ -36,7 +40,10 @@ class MemoryShoppingCart : ShoppingCart {
             PUP -> if (!contains(product.ean13)) countTotal++
         }
         totalPrice += item.price
-        return item.apply { items[product.ean13] = this }
+        return item.apply {
+            items[product.ean13] = this
+            subjectRelay.accept(Triple(totalPrice, countTotal, items.values))
+        }
     }
 
     override fun remove(ean13: String): Item? {
@@ -54,7 +61,11 @@ class MemoryShoppingCart : ShoppingCart {
                 if (item.product.type == PU) countTotal--
                 it.copy(quantity = newQuantity, price = newPrice).apply { items[ean13] = this }
             }
-        }
+        }.apply { subjectRelay.accept(Triple(totalPrice, countTotal, items.values)) }
+    }
+
+    override fun observe(): Observable<Triple<Double, Int, Collection<Item>>> {
+        return subjectRelay
     }
 
     override fun iterator(): Iterator<Item> = items.values.iterator()

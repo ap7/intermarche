@@ -14,12 +14,31 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize">
 
-        <android.support.v7.widget.SearchView
-            android:id="@+id/search_toolbar_searchview"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            compat:iconifiedByDefault="false"
-            compat:queryHint="@string/search_query_hint"/>
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <android.support.v7.widget.SearchView
+                android:id="@+id/search_toolbar_searchview"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                compat:iconifiedByDefault="false"
+                android:layout_gravity="center"
+                compat:queryHint="@string/search_query_hint"/>
+
+            <TextView
+                android:id="@+id/search_toolbar_shopping_cart"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:padding="8dp"
+                android:layout_gravity="center"
+                android:textSize="16sp"
+                tools:text="167,99 €"/>
+        </LinearLayout>
 
     </android.support.v7.widget.Toolbar>
 

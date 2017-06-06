@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data
 
 import com.intermarche.moninter.data.ShoppingCart.Item
+import io.reactivex.Observable
 
 interface ShoppingCart : Iterable<Item> {
     val totalPrice: Double
@@ -15,9 +16,10 @@ interface ShoppingCart : Iterable<Item> {
 
     fun contains(ean13: String): Boolean
 
+    fun observe(): Observable<Triple<Double, Int, Collection<Item>>>
+
     data class Item(val product: Product,
                     val quantity: Int,
                     val price: Double)
-
 }
 

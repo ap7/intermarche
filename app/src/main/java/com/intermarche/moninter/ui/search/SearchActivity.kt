@@ -9,7 +9,7 @@ import android.support.v7.widget.RecyclerView
 import android.support.v7.widget.SearchView
 import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.support.v7.widget.Toolbar
-import android.view.Menu
+import android.widget.TextView
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
@@ -57,6 +57,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
     private val disposables = CompositeDisposable()
 
     private val searchView by bindView<SearchView>(R.id.search_toolbar_searchview)
+    private val shoppingCartView by bindView<TextView>(R.id.search_toolbar_shopping_cart)
     private val recyclerView by bindView<RecyclerView>(R.id.search_recyclerview)
     private val adapter by lazy(NONE) { SearchAdapter(this).apply { shoppingCartItemClickListener = this@SearchActivity } }
 
@@ -121,6 +122,10 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe { results -> adapter.setData(results) }
+
+        disposables += viewModel.observeShoppingCart().subscribe { (price, _) ->
+            shoppingCartView.text = price
+        }
     }
 
     override fun onPause() {
@@ -131,9 +136,5 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
         }
     }
 
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.search_menu, menu)
-        return true
-    }
 }
 

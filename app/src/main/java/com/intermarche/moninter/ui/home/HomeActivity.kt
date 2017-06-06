@@ -3,12 +3,17 @@ package com.intermarche.moninter.ui.home
 import android.content.Context
 import android.os.Bundle
 import android.support.v7.widget.Toolbar
-import android.view.Menu
-import android.view.MenuItem
+import android.widget.TextView
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.ConcurrentShoppingCart
 import com.intermarche.moninter.ui.search.SearchActivity
+import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.plusAssign
+import io.reactivex.disposables.CompositeDisposable
+import java.util.Locale
+import kotlin.LazyThreadSafetyMode.NONE
 
 class HomeActivity : BaseActivity(R.layout.home_activity) {
 
@@ -19,6 +24,10 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
         }
     }
 
+    private val shoppingCartView by bindView<TextView>(R.id.home_toolbar_shopping_cart)
+    private val viewModel by lazy(NONE) { HomeViewModel(ConcurrentShoppingCart, Locale.getDefault()) }
+    private val disposables = CompositeDisposable()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setSupportActionBar((findViewById(R.id.home_toolbar) as Toolbar))
@@ -27,22 +36,19 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
         }
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.home_menu, menu)
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return when (item.itemId) {
-            R.id.home_menu_action_search -> {
-                SearchActivity.start(this, pos, disableAnimation = true)
-                true
-            }
-            R.id.home_menu_action_shopping_cart -> {
-                true
-            }
-            else -> super.onOptionsItemSelected(item)
+    override fun onResume() {
+        super.onResume()
+        findViewById(R.id.home_toolbar_searchview).setOnClickListener {
+            SearchActivity.start(this, pos, disableAnimation = true)
+        }
+        disposables += viewModel.observeShoppingCart().subscribe { (price, _) ->
+            shoppingCartView.text = price
+            supportInvalidateOptionsMenu()
         }
     }
 
+    override fun onPause() {
+        super.onPause()
+        disposables.dispose()
+    }
 }

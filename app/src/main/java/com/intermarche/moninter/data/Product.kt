@@ -37,7 +37,10 @@ data class Product(val ean13: String,
 
 
     enum class ProductType {
-        PU, PUP
+        /**Product sold by piece*/
+        PU,
+        /**Product sold by weight*/
+        PUP
     }
 
     data class MeasureUnit(val label: String,

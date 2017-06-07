@@ -5,4 +5,7 @@
     <string name="search_query_hint">Rechercher un article</string>
     <string name="search_snackbar_no_network">Oups! Il semblerait que vous soyez coupé du monde :/</string>
     <string name="searc_snackbar_cta">OK</string>
+    <string name="search_error_service_unavailable">Le serveur ne répond pas</string>
+    <string name="search_error_business">Une erreur métier s\'est produite</string>
+    <string name="search_error_unexpected">Une erreur innatendue s\'est produite</string>
 </resources>

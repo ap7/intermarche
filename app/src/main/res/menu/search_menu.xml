@@ -1,9 +1,0 @@
-<menu xmlns:android="http://schemas.android.com/apk/res/android"
-      xmlns:compat="http://schemas.android.com/apk/res-auto">
-
-    <item
-        android:id="@+id/search_menu_action_shopping_cart"
-        android:title="@string/menu_action_sopping_cart"
-        compat:actionLayout="@layout/shopping_cart_menu"
-        compat:showAsAction="ifRoom"/>
-</menu>

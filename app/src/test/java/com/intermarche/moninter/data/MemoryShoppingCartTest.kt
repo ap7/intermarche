@@ -5,6 +5,8 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.data.Product.MeasureUnit
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.Product.ProductType.PUP
+import com.intermarche.moninter.data.ShoppingCart.Item
+import io.reactivex.observers.TestObserver
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -192,5 +194,48 @@ class MemoryShoppingCartTest {
         (1..10).forEach { shoppingCart.add(pupProduct) }
         shoppingCart.remove(pupProduct.ean13)
         Truth.assertThat(shoppingCart.totalPrice).isEqualTo(16.76)
+    }
+
+
+    @Test
+    fun should_observe_emit_first_initial_value() {
+        val observer = TestObserver<Triple<Double, Int, Collection<Item>>>()
+        shoppingCart.observe().subscribe(observer)
+        observer.assertValue { (price, count, items) ->
+            price == shoppingCart.totalPrice
+                    && count == shoppingCart.countTotal
+                    && items.toList() == shoppingCart.toList()
+        }
+        observer.assertNotComplete()
+    }
+
+    @Test
+    fun should_observe_shopping_cart_update_when_add_product() {
+        val observer = TestObserver<Triple<Double, Int, Collection<Item>>>()
+        shoppingCart.observe().subscribe(observer)
+        shoppingCart.add(puProduct)
+        observer.assertValueCount(2)
+        observer.assertValueAt(1) { (price, count, items) ->
+            price == shoppingCart.totalPrice
+                    && count == shoppingCart.countTotal
+                    && items.toList() == shoppingCart.toList()
+        }
+        observer.assertNotComplete( )
+    }
+
+    @Test
+    fun should_observe_shopping_cart_update_when_remove_product() {
+        val observer = TestObserver<Triple<Double, Int, Collection<Item>>>()
+        shoppingCart.add(puProduct)
+        shoppingCart.add(puProduct)
+        shoppingCart.observe().subscribe(observer)
+        shoppingCart.remove(puProduct.ean13)
+        observer.assertValueCount(2)
+        observer.assertValueAt(1) { (price, count, items) ->
+            price == shoppingCart.totalPrice
+                    && count == shoppingCart.countTotal
+                    && items.toList() == shoppingCart.toList()
+        }
+        observer.assertNotComplete( )
     }
 }

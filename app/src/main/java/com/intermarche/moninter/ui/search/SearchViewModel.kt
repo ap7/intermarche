@@ -10,21 +10,21 @@ import com.intermarche.moninter.data.ProductRepository.Query
 import com.intermarche.moninter.data.ShoppingCart
 import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.network.NetworkInfoService
+import com.intermarche.moninter.utils.PriceFormatter
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.schedulers.Schedulers
-import java.text.NumberFormat
 import java.util.Currency
 import java.util.Locale
 
 class SearchViewModel(private val networkInfoService: NetworkInfoService,
                       private val productRepository: ProductRepository,
                       private val shoppingCart: ShoppingCart,
-                      locale: Locale) {
+                      private val locale: Locale) {
 
-    private val priceFormatter = NumberFormat.getCurrencyInstance(locale).apply { currency = Currency.getInstance("EUR") }
+    private val currency = Currency.getInstance("EUR")
     private val queryRelay = PublishRelay.create<Query>()
 
     fun observeNetworkInfo(): Single<NetworkInfo> {
@@ -45,8 +45,8 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
                                 ProductCellLayout.Model(product,
                                                         description,
                                                         product.conditioning,
-                                                        priceFormatter.format(product.price),
-                                                        "${priceFormatter.format(product.measureUnit.price)}/${product.measureUnit.label}",
+                                                        PriceFormatter.format(locale, currency, product.price),
+                                                        "${PriceFormatter.format(locale, currency, product.measureUnit.price)}/${product.measureUnit.label}",
                                                         product.imageUrl,
                                                         quantity)
                             }
@@ -64,6 +64,10 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
 
     fun removeFromShoppingCart(ean13: String): ShoppingCart.Item? {
         return shoppingCart.remove(ean13)
+    }
+
+    fun observeShoppingCart(): Observable<Pair<String, Int>> {
+        return shoppingCart.observe().map { (price, count, _) -> Pair(PriceFormatter.format(locale, currency, price), count) }
     }
 
 }

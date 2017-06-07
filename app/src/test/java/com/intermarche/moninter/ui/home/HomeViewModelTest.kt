@@ -1,0 +1,77 @@
+package com.intermarche.moninter.ui.home
+
+import com.intermarche.moninter.data.MemoryShoppingCart
+import com.intermarche.moninter.data.Product
+import com.intermarche.moninter.data.Product.MeasureUnit
+import com.intermarche.moninter.data.Product.ProductType.PU
+import com.intermarche.moninter.data.ShoppingCart
+import com.intermarche.moninter.utils.PriceFormatter
+import io.reactivex.observers.TestObserver
+import org.junit.Before
+import org.junit.Test
+import java.util.Currency
+import java.util.Locale
+
+class HomeViewModelTest {
+
+    private lateinit var shoppingCart: ShoppingCart
+    private lateinit var viewModel: HomeViewModel
+    private val locale = Locale.FRANCE
+
+    private val product = Product(ean13 = "3571492480009",
+                                  volume = 130,
+                                  brand = "labeyrie",
+                                  label = "Saumon fumé BIO",
+                                  conditioning = "La barquette de 4 tranches ",
+                                  price = 7.43,
+                                  minQuantity = 1,
+                                  maxQuantity = 99,
+                                  stock = 500,
+                                  quantityInterval = 1,
+                                  measureUnit = MeasureUnit(label = "€/Kilo",
+                                                            ratio = 1000,
+                                                            price = 57.15),
+                                  type = PU,
+                                  imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
+
+    @Before
+    fun before() {
+        shoppingCart = MemoryShoppingCart()
+        viewModel = HomeViewModel(shoppingCart, locale)
+    }
+
+    @Test
+    fun should_observe_shopping_cart_change_when_add_product() {
+        val observer = TestObserver<Pair<String, Int>>()
+        viewModel.observeShoppingCart().subscribe(observer)
+        shoppingCart.add(product)
+        shoppingCart.add(product)
+        observer.assertValueCount(3)
+        observer.assertValueAt(1) { (formattedPrice, count) ->
+            formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), product.price)
+                    && count == 1
+        }
+        observer.assertValueAt(2) { (formattedPrice, count) ->
+            formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), 2 * product.price)
+                    && count == 2
+        }
+    }
+
+
+    @Test
+    fun should_observe_shopping_cart_change_when_remove_product() {
+        val observer = TestObserver<Pair<String, Int>>()
+        viewModel.observeShoppingCart().subscribe(observer)
+        shoppingCart.add(product)
+        shoppingCart.remove(product.ean13)
+        observer.assertValueCount(3)
+        observer.assertValueAt(1) { (formattedPrice, count) ->
+            formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), product.price)
+                    && count == 1
+        }
+        observer.assertValueAt(2) { (formattedPrice, count) ->
+            formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), 0.0)
+                    && count == 0
+        }
+    }
+}

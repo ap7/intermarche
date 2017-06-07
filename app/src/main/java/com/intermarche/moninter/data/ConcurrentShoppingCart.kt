@@ -1,12 +1,12 @@
 package com.intermarche.moninter.data
 
 import com.intermarche.moninter.data.ShoppingCart.Item
+import io.reactivex.Observable
 import java.util.concurrent.locks.ReentrantReadWriteLock
 import kotlin.concurrent.read
 import kotlin.concurrent.write
 
 object ConcurrentShoppingCart : ShoppingCart {
-
 
     private val lock = ReentrantReadWriteLock()
     private val shoppingCart = MemoryShoppingCart()
@@ -35,6 +35,10 @@ object ConcurrentShoppingCart : ShoppingCart {
 
     override fun contains(ean13: String): Boolean {
         return lock.read { shoppingCart.contains(ean13) }
+    }
+
+    override fun observe(): Observable<Triple<Double, Int, Collection<Item>>> {
+        return shoppingCart.observe()
     }
 
     override fun iterator(): Iterator<Item> {

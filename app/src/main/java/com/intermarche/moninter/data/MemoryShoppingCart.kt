@@ -5,6 +5,7 @@ import com.intermarche.moninter.data.Product.ProductType.PUP
 import com.intermarche.moninter.data.ShoppingCart.Item
 import com.jakewharton.rxrelay2.BehaviorRelay
 import io.reactivex.Observable
+import java.util.Collections
 
 class MemoryShoppingCart : ShoppingCart {
 
@@ -19,7 +20,9 @@ class MemoryShoppingCart : ShoppingCart {
     override var countTotal: Int = 0
         private set
 
-    private val subjectRelay = BehaviorRelay.createDefault<Triple<Double, Int, Collection<Item>>>(Triple(totalPrice, countTotal, items.values))
+    private val subjectRelay = BehaviorRelay.createDefault<Triple<Double, Int, Collection<Item>>>(
+            Triple(totalPrice, countTotal, Collections.unmodifiableCollection(items.values))
+    )
 
     override fun get(ean13: String) = items[ean13]
 

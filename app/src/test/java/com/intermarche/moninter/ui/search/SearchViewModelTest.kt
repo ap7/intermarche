@@ -1,15 +1,18 @@
 package com.intermarche.moninter.ui.search
 
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.data.MemoryShoppingCart
 import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.Product.MeasureUnit
 import com.intermarche.moninter.data.Product.ProductType
+import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.ProductRepository
 import com.intermarche.moninter.data.ProductRepository.Query
 import com.intermarche.moninter.data.ShoppingCart
 import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.network.NetworkInfoService
 import com.intermarche.moninter.network.product.ProductJson
+import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import io.reactivex.schedulers.Schedulers
@@ -24,6 +27,7 @@ import org.mockito.MockitoAnnotations
 import org.mockito.junit.MockitoJUnit
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.util.Currency
 import java.util.Locale
 
 
@@ -35,14 +39,31 @@ class SearchViewModelTest {
 
     @Mock lateinit var networkInfoService: NetworkInfoService
     @Mock lateinit var productRepository: ProductRepository
-    @Mock lateinit var shoppingCart: ShoppingCart
 
+
+    private val product = Product(ean13 = "3571492480009",
+                                  volume = 130,
+                                  brand = "labeyrie",
+                                  label = "Saumon fumé BIO",
+                                  conditioning = "La barquette de 4 tranches ",
+                                  price = 7.43,
+                                  minQuantity = 1,
+                                  maxQuantity = 99,
+                                  stock = 500,
+                                  quantityInterval = 1,
+                                  measureUnit = MeasureUnit(label = "€/Kilo",
+                                                            ratio = 1000,
+                                                            price = 57.15),
+                                  type = PU,
+                                  imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
     private lateinit var searchViewModel: SearchViewModel
-
+    private lateinit var shoppingCart: ShoppingCart
+    private val locale = Locale.FRANCE
     @Before
     fun before() {
         MockitoAnnotations.initMocks(SearchViewModelTest::class.java)
-        searchViewModel = SearchViewModel(networkInfoService, productRepository, shoppingCart, Locale.FRANCE)
+        shoppingCart = MemoryShoppingCart()
+        searchViewModel = SearchViewModel(networkInfoService, productRepository, shoppingCart, locale)
     }
 
     fun after() {
@@ -106,6 +127,41 @@ class SearchViewModelTest {
             }
         }
         observer.assertNotComplete()
+    }
+
+    @Test
+    fun should_observe_shopping_cart_change_when_add_product() {
+        val observer = TestObserver<Pair<String, Int>>()
+        searchViewModel.observeShoppingCart().subscribe(observer)
+        shoppingCart.add(product)
+        shoppingCart.add(product)
+        observer.assertValueCount(3)
+        observer.assertValueAt(1) { (formattedPrice, count) ->
+            formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), product.price)
+                    && count == 1
+        }
+        observer.assertValueAt(2) { (formattedPrice, count) ->
+            formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), 2 * product.price)
+                    && count == 2
+        }
+    }
+
+
+    @Test
+    fun should_observe_shopping_cart_change_when_remove_product() {
+        val observer = TestObserver<Pair<String, Int>>()
+        searchViewModel.observeShoppingCart().subscribe(observer)
+        shoppingCart.add(product)
+        shoppingCart.remove(product.ean13)
+        observer.assertValueCount(3)
+        observer.assertValueAt(1) { (formattedPrice, count) ->
+            formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), product.price)
+                    && count == 1
+        }
+        observer.assertValueAt(2) { (formattedPrice, count) ->
+            formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), 0.0)
+                    && count == 0
+        }
     }
 
     @Test

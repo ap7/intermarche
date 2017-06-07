@@ -7,7 +7,6 @@ import okhttp3.logging.HttpLoggingInterceptor
 import okhttp3.logging.HttpLoggingInterceptor.Level.BODY
 import okhttp3.logging.HttpLoggingInterceptor.Level.NONE
 import retrofit2.Retrofit
-import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit.SECONDS
 
@@ -36,12 +35,11 @@ class HttpApiFactory(baseUrl: String) {
         fun clear() = serviceCache.clear()
     }
 
-
     private val retrofit: Retrofit = Retrofit.Builder()
             .client(HttpClient.client)
             .baseUrl(baseUrl)
             .addConverterFactory(GsonConverterFactory.create())
-            .addCallAdapterFactory(RxJava2CallAdapterFactory.create())
+            .addCallAdapterFactory(RxJava2ErrorHandlingCallAdapterFactory.create())
             .build()
 
     fun <T> createHttpAPi(service: Class<T>): T {
@@ -49,7 +47,6 @@ class HttpApiFactory(baseUrl: String) {
     }
 
     fun clearCache() = HttpApiCache.clear()
-
 
     inline fun <reified T> createHttpAPi(): T {
         return createHttpAPi(T::class.java)

@@ -2,18 +2,18 @@ package com.intermarche.moninter.network
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.utils.MockServer
+import io.reactivex.Single
+import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
-import retrofit2.Call
 import retrofit2.http.GET
-import java.net.SocketTimeoutException
 
 class HttpApiFactoryTest {
 
     interface TestService {
-        @GET("query") fun query(): Call<String>
+        @GET("query") fun query(): Single<String>
     }
 
     private lateinit var mockServer: MockServer
@@ -44,12 +44,53 @@ class HttpApiFactoryTest {
         Truth.assertThat(testService1).isSameAs(testService2)
     }
 
-    @Test(expected = SocketTimeoutException::class)
+    @Test
     fun should_timeout_after_5_seconds() {
         mockServer.setDispatcher {
             Thread.sleep(6000)
             MockResponse().setResponseCode(200).setBody("success")
         }
-        httpApiFactory.createHttpAPi<TestService>().query().execute()
+        val observer = TestObserver<String>()
+        httpApiFactory.createHttpAPi<TestService>().query().subscribe(observer)
+
+        observer.assertError(NetworkUnavailableException::class.java)
     }
+
+    @Test
+    fun should_throw_business_exception_when_http_eror_500() {
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(500).setBody("""
+                {
+                  "reponse": {
+                    "status" : "error",
+                    "errorMessage" : "error.message.somerror"
+                  },
+                  "resultats" : []
+                }
+            """)
+        }
+        val observer = TestObserver<String>()
+        httpApiFactory.createHttpAPi<TestService>().query().subscribe(observer)
+        observer.assertError(BusinessException::class.java)
+        observer.assertError { error -> error.message == "error.message.somerror" }
+    }
+
+    @Test
+    fun should_throw_service_unavailable_exception_when_http_error_other_than_500() {
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(400).setBody("""
+                {
+                  "reponse": {
+                    "status" : "error",
+                    "errorMessage" : "error.message.somerror"
+                  },
+                  "resultats" : []
+                }
+            """)
+        }
+        val observer = TestObserver<String>()
+        httpApiFactory.createHttpAPi<TestService>().query().subscribe(observer)
+        observer.assertError(ServiceUnavailableException::class.java)
+    }
+    
 }

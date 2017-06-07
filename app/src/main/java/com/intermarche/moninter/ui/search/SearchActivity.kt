@@ -17,7 +17,10 @@ import com.intermarche.moninter.data.ConcurrentShoppingCart
 import com.intermarche.moninter.data.NetworkProductRepository
 import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.network.AndroidNetworkInfoService
+import com.intermarche.moninter.network.BusinessException
 import com.intermarche.moninter.network.HttpApiFactory
+import com.intermarche.moninter.network.NetworkUnavailableException
+import com.intermarche.moninter.network.ServiceUnavailableException
 import com.intermarche.moninter.ui.search.ProductCellLayout.ShoppingCartClickListener
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
@@ -62,8 +65,8 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
     private val adapter by lazy(NONE) { SearchAdapter(this).apply { shoppingCartItemClickListener = this@SearchActivity } }
 
 
-    fun displayNoNetworkSnackbar() {
-        Snackbar.make(findViewById(R.id.search_rootview), R.string.search_snackbar_no_network, Snackbar.LENGTH_INDEFINITE).apply {
+    fun displaySnackbar(message: CharSequence) {
+        Snackbar.make(findViewById(R.id.search_rootview), message, Snackbar.LENGTH_INDEFINITE).apply {
             setAction(R.string.searc_snackbar_cta) { dismiss() }
             setActionTextColor(getColorCompat(R.color.white))
         }.show()
@@ -116,12 +119,22 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
         super.onResume()
         disposables += viewModel.observeNetworkInfo()
                 .filter { !it.isConnected }
-                .subscribe { displayNoNetworkSnackbar() }
+                .subscribe { displaySnackbar(getString(R.string.search_snackbar_no_network)) }
 
         disposables += viewModel.observeSearchResults()
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe { results -> adapter.setData(results) }
+                .subscribe(
+                        { results -> adapter.setData(results) },
+                        { error ->
+                            val message = when (error) {
+                                is NetworkUnavailableException, is ServiceUnavailableException -> getString(R.string.search_error_service_unavailable)
+                                is BusinessException -> getString(R.string.search_error_business)
+                                else -> getString(R.string.search_error_unexpected)
+                            }
+                            displaySnackbar(message)
+                        }
+                )
 
         disposables += viewModel.observeShoppingCart().subscribe { (price, count) ->
             shoppingCartView.text = "$price ($count)"

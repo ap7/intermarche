@@ -123,14 +123,14 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe { results -> adapter.setData(results) }
 
-        disposables += viewModel.observeShoppingCart().subscribe { (price, _) ->
-            shoppingCartView.text = price
+        disposables += viewModel.observeShoppingCart().subscribe { (price, count) ->
+            shoppingCartView.text = "$price ($count)"
         }
     }
 
     override fun onPause() {
         super.onPause()
-        disposables.dispose()
+        disposables.clear()
         if (intent.getBooleanExtra(EXTRA_DISABLE_ANIMATION, false)) {
             overridePendingTransition(0, 0)
         }

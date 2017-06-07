@@ -41,14 +41,13 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
         findViewById(R.id.home_toolbar_searchview).setOnClickListener {
             SearchActivity.start(this, pos, disableAnimation = true)
         }
-        disposables += viewModel.observeShoppingCart().subscribe { (price, _) ->
-            shoppingCartView.text = price
-            supportInvalidateOptionsMenu()
+        disposables += viewModel.observeShoppingCart().subscribe { (price, count) ->
+            shoppingCartView.text = "$price ($count)"
         }
     }
 
     override fun onPause() {
         super.onPause()
-        disposables.dispose()
+        disposables.clear()
     }
 }

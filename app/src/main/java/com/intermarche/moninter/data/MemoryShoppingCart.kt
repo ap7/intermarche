@@ -68,7 +68,7 @@ class MemoryShoppingCart : ShoppingCart {
     }
 
     override fun observe(): Observable<Triple<Double, Int, Collection<Item>>> {
-        return subjectRelay
+        return subjectRelay.publish().autoConnect()
     }
 
     override fun iterator(): Iterator<Item> = items.values.iterator()

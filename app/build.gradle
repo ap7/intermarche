@@ -2,18 +2,61 @@ apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 apply plugin: 'io.fabric'
 
+ext.versionMajor = 0
+ext.versionMinor = 2
+ext.versionPatch = 0
+ext.versionClassifier = ""
+ext.appName = "Mon Inter"
+ext.versionCode = 2
+
 android {
     compileSdkVersion 25
     buildToolsVersion "25.0.3"
+
     defaultConfig {
         applicationId "com.intermarche.moninter"
         minSdkVersion 21
         targetSdkVersion 25
-        versionCode 2
-        versionName "0.2"
+        versionCode versionCode
+        versionName generateVersionName()
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
-
         vectorDrawables.useSupportLibrary = true
+        buildConfigField "String", "PRODUCT_API_BASE_URL", "\"http://stub-recherche-produits.int.poc.itm-red.digitas.fr/\""
+        ext.betaDistributionGroupAliases = "RED"
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+            versionClassifier = "debug"
+            versionNameSuffix = "-debug"
+            resValue 'string', 'app_name', "debug-" + generateVersionName()
+            minifyEnabled false
+            ext.enableCrashlytics = false
+            signingConfig signingConfigs.debug
+        }
+
+        delivery {
+            initWith(buildTypes.debug)
+            applicationIdSuffix = ".delivery"
+            versionClassifier = "delivery"
+            versionNameSuffix = "-delivery"
+            resValue 'string', 'app_name', appName + "-" + generateVersion()
+            minifyEnabled true
+        }
+
+        latest {
+            initWith(buildTypes.debug)
+            applicationIdSuffix = ".latest"
+            versionClassifier = "latest"
+            versionNameSuffix = "-latest"
+            resValue 'string', 'app_name', "Latest-" + generateVersionName()
+            ext.enableCrashlytics = true
+        }
+
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
     }
     signingConfigs {
         debug {
@@ -21,22 +64,10 @@ android {
             storePassword "red123"
             keyAlias "red-android-debug"
             keyPassword "red123"
+            ext.versionClassifier = "latest"
         }
     }
 
-    buildTypes {
-        debug {
-            buildConfigField "String", "PRODUCT_API_BASE_URL", "\"http://stub-recherche-produits.int.poc.itm-red.digitas.fr/\""
-            applicationIdSuffix ".debug"
-            minifyEnabled false
-            signingConfig signingConfigs.debug
-            ext.betaDistributionGroupAliases = "RED"
-        }
-        release {
-            minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-        }
-    }
     lintOptions {
         abortOnError false
     }
@@ -85,5 +116,15 @@ if (shouldApplyReleaseConfig) {
     apply from: "$rootDir/signingConfigRelease.gradle"
 }
 
+private String generateVersionName() {
+    def date = new Date()
+    def formattedDate = date.format('MMddHHmm')
+    String versionName = generateVersion() + "-" + formattedDate
+    return versionName;
+}
 
+private String generateVersion() {
+    String version = "${ext.versionMajor}.${ext.versionMinor}.${ext.versionPatch}"
+    return version;
+}
 

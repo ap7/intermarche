@@ -130,7 +130,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
 
     override fun onPause() {
         super.onPause()
-        disposables.dispose()
+        disposables.clear()
         if (intent.getBooleanExtra(EXTRA_DISABLE_ANIMATION, false)) {
             overridePendingTransition(0, 0)
         }

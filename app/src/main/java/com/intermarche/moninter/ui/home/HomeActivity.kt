@@ -48,6 +48,6 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
 
     override fun onPause() {
         super.onPause()
-        disposables.dispose()
+        disposables.clear()
     }
 }

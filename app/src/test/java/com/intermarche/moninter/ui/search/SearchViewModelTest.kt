@@ -11,6 +11,7 @@ import com.intermarche.moninter.data.ProductRepository.Query
 import com.intermarche.moninter.data.ShoppingCart
 import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.network.NetworkInfoService
+import com.intermarche.moninter.network.NetworkUnavailableException
 import com.intermarche.moninter.network.product.ProductJson
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Single
@@ -130,6 +131,52 @@ class SearchViewModelTest {
     }
 
     @Test
+    fun should_observe_error_when_error_in_search() {
+        given(productRepository.searchProduct(Query(0, "Any Query"))).will {
+            Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
+        }
+
+        val resultObserver = TestObserver<List<ProductCellLayout.Model>>()
+        searchViewModel.observeSearchResults(Schedulers.trampoline()).subscribe(resultObserver)
+
+        val errorObserver = TestObserver<Throwable>()
+        searchViewModel.observeErrors().subscribe(errorObserver)
+        searchViewModel.setSearchQuery(0, "Any Query")
+
+        errorObserver.assertValue { throwable -> throwable is NetworkUnavailableException }
+        errorObserver.assertNotComplete()
+
+        resultObserver.assertNoErrors()
+        resultObserver.assertNotComplete()
+
+    }
+
+
+    @Test
+    fun should_retry_search() {
+        given(productRepository.searchProduct(Query(0, "Any Query"))).will {
+            Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
+        }
+
+        val resultObserver = TestObserver<List<ProductCellLayout.Model>>()
+        searchViewModel.observeSearchResults(Schedulers.trampoline()).subscribe(resultObserver)
+
+        val errorObserver = TestObserver<Throwable>()
+        searchViewModel.observeErrors().subscribe(errorObserver)
+        searchViewModel.setSearchQuery(0, "Any Query")
+
+        searchViewModel.retrySearch()
+
+        errorObserver.assertValueCount(2)
+        errorObserver.assertValueAt(0) { throwable -> throwable is NetworkUnavailableException }
+        errorObserver.assertValueAt(1) { throwable -> throwable is NetworkUnavailableException }
+        errorObserver.assertNotComplete()
+
+        resultObserver.assertNoErrors()
+        resultObserver.assertNotComplete()
+    }
+
+    @Test
     fun should_observe_shopping_cart_change_when_add_product() {
         val observer = TestObserver<Pair<String, Int>>()
         searchViewModel.observeShoppingCart().subscribe(observer)
@@ -175,7 +222,6 @@ class SearchViewModelTest {
     }
 
     private fun testNetworkInfoService(isConnected: Boolean) {
-
         given(networkInfoService.getNetworkInfo()).willReturn(NetworkInfo(isConnected))
 
         val testObserver = TestObserver<NetworkInfo>()
@@ -184,4 +230,6 @@ class SearchViewModelTest {
         testObserver.assertValue(NetworkInfo(isConnected))
         testObserver.assertComplete()
     }
+
+
 }

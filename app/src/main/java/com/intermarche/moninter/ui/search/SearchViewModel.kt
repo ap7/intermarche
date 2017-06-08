@@ -15,6 +15,7 @@ import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.Single
+import io.reactivex.functions.BiFunction
 import io.reactivex.schedulers.Schedulers
 import java.util.Currency
 import java.util.Locale
@@ -26,6 +27,8 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
 
     private val currency = Currency.getInstance("EUR")
     private val queryRelay = PublishRelay.create<Query>()
+    private val errorsRelay = PublishRelay.create<Throwable>()
+    private val retryRelay = PublishRelay.create<Int>()
 
     fun observeNetworkInfo(): Single<NetworkInfo> {
         return Single.create<NetworkInfo> { emitter -> emitter.onSuccess(networkInfoService.getNetworkInfo()) }
@@ -33,7 +36,15 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
 
     fun observeSearchResults(scheduler: Scheduler = Schedulers.io()): Observable<List<ProductCellLayout.Model>> {
         return queryRelay
-                .switchMap { query -> productRepository.searchProduct(query).subscribeOn(scheduler).toObservable() }
+                .switchMap { query ->
+                    productRepository.searchProduct(query).toObservable()
+                            .subscribeOn(scheduler)
+                            .doOnError { errorsRelay.accept(it) }
+                            .retryWhen { errors ->
+                                errors.zipWith(retryRelay, BiFunction<Throwable, Int, Throwable> { error, _ -> error })
+                            }
+
+                }
                 .flatMap { products ->
                     Observable.fromIterable(products)
                             .map { product ->
@@ -54,6 +65,10 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
                 }
     }
 
+    fun retrySearch() {
+        retryRelay.accept(1)
+    }
+
     fun setSearchQuery(pos: Int, query: CharSequence) {
         queryRelay.accept(Query(pos, query.toString()))
     }
@@ -68,6 +83,10 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
 
     fun observeShoppingCart(): Observable<Pair<String, Int>> {
         return shoppingCart.observe().map { (price, count, _) -> Pair(PriceFormatter.format(locale, currency, price), count) }
+    }
+
+    fun observeErrors(): Observable<Throwable> {
+        return errorsRelay
     }
 
 }

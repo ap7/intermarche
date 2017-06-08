@@ -8,4 +8,5 @@
     <string name="search_error_service_unavailable">Le serveur ne répond pas</string>
     <string name="search_error_business">Une erreur métier s\'est produite</string>
     <string name="search_error_unexpected">Une erreur innatendue s\'est produite</string>
+    <string name="search_zero_results">Aucun Résultat</string>
 </resources>

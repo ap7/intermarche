@@ -220,7 +220,7 @@ class MemoryShoppingCartTest {
                     && count == shoppingCart.countTotal
                     && items.toList() == shoppingCart.toList()
         }
-        observer.assertNotComplete( )
+        observer.assertNotComplete()
     }
 
     @Test
@@ -236,6 +236,26 @@ class MemoryShoppingCartTest {
                     && count == shoppingCart.countTotal
                     && items.toList() == shoppingCart.toList()
         }
-        observer.assertNotComplete( )
+        observer.assertNotComplete()
+    }
+
+    @Test
+    fun should_price_be_zero_when_add_and_remove_multiple_products() {
+        val p1 = puProduct.copy(ean13 = "0")
+        val p2 = puProduct.copy(ean13 = "1")
+        val p3 = pupProduct.copy(ean13 = "2")
+        (1..3).forEach {
+            shoppingCart.add(p1)
+            shoppingCart.add(p2)
+            shoppingCart.add(p3)
+        }
+
+        (1..3).forEach {
+            shoppingCart.remove(p1.ean13)
+            shoppingCart.remove(p2.ean13)
+            shoppingCart.remove(p3.ean13)
+        }
+
+        Truth.assertThat(shoppingCart.totalPrice).isZero()
     }
 }

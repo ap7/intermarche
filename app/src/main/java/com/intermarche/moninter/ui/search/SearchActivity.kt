@@ -5,7 +5,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v7.widget.LinearLayoutManager
-import android.support.v7.widget.RecyclerView
 import android.support.v7.widget.SearchView
 import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.support.v7.widget.Toolbar
@@ -22,6 +21,7 @@ import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.network.NetworkUnavailableException
 import com.intermarche.moninter.network.ServiceUnavailableException
 import com.intermarche.moninter.ui.search.ProductCellLayout.ShoppingCartClickListener
+import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inputMethodManager
@@ -61,16 +61,11 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
 
     private val searchView by bindView<SearchView>(R.id.search_toolbar_searchview)
     private val shoppingCartView by bindView<TextView>(R.id.search_toolbar_shopping_cart)
-    private val recyclerView by bindView<RecyclerView>(R.id.search_recyclerview)
+    private val emptyView by bindView<TextView>(R.id.search_emptyview)
+    private val recyclerView by bindView<EmptyRecyclerView>(R.id.search_recyclerview)
     private val adapter by lazy(NONE) { SearchAdapter(this).apply { shoppingCartItemClickListener = this@SearchActivity } }
 
 
-    fun displaySnackbar(messageResId: Int, actionResId: Int, action: (Snackbar) -> Unit) {
-        Snackbar.make(findViewById(R.id.search_rootview), messageResId, Snackbar.LENGTH_INDEFINITE).apply {
-            setAction(actionResId) { action(this) }
-            setActionTextColor(getColorCompat(R.color.white))
-        }.show()
-    }
 
     override fun onAddToShoppingCartClick(view: ProductCellLayout, product: Product) {
         val item = viewModel.addToShoppingCart(product)
@@ -128,7 +123,12 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
         disposables += viewModel.observeSearchResults()
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe { results -> adapter.setData(results) }
+                .subscribe { results ->
+                    adapter.setData(results)
+                    if (results.isEmpty()) {
+                        recyclerView.emptyView = emptyView.apply { setText(R.string.search_zero_results) }
+                    }
+                }
 
         disposables += viewModel.observeErrors().subscribe { error ->
             val message = when (error) {
@@ -153,6 +153,13 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
         if (intent.getBooleanExtra(EXTRA_DISABLE_ANIMATION, false)) {
             overridePendingTransition(0, 0)
         }
+    }
+
+    fun displaySnackbar(messageResId: Int, actionResId: Int, action: (Snackbar) -> Unit) {
+        Snackbar.make(findViewById(R.id.search_rootview), messageResId, Snackbar.LENGTH_INDEFINITE).apply {
+            setAction(actionResId) { action(this) }
+            setActionTextColor(getColorCompat(R.color.white))
+        }.show()
     }
 
 }

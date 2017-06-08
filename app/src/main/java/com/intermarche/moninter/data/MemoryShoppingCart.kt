@@ -12,7 +12,9 @@ class MemoryShoppingCart : ShoppingCart {
     private val items = hashMapOf<String, Item>()
 
     override var totalPrice: Double = 0.0
-        private set
+        private set(value) {
+            field = Math.round(value * 100.0) / 100.0
+        }
 
     override val countUnique: Int
         get() = items.size

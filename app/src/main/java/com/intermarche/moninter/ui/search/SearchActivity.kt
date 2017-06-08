@@ -65,7 +65,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
     private val recyclerView by bindView<EmptyRecyclerView>(R.id.search_recyclerview)
     private val adapter by lazy(NONE) { SearchAdapter(this).apply { shoppingCartItemClickListener = this@SearchActivity } }
 
-
+    private val snackbars = arrayListOf<Snackbar>()
 
     override fun onAddToShoppingCartClick(view: ProductCellLayout, product: Product) {
         val item = viewModel.addToShoppingCart(product)
@@ -124,6 +124,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe { results ->
+                    snackbars.forEach { it.dismiss() }
                     adapter.setData(results)
                     if (results.isEmpty()) {
                         recyclerView.emptyView = emptyView.apply { setText(R.string.search_zero_results) }
@@ -156,10 +157,10 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
     }
 
     fun displaySnackbar(messageResId: Int, actionResId: Int, action: (Snackbar) -> Unit) {
-        Snackbar.make(findViewById(R.id.search_rootview), messageResId, Snackbar.LENGTH_INDEFINITE).apply {
+        snackbars += Snackbar.make(findViewById(R.id.search_rootview), messageResId, Snackbar.LENGTH_INDEFINITE).apply {
             setAction(actionResId) { action(this) }
             setActionTextColor(getColorCompat(R.color.white))
-        }.show()
+        }.apply { show() }
     }
 
 }

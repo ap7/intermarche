@@ -24,10 +24,10 @@
         </activity>
 
         <activity android:name="com.intermarche.moninter.ui.home.HomeActivity"
-                  android:screenOrientation="userPortrait"/>
+                  />
 
         <activity android:name="com.intermarche.moninter.ui.search.SearchActivity"
-                  android:screenOrientation="userPortrait"/>
+                  />
 
         <meta-data
             android:name="io.fabric.ApiKey"

@@ -10,7 +10,7 @@ import com.intermarche.moninter.data.ConcurrentShoppingCart
 import com.intermarche.moninter.ui.search.SearchActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.plusAssign
+import com.intermarche.moninter.rx.plusAssign
 import io.reactivex.disposables.CompositeDisposable
 import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE

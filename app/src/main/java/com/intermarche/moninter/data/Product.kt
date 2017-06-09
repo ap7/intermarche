@@ -5,20 +5,24 @@ import com.intermarche.moninter.data.Product.ProductType
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.Product.ProductType.PUP
 import com.intermarche.moninter.network.product.ProductJson
+import org.parceler.Parcel
+import org.parceler.ParcelConstructor
 
-data class Product(val ean13: String,
-                   val brand: String?,
-                   val label: String,
-                   val conditioning: String,
-                   val volume: Int?,
-                   val price: Double,
-                   val minQuantity: Int,
-                   val maxQuantity: Int,
-                   val quantityInterval: Int = 1,
-                   val stock: Int,
-                   val type: ProductType,
-                   val measureUnit: MeasureUnit,
-                   val imageUrl: String) {
+@Parcel(Parcel.Serialization.BEAN)
+data class Product @ParcelConstructor constructor(
+        val ean13: String,
+        val brand: String?,
+        val label: String,
+        val conditioning: String,
+        val volume: Int?,
+        val price: Double,
+        val minQuantity: Int,
+        val maxQuantity: Int,
+        val quantityInterval: Int = 1,
+        val stock: Int,
+        val type: ProductType,
+        val measureUnit: MeasureUnit,
+        val imageUrl: String?) {
 
     fun computePrice(quantity: Int): Double {
         if (quantity == 0) return 0.0
@@ -43,9 +47,11 @@ data class Product(val ean13: String,
         PUP
     }
 
-    data class MeasureUnit(val label: String,
-                           val ratio: Int,
-                           val price: Double
+    @Parcel(Parcel.Serialization.BEAN)
+    data class MeasureUnit @ParcelConstructor constructor(
+            val label: String,
+            val ratio: Int,
+            val price: Double
     )
 }
 

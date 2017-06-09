@@ -9,7 +9,11 @@ import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.Product
+import com.intermarche.moninter.utils.CharSequenceParcelConverter
 import com.intermarche.moninter.utils.bindView
+import org.parceler.Parcel
+import org.parceler.ParcelConstructor
+import org.parceler.ParcelPropertyConverter
 import kotlin.properties.Delegates
 
 class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
@@ -46,32 +50,35 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
     fun bind(model: Model) {
         descriptionTextView.text = model.description
-        conditioningTextView.text = model.conditioning
-        priceTextView.text = model.formattedPrice
-        volumePriceTextView.text = model.measureUnitPrice
+        conditioningTextView.text = model.product.conditioning
+        priceTextView.text = model.price
+        volumePriceTextView.text = model.unitMeasurePrice
         quantity = model.quantity
-        Glide.with(this).load(model.imageUrl).into(imageView)
 
-        shoppingCartView.setOnClickListener { listener?.onAddToShoppingCartClick(this, model.product) }
-        addToShoppingCartView.setOnClickListener { listener?.onAddToShoppingCartClick(this, model.product) }
-        removeFromShoppingCartView.setOnClickListener { listener?.onRemoveFromShoppingCartClick(this, model.product.ean13) }
+        Glide.with(this).load(model.product.imageUrl).into(imageView)
+
+        shoppingCartView.setOnClickListener { listener?.onAddToShoppingCartClick(this, model) }
+        addToShoppingCartView.setOnClickListener { listener?.onAddToShoppingCartClick(this, model) }
+        removeFromShoppingCartView.setOnClickListener { listener?.onRemoveFromShoppingCartClick(this, model) }
     }
-
 
     fun setOnShoppingCartClickListener(l: ShoppingCartClickListener) {
         listener = l
     }
 
     interface ShoppingCartClickListener {
-        fun onAddToShoppingCartClick(view: ProductCellLayout, product: Product)
-        fun onRemoveFromShoppingCartClick(view: ProductCellLayout, ean13: String)
+        fun onAddToShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model)
+        fun onRemoveFromShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model)
     }
 
-    data class Model(val product: Product,
-                     val description: CharSequence,
-                     val conditioning: CharSequence,
-                     val formattedPrice: CharSequence,
-                     val measureUnitPrice: CharSequence,
-                     val imageUrl: String,
-                     val quantity: Int = 0)
+
+    @Parcel(Parcel.Serialization.BEAN)
+    data class Model @ParcelConstructor constructor(val product: Product,
+                                                    val quantity: Int,
+                                                    @ParcelPropertyConverter(CharSequenceParcelConverter::class)
+                                                    val description: CharSequence,
+                                                    @ParcelPropertyConverter(CharSequenceParcelConverter::class)
+                                                    val price: CharSequence,
+                                                    @ParcelPropertyConverter(CharSequenceParcelConverter::class)
+                                                    val unitMeasurePrice: CharSequence)
 }

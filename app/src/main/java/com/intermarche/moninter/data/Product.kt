@@ -22,7 +22,7 @@ data class Product @ParcelConstructor constructor(
         val stock: Int,
         val type: ProductType,
         val measureUnit: MeasureUnit,
-        val imageUrl: String) {
+        val imageUrl: String?) {
 
     fun computePrice(quantity: Int): Double {
         if (quantity == 0) return 0.0

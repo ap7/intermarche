@@ -124,10 +124,8 @@ class SearchViewModelTest {
         observer.assertValue { value ->
             value[0].run {
                 description.toString() == "labeyrie Saumon fumé BIO"
-                        && conditioning == "La barquette de 4 tranches "
-                        && formattedPrice == "7,43 €"
-                        && measureUnitPrice == "57,15 €/Kilo"
-                        && imageUrl == "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg"
+                        && price == "7,43 €"
+                        && unitMeasurePrice == "57,15 €/Kilo"
             }
         }
         observer.assertNotComplete()

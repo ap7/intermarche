@@ -1,5 +1,9 @@
 package com.intermarche.moninter.ui.search
 
+import android.graphics.Typeface
+import android.text.Spannable
+import android.text.SpannableStringBuilder
+import android.text.style.StyleSpan
 import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.ProductRepository
 import com.intermarche.moninter.data.ProductRepository.Query
@@ -47,7 +51,12 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
                             .map { product ->
                                 val item = shoppingCart.get(product.ean13)
                                 val quantity = item?.quantity ?: 0
-                                ProductCellLayout.Model(product, quantity, currency)
+                                val description = SpannableStringBuilder(if (product.brand != null) "${product.brand} ${product.label}" else product.label).apply {
+                                    setSpan(StyleSpan(Typeface.BOLD), 0, product.brand?.length ?: product.label.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+                                }
+                                val price = PriceFormatter.format(locale, currency, product.price)
+                                val unitMeasurePrice = "${PriceFormatter.format(locale, currency, product.measureUnit.price)}/${product.measureUnit.label}"
+                                ProductCellLayout.Model(product, quantity, description, price, unitMeasurePrice)
                             }
                             .toList().toObservable()
                 }

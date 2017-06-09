@@ -13,10 +13,10 @@ import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.network.NetworkInfoService
 import com.intermarche.moninter.network.NetworkUnavailableException
 import com.intermarche.moninter.network.product.ProductJson
+import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
-import io.reactivex.schedulers.Schedulers
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -30,7 +30,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.util.Currency
 import java.util.Locale
-
+import io.reactivex.schedulers.Schedulers as RxScheduler
 
 @RunWith(RobolectricTestRunner::class)
 @Config(constants = BuildConfig::class, sdk = intArrayOf(21))
@@ -62,6 +62,9 @@ class SearchViewModelTest {
     private val locale = Locale.FRANCE
     @Before
     fun before() {
+        ItmSchedulers.init(computation = RxScheduler.trampoline(),
+                           io = RxScheduler.trampoline())
+
         MockitoAnnotations.initMocks(SearchViewModelTest::class.java)
         shoppingCart = MemoryShoppingCart()
         searchViewModel = SearchViewModel(networkInfoService, productRepository, shoppingCart, locale)
@@ -78,7 +81,7 @@ class SearchViewModelTest {
         }
 
         val observer = TestObserver<List<ProductCellLayout.Model>>()
-        searchViewModel.observeSearchResults(Schedulers.trampoline()).subscribe(observer)
+        searchViewModel.observeSearchResults(ItmSchedulers.trampoline()).subscribe(observer)
         searchViewModel.setSearchQuery(0, "query")
 
         observer.assertValueCount(1)
@@ -88,7 +91,7 @@ class SearchViewModelTest {
     @Test
     fun should_not_compute_search_when_no_query_is_set() {
         val observer = TestObserver<List<ProductCellLayout.Model>>()
-        searchViewModel.observeSearchResults(Schedulers.trampoline()).subscribe(observer)
+        searchViewModel.observeSearchResults().subscribe(observer)
 
         observer.assertNoValues()
         observer.assertNotComplete()
@@ -115,7 +118,7 @@ class SearchViewModelTest {
         }
 
         val observer = TestObserver<List<ProductCellLayout.Model>>()
-        searchViewModel.observeSearchResults(Schedulers.trampoline()).subscribe(observer)
+        searchViewModel.observeSearchResults().subscribe(observer)
         searchViewModel.setSearchQuery(0, "query")
 
         observer.assertValue { value ->
@@ -137,7 +140,7 @@ class SearchViewModelTest {
         }
 
         val resultObserver = TestObserver<List<ProductCellLayout.Model>>()
-        searchViewModel.observeSearchResults(Schedulers.trampoline()).subscribe(resultObserver)
+        searchViewModel.observeSearchResults().subscribe(resultObserver)
 
         val errorObserver = TestObserver<Throwable>()
         searchViewModel.observeErrors().subscribe(errorObserver)
@@ -159,7 +162,7 @@ class SearchViewModelTest {
         }
 
         val resultObserver = TestObserver<List<ProductCellLayout.Model>>()
-        searchViewModel.observeSearchResults(Schedulers.trampoline()).subscribe(resultObserver)
+        searchViewModel.observeSearchResults().subscribe(resultObserver)
 
         val errorObserver = TestObserver<Throwable>()
         searchViewModel.observeErrors().subscribe(errorObserver)

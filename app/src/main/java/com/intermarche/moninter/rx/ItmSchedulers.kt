@@ -1,0 +1,30 @@
+package com.intermarche.moninter.rx
+
+import io.reactivex.Scheduler
+import io.reactivex.android.schedulers.AndroidSchedulers
+import io.reactivex.schedulers.Schedulers as RxSchedulers
+
+object ItmSchedulers {
+
+    private lateinit var io: Scheduler
+    private lateinit var computation: Scheduler
+    private lateinit var trampoline: Scheduler
+    private lateinit var mainThread: Scheduler
+
+    fun init(computation: Scheduler = RxSchedulers.computation(),
+             io: Scheduler = RxSchedulers.io(),
+             trampoline: Scheduler = RxSchedulers.trampoline(),
+             mainThread: Scheduler = AndroidSchedulers.mainThread()) {
+
+        this.io = io
+        this.computation = computation
+        this.trampoline = trampoline
+        this.mainThread = mainThread
+
+    }
+
+    fun computation() = computation
+    fun io() = io
+    fun trampoline() = trampoline
+    fun mainThread() = mainThread
+}

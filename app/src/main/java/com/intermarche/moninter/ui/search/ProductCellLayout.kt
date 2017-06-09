@@ -1,7 +1,11 @@
 package com.intermarche.moninter.ui.search
 
 import android.content.Context
+import android.graphics.Typeface
 import android.support.constraint.ConstraintLayout
+import android.text.Spannable
+import android.text.SpannableStringBuilder
+import android.text.style.StyleSpan
 import android.util.AttributeSet
 import android.widget.ImageButton
 import android.widget.ImageView
@@ -9,7 +13,12 @@ import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.Product
+import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.bindView
+import org.parceler.Parcel
+import org.parceler.ParcelConstructor
+import java.util.Currency
+import java.util.Locale
 import kotlin.properties.Delegates
 
 class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
@@ -45,33 +54,33 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     }
 
     fun bind(model: Model) {
-        descriptionTextView.text = model.description
-        conditioningTextView.text = model.conditioning
-        priceTextView.text = model.formattedPrice
-        volumePriceTextView.text = model.measureUnitPrice
+        val product = model.product
+        descriptionTextView.text = SpannableStringBuilder(if (product.brand != null) "${product.brand} ${product.label}" else product.label).apply {
+            setSpan(StyleSpan(Typeface.BOLD), 0, product.brand?.length ?: product.label.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+        }
+        conditioningTextView.text = product.conditioning
+        priceTextView.text = PriceFormatter.format(Locale.getDefault(), model.currency, product.price)
+        volumePriceTextView.text = "${PriceFormatter.format(Locale.getDefault(), model.currency, product.measureUnit.price)}/${product.measureUnit.label}"
         quantity = model.quantity
-        Glide.with(this).load(model.imageUrl).into(imageView)
+        Glide.with(this).load(product.imageUrl).into(imageView)
 
-        shoppingCartView.setOnClickListener { listener?.onAddToShoppingCartClick(this, model.product) }
-        addToShoppingCartView.setOnClickListener { listener?.onAddToShoppingCartClick(this, model.product) }
-        removeFromShoppingCartView.setOnClickListener { listener?.onRemoveFromShoppingCartClick(this, model.product.ean13) }
+        shoppingCartView.setOnClickListener { listener?.onAddToShoppingCartClick(this, model) }
+        addToShoppingCartView.setOnClickListener { listener?.onAddToShoppingCartClick(this, model) }
+        removeFromShoppingCartView.setOnClickListener { listener?.onRemoveFromShoppingCartClick(this, model) }
     }
-
 
     fun setOnShoppingCartClickListener(l: ShoppingCartClickListener) {
         listener = l
     }
 
     interface ShoppingCartClickListener {
-        fun onAddToShoppingCartClick(view: ProductCellLayout, product: Product)
-        fun onRemoveFromShoppingCartClick(view: ProductCellLayout, ean13: String)
+        fun onAddToShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model)
+        fun onRemoveFromShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model)
     }
 
-    data class Model(val product: Product,
-                     val description: CharSequence,
-                     val conditioning: CharSequence,
-                     val formattedPrice: CharSequence,
-                     val measureUnitPrice: CharSequence,
-                     val imageUrl: String,
-                     val quantity: Int = 0)
+
+    @Parcel(Parcel.Serialization.BEAN)
+    data class Model @ParcelConstructor constructor(val product: Product,
+                                                    val quantity: Int,
+                                                    val currency: Currency)
 }

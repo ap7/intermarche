@@ -14,29 +14,32 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.ConcurrentShoppingCart
 import com.intermarche.moninter.data.NetworkProductRepository
-import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.network.AndroidNetworkInfoService
 import com.intermarche.moninter.network.BusinessException
 import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.network.NetworkUnavailableException
 import com.intermarche.moninter.network.ServiceUnavailableException
-import com.intermarche.moninter.ui.search.ProductCellLayout.ShoppingCartClickListener
+import com.intermarche.moninter.rx.ItmSchedulers
+import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ui.ViewModelHolder
+import com.intermarche.moninter.ui.search.SearchAdapter.OnItemClickListener
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.plusAssign
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.schedulers.Schedulers
 import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE
 
 
-class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClickListener {
+class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListener {
+
     companion object {
         private const val EXTRA_DISABLE_ANIMATION = "EXTRA_DISABLE_ANIMATION"
+        private const val STATE_RECYCLERVIEW = "STATE_RECYCLERVIEW"
+        private const val STATE_ADAPTER = "STATE_ADAPTER"
 
         fun start(source: Activity, pos: Int, disableAnimation: Boolean = false) {
             val intent = source.intentFor<SearchActivity>().apply {
@@ -52,10 +55,13 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
     }
 
     private val viewModel by lazy(NONE) {
-        SearchViewModel(AndroidNetworkInfoService(this),
-                        NetworkProductRepository(HttpApiFactory(BuildConfig.PRODUCT_API_BASE_URL).createHttpAPi()),
-                        ConcurrentShoppingCart,
-                        Locale.getDefault())
+        ViewModelHolder.from(this) {
+            SearchViewModel(AndroidNetworkInfoService(this),
+                            NetworkProductRepository(HttpApiFactory(BuildConfig.PRODUCT_API_BASE_URL).createHttpAPi()),
+                            ConcurrentShoppingCart,
+                            Locale.getDefault())
+        }
+
     }
     private val disposables = CompositeDisposable()
 
@@ -63,18 +69,23 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
     private val shoppingCartView by bindView<TextView>(R.id.search_toolbar_shopping_cart)
     private val emptyView by bindView<TextView>(R.id.search_emptyview)
     private val recyclerView by bindView<EmptyRecyclerView>(R.id.search_recyclerview)
-    private val adapter by lazy(NONE) { SearchAdapter(this).apply { shoppingCartItemClickListener = this@SearchActivity } }
+    private val adapter by lazy(NONE) { SearchAdapter(this).apply { setOnItemClickListener(this@SearchActivity) } }
 
     private val snackbars = arrayListOf<Snackbar>()
 
-    override fun onAddToShoppingCartClick(view: ProductCellLayout, product: Product) {
-        val item = viewModel.addToShoppingCart(product)
-        view.quantity = item.quantity
+    override fun onAddToShoppingCartClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model) {
+        val item = viewModel.addToShoppingCart(model.product)
+        updateProductCell(view, position, model, item.quantity)
     }
 
-    override fun onRemoveFromShoppingCartClick(view: ProductCellLayout, ean13: String) {
-        val item = viewModel.removeFromShoppingCart(ean13)
-        view.quantity = item?.quantity ?: 0
+    override fun onRemoveFromShoppingCartClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model) {
+        val item = viewModel.removeFromShoppingCart(model.product.ean13)
+        updateProductCell(view, position, model, item?.quantity ?: 0)
+    }
+
+    private fun updateProductCell(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model, newQuantity: Int) {
+        adapter.setItemAt(position, model.copy(quantity = newQuantity))
+        view.quantity = newQuantity
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -93,6 +104,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
 
         searchView.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
+                searchView.clearFocus()
                 inputMethodManager.hideSoftInputFromWindow(currentFocus.windowToken, 0)
                 viewModel.setSearchQuery(pos, text)
                 return true
@@ -121,7 +133,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
                 }
 
         disposables += viewModel.observeSearchResults()
-                .subscribeOn(Schedulers.io())
+                .subscribeOn(ItmSchedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe { results ->
                     snackbars.forEach { it.dismiss() }
@@ -138,8 +150,8 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
                 else -> R.string.search_error_unexpected
             }
             displaySnackbar(message, R.string.search_snackbar_cta_retry) { snackbar ->
-                viewModel.retrySearch()
                 snackbar.dismiss()
+                viewModel.retrySearch()
             }
         }
 
@@ -154,6 +166,18 @@ class SearchActivity : BaseActivity(R.layout.search_activity), ShoppingCartClick
         if (intent.getBooleanExtra(EXTRA_DISABLE_ANIMATION, false)) {
             overridePendingTransition(0, 0)
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putParcelable(STATE_RECYCLERVIEW, recyclerView.layoutManager.onSaveInstanceState())
+        outState.putParcelable(STATE_ADAPTER, adapter.onSaveInstanceState())
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(savedInstanceState)
+        adapter.onRestoreInstanceState(savedInstanceState.getParcelable(STATE_ADAPTER))
+        recyclerView.layoutManager.onRestoreInstanceState(savedInstanceState.getParcelable(STATE_RECYCLERVIEW))
     }
 
     fun displaySnackbar(messageResId: Int, actionResId: Int, action: (Snackbar) -> Unit) {

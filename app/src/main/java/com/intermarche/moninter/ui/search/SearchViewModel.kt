@@ -1,22 +1,18 @@
 package com.intermarche.moninter.ui.search
 
-import android.graphics.Typeface
-import android.text.Spannable
-import android.text.SpannableStringBuilder
-import android.text.style.StyleSpan
 import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.ProductRepository
 import com.intermarche.moninter.data.ProductRepository.Query
 import com.intermarche.moninter.data.ShoppingCart
 import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.network.NetworkInfoService
+import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.utils.PriceFormatter
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.functions.BiFunction
-import io.reactivex.schedulers.Schedulers
 import java.util.Currency
 import java.util.Locale
 
@@ -34,8 +30,9 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
         return Single.create<NetworkInfo> { emitter -> emitter.onSuccess(networkInfoService.getNetworkInfo()) }
     }
 
-    fun observeSearchResults(scheduler: Scheduler = Schedulers.io()): Observable<List<ProductCellLayout.Model>> {
+    fun observeSearchResults(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<ProductCellLayout.Model>> {
         return queryRelay
+                .filter { it.text.isNotEmpty() }
                 .switchMap { query ->
                     productRepository.searchProduct(query).toObservable()
                             .subscribeOn(scheduler)
@@ -50,16 +47,7 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
                             .map { product ->
                                 val item = shoppingCart.get(product.ean13)
                                 val quantity = item?.quantity ?: 0
-                                val description = SpannableStringBuilder(if (product.brand != null) "${product.brand} ${product.label}" else product.label).apply {
-                                    setSpan(StyleSpan(Typeface.BOLD), 0, product.brand?.length ?: product.label.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
-                                }
-                                ProductCellLayout.Model(product,
-                                                        description,
-                                                        product.conditioning,
-                                                        PriceFormatter.format(locale, currency, product.price),
-                                                        "${PriceFormatter.format(locale, currency, product.measureUnit.price)}/${product.measureUnit.label}",
-                                                        product.imageUrl,
-                                                        quantity)
+                                ProductCellLayout.Model(product, quantity, currency)
                             }
                             .toList().toObservable()
                 }

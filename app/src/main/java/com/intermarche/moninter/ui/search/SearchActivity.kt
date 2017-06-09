@@ -104,8 +104,8 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
 
         searchView.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
+                currentFocus?.windowToken?.let { inputMethodManager.hideSoftInputFromWindow(it, 0) }
                 searchView.clearFocus()
-                inputMethodManager.hideSoftInputFromWindow(currentFocus.windowToken, 0)
                 viewModel.setSearchQuery(pos, text)
                 return true
             }

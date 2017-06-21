@@ -28,7 +28,8 @@
                 android:layout_gravity="center"
                 android:layout_weight="1"
                 compat:iconifiedByDefault="false"
-                compat:queryHint="@string/search_query_hint"/>
+                compat:queryHint="@string/search_query_hint"
+                compat:searchIcon="@drawable/ic_search_expanded"/>
 
             <TextView
                 android:id="@+id/search_toolbar_shopping_cart"

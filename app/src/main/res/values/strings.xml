@@ -9,4 +9,7 @@
     <string name="search_error_business">Une erreur métier s\'est produite</string>
     <string name="search_error_unexpected">Une erreur innatendue s\'est produite</string>
     <string name="search_zero_results">Aucun Résultat</string>
+    <string name="store_locator_menu_my_location">Ma position</string>
+    <string name="store_locator_search_hint">Cherchez une adresse, un lieu</string>
+    <string name="store_locator_permission_rationale_msg">L\'application a besoin d\'accéder à votre position</string>
 </resources>

@@ -7,10 +7,10 @@ import android.widget.TextView
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.ConcurrentShoppingCart
+import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.search.SearchActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.rx.plusAssign
 import io.reactivex.disposables.CompositeDisposable
 import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE
@@ -31,9 +31,7 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setSupportActionBar((findViewById(R.id.home_toolbar) as Toolbar))
-        supportActionBar?.apply {
-            setDisplayShowTitleEnabled(false)
-        }
+        supportActionBar?.setDisplayShowTitleEnabled(false)
     }
 
     override fun onResume() {

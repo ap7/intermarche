@@ -17,4 +17,5 @@ abstract class BaseActivity(private val layoutId: Int = 0) : AppCompatActivity()
         super.onCreate(savedInstanceState)
         if (layoutId > 0) setContentView(layoutId)
     }
+
 }

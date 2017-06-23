@@ -156,7 +156,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity) {
                                 cameraPosition to location
                             })
                     .subscribe { (cameraPosition, location) ->
-                        Toast.makeText(this, "Camera Update $cameraPosition", Toast.LENGTH_SHORT).show()
+                        //TODO Fire request stores nearby
                     }
         }
     }

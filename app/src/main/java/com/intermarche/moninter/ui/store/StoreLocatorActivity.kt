@@ -5,6 +5,7 @@ import android.app.AlertDialog
 import android.content.Context
 import android.content.pm.PackageManager.PERMISSION_DENIED
 import android.content.pm.PackageManager.PERMISSION_GRANTED
+import android.database.Cursor
 import android.location.Location
 import android.os.Bundle
 import android.support.v4.app.ActivityCompat.requestPermissions
@@ -32,6 +33,17 @@ import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import kotlin.LazyThreadSafetyMode.NONE
+import android.provider.BaseColumns
+import android.database.MatrixCursor
+import android.support.v4.widget.CursorAdapter
+import android.support.v4.widget.SimpleCursorAdapter
+import com.google.android.gms.location.places.AutocompletePrediction
+import com.google.android.gms.location.places.Places
+import com.google.android.gms.location.places.Places.GeoDataApi
+import com.intermarche.moninter.data.AutocompletePredictionMock
+import java.util.ArrayList
+
+
 
 class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity) {
     companion object {
@@ -43,6 +55,9 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity) {
     private val mapFragment by lazy(NONE) { supportFragmentManager.findFragmentById(R.id.store_locator_map) as SupportMapFragment }
     private val searchView by bindView<SearchView>(R.id.store_locator_toolbar_searchview)
     private var rationaleDialog: AlertDialog? = null
+
+    private lateinit var suggestionsAdapter: SimpleCursorAdapter
+    private val suggestionArray = arrayOf("No Suggestions")
 
     private val storeLocatorMapManager = StoreLocatorMapManager()
 
@@ -68,17 +83,62 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity) {
                 requestPermissions()
             }
         }
+
+        val from = arrayOf("text")
+        val to = intArrayOf(android.R.id.text1)
+        suggestionsAdapter = SimpleCursorAdapter(this, android.R.layout.simple_spinner_dropdown_item, null, from, to, CursorAdapter.FLAG_REGISTER_CONTENT_OBSERVER)
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.store_locator_menu, menu)
+        searchView.suggestionsAdapter = suggestionsAdapter
         return true
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
         super.onPrepareOptionsMenu(menu)
         menu.findItem(R.id.store_locator_menu_item_my_location).icon.tint(getColorCompat(R.color.accent))
+
+        searchView.setOnSuggestionListener(object : SearchView.OnSuggestionListener{
+
+                override fun onSuggestionClick(position: Int): Boolean {
+                    // Add clicked text to search box
+                    val ca: CursorAdapter = searchView.getSuggestionsAdapter()
+                    val cursor: Cursor = ca.getCursor()
+                    cursor.moveToPosition(position)
+                    searchView.setQuery(cursor.getString(cursor.getColumnIndex("text")),false)
+
+                    return true
+                }
+
+            override fun onSuggestionSelect(position: Int): Boolean {
+                    return true
+                }
+            })
+
+        searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(s: String): Boolean {
+                return false
+            }
+
+            override fun onQueryTextChange(s: String): Boolean {
+
+                 //TODO: Merge Autocomplete suggestions request
+                val predictions : ArrayList<AutocompletePrediction> = ArrayList()
+                predictions.add(AutocompletePredictionMock("1", "Pred1"))
+                predictions.add(AutocompletePredictionMock("2", "Pred2"))
+                // Filter data
+                val mc = MatrixCursor(arrayOf(BaseColumns._ID, "text"))
+                predictions.forEach {
+                        mc.addRow(arrayOf<Any>(it.placeId!!, it.getFullText(null)))
+                }
+                suggestionsAdapter.changeCursor(mc)
+                return false
+            }
+        })
         return true
+
+
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -103,7 +163,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity) {
             locationPermissionGranted = true
         } else {
             locationPermissionGranted = false
-            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
             searchView.apply {
                 requestFocus()
             }
@@ -131,6 +191,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity) {
     override fun onResume() {
         super.onResume()
         if (locationPermissionGranted) requestStoresNearby()
+        else mapFragment.getMapAsync { map ->
+            storeLocatorMapManager.setGoogleMap(map)}
     }
 
     override fun onPause() {

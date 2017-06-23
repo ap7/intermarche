@@ -35,8 +35,8 @@ class StoreLocatorMapManager {
         }
     }
 
-    fun centerMap(location: Location) {
+    fun centerMap(latLon: LatLon) {
         map?.animateCamera(CameraUpdateFactory.newCameraPosition(
-                CameraPosition.fromLatLngZoom(LatLng(location.latitude, location.longitude), 12f)))
+                CameraPosition.fromLatLngZoom(LatLng(latLon.latitude, latLon.longitude), 12f)))
     }
 }

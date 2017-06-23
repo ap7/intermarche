@@ -1,0 +1,24 @@
+package com.intermarche.moninter.ui.store
+
+import java.lang.Math.cos
+import java.lang.Math.toDegrees
+import java.lang.Math.toRadians
+
+data class LatLon(val latitude: Double, val longitude: Double)
+
+data class LatLonBounds(val southWest: LatLon, val northEast: LatLon) {
+    companion object {
+        const val EARTH_RADIUS = 6371000.0
+        fun create(lonLat: LatLon, radiusInMeter: Int): LatLonBounds {
+            val x1 = lonLat.longitude + toDegrees(radiusInMeter / EARTH_RADIUS / cos(toRadians(lonLat.latitude)))
+            val y1 = lonLat.latitude + toDegrees(radiusInMeter / EARTH_RADIUS)
+            val northEast = LatLon(y1, x1)
+
+            val x2 = lonLat.longitude - toDegrees(radiusInMeter / EARTH_RADIUS / cos(toRadians(lonLat.latitude)))
+            val y2 = lonLat.latitude - toDegrees(radiusInMeter / EARTH_RADIUS)
+            val southWest = LatLon(y2, x2)
+
+            return LatLonBounds(southWest, northEast)
+        }
+    }
+}

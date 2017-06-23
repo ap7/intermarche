@@ -5,23 +5,32 @@ import android.app.AlertDialog
 import android.content.Context
 import android.content.pm.PackageManager.PERMISSION_DENIED
 import android.content.pm.PackageManager.PERMISSION_GRANTED
-import android.location.Location
+import android.database.Cursor
+import android.database.MatrixCursor
 import android.os.Bundle
+import android.provider.BaseColumns
 import android.support.v4.app.ActivityCompat.requestPermissions
 import android.support.v4.app.ActivityCompat.shouldShowRequestPermissionRationale
 import android.support.v4.content.ContextCompat.checkSelfPermission
+import android.support.v4.widget.CursorAdapter
+import android.support.v4.widget.SimpleCursorAdapter
 import android.support.v7.widget.SearchView
+import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.support.v7.widget.Toolbar
 import android.view.Menu
 import android.view.MenuItem
 import android.view.WindowManager
-import android.widget.Toast
+import com.google.android.gms.common.ConnectionResult
+import com.google.android.gms.common.api.GoogleApiClient
+import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.places.Places
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.CameraPosition
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
+import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
@@ -33,7 +42,10 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import kotlin.LazyThreadSafetyMode.NONE
 
-class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity) {
+
+class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnConnectionFailedListener {
+
+
     companion object {
         fun start(source: Context) {
             source.startActivity<StoreLocatorActivity>()
@@ -44,11 +56,21 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity) {
     private val searchView by bindView<SearchView>(R.id.store_locator_toolbar_searchview)
     private var rationaleDialog: AlertDialog? = null
 
+    private lateinit var suggestionsAdapter: SimpleCursorAdapter
     private val storeLocatorMapManager = StoreLocatorMapManager()
 
-    private val locationSource by lazy(NONE) {
-        AndroidLocationSource(LocationServices.getFusedLocationProviderClient(this),
-                LocationRequest.create()).observeCurrentLocation().firstOrError()
+    private val viewModel by lazy(NONE) {
+        StoreLocatorViewModel(
+                locationSource = AndroidLocationSource(LocationServices.getFusedLocationProviderClient(this),
+                                                       LocationRequest.create()),
+                placeSearch = GooglePlaceSearch(Places.GeoDataApi,
+                                                GoogleApiClient.Builder(this)
+                                                        .addApi(Places.GEO_DATA_API)
+                                                        .enableAutoManage(this, this)
+                                                        .build())
+        )
+
+
     }
 
     private val compositeDisposable = CompositeDisposable()
@@ -68,10 +90,15 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity) {
                 requestPermissions()
             }
         }
+
+        val from = arrayOf("text")
+        val to = intArrayOf(android.R.id.text1)
+        suggestionsAdapter = SimpleCursorAdapter(this, android.R.layout.simple_spinner_dropdown_item, null, from, to, CursorAdapter.FLAG_REGISTER_CONTENT_OBSERVER)
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.store_locator_menu, menu)
+        searchView.suggestionsAdapter = suggestionsAdapter
         return true
     }
 
@@ -87,7 +114,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity) {
                 currentFocus?.windowToken?.let { inputMethodManager.hideSoftInputFromWindow(it, 0) }
                 searchView.clearFocus()
                 if (locationPermissionGranted) {
-                    compositeDisposable += locationSource.subscribe { location -> storeLocatorMapManager.centerMap(location) }
+                    compositeDisposable += viewModel.observeLastKnownLocation().subscribe { location -> storeLocatorMapManager.centerMap(location) }
                 } else {
                     requestPermissions()
                 }
@@ -103,7 +130,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity) {
             locationPermissionGranted = true
         } else {
             locationPermissionGranted = false
-            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
             searchView.apply {
                 requestFocus()
             }
@@ -131,6 +158,40 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity) {
     override fun onResume() {
         super.onResume()
         if (locationPermissionGranted) requestStoresNearby()
+        else mapFragment.getMapAsync { map -> storeLocatorMapManager.setGoogleMap(map) }
+
+        compositeDisposable += viewModel.observeAutoCompletePlaceResult(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { predictions ->
+                    val cursor = MatrixCursor(arrayOf(BaseColumns._ID, "text")).apply {
+                        predictions.forEachIndexed { index, prediction -> addRow(arrayOf(index, prediction.fullText)) }
+                    }
+                    suggestionsAdapter.changeCursor(cursor)
+                }
+
+        searchView.setOnSuggestionListener(object : SearchView.OnSuggestionListener {
+
+            override fun onSuggestionClick(position: Int): Boolean {
+                val cursor: Cursor = searchView.suggestionsAdapter.cursor.apply { moveToPosition(position) }
+                searchView.setQuery(cursor.getString(cursor.getColumnIndex("text")), false)
+                return true
+            }
+
+            override fun onSuggestionSelect(position: Int): Boolean {
+                return true
+            }
+        })
+
+        searchView.setOnQueryTextListener(object : OnQueryTextListener {
+            override fun onQueryTextSubmit(text: String) = onQueryTextChange(text)
+
+            override fun onQueryTextChange(text: String): Boolean {
+                viewModel.newAutoCompleteQuery(text)
+                return true
+            }
+
+        })
+
     }
 
     override fun onPause() {
@@ -147,17 +208,21 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity) {
         mapFragment.getMapAsync { map ->
             storeLocatorMapManager.setGoogleMap(map)
 
-            compositeDisposable += locationSource.subscribe { location -> storeLocatorMapManager.centerMap(location) }
+            compositeDisposable += viewModel.observeLastKnownLocation().subscribe { location -> storeLocatorMapManager.centerMap(location) }
 
             compositeDisposable += Observable
                     .combineLatest(storeLocatorMapManager.observeMapChange(),
-                            locationSource.toObservable(),
-                            BiFunction<CameraPosition, Location, Pair<CameraPosition, Location>> { cameraPosition, location ->
-                                cameraPosition to location
-                            })
-                    .subscribe { (cameraPosition, location) ->
+                                   viewModel.observeLastKnownLocation().toObservable(),
+                                   BiFunction<CameraPosition, LatLon, Pair<CameraPosition, LatLon>> { cameraPosition, location ->
+                                       cameraPosition to location
+                                   })
+                    .subscribe { (cameraPosition, latLon) ->
                         //TODO Fire request stores nearby
                     }
         }
+    }
+
+    override fun onConnectionFailed(connectionResult: ConnectionResult) {
+        TODO("Implement Google Apin ConnectionFailed")
     }
 }

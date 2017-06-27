@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.store
 
 import android.Manifest.permission
 import android.content.Context
+import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.utils.isPermissionGranted
 import io.reactivex.Maybe
 

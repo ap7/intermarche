@@ -1,5 +1,8 @@
 package com.intermarche.moninter.ui.store
 
+import com.intermarche.moninter.data.store.LatLon
+import com.intermarche.moninter.data.store.LatLonBounds
+import com.intermarche.moninter.data.store.StoreRepository
 import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
@@ -22,10 +25,11 @@ class StoreLocatorViewModelTest {
 
     @Mock lateinit var locationSource: LocationSource
     @Mock lateinit var placeSearch: PlaceSearch
+    @Mock lateinit var storeRepository: StoreRepository
 
     @Before
     fun before() {
-        viewModel = StoreLocatorViewModel(locationSource, placeSearch)
+        viewModel = StoreLocatorViewModel(locationSource, placeSearch, storeRepository)
     }
 
     @Test

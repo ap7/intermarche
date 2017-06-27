@@ -3,6 +3,7 @@ package com.intermarche.moninter.utils
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.support.v4.content.ContextCompat
 import android.view.LayoutInflater
@@ -17,10 +18,13 @@ inline fun <reified T : Activity> Context.startActivity() = startActivity(intent
 inline fun <reified T : View?> Activity.bindView(viewId: Int): Lazy<T> = lazy(LazyThreadSafetyMode.NONE) { findViewById(viewId) as T }
 fun Context.inflate(resource: Int, parent: ViewGroup? = null, attachToRoot: Boolean = false) = LayoutInflater.from(this).inflate(resource, parent, attachToRoot)
 
+fun Context.isPermissionGranted(permission: String) =
+        ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
+
 val Context.connectivityManager: ConnectivityManager
     get() = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
 
-val Context.inputMethodManager:InputMethodManager
+val Context.inputMethodManager: InputMethodManager
     get() = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
 
 val Context.networkInfo: NetworkInfo

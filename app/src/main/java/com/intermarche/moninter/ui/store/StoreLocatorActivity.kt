@@ -23,7 +23,6 @@ import android.view.WindowManager
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
-import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.places.Places
 import com.google.android.gms.maps.SupportMapFragment
@@ -45,7 +44,6 @@ import kotlin.LazyThreadSafetyMode.NONE
 
 class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnConnectionFailedListener {
 
-
     companion object {
         fun start(source: Context) {
             source.startActivity<StoreLocatorActivity>()
@@ -56,21 +54,24 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     private val searchView by bindView<SearchView>(R.id.store_locator_toolbar_searchview)
     private var rationaleDialog: AlertDialog? = null
 
-    private lateinit var suggestionsAdapter: SimpleCursorAdapter
     private val storeLocatorMapManager = StoreLocatorMapManager()
 
     private val viewModel by lazy(NONE) {
         StoreLocatorViewModel(
-                locationSource = AndroidLocationSource(LocationServices.getFusedLocationProviderClient(this),
-                                                       LocationRequest.create()),
+                locationSource = AndroidLocationSource(this,
+                                                       AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this))),
                 placeSearch = GooglePlaceSearch(Places.GeoDataApi,
                                                 GoogleApiClient.Builder(this)
                                                         .addApi(Places.GEO_DATA_API)
                                                         .enableAutoManage(this, this)
                                                         .build())
         )
+    }
 
-
+    private val suggestionsAdapter: SimpleCursorAdapter by lazy(NONE) {
+        val from = arrayOf("text")
+        val to = intArrayOf(android.R.id.text1)
+        SimpleCursorAdapter(this, android.R.layout.simple_spinner_dropdown_item, null, from, to, CursorAdapter.FLAG_REGISTER_CONTENT_OBSERVER)
     }
 
     private val compositeDisposable = CompositeDisposable()
@@ -90,10 +91,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 requestPermissions()
             }
         }
-
-        val from = arrayOf("text")
-        val to = intArrayOf(android.R.id.text1)
-        suggestionsAdapter = SimpleCursorAdapter(this, android.R.layout.simple_spinner_dropdown_item, null, from, to, CursorAdapter.FLAG_REGISTER_CONTENT_OBSERVER)
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -131,9 +128,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         } else {
             locationPermissionGranted = false
             window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
-            searchView.apply {
-                requestFocus()
-            }
+            searchView.apply { requestFocus() }
 
         }
     }
@@ -189,7 +184,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 viewModel.newAutoCompleteQuery(text)
                 return true
             }
-
         })
 
     }
@@ -223,6 +217,9 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     }
 
     override fun onConnectionFailed(connectionResult: ConnectionResult) {
-        TODO("Implement Google Apin ConnectionFailed")
+        /** TODO
+         * An unresolvable error has occurred and a connection to Google APIs could not be established.
+         * Display an error message, or handle the failure silently
+         **/
     }
 }

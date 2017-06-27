@@ -1,34 +1,31 @@
 package com.intermarche.moninter.ui.store
 
-import android.location.Location
-import com.google.android.gms.location.FusedLocationProviderClient
-import com.google.android.gms.location.LocationCallback
-import com.google.android.gms.location.LocationRequest
-import com.google.android.gms.location.LocationResult
-import com.jakewharton.rxrelay2.PublishRelay
-import io.reactivex.Observable
+import android.Manifest.permission
+import android.content.Context
+import com.intermarche.moninter.utils.isPermissionGranted
+import io.reactivex.Maybe
 
 interface LocationSource {
-    fun observeCurrentLocation(): Observable<Location>
+    fun observeCurrentLocation(): Maybe<LatLon>
 }
 
-class AndroidLocationSource(private val client: FusedLocationProviderClient,
-                            private val locationRequest: LocationRequest) : LocationSource {
+class AndroidLocationSource(private val context: Context,
+                            private val locationProvider: LocationProvider) : LocationSource {
 
-    private val locationRelay = PublishRelay.create<Location>()
-
-    private val locationCallback = object : LocationCallback() {
-        override fun onLocationResult(locationResult: LocationResult) {
-            locationRelay.accept(locationResult.lastLocation)
-        }
-    }
-    private val locationObservable = locationRelay
-            .doOnSubscribe { client.requestLocationUpdates(locationRequest, locationCallback, null) }
-            .doOnDispose { client.removeLocationUpdates(locationCallback) }
-            .replay(1)
-            .autoConnect()
-
-    override fun observeCurrentLocation(): Observable<Location> {
-        return locationObservable
+    override fun observeCurrentLocation(): Maybe<LatLon> {
+        return Maybe
+                .create<Boolean> { emitter ->
+                    try {
+                        emitter.onSuccess(context.isPermissionGranted(permission.ACCESS_FINE_LOCATION))
+                    } catch (e: Exception) {
+                        emitter.onError(e)
+                    }
+                }
+                .flatMap { granted ->
+                    when {
+                        granted -> locationProvider.observeLastLocation().map { LatLon(it.latitude, it.longitude) }
+                        else -> Maybe.empty<LatLon>()
+                    }
+                }
     }
 }

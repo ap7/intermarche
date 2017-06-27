@@ -116,6 +116,9 @@ dependencies {
     testCompile "junit:junit:$junit_version"
     testCompile "org.mockito:mockito-core:$mockito_version"
     testCompile "org.robolectric:robolectric:$robolectric_version"
+    testCompile "org.robolectric:shadows-play-services:$robolectric_version"
+    testCompile "org.robolectric:shadows-maps:$robolectric_version"
+
 
 
 }

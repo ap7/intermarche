@@ -14,12 +14,13 @@ interface PlaceSearch {
                                       val primaryText: CharSequence,
                                       val secondaryText: CharSequence)
 
-    fun autocomplete(query: String, position: LatLon): List<AutocompletePrediction>
 
-    fun autocompleteSingle(query: String, position: LatLon): Single<List<AutocompletePrediction>> {
+    fun autocomplete(query: String, bounds: LatLonBounds): List<AutocompletePrediction>
+
+    fun autocompleteSingle(query: String, bounds: LatLonBounds): Single<List<AutocompletePrediction>> {
         return Single.create { emitter ->
             try {
-                emitter.onSuccess(autocomplete(query, position))
+                emitter.onSuccess(autocomplete(query, bounds))
             } catch (e: Exception) {
                 emitter.onError(e)
             }
@@ -30,12 +31,9 @@ interface PlaceSearch {
 class GooglePlaceSearch(private val geoDataApi: GeoDataApi,
                         private val googleApiClient: GoogleApiClient) : PlaceSearch {
 
-    override fun autocomplete(query: String, position: LatLon): List<PlaceSearch.AutocompletePrediction> {
+    override fun autocomplete(query: String, bounds: LatLonBounds): List<PlaceSearch.AutocompletePrediction> {
         return geoDataApi
-                .getAutocompletePredictions(googleApiClient,
-                                            query,
-                                            LatLonBounds.create(position, radiusInMeter = 100).toLatLngBounds(),
-                                            null)
+                .getAutocompletePredictions(googleApiClient, query, bounds.toLatLngBounds(), null)
                 .await()
                 .use { buffer -> buffer.filter { it.placeId != null }.map { it.toAutoCompletePrediction() } }
     }

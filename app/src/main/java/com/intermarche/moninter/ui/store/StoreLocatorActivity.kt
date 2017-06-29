@@ -173,11 +173,12 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                     suggestionsAdapter.changeCursor(cursor)
                 }
 
-        compositeDisposable += viewModel.observeStoreNearbyResults()
+        compositeDisposable += viewModel.observeStoreNearbyResult()
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe {
+                    storeLocatorMapManager.clearMap()
                     it.forEach {
-                        //TODO : display results on map
+                        storeLocatorMapManager.drawPin(it.address.latitude, it.address.longitude, it.tradeNameLabel)
                     }
                 }
 

@@ -49,4 +49,8 @@ class StoreLocatorMapManager {
     }
 
     data class MapUpdate(val cameraPosition: CameraPosition, val latLonBounds: LatLonBounds)
+
+    fun clearMap() {
+        map?.clear()
+    }
 }

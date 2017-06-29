@@ -155,7 +155,10 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     override fun onResume() {
         super.onResume()
         if (locationPermissionGranted) requestStoresNearby()
-        else mapFragment.getMapAsync { map -> storeLocatorMapManager.setGoogleMap(map) }
+        else mapFragment.getMapAsync { map ->
+            map.isMyLocationEnabled = false
+            storeLocatorMapManager.setGoogleMap(map)
+        }
 
         compositeDisposable += viewModel.observeAutoCompletePlaceResult()
                 .observeOn(ItmSchedulers.mainThread())
@@ -210,6 +213,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     private fun requestStoresNearby() {
         mapFragment.getMapAsync { map ->
+            map.isMyLocationEnabled = true
             storeLocatorMapManager.setGoogleMap(map)
 
             compositeDisposable += viewModel.observeLastKnownLocation().subscribe { location -> storeLocatorMapManager.centerMap(location) }

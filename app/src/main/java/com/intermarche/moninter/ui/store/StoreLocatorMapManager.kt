@@ -16,7 +16,6 @@ class StoreLocatorMapManager {
         set(value) {
             field = value
             value?.apply {
-                isMyLocationEnabled = true
                 uiSettings.apply {
                     isZoomControlsEnabled = false
                     isMyLocationButtonEnabled = false

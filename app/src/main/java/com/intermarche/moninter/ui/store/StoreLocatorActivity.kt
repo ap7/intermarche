@@ -178,7 +178,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 .subscribe {
                     storeLocatorMapManager.clearMap()
                     it.forEach {
-                        storeLocatorMapManager.drawPin(it.address.latitude, it.address.longitude, it.tradeNameLabel)
+                        storeLocatorMapManager.addMarker(LatLon(it.address.latitude, it.address.longitude), it.pos, it.tradeNameLabel)
                     }
                 }
 

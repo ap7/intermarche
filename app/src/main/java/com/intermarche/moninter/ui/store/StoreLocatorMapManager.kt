@@ -11,7 +11,7 @@ import com.intermarche.moninter.data.store.LatLonBounds
 import io.reactivex.Observable
 
 class StoreLocatorMapManager {
-    private lateinit var markers: MutableMap<String, Marker>
+    private val markers: MutableMap<String, Marker> = mutableMapOf()
     private var map: GoogleMap? = null
         set(value) {
             field = value

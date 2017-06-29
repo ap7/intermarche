@@ -26,9 +26,12 @@ import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListe
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.places.Places
 import com.google.android.gms.maps.SupportMapFragment
-import com.google.android.gms.maps.model.CameraPosition
 import com.intermarche.moninter.BaseActivity
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.store.LatLon
+import com.intermarche.moninter.data.store.MockStoreRepository
+import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.utils.bindView
@@ -37,6 +40,7 @@ import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.startActivity
 import com.intermarche.moninter.utils.tint
 import io.reactivex.Observable
+import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import kotlin.LazyThreadSafetyMode.NONE
@@ -64,7 +68,9 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                                 GoogleApiClient.Builder(this)
                                                         .addApi(Places.GEO_DATA_API)
                                                         .enableAutoManage(this, this)
-                                                        .build())
+                                                        .build()),
+                storeRepository = MockStoreRepository(HttpApiFactory(BuildConfig.PRODUCT_API_BASE_URL)
+                                                              .createHttpAPi())
         )
     }
 
@@ -153,15 +159,26 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     override fun onResume() {
         super.onResume()
         if (locationPermissionGranted) requestStoresNearby()
-        else mapFragment.getMapAsync { map -> storeLocatorMapManager.setGoogleMap(map) }
+        else mapFragment.getMapAsync { map ->
+            map.isMyLocationEnabled = false
+            storeLocatorMapManager.setGoogleMap(map)
+        }
 
-        compositeDisposable += viewModel.observeAutoCompletePlaceResult(ItmSchedulers.io())
+        compositeDisposable += viewModel.observeAutoCompletePlaceResult()
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { predictions ->
                     val cursor = MatrixCursor(arrayOf(BaseColumns._ID, "text")).apply {
                         predictions.forEachIndexed { index, prediction -> addRow(arrayOf(index, prediction.fullText)) }
                     }
                     suggestionsAdapter.changeCursor(cursor)
+                }
+
+        compositeDisposable += viewModel.observeStoreNearbyResults()
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe {
+                    it.forEach {
+                        //TODO : display results on map
+                    }
                 }
 
         searchView.setOnSuggestionListener(object : SearchView.OnSuggestionListener {
@@ -200,6 +217,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     private fun requestStoresNearby() {
         mapFragment.getMapAsync { map ->
+            map.isMyLocationEnabled = true
             storeLocatorMapManager.setGoogleMap(map)
 
             compositeDisposable += viewModel.observeLastKnownLocation().subscribe { location -> storeLocatorMapManager.centerMap(location) }
@@ -207,11 +225,11 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             compositeDisposable += Observable
                     .combineLatest(storeLocatorMapManager.observeMapChange(),
                                    viewModel.observeLastKnownLocation().toObservable(),
-                                   BiFunction<CameraPosition, LatLon, Pair<CameraPosition, LatLon>> { cameraPosition, location ->
-                                       cameraPosition to location
+                                   BiFunction<StoreLocatorMapManager.MapUpdate, LatLon, Pair<StoreLocatorMapManager.MapUpdate, LatLon>> { mapUpdate, location ->
+                                       mapUpdate to location
                                    })
-                    .subscribe { (cameraPosition, latLon) ->
-                        //TODO Fire request stores nearby
+                    .subscribe { (mapUpdate, latLon) ->
+                        viewModel.newStoresQuery(latLon, mapUpdate.latLonBounds)
                     }
         }
     }

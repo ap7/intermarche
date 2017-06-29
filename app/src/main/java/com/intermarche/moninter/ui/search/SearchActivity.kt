@@ -19,7 +19,6 @@ import com.intermarche.moninter.network.BusinessException
 import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.network.NetworkUnavailableException
 import com.intermarche.moninter.network.ServiceUnavailableException
-import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.ViewModelHolder
 import com.intermarche.moninter.ui.search.SearchAdapter.OnItemClickListener
@@ -30,7 +29,7 @@ import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
-import java.util.Locale
+import java.util.*
 import kotlin.LazyThreadSafetyMode.NONE
 
 
@@ -133,7 +132,6 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
                 }
 
         disposables += viewModel.observeSearchResults()
-                .subscribeOn(ItmSchedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe { results ->
                     snackbars.forEach { it.dismiss() }

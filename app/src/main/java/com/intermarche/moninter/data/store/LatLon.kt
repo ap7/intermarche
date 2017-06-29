@@ -1,10 +1,12 @@
-package com.intermarche.moninter.ui.store
+package com.intermarche.moninter.data.store
 
 import java.lang.Math.cos
 import java.lang.Math.toDegrees
 import java.lang.Math.toRadians
 
-data class LatLon(val latitude: Double, val longitude: Double)
+data class LatLon(val latitude: Double, val longitude: Double) {
+    override fun toString() = "$latitude,$longitude"
+}
 
 data class LatLonBounds(val southWest: LatLon, val northEast: LatLon) {
     companion object {

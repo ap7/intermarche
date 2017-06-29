@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.location.Location
 import android.os.Build.VERSION_CODES
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.network.NetworkInfoService
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.utils.given

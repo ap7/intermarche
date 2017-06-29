@@ -4,8 +4,7 @@ import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.location.places.AutocompletePrediction
 import com.google.android.gms.location.places.AutocompletePredictionBuffer
 import com.google.android.gms.location.places.GeoDataApi
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.LatLngBounds
+import com.intermarche.moninter.data.store.LatLonBounds
 import io.reactivex.Single
 
 interface PlaceSearch {
@@ -43,8 +42,6 @@ private fun <R> AutocompletePredictionBuffer.use(block: (AutocompletePredictionB
     return let { block(it).apply { release() } }
 }
 
-private fun LatLon.toLatLng() = LatLng(latitude, longitude)
-private fun LatLonBounds.toLatLngBounds() = LatLngBounds(southWest.toLatLng(), northEast.toLatLng())
 private fun AutocompletePrediction.toAutoCompletePrediction() = PlaceSearch.AutocompletePrediction(placeId!!,
                                                                                                    getFullText(null),
                                                                                                    getPrimaryText(null),

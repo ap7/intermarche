@@ -14,7 +14,11 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.ConcurrentShoppingCart
 import com.intermarche.moninter.data.NetworkProductRepository
-import com.intermarche.moninter.network.*
+import com.intermarche.moninter.network.AndroidNetworkInfoService
+import com.intermarche.moninter.network.BusinessException
+import com.intermarche.moninter.network.HttpApiFactory
+import com.intermarche.moninter.network.NetworkUnavailableException
+import com.intermarche.moninter.network.ServiceUnavailableException
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.ViewModelHolder
 import com.intermarche.moninter.ui.search.SearchAdapter.OnItemClickListener

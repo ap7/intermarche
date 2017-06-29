@@ -7,12 +7,12 @@ import java.util.concurrent.ThreadLocalRandom
 
 interface StoreRepository {
     fun searchStores(query: Query): Single<List<StoreLight>>
-    data class Query(val latLon: LatLon, val resultsNbr: Int, val zone: LatLonBounds)
+    data class Query(val latLon: LatLon, val minResult: Int, val zone: LatLonBounds)
 }
 
 class NetworkStoreRepository(private val storeApi: StoreApi) : StoreRepository {
     override fun searchStores(query: StoreRepository.Query): Single<List<StoreLight>> {
-        return storeApi.search(query.latLon.latitude, query.latLon.longitude, query.resultsNbr, query.zone.toString())
+        return storeApi.search(query.latLon.latitude, query.latLon.longitude, query.minResult, query.zone.toString())
                 .map { response -> response.results.map { it.toStoreLight() } }
     }
 }

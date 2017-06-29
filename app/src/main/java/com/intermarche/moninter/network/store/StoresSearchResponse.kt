@@ -6,7 +6,7 @@ import com.intermarche.moninter.data.store.LatLonBounds
 data class StoresSearchResponse(@SerializedName("longitude") val longitude: Double,
                                 @SerializedName("latitude") val latitude: Double,
                                 @SerializedName("zone") val zone: StoresSearchResponse.Zone,
-                                @SerializedName("nombreResult") val metadata: Int,
+                                @SerializedName("nombreResult") val nbResult: Int,
                                 @SerializedName("resultat") val results: List<StoreLightJson>) {
 
     data class Zone(@SerializedName("x1") val x1: Double,

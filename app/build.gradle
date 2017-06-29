@@ -27,7 +27,6 @@ android {
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         buildConfigField "String", "PRODUCT_API_BASE_URL", "\"http://stub-recherche-produits.int.red.mousquetaires.com/\""
-        buildConfigField "String", "STORE_API_BASE_URL", "\"http://stub-recherche-produits.int.red.mousquetaires.com/\""
         ext.betaDistributionGroupAliases = "RED"
     }
     buildTypes {

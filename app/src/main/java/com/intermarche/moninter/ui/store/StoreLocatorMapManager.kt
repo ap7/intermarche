@@ -4,14 +4,14 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.LatLonBounds
-import com.intermarche.moninter.data.store.StoreLight
 import io.reactivex.Observable
 
 class StoreLocatorMapManager {
-
+    private lateinit var markers: MutableMap<String, Marker>
     private var map: GoogleMap? = null
         set(value) {
             field = value
@@ -44,10 +44,8 @@ class StoreLocatorMapManager {
     }
 
 
-    fun drawPin(lat: Double, lon: Double, title: String) {
-        map?.addMarker(MarkerOptions()
-                .position(LatLng(lat, lon))
-                .title(title))
+    fun addMarker(latLon: LatLon, pos: String, title: String) {
+        map?.let { markers[pos] = it.addMarker(MarkerOptions().position(latLon.toLatLng()).title(title)) }
     }
 
     data class MapUpdate(val cameraPosition: CameraPosition, val latLonBounds: LatLonBounds)

@@ -21,8 +21,7 @@ data class Store @ParcelConstructor constructor(
     @Parcel(Parcel.Serialization.BEAN)
     data class Address @ParcelConstructor constructor(val address: String,
                                                       val additionalAddress: String,
-                                                      val latitude: Double,
-                                                      val longitude: Double,
+                                                      val latLon: LatLon,
                                                       val postCode: String,
                                                       val townLabel: String,
                                                       val region: String)
@@ -47,43 +46,42 @@ data class Store @ParcelConstructor constructor(
 
 fun StoreJson.Address.toAddress(): Store.Address {
     return Store.Address(address = address,
-            additionalAddress = additionalAddress,
-            longitude = longitude,
-            latitude = latitude,
-            postCode = postCode,
-            townLabel = townLabel,
-            region = region)
+                         additionalAddress = additionalAddress,
+                         latLon = LatLon(latitude, longitude),
+                         postCode = postCode,
+                         townLabel = townLabel,
+                         region = region)
 }
 
 fun StoreJson.Service.toService(): Store.Service {
     return Store.Service(serviceCode = serviceCode,
-            serviceName = serviceName,
-            serviceLabel = serviceLabel)
+                         serviceName = serviceName,
+                         serviceLabel = serviceLabel)
 }
 
 fun StoreJson.ECommerceServices.toECommerceServices(): Store.ECommerceServices {
     return Store.ECommerceServices(pickup = pickup,
-            drive = drive,
-            delivery = delivery,
-            drive24 = drive24)
+                                   drive = drive,
+                                   delivery = delivery,
+                                   drive24 = drive24)
 }
 
 fun StoreJson.OpeningHour.toOpenningHour(): Store.OpeningHour {
     return Store.OpeningHour(day = day,
-            from = from,
-            to = to)
+                             from = from,
+                             to = to)
 }
 
 fun StoreJson.toStore(): Store {
     return Store(pos = pos,
-            tradeNameId = tradeNameId,
-            tradeNameLabel = tradeNameLabel,
-            modelId = modelId,
-            modelLabel = modelLabel,
-            distance = distance,
-            address = address.toAddress(),
-            services = services.map { it.toService() },
-            eCommerceServices = eCommerceServices.toECommerceServices(),
-            openingHours = openingHours.map { it.toOpenningHour() })
+                 tradeNameId = tradeNameId,
+                 tradeNameLabel = tradeNameLabel,
+                 modelId = modelId,
+                 modelLabel = modelLabel,
+                 distance = distance,
+                 address = address.toAddress(),
+                 services = services.map { it.toService() },
+                 eCommerceServices = eCommerceServices.toECommerceServices(),
+                 openingHours = openingHours.map { it.toOpenningHour() })
 }
 

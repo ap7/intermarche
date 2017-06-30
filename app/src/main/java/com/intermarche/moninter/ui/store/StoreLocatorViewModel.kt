@@ -60,4 +60,8 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
         storesQueryRelay.accept(Query(latLon, MIN_RESULT, latLonBounds))
     }
 
+    fun observeErrors(): Observable<Throwable> {
+        return errorsRelay
+    }
+
 }

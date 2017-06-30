@@ -17,8 +17,6 @@ class NetworkStoreRepository(private val storeApi: StoreApi) : StoreRepository {
     }
 }
 
-
-
 class MockStoreRepository(private val storeApi: StoreApi) : StoreRepository {
     override fun searchStores(query: StoreRepository.Query): Single<List<StoreLight>> {
         var storesList = getRandomStores(query)

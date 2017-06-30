@@ -53,4 +53,12 @@ class StoreLocatorMapManager {
     fun clearMap() {
         map?.clear()
     }
+
+    fun purgeMarkers(newMarkers: List<String>) {
+        markers.filter { newMarkers.contains(it.key) }
+    }
+
+    fun  isNewMarker(pos: String): Boolean {
+        return !markers.containsKey(pos)
+    }
 }

@@ -17,6 +17,7 @@ import android.support.v4.widget.SimpleCursorAdapter
 import android.support.v7.widget.SearchView
 import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.support.v7.widget.Toolbar
+import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.WindowManager
@@ -176,16 +177,20 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         compositeDisposable += viewModel.observeStoreNearbyResult()
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe {
-                    storeLocatorMapManager.clearMap()
-                    it.forEach {
+                    storeLocatorMapManager.purgeMarkers(it.map { it.pos })
+                    it.filter { storeLocatorMapManager.isNewMarker(it.pos) }.forEach {
                         storeLocatorMapManager.addMarker(LatLon(it.address.latitude, it.address.longitude), it.pos, it.tradeNameLabel)
                     }
                 }
 
+        compositeDisposable += viewModel.observeErrors().subscribe { error ->
+            Log.e(StoreLocatorActivity::class.java.canonicalName, "error happened during communication with server ", error)
+        }
+
         searchView.setOnSuggestionListener(object : SearchView.OnSuggestionListener {
 
             override fun onSuggestionClick(position: Int): Boolean {
-                val cursor: Cursor = searchView.suggestionsAdapter.cursor.apply { moveToPosition(position) }
+                val cursor = searchView.suggestionsAdapter.cursor.apply { moveToPosition(position) }
                 searchView.setQuery(cursor.getString(cursor.getColumnIndex("text")), false)
                 return true
             }

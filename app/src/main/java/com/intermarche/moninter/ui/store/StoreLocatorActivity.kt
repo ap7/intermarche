@@ -106,9 +106,10 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             onFocusChangeListener = OnFocusChangeListener { _, hasFocus -> if (hasFocus) storeListLayoutManager.state = STATE_HIDDEN }
 
             onQueryTextListener = object : OnQueryTextListener {
-                override fun onQueryTextSubmit(text: String) = onQueryTextChange(text)
+                override fun onQueryTextSubmit(text: String) = viewModel.newGeocodeQuery(text)
                 override fun onQueryTextChange(text: String) = viewModel.newAutoCompleteQuery(text)
             }
+
         }
 
         when (checkSelfPermission(this, permission.ACCESS_FINE_LOCATION)) {
@@ -192,6 +193,13 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                     }
                     storeListLayoutManager.bind(stores)
                     storeMapManager.setMarkers(stores)
+                }
+
+        compositeDisposable += viewModel.observeGeocodeResult()
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { place ->
+                    storeMapManager.centerMap(place.latLon)
+                    //storeMapManager.addMarker(place.latLon, place.id, place.name.toString())
                 }
 
         compositeDisposable += viewModel.observeAutoCompletePlaceResult()

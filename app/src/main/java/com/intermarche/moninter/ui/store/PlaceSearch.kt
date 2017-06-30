@@ -20,14 +20,14 @@ interface PlaceSearch {
 
     data class Place(val id: String,
                      val address: CharSequence,
-                     val locale: Locale,
-                     val name: CharSequence,
+                     val locale: Locale?,
+                     val name: CharSequence?,
                      val latLon: LatLon,
-                     val websiteUri: Uri,
-                     val phoneNumber: CharSequence,
-                     val rating: Float,
-                     val priceLevel: Int,
-                     val attributions: CharSequence)
+                     val websiteUri: Uri?,
+                     val phoneNumber: CharSequence?,
+                     val rating: Float?,
+                     val priceLevel: Int?,
+                     val attributions: CharSequence?)
 
 
     fun autocomplete(query: String, bounds: LatLonBounds): List<AutocompletePrediction>

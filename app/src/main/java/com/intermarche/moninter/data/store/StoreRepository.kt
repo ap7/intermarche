@@ -6,7 +6,6 @@ import com.google.gson.Gson
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.Store.Address
 import com.intermarche.moninter.network.store.StoreApi
-import com.intermarche.moninter.ui.store.PlaceSearch.Place
 import io.reactivex.Single
 import java.io.InputStreamReader
 

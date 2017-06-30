@@ -42,7 +42,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                 .switchMap { (text, bounds) -> placeSearch.autocompleteSingle(text, bounds).toObservable() }
     }
 
-    fun observeStoreNearbyResults(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<StoreLight>> {
+    fun observeStoreNearbyResult(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<StoreLight>> {
         return storesQueryRelay
                 .switchMap { query ->
                     storeRepository.searchStores(query).toObservable()
@@ -58,6 +58,10 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
 
     fun newStoresQuery(latLon: LatLon, latLonBounds: LatLonBounds){
         storesQueryRelay.accept(Query(latLon, MIN_RESULT, latLonBounds))
+    }
+
+    fun observeErrors(): Observable<Throwable> {
+        return errorsRelay
     }
 
 }

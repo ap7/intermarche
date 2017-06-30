@@ -11,7 +11,7 @@ import com.intermarche.moninter.data.store.LatLonBounds
 import io.reactivex.Observable
 
 class StoreLocatorMapManager {
-    private lateinit var markers: MutableMap<String, Marker>
+    private val markers: MutableMap<String, Marker> = mutableMapOf()
     private var map: GoogleMap? = null
         set(value) {
             field = value
@@ -49,4 +49,16 @@ class StoreLocatorMapManager {
     }
 
     data class MapUpdate(val cameraPosition: CameraPosition, val latLonBounds: LatLonBounds)
+
+    fun clearMap() {
+        map?.clear()
+    }
+
+    fun purgeMarkers(newMarkers: List<String>) {
+        markers.filter { newMarkers.contains(it.key) }
+    }
+
+    fun  isNewMarker(pos: String): Boolean {
+        return !markers.containsKey(pos)
+    }
 }

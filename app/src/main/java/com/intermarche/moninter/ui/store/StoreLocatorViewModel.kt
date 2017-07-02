@@ -7,7 +7,7 @@ import com.intermarche.moninter.data.store.StoreRepository
 import com.intermarche.moninter.data.store.StoreRepository.Query
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
-import com.intermarche.moninter.ui.store.PlaceSearch.Place
+import com.intermarche.moninter.ui.store.PlaceSearch.GeocodeQuery
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Maybe
 import io.reactivex.Observable
@@ -20,10 +20,14 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                             private val storeRepository: StoreRepository,
                             private val userPreferences: UserPreferences) {
 
+    companion object {
+        private const val MAX_GEOCODE_RESULT = 5
+    }
+
     private val DEFAULT_BOUNDARIES = LatLonBounds(northEast = LatLon(49.668785, 5.217207),
                                                   southWest = LatLon(43.322318, -1.588831))
     private val autocompleteQueryRelay = PublishRelay.create<String>()
-    private val geocodeQueryRelay = PublishRelay.create<String>()
+    private val geocodeQueryRelay = PublishRelay.create<GeocodeQuery>()
     private val errorsRelay = PublishRelay.create<Throwable>()
 
 
@@ -65,19 +69,20 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                 }
     }
 
-    fun observeGeocodeResult(scheduler: Scheduler = ItmSchedulers.io()): Observable<Place> {
+    fun observeGeocodeResult(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<PlaceSearch.Address>> {
         return geocodeQueryRelay
                 .switchMap { query ->
-                    placeSearch.obtainGeocodeSingle(query).toObservable()
+                    placeSearch.obtainGeocodeFromAddressSingle(query)
+                            .toObservable()
                             .subscribeOn(scheduler)
                             .doOnError { errorsRelay.accept(it) }
                 }
 
     }
 
-    fun newGeocodeQuery(placeId: String): Boolean {
-        geocodeQueryRelay.accept(placeId)
-        return true;
+    fun newGeocodeQuery(address: String): Boolean {
+        geocodeQueryRelay.accept(GeocodeQuery(address, MAX_GEOCODE_RESULT, DEFAULT_BOUNDARIES))
+        return true
     }
 
     fun observeErrors(): Observable<Throwable> {

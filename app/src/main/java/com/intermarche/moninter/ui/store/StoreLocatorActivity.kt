@@ -5,6 +5,7 @@ import android.app.AlertDialog
 import android.content.Context
 import android.content.pm.PackageManager.PERMISSION_DENIED
 import android.content.pm.PackageManager.PERMISSION_GRANTED
+import android.location.Geocoder
 import android.os.Bundle
 import android.support.design.widget.BottomSheetBehavior.STATE_COLLAPSED
 import android.support.design.widget.BottomSheetBehavior.STATE_HIDDEN
@@ -42,6 +43,7 @@ import com.intermarche.moninter.utils.startActivity
 import com.intermarche.moninter.utils.tint
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
+import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE
 
 
@@ -69,7 +71,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                                 GoogleApiClient.Builder(this)
                                                         .addApi(Places.GEO_DATA_API)
                                                         .enableAutoManage(this, this)
-                                                        .build()),
+                                                        .build(), Geocoder(this, Locale.getDefault())),
                 storeRepository = MockStoreRepository(this),
                 userPreferences = UserPreferences(AndroidSharedPreferencesStorage(this))
         )
@@ -197,9 +199,15 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
         compositeDisposable += viewModel.observeGeocodeResult()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { place ->
-                    storeMapManager.centerMap(place.latLon)
-                    //storeMapManager.addMarker(place.latLon, place.id, place.name.toString())
+                .subscribe { places ->
+                    //storeMapManager.centerMap(places.latLon)
+                    if (places.size == 1) {
+                        //searchView.setQuery(places[0].featureName, false)
+                        storeMapManager.centerMap(places[0].latLon)
+                        //storeMapManager.addMarker(places[0].latLon, places[0].featureName, places[0].featureName)
+                    } else {
+                        Log.i(StoreLocatorActivity::class.java.canonicalName, "Geocoding request returned  ${places.size} element")
+                    }
                 }
 
         compositeDisposable += viewModel.observeAutoCompletePlaceResult()

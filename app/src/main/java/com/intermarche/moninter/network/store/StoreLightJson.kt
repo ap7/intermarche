@@ -12,5 +12,4 @@ data class StoreLightJson(
         @SerializedName("address") val address: StoreJson.Address,
         @SerializedName("services") val services: List<StoreJson.Service>,
         @SerializedName("ECommerceServices") val eCommerceServices: StoreJson.ECommerceServices,
-        @SerializedName("openingHours") val openingHours: List<StoreJson.OpeningHour>) {
-}
+        @SerializedName("openingHours") val openingHours: List<StoreJson.OpeningHour>)

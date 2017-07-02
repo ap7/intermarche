@@ -84,10 +84,22 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
         geocodeQueryRelay.accept(GeocodeQuery(address, MAX_GEOCODE_RESULT, DEFAULT_BOUNDARIES))
         return true
     }
+//
+//    fun newGeocodeQuery(address: String, originLatLonBounds: LatLonBounds) {
+//        geocodeQueryRelay.accept(GeocodeQuery(address, MAX_GEOCODE_RESULT, DEFAULT_BOUNDARIES))
+//    }
+//
+//    fun newStoresAroundPointQuery(latLon: LatLon, latLonBounds: LatLonBounds) {
+//        storesQueryRelay.accept(Query(latLon, MIN_RESULT, latLonBounds))
+//    }
 
     fun observeErrors(): Observable<Throwable> {
         return errorsRelay
     }
+//
+//    fun getBoundriesFromLatLon(latLon: LatLon){
+//
+//    }
 
     fun saveStore(storeId: String) {
         userPreferences.saveStore(storeId)

@@ -19,6 +19,7 @@ interface PlaceSearch {
                                       val secondaryText: CharSequence)
 
     data class Address(val featureName: String,
+//                       val addressLines: List<String>,
                        val latLon: LatLon)
 
 
@@ -55,7 +56,7 @@ class GooglePlaceSearch(private val geoDataApi: GeoDataApi,
         return geocoder
                 .getFromLocationName(address, maxResults, bounds.southWest.latitude, bounds.southWest.longitude,
                                      bounds.northEast.latitude, bounds.northEast.longitude)
-                .map { it.toAddress() }
+                .map { it.toAddress()}
 
     }
 
@@ -76,5 +77,15 @@ private fun AutocompletePrediction.toAutoCompletePrediction() = PlaceSearch.Auto
                                                                                                    getFullText(null),
                                                                                                    getPrimaryText(null),
                                                                                                    getSecondaryText(null))
-private fun Address.toAddress() = PlaceSearch.Address("${getAddressLine(0)}, $locality, $postalCode, $countryName",
-                                                      LatLon(latitude, longitude))
+
+private fun Address.toAddress(): PlaceSearch.Address {
+    var address = String() //featureName
+    for (i in 0..maxAddressLineIndex) {
+        address += ", ${getAddressLine(i)}"
+    }
+    //if (!locality.isNullOrEmpty()) address += ", $locality"
+//    if (!postalCode.isNullOrEmpty()) address += ", $postalCode"
+//    if (!countryName.isNullOrEmpty()) address += ", $countryName"
+
+    return PlaceSearch.Address(address, LatLon(latitude, longitude))
+}

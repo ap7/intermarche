@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.store
 
+import android.util.Log
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.LatLonBounds
 import com.intermarche.moninter.data.store.StoreLight
@@ -29,7 +30,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
 
 
     fun observeLastKnownLocation(): Maybe<LatLon> {
-        return locationSource.observeCurrentLocation()
+        return locationSource.observeCurrentLocation().doOnSuccess{ Log.w("LAST LOCATION", "$it")}
     }
 
     fun observeAutoCompletePlaceResult(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<AutocompletePrediction>> {
@@ -45,8 +46,9 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
     }
 
 
-    fun newAutoCompleteQuery(text: String) {
+    fun newAutoCompleteQuery(text: String):Boolean {
         autocompleteQueryRelay.accept(text)
+        return true
     }
 
     fun requestStoresNearby(latLon: LatLon, latLonBounds: LatLonBounds, minResults: Int): Single<List<StoreLight>> {

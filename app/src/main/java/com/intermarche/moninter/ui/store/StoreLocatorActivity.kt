@@ -5,22 +5,12 @@ import android.app.AlertDialog
 import android.content.Context
 import android.content.pm.PackageManager.PERMISSION_DENIED
 import android.content.pm.PackageManager.PERMISSION_GRANTED
-import android.database.MatrixCursor
 import android.os.Bundle
-import android.provider.BaseColumns
-import android.support.design.widget.BottomSheetBehavior
-import android.support.design.widget.BottomSheetBehavior.BottomSheetCallback
 import android.support.design.widget.BottomSheetBehavior.STATE_COLLAPSED
-import android.support.design.widget.BottomSheetBehavior.STATE_EXPANDED
 import android.support.design.widget.BottomSheetBehavior.STATE_HIDDEN
 import android.support.v4.app.ActivityCompat.requestPermissions
 import android.support.v4.app.ActivityCompat.shouldShowRequestPermissionRationale
 import android.support.v4.content.ContextCompat.checkSelfPermission
-import android.support.v4.widget.CursorAdapter
-import android.support.v4.widget.SimpleCursorAdapter
-import android.support.v7.widget.LinearLayoutManager
-import android.support.v7.widget.RecyclerView
-import android.support.v7.widget.SearchView
 import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.support.v7.widget.Toolbar
 import android.util.Log
@@ -28,8 +18,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
-import android.view.ViewTreeObserver.OnGlobalLayoutListener
-import android.view.WindowManager
+import android.view.View.OnFocusChangeListener
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
@@ -46,7 +35,6 @@ import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
-import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.startActivity
 import com.intermarche.moninter.utils.tint
 import io.reactivex.Observable
@@ -64,19 +52,14 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     }
 
     private val rootView by bindView<View>(R.id.store_locator_rootview)
-    private val toolbar by bindView <Toolbar>(R.id.store_locator_toolbar)
-    private val mapFragment by lazy(NONE) { supportFragmentManager.findFragmentById(R.id.store_locator_map) as TouchableMapFragment }
-    private val searchView by bindView<SearchView>(R.id.store_locator_toolbar_searchview)
-    private val storeAdapter by lazy(NONE) { StoreListAdapter(this) }
-    private val bottomSheetRecyclerView by bindView<RecyclerView>(R.id.store_locator_recyclerview)
-    private val bottomSheetBehavior by lazy(NONE) { BottomSheetBehavior.from(bottomSheetRecyclerView) }
-    private val storeHeaderBottom by bindView<StoreLocatorBottomStatusLayout>(R.id.store_locator_header_bottom)
-    private val storeHeaderTop by bindView<StoreListHeaderLayout>(R.id.store_locator_header_top)
 
     private var rationaleDialog: AlertDialog? = null
 
-    private val storeLocatorMapManager = StoreLocatorMapManager()
+    private lateinit var storeListLayoutManager: StoreListLayoutManager
+    private lateinit var searchLayoutManager: SearchLayoutManager
 
+    private val storeLocatorMapManager = MapManager()
+    private val mapFragment by lazy(NONE) { supportFragmentManager.findFragmentById(R.id.store_locator_map) as TouchableMapFragment }
     private val mapObservable by lazy(NONE) {
         mapFragment.mapAsObservable
                 .doOnSuccess { map ->
@@ -102,109 +85,41 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         )
     }
 
-    private val suggestionsAdapter: SimpleCursorAdapter by lazy(NONE) {
-        val from = arrayOf("text")
-        val to = intArrayOf(android.R.id.text1)
-        SimpleCursorAdapter(this, android.R.layout.simple_spinner_dropdown_item, null, from, to, CursorAdapter.FLAG_REGISTER_CONTENT_OBSERVER)
-    }
 
     private val compositeDisposable = CompositeDisposable()
     private var locationPermissionGranted = false
-    private var shouldCollapseStoresBottomSheet: Boolean = false
+    private var shouldCollapseStoresBottomSheet = false
     private var minStoreResults = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setSupportActionBar(toolbar)
+        setSupportActionBar(findViewById(R.id.store_locator_toolbar) as Toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
-        rootView.viewTreeObserver.addOnGlobalLayoutListener(object : OnGlobalLayoutListener {
-            override fun onGlobalLayout() {
-                rootView.viewTreeObserver.removeOnGlobalLayoutListener(this)
-                bottomSheetBehavior.apply {
-                    peekHeight = rootView.height - rootView.width * 9 / 16
-                    state = BottomSheetBehavior.STATE_HIDDEN
-                    skipCollapsed = true
-                    isHideable = true
-                    setBottomSheetCallback(object : BottomSheetCallback() {
-                        private var lastState: Int = Integer.MIN_VALUE
-                        private var lastSlideOffset: Float = Float.MIN_VALUE
+        storeListLayoutManager = StoreListLayoutManager(rootView)
+        searchLayoutManager = SearchLayoutManager(rootView).apply {
+            onFocusChangeListener = OnFocusChangeListener { _, hasFocus -> if (hasFocus) storeListLayoutManager.state = STATE_HIDDEN }
 
-                        override fun onStateChanged(bottomSheet: View, newState: Int) {
-                            when (newState) {
-                                STATE_COLLAPSED -> {
-                                }
-                                STATE_HIDDEN -> {
-                                }
-                            }
-                            lastState = newState
-                        }
+            onQueryTextListener = object : OnQueryTextListener {
+                override fun onQueryTextSubmit(text: String) = onQueryTextChange(text)
 
-                        override fun onSlide(bottomSheet: View, slideOffset: Float) {
-                            when {
-                                slideOffset >= 1f -> if (bottomSheet.top == toolbar.top) storeHeaderTop.visibility = View.VISIBLE
-                                slideOffset <= -1f -> storeHeaderBottom.show(200)
-                                else -> {
-                                    bottomSheetRecyclerView.apply {
-                                        if (scrollState != RecyclerView.SCROLL_STATE_IDLE) {
-                                            stopScroll()
-                                            scrollToPosition(0)
-                                        }
-                                    }
-                                    storeHeaderBottom.hide(50)
-                                    storeHeaderTop.visibility = View.GONE
-                                }
-                            }
-                            lastSlideOffset = slideOffset
-                        }
-                    })
+                override fun onQueryTextChange(text: String): Boolean {
+                    viewModel.newAutoCompleteQuery(text)
+                    return true
                 }
             }
-        })
-        bottomSheetRecyclerView.apply {
-            layoutManager = LinearLayoutManager(this@StoreLocatorActivity, LinearLayoutManager.VERTICAL, false)
-            adapter = storeAdapter
-        }
-
-        storeHeaderBottom.setOnClickListener {
-            if (!storeHeaderBottom.isLoading) bottomSheetBehavior.state = STATE_EXPANDED
         }
 
         mapFragment.setOnTouchListener { _, motionEvent ->
             if (motionEvent.action == MotionEvent.ACTION_DOWN) {
                 shouldCollapseStoresBottomSheet = false
                 minStoreResults = 0
-                bottomSheetBehavior.state = STATE_HIDDEN
+                storeListLayoutManager.state = STATE_HIDDEN
             }
         }
-
-        searchView.setOnSuggestionListener(object : SearchView.OnSuggestionListener {
-
-            override fun onSuggestionClick(position: Int): Boolean {
-                val cursor = searchView.suggestionsAdapter.cursor.apply { moveToPosition(position) }
-                searchView.setQuery(cursor.getString(cursor.getColumnIndex("text")), false)
-                return true
-            }
-
-            override fun onSuggestionSelect(position: Int): Boolean {
-                return true
-            }
-        })
-
-        searchView.setOnQueryTextFocusChangeListener { v, hasFocus ->
-            if (hasFocus) bottomSheetBehavior.state = STATE_HIDDEN
-        }
-        searchView.setOnQueryTextListener(object : OnQueryTextListener {
-            override fun onQueryTextSubmit(text: String) = onQueryTextChange(text)
-
-            override fun onQueryTextChange(text: String): Boolean {
-                viewModel.newAutoCompleteQuery(text)
-                return true
-            }
-        })
 
         when (checkSelfPermission(this, permission.ACCESS_FINE_LOCATION)) {
             PERMISSION_GRANTED -> {
-                searchView.clearFocus()
+                searchLayoutManager.clearFocus()
                 locationPermissionGranted = true
             }
             PERMISSION_DENIED -> {
@@ -217,15 +132,13 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.store_locator_menu, menu)
         menu.findItem(R.id.store_locator_menu_item_my_location).icon.tint(getColorCompat(R.color.accent))
-        searchView.suggestionsAdapter = suggestionsAdapter
         return super.onCreateOptionsMenu(menu)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             R.id.store_locator_menu_item_my_location -> {
-                currentFocus?.windowToken?.let { inputMethodManager.hideSoftInputFromWindow(it, 0) }
-                searchView.clearFocus()
+                searchLayoutManager.clearFocus()
                 if (locationPermissionGranted) {
                     compositeDisposable += viewModel.observeLastKnownLocation().subscribe { location ->
                         shouldCollapseStoresBottomSheet = true
@@ -250,10 +163,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
         compositeDisposable += mapObservable.toObservable()
                 .flatMap { storeLocatorMapManager.observeMapChange() }
-                .doOnNext {
-                    storeHeaderBottom.isLoading = true
-                    bottomSheetBehavior.state = STATE_HIDDEN
-                }
+                .doOnNext { storeListLayoutManager.isLoading = true }
                 .switchMap { (cameraPosition, latLonBounds) ->
                     viewModel.requestStoresNearby(cameraPosition.target.toLatLon(), latLonBounds, minStoreResults)
                             .toObservable()
@@ -262,27 +172,17 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { stores ->
-                    storeHeaderBottom.apply {
-                        bind(stores.size)
-                        isLoading = false
-                    }
                     if (shouldCollapseStoresBottomSheet) {
                         shouldCollapseStoresBottomSheet = false
-                        bottomSheetBehavior.state = STATE_COLLAPSED
+                        storeListLayoutManager.state = STATE_COLLAPSED
                     }
-                    storeHeaderTop.bind(stores.size)
-                    storeAdapter.data = stores
+                    storeListLayoutManager.bind(stores)
                     storeLocatorMapManager.setMarkers(stores)
                 }
 
         compositeDisposable += viewModel.observeAutoCompletePlaceResult()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { predictions ->
-                    val cursor = MatrixCursor(arrayOf(BaseColumns._ID, "text")).apply {
-                        predictions.forEachIndexed { index, prediction -> addRow(arrayOf(index, prediction.fullText)) }
-                    }
-                    suggestionsAdapter.changeCursor(cursor)
-                }
+                .subscribe(searchLayoutManager::setPredictions)
 
         compositeDisposable += viewModel.observeErrors().subscribe { error ->
             Log.e(StoreLocatorActivity::class.java.canonicalName, "error happened during communication with server ", error)
@@ -300,9 +200,9 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     }
 
     override fun onBackPressed() {
-        when (bottomSheetBehavior.state) {
+        when (storeListLayoutManager.state) {
             STATE_COLLAPSED -> super.onBackPressed()
-            else -> bottomSheetBehavior.state = STATE_COLLAPSED
+            else -> storeListLayoutManager.state = STATE_COLLAPSED
         }
     }
 
@@ -312,8 +212,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             locationPermissionGranted = true
         } else {
             locationPermissionGranted = false
-            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
-            searchView.apply { requestFocus() }
+            searchLayoutManager.requestFocus()
         }
     }
 

@@ -14,7 +14,7 @@ import com.intermarche.moninter.data.store.StoreLight
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 
-class StoreLocatorMapManager {
+class MapManager {
     private val markers = mutableMapOf<String, Marker>()
     private var map: GoogleMap? = null
 

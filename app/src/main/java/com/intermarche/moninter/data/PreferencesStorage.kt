@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data
 
 import android.content.Context
+import android.content.SharedPreferences
 import com.intermarche.moninter.R
 import io.reactivex.Maybe
 
@@ -15,19 +16,17 @@ interface PreferencesStorage {
 class AndroidSharedPreferencesStorage(private val context: Context) : PreferencesStorage {
 
     val fileNameKey: String = context.getString(R.string.store_preference_file_key)
+    val sharedPref: SharedPreferences = context.getSharedPreferences(fileNameKey, Context.MODE_PRIVATE)
 
     override fun get(key: String): String {
-        val sharedPref = context.getSharedPreferences(fileNameKey, Context.MODE_PRIVATE)
         return sharedPref.getString(key, "")
     }
 
     override fun save(key: String, value: String) {
-        val sharedPref = context.getSharedPreferences(fileNameKey, Context.MODE_PRIVATE)
         sharedPref.edit().putString(key, value).apply()
     }
 
     override fun contains(savedStoreKey: String): Boolean {
-        val sharedPref = context.getSharedPreferences(fileNameKey, Context.MODE_PRIVATE)
         return sharedPref.contains(savedStoreKey)
     }
 

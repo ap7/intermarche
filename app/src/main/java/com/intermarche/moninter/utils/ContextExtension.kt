@@ -16,6 +16,8 @@ inline fun <reified T> Context.intentFor() = Intent(this, T::class.java)
 inline fun <reified T : Activity> Context.startActivity() = startActivity(intentFor<T>())
 
 inline fun <reified T : View?> Activity.bindView(viewId: Int): Lazy<T> = lazy(LazyThreadSafetyMode.NONE) { findViewById(viewId) as T }
+fun <T> View.findView(resId: Int) = findViewById(resId) as T
+
 fun Context.inflate(resource: Int, parent: ViewGroup? = null, attachToRoot: Boolean = false) = LayoutInflater.from(this).inflate(resource, parent, attachToRoot)
 
 fun Context.isPermissionGranted(permission: String) =

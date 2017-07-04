@@ -2,7 +2,7 @@ package com.intermarche.moninter.data.store
 
 import com.intermarche.moninter.network.store.StoreApi
 import io.reactivex.Single
-import java.util.*
+import java.util.Random
 import java.util.concurrent.ThreadLocalRandom
 
 interface StoreRepository {
@@ -19,11 +19,9 @@ class NetworkStoreRepository(private val storeApi: StoreApi) : StoreRepository {
 
 class MockStoreRepository(private val storeApi: StoreApi) : StoreRepository {
     override fun searchStores(query: StoreRepository.Query): Single<List<StoreLight>> {
-        var storesList = getRandomStores(query)
-
         return Single.create { emitter ->
             try {
-                emitter.onSuccess(storesList)
+                emitter.onSuccess(getRandomStores(query))
             } catch (e: Exception) {
                 emitter.onError(e)
             }
@@ -32,9 +30,13 @@ class MockStoreRepository(private val storeApi: StoreApi) : StoreRepository {
     }
 
     private fun getRandomStores(query: StoreRepository.Query): MutableList<StoreLight> {
+        try {
+            Thread.sleep(2000)
+        } catch (e: Exception) {
+        }
         val random = Random()
         val storesNnb = random.nextInt(20 + 1 + 1) + 1
-        var storesList = mutableListOf<StoreLight>()
+        val storesList = mutableListOf<StoreLight>()
         for (i in 1..storesNnb) {
             val minLon: Double
             val maxLon: Double
@@ -57,8 +59,8 @@ class MockStoreRepository(private val storeApi: StoreApi) : StoreRepository {
             val coordOffsetLong = ThreadLocalRandom.current().nextDouble(minLon, maxLon)
             val coordOffsetLat = ThreadLocalRandom.current().nextDouble(minLat, maxLat)
             storesList.add(StoreLight("$i", "tradeName$i", "tradeNameLabel$i", "", "", 2,
-                    Store.Address("", "", coordOffsetLat, coordOffsetLong, "", "", ""),
-                    listOf<Store.Service>(), Store.ECommerceServices(false, false, false, false), listOf<Store.OpeningHour>()))
+                                      Store.Address("", "", LatLon(coordOffsetLat, coordOffsetLong), "", "", ""),
+                                      listOf<Store.Service>(), Store.ECommerceServices(false, false, false, false), listOf<Store.OpeningHour>()))
         }
         return storesList
     }

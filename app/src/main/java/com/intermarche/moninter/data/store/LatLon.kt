@@ -1,10 +1,13 @@
 package com.intermarche.moninter.data.store
 
+import org.parceler.Parcel
+import org.parceler.ParcelConstructor
 import java.lang.Math.cos
 import java.lang.Math.toDegrees
 import java.lang.Math.toRadians
 
-data class LatLon(val latitude: Double, val longitude: Double) {
+@Parcel(Parcel.Serialization.BEAN)
+data class LatLon @ParcelConstructor constructor(val latitude: Double, val longitude: Double) {
     override fun toString() = "$latitude,$longitude"
 }
 

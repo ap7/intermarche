@@ -5,45 +5,39 @@ import android.app.AlertDialog
 import android.content.Context
 import android.content.pm.PackageManager.PERMISSION_DENIED
 import android.content.pm.PackageManager.PERMISSION_GRANTED
-import android.database.Cursor
-import android.database.MatrixCursor
 import android.os.Bundle
-import android.provider.BaseColumns
+import android.support.design.widget.BottomSheetBehavior.STATE_COLLAPSED
+import android.support.design.widget.BottomSheetBehavior.STATE_HIDDEN
 import android.support.v4.app.ActivityCompat.requestPermissions
 import android.support.v4.app.ActivityCompat.shouldShowRequestPermissionRationale
 import android.support.v4.content.ContextCompat.checkSelfPermission
-import android.support.v4.widget.CursorAdapter
-import android.support.v4.widget.SimpleCursorAdapter
-import android.support.v7.widget.SearchView
 import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.support.v7.widget.Toolbar
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
-import android.view.WindowManager
+import android.view.MotionEvent
+import android.view.View
+import android.view.View.OnFocusChangeListener
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
+import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.places.Places
-import com.google.android.gms.maps.SupportMapFragment
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.MockStoreRepository
 import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
-import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.startActivity
 import com.intermarche.moninter.utils.tint
 import io.reactivex.Observable
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.functions.BiFunction
 import kotlin.LazyThreadSafetyMode.NONE
 
 
@@ -55,11 +49,13 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         }
     }
 
-    private val mapFragment by lazy(NONE) { supportFragmentManager.findFragmentById(R.id.store_locator_map) as SupportMapFragment }
-    private val searchView by bindView<SearchView>(R.id.store_locator_toolbar_searchview)
+    private val rootView by bindView<View>(R.id.store_locator_rootview)
+
     private var rationaleDialog: AlertDialog? = null
 
-    private val storeLocatorMapManager = StoreLocatorMapManager()
+    private lateinit var storeListLayoutManager: StoreListLayoutManager
+    private lateinit var searchLayoutManager: SearchLayoutManager
+    private lateinit var storeMapManager: StoreMapManager
 
     private val viewModel by lazy(NONE) {
         StoreLocatorViewModel(
@@ -75,22 +71,32 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         )
     }
 
-    private val suggestionsAdapter: SimpleCursorAdapter by lazy(NONE) {
-        val from = arrayOf("text")
-        val to = intArrayOf(android.R.id.text1)
-        SimpleCursorAdapter(this, android.R.layout.simple_spinner_dropdown_item, null, from, to, CursorAdapter.FLAG_REGISTER_CONTENT_OBSERVER)
-    }
 
     private val compositeDisposable = CompositeDisposable()
     private var locationPermissionGranted = false
+    private var shouldCollapseStoresBottomSheet = false
+    private var minStoreResults = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setSupportActionBar(findViewById(R.id.store_locator_toolbar) as Toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
+
+
+        storeListLayoutManager = StoreListLayoutManager(rootView)
+
+        searchLayoutManager = SearchLayoutManager(rootView).apply {
+            onFocusChangeListener = OnFocusChangeListener { _, hasFocus -> if (hasFocus) storeListLayoutManager.state = STATE_HIDDEN }
+
+            onQueryTextListener = object : OnQueryTextListener {
+                override fun onQueryTextSubmit(text: String) = onQueryTextChange(text)
+                override fun onQueryTextChange(text: String) = viewModel.newAutoCompleteQuery(text)
+            }
+        }
+
         when (checkSelfPermission(this, permission.ACCESS_FINE_LOCATION)) {
             PERMISSION_GRANTED -> {
-                searchView.clearFocus()
+                searchLayoutManager.clearFocus()
                 locationPermissionGranted = true
             }
             PERMISSION_DENIED -> {
@@ -98,27 +104,44 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 requestPermissions()
             }
         }
+
+        storeMapManager = StoreMapManager(supportFragmentManager.findFragmentById(R.id.store_locator_map) as TouchableMapFragment).apply {
+            onMapReady = { map ->
+                map.apply {
+                    isMyLocationEnabled = locationPermissionGranted
+                    uiSettings.apply {
+                        isZoomControlsEnabled = false
+                        isMyLocationButtonEnabled = false
+                    }
+                }
+            }
+            onTouchMapListener = { _, event ->
+                if (event.action == MotionEvent.ACTION_DOWN) {
+                    shouldCollapseStoresBottomSheet = false
+                    minStoreResults = 0
+                    storeListLayoutManager.state = STATE_HIDDEN
+                }
+            }
+        }
+
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.store_locator_menu, menu)
-        searchView.suggestionsAdapter = suggestionsAdapter
-        return true
-    }
-
-    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
-        super.onPrepareOptionsMenu(menu)
         menu.findItem(R.id.store_locator_menu_item_my_location).icon.tint(getColorCompat(R.color.accent))
-        return true
+        return super.onCreateOptionsMenu(menu)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             R.id.store_locator_menu_item_my_location -> {
-                currentFocus?.windowToken?.let { inputMethodManager.hideSoftInputFromWindow(it, 0) }
-                searchView.clearFocus()
+                searchLayoutManager.clearFocus()
                 if (locationPermissionGranted) {
-                    compositeDisposable += viewModel.observeLastKnownLocation().subscribe { location -> storeLocatorMapManager.centerMap(location) }
+                    compositeDisposable += viewModel.observeLastKnownLocation().subscribe { location ->
+                        shouldCollapseStoresBottomSheet = true
+                        minStoreResults = 10
+                        storeMapManager.centerMap(location)
+                    }
                 } else {
                     requestPermissions()
                 }
@@ -128,15 +151,65 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+
+        compositeDisposable += storeMapManager.map.toMaybe()
+                .flatMap { viewModel.observeLastKnownLocation() }
+                .subscribe { storeMapManager.centerMap(it) }
+
+        compositeDisposable += storeMapManager.map.toObservable()
+                .flatMap { storeMapManager.observeMapChange() }
+                .doOnNext { storeListLayoutManager.isLoading = true }
+                .switchMap { (cameraPosition, latLonBounds) ->
+                    viewModel.requestStoresNearby(cameraPosition.target.toLatLon(), latLonBounds, minStoreResults)
+                            .toObservable()
+                            .onErrorResumeNext(Observable.empty())
+                            .subscribeOn(ItmSchedulers.io())
+                }
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { stores ->
+                    if (shouldCollapseStoresBottomSheet) {
+                        shouldCollapseStoresBottomSheet = false
+                        storeListLayoutManager.state = STATE_COLLAPSED
+                    }
+                    storeListLayoutManager.bind(stores)
+                    storeMapManager.setMarkers(stores)
+                }
+
+        compositeDisposable += viewModel.observeAutoCompletePlaceResult()
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(searchLayoutManager::setPredictions)
+
+        compositeDisposable += viewModel.observeErrors().subscribe { error ->
+            Log.e(StoreLocatorActivity::class.java.canonicalName, "error happened during communication with server ", error)
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        compositeDisposable.clear()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        rationaleDialog?.dismiss()
+    }
+
+    override fun onBackPressed() {
+        when (storeListLayoutManager.state) {
+            STATE_COLLAPSED -> super.onBackPressed()
+            else -> storeListLayoutManager.state = STATE_COLLAPSED
+        }
+    }
+
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         if (requestCode == 1 && grantResults.isNotEmpty() && grantResults[0] == PERMISSION_GRANTED) {
-            requestStoresNearby()
+            storeMapManager.enableMyLocation(true)
             locationPermissionGranted = true
         } else {
             locationPermissionGranted = false
-            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
-            searchView.apply { requestFocus() }
-
+            searchLayoutManager.requestFocus()
         }
     }
 
@@ -155,89 +228,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 .setNegativeButton(android.R.string.cancel) { dialog, _ -> dialog.dismiss() }
                 .setCancelable(false)
                 .create()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        if (locationPermissionGranted) requestStoresNearby()
-        else mapFragment.getMapAsync { map ->
-            map.isMyLocationEnabled = false
-            storeLocatorMapManager.setGoogleMap(map)
-        }
-
-        compositeDisposable += viewModel.observeAutoCompletePlaceResult()
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe { predictions ->
-                    val cursor = MatrixCursor(arrayOf(BaseColumns._ID, "text")).apply {
-                        predictions.forEachIndexed { index, prediction -> addRow(arrayOf(index, prediction.fullText)) }
-                    }
-                    suggestionsAdapter.changeCursor(cursor)
-                }
-
-        compositeDisposable += viewModel.observeStoreNearbyResult()
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe {
-                    storeLocatorMapManager.purgeMarkers(it.map { it.pos })
-                    it.filter { storeLocatorMapManager.isNewMarker(it.pos) }.forEach {
-                        storeLocatorMapManager.addMarker(LatLon(it.address.latitude, it.address.longitude), it.pos, it.tradeNameLabel)
-                    }
-                }
-
-        compositeDisposable += viewModel.observeErrors().subscribe { error ->
-            Log.e(StoreLocatorActivity::class.java.canonicalName, "error happened during communication with server ", error)
-        }
-
-        searchView.setOnSuggestionListener(object : SearchView.OnSuggestionListener {
-
-            override fun onSuggestionClick(position: Int): Boolean {
-                val cursor = searchView.suggestionsAdapter.cursor.apply { moveToPosition(position) }
-                searchView.setQuery(cursor.getString(cursor.getColumnIndex("text")), false)
-                return true
-            }
-
-            override fun onSuggestionSelect(position: Int): Boolean {
-                return true
-            }
-        })
-
-        searchView.setOnQueryTextListener(object : OnQueryTextListener {
-            override fun onQueryTextSubmit(text: String) = onQueryTextChange(text)
-
-            override fun onQueryTextChange(text: String): Boolean {
-                viewModel.newAutoCompleteQuery(text)
-                return true
-            }
-        })
-
-    }
-
-    override fun onPause() {
-        super.onPause()
-        compositeDisposable.clear()
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        rationaleDialog?.dismiss()
-    }
-
-    private fun requestStoresNearby() {
-        mapFragment.getMapAsync { map ->
-            map.isMyLocationEnabled = true
-            storeLocatorMapManager.setGoogleMap(map)
-
-            compositeDisposable += viewModel.observeLastKnownLocation().subscribe { location -> storeLocatorMapManager.centerMap(location) }
-
-            compositeDisposable += Observable
-                    .combineLatest(storeLocatorMapManager.observeMapChange(),
-                                   viewModel.observeLastKnownLocation().toObservable(),
-                                   BiFunction<StoreLocatorMapManager.MapUpdate, LatLon, Pair<StoreLocatorMapManager.MapUpdate, LatLon>> { mapUpdate, location ->
-                                       mapUpdate to location
-                                   })
-                    .subscribe { (mapUpdate, latLon) ->
-                        viewModel.newStoresQuery(latLon, mapUpdate.latLonBounds)
-                    }
-        }
     }
 
     override fun onConnectionFailed(connectionResult: ConnectionResult) {

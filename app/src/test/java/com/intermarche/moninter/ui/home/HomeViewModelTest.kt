@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.home
 
+import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.MemoryShoppingCart
 import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.Product.MeasureUnit
@@ -9,6 +10,7 @@ import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.observers.TestObserver
 import org.junit.Before
 import org.junit.Test
+import org.mockito.Mock
 import java.util.Currency
 import java.util.Locale
 
@@ -16,6 +18,7 @@ class HomeViewModelTest {
 
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var viewModel: HomeViewModel
+    @Mock lateinit var sharedPreferencesStorage: AndroidSharedPreferencesStorage
     private val locale = Locale.FRANCE
 
     private val product = Product(ean13 = "3571492480009",
@@ -37,7 +40,7 @@ class HomeViewModelTest {
     @Before
     fun before() {
         shoppingCart = MemoryShoppingCart()
-        viewModel = HomeViewModel(shoppingCart, locale)
+        viewModel = HomeViewModel(shoppingCart, locale, sharedPreferencesStorage)
     }
 
     @Test

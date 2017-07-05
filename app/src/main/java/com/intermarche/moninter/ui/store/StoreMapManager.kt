@@ -65,11 +65,11 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
         }
     }
 
-    fun setMarkers(stores: Collection<StoreLight>) {
+    fun setMarkers(stores: Collection<StoreCellLayout.Model>) {
         clusterManager?.setItems(stores.map { StoreClusterItem(it) })
     }
 
-    fun addMarker(store: StoreLight) {
+    fun addMarker(store: StoreCellLayout.Model) {
         clusterManager?.apply {
             addItem(StoreClusterItem(store))
             cluster()

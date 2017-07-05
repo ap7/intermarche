@@ -15,9 +15,10 @@
     <string name="store_locator_permission_rationale_msg">L\'application a besoin d\'accéder à votre position</string>
     <string name="home_pick_store">Sélectionner un magasin</string>
     <string name="home_change_store">Changer de magasin</string>
+    <string name="store_locator_store_update_toast">Votre magasin préféré a été mis à jour</string>
     <plurals name="store_locator_list_header_nb_results">
-        <item quantity="zero">%d Résultat</item>
-        <item quantity="one">%d Résultat</item>
-        <item quantity="other">%d Résultats</item>
+        <item quantity="zero">%d Magasin</item>
+        <item quantity="one">%d Magasin</item>
+        <item quantity="other">%d Magasins</item>
     </plurals>
 </resources>

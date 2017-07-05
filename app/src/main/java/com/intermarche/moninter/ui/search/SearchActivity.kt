@@ -12,8 +12,10 @@ import android.widget.TextView
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.ConcurrentShoppingCart
 import com.intermarche.moninter.data.NetworkProductRepository
+import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.network.AndroidNetworkInfoService
 import com.intermarche.moninter.network.BusinessException
 import com.intermarche.moninter.network.HttpApiFactory
@@ -40,10 +42,9 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
         private const val STATE_RECYCLERVIEW = "STATE_RECYCLERVIEW"
         private const val STATE_ADAPTER = "STATE_ADAPTER"
 
-        fun start(source: Activity, pos: Int, disableAnimation: Boolean = false) {
+        fun start(source: Activity, disableAnimation: Boolean = false) {
             val intent = source.intentFor<SearchActivity>().apply {
                 putExtra(EXTRA_DISABLE_ANIMATION, disableAnimation)
-                putExtra(EXTRA_POS, pos)
                 if (disableAnimation) addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
             }
             source.startActivity(intent)
@@ -58,6 +59,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
             SearchViewModel(AndroidNetworkInfoService(this),
                             NetworkProductRepository(HttpApiFactory(BuildConfig.PRODUCT_API_BASE_URL).createHttpAPi()),
                             ConcurrentShoppingCart,
+                            UserPreferences(AndroidSharedPreferencesStorage(this)),
                             Locale.getDefault())
         }
 
@@ -105,7 +107,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
             override fun onQueryTextSubmit(text: String): Boolean {
                 currentFocus?.windowToken?.let { inputMethodManager.hideSoftInputFromWindow(it, 0) }
                 searchView.clearFocus()
-                viewModel.setSearchQuery(pos, text)
+                viewModel.setSearchQuery(text)
                 return true
             }
 

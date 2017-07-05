@@ -50,11 +50,8 @@ class MockStoreRepository(context: Context) : StoreRepository {
                                               townLabel = it.com),
                             modelId = "",
                             modelLabel = "",
-                            tradeNameLabel = "Intermarché ${it.nos}",
+                            tradeNameLabel = it.nos,
                             tradeNameId = "",
-                            distance = FloatArray(3).apply {
-                                Location.distanceBetween(it.lat, it.lon, query.latLon.latitude, query.latLon.longitude, this)
-                            }[0].toInt(),
                             eCommerceServices = Store.ECommerceServices(drive = it.dri == 1,
                                                                         delivery = it.liv == 1,
                                                                         drive24 = false,
@@ -63,7 +60,6 @@ class MockStoreRepository(context: Context) : StoreRepository {
                             services = listOf()
                     )
                 }
-                .sortedBy { it.distance }
     }
 
     data class StoreJson(val adr: String,

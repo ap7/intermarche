@@ -6,7 +6,7 @@ import io.reactivex.Single
 
 interface ProductRepository {
     fun searchProduct(query: Query): Single<List<Product>>
-    data class Query(val pos: Int, val text: String)
+    data class Query(val pos: String, val text: String)
 }
 
 class NetworkProductRepository(private val productApi: ProductApi) : ProductRepository {

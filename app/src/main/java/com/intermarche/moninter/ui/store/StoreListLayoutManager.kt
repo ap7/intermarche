@@ -7,17 +7,22 @@ import android.support.v7.widget.RecyclerView
 import android.view.View
 import android.view.ViewTreeObserver.OnGlobalLayoutListener
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.store.StoreLight
+import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.utils.findById
 
 class StoreListLayoutManager(private val rootView: View) {
 
-    private val bottomSheetRecyclerView = rootView.findById<RecyclerView>(R.id.store_locator_recyclerview)
-    private val bottomSheetBehavior = BottomSheetBehavior.from(bottomSheetRecyclerView)
+    private val storesRecyclerView = rootView.findById<RecyclerView>(R.id.store_locator_recyclerview)
+    private val bottomSheetBehavior = BottomSheetBehavior.from(storesRecyclerView)
     private val storeHeaderBottom = rootView.findById<StoreLocatorBottomStatusLayout>(R.id.store_locator_header_bottom)
     private val storeHeaderTop = rootView.findById<StoreListHeaderLayout>(R.id.store_locator_header_top)
     private val storeAdapter = StoreListAdapter(rootView.context)
 
+    var onStoreClickListener: OnStoreClickListener?
+        get() = storeAdapter.onStoreClickListener
+        set(value) {
+            storeAdapter.onStoreClickListener = value
+        }
 
     var isLoading: Boolean
         get() = storeHeaderBottom.isLoading
@@ -62,7 +67,7 @@ class StoreListLayoutManager(private val rootView: View) {
                                 slideOffset >= 1f -> if (bottomSheet.top == rootView.top) storeHeaderTop.visibility = View.VISIBLE
                                 slideOffset <= -1f -> storeHeaderBottom.show(200)
                                 else -> {
-                                    bottomSheetRecyclerView.apply {
+                                    storesRecyclerView.apply {
                                         if (scrollState != RecyclerView.SCROLL_STATE_IDLE) {
                                             stopScroll()
                                             scrollToPosition(0)
@@ -79,7 +84,7 @@ class StoreListLayoutManager(private val rootView: View) {
             }
         })
 
-        bottomSheetRecyclerView.apply {
+        storesRecyclerView.apply {
             layoutManager = LinearLayoutManager(rootView.context, LinearLayoutManager.VERTICAL, false)
             adapter = storeAdapter
         }
@@ -89,7 +94,7 @@ class StoreListLayoutManager(private val rootView: View) {
         }
     }
 
-    fun bind(stores: Collection<StoreLight>) {
+    fun bind(stores: Collection<StoreCellLayout.Model>) {
         storeHeaderBottom.apply {
             bind(stores.size)
             isLoading = false
@@ -97,4 +102,5 @@ class StoreListLayoutManager(private val rootView: View) {
         storeHeaderTop.bind(stores.size)
         storeAdapter.data = stores
     }
+
 }

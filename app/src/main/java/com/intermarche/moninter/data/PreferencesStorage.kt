@@ -6,19 +6,17 @@ import android.content.SharedPreferences
 interface PreferencesStorage {
 
     fun contains(savedStoreKey: String): Boolean
-    fun get(key: String): String
+    fun get(key: String): String?
     fun save(key: String, value: String)
-    fun  remove(storeKey: String)
+    fun remove(storeKey: String)
 }
 
-class AndroidSharedPreferencesStorage(private val context: Context) : PreferencesStorage {
+class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {
 
-    private val fileNameKey: String = "intermarche_preferences"
+    private val sharedPref: SharedPreferences = context.getSharedPreferences("intermarche_preferences", Context.MODE_PRIVATE)
 
-    private val sharedPref: SharedPreferences = context.getSharedPreferences(fileNameKey, Context.MODE_PRIVATE)
-
-    override fun get(key: String): String {
-        return sharedPref.getString(key, "")
+    override fun get(key: String): String? {
+        return sharedPref.getString(key, null)
     }
 
     override fun save(key: String, value: String) {

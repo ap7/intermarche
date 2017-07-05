@@ -49,10 +49,7 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
 
         storeSelectedView.setOnClickListener { StoreLocatorActivity.start(this@HomeActivity) }
 
-        disposables += viewModel.observeStoreSaved().subscribe {
-            text ->
-            storeSelectedView.text = text
-        }
+        disposables += viewModel.observeStoreSaved().subscribe(storeSelectedView::setText)
         //TODO : To delete after tests
         initTestButton()
 

@@ -26,11 +26,10 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun observeStoreSaved(): Observable<CharSequence> {
         return selectorRelay
                 .map {
-                    userPreferences.storeId
-                            .let { storeId ->
-                                SpannableStringBuilder(storeId)
-                                        .apply { setSpan(StyleSpan(Typeface.BOLD_ITALIC), 0, storeId.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) }
-                            }
+                    userPreferences.getStore()?.let { storeId ->
+                        SpannableStringBuilder(storeId)
+                                .apply { setSpan(StyleSpan(Typeface.BOLD_ITALIC), 0, storeId.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) }
+                    } ?: ""
                 }
     }
 
@@ -38,15 +37,15 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
         selectorRelay.accept(selected)
     }
 
-    fun saveStore(value: String){
-        userPreferences.storeId = value
+    fun saveStore(value: String) {
+        userPreferences.saveStore(value)
     }
 
-    fun removeStore(){
+    fun removeStore() {
         userPreferences.removeStore()
     }
 
-    fun containsStore(): Boolean{
-       return userPreferences.containsStore()
+    fun containsStore(): Boolean {
+        return userPreferences.containsStore()
     }
 }

@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.store
 
 import android.graphics.Point
-import android.util.Log
 import android.view.MotionEvent
 import android.view.View
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -9,8 +8,6 @@ import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.Marker
-import com.google.android.gms.maps.model.MarkerOptions
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.LatLonBounds
 import com.intermarche.moninter.data.store.StoreLight
@@ -18,12 +15,13 @@ import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Single
 
-class StoreMapManager(mapFragment: TouchableMapFragment) {
-    private val markers = mutableMapOf<String, Marker>()
+class StoreMapManager(private val mapFragment: TouchableMapFragment) {
+
     private var _map: GoogleMap? = null
 
     private val mapChangeRelay = PublishRelay.create<MapUpdate>()
     private val mapChangeObservable = mapChangeRelay.distinctUntilChanged().publish().autoConnect(1)
+    private var clusterManager: MapClusterManager? = null
 
     var onMapReady: ((GoogleMap) -> Unit)? = null
     var onTouchMapListener: ((View, MotionEvent) -> Unit)? = null
@@ -39,10 +37,13 @@ class StoreMapManager(mapFragment: TouchableMapFragment) {
     private fun initGoogleMap(map: GoogleMap) {
         _map = map.apply {
             onMapReady?.invoke(this)
-            setOnCameraIdleListener {
-                mapChangeRelay.accept(MapUpdate(map.cameraPosition,
-                                                map.projection.visibleRegion.latLngBounds.toLatLonBounds()))
+            clusterManager = MapClusterManager(mapFragment.context, map).apply {
+                onCameraIdleListener = {
+                    mapChangeRelay.accept(MapUpdate(map.cameraPosition,
+                                                    map.projection.visibleRegion.latLngBounds.toLatLonBounds()))
+                }
             }
+            setOnCameraIdleListener(clusterManager)
         }
     }
 
@@ -55,31 +56,32 @@ class StoreMapManager(mapFragment: TouchableMapFragment) {
 
     fun centerMap(latLon: LatLon, xOffset: Int = 0, yOffset: Int = 0) {
         _map?.let { map ->
-            Log.w("centerMap", "oldCenter -> $latLon, $xOffset, $yOffset")
             val newCenter = map.projection.let {
                 val point = it.toScreenLocation(LatLng(latLon.latitude, latLon.longitude))
                 val newPoint = Point(point.x + xOffset, point.y + yOffset)
                 it.fromScreenLocation(newPoint)
             }
-            Log.w("centerMap", "newCenter -> ${LatLon(newCenter.latitude, newCenter.longitude)}")
             map.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.fromLatLngZoom(newCenter, 13f)), 200, null)
         }
     }
 
     fun setMarkers(stores: Collection<StoreLight>) {
         clearMap()
-        stores.forEach(this::addMarker)
+        clusterManager?.apply {
+            addItems(stores.map { StoreClusterItem(it) })
+            cluster()
+        }
     }
 
     fun addMarker(store: StoreLight) {
-        _map?.let {
-            markers[store.pos] = it.addMarker(MarkerOptions().position(store.address.latLon.toLatLng())
-                                                      .title(store.tradeNameLabel))
+        clusterManager?.apply {
+            addItem(StoreClusterItem(store))
+            cluster()
         }
     }
 
     fun clearMap() {
-        _map?.clear()
+        clusterManager?.clearItems()
     }
 
     fun enableMyLocation(enable: Boolean) {

@@ -49,6 +49,7 @@
         android:padding="8dp"
         android:textSize="16sp"
         android:visibility="visible"
+        android:gravity="center"
         android:hint="@string/home_store_selected_not_found"/>
 
     <!-- To delete after tests-->

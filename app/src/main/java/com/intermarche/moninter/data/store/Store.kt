@@ -20,11 +20,11 @@ data class Store @ParcelConstructor constructor(
 
     @Parcel(Parcel.Serialization.BEAN)
     data class Address @ParcelConstructor constructor(val address: String,
-                                                      val additionalAddress: String,
+                                                      val additionalAddress: String?= null,
                                                       val latLon: LatLon,
                                                       val postCode: String,
                                                       val townLabel: String,
-                                                      val region: String)
+                                                      val region: String? = null)
 
     @Parcel(Parcel.Serialization.BEAN)
     data class Service @ParcelConstructor constructor(val serviceCode: String,

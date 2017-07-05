@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.store
 
-import android.util.Log
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.LatLonBounds
 import com.intermarche.moninter.data.store.StoreLight

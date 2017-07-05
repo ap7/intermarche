@@ -26,4 +26,13 @@ data class LatLonBounds(val southWest: LatLon, val northEast: LatLon) {
             return LatLonBounds(southWest, northEast)
         }
     }
+
+    fun contains(latLon: LatLon): Boolean {
+        return southWest.latitude <= latLon.latitude && latLon.latitude <= northEast.latitude
+                && if (southWest.longitude <= northEast.longitude) {
+            southWest.longitude <= latLon.longitude && latLon.longitude <= northEast.longitude
+        } else {
+            southWest.longitude <= latLon.longitude || latLon.longitude <= northEast.longitude
+        }
+    }
 }

@@ -30,7 +30,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
 
 
     fun observeLastKnownLocation(): Maybe<LatLon> {
-        return locationSource.observeCurrentLocation().doOnSuccess{ Log.w("LAST LOCATION", "$it")}
+        return locationSource.observeCurrentLocation()
     }
 
     fun observeAutoCompletePlaceResult(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<AutocompletePrediction>> {
@@ -46,7 +46,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
     }
 
 
-    fun newAutoCompleteQuery(text: String):Boolean {
+    fun newAutoCompleteQuery(text: String): Boolean {
         autocompleteQueryRelay.accept(text)
         return true
     }

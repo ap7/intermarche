@@ -8,8 +8,7 @@ class SplashScreenActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-//        HomeActivity.start(this, pos = 0)
-        StoreLocatorActivity.start(this)
+        HomeActivity.start(this, pos = 0)
         finish()
     }
 }

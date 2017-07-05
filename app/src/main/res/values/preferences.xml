@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="store_preference_file_key">store_preferences</string>
-    <string name="store_preference_selected_store">selected_store</string>
-</resources>

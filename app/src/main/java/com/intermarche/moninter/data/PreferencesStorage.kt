@@ -2,21 +2,20 @@ package com.intermarche.moninter.data
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.intermarche.moninter.R
-import io.reactivex.Maybe
 
 interface PreferencesStorage {
 
     fun contains(savedStoreKey: String): Boolean
-    fun observeStoreSaved(): Maybe<String>
     fun get(key: String): String
     fun save(key: String, value: String)
+    fun  remove(storeKey: String)
 }
 
 class AndroidSharedPreferencesStorage(private val context: Context) : PreferencesStorage {
 
-    val fileNameKey: String = context.getString(R.string.store_preference_file_key)
-    val sharedPref: SharedPreferences = context.getSharedPreferences(fileNameKey, Context.MODE_PRIVATE)
+    private val fileNameKey: String = "intermarche_preferences"
+
+    private val sharedPref: SharedPreferences = context.getSharedPreferences(fileNameKey, Context.MODE_PRIVATE)
 
     override fun get(key: String): String {
         return sharedPref.getString(key, "")
@@ -30,10 +29,7 @@ class AndroidSharedPreferencesStorage(private val context: Context) : Preference
         return sharedPref.contains(savedStoreKey)
     }
 
-    override fun observeStoreSaved(): Maybe<String> {
-        return Maybe.create <String> { emitter ->
-            emitter.onSuccess(get(context.getString(R.string.store_preference_selected_store)))
-        }
+    override fun remove(savedStoreKey: String) {
+        sharedPref.edit().remove(savedStoreKey).apply()
     }
-
 }

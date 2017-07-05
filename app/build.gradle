@@ -96,6 +96,7 @@ dependencies {
     compile "com.google.android.gms:play-services-maps:$play_services_version"
     compile "com.google.android.gms:play-services-places:$play_services_version"
 
+    compile "com.google.maps.android:android-maps-utils:$android_maps_utils_version"
     compile "com.jakewharton.rxrelay2:rxrelay:$rxrelay_version"
     compile "com.squareup.okhttp3:okhttp:$okhttp_version"
     compile "com.squareup.okhttp3:logging-interceptor:$okhttp_version"

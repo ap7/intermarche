@@ -8,6 +8,7 @@ import com.intermarche.moninter.data.ShoppingCart
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.utils.PriceFormatter
 import com.jakewharton.rxrelay2.PublishRelay
+import io.reactivex.Maybe
 import io.reactivex.Observable
 import java.util.Currency
 import java.util.Locale
@@ -17,24 +18,18 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val userPreferences: UserPreferences) {
 
     private val currency = Currency.getInstance("EUR")
-    private val selectorRelay = PublishRelay.create<Boolean>()
 
     fun observeShoppingCart(): Observable<Pair<String, Int>> {
         return shoppingCart.observe().map { (price, count, _) -> Pair(PriceFormatter.format(locale, currency, price), count) }
     }
 
-    fun observeStoreSaved(): Observable<CharSequence> {
-        return selectorRelay
-                .map {
-                    userPreferences.getStore()?.let { storeId ->
-                        SpannableStringBuilder(storeId)
-                                .apply { setSpan(StyleSpan(Typeface.BOLD_ITALIC), 0, storeId.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) }
-                    } ?: ""
-                }
-    }
-
-    fun selectorClick(selected: Boolean) {
-        selectorRelay.accept(selected)
+    fun observeStoreSaved(): Maybe<CharSequence> {
+        return Maybe.create<CharSequence> { emitter ->
+            userPreferences.getStore()?.let { storeId ->
+                emitter.onSuccess(SpannableStringBuilder(storeId)
+                        .apply { setSpan(StyleSpan(Typeface.BOLD_ITALIC), 0, storeId.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) })
+            } ?: emitter.onComplete()
+        }
     }
 
     fun saveStore(value: String) {

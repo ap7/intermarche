@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.home
 import android.content.Context
 import android.os.Bundle
 import android.support.v7.widget.Toolbar
-import android.text.TextUtils
 import android.widget.TextView
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
@@ -54,16 +53,14 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
 
         storeSelectedView.setOnClickListener { StoreLocatorActivity.start(this@HomeActivity) }
 
-        disposables += viewModel.observeStoreSaved().subscribe {
-            storeId ->
-            storeSelectedView.text = storeId
-            if (!TextUtils.isEmpty(storeId)) {
-                storeSelectorButton.text = getString(R.string.home_change_store)
-            } else {
-                storeSelectorButton.text = getString(R.string.home_pick_store)
-            }
-        }
-        viewModel.selectorClick(false)
+        disposables += viewModel
+                .observeStoreSaved()
+                .map { it to getString(R.string.home_change_store) }
+                .defaultIfEmpty(getString(R.string.home_store_selected_not_found) to getString(R.string.home_pick_store))
+                .subscribe { (storeLabel, buttonLabel) ->
+                    storeSelectedView.text = storeLabel
+                    storeSelectorButton.text = buttonLabel
+                }
 
     }
 

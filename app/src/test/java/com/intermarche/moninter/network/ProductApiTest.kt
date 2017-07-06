@@ -42,7 +42,7 @@ class ProductApiTest {
             }
         }
         val observer = TestObserver<ProductsSearchResponse>()
-        api.search(0, "").subscribe(observer)
+        api.search("pdvId", "").subscribe(observer)
         observer.assertValue { (metadata) -> metadata.total == 99 }
         observer.assertValue { value -> value.results.size == 5 }
         observer.assertValue { value ->

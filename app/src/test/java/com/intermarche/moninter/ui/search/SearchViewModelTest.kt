@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.search
 
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.data.MemoryShoppingCart
+import com.intermarche.moninter.data.PreferencesStorage
 import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.Product.MeasureUnit
 import com.intermarche.moninter.data.Product.ProductType
@@ -9,18 +10,22 @@ import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.ProductRepository
 import com.intermarche.moninter.data.ProductRepository.Query
 import com.intermarche.moninter.data.ShoppingCart
+import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.network.NetworkInfoService
 import com.intermarche.moninter.network.NetworkUnavailableException
 import com.intermarche.moninter.network.product.ProductJson
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.any
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentMatchers
+import org.mockito.BDDMockito.anyString
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.Mockito
@@ -40,7 +45,7 @@ class SearchViewModelTest {
 
     @Mock lateinit var networkInfoService: NetworkInfoService
     @Mock lateinit var productRepository: ProductRepository
-
+    @Mock lateinit var prefsStorage: PreferencesStorage
 
     private val product = Product(ean13 = "3571492480009",
                                   volume = 130,
@@ -67,7 +72,11 @@ class SearchViewModelTest {
 
         MockitoAnnotations.initMocks(SearchViewModelTest::class.java)
         shoppingCart = MemoryShoppingCart()
-        searchViewModel = SearchViewModel(networkInfoService, productRepository, shoppingCart, locale)
+        searchViewModel = SearchViewModel(networkInfoService,
+                                          productRepository,
+                                          shoppingCart,
+                                          UserPreferences(prefsStorage),
+                                          locale)
     }
 
     fun after() {
@@ -76,13 +85,13 @@ class SearchViewModelTest {
 
     @Test
     fun should_compute_search_when_new_query_is_set() {
-        given(productRepository.searchProduct(Query(0, "query"))).will {
+        given(prefsStorage.get(any())).willReturn("pdvId")
+        given(productRepository.searchProduct(Query("pdvId", "query"))).will {
             Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(arrayListOf()) }
         }
-
         val observer = TestObserver<List<ProductCellLayout.Model>>()
         searchViewModel.observeSearchResults(ItmSchedulers.trampoline()).subscribe(observer)
-        searchViewModel.setSearchQuery(0, "query")
+        searchViewModel.setSearchQuery("query")
 
         observer.assertValueCount(1)
         observer.assertNotComplete()
@@ -99,7 +108,9 @@ class SearchViewModelTest {
 
     @Test
     fun should_format_search_results() {
-        given(productRepository.searchProduct(Query(0, "query"))).will {
+        given(prefsStorage.get(any())).willReturn("pdvId")
+
+        given(productRepository.searchProduct(Query("pdvId", "query"))).will {
             Single.create<List<Product>> { emitter ->
                 emitter.onSuccess(listOf(Product(ean13 = "3571492480009",
                                                  volume = 130,
@@ -119,7 +130,7 @@ class SearchViewModelTest {
 
         val observer = TestObserver<List<ProductCellLayout.Model>>()
         searchViewModel.observeSearchResults().subscribe(observer)
-        searchViewModel.setSearchQuery(0, "query")
+        searchViewModel.setSearchQuery("query")
 
         observer.assertValue { value ->
             value[0].run {
@@ -133,7 +144,8 @@ class SearchViewModelTest {
 
     @Test
     fun should_observe_error_when_error_in_search() {
-        given(productRepository.searchProduct(Query(0, "Any Query"))).will {
+        given(prefsStorage.get(any())).willReturn("pdvId")
+        given(productRepository.searchProduct(Query("pdvId", "Any Query"))).will {
             Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
         }
 
@@ -142,7 +154,7 @@ class SearchViewModelTest {
 
         val errorObserver = TestObserver<Throwable>()
         searchViewModel.observeErrors().subscribe(errorObserver)
-        searchViewModel.setSearchQuery(0, "Any Query")
+        searchViewModel.setSearchQuery("Any Query")
 
         errorObserver.assertValue { throwable -> throwable is NetworkUnavailableException }
         errorObserver.assertNotComplete()
@@ -155,7 +167,9 @@ class SearchViewModelTest {
 
     @Test
     fun should_retry_search() {
-        given(productRepository.searchProduct(Query(0, "Any Query"))).will {
+        given(prefsStorage.get(any())).willReturn("pdvId")
+
+        given(productRepository.searchProduct(Query("pdvId", "Any Query"))).will {
             Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
         }
 
@@ -164,7 +178,7 @@ class SearchViewModelTest {
 
         val errorObserver = TestObserver<Throwable>()
         searchViewModel.observeErrors().subscribe(errorObserver)
-        searchViewModel.setSearchQuery(0, "Any Query")
+        searchViewModel.setSearchQuery("Any Query")
 
         searchViewModel.retrySearch()
 

@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.store
 
+import com.intermarche.moninter.data.PreferencesStorage
+import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.LatLonBounds
 import com.intermarche.moninter.data.store.StoreRepository
@@ -26,10 +28,10 @@ class StoreLocatorViewModelTest {
     @Mock lateinit var locationSource: LocationSource
     @Mock lateinit var placeSearch: PlaceSearch
     @Mock lateinit var storeRepository: StoreRepository
-
+    @Mock lateinit var prefsStorage: PreferencesStorage
     @Before
     fun before() {
-        viewModel = StoreLocatorViewModel(locationSource, placeSearch, storeRepository)
+        viewModel = StoreLocatorViewModel(locationSource, placeSearch, storeRepository, UserPreferences(prefsStorage))
     }
 
     @Test

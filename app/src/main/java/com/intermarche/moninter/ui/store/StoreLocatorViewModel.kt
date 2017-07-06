@@ -21,7 +21,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                             private val userPreferences: UserPreferences) {
 
     companion object {
-        private const val MAX_GEOCODE_RESULT = 5
+        private const val MAX_GEOCODE_RESULT = 1
     }
 
     private val DEFAULT_BOUNDARIES = LatLonBounds(northEast = LatLon(49.668785, 5.217207),
@@ -29,7 +29,6 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
     private val autocompleteQueryRelay = PublishRelay.create<String>()
     private val geocodeQueryRelay = PublishRelay.create<GeocodeQuery>()
     private val errorsRelay = PublishRelay.create<Throwable>()
-
 
     fun observeLastKnownLocation(): Maybe<LatLon> {
         return locationSource.observeCurrentLocation()
@@ -69,13 +68,14 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                 }
     }
 
-    fun observeGeocodeResult(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<PlaceSearch.Address>> {
+    fun observeGeocodeResult(scheduler: Scheduler = ItmSchedulers.io()): Observable<PlaceSearch.Address> {
         return geocodeQueryRelay
-                .switchMap { query ->
+                .flatMap { query ->
                     placeSearch.obtainGeocodeFromAddressSingle(query)
                             .toObservable()
                             .subscribeOn(scheduler)
                             .doOnError { errorsRelay.accept(it) }
+                            .onErrorResumeNext(Observable.empty())
                 }
 
     }
@@ -84,22 +84,10 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
         geocodeQueryRelay.accept(GeocodeQuery(address, MAX_GEOCODE_RESULT, DEFAULT_BOUNDARIES))
         return true
     }
-//
-//    fun newGeocodeQuery(address: String, originLatLonBounds: LatLonBounds) {
-//        geocodeQueryRelay.accept(GeocodeQuery(address, MAX_GEOCODE_RESULT, DEFAULT_BOUNDARIES))
-//    }
-//
-//    fun newStoresAroundPointQuery(latLon: LatLon, latLonBounds: LatLonBounds) {
-//        storesQueryRelay.accept(Query(latLon, MIN_RESULT, latLonBounds))
-//    }
 
     fun observeErrors(): Observable<Throwable> {
         return errorsRelay
     }
-//
-//    fun getBoundriesFromLatLon(latLon: LatLon){
-//
-//    }
 
     fun saveStore(storeId: String) {
         userPreferences.saveStore(storeId)

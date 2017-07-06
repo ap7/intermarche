@@ -199,16 +199,11 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
         compositeDisposable += viewModel.observeGeocodeResult()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { places ->
-                    //storeMapManager.centerMap(places.latLon)
-                    if (places.size == 1) {
-                        //searchView.setQuery(places[0].featureName, false)
-                        searchLayoutManager.setText(places[0].featureName)
-                        storeMapManager.centerMap(places[0].latLon)
-                        //storeMapManager.addMarker(places[0].latLon, places[0].featureName, places[0].featureName)
-                    } else {
-                        Log.i(StoreLocatorActivity::class.java.canonicalName, "Geocoding request returned  ${places.size} element")
-                    }
+                .subscribe { place ->
+                        searchLayoutManager.setQuery(place.featureName)
+                        searchLayoutManager.clearFocus()
+                        storeMapManager.centerMap(place.latLon)
+
                 }
 
         compositeDisposable += viewModel.observeAutoCompletePlaceResult()

@@ -81,6 +81,10 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
         clusterManager?.clearItems()
     }
 
+    fun visibleRegionBounds(): LatLonBounds? {
+        return _map?.projection?.visibleRegion?.latLngBounds?.toLatLonBounds()
+    }
+
     /*
     fun addSeachResultMarker() {
         _map.addMarker(MarkerOptions()

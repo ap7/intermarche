@@ -41,9 +41,7 @@ class SearchLayoutManager(private val rootView: View) {
             override fun onSuggestionSelect(position: Int) = true
         })
 
-//            if (hasFocus) storeListLayoutManager.state = BottomSheetBehavior.STATE_HIDDEN
         searchView.setOnQueryTextFocusChangeListener { v, hasFocus -> onFocusChangeListener?.onFocusChange(v, hasFocus) }
-        //                viewModel.newAutoCompleteQuery(text)
         searchView.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String) = onQueryTextListener?.onQueryTextSubmit(text) ?: true
             override fun onQueryTextChange(text: String) = onQueryTextListener?.onQueryTextChange(text) ?: true
@@ -65,10 +63,9 @@ class SearchLayoutManager(private val rootView: View) {
     fun requestFocus() {
         searchView.requestFocus()
         rootView.context.inputMethodManager.showSoftInput(searchView, 0)
-//        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
     }
 
-    fun setText(searchText: String){
-        searchView.setQuery(searchText, false)
+    fun setQuery(query: String){
+        searchView.setQuery(query, false)
     }
 }

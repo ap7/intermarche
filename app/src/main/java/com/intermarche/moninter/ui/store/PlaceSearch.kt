@@ -8,7 +8,9 @@ import com.google.android.gms.location.places.AutocompletePredictionBuffer
 import com.google.android.gms.location.places.GeoDataApi
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.LatLonBounds
+import io.reactivex.Maybe
 import io.reactivex.Single
+import java.lang.StringBuilder
 
 interface PlaceSearch {
     data class GeocodeQuery(val locationName: String, val maxResults: Int, val latLonBounds: LatLonBounds)
@@ -36,10 +38,12 @@ interface PlaceSearch {
         }
     }
 
-    fun obtainGeocodeFromAddressSingle(query: GeocodeQuery): Single<List<Address>> {
-        return Single.create { emitter ->
+    fun obtainGeocodeFromAddressSingle(query: GeocodeQuery): Maybe<Address> {
+        return Maybe.create { emitter ->
             try {
-                emitter.onSuccess(obtainGeocodeFromAddress(query.locationName, query.maxResults, query.latLonBounds))
+                val addresses = obtainGeocodeFromAddress(query.locationName, query.maxResults, query.latLonBounds)
+                if(addresses.isEmpty()) emitter.onComplete()
+                else emitter.onSuccess(addresses.first())
             } catch (e: Exception) {
                 emitter.onError(e)
             }
@@ -79,13 +83,8 @@ private fun AutocompletePrediction.toAutoCompletePrediction() = PlaceSearch.Auto
                                                                                                    getSecondaryText(null))
 
 private fun Address.toAddress(): PlaceSearch.Address {
-    var address = String() //featureName
-    for (i in 0..maxAddressLineIndex) {
-        address += ", ${getAddressLine(i)}"
-    }
-    //if (!locality.isNullOrEmpty()) address += ", $locality"
-//    if (!postalCode.isNullOrEmpty()) address += ", $postalCode"
-//    if (!countryName.isNullOrEmpty()) address += ", $countryName"
-
+    val address = (0..maxAddressLineIndex).fold(arrayListOf<String>()){ sb, index ->
+        sb.apply { getAddressLine(index)?.let { if(it.isNotEmpty()) add(it)} }
+    }.joinToString(", ")
     return PlaceSearch.Address(address, LatLon(latitude, longitude))
 }

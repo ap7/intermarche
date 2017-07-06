@@ -67,4 +67,8 @@ class SearchLayoutManager(private val rootView: View) {
         rootView.context.inputMethodManager.showSoftInput(searchView, 0)
 //        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
     }
+
+    fun setText(searchText: String){
+        searchView.setQuery(searchText, false)
+    }
 }

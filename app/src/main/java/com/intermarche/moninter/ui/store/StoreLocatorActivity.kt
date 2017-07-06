@@ -203,6 +203,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                     //storeMapManager.centerMap(places.latLon)
                     if (places.size == 1) {
                         //searchView.setQuery(places[0].featureName, false)
+                        searchLayoutManager.setText(places[0].featureName)
                         storeMapManager.centerMap(places[0].latLon)
                         //storeMapManager.addMarker(places[0].latLon, places[0].featureName, places[0].featureName)
                     } else {

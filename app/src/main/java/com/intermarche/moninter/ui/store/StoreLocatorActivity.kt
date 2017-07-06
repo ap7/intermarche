@@ -9,7 +9,6 @@ import android.location.Geocoder
 import android.os.Bundle
 import android.support.design.widget.BottomSheetBehavior.STATE_COLLAPSED
 import android.support.design.widget.BottomSheetBehavior.STATE_HIDDEN
-import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat.requestPermissions
 import android.support.v4.app.ActivityCompat.shouldShowRequestPermissionRationale
 import android.support.v4.content.ContextCompat.checkSelfPermission
@@ -29,7 +28,6 @@ import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.MockStoreRepository

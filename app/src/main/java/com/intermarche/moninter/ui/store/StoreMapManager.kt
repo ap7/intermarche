@@ -8,10 +8,8 @@ import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.MarkerOptions
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.LatLonBounds
-import com.intermarche.moninter.data.store.StoreLight
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -80,20 +78,6 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
     fun clearMap() {
         clusterManager?.clearItems()
     }
-
-    fun visibleRegionBounds(): LatLonBounds? {
-        return _map?.projection?.visibleRegion?.latLngBounds?.toLatLonBounds()
-    }
-
-    /*
-    fun addSeachResultMarker() {
-        _map.addMarker(MarkerOptions()
-
-                .position(eventInfo.getLatLong())
-
-                .title(eventInfo.getName())
-    }
-    */
 
     fun enableMyLocation(enable: Boolean) {
         _map?.isMyLocationEnabled = enable

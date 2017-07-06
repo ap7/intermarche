@@ -10,7 +10,6 @@ import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.LatLonBounds
 import io.reactivex.Maybe
 import io.reactivex.Single
-import java.lang.StringBuilder
 
 interface PlaceSearch {
     data class GeocodeQuery(val locationName: String, val maxResults: Int, val latLonBounds: LatLonBounds)
@@ -26,7 +25,7 @@ interface PlaceSearch {
 
 
     fun autocomplete(query: String, bounds: LatLonBounds): List<AutocompletePrediction>
-    fun obtainGeocodeFromAddress(address: String, maxResults: Int, bounds: LatLonBounds): List<Address>
+    fun geocode(address: String, maxResults: Int, bounds: LatLonBounds): List<Address>
 
     fun autocompleteSingle(query: String, bounds: LatLonBounds): Single<List<AutocompletePrediction>> {
         return Single.create { emitter ->
@@ -41,7 +40,7 @@ interface PlaceSearch {
     fun obtainGeocodeFromAddressSingle(query: GeocodeQuery): Maybe<Address> {
         return Maybe.create { emitter ->
             try {
-                val addresses = obtainGeocodeFromAddress(query.locationName, query.maxResults, query.latLonBounds)
+                val addresses = geocode(query.locationName, query.maxResults, query.latLonBounds)
                 if(addresses.isEmpty()) emitter.onComplete()
                 else emitter.onSuccess(addresses.first())
             } catch (e: Exception) {
@@ -56,7 +55,7 @@ class GooglePlaceSearch(private val geoDataApi: GeoDataApi,
                         private val geocoder: Geocoder) : PlaceSearch {
 
 
-    override fun obtainGeocodeFromAddress(address: String, maxResults: Int, bounds: LatLonBounds): List<PlaceSearch.Address> {
+    override fun geocode(address: String, maxResults: Int, bounds: LatLonBounds): List<PlaceSearch.Address> {
         return geocoder
                 .getFromLocationName(address, maxResults, bounds.southWest.latitude, bounds.southWest.longitude,
                                      bounds.northEast.latitude, bounds.northEast.longitude)

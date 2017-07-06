@@ -34,7 +34,7 @@ class SearchLayoutManager(private val rootView: View) {
 
             override fun onSuggestionClick(position: Int): Boolean {
                 val cursor = searchView.suggestionsAdapter.cursor.apply { moveToPosition(position) }
-                searchView.setQuery(cursor.getString(cursor.getColumnIndex("text")), false)
+                searchView.setQuery(cursor.getString(cursor.getColumnIndex("text")), true)
                 return true
             }
 

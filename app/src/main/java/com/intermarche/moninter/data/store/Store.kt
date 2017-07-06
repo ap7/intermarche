@@ -11,7 +11,6 @@ data class Store @ParcelConstructor constructor(
         val tradeNameLabel: String,
         val modelId: String,
         val modelLabel: String,
-        val distance: Int,
         val address: Address,
         val services: List<Service>,
         val eCommerceServices: ECommerceServices,
@@ -20,11 +19,11 @@ data class Store @ParcelConstructor constructor(
 
     @Parcel(Parcel.Serialization.BEAN)
     data class Address @ParcelConstructor constructor(val address: String,
-                                                      val additionalAddress: String,
+                                                      val additionalAddress: String?= null,
                                                       val latLon: LatLon,
                                                       val postCode: String,
                                                       val townLabel: String,
-                                                      val region: String)
+                                                      val region: String? = null)
 
     @Parcel(Parcel.Serialization.BEAN)
     data class Service @ParcelConstructor constructor(val serviceCode: String,
@@ -78,7 +77,6 @@ fun StoreJson.toStore(): Store {
                  tradeNameLabel = tradeNameLabel,
                  modelId = modelId,
                  modelLabel = modelLabel,
-                 distance = distance,
                  address = address.toAddress(),
                  services = services.map { it.toService() },
                  eCommerceServices = eCommerceServices.toECommerceServices(),

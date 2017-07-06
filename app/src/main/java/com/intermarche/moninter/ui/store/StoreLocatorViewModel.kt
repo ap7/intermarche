@@ -1,9 +1,8 @@
 package com.intermarche.moninter.ui.store
 
-import android.util.Log
+import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.LatLonBounds
-import com.intermarche.moninter.data.store.StoreLight
 import com.intermarche.moninter.data.store.StoreRepository
 import com.intermarche.moninter.data.store.StoreRepository.Query
 import com.intermarche.moninter.rx.ItmSchedulers
@@ -17,11 +16,8 @@ import io.reactivex.functions.BiFunction
 
 class StoreLocatorViewModel(private val locationSource: LocationSource,
                             private val placeSearch: PlaceSearch,
-                            private val storeRepository: StoreRepository) {
-
-    companion object {
-        private const val MIN_RESULT = 10
-    }
+                            private val storeRepository: StoreRepository,
+                            private val userPreferences: UserPreferences) {
 
     private val DEFAULT_BOUNDARIES = LatLonBounds(northEast = LatLon(49.668785, 5.217207),
                                                   southWest = LatLon(43.322318, -1.588831))
@@ -51,12 +47,28 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
         return true
     }
 
-    fun requestStoresNearby(latLon: LatLon, latLonBounds: LatLonBounds, minResults: Int): Single<List<StoreLight>> {
+    fun requestStoresNearby(latLon: LatLon, latLonBounds: LatLonBounds, minResults: Int): Single<List<StoreCellLayout.Model>> {
         return storeRepository.searchStores(Query(latLon, minResults, latLonBounds))
+                .map {
+                    it.map {
+                        val distance = it.address.latLon.distance(latLon)
+                        StoreCellLayout.Model(
+                                storeId = it.pos,
+                                storeDetail = "${distance}m",
+                                storeLabel = "Intermarché ${it.tradeNameLabel}",
+                                distance = distance,
+                                position = it.address.latLon
+                        )
+                    }.sortedBy { it.distance }
+                }
     }
 
     fun observeErrors(): Observable<Throwable> {
         return errorsRelay
+    }
+
+    fun saveStore(storeId: String) {
+        userPreferences.saveStore(storeId)
     }
 
 }

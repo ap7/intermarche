@@ -5,14 +5,16 @@ import android.support.v7.widget.RecyclerView
 import android.support.v7.widget.RecyclerView.ViewHolder
 import android.view.ViewGroup
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.store.StoreLight
+import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.ui.store.StoreListAdapter.ViewType.HEADER
 import com.intermarche.moninter.ui.store.StoreListAdapter.ViewType.STORE_CELL
 import com.intermarche.moninter.utils.inflate
 
 class StoreListAdapter(private val context: Context) : RecyclerView.Adapter<ViewHolder>() {
 
-    var data: Collection<StoreLight>?
+    var onStoreClickListener: OnStoreClickListener? = null
+
+    var data: Collection<StoreCellLayout.Model>?
         get() = stores
         set(value) {
             stores.apply {
@@ -22,7 +24,7 @@ class StoreListAdapter(private val context: Context) : RecyclerView.Adapter<View
             notifyDataSetChanged()
         }
 
-    private val stores = arrayListOf<StoreLight>()
+    private val stores = arrayListOf<StoreCellLayout.Model>()
 
     private enum class ViewType {
         HEADER, STORE_CELL
@@ -37,7 +39,10 @@ class StoreListAdapter(private val context: Context) : RecyclerView.Adapter<View
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         when (holder) {
-            is StoreViewHolder -> holder.view.bind(stores[position - 1].tradeNameLabel)
+            is StoreViewHolder -> holder.view.apply {
+                bind(stores[position - 1])
+                onStoreClickListener = this@StoreListAdapter.onStoreClickListener
+            }
             is HeaderViewHolder -> holder.view.bind(stores.size)
         }
     }

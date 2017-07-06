@@ -8,11 +8,13 @@ import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.ProductRepository
 import com.intermarche.moninter.data.ProductRepository.Query
 import com.intermarche.moninter.data.ShoppingCart
+import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.network.NetworkInfoService
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.utils.PriceFormatter
 import com.jakewharton.rxrelay2.PublishRelay
+import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.Single
@@ -23,10 +25,11 @@ import java.util.Locale
 class SearchViewModel(private val networkInfoService: NetworkInfoService,
                       private val productRepository: ProductRepository,
                       private val shoppingCart: ShoppingCart,
+                      private val userPreferences: UserPreferences,
                       private val locale: Locale) {
 
     private val currency = Currency.getInstance("EUR")
-    private val queryRelay = PublishRelay.create<Query>()
+    private val queryRelay = PublishRelay.create<String>()
     private val errorsRelay = PublishRelay.create<Throwable>()
     private val retryRelay = PublishRelay.create<Int>()
 
@@ -36,7 +39,13 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
 
     fun observeSearchResults(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<ProductCellLayout.Model>> {
         return queryRelay
-                .filter { it.text.isNotEmpty() }
+                .filter { it.isNotEmpty() }
+                .withLatestFrom(
+                        Single.create<String> { emitter ->
+                            userPreferences.getStore()?.let { emitter.onSuccess(it) } ?: emitter.onError(NullPointerException("Store not registered"))
+                        }.toObservable(),
+                        BiFunction<String, String, Query> { text, pos -> Query(pos,text) }
+                )
                 .switchMap { query ->
                     productRepository.searchProduct(query).toObservable()
                             .subscribeOn(scheduler)
@@ -66,8 +75,8 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
         retryRelay.accept(1)
     }
 
-    fun setSearchQuery(pos: Int, query: CharSequence) {
-        queryRelay.accept(Query(pos, query.toString()))
+    fun setSearchQuery(query: CharSequence) {
+        queryRelay.accept(query.toString())
     }
 
     fun addToShoppingCart(product: Product): ShoppingCart.Item {

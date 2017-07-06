@@ -8,6 +8,7 @@ import android.content.pm.PackageManager.PERMISSION_GRANTED
 import android.os.Bundle
 import android.support.design.widget.BottomSheetBehavior.STATE_COLLAPSED
 import android.support.design.widget.BottomSheetBehavior.STATE_HIDDEN
+import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat.requestPermissions
 import android.support.v4.app.ActivityCompat.shouldShowRequestPermissionRationale
 import android.support.v4.content.ContextCompat.checkSelfPermission
@@ -19,18 +20,22 @@ import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
 import android.view.View.OnFocusChangeListener
+import android.widget.Toast
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.BaseActivity
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
+import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
+import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.MockStoreRepository
-import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ui.home.HomeActivity
+import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.startActivity
@@ -65,8 +70,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                                         .addApi(Places.GEO_DATA_API)
                                                         .enableAutoManage(this, this)
                                                         .build()),
-                storeRepository = MockStoreRepository(HttpApiFactory(BuildConfig.PRODUCT_API_BASE_URL)
-                                                              .createHttpAPi())
+                storeRepository = MockStoreRepository(this),
+                userPreferences = UserPreferences(AndroidSharedPreferencesStorage(this))
         )
     }
 
@@ -76,13 +81,26 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     private var shouldCollapseStoresBottomSheet = false
     private var minStoreResults = 0
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setSupportActionBar(findViewById(R.id.store_locator_toolbar) as Toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
 
 
-        storeListLayoutManager = StoreListLayoutManager(rootView)
+        storeListLayoutManager = StoreListLayoutManager(rootView).apply {
+            onStoreClickListener = object : OnStoreClickListener {
+                override fun onStoreChosen(storeId: String) {
+                    viewModel.saveStore(storeId)
+                    Toast.makeText(this@StoreLocatorActivity, R.string.store_locator_store_update_toast, Toast.LENGTH_SHORT).show()
+                    HomeActivity.start(this@StoreLocatorActivity)
+                }
+
+                override fun onStoreClick(storeId: String) {
+                    //TODO Launch Detail Activity
+                }
+            }
+        }
 
         searchLayoutManager = SearchLayoutManager(rootView).apply {
             onFocusChangeListener = OnFocusChangeListener { _, hasFocus -> if (hasFocus) storeListLayoutManager.state = STATE_HIDDEN }
@@ -236,3 +254,4 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
          **/
     }
 }
+

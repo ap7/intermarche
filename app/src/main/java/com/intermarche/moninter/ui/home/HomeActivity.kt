@@ -21,8 +21,8 @@ import kotlin.LazyThreadSafetyMode.NONE
 class HomeActivity : BaseActivity(R.layout.home_activity) {
 
     companion object {
-        fun start(source: Context, pos: Int) {
-            val intent = source.intentFor<HomeActivity>().apply { putExtra(EXTRA_POS, pos) }
+        fun start(source: Context) {
+            val intent = source.intentFor<HomeActivity>()
             source.startActivity(intent)
         }
     }
@@ -42,7 +42,7 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
     override fun onResume() {
         super.onResume()
         findViewById(R.id.home_toolbar_searchview).setOnClickListener {
-            SearchActivity.start(this, pos, disableAnimation = true)
+            SearchActivity.start(this, disableAnimation = true)
         }
         storeSelectorButton.setOnClickListener {
             StoreLocatorActivity.start(this@HomeActivity)

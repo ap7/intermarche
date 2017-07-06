@@ -1,9 +1,13 @@
 package com.intermarche.moninter.data.store
 
+import android.content.Context
+import android.location.Location
+import com.google.gson.Gson
+import com.intermarche.moninter.R
+import com.intermarche.moninter.data.store.Store.Address
 import com.intermarche.moninter.network.store.StoreApi
 import io.reactivex.Single
-import java.util.Random
-import java.util.concurrent.ThreadLocalRandom
+import java.io.InputStreamReader
 
 interface StoreRepository {
     fun searchStores(query: Query): Single<List<StoreLight>>
@@ -17,11 +21,16 @@ class NetworkStoreRepository(private val storeApi: StoreApi) : StoreRepository {
     }
 }
 
-class MockStoreRepository(private val storeApi: StoreApi) : StoreRepository {
+class MockStoreRepository(context: Context) : StoreRepository {
+
+    private val stores = context.resources.openRawResource(R.raw.pdv).use {
+        Gson().fromJson(InputStreamReader(it), Array<StoreJson>::class.java)
+    }
+
     override fun searchStores(query: StoreRepository.Query): Single<List<StoreLight>> {
         return Single.create { emitter ->
             try {
-                emitter.onSuccess(getRandomStores(query))
+                emitter.onSuccess(getStores(query))
             } catch (e: Exception) {
                 emitter.onError(e)
             }
@@ -29,39 +38,38 @@ class MockStoreRepository(private val storeApi: StoreApi) : StoreRepository {
         }
     }
 
-    private fun getRandomStores(query: StoreRepository.Query): MutableList<StoreLight> {
-        try {
-            Thread.sleep(2000)
-        } catch (e: Exception) {
-        }
-        val random = Random()
-        val storesNnb = random.nextInt(20 + 1 + 1) + 1
-        val storesList = mutableListOf<StoreLight>()
-        for (i in 1..storesNnb) {
-            val minLon: Double
-            val maxLon: Double
-            val minLat: Double
-            val maxLat: Double
-            if (query.zone.southWest.longitude > query.zone.northEast.longitude) {
-                minLon = query.zone.northEast.longitude
-                maxLon = query.zone.southWest.longitude
-            } else {
-                minLon = query.zone.southWest.longitude
-                maxLon = query.zone.northEast.longitude
-            }
-            if (query.zone.southWest.latitude > query.zone.northEast.latitude) {
-                minLat = query.zone.northEast.latitude
-                maxLat = query.zone.southWest.latitude
-            } else {
-                minLat = query.zone.southWest.latitude
-                maxLat = query.zone.northEast.latitude
-            }
-            val coordOffsetLong = ThreadLocalRandom.current().nextDouble(minLon, maxLon)
-            val coordOffsetLat = ThreadLocalRandom.current().nextDouble(minLat, maxLat)
-            storesList.add(StoreLight("$i", "tradeName$i", "tradeNameLabel$i", "", "", 2,
-                                      Store.Address("", "", LatLon(coordOffsetLat, coordOffsetLong), "", "", ""),
-                                      listOf<Store.Service>(), Store.ECommerceServices(false, false, false, false), listOf<Store.OpeningHour>()))
-        }
-        return storesList
+    private fun getStores(query: StoreRepository.Query): List<StoreLight> {
+        return stores
+                .filter { query.zone.contains(LatLon(it.lat, it.lon)) }
+                .map {
+                    StoreLight(
+                            pos = "${it.id}",
+                            address = Address(address = it.adr,
+                                              latLon = LatLon(it.lat, it.lon),
+                                              postCode = it.cp,
+                                              townLabel = it.com),
+                            modelId = "",
+                            modelLabel = "",
+                            tradeNameLabel = it.nos,
+                            tradeNameId = "",
+                            eCommerceServices = Store.ECommerceServices(drive = it.dri == 1,
+                                                                        delivery = it.liv == 1,
+                                                                        drive24 = false,
+                                                                        pickup = false),
+                            openingHours = listOf(),
+                            services = listOf()
+                    )
+                }
     }
+
+    data class StoreJson(val adr: String,
+                         val com: String,
+                         val cp: String,
+                         val lat: Double,
+                         val lon: Double,
+                         val nom: String,
+                         val nos: String,
+                         val id: Int,
+                         val dri: Int,
+                         val liv: Int)
 }

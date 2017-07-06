@@ -1,19 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.intermarche.moninter.ui.store.StoreCellLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@android:color/white"
     android:padding="16dp"
-    tools:layout_height="match_parent"
-    android:background="@android:color/white">
+    tools:layout_height="match_parent">
+
 
     <TextView
-        android:id="@+id/store_locator_cell_name"
+        android:id="@+id/store_locator_store_cell_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        app:layout_constraintBottom_toTopOf="@+id/store_locator_store_cell_detail"
+        app:layout_constraintEnd_toStartOf="@+id/store_cell_name_guideline"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="Intermarché Asnières sur Seine"
+        app:layout_constraintLeft_toLeftOf="parent"/>
+
+    <TextView
+        android:id="@+id/store_locator_store_cell_detail"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/store_locator_store_cell_name"
+        app:layout_constraintStart_toStartOf="@+id/store_locator_store_cell_name"
+        app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_name"
+        tools:text="1.8 km • Ouvert jusqu’à 20:00 "/>
+
+
+    <Button
+        android:id="@+id/store_locator_store_cell_choose"
+        android:layout_width="41dp"
+        android:layout_height="wrap_content"
+        android:background="?selectableItemBackgroundBorderless"
+        android:drawablePadding="5dp"
+        android:drawableTop="@drawable/ic_check_circle"
+        android:text="CHOISIR"
+        android:textColor="@color/accent"
+        android:textSize="10sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_chainStyle="spread_inside"
+        app:layout_constraintTop_toTopOf="parent"
+        />
+
+    <android.support.constraint.Guideline
+        android:id="@+id/store_cell_name_guideline"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="16sp"
-        tools:text="Hyper Intermarché Paris"/>
+        android:orientation="vertical"
+        app:layout_constraintEnd_toStartOf="@+id/store_cell_choose"
+        app:layout_constraintGuide_end="57dp"/>
 
 
 </com.intermarche.moninter.ui.store.StoreCellLayout>

@@ -7,5 +7,5 @@ import retrofit2.http.Query
 interface ProductApi {
 
     @GET("produits/recherche/v0/recherche")
-    fun search(@Query("pdv") posId: Int, @Query("recherche") query: String): Single<ProductsSearchResponse>
+    fun search(@Query("pdv") posId: String, @Query("recherche") query: String): Single<ProductsSearchResponse>
 }

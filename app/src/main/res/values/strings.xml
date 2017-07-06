@@ -13,6 +13,8 @@
     <string name="store_locator_menu_my_location">Ma position</string>
     <string name="store_locator_search_hint">Cherchez une adresse, un lieu</string>
     <string name="store_locator_permission_rationale_msg">L\'application a besoin d\'accéder à votre position</string>
+    <string name="home_pick_store">Sélectionner un magasin</string>
+    <string name="home_change_store">Changer de magasin</string>
     <plurals name="store_locator_list_header_nb_results">
         <item quantity="zero">%d Résultat</item>
         <item quantity="one">%d Résultat</item>

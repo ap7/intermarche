@@ -29,6 +29,7 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
 
     private val shoppingCartView by bindView<TextView>(R.id.home_toolbar_shopping_cart)
     private val storeSelectedView by bindView<TextView>(R.id.home_store_selected)
+    private val storeSelectorButton by bindView<TextView>(R.id.home_store_selector_button)
     private val viewModel by lazy(NONE) { HomeViewModel(ConcurrentShoppingCart, Locale.getDefault(), UserPreferences(AndroidSharedPreferencesStorage(this))) }
     private val disposables = CompositeDisposable()
 
@@ -43,30 +44,24 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
         findViewById(R.id.home_toolbar_searchview).setOnClickListener {
             SearchActivity.start(this, pos, disableAnimation = true)
         }
+        storeSelectorButton.setOnClickListener {
+            StoreLocatorActivity.start(this@HomeActivity)
+        }
         disposables += viewModel.observeShoppingCart().subscribe { (price, count) ->
             shoppingCartView.text = "$price ($count)"
         }
 
         storeSelectedView.setOnClickListener { StoreLocatorActivity.start(this@HomeActivity) }
 
-        disposables += viewModel.observeStoreSaved().subscribe(storeSelectedView::setText)
-        //TODO : To delete after tests
-        initTestButton()
+        disposables += viewModel
+                .observeStoreSaved()
+                .map { it to getString(R.string.home_change_store) }
+                .defaultIfEmpty(getString(R.string.home_store_selected_not_found) to getString(R.string.home_pick_store))
+                .subscribe { (storeLabel, buttonLabel) ->
+                    storeSelectedView.text = storeLabel
+                    storeSelectorButton.text = buttonLabel
+                }
 
-    }
-
-    private fun initTestButton() {
-
-        findViewById(R.id.home_store_temp_selector).setOnClickListener {
-            if (!viewModel.containsStore()) {
-                viewModel.saveStore("Intermarché 15eme")
-                (findViewById(R.id.home_store_temp_selector) as TextView).setText("Dé-sélectionner le magasin")
-            } else {
-                viewModel.removeStore()
-                (findViewById(R.id.home_store_temp_selector) as TextView).setText("Sélectionner le magasin")
-            }
-            viewModel.selectorClick(!viewModel.containsStore())
-        }
     }
 
     override fun onPause() {

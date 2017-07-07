@@ -12,7 +12,6 @@ import android.support.design.widget.BottomSheetBehavior.STATE_HIDDEN
 import android.support.v4.app.ActivityCompat.requestPermissions
 import android.support.v4.app.ActivityCompat.shouldShowRequestPermissionRationale
 import android.support.v4.content.ContextCompat.checkSelfPermission
-import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.support.v7.widget.Toolbar
 import android.util.Log
 import android.view.Menu
@@ -34,6 +33,8 @@ import com.intermarche.moninter.data.store.MockStoreRepository
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.home.HomeActivity
+import com.intermarche.moninter.ui.store.SearchLayoutManager.OnQueryListener
+import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
@@ -105,9 +106,12 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         searchLayoutManager = SearchLayoutManager(rootView).apply {
             onFocusChangeListener = OnFocusChangeListener { _, hasFocus -> if (hasFocus) storeListLayoutManager.state = STATE_HIDDEN }
 
-            onQueryTextListener = object : OnQueryTextListener {
-                override fun onQueryTextSubmit(text: String) = viewModel.newGeocodeQuery(text)
-                override fun onQueryTextChange(text: String) = viewModel.newAutoCompleteQuery(text)
+            onQueryListener = object : OnQueryListener {
+                override fun onQuerySubmit(query: PlaceQuery):Boolean {
+                    clearFocus()
+                    return viewModel.newPlaceQuery(query)
+                }
+                override fun onTextChange(text: String) = viewModel.newAutoCompleteQuery(text)
             }
 
         }
@@ -195,12 +199,12 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                     storeMapManager.setMarkers(stores)
                 }
 
-        compositeDisposable += viewModel.observeGeocodeResult()
+        compositeDisposable += viewModel.observePlaceSearchResult()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { place ->
-                        searchLayoutManager.setQuery(place.featureName)
-                        searchLayoutManager.clearFocus()
-                        storeMapManager.centerMap(place.latLon)
+                .subscribe { (name, latLon) ->
+                    searchLayoutManager.setQuery(name)
+                    searchLayoutManager.clearFocus()
+                    storeMapManager.centerMap(latLon)
 
                 }
 

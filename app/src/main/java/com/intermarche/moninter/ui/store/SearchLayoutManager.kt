@@ -24,7 +24,7 @@ class SearchLayoutManager(private val rootView: View) {
         SimpleCursorAdapter(rootView.context, layout.simple_spinner_dropdown_item, null, from, to, CursorAdapter.FLAG_REGISTER_CONTENT_OBSERVER)
     }
 
-    var onQueryTextListener: OnQueryTextListener? = null
+    var onQueryListener: OnQueryListener? = null
     var onFocusChangeListener: OnFocusChangeListener? = null
 
     init {
@@ -34,25 +34,27 @@ class SearchLayoutManager(private val rootView: View) {
 
             override fun onSuggestionClick(position: Int): Boolean {
                 val cursor = searchView.suggestionsAdapter.cursor.apply { moveToPosition(position) }
-                searchView.setQuery(cursor.getString(cursor.getColumnIndex("text")), false)
-                return true
+                val query = cursor.use {
+                    PlaceQuery(id = it.getString(it.getColumnIndex("id")),
+                               text = it.getString(it.getColumnIndex("text")))
+                }
+                setQuery(query.text)
+                return onQueryListener?.onQuerySubmit(query) ?: true
             }
 
             override fun onSuggestionSelect(position: Int) = true
         })
 
-//            if (hasFocus) storeListLayoutManager.state = BottomSheetBehavior.STATE_HIDDEN
         searchView.setOnQueryTextFocusChangeListener { v, hasFocus -> onFocusChangeListener?.onFocusChange(v, hasFocus) }
-        //                viewModel.newAutoCompleteQuery(text)
         searchView.setOnQueryTextListener(object : OnQueryTextListener {
-            override fun onQueryTextSubmit(text: String) = onQueryTextListener?.onQueryTextSubmit(text) ?: true
-            override fun onQueryTextChange(text: String) = onQueryTextListener?.onQueryTextChange(text) ?: true
+            override fun onQueryTextSubmit(text: String) = onQueryListener?.onQuerySubmit(PlaceQuery(null, text)) ?: true
+            override fun onQueryTextChange(text: String) = onQueryListener?.onTextChange(text) ?: true
         })
     }
 
     fun setPredictions(predictions: List<PlaceSearch.AutocompletePrediction>) {
-        val cursor = MatrixCursor(arrayOf(BaseColumns._ID, "text")).apply {
-            predictions.forEachIndexed { index, prediction -> addRow(arrayOf(index, prediction.fullText)) }
+        val cursor = MatrixCursor(arrayOf(BaseColumns._ID, "id", "text")).apply {
+            predictions.forEachIndexed { index, (placeId, fullText) -> addRow(arrayOf(index, placeId, fullText)) }
         }
         suggestionsAdapter.changeCursor(cursor)
     }
@@ -65,6 +67,16 @@ class SearchLayoutManager(private val rootView: View) {
     fun requestFocus() {
         searchView.requestFocus()
         rootView.context.inputMethodManager.showSoftInput(searchView, 0)
-//        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
     }
+
+    fun setQuery(query: String) {
+        searchView.setQuery(query, false)
+    }
+
+    interface OnQueryListener {
+        fun onQuerySubmit(query: PlaceQuery): Boolean
+        fun onTextChange(text: String): Boolean
+    }
+
+    data class PlaceQuery(val id: String?, val text: String)
 }

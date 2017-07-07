@@ -5,14 +5,13 @@ import android.app.AlertDialog
 import android.content.Context
 import android.content.pm.PackageManager.PERMISSION_DENIED
 import android.content.pm.PackageManager.PERMISSION_GRANTED
+import android.location.Geocoder
 import android.os.Bundle
 import android.support.design.widget.BottomSheetBehavior.STATE_COLLAPSED
 import android.support.design.widget.BottomSheetBehavior.STATE_HIDDEN
-import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat.requestPermissions
 import android.support.v4.app.ActivityCompat.shouldShowRequestPermissionRationale
 import android.support.v4.content.ContextCompat.checkSelfPermission
-import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.support.v7.widget.Toolbar
 import android.util.Log
 import android.view.Menu
@@ -28,13 +27,14 @@ import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.MockStoreRepository
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.home.HomeActivity
+import com.intermarche.moninter.ui.store.SearchLayoutManager.OnQueryListener
+import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
@@ -42,6 +42,7 @@ import com.intermarche.moninter.utils.startActivity
 import com.intermarche.moninter.utils.tint
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
+import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE
 
 
@@ -69,7 +70,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                                 GoogleApiClient.Builder(this)
                                                         .addApi(Places.GEO_DATA_API)
                                                         .enableAutoManage(this, this)
-                                                        .build()),
+                                                        .build(), Geocoder(this, Locale.getDefault())),
                 storeRepository = MockStoreRepository(this),
                 userPreferences = UserPreferences(AndroidSharedPreferencesStorage(this))
         )
@@ -105,10 +106,14 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         searchLayoutManager = SearchLayoutManager(rootView).apply {
             onFocusChangeListener = OnFocusChangeListener { _, hasFocus -> if (hasFocus) storeListLayoutManager.state = STATE_HIDDEN }
 
-            onQueryTextListener = object : OnQueryTextListener {
-                override fun onQueryTextSubmit(text: String) = onQueryTextChange(text)
-                override fun onQueryTextChange(text: String) = viewModel.newAutoCompleteQuery(text)
+            onQueryListener = object : OnQueryListener {
+                override fun onQuerySubmit(query: PlaceQuery):Boolean {
+                    clearFocus()
+                    return viewModel.newPlaceQuery(query)
+                }
+                override fun onTextChange(text: String) = viewModel.newAutoCompleteQuery(text)
             }
+
         }
 
         when (checkSelfPermission(this, permission.ACCESS_FINE_LOCATION)) {
@@ -192,6 +197,15 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                     }
                     storeListLayoutManager.bind(stores)
                     storeMapManager.setMarkers(stores)
+                }
+
+        compositeDisposable += viewModel.observePlaceSearchResult()
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { (name, latLon) ->
+                    searchLayoutManager.setQuery(name)
+                    searchLayoutManager.clearFocus()
+                    storeMapManager.centerMap(latLon)
+
                 }
 
         compositeDisposable += viewModel.observeAutoCompletePlaceResult()

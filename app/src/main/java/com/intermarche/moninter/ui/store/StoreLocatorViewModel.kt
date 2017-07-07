@@ -7,6 +7,7 @@ import com.intermarche.moninter.data.store.StoreRepository
 import com.intermarche.moninter.data.store.StoreRepository.Query
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
+import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Maybe
 import io.reactivex.Observable
@@ -22,8 +23,8 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
     private val DEFAULT_BOUNDARIES = LatLonBounds(northEast = LatLon(49.668785, 5.217207),
                                                   southWest = LatLon(43.322318, -1.588831))
     private val autocompleteQueryRelay = PublishRelay.create<String>()
+    private val geocodeQueryRelay = PublishRelay.create<PlaceQuery>()
     private val errorsRelay = PublishRelay.create<Throwable>()
-
 
     fun observeLastKnownLocation(): Maybe<LatLon> {
         return locationSource.observeCurrentLocation()
@@ -61,6 +62,23 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                         )
                     }.sortedBy { it.distance }
                 }
+    }
+
+    fun observePlaceSearchResult(scheduler: Scheduler = ItmSchedulers.io()): Observable<PlaceSearch.Address> {
+        return geocodeQueryRelay
+                .flatMap { (id, text) ->
+                    when {
+                        id != null -> placeSearch.getPlaceByIdSingle(id).toObservable()
+                        else -> placeSearch.geocodeSingle(text, DEFAULT_BOUNDARIES).toObservable()
+                    }.subscribeOn(scheduler)
+                            .doOnError { errorsRelay.accept(it) }
+                            .onErrorResumeNext(Observable.empty())
+                }
+    }
+
+    fun newPlaceQuery(placeQuery: PlaceQuery): Boolean {
+        geocodeQueryRelay.accept(placeQuery)
+        return true
     }
 
     fun observeErrors(): Observable<Throwable> {

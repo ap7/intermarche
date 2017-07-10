@@ -50,13 +50,15 @@ import kotlin.LazyThreadSafetyMode.NONE
 class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnConnectionFailedListener {
 
     companion object {
+        private const val DEFAULT_ZOOM = 13f
+        private const val GLOBAL_ZOOM = 5.2f
+        private val DEFAULT_CENTER = LatLon(46.5, 2.0)
+
         fun start(source: Context) {
             source.startActivity<StoreLocatorActivity>()
         }
     }
 
-    private val DEFAULT_ZOOM = 13f
-    private val GLOBAL_ZOOM = 5.2f
 
     private val rootView by bindView<View>(R.id.store_locator_rootview)
 
@@ -185,7 +187,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 .flatMap {
                     viewModel.observeLastKnownLocation()
                             .map { it to DEFAULT_ZOOM }
-                            .defaultIfEmpty(LatLon(46.5, 2.0) to GLOBAL_ZOOM)
+                            .defaultIfEmpty(DEFAULT_CENTER to GLOBAL_ZOOM)
                 }
                 .subscribe {
                     storeMapManager.centerMap(it.first, it.second)

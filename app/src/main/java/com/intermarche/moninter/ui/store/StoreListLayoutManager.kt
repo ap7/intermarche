@@ -2,8 +2,10 @@ package com.intermarche.moninter.ui.store
 
 import android.support.design.widget.BottomSheetBehavior
 import android.support.design.widget.BottomSheetBehavior.BottomSheetCallback
+import android.support.design.widget.BottomSheetBehavior.PEEK_HEIGHT_AUTO
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
+import android.util.Log
 import android.view.View
 import android.view.ViewTreeObserver.OnGlobalLayoutListener
 import com.intermarche.moninter.R
@@ -44,22 +46,11 @@ class StoreListLayoutManager(private val rootView: View) {
             override fun onGlobalLayout() {
                 rootView.viewTreeObserver.removeOnGlobalLayoutListener(this)
                 bottomSheetBehavior.apply {
-                    peekHeight = rootView.height - rootView.width * 9 / 16
-                    state = BottomSheetBehavior.STATE_HIDDEN
+                    peekHeight = PEEK_HEIGHT_AUTO
                     skipCollapsed = true
                     isHideable = true
                     setBottomSheetCallback(object : BottomSheetCallback() {
-                        private var lastState: Int = Integer.MIN_VALUE
-                        private var lastSlideOffset: Float = Float.MIN_VALUE
-
                         override fun onStateChanged(bottomSheet: View, newState: Int) {
-                            when (newState) {
-                                BottomSheetBehavior.STATE_COLLAPSED -> {
-                                }
-                                BottomSheetBehavior.STATE_HIDDEN -> {
-                                }
-                            }
-                            lastState = newState
                         }
 
                         override fun onSlide(bottomSheet: View, slideOffset: Float) {
@@ -77,7 +68,6 @@ class StoreListLayoutManager(private val rootView: View) {
                                     storeHeaderTop.visibility = View.GONE
                                 }
                             }
-                            lastSlideOffset = slideOffset
                         }
                     })
                 }

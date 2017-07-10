@@ -6,7 +6,6 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.CameraPosition
-import com.google.android.gms.maps.model.LatLng
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.LatLonBounds
 import com.jakewharton.rxrelay2.PublishRelay
@@ -35,6 +34,7 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
     private fun initGoogleMap(map: GoogleMap) {
         _map = map.apply {
             onMapReady?.invoke(this)
+            map.setOnMarkerClickListener { true }
             clusterManager = MapClusterManager(mapFragment.context, map).apply {
                 onCameraIdleListener = {
                     mapChangeRelay.accept(MapUpdate(map.cameraPosition,
@@ -48,25 +48,12 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
 
     fun observeMapChange(): Observable<MapUpdate> = mapChangeObservable
 
-    fun scrollMap(xOffset: Float = 0f, yOffset: Float = 0f) {
-        _map?.animateCamera(CameraUpdateFactory.scrollBy(xOffset, yOffset))
-    }
-
     fun centerMap(latLon: LatLon, zoom: Float) {
-        _map?.let { map ->
-            map.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.fromLatLngZoom(LatLng(latLon.latitude, latLon.longitude), zoom)), 200, null)
-        }
+        _map?.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.fromLatLngZoom(latLon.toLatLng(), zoom)), 500, null)
     }
 
     fun setMarkers(stores: Collection<StoreCellLayout.Model>) {
         clusterManager?.setItems(stores.map { StoreClusterItem(it) })
-    }
-
-    fun addMarker(store: StoreCellLayout.Model) {
-        clusterManager?.apply {
-            addItem(StoreClusterItem(store))
-            cluster()
-        }
     }
 
     fun clearMap() {

@@ -50,8 +50,8 @@ import kotlin.LazyThreadSafetyMode.NONE
 class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnConnectionFailedListener {
 
     companion object {
-        private const val DEFAULT_ZOOM = 13f
-        private const val GLOBAL_ZOOM = 5.2f
+        private const val LOCAL_ZOOM = 13f
+        private const val DEFAULT_ZOOM = 5.2f
         private val DEFAULT_CENTER = LatLon(46.5, 2.0)
 
         fun start(source: Context) {
@@ -169,7 +169,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                     compositeDisposable += viewModel.observeLastKnownLocation().subscribe { location ->
                         shouldCollapseStoresBottomSheet = true
                         minStoreResults = 10
-                        storeMapManager.centerMap(location, DEFAULT_ZOOM)
+                        storeMapManager.centerMap(location, LOCAL_ZOOM)
                     }
                 } else {
                     requestPermissions()
@@ -186,8 +186,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         compositeDisposable += storeMapManager.map.toMaybe()
                 .flatMap {
                     viewModel.observeLastKnownLocation()
-                            .map { it to DEFAULT_ZOOM }
-                            .defaultIfEmpty(DEFAULT_CENTER to GLOBAL_ZOOM)
+                            .map { it to LOCAL_ZOOM }
+                            .defaultIfEmpty(DEFAULT_CENTER to DEFAULT_ZOOM)
                 }
                 .subscribe {
                     storeMapManager.centerMap(it.first, it.second)
@@ -217,7 +217,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 .subscribe { (name, latLon) ->
                     searchLayoutManager.setQuery(name)
                     searchLayoutManager.clearFocus()
-                    storeMapManager.centerMap(latLon, DEFAULT_ZOOM)
+                    storeMapManager.centerMap(latLon, LOCAL_ZOOM)
                 }
 
         compositeDisposable += viewModel.observeAutoCompletePlaceResult()

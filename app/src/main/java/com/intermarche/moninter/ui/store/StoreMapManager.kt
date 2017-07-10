@@ -53,14 +53,9 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
         _map?.animateCamera(CameraUpdateFactory.scrollBy(xOffset, yOffset))
     }
 
-    fun centerMap(latLon: LatLon, xOffset: Int = 0, yOffset: Int = 0) {
+    fun centerMap(latLon: LatLon) {
         _map?.let { map ->
-            val newCenter = map.projection.let {
-                val point = it.toScreenLocation(LatLng(latLon.latitude, latLon.longitude))
-                val newPoint = Point(point.x + xOffset, point.y + yOffset)
-                it.fromScreenLocation(newPoint)
-            }
-            map.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.fromLatLngZoom(newCenter, 13f)), 200, null)
+            map.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.fromLatLngZoom(LatLng(latLon.latitude, latLon.longitude), 13f)), 200, null)
         }
     }
 

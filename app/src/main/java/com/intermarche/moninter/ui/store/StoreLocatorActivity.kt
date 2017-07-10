@@ -107,10 +107,11 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             onFocusChangeListener = OnFocusChangeListener { _, hasFocus -> if (hasFocus) storeListLayoutManager.state = STATE_HIDDEN }
 
             onQueryListener = object : OnQueryListener {
-                override fun onQuerySubmit(query: PlaceQuery):Boolean {
+                override fun onQuerySubmit(query: PlaceQuery): Boolean {
                     clearFocus()
                     return viewModel.newPlaceQuery(query)
                 }
+
                 override fun onTextChange(text: String) = viewModel.newAutoCompleteQuery(text)
             }
 
@@ -205,7 +206,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                     searchLayoutManager.setQuery(name)
                     searchLayoutManager.clearFocus()
                     storeMapManager.centerMap(latLon)
-
                 }
 
         compositeDisposable += viewModel.observeAutoCompletePlaceResult()

@@ -82,12 +82,10 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         )
     }
 
-
     private val compositeDisposable = CompositeDisposable()
     private var locationPermissionGranted = false
     private var shouldCollapseStoresBottomSheet = false
     private var minStoreResults = 0
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -189,8 +187,9 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                             .map { it to LOCAL_ZOOM }
                             .defaultIfEmpty(DEFAULT_CENTER to DEFAULT_ZOOM)
                 }
-                .subscribe {
-                    storeMapManager.centerMap(it.first, it.second)
+                .subscribe { (latLon, zoom) ->
+                    shouldCollapseStoresBottomSheet = true
+                    storeMapManager.centerMap(latLon, zoom)
                 }
 
         compositeDisposable += storeMapManager.map.toObservable()
@@ -204,17 +203,19 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { stores ->
+                    storeListLayoutManager.bind(stores)
+                    storeMapManager.setMarkers(stores)
+                    storeListLayoutManager.isLoading = false
                     if (shouldCollapseStoresBottomSheet) {
                         shouldCollapseStoresBottomSheet = false
                         storeListLayoutManager.state = STATE_COLLAPSED
                     }
-                    storeListLayoutManager.bind(stores)
-                    storeMapManager.setMarkers(stores)
                 }
 
         compositeDisposable += viewModel.observePlaceSearchResult()
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { (name, latLon) ->
+                    shouldCollapseStoresBottomSheet = true
                     searchLayoutManager.setQuery(name)
                     searchLayoutManager.clearFocus()
                     storeMapManager.centerMap(latLon, LOCAL_ZOOM)
@@ -232,6 +233,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     override fun onPause() {
         super.onPause()
         compositeDisposable.clear()
+        storeMapManager.clearMap()
     }
 
     override fun onDestroy() {

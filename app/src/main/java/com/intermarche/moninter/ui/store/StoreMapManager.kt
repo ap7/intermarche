@@ -52,7 +52,7 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
         _map?.animateCamera(CameraUpdateFactory.scrollBy(xOffset, yOffset))
     }
 
-    fun centerMap(latLon: LatLon, zoom: Float = 13f) {
+    fun centerMap(latLon: LatLon, zoom: Float) {
         _map?.let { map ->
             map.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.fromLatLngZoom(LatLng(latLon.latitude, latLon.longitude), zoom)), 200, null)
         }

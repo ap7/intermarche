@@ -29,6 +29,7 @@ import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.MockStoreRepository
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
@@ -53,6 +54,9 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             source.startActivity<StoreLocatorActivity>()
         }
     }
+
+    private val DEFAULT_ZOOM = 13f
+    private val GLOBAL_ZOOM = 5.2f
 
     private val rootView by bindView<View>(R.id.store_locator_rootview)
 
@@ -163,7 +167,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                     compositeDisposable += viewModel.observeLastKnownLocation().subscribe { location ->
                         shouldCollapseStoresBottomSheet = true
                         minStoreResults = 10
-                        storeMapManager.centerMap(location)
+                        storeMapManager.centerMap(location, DEFAULT_ZOOM)
                     }
                 } else {
                     requestPermissions()
@@ -178,8 +182,14 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         super.onResume()
 
         compositeDisposable += storeMapManager.map.toMaybe()
-                .flatMap { viewModel.observeLastKnownLocation() }
-                .subscribe { storeMapManager.centerMap(it) }
+                .flatMap {
+                    viewModel.observeLastKnownLocation()
+                            .map { it to DEFAULT_ZOOM }
+                            .defaultIfEmpty(LatLon(46.5, 2.0) to GLOBAL_ZOOM)
+                }
+                .subscribe {
+                    storeMapManager.centerMap(it.first, it.second)
+                }
 
         compositeDisposable += storeMapManager.map.toObservable()
                 .flatMap { storeMapManager.observeMapChange() }
@@ -205,7 +215,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 .subscribe { (name, latLon) ->
                     searchLayoutManager.setQuery(name)
                     searchLayoutManager.clearFocus()
-                    storeMapManager.centerMap(latLon)
+                    storeMapManager.centerMap(latLon, DEFAULT_ZOOM)
                 }
 
         compositeDisposable += viewModel.observeAutoCompletePlaceResult()
@@ -256,7 +266,10 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         return AlertDialog.Builder(this)
                 .setMessage(R.string.store_locator_permission_rationale_msg)
                 .setPositiveButton(android.R.string.ok) { _, _ -> requestPermissions(this, arrayOf(permission.ACCESS_FINE_LOCATION), 1) }
-                .setNegativeButton(android.R.string.cancel) { dialog, _ -> dialog.dismiss() }
+                .setNegativeButton(android.R.string.cancel) { dialog, _ ->
+                    dialog.dismiss()
+                    searchLayoutManager.requestFocus()
+                }
                 .setCancelable(false)
                 .create()
     }

@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.store
 
-import android.graphics.Point
 import android.view.MotionEvent
 import android.view.View
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -53,9 +52,9 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
         _map?.animateCamera(CameraUpdateFactory.scrollBy(xOffset, yOffset))
     }
 
-    fun centerMap(latLon: LatLon) {
+    fun centerMap(latLon: LatLon, zoom: Float) {
         _map?.let { map ->
-            map.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.fromLatLngZoom(LatLng(latLon.latitude, latLon.longitude), 13f)), 200, null)
+            map.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.fromLatLngZoom(LatLng(latLon.latitude, latLon.longitude), zoom)), 200, null)
         }
     }
 

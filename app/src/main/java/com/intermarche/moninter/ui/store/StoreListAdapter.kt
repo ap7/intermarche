@@ -8,11 +8,13 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.ui.store.StoreListAdapter.ViewType.HEADER
 import com.intermarche.moninter.ui.store.StoreListAdapter.ViewType.STORE_CELL
+import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
 import com.intermarche.moninter.utils.inflate
 
 class StoreListAdapter(private val context: Context) : RecyclerView.Adapter<ViewHolder>() {
 
     var onStoreClickListener: OnStoreClickListener? = null
+    var onFilterClickListener: OnFilterClickListener? = null
 
     var data: Collection<StoreCellLayout.Model>?
         get() = stores
@@ -43,7 +45,10 @@ class StoreListAdapter(private val context: Context) : RecyclerView.Adapter<View
                 bind(stores[position - 1])
                 onStoreClickListener = this@StoreListAdapter.onStoreClickListener
             }
-            is HeaderViewHolder -> holder.view.bind(stores.size)
+            is HeaderViewHolder -> holder.view.apply {
+                bind(stores.size)
+                onFilterClickListener = this@StoreListAdapter.onFilterClickListener
+            }
         }
     }
 

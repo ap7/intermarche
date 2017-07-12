@@ -21,4 +21,28 @@
         <item quantity="one">%d Magasin</item>
         <item quantity="other">%d Magasins</item>
     </plurals>
+    <plurals name="store_locator_filters_nb">
+        <item quantity="zero">Filtrer</item>
+        <item quantity="one">Filtrer</item>
+        <item quantity="other">Filtrer(%d)</item>
+    </plurals>
+
+    <string name="store_locator_access_mode">Mode d\'accès</string>
+    <string name="store_locator_drive">Drive</string>
+    <string name="store_locator_drive_pedestrian">Drive piéton</string>
+    <string name="store_locator_drive_24">Drive 24/24</string>
+    <string name="store_locator_delivery">Livraison</string>
+
+    <string name="store_locator_services">Services</string>
+    <string name="store_locator_fuel">Carburant</string>
+    <string name="store_filters_header_title">Filtres</string>
+    <string name="store_filters_header_cancel">ANNULER</string>
+
+    <string-array name="store_locator_filter_title">
+        <item>Drive</item>
+        <item>Drive piéton</item>
+        <item>Drive 24/24</item>
+        <item>Livraison</item>
+        <item>Carburant</item>
+    </string-array>
 </resources>

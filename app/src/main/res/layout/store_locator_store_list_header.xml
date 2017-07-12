@@ -17,4 +17,14 @@
         android:textSize="14sp"
         tools:text="20 Résultats"/>
 
+    <TextView
+        android:id="@+id/store_list_header_filters"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="end"
+        android:textSize="14sp"
+        android:visibility="invisible"
+        tools:text="Filtrer"/>
+
 </com.intermarche.moninter.ui.store.StoreListHeaderLayout>

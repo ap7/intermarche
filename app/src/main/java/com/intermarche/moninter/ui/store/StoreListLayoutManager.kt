@@ -10,6 +10,7 @@ import android.view.ViewTreeObserver.OnGlobalLayoutListener
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.store.StoreCellLayout.Model
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
+import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
 import com.intermarche.moninter.utils.findById
 
 class StoreListLayoutManager(private val rootView: View) {
@@ -24,6 +25,12 @@ class StoreListLayoutManager(private val rootView: View) {
         get() = storeAdapter.onStoreClickListener
         set(value) {
             storeAdapter.onStoreClickListener = value
+        }
+
+    var onFilterClickListener: OnFilterClickListener?
+        get() = storeAdapter.onFilterClickListener
+        set(value) {
+            storeAdapter.onFilterClickListener = value
         }
 
     var isLoading: Boolean

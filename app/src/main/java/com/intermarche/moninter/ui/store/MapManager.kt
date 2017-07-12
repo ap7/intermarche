@@ -1,11 +1,15 @@
 package com.intermarche.moninter.ui.store
 
+import android.util.Log
 import android.view.MotionEvent
 import android.view.View
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.CameraPosition
+import com.google.maps.android.clustering.algo.GridBasedAlgorithm
+import com.google.maps.android.clustering.algo.NonHierarchicalDistanceBasedAlgorithm
+import com.google.maps.android.clustering.algo.PreCachingAlgorithmDecorator
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.LatLonBounds
 import com.jakewharton.rxrelay2.PublishRelay
@@ -32,16 +36,22 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
     }
 
     private fun initGoogleMap(map: GoogleMap) {
-        _map = map.apply {
-            onMapReady?.invoke(this)
-            map.setOnMarkerClickListener { true }
-            clusterManager = MapClusterManager(mapFragment.context, map).apply {
-                onCameraIdleListener = {
-                    mapChangeRelay.accept(MapUpdate(map.cameraPosition,
-                                                    map.projection.visibleRegion.latLngBounds.toLatLonBounds()))
-                }
+        Log.w("MAP MANAGER", "INIT GOOGLE MAP")
+        onMapReady?.invoke(map)
+
+        clusterManager = MapClusterManager(mapFragment.context, map).apply {
+            algorithm = PreCachingAlgorithmDecorator<StoreClusterItem>(NonHierarchicalDistanceBasedAlgorithm())
+            onCameraIdleListener = {
+                mapChangeRelay.accept(MapUpdate(map.cameraPosition,
+                                                map.projection.visibleRegion.latLngBounds.toLatLonBounds()))
             }
+            renderer = MapClusterRenderer(mapFragment.context, map, this)
+        }
+
+        _map = map.apply {
             setOnCameraIdleListener(clusterManager)
+            setOnMarkerClickListener(clusterManager)
+            setOnInfoWindowClickListener(clusterManager)
         }
     }
 

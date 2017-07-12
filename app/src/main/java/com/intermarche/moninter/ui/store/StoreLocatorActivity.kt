@@ -92,7 +92,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         setSupportActionBar(findViewById(R.id.store_locator_toolbar) as Toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
 
-
         storeListLayoutManager = StoreListLayoutManager(rootView).apply {
             onStoreClickListener = object : OnStoreClickListener {
                 override fun onStoreChosen(storeId: String) {
@@ -136,6 +135,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             onMapReady = { map ->
                 map.apply {
                     isMyLocationEnabled = locationPermissionGranted
+
                     uiSettings.apply {
                         isZoomControlsEnabled = false
                         isMyLocationButtonEnabled = false
@@ -180,7 +180,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     override fun onResume() {
         super.onResume()
-
         compositeDisposable += storeMapManager.map.toMaybe()
                 .flatMap {
                     viewModel.observeLastKnownLocation()

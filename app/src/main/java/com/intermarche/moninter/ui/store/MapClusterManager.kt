@@ -2,25 +2,52 @@ package com.intermarche.moninter.ui.store
 
 import android.content.Context
 import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.model.BitmapDescriptorFactory
+import com.google.android.gms.maps.model.Marker
+import com.google.android.gms.maps.model.MarkerOptions
 import com.google.maps.android.clustering.ClusterManager
+import com.google.maps.android.clustering.ClusterManager.OnClusterItemClickListener
+import com.intermarche.moninter.R
 
 class MapClusterManager(context: Context,
-                        map: GoogleMap) : ClusterManager<StoreClusterItem>(context, map) {
+                        private val map: GoogleMap) : ClusterManager<StoreClusterItem>(context, map), OnClusterItemClickListener<StoreClusterItem> {
 
-    private val displayedStores = arrayListOf<StoreClusterItem>()
+
+    private var lastSelectedClusterItem: StoreClusterItem? = null
+    private var lastSelectedMarker: Marker? = null
 
     var onCameraIdleListener: (() -> Unit)? = null
+
+    init {
+        super.setOnClusterItemClickListener(this)
+    }
 
     override fun onCameraIdle() {
         onCameraIdleListener?.invoke()
     }
 
+    override fun onClusterItemClick(item: StoreClusterItem): Boolean {
+        lastSelectedMarker?.remove()
+        lastSelectedClusterItem?.let { addItem(it) }
+
+        removeItem(item)
+
+        lastSelectedMarker = map.addMarker(
+                MarkerOptions()
+                        .icon(BitmapDescriptorFactory.fromResource(R.drawable.marker_store_selected)).position(item.position)
+                        .anchor(0.5f, 1f)
+
+        )
+        lastSelectedClusterItem = item
+        cluster()
+        return true
+    }
+
     fun setItems(items: List<StoreClusterItem>) {
-        val toDisplay = items.toMutableList().apply { removeAll(displayedStores) }
-        val toRemove = displayedStores.toMutableList().apply { removeAll(items) }
-        displayedStores.apply {
-            clear()
-            addAll(toDisplay)
+        val toDisplay = items.filterTo(mutableSetOf()) { it != lastSelectedClusterItem }.apply { removeAll(algorithm.items) }
+        val toRemove = algorithm.items.toMutableSet().apply {
+            removeAll(items)
+            lastSelectedClusterItem?.let { add(it) }
         }
         toRemove.forEach { removeItem(it) }
         addItems(toDisplay)

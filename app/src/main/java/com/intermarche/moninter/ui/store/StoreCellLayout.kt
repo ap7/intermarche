@@ -31,7 +31,25 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
                      val storeLabel: CharSequence,
                      val storeDetail: CharSequence,
                      val distance: Int,
-                     val position: LatLon)
+                     val position: LatLon) {
+        override fun equals(other: Any?): Boolean {
+            if (this === other) return true
+            if (other?.javaClass != javaClass) return false
+
+            other as Model
+
+            if (storeId != other.storeId) return false
+            if (position != other.position) return false
+
+            return true
+        }
+
+        override fun hashCode(): Int {
+            var result = storeId.hashCode()
+            result = 31 * result + position.hashCode()
+            return result
+        }
+    }
 
     interface OnStoreClickListener {
         fun onStoreChosen(storeId: String)

@@ -84,10 +84,6 @@ class StoreListLayoutManager(private val rootView: View) {
         }
     }
 
-    fun setStoreSelected(storeId: String) {
-
-    }
-
     fun bind(stores: Collection<StoreCellLayout.Model>) {
         storeHeaderBottom.apply {
             bind(stores.size)

@@ -12,13 +12,4 @@ data class StoreClusterItem(val store: StoreCellLayout.Model) : ClusterItem {
     override fun getTitle() = store.storeLabel.toString()
 
     override fun getPosition() = _position
-
-//    override fun equals(other: Any?): Boolean {
-//        return when (other) {
-//            is StoreClusterItem -> other.store.storeId == store.storeId
-//            else -> false
-//        }
-//    }
-//
-//    override fun hashCode() = store.storeId.hashCode()
 }

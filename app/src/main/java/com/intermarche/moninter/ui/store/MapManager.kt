@@ -36,7 +36,6 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
     }
 
     private fun initGoogleMap(map: GoogleMap) {
-        Log.w("MAP MANAGER", "INIT GOOGLE MAP")
         onMapReady?.invoke(map)
 
         clusterManager = MapClusterManager(mapFragment.context, map).apply {

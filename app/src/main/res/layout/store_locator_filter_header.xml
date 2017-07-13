@@ -13,7 +13,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:padding="16dp"
-            android:text="@string/store_filters_header_title"
+            android:text="@string/store_locator_filters_header_title"
             android:textSize="14sp"/>
 
         <TextView
@@ -23,7 +23,7 @@
             android:background="?attr/selectableItemBackground"
             android:gravity="end"
             android:padding="16dp"
-            android:text="@string/store_filters_header_reset"
+            android:text="@string/store_locator_filters_header_reset"
             android:textAllCaps="true"
             android:clickable="true"
             android:textColor="@color/accent"

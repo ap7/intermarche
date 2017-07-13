@@ -7,11 +7,6 @@
     android:layout_height="match_parent"
     tools:context="com.intermarche.moninter.ui.store.StoreLocatorActivity">
 
-    <FrameLayout
-        android:id="@+id/content_frame"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
         <android.support.design.widget.CoordinatorLayout
             android:id="@+id/store_locator_coordinator"
             android:layout_width="match_parent"
@@ -78,7 +73,6 @@
                 />
 
         </android.support.design.widget.CoordinatorLayout>
-    </FrameLayout>
     <!-- The navigation drawer -->
     <android.support.design.widget.NavigationView
         android:id="@+id/store_locator_filter_navigation_view"
@@ -87,7 +81,6 @@
         android:layout_gravity="end"
         android:background="@color/primary"
         android:choiceMode="multipleChoiceModal"
-        android:divider="@android:color/transparent"
         app:headerLayout="@layout/store_locator_filter_header"
         android:dividerHeight="2dp"
         app:menu="@menu/store_locator_filter_drawer"/>

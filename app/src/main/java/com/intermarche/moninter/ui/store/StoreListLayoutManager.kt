@@ -5,10 +5,10 @@ import android.support.design.widget.BottomSheetBehavior.BottomSheetCallback
 import android.support.design.widget.BottomSheetBehavior.PEEK_HEIGHT_AUTO
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
-import android.util.Log
 import android.view.View
 import android.view.ViewTreeObserver.OnGlobalLayoutListener
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.store.StoreCellLayout.Model
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.utils.findById
 

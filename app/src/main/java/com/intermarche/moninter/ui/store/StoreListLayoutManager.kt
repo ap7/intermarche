@@ -27,9 +27,11 @@ class StoreListLayoutManager(private val rootView: View) {
             storeAdapter.onStoreClickListener = value
         }
 
-    var onFilterClickListener: OnFilterClickListener?
-        get() = storeAdapter.onFilterClickListener
+    var onFilterClickListener: OnFilterClickListener? = null
         set(value) {
+            field = value
+            storeHeaderBottom.onFilterClickListener = value
+            storeHeaderTop.onFilterClickListener = value
             storeAdapter.onFilterClickListener = value
         }
 

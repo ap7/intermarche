@@ -6,25 +6,27 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp"
         android:orientation="horizontal">
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:padding="16dp"
             android:text="@string/store_filters_header_title"
             android:textSize="14sp"/>
 
         <TextView
             android:id="@+id/store_filter_action"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
             android:gravity="end"
-            android:text="@string/store_filters_header_cancel"
-            android:textColor="@color/accent"
+            android:padding="16dp"
+            android:text="@string/store_filters_header_reset"
+            android:textAllCaps="true"
             android:clickable="true"
+            android:textColor="@color/accent"
             android:textSize="14sp"/>
     </LinearLayout>
 

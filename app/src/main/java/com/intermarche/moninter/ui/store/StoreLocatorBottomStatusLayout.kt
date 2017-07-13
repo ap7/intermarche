@@ -9,6 +9,7 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
 import com.intermarche.moninter.utils.bindView
 
 class StoreLocatorBottomStatusLayout(context: Context, attrs: AttributeSet? = null) : LinearLayout(context, attrs) {
@@ -18,6 +19,12 @@ class StoreLocatorBottomStatusLayout(context: Context, attrs: AttributeSet? = nu
     private val loadingView by bindView<TextView>(R.id.store_locator_bottom_loading_text)
 
     private var isShowing = true
+
+    var onFilterClickListener: OnFilterClickListener?
+        get() = storeHeaderBottom.onFilterClickListener
+        set(value) {
+            storeHeaderBottom.onFilterClickListener = value
+        }
 
     var isLoading: Boolean = false
         set(value) {

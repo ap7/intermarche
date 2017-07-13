@@ -5,7 +5,6 @@ import java.util.TreeMap
 
 class StoreFilter {
 
-
     companion object {
         const val DRIVE_PEDESTRIAN = 1
         const val DRIVE_AUTO = 2

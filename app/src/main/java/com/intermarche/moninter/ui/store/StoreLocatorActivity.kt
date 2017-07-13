@@ -64,10 +64,9 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         }
     }
 
-
     private val coordinatorView by bindView<View>(R.id.store_locator_coordinator)
 
-    private val drawerView by bindView<DrawerLayout>(R.id.store_locator_drawer_layout)
+    private val filterDrawer by bindView<DrawerLayout>(R.id.store_locator_drawer_layout)
 
     private val navigationView by bindView<NavigationView>(R.id.store_locator_filter_navigation_view)
 
@@ -76,7 +75,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     private lateinit var storeListLayoutManager: StoreListLayoutManager
     private lateinit var searchLayoutManager: SearchLayoutManager
     private lateinit var storeMapManager: StoreMapManager
-    private lateinit var storeFilter: StoreFilter
 
     private val viewModel by lazy(NONE) {
         StoreLocatorViewModel(
@@ -102,6 +100,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         setSupportActionBar(findViewById(R.id.store_locator_toolbar) as Toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
 
+        filterDrawer.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+
         storeListLayoutManager = StoreListLayoutManager(coordinatorView).apply {
             onStoreClickListener = object : OnStoreClickListener {
                 override fun onStoreChosen(storeId: String) {
@@ -116,8 +116,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             }
             onFilterClickListener = object : OnFilterClickListener {
                 override fun onFilterClick() {
-                    drawerView.openDrawer(Gravity.END)
-                    //StoreFilter.initfilters
+                    filterDrawer.openDrawer(Gravity.END)
                 }
             }
         }

@@ -34,9 +34,10 @@
     <string name="store_locator_delivery">Livraison</string>
 
     <string name="store_locator_services">Services</string>
+    <string name="store_locator_filter_label">Filtrer</string>
     <string name="store_locator_fuel">Carburant</string>
     <string name="store_filters_header_title">Filtres</string>
-    <string name="store_filters_header_cancel">ANNULER</string>
+    <string name="store_filters_header_reset">Réinitialiser</string>
 
     <string-array name="store_locator_filter_title">
         <item>Drive</item>

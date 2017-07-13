@@ -68,8 +68,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     private val filterDrawer by bindView<DrawerLayout>(R.id.store_locator_drawer_layout)
 
-    private val navigationView by bindView<NavigationView>(R.id.store_locator_filter_navigation_view)
-
     private var rationaleDialog: AlertDialog? = null
 
     private lateinit var storeListLayoutManager: StoreListLayoutManager
@@ -100,7 +98,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         setSupportActionBar(findViewById(R.id.store_locator_toolbar) as Toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
 
-        filterDrawer.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+        initFilterDrawer(filterDrawer)
 
         storeListLayoutManager = StoreListLayoutManager(coordinatorView).apply {
             onStoreClickListener = object : OnStoreClickListener {
@@ -165,11 +163,30 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 }
             }
         }
+    }
 
-        navigationView.setNavigationItemSelectedListener { item ->
-            val checkBox = item.actionView as CheckBox
-            checkBox.postDelayed({ checkBox.isChecked = !checkBox.isChecked }, 10)
-            true
+    private fun initFilterDrawer(filterDrawer: DrawerLayout) {
+        filterDrawer.apply {
+            setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+
+            (findViewById(R.id.store_locator_filter_navigation_view) as NavigationView).apply {
+                setNavigationItemSelectedListener { item ->
+                    val checkBox = item.actionView as CheckBox
+                    checkBox.postDelayed({ checkBox.isChecked = !checkBox.isChecked }, 10)
+                    true
+                }
+
+                getHeaderView(0).findViewById(R.id.store_filter_reset).setOnClickListener {
+                    menu.apply {
+                        (findItem(R.id.store_locator_filter_drive).actionView as CheckBox).isChecked = false
+                        (findItem(R.id.store_locator_filter_drive_pedestrian).actionView as CheckBox).isChecked = false
+                        (findItem(R.id.store_locator_filter_drive_24).actionView as CheckBox).isChecked = false
+                        (findItem(R.id.store_locator_filter_delivery).actionView as CheckBox).isChecked = false
+                        (findItem(R.id.store_locator_filter_fuel).actionView as CheckBox).isChecked = false
+                    }
+
+                }
+            }
         }
     }
 

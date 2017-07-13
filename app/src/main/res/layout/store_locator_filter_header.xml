@@ -17,15 +17,15 @@
             android:textSize="14sp"/>
 
         <TextView
-            android:id="@+id/store_filter_action"
+            android:id="@+id/store_filter_reset"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="?attr/selectableItemBackground"
+            android:clickable="true"
             android:gravity="end"
             android:padding="16dp"
             android:text="@string/store_locator_filters_header_reset"
             android:textAllCaps="true"
-            android:clickable="true"
             android:textColor="@color/accent"
             android:textSize="14sp"/>
     </LinearLayout>

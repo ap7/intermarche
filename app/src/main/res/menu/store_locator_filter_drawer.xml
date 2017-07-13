@@ -6,20 +6,20 @@
         <item android:title="@string/store_locator_access_mode">
             <menu>
                 <item
-                    android:id="@+id/store_locator_drive"
+                    android:id="@+id/store_locator_filter_drive"
                     android:title="@string/store_locator_drive"
                     app:actionLayout="@layout/store_locator_filter_check_item"/>
                 <item
-                    android:id="@+id/store_locator_drive_pedestrian"
+                    android:id="@+id/store_locator_filter_drive_pedestrian"
                     android:title="@string/store_locator_drive_pedestrian"
                     app:actionLayout="@layout/store_locator_filter_check_item"/>
                 <item
-                    android:id="@+id/store_locator_drive_24"
+                    android:id="@+id/store_locator_filter_drive_24"
                     android:title="@string/store_locator_drive_24"
                     app:actionLayout="@layout/store_locator_filter_check_item"/>
 
                 <item
-                    android:id="@+id/store_locator_delivery"
+                    android:id="@+id/store_locator_filter_delivery"
                     android:title="@string/store_locator_delivery"
                     app:actionLayout="@layout/store_locator_filter_check_item"/>
             </menu>
@@ -29,7 +29,7 @@
     <item android:title="@string/store_locator_services">
         <menu>
             <item
-                android:id="@+id/store_locator_fuel"
+                android:id="@+id/store_locator_filter_fuel"
                 android:title="@string/store_locator_fuel"
                 app:actionLayout="@layout/store_locator_filter_check_item"/>
         </menu>

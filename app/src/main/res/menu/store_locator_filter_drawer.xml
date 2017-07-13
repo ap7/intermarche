@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <group android:checkableBehavior="all">
+        <item android:title="@string/store_locator_access_mode">
+            <menu>
+                <item
+                    android:id="@+id/store_locator_drive"
+                    android:title="@string/store_locator_drive"
+                    app:actionLayout="@layout/store_locator_filter_check_item"/>
+                <item
+                    android:id="@+id/store_locator_drive_pedestrian"
+                    android:title="@string/store_locator_drive_pedestrian"
+                    app:actionLayout="@layout/store_locator_filter_check_item"/>
+                <item
+                    android:id="@+id/store_locator_drive_24"
+                    android:title="@string/store_locator_drive_24"
+                    app:actionLayout="@layout/store_locator_filter_check_item"/>
+
+                <item
+                    android:id="@+id/store_locator_delivery"
+                    android:title="@string/store_locator_delivery"
+                    app:actionLayout="@layout/store_locator_filter_check_item"/>
+            </menu>
+        </item>
+    </group>
+
+    <item android:title="@string/store_locator_services">
+        <menu>
+            <item
+                android:id="@+id/store_locator_fuel"
+                android:title="@string/store_locator_fuel"
+                app:actionLayout="@layout/store_locator_filter_check_item"/>
+        </menu>
+    </item>
+
+</menu>

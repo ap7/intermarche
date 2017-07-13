@@ -6,7 +6,6 @@
     android:layout_height="wrap_content"
     android:background="#f0f0f0"
     android:orientation="horizontal"
-    android:padding="16dp"
     >
 
     <TextView
@@ -14,7 +13,20 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
+        android:padding="16dp"
         android:textSize="14sp"
         tools:text="20 Résultats"/>
+
+    <TextView
+        android:id="@+id/store_list_header_filters"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="end"
+        android:padding="16dp"
+        android:textAllCaps="true"
+        android:textColor="@color/accent"
+        android:textSize="14sp"
+        android:visibility="invisible"/>
 
 </com.intermarche.moninter.ui.store.StoreListHeaderLayout>

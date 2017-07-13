@@ -9,16 +9,20 @@ import android.location.Geocoder
 import android.os.Bundle
 import android.support.design.widget.BottomSheetBehavior.STATE_COLLAPSED
 import android.support.design.widget.BottomSheetBehavior.STATE_HIDDEN
+import android.support.design.widget.NavigationView
 import android.support.v4.app.ActivityCompat.requestPermissions
 import android.support.v4.app.ActivityCompat.shouldShowRequestPermissionRationale
 import android.support.v4.content.ContextCompat.checkSelfPermission
+import android.support.v4.widget.DrawerLayout
 import android.support.v7.widget.Toolbar
 import android.util.Log
+import android.view.Gravity
 import android.view.Menu
 import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
 import android.view.View.OnFocusChangeListener
+import android.widget.CheckBox
 import android.widget.Toast
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient
@@ -37,6 +41,7 @@ import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.store.SearchLayoutManager.OnQueryListener
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
+import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.startActivity
@@ -59,8 +64,11 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         }
     }
 
+    private val coordinatorView by bindView<View>(R.id.store_locator_coordinator)
 
-    private val rootView by bindView<View>(R.id.store_locator_rootview)
+    private val filterDrawer by bindView<DrawerLayout>(R.id.store_locator_drawer_layout)
+
+    private val navigationView by bindView<NavigationView>(R.id.store_locator_filter_navigation_view)
 
     private var rationaleDialog: AlertDialog? = null
 
@@ -92,7 +100,9 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         setSupportActionBar(findViewById(R.id.store_locator_toolbar) as Toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
 
-        storeListLayoutManager = StoreListLayoutManager(rootView).apply {
+        filterDrawer.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+
+        storeListLayoutManager = StoreListLayoutManager(coordinatorView).apply {
             onStoreClickListener = object : OnStoreClickListener {
                 override fun onStoreChosen(storeId: String) {
                     viewModel.saveStore(storeId)
@@ -104,9 +114,14 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                     //TODO Launch Detail Activity
                 }
             }
+            onFilterClickListener = object : OnFilterClickListener {
+                override fun onFilterClick() {
+                    filterDrawer.openDrawer(Gravity.END)
+                }
+            }
         }
 
-        searchLayoutManager = SearchLayoutManager(rootView).apply {
+        searchLayoutManager = SearchLayoutManager(coordinatorView).apply {
             onFocusChangeListener = OnFocusChangeListener { _, hasFocus -> if (hasFocus) storeListLayoutManager.state = STATE_HIDDEN }
 
             onQueryListener = object : OnQueryListener {
@@ -151,6 +166,11 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             }
         }
 
+        navigationView.setNavigationItemSelectedListener { item ->
+            val checkBox = item.actionView as CheckBox
+            checkBox.postDelayed({ checkBox.isChecked = !checkBox.isChecked }, 10)
+            true
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

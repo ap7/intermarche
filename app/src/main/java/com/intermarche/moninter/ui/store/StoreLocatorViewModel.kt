@@ -88,5 +88,8 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
     fun saveStore(storeId: String) {
         userPreferences.saveStore(storeId)
     }
+    fun getStore(): String? {
+        return userPreferences.getStore()
+    }
 
 }

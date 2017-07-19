@@ -8,6 +8,7 @@ import com.google.android.gms.maps.model.MarkerOptions
 import com.google.maps.android.clustering.ClusterManager
 import com.google.maps.android.clustering.ClusterManager.OnClusterItemClickListener
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.store.StoreCellLayout.Model
 
 class MapClusterManager(context: Context,
                         private val map: GoogleMap) : ClusterManager<StoreClusterItem>(context, map), OnClusterItemClickListener<StoreClusterItem> {
@@ -17,6 +18,10 @@ class MapClusterManager(context: Context,
     private var lastSelectedMarker: Marker? = null
 
     var onCameraIdleListener: (() -> Unit)? = null
+
+    var onClusterItemSelectedListener: ((StoreCellLayout.Model) -> Unit)? = null
+
+    var onMapItemClickedListener: ((StoreCellLayout.Model) -> Unit)? = null
 
     init {
         super.setOnClusterItemClickListener(this)
@@ -38,8 +43,19 @@ class MapClusterManager(context: Context,
                         .anchor(0.5f, 1f)
 
         )
+        lastSelectedMarker?.tag = item.store
         lastSelectedClusterItem = item
         cluster()
+        onClusterItemSelectedListener?.invoke(item.store)
+        return true
+    }
+
+    override fun onMarkerClick(marker: Marker): Boolean {
+        if (lastSelectedMarker == marker) {
+            onMapItemClickedListener?.invoke(marker.tag as Model)
+        } else {
+            super.onMarkerClick(marker)
+        }
         return true
     }
 
@@ -51,6 +67,14 @@ class MapClusterManager(context: Context,
         }
         toRemove.forEach { removeItem(it) }
         addItems(toDisplay)
+        cluster()
+    }
+
+    fun resetItems() {
+        lastSelectedMarker?.remove()
+        lastSelectedClusterItem?.let { addItem(it) }
+        lastSelectedClusterItem = null
+        lastSelectedMarker = null
         cluster()
     }
 }

@@ -7,6 +7,7 @@ import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.view.View
 import android.view.ViewTreeObserver.OnGlobalLayoutListener
+import android.view.animation.AnimationUtils
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.store.StoreCellLayout.Model
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
@@ -19,12 +20,16 @@ class StoreListLayoutManager(private val rootView: View) {
     private val bottomSheetBehavior = BottomSheetBehavior.from(storesRecyclerView)
     private val storeHeaderBottom = rootView.findById<StoreLocatorBottomStatusLayout>(R.id.store_locator_header_bottom)
     private val storeHeaderTop = rootView.findById<StoreListHeaderLayout>(R.id.store_locator_header_top)
+    private val storeCell = rootView.findById<StoreCellLayout>(R.id.store_locator_selected_store_cell)
     private val storeAdapter = StoreListAdapter(rootView.context)
+
+    var isStoreSelected = false
 
     var onStoreClickListener: OnStoreClickListener?
         get() = storeAdapter.onStoreClickListener
         set(value) {
             storeAdapter.onStoreClickListener = value
+            storeCell.onStoreClickListener = value
         }
 
     var onFilterClickListener: OnFilterClickListener? = null
@@ -63,20 +68,21 @@ class StoreListLayoutManager(private val rootView: View) {
                         }
 
                         override fun onSlide(bottomSheet: View, slideOffset: Float) {
-                            when {
-                                slideOffset >= 1f -> if (bottomSheet.top == rootView.top) storeHeaderTop.visibility = View.VISIBLE
-                                slideOffset <= -1f -> storeHeaderBottom.show(200)
-                                else -> {
-                                    storesRecyclerView.apply {
-                                        if (scrollState != RecyclerView.SCROLL_STATE_IDLE) {
-                                            stopScroll()
-                                            scrollToPosition(0)
+                            if (!isStoreSelected)
+                                when {
+                                    slideOffset >= 1f -> if (bottomSheet.top == rootView.top) storeHeaderTop.visibility = View.VISIBLE
+                                    slideOffset <= -1f -> storeHeaderBottom.show(200)
+                                    else -> {
+                                        storesRecyclerView.apply {
+                                            if (scrollState != RecyclerView.SCROLL_STATE_IDLE) {
+                                                stopScroll()
+                                                scrollToPosition(0)
+                                            }
                                         }
+                                        storeHeaderBottom.hide(50)
+                                        storeHeaderTop.visibility = View.GONE
                                     }
-                                    storeHeaderBottom.hide(50)
-                                    storeHeaderTop.visibility = View.GONE
                                 }
-                            }
                         }
                     })
                 }
@@ -91,6 +97,10 @@ class StoreListLayoutManager(private val rootView: View) {
         storeHeaderBottom.setOnClickListener {
             if (!storeHeaderBottom.isLoading) bottomSheetBehavior.state = BottomSheetBehavior.STATE_EXPANDED
         }
+
+        storeHeaderTop.setOnClickListener {
+            bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
+        }
     }
 
     fun bind(stores: Collection<StoreCellLayout.Model>) {
@@ -100,6 +110,33 @@ class StoreListLayoutManager(private val rootView: View) {
         }
         storeHeaderTop.bind(stores.size)
         storeAdapter.data = stores
+    }
+
+    fun selectStore(store: Model, isMyStore: Boolean) {
+        isStoreSelected = true
+        storeHeaderBottom.hide(50)
+
+        storeCell.apply {
+            bind(store)
+            if (visibility != View.VISIBLE)
+                startAnimation(AnimationUtils.loadAnimation(rootView.context, R.anim.bottom_up))
+            visibility = View.VISIBLE
+        }
+        if (isMyStore) storeCell.storeSelected()
+    }
+
+    fun deselectStore() {
+        isStoreSelected = false
+        storeCell.apply {
+            if (visibility == View.VISIBLE) {
+                visibility = View.GONE
+                startAnimation(AnimationUtils.loadAnimation(rootView.context, R.anim.bottom_down))
+            }
+        }
+    }
+
+    fun showStoreHeaderBottom() {
+        storeHeaderBottom.show(50)
     }
 
 }

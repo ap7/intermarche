@@ -10,7 +10,7 @@ class StoreServiceFilter(private val algorithm: FilterAlgorithm<StoreCellLayout.
         algorithm.add(StoreService.from(model.store), model)
     }
 
-    fun find(services: Array<StoreService>) = algorithm.find(services.fold(0) { mask, service -> mask or service.value })
+    fun find(services: List<StoreService>) = algorithm.find(services.fold(0) { mask, service -> mask or service.value })
 
 
     fun size(service: StoreService) = algorithm.size(service.value)
@@ -41,7 +41,7 @@ class StoreServiceFilter(private val algorithm: FilterAlgorithm<StoreCellLayout.
 
 class FilterAlgorithm<T> {
 
-    private lateinit var filters: Set<Int>
+//    private lateinit var filters: Set<Int>
 
     private val tree = TreeMap<Int, MutableList<T>>()
 
@@ -56,11 +56,11 @@ class FilterAlgorithm<T> {
     }
 
     fun find(mask: Int): Result {
-        val activatedFilters = filters.fold(0) { result, filter ->
-            result or (tree[filter or mask]?.let { if (it.isEmpty()) 0 else filter } ?: 0)
-        }
+//        val activatedFilters = filters.fold(0) { result, filter ->
+//            result or (tree[filter or mask]?.let { if (it.isEmpty()) 0 else filter } ?: 0)
+//        }
         return Result(filteredStores = tree[mask] ?: listOf(),
-                      activatedFilters = activatedFilters)
+                      activatedFilters = 0)
     }
 
     fun size(filter: Int) = tree[filter]?.size ?: 0

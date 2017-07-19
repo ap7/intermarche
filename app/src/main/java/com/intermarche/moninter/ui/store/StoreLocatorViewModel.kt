@@ -25,7 +25,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
     private val autocompleteQueryRelay = PublishRelay.create<String>()
     private val geocodeQueryRelay = PublishRelay.create<PlaceQuery>()
     private val errorsRelay = PublishRelay.create<Throwable>()
-    private val storeServiceFilter = PublishRelay.create<Array<StoreService>>()
+    private val storeServiceFilterRelay = PublishRelay.create<List<StoreService>>()
 
     fun observeLastKnownLocation(): Maybe<LatLon> {
         return locationSource.observeCurrentLocation()
@@ -49,13 +49,12 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
         return true
     }
 
-    fun filterStores(storeServices: Array<StoreService>) {
-        storeServiceFilter.accept(storeServices)
+    fun filterStores(storeServices: List<StoreService>) {
+        storeServiceFilterRelay.accept(storeServices)
     }
 
     fun requestStoresNearby(latLon: LatLon, latLonBounds: LatLonBounds, minResults: Int): Observable<List<StoreCellLayout.Model>> {
-        return storeRepository.searchStores(Query(latLon, minResults, latLonBounds))
-                .toObservable()
+        val storesNearBy = storeRepository.searchStores(Query(latLon, minResults, latLonBounds))
                 .map {
                     it.map {
                         val distance = it.address.latLon.distance(latLon)
@@ -67,11 +66,14 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                         )
                     }.fold(StoreServiceFilter(FilterAlgorithm())) { filter, model -> filter.apply { add(model) } }
                 }
-                .withLatestFrom(storeServiceFilter.startWith(arrayOf(StoreService.NONE)),
-                                BiFunction<StoreServiceFilter, Array<StoreService>, List<StoreCellLayout.Model>> { filter, storeServices ->
-                                    filter.find(storeServices).filteredStores
-                                })
-
+        return Observable.combineLatest(
+                storesNearBy.toObservable(),
+                storeServiceFilterRelay.startWith(listOf(StoreService.NONE)),
+                BiFunction<StoreServiceFilter, List<StoreService>, List<StoreCellLayout.Model>> { filter, storeServices ->
+                    val services = storeServices
+                    if (services.isEmpty()) services.toMutableList().apply { add(StoreService.NONE) }
+                    filter.find(services).filteredStores
+                })
     }
 
     fun observePlaceSearchResult(scheduler: Scheduler = ItmSchedulers.io()): Observable<PlaceSearch.Address> {

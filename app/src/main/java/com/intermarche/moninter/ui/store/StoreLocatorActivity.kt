@@ -93,7 +93,9 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         setSupportActionBar(findViewById(R.id.store_locator_toolbar) as Toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
 
-        filterDrawerManager = FilterDrawerManager(findViewById((R.id.store_locator_drawer_layout)) as DrawerLayout)
+        filterDrawerManager = FilterDrawerManager(findViewById((R.id.store_locator_drawer_layout)) as DrawerLayout).apply {
+            onFilterChangedListener = { viewModel.filterStores(it) }
+        }
 
         storeListLayoutManager = StoreListLayoutManager(coordinatorView).apply {
             onStoreClickListener = object : OnStoreClickListener {
@@ -215,6 +217,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 .doOnNext { storeListLayoutManager.isLoading = true }
                 .switchMap { (cameraPosition, latLonBounds) ->
                     viewModel.requestStoresNearby(cameraPosition.target.toLatLon(), latLonBounds, minStoreResults)
+                            .doOnError { Log.e("TOTOT", "error", it) }
                             .onErrorResumeNext(Observable.empty())
                             .subscribeOn(ItmSchedulers.io())
                 }

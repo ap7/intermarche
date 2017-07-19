@@ -6,7 +6,7 @@ import android.util.AttributeSet
 import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.store.LatLon
+import com.intermarche.moninter.data.store.StoreLight
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.tint
@@ -36,11 +36,14 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
     }
 
 
-    data class Model(val storeId: String,
+    data class Model(val store: StoreLight,
                      val storeLabel: CharSequence,
                      val storeDetail: CharSequence,
-                     val distance: Int,
-                     val position: LatLon) {
+                     val distance: Int) {
+
+        val storeId = store.pos
+        val position = store.address.latLon
+
         override fun equals(other: Any?): Boolean {
             if (this === other) return true
             if (other?.javaClass != javaClass) return false

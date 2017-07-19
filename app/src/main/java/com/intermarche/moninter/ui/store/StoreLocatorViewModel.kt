@@ -8,11 +8,11 @@ import com.intermarche.moninter.data.store.StoreRepository.Query
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
+import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Scheduler
-import io.reactivex.Single
 import io.reactivex.functions.BiFunction
 
 class StoreLocatorViewModel(private val locationSource: LocationSource,
@@ -25,6 +25,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
     private val autocompleteQueryRelay = PublishRelay.create<String>()
     private val geocodeQueryRelay = PublishRelay.create<PlaceQuery>()
     private val errorsRelay = PublishRelay.create<Throwable>()
+    private val storeServiceFilter = PublishRelay.create<Array<StoreService>>()
 
     fun observeLastKnownLocation(): Maybe<LatLon> {
         return locationSource.observeCurrentLocation()
@@ -48,20 +49,29 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
         return true
     }
 
-    fun requestStoresNearby(latLon: LatLon, latLonBounds: LatLonBounds, minResults: Int): Single<List<StoreCellLayout.Model>> {
+    fun filterStores(storeServices: Array<StoreService>) {
+        storeServiceFilter.accept(storeServices)
+    }
+
+    fun requestStoresNearby(latLon: LatLon, latLonBounds: LatLonBounds, minResults: Int): Observable<List<StoreCellLayout.Model>> {
         return storeRepository.searchStores(Query(latLon, minResults, latLonBounds))
+                .toObservable()
                 .map {
                     it.map {
                         val distance = it.address.latLon.distance(latLon)
                         StoreCellLayout.Model(
-                                storeId = it.pos,
                                 storeDetail = "${distance}m",
                                 storeLabel = "Intermarché ${it.tradeNameLabel}",
                                 distance = distance,
-                                position = it.address.latLon
+                                store = it
                         )
-                    }.sortedBy { it.distance }
+                    }.fold(StoreServiceFilter(FilterAlgorithm())) { filter, model -> filter.apply { add(model) } }
                 }
+                .withLatestFrom(storeServiceFilter.startWith(arrayOf(StoreService.NONE)),
+                                BiFunction<StoreServiceFilter, Array<StoreService>, List<StoreCellLayout.Model>> { filter, storeServices ->
+                                    filter.find(storeServices).filteredStores
+                                })
+
     }
 
     fun observePlaceSearchResult(scheduler: Scheduler = ItmSchedulers.io()): Observable<PlaceSearch.Address> {

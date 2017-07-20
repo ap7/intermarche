@@ -222,9 +222,10 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                             .subscribeOn(ItmSchedulers.io())
                 }
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { stores ->
-                    storeListLayoutManager.bind(stores)
-                    storeMapManager.setMarkers(stores)
+                .subscribe { result ->
+                    storeListLayoutManager.bind(result.filteredStores)
+                    storeMapManager.setMarkers(result.filteredStores)
+                    filterDrawerManager.setActivatedFilters(result.activatedFilters)
                     storeListLayoutManager.isLoading = false
                     if (shouldCollapseStoresBottomSheet) {
                         shouldCollapseStoresBottomSheet = false

@@ -53,7 +53,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
         storeServiceFilterRelay.accept(storeServices)
     }
 
-    fun requestStoresNearby(latLon: LatLon, latLonBounds: LatLonBounds, minResults: Int): Observable<List<StoreCellLayout.Model>> {
+    fun requestStoresNearby(latLon: LatLon, latLonBounds: LatLonBounds, minResults: Int): Observable<StoreServiceFilter.Result> {
         val storesNearBy = storeRepository.searchStores(Query(latLon, minResults, latLonBounds))
                 .map {
                     it.map {
@@ -69,10 +69,10 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
         return Observable.combineLatest(
                 storesNearBy.toObservable(),
                 storeServiceFilterRelay.startWith(listOf(StoreService.NONE)),
-                BiFunction<StoreServiceFilter, List<StoreService>, List<StoreCellLayout.Model>> { filter, storeServices ->
+                BiFunction<StoreServiceFilter, List<StoreService>, StoreServiceFilter.Result> { filter, storeServices ->
                     val services = storeServices
                     if (services.isEmpty()) services.toMutableList().apply { add(StoreService.NONE) }
-                    filter.find(services).filteredStores
+                    filter.find(services)
                 })
     }
 

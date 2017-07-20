@@ -12,18 +12,22 @@ import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DRIVE
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DRIVE24
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DRIVE_PEDESTRIAN
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.FUEL
-import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.NONE
 
 class FilterDrawerManager(private val filterDrawer: DrawerLayout) {
 
     var onFilterChangedListener: ((List<StoreService>) -> Unit)? = null
 
     private val navigationView = filterDrawer.findViewById(R.id.store_locator_filter_navigation_view) as NavigationView
-    private val driveCheckBox = navigationView.menu.findItem(R.id.store_locator_filter_drive).actionView as CheckBox
-    private val drivePedestrianCheckBox = navigationView.menu.findItem(R.id.store_locator_filter_drive_pedestrian).actionView as CheckBox
-    private val drive24CheckBox = navigationView.menu.findItem(R.id.store_locator_filter_drive_24).actionView as CheckBox
-    private val deliveryCheckBox = navigationView.menu.findItem(R.id.store_locator_filter_delivery).actionView as CheckBox
-    private val fuelCheckBox = navigationView.menu.findItem(R.id.store_locator_filter_fuel).actionView as CheckBox
+    private val driveMenuItem = navigationView.menu.findItem(R.id.store_locator_filter_drive)
+    private val driveCheckBox = driveMenuItem.actionView as CheckBox
+    private val drivePedestrianMenuItem = navigationView.menu.findItem(R.id.store_locator_filter_drive_pedestrian)
+    private val drivePedestrianCheckBox = drivePedestrianMenuItem.actionView as CheckBox
+    private val drive24MenuItem = navigationView.menu.findItem(R.id.store_locator_filter_drive_24)
+    private val drive24CheckBox = drive24MenuItem.actionView as CheckBox
+    private val deliveryMenuItem = navigationView.menu.findItem(R.id.store_locator_filter_delivery)
+    private val deliveryCheckBox = deliveryMenuItem.actionView as CheckBox
+    private val fuelMenuItem = navigationView.menu.findItem(R.id.store_locator_filter_fuel)
+    private val fuelCheckBox = fuelMenuItem.actionView as CheckBox
     private val resetButton = navigationView.getHeaderView(0).findViewById(R.id.store_filter_reset)
 
 
@@ -41,7 +45,7 @@ class FilterDrawerManager(private val filterDrawer: DrawerLayout) {
 
         val onCheckedChangeListener = CompoundButton.OnCheckedChangeListener { buttonView, isChecked ->
             when (buttonView) {
-                driveCheckBox-> activeFilters.apply { if (isChecked) add(DRIVE) else remove(DRIVE) }
+                driveCheckBox -> activeFilters.apply { if (isChecked) add(DRIVE) else remove(DRIVE) }
                 drive24CheckBox -> activeFilters.apply { if (isChecked) add(DRIVE24) else remove(DRIVE24) }
                 drivePedestrianCheckBox -> activeFilters.apply { if (isChecked) add(DRIVE_PEDESTRIAN) else remove(DRIVE_PEDESTRIAN) }
                 deliveryCheckBox -> activeFilters.apply { if (isChecked) add(DELIVERY) else remove(DELIVERY) }
@@ -77,6 +81,23 @@ class FilterDrawerManager(private val filterDrawer: DrawerLayout) {
         drive24CheckBox.setOnCheckedChangeListener(listener)
         deliveryCheckBox.setOnCheckedChangeListener(listener)
         fuelCheckBox.setOnCheckedChangeListener(listener)
+    }
+
+    fun setActivatedFilters(activatedFilters: Int) {
+        driveMenuItem.isEnabled = StoreService.DRIVE.value and activatedFilters == StoreService.DRIVE.value
+        driveCheckBox.isEnabled = driveMenuItem.isEnabled
+
+        drivePedestrianMenuItem.isEnabled = StoreService.DRIVE_PEDESTRIAN.value and activatedFilters == StoreService.DRIVE_PEDESTRIAN.value
+        drivePedestrianCheckBox.isEnabled = drivePedestrianMenuItem.isEnabled
+
+        drive24MenuItem.isEnabled = StoreService.DRIVE24.value and activatedFilters == StoreService.DRIVE24.value
+        drive24CheckBox.isEnabled = drive24MenuItem.isEnabled
+
+        deliveryMenuItem.isEnabled = StoreService.DELIVERY.value and activatedFilters == StoreService.DELIVERY.value
+        deliveryCheckBox.isEnabled = deliveryMenuItem.isEnabled
+
+        fuelMenuItem.isEnabled = StoreService.FUEL.value and activatedFilters == StoreService.FUEL.value
+        fuelCheckBox.isEnabled = fuelMenuItem.isEnabled
     }
 
 }

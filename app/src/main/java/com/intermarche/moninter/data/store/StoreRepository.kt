@@ -45,6 +45,7 @@ class MockStoreRepository(context: Context) : StoreRepository {
         return stores
                 .filter { query.zone.contains(LatLon(it.lat, it.lon)) }
                 .map {
+                    val isDriveAvailable = random.nextBoolean()
                     StoreLight(
                             pos = "${it.id}",
                             address = Address(address = it.adr,
@@ -55,10 +56,10 @@ class MockStoreRepository(context: Context) : StoreRepository {
                             modelLabel = "",
                             tradeNameLabel = it.nos,
                             tradeNameId = "",
-                            eCommerceServices = Store.ECommerceServices(drive = random.nextBoolean(),
+                            eCommerceServices = Store.ECommerceServices(drive = isDriveAvailable,
                                                                         delivery = random.nextBoolean(),
                                                                         drive24 = random.nextBoolean(),
-                                                                        pickup = random.nextBoolean()),
+                                                                        pickup = !isDriveAvailable),
                             openingHours = listOf(),
                             services = listOf()
                     )

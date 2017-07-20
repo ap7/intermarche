@@ -10,7 +10,14 @@ class StoreServiceFilter(private val algorithm: FilterAlgorithm<StoreCellLayout.
         algorithm.add(StoreService.from(model.store), model)
     }
 
-    fun find(services: List<StoreService>) = algorithm.find(services.fold(0) { mask, service -> mask or service.value })
+    fun find(services: List<StoreService>): Result {
+        val filterMask = services.fold(0) { mask, service -> mask or service.value }
+        val stores = algorithm.find(filterMask)
+        val activatedFilters = StoreService.values().fold(0) { mask, service ->
+            mask or if (algorithm.contains(filterMask or service.value)) service.value else 0
+        }
+        return Result(stores, activatedFilters)
+    }
 
 
     fun size(service: StoreService) = algorithm.size(service.value)
@@ -37,11 +44,12 @@ class StoreServiceFilter(private val algorithm: FilterAlgorithm<StoreCellLayout.
         }
 
     }
+
+    class Result(val filteredStores: List<StoreCellLayout.Model>,
+                 val activatedFilters: Int)
 }
 
 class FilterAlgorithm<T> {
-
-//    private lateinit var filters: Set<Int>
 
     private val tree = TreeMap<Int, MutableList<T>>()
 
@@ -55,16 +63,10 @@ class FilterAlgorithm<T> {
         }
     }
 
-    fun find(mask: Int): Result {
-//        val activatedFilters = filters.fold(0) { result, filter ->
-//            result or (tree[filter or mask]?.let { if (it.isEmpty()) 0 else filter } ?: 0)
-//        }
-        return Result(filteredStores = tree[mask] ?: listOf(),
-                      activatedFilters = 0)
-    }
+    fun contains(mask: Int) = tree.contains(mask)
+
+    fun find(mask: Int): List<T> = tree[mask] ?: listOf()
 
     fun size(filter: Int) = tree[filter]?.size ?: 0
 
-    inner class Result(val filteredStores: List<T>,
-                       val activatedFilters: Int)
 }

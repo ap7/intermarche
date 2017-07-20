@@ -119,9 +119,9 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 if (hasFocus) {
                     if (storeListLayoutManager.isStoreSelected) {
                         storeListLayoutManager.deselectStore()
-                        storeListLayoutManager.showStoreHeaderBottom()
                         storeMapManager.reset()
-                    } else storeListLayoutManager.state = STATE_HIDDEN
+                    } else
+                        storeListLayoutManager.state = STATE_HIDDEN
                 }
             }
 

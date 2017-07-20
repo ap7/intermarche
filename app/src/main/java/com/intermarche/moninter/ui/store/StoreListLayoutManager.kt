@@ -3,8 +3,10 @@ package com.intermarche.moninter.ui.store
 import android.support.design.widget.BottomSheetBehavior
 import android.support.design.widget.BottomSheetBehavior.BottomSheetCallback
 import android.support.design.widget.BottomSheetBehavior.PEEK_HEIGHT_AUTO
+import android.support.design.widget.BottomSheetBehavior.STATE_HIDDEN
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
+import android.util.Log
 import android.view.View
 import android.view.ViewTreeObserver.OnGlobalLayoutListener
 import android.view.animation.AnimationUtils
@@ -68,21 +70,22 @@ class StoreListLayoutManager(private val rootView: View) {
                         }
 
                         override fun onSlide(bottomSheet: View, slideOffset: Float) {
-                            if (!isStoreSelected)
-                                when {
-                                    slideOffset >= 1f -> if (bottomSheet.top == rootView.top) storeHeaderTop.visibility = View.VISIBLE
-                                    slideOffset <= -1f -> storeHeaderBottom.show(200)
-                                    else -> {
-                                        storesRecyclerView.apply {
-                                            if (scrollState != RecyclerView.SCROLL_STATE_IDLE) {
-                                                stopScroll()
-                                                scrollToPosition(0)
-                                            }
+                            if (isStoreSelected)
+                                return
+                            when {
+                                slideOffset >= 1f -> if (bottomSheet.top == rootView.top) storeHeaderTop.visibility = View.VISIBLE
+                                slideOffset <= -1f -> storeHeaderBottom.show(200)
+                                else -> {
+                                    storesRecyclerView.apply {
+                                        if (scrollState != RecyclerView.SCROLL_STATE_IDLE) {
+                                            stopScroll()
+                                            scrollToPosition(0)
                                         }
-                                        storeHeaderBottom.hide(50)
-                                        storeHeaderTop.visibility = View.GONE
                                     }
+                                    storeHeaderBottom.hide(50)
+                                    storeHeaderTop.visibility = View.GONE
                                 }
+                            }
                         }
                     })
                 }
@@ -133,10 +136,7 @@ class StoreListLayoutManager(private val rootView: View) {
                 startAnimation(AnimationUtils.loadAnimation(rootView.context, R.anim.bottom_down))
             }
         }
-    }
-
-    fun showStoreHeaderBottom() {
-        storeHeaderBottom.show(50)
+        storeHeaderBottom.show(0)
     }
 
 }

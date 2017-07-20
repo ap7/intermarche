@@ -18,7 +18,7 @@ class StoreListHeaderLayout(context: Context, attrs: AttributeSet? = null) : Lin
 
     fun bind(resultsCount: Int) {
         nbResultsTextView.text = context.resources.getQuantityString(R.plurals.store_locator_list_header_nb_results, resultsCount, resultsCount)
-        if (resultsCount >= 2) {
+        if (resultsCount >= 1) {
             filterTextView.apply{
                 visibility = View.VISIBLE
                 text = context.resources.getQuantityString(R.plurals.store_locator_filters_nb, 1)

@@ -9,6 +9,7 @@ import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
+import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Maybe
 import io.reactivex.Observable
@@ -25,7 +26,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
     private val autocompleteQueryRelay = PublishRelay.create<String>()
     private val geocodeQueryRelay = PublishRelay.create<PlaceQuery>()
     private val errorsRelay = PublishRelay.create<Throwable>()
-    private val storeServiceFilterRelay = PublishRelay.create<List<StoreService>>()
+    private val storeServiceFilterRelay = BehaviorRelay.createDefault<List<StoreService>>(listOf(StoreService.NONE))
 
     fun observeLastKnownLocation(): Maybe<LatLon> {
         return locationSource.observeCurrentLocation()
@@ -67,8 +68,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                     }.fold(StoreServiceFilter(FilterAlgorithm())) { filter, model -> filter.apply { add(model) } }
                 }
         return Observable.combineLatest(
-                storesNearBy.toObservable(),
-                storeServiceFilterRelay.startWith(listOf(StoreService.NONE)),
+                storesNearBy.toObservable(), storeServiceFilterRelay,
                 BiFunction<StoreServiceFilter, List<StoreService>, StoreServiceFilter.Result> { filter, storeServices ->
                     val services = storeServices
                     if (services.isEmpty()) services.toMutableList().apply { add(StoreService.NONE) }

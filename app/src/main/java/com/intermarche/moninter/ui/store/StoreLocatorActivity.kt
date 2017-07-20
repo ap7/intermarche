@@ -279,8 +279,9 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             storeMapManager.reset()
         }
 
-        when (storeListLayoutManager.state) {
-            STATE_COLLAPSED -> super.onBackPressed()
+        when {
+            filterDrawerManager.isDrawerOpen() -> filterDrawerManager.closeDrawer()
+            storeListLayoutManager.state == STATE_COLLAPSED -> super.onBackPressed()
             else -> storeListLayoutManager.state = STATE_COLLAPSED
         }
     }

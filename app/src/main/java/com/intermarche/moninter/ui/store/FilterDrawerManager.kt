@@ -88,19 +88,19 @@ class FilterDrawerManager(private val filterDrawer: DrawerLayout) {
     }
 
     fun setActivatedFilters(activatedFilters: Int) {
-        driveMenuItem.isEnabled = StoreService.DRIVE.value and activatedFilters == StoreService.DRIVE.value
+        driveMenuItem.isEnabled = StoreService.DRIVE.isAvailable(activatedFilters)
         driveCheckBox.isEnabled = driveMenuItem.isEnabled
 
-        drivePedestrianMenuItem.isEnabled = StoreService.DRIVE_PEDESTRIAN.value and activatedFilters == StoreService.DRIVE_PEDESTRIAN.value
+        drivePedestrianMenuItem.isEnabled = StoreService.DRIVE_PEDESTRIAN.isAvailable(activatedFilters)
         drivePedestrianCheckBox.isEnabled = drivePedestrianMenuItem.isEnabled
 
-        drive24MenuItem.isEnabled = StoreService.DRIVE24.value and activatedFilters == StoreService.DRIVE24.value
+        drive24MenuItem.isEnabled = StoreService.DRIVE24.isAvailable(activatedFilters)
         drive24CheckBox.isEnabled = drive24MenuItem.isEnabled
 
-        deliveryMenuItem.isEnabled = StoreService.DELIVERY.value and activatedFilters == StoreService.DELIVERY.value
+        deliveryMenuItem.isEnabled = StoreService.DELIVERY.isAvailable(activatedFilters)
         deliveryCheckBox.isEnabled = deliveryMenuItem.isEnabled
 
-        fuelMenuItem.isEnabled = StoreService.FUEL.value and activatedFilters == StoreService.FUEL.value
+        fuelMenuItem.isEnabled = StoreService.FUEL.isAvailable(activatedFilters)
         fuelCheckBox.isEnabled = fuelMenuItem.isEnabled
     }
 

@@ -30,6 +30,8 @@ class StoreServiceFilter(private val algorithm: FilterAlgorithm<StoreCellLayout.
         DELIVERY(8, "LAD"),
         FUEL(16, "CARBURANT");
 
+        fun isAvailable(mask: Int): Boolean = value and mask == value
+
         companion object {
             fun from(store: StoreLight): Int {
                 var mask = 0
@@ -42,7 +44,6 @@ class StoreServiceFilter(private val algorithm: FilterAlgorithm<StoreCellLayout.
 
             }
         }
-
     }
 
     class Result(val filteredStores: List<StoreCellLayout.Model>,

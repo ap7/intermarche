@@ -217,7 +217,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 .doOnNext { storeListLayoutManager.isLoading = true }
                 .switchMap { (cameraPosition, latLonBounds) ->
                     viewModel.requestStoresNearby(cameraPosition.target.toLatLon(), latLonBounds, minStoreResults)
-                            .doOnError { Log.e("TOTOT", "error", it) }
                             .onErrorResumeNext(Observable.empty())
                             .subscribeOn(ItmSchedulers.io())
                 }

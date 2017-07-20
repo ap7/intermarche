@@ -28,7 +28,7 @@
         <item name="contentInsetStart">0dp</item>
     </style>
 
-    <style name="AppTheme.StoreFilterTextAppearance" parent="@style/TextAppearance.AppCompat.Button">
+    <style name="AppTheme.TextAppearance.StoreFilter" parent="@style/TextAppearance.AppCompat.Button">
         <item name="android:textColor">@drawable/filter_label_color</item>
     </style>
 </resources>

@@ -92,7 +92,7 @@
         android:choiceMode="multipleChoiceModal"
         android:dividerHeight="2dp"
         app:headerLayout="@layout/store_locator_filter_header"
-        app:itemTextAppearance="@style/AppTheme.StoreFilterTextAppearance"
+        app:itemTextAppearance="@style/AppTheme.TextAppearance.StoreFilter"
         app:menu="@menu/store_locator_filter_drawer"/>
 
 </android.support.v4.widget.DrawerLayout>

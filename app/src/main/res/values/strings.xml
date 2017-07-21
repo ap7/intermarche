@@ -13,6 +13,8 @@
     <string name="search_snackbar_cta_retry">RETRY</string>
     <string name="search_zero_results">Aucun Résultat</string>
     <string name="store_locator_access_mode">Mode d\'accès</string>
+    <string name="store_locator_cell_choose_label">Choisir</string>
+    <string name="store_locator_cell_chosen_label">Mon magasin</string>
     <string name="store_locator_delivery">Livraison</string>
     <string name="store_locator_drive">Drive</string>
     <string name="store_locator_drive_24">Drive 24/24</string>

@@ -72,6 +72,15 @@
                 android:layout_gravity="bottom"
                 />
 
+            <include
+                android:id="@+id/store_locator_selected_store_cell"
+                layout="@layout/store_locator_store_cell"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:layout_gravity="bottom"
+                />
+
         </android.support.design.widget.CoordinatorLayout>
     <!-- The navigation drawer -->
     <android.support.design.widget.NavigationView

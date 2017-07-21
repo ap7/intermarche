@@ -115,7 +115,15 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         }
 
         searchLayoutManager = SearchLayoutManager(coordinatorView).apply {
-            onFocusChangeListener = OnFocusChangeListener { _, hasFocus -> if (hasFocus) storeListLayoutManager.state = STATE_HIDDEN }
+            onFocusChangeListener = OnFocusChangeListener { _, hasFocus ->
+                if (hasFocus) {
+                    if (storeListLayoutManager.isStoreSelected) {
+                        storeListLayoutManager.deselectStore()
+                        storeMapManager.reset()
+                    } else
+                        storeListLayoutManager.state = STATE_HIDDEN
+                }
+            }
 
             onQueryListener = object : OnQueryListener {
                 override fun onQuerySubmit(query: PlaceQuery): Boolean {
@@ -172,6 +180,10 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 searchLayoutManager.clearFocus()
                 if (locationPermissionGranted) {
                     compositeDisposable += viewModel.observeLastKnownLocation().subscribe { location ->
+                        if (storeListLayoutManager.isStoreSelected) {
+                            storeListLayoutManager.deselectStore()
+                            storeMapManager.reset()
+                        }
                         shouldCollapseStoresBottomSheet = true
                         minStoreResults = 10
                         storeMapManager.centerMap(location, LOCAL_ZOOM)
@@ -194,7 +206,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                             .defaultIfEmpty(DEFAULT_CENTER to DEFAULT_ZOOM)
                 }
                 .subscribe { (latLon, zoom) ->
-                    shouldCollapseStoresBottomSheet = true
+                    shouldCollapseStoresBottomSheet = !storeListLayoutManager.isStoreSelected
                     storeMapManager.centerMap(latLon, zoom)
                 }
 
@@ -234,6 +246,17 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         compositeDisposable += viewModel.observeErrors().subscribe { error ->
             Log.e(StoreLocatorActivity::class.java.canonicalName, "error happened during communication with server ", error)
         }
+
+        compositeDisposable += storeMapManager.observeStoreSelection().subscribe {
+            searchLayoutManager.clearFocus()
+            viewModel.getStore().apply {
+                storeListLayoutManager.selectStore(it, !isNullOrBlank() && equals(it.storeId))
+            }
+        }
+
+        compositeDisposable += storeMapManager.observeStoreClicked().subscribe {
+            Log.i(StoreLocatorActivity::class.java.canonicalName, "Store picked ID : ${it.storeLabel}")
+        }
     }
 
     override fun onPause() {
@@ -248,6 +271,11 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     }
 
     override fun onBackPressed() {
+        if (storeListLayoutManager.isStoreSelected) {
+            storeListLayoutManager.deselectStore()
+            storeMapManager.reset()
+        }
+
         when (storeListLayoutManager.state) {
             STATE_COLLAPSED -> super.onBackPressed()
             else -> storeListLayoutManager.state = STATE_COLLAPSED
@@ -291,4 +319,3 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
          **/
     }
 }
-

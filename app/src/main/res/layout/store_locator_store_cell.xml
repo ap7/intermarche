@@ -18,12 +18,12 @@
         android:maxLines="1"
         app:layout_constraintBottom_toTopOf="@+id/store_locator_store_cell_detail"
         app:layout_constraintEnd_toStartOf="@+id/store_cell_name_guideline"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_chainStyle="packed"
-        tools:text="Intermarché Asnières sur Seine"
-        app:layout_constraintLeft_toLeftOf="parent"/>
+        tools:text="Intermarché Asnières sur Seine"/>
 
     <TextView
         android:id="@+id/store_locator_store_cell_detail"
@@ -36,19 +36,70 @@
         app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_name"
         tools:text="1.8 km • Ouvert jusqu’à 20:00 "/>
 
+    <ImageView
+        android:id="@+id/store_locator_service_drive"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="7dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_directions_car"
+        app:layout_constraintLeft_toLeftOf="@+id/store_locator_store_cell_detail"
+        app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_detail"/>
+
+    <ImageView
+        android:id="@+id/store_locator_service_pedestrian"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="7dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_directions_walk"
+        app:layout_constraintLeft_toRightOf="@+id/store_locator_service_drive"
+        app:layout_constraintBottom_toBottomOf="@+id/store_locator_service_drive"
+        app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_detail"
+        app:layout_goneMarginStart="0dp"
+        />
+
+
+    <ImageView
+        android:id="@+id/store_locator_service_drive_24"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="9dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_local_convenience_store"
+        app:layout_constraintBottom_toBottomOf="@+id/store_locator_service_drive"
+        app:layout_constraintLeft_toRightOf="@+id/store_locator_service_pedestrian"
+        app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_detail"
+        app:layout_goneMarginStart="0dp"
+        />
+
+    <ImageView
+        android:id="@+id/store_locator_service_drive_gas"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="8dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_local_gas_station"
+        app:layout_constraintBottom_toBottomOf="@+id/store_locator_service_drive"
+        app:layout_constraintLeft_toRightOf="@+id/store_locator_service_drive_24"
+        app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_detail"
+        />
 
     <Button
         android:id="@+id/store_locator_store_cell_choose"
-        android:layout_width="41dp"
+        android:layout_width="50dp"
         android:layout_height="wrap_content"
         android:background="?selectableItemBackgroundBorderless"
         android:drawablePadding="5dp"
         android:drawableTop="@drawable/ic_check_circle"
-        android:text="CHOISIR"
+        android:text="@string/store_locator_cell_chosen_label"
+        android:textAllCaps="true"
         android:textColor="@color/accent"
         android:textSize="10sp"
         app:layout_constraintBottom_toBottomOf="parent"
-
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_chainStyle="spread_inside"
         app:layout_constraintTop_toTopOf="parent"
@@ -59,8 +110,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        app:layout_constraintEnd_toStartOf="@+id/store_cell_choose"
-        app:layout_constraintGuide_end="57dp"/>
-
+        app:layout_constraintEnd_toEndOf="@+id/store_cell_choose"
+        app:layout_constraintGuide_end="57dp"
+        tools:layout_editor_absoluteX="295dp"
+        tools:layout_editor_absoluteY="0dp"/>
 
 </com.intermarche.moninter.ui.store.StoreCellLayout>

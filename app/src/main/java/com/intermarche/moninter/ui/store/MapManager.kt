@@ -1,13 +1,11 @@
 package com.intermarche.moninter.ui.store
 
-import android.util.Log
 import android.view.MotionEvent
 import android.view.View
 import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.CameraPosition
-import com.google.maps.android.clustering.algo.GridBasedAlgorithm
 import com.google.maps.android.clustering.algo.NonHierarchicalDistanceBasedAlgorithm
 import com.google.maps.android.clustering.algo.PreCachingAlgorithmDecorator
 import com.intermarche.moninter.data.store.LatLon
@@ -22,6 +20,10 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
 
     private val mapChangeRelay = PublishRelay.create<MapUpdate>()
     private val mapChangeObservable = mapChangeRelay.distinctUntilChanged().publish().autoConnect(1)
+    private val clusterItemSelectedRelay = PublishRelay.create<StoreCellLayout.Model>()
+    private val clusterItemSelectedObservable = clusterItemSelectedRelay.publish().autoConnect(1)
+    private val mapItemSelectedRelay = PublishRelay.create<StoreCellLayout.Model>()
+    private val mapItemSelectedObservable = mapItemSelectedRelay.publish().autoConnect(1)
     private var clusterManager: MapClusterManager? = null
 
     var onMapReady: ((GoogleMap) -> Unit)? = null
@@ -44,6 +46,12 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
                 mapChangeRelay.accept(MapUpdate(map.cameraPosition,
                                                 map.projection.visibleRegion.latLngBounds.toLatLonBounds()))
             }
+            onClusterItemSelectedListener = {
+                clusterItemSelectedRelay.accept(it)
+            }
+            onMapItemClickedListener = {
+                mapItemSelectedRelay.accept(it)
+            }
             renderer = MapClusterRenderer(mapFragment.context, map, this)
         }
 
@@ -54,8 +62,11 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
         }
     }
 
-
     fun observeMapChange(): Observable<MapUpdate> = mapChangeObservable
+
+    fun observeStoreSelection(): Observable<StoreCellLayout.Model> = clusterItemSelectedObservable
+
+    fun observeStoreClicked(): Observable<StoreCellLayout.Model> = mapItemSelectedObservable
 
     fun centerMap(latLon: LatLon, zoom: Float) {
         _map?.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.fromLatLngZoom(latLon.toLatLng(), zoom)), 500, null)
@@ -74,6 +85,10 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
     }
 
     data class MapUpdate(val cameraPosition: CameraPosition, val latLonBounds: LatLonBounds)
+
+    fun reset() {
+        clusterManager?.resetItems()
+    }
 }
 
 val SupportMapFragment.mapAsObservable: Single<GoogleMap>

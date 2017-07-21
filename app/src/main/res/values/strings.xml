@@ -41,5 +41,6 @@
     <string name="store_locator_search_hint">Cherchez une adresse, un lieu</string>
     <string name="store_locator_services">Services</string>
     <string name="store_locator_store_update_toast">Votre magasin préféré a été mis à jour</string>
+    <string name="store_opening_hours_title">Horaires d\'ouverture</string>
 
 </resources>

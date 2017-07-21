@@ -93,7 +93,9 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         setSupportActionBar(findViewById(R.id.store_locator_toolbar) as Toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
 
-        filterDrawerManager = FilterDrawerManager(findViewById((R.id.store_locator_drawer_layout)) as DrawerLayout)
+        filterDrawerManager = FilterDrawerManager(findViewById((R.id.store_locator_drawer_layout)) as DrawerLayout).apply {
+            onFilterChangedListener = { viewModel.filterStores(it) }
+        }
 
         storeListLayoutManager = StoreListLayoutManager(coordinatorView).apply {
             onStoreClickListener = object : OnStoreClickListener {
@@ -215,14 +217,14 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 .doOnNext { storeListLayoutManager.isLoading = true }
                 .switchMap { (cameraPosition, latLonBounds) ->
                     viewModel.requestStoresNearby(cameraPosition.target.toLatLon(), latLonBounds, minStoreResults)
-                            .toObservable()
                             .onErrorResumeNext(Observable.empty())
                             .subscribeOn(ItmSchedulers.io())
                 }
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { stores ->
-                    storeListLayoutManager.bind(stores)
-                    storeMapManager.setMarkers(stores)
+                .subscribe { result ->
+                    storeListLayoutManager.bind(result.filteredStores)
+                    storeMapManager.setMarkers(result.filteredStores)
+                    filterDrawerManager.setActivatedFilters(result.activatedFilters)
                     storeListLayoutManager.isLoading = false
                     if (shouldCollapseStoresBottomSheet) {
                         shouldCollapseStoresBottomSheet = false
@@ -276,8 +278,9 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             storeMapManager.reset()
         }
 
-        when (storeListLayoutManager.state) {
-            STATE_COLLAPSED -> super.onBackPressed()
+        when {
+            filterDrawerManager.isDrawerOpen() -> filterDrawerManager.closeDrawer()
+            storeListLayoutManager.state == STATE_COLLAPSED -> super.onBackPressed()
             else -> storeListLayoutManager.state = STATE_COLLAPSED
         }
     }

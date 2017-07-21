@@ -27,8 +27,7 @@ data class Store @ParcelConstructor constructor(
 
     @Parcel(Parcel.Serialization.BEAN)
     data class Service @ParcelConstructor constructor(val serviceCode: String,
-                                                      val serviceName: String,
-                                                      val serviceLabel: String)
+                                                      val serviceName: String)
 
     @Parcel(Parcel.Serialization.BEAN)
     data class ECommerceServices @ParcelConstructor constructor(val drive: Boolean,
@@ -54,8 +53,7 @@ fun StoreJson.Address.toAddress(): Store.Address {
 
 fun StoreJson.Service.toService(): Store.Service {
     return Store.Service(serviceCode = serviceCode,
-                         serviceName = serviceName,
-                         serviceLabel = serviceLabel)
+                         serviceName = serviceName)
 }
 
 fun StoreJson.ECommerceServices.toECommerceServices(): Store.ECommerceServices {

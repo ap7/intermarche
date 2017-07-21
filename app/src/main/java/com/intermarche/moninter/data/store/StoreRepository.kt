@@ -8,6 +8,7 @@ import com.intermarche.moninter.data.store.Store.Address
 import com.intermarche.moninter.network.store.StoreApi
 import io.reactivex.Single
 import java.io.InputStreamReader
+import java.util.Random
 
 interface StoreRepository {
     fun searchStores(query: Query): Single<List<StoreLight>>
@@ -22,6 +23,8 @@ class NetworkStoreRepository(private val storeApi: StoreApi) : StoreRepository {
 }
 
 class MockStoreRepository(context: Context) : StoreRepository {
+
+    private val random = Random()
 
     private val stores = context.resources.openRawResource(R.raw.pdv).use {
         Gson().fromJson(InputStreamReader(it), Array<StoreJson>::class.java)
@@ -42,6 +45,7 @@ class MockStoreRepository(context: Context) : StoreRepository {
         return stores
                 .filter { query.zone.contains(LatLon(it.lat, it.lon)) }
                 .map {
+                    val isDriveAvailable = random.nextBoolean()
                     StoreLight(
                             pos = "${it.id}",
                             address = Address(address = it.adr,
@@ -52,10 +56,10 @@ class MockStoreRepository(context: Context) : StoreRepository {
                             modelLabel = "",
                             tradeNameLabel = it.nos,
                             tradeNameId = "",
-                            eCommerceServices = Store.ECommerceServices(drive = it.dri == 1,
-                                                                        delivery = it.liv == 1,
-                                                                        drive24 = false,
-                                                                        pickup = false),
+                            eCommerceServices = Store.ECommerceServices(drive = isDriveAvailable,
+                                                                        delivery = random.nextBoolean(),
+                                                                        drive24 = random.nextBoolean(),
+                                                                        pickup = !isDriveAvailable),
                             openingHours = listOf(),
                             services = listOf()
                     )

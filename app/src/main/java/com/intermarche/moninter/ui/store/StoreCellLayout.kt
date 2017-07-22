@@ -22,19 +22,18 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
         storeNameTextView.text = model.storeLabel
         storeDetail.text = model.storeDetail
         storeChoose.compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
-        storeChoose.setTextColor(R.color.accent)
+        storeChoose.setTextColor(context.getColorCompat(R.color.light_grey))
         storeChoose.setText(R.string.store_locator_cell_choose_label)
         storeChoose.setOnClickListener { onStoreClickListener?.onStoreChosen(model.storeId) }
-        setOnClickListener { onStoreClickListener?.onStoreClick(model.storeId) }
+        setOnClickListener { onStoreClickListener?.onStoreClick(model) }
     }
 
     fun storeSelected() {
         storeChoose.compoundDrawables[1].tint(context.getColorCompat(R.color.light_grey))
-        storeChoose.setTextColor(R.color.light_grey)
+        storeChoose.setTextColor(context.getColorCompat(R.color.light_grey))
         storeChoose.setText(R.string.store_locator_cell_chosen_label)
         storeChoose.setOnClickListener(null)
     }
-
 
     data class Model(val store: StoreLight,
                      val storeLabel: CharSequence,
@@ -65,6 +64,6 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
 
     interface OnStoreClickListener {
         fun onStoreChosen(storeId: String)
-        fun onStoreClick(storeId: String)
+        fun onStoreClick(store: Model)
     }
 }

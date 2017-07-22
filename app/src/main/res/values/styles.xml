@@ -31,4 +31,9 @@
     <style name="AppTheme.TextAppearance.StoreFilter" parent="@style/TextAppearance.AppCompat.Button">
         <item name="android:textColor">@drawable/filter_label_color</item>
     </style>
+
+    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar"/>
+
+    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light"/>
+
 </resources>

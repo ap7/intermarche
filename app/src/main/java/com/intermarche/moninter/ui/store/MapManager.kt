@@ -72,13 +72,17 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
         _map?.animateCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.fromLatLngZoom(latLon.toLatLng(), zoom)), 500, null)
     }
 
+    fun showMap(latLon: LatLon) {
+        _map?.moveCamera(CameraUpdateFactory.newLatLngZoom(latLon.toLatLng(), 15f))
+    }
+
+    fun addMarker(latLon: LatLon) = clusterManager?.addMarker(latLon.toLatLng())
+
     fun setMarkers(stores: Collection<StoreCellLayout.Model>) {
         clusterManager?.setItems(stores.map { StoreClusterItem(it) })
     }
 
-    fun clearMap() {
-        clusterManager?.clearItems()
-    }
+    fun clearMap() = clusterManager?.clearItems()
 
     fun enableMyLocation(enable: Boolean) {
         _map?.isMyLocationEnabled = enable
@@ -86,9 +90,7 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
 
     data class MapUpdate(val cameraPosition: CameraPosition, val latLonBounds: LatLonBounds)
 
-    fun reset() {
-        clusterManager?.resetItems()
-    }
+    fun reset() = clusterManager?.resetItems()
 }
 
 val SupportMapFragment.mapAsObservable: Single<GoogleMap>

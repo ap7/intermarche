@@ -1,7 +1,6 @@
 package com.intermarche.moninter.data.store
 
 import android.content.Context
-import android.location.Location
 import com.google.gson.Gson
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.Store.Address
@@ -55,6 +54,7 @@ class MockStoreRepository(context: Context) : StoreRepository {
                             modelId = "",
                             modelLabel = "",
                             tradeNameLabel = it.nos,
+                            tel = it.tel,
                             tradeNameId = "",
                             eCommerceServices = Store.ECommerceServices(drive = isDriveAvailable,
                                                                         delivery = random.nextBoolean(),
@@ -73,6 +73,7 @@ class MockStoreRepository(context: Context) : StoreRepository {
                          val lon: Double,
                          val nom: String,
                          val nos: String,
+                         val tel: String,
                          val id: Int,
                          val dri: Int,
                          val liv: Int)

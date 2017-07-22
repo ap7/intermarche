@@ -1,0 +1,69 @@
+package com.intermarche.moninter.ui.store
+
+import android.content.Context
+import android.os.Bundle
+import android.support.v7.widget.Toolbar
+import android.view.View
+import com.intermarche.moninter.BaseActivity
+import com.intermarche.moninter.R
+import com.intermarche.moninter.data.store.StoreLight
+import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.intentFor
+import io.reactivex.disposables.CompositeDisposable
+import org.parceler.Parcels
+
+
+class StoreActivity : BaseActivity(R.layout.store_activity) {
+
+    companion object {
+        private const val EXTRA_STORE = "EXTRA_STORE"
+
+        fun start(source: Context, store: StoreLight) {
+            val intent = source.intentFor<StoreActivity>().apply {
+                Parcels.wrap(store)
+                putExtra(StoreActivity.EXTRA_STORE, Parcels.wrap(store))
+            }
+            source.startActivity(intent)
+        }
+    }
+
+    private val compositeDisposable = CompositeDisposable()
+
+    private lateinit var storeMapManager: StoreMapManager
+    private lateinit var storeLayoutManager: StoreLayoutManager
+
+    private var store: StoreLight? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val toolbar = findViewById(R.id.toolbar) as Toolbar
+        setSupportActionBar(toolbar)
+        if (intent.hasExtra(EXTRA_STORE)) store = Parcels.unwrap(intent.getParcelableExtra(EXTRA_STORE))
+
+        val mapFragment = supportFragmentManager.findFragmentById(R.id.store_map) as TouchableMapFragment
+        storeMapManager = StoreMapManager(mapFragment).apply {
+            onMapReady = { map ->
+                map.apply {
+                    uiSettings.apply {
+                        isZoomControlsEnabled = false
+                        isMyLocationButtonEnabled = false
+                        setAllGesturesEnabled(false)
+                    }
+                }
+            }
+        }
+        storeLayoutManager = StoreLayoutManager(findViewById(android.R.id.content), store)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        compositeDisposable += storeMapManager.map.toMaybe()
+                .subscribe {
+                    store?.let {
+                        storeMapManager.showMap(it.address.latLon)
+                        storeMapManager.addMarker(it.address.latLon)
+                    }
+                }
+    }
+}

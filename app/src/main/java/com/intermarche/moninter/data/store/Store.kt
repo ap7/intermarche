@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.store
 
 import com.intermarche.moninter.network.store.StoreJson
+import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
 
@@ -19,11 +20,16 @@ data class Store @ParcelConstructor constructor(
 
     @Parcel(Parcel.Serialization.BEAN)
     data class Address @ParcelConstructor constructor(val address: String,
-                                                      val additionalAddress: String?= null,
+                                                      val additionalAddress: String? = null,
                                                       val latLon: LatLon,
                                                       val postCode: String,
                                                       val townLabel: String,
-                                                      val region: String? = null)
+                                                      val region: String? = null) {
+
+        override fun toString() = "$address, ${additionalAddress ?: ""}$postCode, $townLabel"
+
+    }
+
 
     @Parcel(Parcel.Serialization.BEAN)
     data class Service @ParcelConstructor constructor(val serviceCode: String,
@@ -33,7 +39,18 @@ data class Store @ParcelConstructor constructor(
     data class ECommerceServices @ParcelConstructor constructor(val drive: Boolean,
                                                                 val pickup: Boolean,
                                                                 val delivery: Boolean,
-                                                                val drive24: Boolean)
+                                                                val drive24: Boolean) {
+
+        fun toArray(): Array<Pair<StoreService, String>> {
+            val arrayList: MutableList<Pair<StoreService, String>> = arrayListOf()
+            if (drive) arrayList.add(Pair(StoreService.DRIVE, "Prochain créneau: Lundi 03 Juillet, 9:00"))
+            if (pickup) arrayList.add(Pair(StoreService.DRIVE_PEDESTRIAN, "Prochain créneau: Lundi 03 Juillet, 9:00"))
+            if (delivery) arrayList.add(Pair(StoreService.DELIVERY, "Prochain créneau: Lundi 03 Juillet, 9:00"))
+            if (drive24) arrayList.add(Pair(StoreService.DRIVE24, "Prochain créneau: Lundi 03 Juillet, 9:00"))
+            return arrayList.toTypedArray()
+        }
+        fun hasAtLeastAService() = drive or pickup or delivery or drive24
+    }
 
 
     @Parcel(Parcel.Serialization.BEAN)

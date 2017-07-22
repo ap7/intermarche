@@ -37,6 +37,7 @@ import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.store.SearchLayoutManager.OnQueryListener
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
+import com.intermarche.moninter.ui.store.StoreCellLayout.Model
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
 import com.intermarche.moninter.utils.bindView
@@ -105,8 +106,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                     HomeActivity.start(this@StoreLocatorActivity)
                 }
 
-                override fun onStoreClick(storeId: String) {
-                    //TODO Launch Detail Activity
+                override fun onStoreClick(store: Model) {
+                    StoreActivity.start(this@StoreLocatorActivity, store.store)
                 }
             }
             onFilterClickListener = object : OnFilterClickListener {
@@ -258,6 +259,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
         compositeDisposable += storeMapManager.observeStoreClicked().subscribe {
             Log.i(StoreLocatorActivity::class.java.canonicalName, "Store picked ID : ${it.storeLabel}")
+            StoreActivity.start(this@StoreLocatorActivity, it.store)
         }
     }
 

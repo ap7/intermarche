@@ -13,6 +13,7 @@
         android:id="@+id/store_locator_store_cell_name"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_margin="2dp"
         android:ellipsize="end"
         android:maxLines="1"
         app:layout_constraintBottom_toTopOf="@+id/store_locator_store_cell_detail"
@@ -31,72 +32,68 @@
         app:layout_constraintEnd_toEndOf="@+id/store_locator_store_cell_name"
         app:layout_constraintStart_toStartOf="@+id/store_locator_store_cell_name"
         app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_name"
-        app:layout_constraintBottom_toTopOf="@+id/store_locator_store_cell_services"
-        tools:layout_editor_absoluteX="0dp" tools:text="1.8 km • Ouvert jusqu’à 20:00 "/>
+        tools:text="1.8 km • Ouvert jusqu’à 20:00 "/>
 
     <LinearLayout
         android:id="@+id/store_locator_store_cell_services"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/store_locator_cell_service_ic_dimen"
         android:orientation="horizontal"
-        app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_detail"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_detail"
         >
 
         <ImageView
-            android:id="@+id/store_locator_service_drive"
-            android:layout_width="18dp"
-            android:layout_height="18dp"
-            android:layout_marginTop="7dp"
+            android:id="@+id/store_locator_store_cell_drive"
+            android:layout_width="@dimen/store_locator_cell_service_ic_dimen"
+            android:layout_height="@dimen/store_locator_cell_service_ic_dimen"
+            android:layout_margin="2dp"
             android:contentDescription="@null"
             android:src="@drawable/ic_directions_car"
-            app:layout_constraintLeft_toLeftOf="@+id/store_locator_store_cell_detail"
-            app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_detail"/>
+            android:visibility="gone"/>
 
         <ImageView
-            android:id="@+id/store_locator_service_pedestrian"
-            android:layout_width="18dp"
-            android:layout_height="18dp"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="7dp"
+            android:id="@+id/store_locator_store_cell_drive_pedestrian"
+            android:layout_width="@dimen/store_locator_cell_service_ic_dimen"
+            android:layout_height="@dimen/store_locator_cell_service_ic_dimen"
+            android:layout_margin="2dp"
             android:contentDescription="@null"
             android:src="@drawable/ic_directions_walk"
-            app:layout_constraintBottom_toBottomOf="@+id/store_locator_service_drive"
-            app:layout_constraintLeft_toRightOf="@+id/store_locator_service_drive"
-            app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_detail"
-            app:layout_goneMarginStart="0dp"
+            android:visibility="gone"
             />
 
 
         <ImageView
-            android:id="@+id/store_locator_service_drive_24"
-            android:layout_width="18dp"
-            android:layout_height="18dp"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="9dp"
+            android:id="@+id/store_locator_store_cell_drive_24"
+            android:layout_width="@dimen/store_locator_cell_service_ic_dimen"
+            android:layout_height="@dimen/store_locator_cell_service_ic_dimen"
+            android:layout_margin="2dp"
             android:contentDescription="@null"
             android:src="@drawable/ic_local_convenience_store"
-            app:layout_constraintBottom_toBottomOf="@+id/store_locator_service_drive"
-            app:layout_constraintLeft_toRightOf="@+id/store_locator_service_pedestrian"
-            app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_detail"
-            app:layout_goneMarginStart="0dp"
+            android:visibility="gone"
             />
 
         <ImageView
-            android:id="@+id/store_locator_service_drive_gas"
-            android:layout_width="18dp"
-            android:layout_height="18dp"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="8dp"
+            android:id="@+id/store_locator_store_cell_gas"
+            android:layout_width="@dimen/store_locator_cell_service_ic_dimen"
+            android:layout_height="@dimen/store_locator_cell_service_ic_dimen"
+            android:layout_margin="2dp"
             android:contentDescription="@null"
             android:src="@drawable/ic_local_gas_station"
-            app:layout_constraintBottom_toBottomOf="@+id/store_locator_service_drive"
-            app:layout_constraintLeft_toRightOf="@+id/store_locator_service_drive_24"
-            app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_detail"
+            android:visibility="gone"
+            />
+
+        <ImageView
+            android:id="@+id/store_locator_store_cell_delivery"
+            android:layout_width="@dimen/store_locator_cell_service_ic_dimen"
+            android:layout_height="@dimen/store_locator_cell_service_ic_dimen"
+            android:layout_margin="2dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_local_shipping"
+            android:visibility="gone"
             />
 
     </LinearLayout>
-
 
     <Button
         android:id="@+id/store_locator_store_cell_choose"

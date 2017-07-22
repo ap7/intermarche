@@ -202,6 +202,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     override fun onResume() {
         super.onResume()
+        val myStoreId = viewModel.getStore()
         compositeDisposable += storeMapManager.map.toMaybe()
                 .flatMap {
                     viewModel.observeLastKnownLocation()
@@ -223,7 +224,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { result ->
-                    storeListLayoutManager.bind(result.filteredStores)
+                    storeListLayoutManager.bind(result.filteredStores, myStoreId)
                     storeMapManager.setMarkers(result.filteredStores)
                     filterDrawerManager.setActivatedFilters(result.activatedFilters)
                     storeListLayoutManager.isLoading = false
@@ -252,13 +253,12 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
         compositeDisposable += storeMapManager.observeStoreSelection().subscribe {
             searchLayoutManager.clearFocus()
-            viewModel.getStore().apply {
+            myStoreId.apply {
                 storeListLayoutManager.selectStore(it, !isNullOrBlank() && equals(it.storeId))
             }
         }
 
         compositeDisposable += storeMapManager.observeStoreClicked().subscribe {
-            Log.i(StoreLocatorActivity::class.java.canonicalName, "Store picked ID : ${it.storeLabel}")
             StoreActivity.start(this@StoreLocatorActivity, it.store)
         }
     }

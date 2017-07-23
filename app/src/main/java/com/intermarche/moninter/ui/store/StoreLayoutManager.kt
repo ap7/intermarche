@@ -6,6 +6,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.store.Store.OpeningHour
 import com.intermarche.moninter.data.store.StoreLight
 import com.intermarche.moninter.utils.findView
 import com.intermarche.moninter.utils.getColorCompat
@@ -59,6 +60,18 @@ class StoreLayoutManager(private val rootView: View) {
                         visibility = View.GONE
                     }
 
+                }
+                (findViewById(R.id.store_opening_hours_list) as NonScrollExpandableListView).apply {
+                    if (it.openingHours.isNotEmpty()) {
+                        visibility = View.VISIBLE
+                        dividerHeight = 0
+
+                        val map = HashMap<Int, List<OpeningHour>>()
+                        map.put(0, it.openingHours)
+                        setAdapter(NonScrollExpandableListViewAdapter(rootView.context, mutableListOf("Ouvert jusqu'à 20:00"), map))
+                    } else {
+                        visibility = View.GONE
+                    }
                 }
             }
         }

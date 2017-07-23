@@ -4,6 +4,7 @@ import android.content.Context
 import com.google.gson.Gson
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.Store.Address
+import com.intermarche.moninter.data.store.Store.OpeningHour
 import com.intermarche.moninter.network.store.StoreApi
 import io.reactivex.Single
 import java.io.InputStreamReader
@@ -60,7 +61,13 @@ class MockStoreRepository(context: Context) : StoreRepository {
                                                                         delivery = random.nextBoolean(),
                                                                         drive24 = random.nextBoolean(),
                                                                         pickup = !isDriveAvailable),
-                            openingHours = listOf(),
+                            openingHours = listOf(OpeningHour("Lundi", "09:00", "20:00"),
+                                                  OpeningHour("Mardi", "09:00", "20:00"),
+                                                  OpeningHour("Mercredi", "09:00", "20:00"),
+                                                  OpeningHour("Jeudi", "09:00", "20:00"),
+                                                  OpeningHour("Vendredi", "09:00", "20:00"),
+                                                  OpeningHour("Samedi", "09:00", "20:00"),
+                                                  OpeningHour("Dimanche", "09:00", "20:00")                                               ),
                             services = listOf()
                     )
                 }

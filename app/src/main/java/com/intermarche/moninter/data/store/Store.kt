@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.store
 
 import com.intermarche.moninter.network.store.StoreJson
-import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
+import com.intermarche.moninter.ui.store.StoreLayoutManager.AccessMode
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
 
@@ -41,12 +41,12 @@ data class Store @ParcelConstructor constructor(
                                                                 val delivery: Boolean,
                                                                 val drive24: Boolean) {
 
-        fun toArray(): Array<Pair<StoreService, String>> {
-            val arrayList: MutableList<Pair<StoreService, String>> = arrayListOf()
-            if (drive) arrayList.add(Pair(StoreService.DRIVE, "Prochain créneau: Lundi 03 Juillet, 9:00"))
-            if (pickup) arrayList.add(Pair(StoreService.DRIVE_PEDESTRIAN, "Prochain créneau: Lundi 03 Juillet, 9:00"))
-            if (delivery) arrayList.add(Pair(StoreService.DELIVERY, "Prochain créneau: Lundi 03 Juillet, 9:00"))
-            if (drive24) arrayList.add(Pair(StoreService.DRIVE24, "Prochain créneau: Lundi 03 Juillet, 9:00"))
+        fun toArray(): Array<Pair<AccessMode, String>> {
+            val arrayList: MutableList<Pair<AccessMode, String>> = arrayListOf()
+            if (drive) arrayList.add(Pair(AccessMode.DRIVE, "Prochain créneau: Lundi 03 Juillet, 9:00"))
+            if (pickup) arrayList.add(Pair(AccessMode.DRIVE_PEDESTRIAN, "Prochain créneau: Lundi 03 Juillet, 9:00"))
+            if (delivery) arrayList.add(Pair(AccessMode.DELIVERY, "Prochain créneau: Lundi 03 Juillet, 9:00"))
+            if (drive24) arrayList.add(Pair(AccessMode.DRIVE24, "Prochain créneau: Lundi 03 Juillet, 9:00"))
             return arrayList.toTypedArray()
         }
         fun hasAtLeastAService() = drive or pickup or delivery or drive24
@@ -80,7 +80,7 @@ fun StoreJson.ECommerceServices.toECommerceServices(): Store.ECommerceServices {
                                    drive24 = drive24)
 }
 
-fun StoreJson.OpeningHour.toOpenningHour(): Store.OpeningHour {
+fun StoreJson.OpeningHour.toOpeningHour(): Store.OpeningHour {
     return Store.OpeningHour(day = day,
                              from = from,
                              to = to)
@@ -95,6 +95,5 @@ fun StoreJson.toStore(): Store {
                  address = address.toAddress(),
                  services = services.map { it.toService() },
                  eCommerceServices = eCommerceServices.toECommerceServices(),
-                 openingHours = openingHours.map { it.toOpenningHour() })
+                 openingHours = openingHours.map { it.toOpeningHour() })
 }
-

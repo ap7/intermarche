@@ -27,5 +27,5 @@ fun StoreLightJson.toStoreLight(): StoreLight {
                       tel = tel,
                       services = services.map { it.toService() },
                       eCommerceServices = eCommerceServices.toECommerceServices(),
-                      openingHours = openingHours.map { it.toOpenningHour() })
+                      openingHours = openingHours.map { it.toOpeningHour() })
 }

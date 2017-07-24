@@ -1,19 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.v4.widget.NestedScrollView
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@android:color/white"
-    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+    android:layout_height="wrap_content"
     tools:context=".ui.store.StoreActivity"
     tools:showIn="@layout/store_activity">
 
     <LinearLayout
+        android:id="@+id/store_details_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        >
+
+        <fragment
+            android:id="@+id/store_map"
+            class="com.intermarche.moninter.ui.store.TouchableMapFragment"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"/>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -69,12 +74,7 @@
 
         </LinearLayout>
 
-        <android.support.v7.widget.RecyclerView
-            android:id="@+id/store_access_mode_list"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"/>
-
     </LinearLayout>
 
-</android.support.v4.widget.NestedScrollView>
+
+</ScrollView>

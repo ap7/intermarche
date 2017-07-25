@@ -73,7 +73,7 @@ class MockStoreRepository(context: Context) : StoreRepository {
                                                  OpeningDay("Dimanche", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "12:00")))                                        ),
                             services = listOf(Service(Services.FUEL.value, Services.FUEL.label),
                                               Service(Services.BAKERY.value, Services.BAKERY.label),
-                                              Service(Services.BUTCHER.value, Services.BUTCHER.label))
+                                              Service(Services.RESTAURANT.value, Services.RESTAURANT.label))
                     )
                 }
     }

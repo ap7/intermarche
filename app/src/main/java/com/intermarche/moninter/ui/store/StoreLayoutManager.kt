@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.store
 
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -10,6 +11,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.StoreLight
 import com.intermarche.moninter.utils.findView
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint
 
 class StoreLayoutManager(private val rootView: View) {
@@ -26,7 +28,7 @@ class StoreLayoutManager(private val rootView: View) {
 
     enum class Services(val value: String, val label: String) {
         FUEL("FUE", "Carburant"),
-        BUTCHER("BUT", "Boucherie"),
+        RESTAURANT("RES", "Restaurant"),
         BAKERY("BAK", "Boulangerie");
 
         override fun toString() = label
@@ -86,12 +88,12 @@ class StoreLayoutManager(private val rootView: View) {
                             orientation = LinearLayout.VERTICAL
                             setPadding(0, padding, 0, padding)
                         }
-                        addView((View.inflate(rootView.context, R.layout.store_expandable_list_header, null) as StoreExpandableListHeaderLayout)
+                        val header = rootView.context.inflate(R.layout.store_expandable_list_header, rootView as ViewGroup, false)
+                        addView((header as StoreExpandableListHeaderLayout)
                                         .apply {
-                                            findView<TextView>(R.id.store_opening_days_header_title)
-                                                    .apply { text = "Ouvert jusqu'à 20:00" }
+                                            bind(R.drawable.ic_access_time, R.string.store_opening_days_header_title)
                                             setOnClickListener {
-//                                                if (this.isExpanded) openingDaysLayout.visibility = LinearLayout.GONE
+                                                onExpandableHeaderClick(openingDaysLayout)
                                             }
                                         })
                         openingDaysLayout.apply {
@@ -121,9 +123,12 @@ class StoreLayoutManager(private val rootView: View) {
                             orientation = LinearLayout.VERTICAL
                             setPadding(0, padding, 0, padding)
                         }
-                        addView(View.inflate(rootView.context, R.layout.store_services_header, null)
+                        addView((View.inflate(rootView.context, R.layout.store_expandable_list_header, null) as StoreExpandableListHeaderLayout)
                                         .apply {
-                                            setOnClickListener { servicesLayout.visibility = LinearLayout.GONE }
+                                            bind(R.drawable.ic_settings, R.string.store_services_title)
+                                            setOnClickListener {
+                                                onExpandableHeaderClick(servicesLayout)
+                                            }
                                         })
                         servicesLayout.apply {
 
@@ -135,8 +140,8 @@ class StoreLayoutManager(private val rootView: View) {
                                             .apply {
                                                 when (serviceCode) {
                                                     Services.FUEL.value -> setImageResource(R.drawable.ic_local_gas_station)
-                                                    Services.BUTCHER.value -> setImageResource(R.drawable.ic_local_gas_station)
-                                                    Services.BAKERY.value -> setImageResource(R.drawable.ic_local_gas_station)
+                                                    Services.RESTAURANT.value -> setImageResource(R.drawable.ic_restaurant)
+                                                    Services.BAKERY.value -> setImageResource(R.drawable.ic_donut_small)
                                                 }
                                             }
 

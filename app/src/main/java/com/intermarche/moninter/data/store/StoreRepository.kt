@@ -4,8 +4,11 @@ import android.content.Context
 import com.google.gson.Gson
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.Store.Address
-import com.intermarche.moninter.data.store.Store.OpeningHour
+import com.intermarche.moninter.data.store.Store.OpeningDay
+import com.intermarche.moninter.data.store.Store.Service
+import com.intermarche.moninter.data.store.Store.TimeSlot
 import com.intermarche.moninter.network.store.StoreApi
+import com.intermarche.moninter.ui.store.StoreLayoutManager.Services
 import io.reactivex.Single
 import java.io.InputStreamReader
 import java.util.Random
@@ -61,14 +64,16 @@ class MockStoreRepository(context: Context) : StoreRepository {
                                                                         delivery = random.nextBoolean(),
                                                                         drive24 = random.nextBoolean(),
                                                                         pickup = !isDriveAvailable),
-                            openingHours = listOf(OpeningHour("Lundi", "09:00", "20:00"),
-                                                  OpeningHour("Mardi", "09:00", "20:00"),
-                                                  OpeningHour("Mercredi", "09:00", "20:00"),
-                                                  OpeningHour("Jeudi", "09:00", "20:00"),
-                                                  OpeningHour("Vendredi", "09:00", "20:00"),
-                                                  OpeningHour("Samedi", "09:00", "20:00"),
-                                                  OpeningHour("Dimanche", "09:00", "20:00")                                               ),
-                            services = listOf()
+                            openingDays = listOf(OpeningDay("Lundi", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "12:00"))),
+                                                 OpeningDay("Mardi", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "12:00"))),
+                                                 OpeningDay("Mercredi", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "12:00"))),
+                                                 OpeningDay("Jeudi", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "12:00"))),
+                                                 OpeningDay("Vendredi", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "12:00"))),
+                                                 OpeningDay("Samedi", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "12:00"))),
+                                                 OpeningDay("Dimanche", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "12:00")))                                        ),
+                            services = listOf(Service(Services.FUEL.value, Services.FUEL.label),
+                                              Service(Services.BAKERY.value, Services.BAKERY.label),
+                                              Service(Services.BUTCHER.value, Services.BUTCHER.label))
                     )
                 }
     }

@@ -74,12 +74,28 @@
 
         </LinearLayout>
 
-        <com.intermarche.moninter.ui.store.NonScrollExpandableListView
-            android:id="@+id/store_opening_hours_list"
+        <LinearLayout
+            android:id="@+id/store_access_mode_content"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:layoutDirection="rtl"/>
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            />
+
+        <LinearLayout
+            android:id="@+id/store_opening_days_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:animateLayoutChanges="true"
+            android:orientation="vertical"
+            />
+
+        <LinearLayout
+            android:id="@+id/store_services_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:animateLayoutChanges="true"
+            android:orientation="vertical"
+            />
 
     </LinearLayout>
 

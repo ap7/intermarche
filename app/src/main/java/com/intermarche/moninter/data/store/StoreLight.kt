@@ -15,7 +15,7 @@ data class StoreLight @ParcelConstructor constructor(
         val tel: String,
         val services: List<Store.Service>,
         val eCommerceServices: Store.ECommerceServices,
-        val openingHours: List<Store.OpeningHour>)
+        val openingDays: List<Store.OpeningDay>)
 
 fun StoreLightJson.toStoreLight(): StoreLight {
     return StoreLight(pos = pos,
@@ -27,5 +27,5 @@ fun StoreLightJson.toStoreLight(): StoreLight {
                       tel = tel,
                       services = services.map { it.toService() },
                       eCommerceServices = eCommerceServices.toECommerceServices(),
-                      openingHours = openingHours.map { it.toOpeningHour() })
+                      openingDays = openingHourses.map { it.toOpeningDay() })
 }

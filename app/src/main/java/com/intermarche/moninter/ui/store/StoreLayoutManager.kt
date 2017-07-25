@@ -4,9 +4,9 @@ import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.LinearLayout.LayoutParams
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.store.Store.OpeningHour
 import com.intermarche.moninter.data.store.StoreLight
 import com.intermarche.moninter.utils.findView
 import com.intermarche.moninter.utils.getColorCompat
@@ -24,6 +24,14 @@ class StoreLayoutManager(private val rootView: View) {
         override fun toString() = label
     }
 
+    enum class Services(val value: String, val label: String) {
+        FUEL("FUE", "Carburant"),
+        BUTCHER("BUT", "Boucherie"),
+        BAKERY("BAK", "Boulangerie");
+
+        override fun toString() = label
+    }
+
     private fun fillView(resourceId: Int, label: String, detail: String, view: View) {
         view.findView<TextView>(R.id.store_access_mode_cell_title).text = label
         view.findView<TextView>(R.id.store_access_mode_cell_detail).text = detail
@@ -33,45 +41,112 @@ class StoreLayoutManager(private val rootView: View) {
     fun  bind(store: StoreLight) {
         store.let {
             rootView.apply {
-                (findViewById(R.id.store_label) as TextView).text = "Intermarché ${it.tradeNameLabel}"
-                (findViewById(R.id.store_address) as TextView).text = it.address.toString()
-                (findViewById(R.id.store_tel) as TextView).text = it.tel
-                (findViewById(R.id.store_cta_call) as Button).compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
-                (findViewById(R.id.store_cta_choose) as Button).compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
-                (findViewById(R.id.store_cta_goto) as Button).compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
+                findView<TextView>(R.id.store_label).text = "Intermarché ${it.tradeNameLabel}"
+                findView<TextView>(R.id.store_address).text = it.address.toString()
+                findView<TextView>(R.id.store_tel).text = it.tel
+                findView<Button>(R.id.store_cta_call).compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
+                findView<Button>(R.id.store_cta_choose).compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
+                findView<Button>(R.id.store_cta_goto).compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
 
-                (findViewById(R.id.store_details_view) as LinearLayout).apply {
+                findView<LinearLayout>(R.id.store_details_view).apply {
+                    val dpValue = 8
+                    val d = context.resources.displayMetrics.density
+                    val padding = (dpValue * d).toInt()
+
                     if (it.eCommerceServices.hasAtLeastAService()) {
-                        addView(View.inflate(rootView.context, R.layout.store_access_mode_header, null))
-                        for ((first, second) in it.eCommerceServices.toArray()) {
-                            View.inflate(rootView.context, R.layout.store_access_mode_cell, null).apply {
+                        val accessModesLayout = LinearLayout(this.context).apply {
+                            orientation = LinearLayout.VERTICAL
+                            layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
+                            setPadding(0, padding, 0, padding)
+                        }
 
-                                when (first) {
-                                    AccessMode.DRIVE -> fillView(R.drawable.ic_directions_car, AccessMode.DRIVE.label, second, this)
-                                    AccessMode.DRIVE_PEDESTRIAN -> fillView(R.drawable.ic_directions_walk, AccessMode.DRIVE_PEDESTRIAN.label, second, this)
-                                    AccessMode.DELIVERY -> fillView(R.drawable.ic_local_shipping, AccessMode.DELIVERY.label, second, this)
-                                    AccessMode.DRIVE24 -> fillView(R.drawable.ic_local_convenience_store, AccessMode.DRIVE24.label, second, this)
+                        accessModesLayout.apply {
+                            addView(View.inflate(rootView.context, R.layout.store_access_mode_header, null))
+                            for ((first, second) in it.eCommerceServices.toArray()) {
+                                View.inflate(rootView.context, R.layout.store_access_mode_cell, null).apply {
+
+                                    when (first) {
+                                        AccessMode.DRIVE -> fillView(R.drawable.ic_directions_car, AccessMode.DRIVE.label, second, this)
+                                        AccessMode.DRIVE_PEDESTRIAN -> fillView(R.drawable.ic_directions_walk, AccessMode.DRIVE_PEDESTRIAN.label, second, this)
+                                        AccessMode.DELIVERY -> fillView(R.drawable.ic_local_shipping, AccessMode.DELIVERY.label, second, this)
+                                        AccessMode.DRIVE24 -> fillView(R.drawable.ic_local_convenience_store, AccessMode.DRIVE24.label, second, this)
+                                    }
+                                    addView(this)
                                 }
+                            }
 
-                                addView(this)
+                        }
+                        addView(accessModesLayout)
+                    }
+
+                    if (it.openingDays.isNotEmpty()) {
+                        val openingDaysLayout = LinearLayout(this.context)
+                        openingDaysLayout.apply {
+                            layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
+                            orientation = LinearLayout.VERTICAL
+                            setPadding(0, padding, 0, padding)
+                        }
+                        addView((View.inflate(rootView.context, R.layout.store_expandable_list_header, null) as StoreExpandableListHeaderLayout)
+                                        .apply {
+                                            findView<TextView>(R.id.store_opening_days_header_title)
+                                                    .apply { text = "Ouvert jusqu'à 20:00" }
+                                            setOnClickListener {
+//                                                if (this.isExpanded) openingDaysLayout.visibility = LinearLayout.GONE
+                                            }
+                                        })
+                        openingDaysLayout.apply {
+                            for ((day, slots) in it.openingDays) {
+                                View.inflate(rootView.context, R.layout.store_opening_days_cell, null).apply {
+                                    findView<TextView>(R.id.store_opening_days_cell_day)
+                                            .apply { text = day }
+                                    findView<TextView>(R.id.store_opening_days_cell_hours)
+                                            .apply {
+                                                val hours = (0..slots.size - 1).fold(arrayListOf<String>()) { sb, index ->
+                                                    sb.apply { slots[index].let { if (it.from.isNotEmpty() && it.to.isNotEmpty()) add("${it.from} - ${it.to}") } }
+                                                }.joinToString(" / ")
+                                                text = hours
+                                            }
+
+                                    openingDaysLayout.addView(this)
+                                }
                             }
                         }
-                    } else {
-                        visibility = View.GONE
+                        addView(openingDaysLayout)
                     }
 
-                }
-                (findViewById(R.id.store_opening_hours_list) as NonScrollExpandableListView).apply {
-                    if (it.openingHours.isNotEmpty()) {
-                        visibility = View.VISIBLE
-                        dividerHeight = 0
+                    if (it.services.isNotEmpty()) {
+                        val servicesLayout = LinearLayout(this.context)
+                        servicesLayout.apply {
+                            layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
+                            orientation = LinearLayout.VERTICAL
+                            setPadding(0, padding, 0, padding)
+                        }
+                        addView(View.inflate(rootView.context, R.layout.store_services_header, null)
+                                        .apply {
+                                            setOnClickListener { servicesLayout.visibility = LinearLayout.GONE }
+                                        })
+                        servicesLayout.apply {
 
-                        val map = HashMap<Int, List<OpeningHour>>()
-                        map.put(0, it.openingHours)
-                        setAdapter(NonScrollExpandableListViewAdapter(rootView.context, mutableListOf("Ouvert jusqu'à 20:00"), map))
-                    } else {
-                        visibility = View.GONE
+                            for ((serviceCode, serviceName) in it.services) {
+                                View.inflate(rootView.context, R.layout.store_services_cell, null).apply {
+                                    findView<TextView>(R.id.store_services_cell_title)
+                                            .apply { text = serviceName }
+                                    findView<ImageView>(R.id.store_services_cell_icon)
+                                            .apply {
+                                                when (serviceCode) {
+                                                    Services.FUEL.value -> setImageResource(R.drawable.ic_local_gas_station)
+                                                    Services.BUTCHER.value -> setImageResource(R.drawable.ic_local_gas_station)
+                                                    Services.BAKERY.value -> setImageResource(R.drawable.ic_local_gas_station)
+                                                }
+                                            }
+
+                                    servicesLayout.addView(this)
+                                }
+                            }
+                        }
+                        addView(servicesLayout)
                     }
+
                 }
             }
         }

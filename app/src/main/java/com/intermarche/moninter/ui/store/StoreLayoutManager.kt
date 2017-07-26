@@ -13,9 +13,18 @@ import com.intermarche.moninter.utils.findView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint
+import android.content.Intent
+import android.net.Uri
+import com.intermarche.moninter.data.store.Store
+
 
 class StoreLayoutManager(private val rootView: View) {
 
+    interface onCtaClickListener {
+        fun onCallClick(tel: String)
+        fun onStoreChosen(store: StoreLight)
+        fun onItineraryClick(address: Store.Address)
+    }
 
     enum class AccessMode(val value: Int, val label: String) {
         DRIVE(1, "Drive Auto"),
@@ -34,19 +43,36 @@ class StoreLayoutManager(private val rootView: View) {
         override fun toString() = label
     }
 
+    var onCtaClickClickListener: onCtaClickListener? = null
+        set(value) {
+            field = value
+        }
+
     private fun fillView(resourceId: Int, label: String, detail: String, view: View) {
         view.findView<TextView>(R.id.store_access_mode_cell_title).text = label
         view.findView<TextView>(R.id.store_access_mode_cell_detail).text = detail
         view.findView<ImageView>(R.id.store_access_mode_cell_icon).setImageResource(resourceId)
     }
 
-    fun  bind(store: StoreLight) {
+    fun bind(store: StoreLight) {
         store.let {
+            val tel = it.tel
             rootView.apply {
                 findView<TextView>(R.id.store_label).text = "Intermarché ${it.tradeNameLabel}"
                 findView<TextView>(R.id.store_address).text = it.address.toString()
-                findView<TextView>(R.id.store_tel).text = it.tel
-                findView<Button>(R.id.store_cta_call).compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
+                findView<TextView>(R.id.store_tel).text = tel
+                findView<Button>(R.id.store_cta_call).apply {
+                    if (tel.isNotEmpty()) {
+                        visibility = View.VISIBLE
+                        compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
+
+                        setOnClickListener {
+                            onCtaClickClickListener?.onCallClick(tel)
+                        }
+                    } else {
+                        visibility = View.GONE
+                    }
+                }
                 findView<Button>(R.id.store_cta_choose).compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
                 findView<Button>(R.id.store_cta_goto).compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
 

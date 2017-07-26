@@ -51,7 +51,8 @@ class StoreDetailActivity : BaseActivity(R.layout.store_activity) {
                 }
             }
         }
-        storeLayoutManager = StoreLayoutManager(findViewById(android.R.id.content), store)
+        storeLayoutManager = StoreLayoutManager(findViewById(android.R.id.content))
+        storeLayoutManager.bind(store)
     }
 
     override fun onResume() {

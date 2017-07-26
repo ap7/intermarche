@@ -11,7 +11,8 @@ import com.intermarche.moninter.utils.findView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.tint
 
-class StoreLayoutManager(private val rootView: View, store: StoreLight?) {
+class StoreLayoutManager(private val rootView: View) {
+
 
     enum class AccessMode(val value: Int, val label: String) {
         DRIVE(1, "Drive Auto"),
@@ -22,8 +23,14 @@ class StoreLayoutManager(private val rootView: View, store: StoreLight?) {
         override fun toString() = label
     }
 
-    init {
-        store?.let {
+    private fun fillView(resourceId: Int, label: String, detail: String, view: View) {
+        view.findView<TextView>(R.id.store_access_mode_cell_title).text = label
+        view.findView<TextView>(R.id.store_access_mode_cell_detail).text = detail
+        view.findView<ImageView>(R.id.store_access_mode_cell_icon).setImageResource(resourceId)
+    }
+
+    fun  bind(store: StoreLight) {
+        store.let {
             rootView.apply {
                 (findViewById(R.id.store_label) as TextView).text = "Intermarché ${it.tradeNameLabel}"
                 (findViewById(R.id.store_address) as TextView).text = it.address.toString()
@@ -55,11 +62,5 @@ class StoreLayoutManager(private val rootView: View, store: StoreLight?) {
                 }
             }
         }
-    }
-
-    private fun fillView(resourceId: Int, label: String, detail: String, view: View) {
-        view.findView<TextView>(R.id.store_access_mode_cell_title).text = label
-        view.findView<TextView>(R.id.store_access_mode_cell_detail).text = detail
-        view.findView<ImageView>(R.id.store_access_mode_cell_icon).setImageResource(resourceId)
     }
 }

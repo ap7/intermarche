@@ -26,7 +26,7 @@ data class Store @ParcelConstructor constructor(
                                                       val townLabel: String,
                                                       val region: String? = null) {
 
-        override fun toString() = "$address, ${additionalAddress ?: ""}$postCode, $townLabel"
+        override fun toString() = "$address ${additionalAddress ?: ""}\n$postCode  $townLabel"
 
     }
 

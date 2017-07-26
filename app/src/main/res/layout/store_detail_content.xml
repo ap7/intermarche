@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     tools:context=".ui.store.StoreDetailActivity"
-    tools:showIn="@layout/store_activity">
+    tools:showIn="@layout/store_detail_activity">
 
     <LinearLayout
         android:id="@+id/store_details_view"
@@ -30,7 +30,7 @@
             <Button
                 android:id="@+id/store_cta_choose"
                 style="?android:attr/buttonBarButtonStyle"
-                android:layout_width="50dp"
+                android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="?selectableItemBackgroundBorderless"
@@ -45,7 +45,7 @@
             <Button
                 android:id="@+id/store_cta_goto"
                 style="?android:attr/buttonBarButtonStyle"
-                android:layout_width="50dp"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="?selectableItemBackgroundBorderless"
@@ -60,7 +60,7 @@
             <Button
                 android:id="@+id/store_cta_call"
                 style="?android:attr/buttonBarButtonStyle"
-                android:layout_width="50dp"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="?selectableItemBackgroundBorderless"

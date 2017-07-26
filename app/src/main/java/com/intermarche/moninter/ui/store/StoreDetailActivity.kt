@@ -16,7 +16,7 @@ import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
 
 
-class StoreDetailActivity : BaseActivity(R.layout.store_activity) {
+class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
 
     companion object {
         private const val EXTRA_STORE = "EXTRA_STORE"

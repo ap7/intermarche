@@ -107,7 +107,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 }
 
                 override fun onStoreClick(store: Model) {
-                    StoreActivity.start(this@StoreLocatorActivity, store.store)
+                    StoreDetailActivity.start(this@StoreLocatorActivity, store.store)
                 }
             }
             onFilterClickListener = object : OnFilterClickListener {
@@ -259,7 +259,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         }
 
         compositeDisposable += storeMapManager.observeStoreClicked().subscribe {
-            StoreActivity.start(this@StoreLocatorActivity, it.store)
+            StoreDetailActivity.start(this@StoreLocatorActivity, it.store)
         }
     }
 

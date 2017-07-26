@@ -3,26 +3,24 @@ package com.intermarche.moninter.ui.store
 import android.content.Context
 import android.os.Bundle
 import android.support.v7.widget.Toolbar
-import android.view.View
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.StoreLight
 import com.intermarche.moninter.rx.plusAssign
-import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
 
 
-class StoreActivity : BaseActivity(R.layout.store_activity) {
+class StoreDetailActivity : BaseActivity(R.layout.store_activity) {
 
     companion object {
         private const val EXTRA_STORE = "EXTRA_STORE"
 
         fun start(source: Context, store: StoreLight) {
-            val intent = source.intentFor<StoreActivity>().apply {
+            val intent = source.intentFor<StoreDetailActivity>().apply {
                 Parcels.wrap(store)
-                putExtra(StoreActivity.EXTRA_STORE, Parcels.wrap(store))
+                putExtra(StoreDetailActivity.EXTRA_STORE, Parcels.wrap(store))
             }
             source.startActivity(intent)
         }
@@ -65,5 +63,11 @@ class StoreActivity : BaseActivity(R.layout.store_activity) {
                         storeMapManager.addMarker(it.address.latLon)
                     }
                 }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        compositeDisposable.clear()
+        storeMapManager.clearMap()
     }
 }

@@ -8,7 +8,7 @@
     android:background="@android:color/white"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
-    tools:context="com.intermarche.moninter.ui.store.StoreActivity">
+    tools:context="com.intermarche.moninter.ui.store.StoreDetailActivity">
 
     <android.support.v7.widget.Toolbar
         android:id="@+id/toolbar"

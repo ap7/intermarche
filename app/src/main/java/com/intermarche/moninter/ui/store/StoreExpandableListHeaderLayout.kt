@@ -34,7 +34,7 @@ class StoreExpandableListHeaderLayout(context: Context?, attrs: AttributeSet? = 
 
     fun onExpandableHeaderClick(collapsibleView: LinearLayout) {
         if (isExpanded)
-        collapse(collapsibleView)
+            collapse(collapsibleView)
         else
             expand(collapsibleView)
         isExpanded = !isExpanded

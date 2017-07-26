@@ -8,7 +8,6 @@ import android.view.animation.Animation
 import android.view.animation.Transformation
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.LinearLayout.LayoutParams
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.bindView
@@ -19,7 +18,7 @@ class StoreExpandableListHeaderLayout(context: Context?, attrs: AttributeSet? = 
     private val title by bindView<TextView>(R.id.store_expandable_list_header_title)
     private val groupIndicator by bindView<ImageView>(R.id.store_expandable_list_header_group_indicator)
 
-    private var isExpanded: Boolean = true
+    private var isExpanded: Boolean = false
         set(value) {
             field = value
             if (value) {
@@ -28,9 +27,9 @@ class StoreExpandableListHeaderLayout(context: Context?, attrs: AttributeSet? = 
                 groupIndicator.setImageResource(R.drawable.ic_keyboard_arrow_down)
         }
 
-    fun bind(iconResourceId: Int, titleResourceId: Int) {
+    fun bind(iconResourceId: Int, title: String?) {
         icon.setImageResource(iconResourceId)
-        title.text = context.getText(titleResourceId)
+        this.title.text = title
     }
 
     fun onExpandableHeaderClick(collapsibleView: LinearLayout) {
@@ -45,7 +44,7 @@ class StoreExpandableListHeaderLayout(context: Context?, attrs: AttributeSet? = 
 
     fun expand(v: View) {
         v.measure(android.widget.LinearLayout.LayoutParams.MATCH_PARENT, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT)
-        val targtetHeight = v.measuredHeight
+        val targetHeight = v.measuredHeight
 
         v.layoutParams.height = 0
         v.visibility = View.VISIBLE
@@ -54,7 +53,7 @@ class StoreExpandableListHeaderLayout(context: Context?, attrs: AttributeSet? = 
                 v.layoutParams.height = if (interpolatedTime == 1f)
                     android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
                 else
-                    (targtetHeight * interpolatedTime).toInt()
+                    (targetHeight * interpolatedTime).toInt()
                 v.requestLayout()
             }
 
@@ -63,7 +62,7 @@ class StoreExpandableListHeaderLayout(context: Context?, attrs: AttributeSet? = 
             }
         }
 
-        a.duration = (targtetHeight / v.context.resources.displayMetrics.density).toLong()
+        a.duration = (targetHeight / v.context.resources.displayMetrics.density).toLong()
         v.startAnimation(a)
     }
 

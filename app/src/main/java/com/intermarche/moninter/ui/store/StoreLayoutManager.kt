@@ -91,7 +91,7 @@ class StoreLayoutManager(private val rootView: View) {
                         val header = rootView.context.inflate(R.layout.store_expandable_list_header, rootView as ViewGroup, false)
                         addView((header as StoreExpandableListHeaderLayout)
                                         .apply {
-                                            bind(R.drawable.ic_access_time, R.string.store_opening_days_header_title)
+                                            bind(R.drawable.ic_access_time, it.openTill)
                                             setOnClickListener {
                                                 onExpandableHeaderClick(openingDaysLayout)
                                             }
@@ -114,6 +114,7 @@ class StoreLayoutManager(private val rootView: View) {
                             }
                         }
                         addView(openingDaysLayout)
+                        header.collapse(openingDaysLayout)
                     }
 
                     if (it.services.isNotEmpty()) {
@@ -123,9 +124,10 @@ class StoreLayoutManager(private val rootView: View) {
                             orientation = LinearLayout.VERTICAL
                             setPadding(0, padding, 0, padding)
                         }
-                        addView((View.inflate(rootView.context, R.layout.store_expandable_list_header, null) as StoreExpandableListHeaderLayout)
+                        val header = View.inflate(rootView.context, R.layout.store_expandable_list_header, null)
+                        addView((header as StoreExpandableListHeaderLayout)
                                         .apply {
-                                            bind(R.drawable.ic_settings, R.string.store_services_title)
+                                            bind(R.drawable.ic_settings, resources.getString(R.string.store_services_title))
                                             setOnClickListener {
                                                 onExpandableHeaderClick(servicesLayout)
                                             }
@@ -150,6 +152,7 @@ class StoreLayoutManager(private val rootView: View) {
                             }
                         }
                         addView(servicesLayout)
+                        header.collapse(servicesLayout)
                     }
 
                 }

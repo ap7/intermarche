@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="app_bar_height">290dp</dimen>
+    <dimen name="store_locator_cell_service_ic_dimen">18dp</dimen>
+</resources>

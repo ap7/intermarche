@@ -3,10 +3,8 @@ package com.intermarche.moninter.ui.store
 import android.support.design.widget.BottomSheetBehavior
 import android.support.design.widget.BottomSheetBehavior.BottomSheetCallback
 import android.support.design.widget.BottomSheetBehavior.PEEK_HEIGHT_AUTO
-import android.support.design.widget.BottomSheetBehavior.STATE_HIDDEN
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
-import android.util.Log
 import android.view.View
 import android.view.ViewTreeObserver.OnGlobalLayoutListener
 import android.view.animation.AnimationUtils
@@ -106,12 +104,13 @@ class StoreListLayoutManager(private val rootView: View) {
         }
     }
 
-    fun bind(stores: Collection<StoreCellLayout.Model>) {
+    fun bind(stores: Collection<Model>, myStoreId: String?) {
         storeHeaderBottom.apply {
             bind(stores.size)
             isLoading = false
         }
         storeHeaderTop.bind(stores.size)
+        storeAdapter.myStoreId = myStoreId
         storeAdapter.data = stores
     }
 
@@ -120,12 +119,11 @@ class StoreListLayoutManager(private val rootView: View) {
         storeHeaderBottom.hide(50)
 
         storeCell.apply {
-            bind(store)
+            bind(store, isMyStore)
             if (visibility != View.VISIBLE)
                 startAnimation(AnimationUtils.loadAnimation(rootView.context, R.anim.bottom_up))
             visibility = View.VISIBLE
         }
-        if (isMyStore) storeCell.storeSelected()
     }
 
     fun deselectStore() {

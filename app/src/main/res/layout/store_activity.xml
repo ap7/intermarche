@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context="com.intermarche.moninter.ui.store.StoreDetailActivity">
+
+    <android.support.v7.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:padding="16dp"
+        app:layout_collapseMode="pin"
+        app:popupTheme="@style/AppTheme.PopupOverlay">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            >
+
+            <TextView
+                android:id="@+id/store_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif"
+                android:lineSpacingExtra="8sp"
+                android:maxLines="2"
+                android:textColor="#de000000"
+                android:textSize="24sp"
+                android:textStyle="normal"
+                tools:text="Express Intermarché Paris"
+                />
+
+            <TextView
+                android:id="@+id/store_address"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif"
+                android:lineSpacingExtra="6sp"
+                android:textColor="#8a8b8a"
+                android:textSize="14sp"
+                android:textStyle="normal"
+                tools:text="30 Rue du Chemin Vert\n75001 Paris"
+                />
+
+            <TextView
+                android:id="@+id/store_tel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif"
+                android:lineSpacingExtra="6sp"
+                android:textColor="#8a8b8a"
+                android:textSize="14sp"
+                android:textStyle="normal"
+                tools:text="01.01.01.01.01"
+                />
+        </LinearLayout>
+    </android.support.v7.widget.Toolbar>
+
+    <include layout="@layout/store_content"/>
+
+</LinearLayout>

@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.store
 import android.content.Context
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
+import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
 import com.google.maps.android.clustering.ClusterManager
@@ -76,5 +77,12 @@ class MapClusterManager(context: Context,
         lastSelectedClusterItem = null
         lastSelectedMarker = null
         cluster()
+    }
+
+    fun addMarker(latLng: LatLng){
+        map.addMarker(
+                MarkerOptions()
+                        .icon(BitmapDescriptorFactory.fromResource(R.drawable.marker_store_selected)).position(latLng)
+                        .anchor(0.5f, 1f))
     }
 }

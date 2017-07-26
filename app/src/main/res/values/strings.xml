@@ -15,6 +15,7 @@
     <string name="store_access_mode_title">Mode d\'accès</string>
     <string name="store_cta_choose_label">Choisir</string>
     <string name="store_cta_goto_label">Aller</string>
+    <string name="store_cta_goto_msg">Choisissez votre application</string>
     <string name="store_cta_call_label">Appeler</string>
     <string name="store_locator_access_mode">Mode d\'accès</string>
     <string name="store_locator_cell_choose_label">Choisir</string>

@@ -8,14 +8,12 @@ import android.widget.LinearLayout
 import android.widget.LinearLayout.LayoutParams
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.data.store.StoreLight
 import com.intermarche.moninter.utils.findView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint
-import android.content.Intent
-import android.net.Uri
-import com.intermarche.moninter.data.store.Store
 
 
 class StoreLayoutManager(private val rootView: View) {
@@ -57,6 +55,7 @@ class StoreLayoutManager(private val rootView: View) {
     fun bind(store: StoreLight) {
         store.let {
             val tel = it.tel
+            val address = it.address
             rootView.apply {
                 findView<TextView>(R.id.store_label).text = "Intermarché ${it.tradeNameLabel}"
                 findView<TextView>(R.id.store_address).text = it.address.toString()
@@ -73,8 +72,17 @@ class StoreLayoutManager(private val rootView: View) {
                         visibility = View.GONE
                     }
                 }
-                findView<Button>(R.id.store_cta_choose).compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
-                findView<Button>(R.id.store_cta_goto).compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
+                findView<Button>(R.id.store_cta_choose).apply {
+                    compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
+                    setOnClickListener {
+                    }
+                }
+                findView<Button>(R.id.store_cta_goto).apply {
+                    compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
+                    setOnClickListener {
+                        onCtaClickClickListener?.onItineraryClick(address)
+                    }
+                }
 
                 findView<LinearLayout>(R.id.store_details_view).apply {
                     val dpValue = 8
@@ -130,7 +138,12 @@ class StoreLayoutManager(private val rootView: View) {
                                     findView<TextView>(R.id.store_opening_days_cell_hours)
                                             .apply {
                                                 val hours = (0..slots.size - 1).fold(arrayListOf<String>()) { sb, index ->
-                                                    sb.apply { slots[index].let { if (it.from.isNotEmpty() && it.to.isNotEmpty()) add("${it.from} - ${it.to}") } }
+                                                    sb.apply {
+                                                        slots[index].let {
+                                                            if (it.from.isNotEmpty()
+                                                                    && it.to.isNotEmpty()) add("${it.from} - ${it.to}")
+                                                        }
+                                                    }
                                                 }.joinToString(" / ")
                                                 text = hours
                                             }

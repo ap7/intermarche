@@ -12,8 +12,6 @@ import android.support.design.widget.BottomSheetBehavior.STATE_HIDDEN
 import android.support.v4.app.ActivityCompat.requestPermissions
 import android.support.v4.app.ActivityCompat.shouldShowRequestPermissionRationale
 import android.support.v4.content.ContextCompat.checkSelfPermission
-import android.support.v4.widget.DrawerLayout
-import android.support.v7.widget.Toolbar
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
@@ -91,10 +89,10 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setSupportActionBar(findViewById(R.id.store_locator_toolbar) as Toolbar)
+        setSupportActionBar(findViewById(R.id.store_locator_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
 
-        filterDrawerManager = FilterDrawerManager(findViewById((R.id.store_locator_drawer_layout)) as DrawerLayout).apply {
+        filterDrawerManager = FilterDrawerManager(findViewById((R.id.store_locator_drawer_layout))).apply {
             onFilterChangedListener = { viewModel.filterStores(it) }
         }
 

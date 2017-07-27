@@ -5,6 +5,7 @@ import android.support.v4.widget.DrawerLayout
 import android.view.Gravity
 import android.widget.CheckBox
 import android.widget.CompoundButton
+import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DELIVERY
@@ -17,7 +18,7 @@ class FilterDrawerManager(private val filterDrawer: DrawerLayout) {
 
     var onFilterChangedListener: ((List<StoreService>) -> Unit)? = null
 
-    private val navigationView = filterDrawer.findViewById(R.id.store_locator_filter_navigation_view) as NavigationView
+    private val navigationView = filterDrawer.findViewById<NavigationView>(R.id.store_locator_filter_navigation_view)
     private val driveMenuItem = navigationView.menu.findItem(R.id.store_locator_filter_drive)
     private val driveCheckBox = driveMenuItem.actionView as CheckBox
     private val drivePedestrianMenuItem = navigationView.menu.findItem(R.id.store_locator_filter_drive_pedestrian)
@@ -28,7 +29,7 @@ class FilterDrawerManager(private val filterDrawer: DrawerLayout) {
     private val deliveryCheckBox = deliveryMenuItem.actionView as CheckBox
     private val fuelMenuItem = navigationView.menu.findItem(R.id.store_locator_filter_fuel)
     private val fuelCheckBox = fuelMenuItem.actionView as CheckBox
-    private val resetButton = navigationView.getHeaderView(0).findViewById(R.id.store_filter_reset)
+    private val resetButton = navigationView.getHeaderView(0).findViewById<TextView>(R.id.store_filter_reset)
 
 
     private var invokeListener = true

@@ -60,7 +60,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val toolbar = findViewById(R.id.toolbar) as Toolbar
+        val toolbar = findViewById<Toolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
         if (intent.hasExtra(EXTRA_STORE)) store = Parcels.unwrap(intent.getParcelableExtra(EXTRA_STORE))
 

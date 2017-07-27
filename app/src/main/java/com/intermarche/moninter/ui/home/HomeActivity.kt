@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.home
 
 import android.content.Context
 import android.os.Bundle
-import android.support.v7.widget.Toolbar
+import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
@@ -35,13 +35,13 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setSupportActionBar((findViewById(R.id.home_toolbar) as Toolbar))
+        setSupportActionBar(findViewById(R.id.home_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
     }
 
     override fun onResume() {
         super.onResume()
-        findViewById(R.id.home_toolbar_searchview).setOnClickListener {
+        findViewById<ImageView>(R.id.home_toolbar_searchview).setOnClickListener {
             SearchActivity.start(this, disableAnimation = true)
         }
         storeSelectorButton.setOnClickListener {

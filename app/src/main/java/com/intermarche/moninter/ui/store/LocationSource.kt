@@ -21,7 +21,6 @@ class AndroidLocationSource(private val context: Context,
         val locationMode: Int
         try {
             locationMode = Settings.Secure.getInt(context.contentResolver, Settings.Secure.LOCATION_MODE)
-
         } catch (e: SettingNotFoundException) {
             e.printStackTrace()
             return false

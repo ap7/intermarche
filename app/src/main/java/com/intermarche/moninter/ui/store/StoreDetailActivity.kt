@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.support.v4.content.ContextCompat
 import android.support.v7.widget.Toolbar
+import android.widget.Toast
 import com.google.android.gms.location.LocationServices
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
@@ -17,7 +18,8 @@ import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.Store.Address
 import com.intermarche.moninter.data.store.StoreLight
 import com.intermarche.moninter.rx.plusAssign
-import com.intermarche.moninter.ui.store.StoreLayoutManager.onCtaClickListener
+import com.intermarche.moninter.ui.home.HomeActivity
+import com.intermarche.moninter.ui.store.StoreLayoutManager.OnCtaClickListener
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
@@ -76,37 +78,40 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         }
         storeLayoutManager = StoreLayoutManager(findViewById(android.R.id.content))
         storeLayoutManager.apply {
-            onCtaClickClickListener = object : onCtaClickListener {
+            onCtaClickListener = object : OnCtaClickListener {
                 override fun onCallClick(tel: String) {
                     val intent = Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", tel, null))
                     startActivity(intent)
                 }
 
                 override fun onStoreChosen(store: StoreLight) {
-                    //TODO implement
+                    viewModel.saveStore(store.pos)
+                    Toast.makeText(this@StoreDetailActivity, R.string.store_locator_store_update_toast, Toast.LENGTH_SHORT).show()
+                    HomeActivity.start(this@StoreDetailActivity)
                 }
 
                 override fun onItineraryClick(address: Address) {
 
-
                     if (locationPermissionGranted && viewModel.isLocationEnabled()) {
                         compositeDisposable += viewModel.observeLastKnownLocation()
                                 .subscribe { (latitude, longitude) ->
-                                    val uri = String.format(Locale.ENGLISH, "http://maps.google.com/maps?saddr=%f,%f&daddr=%f,%f",
-                                                            latitude, longitude, address.latLon.latitude, address.latLon.longitude)
+                                    val uri = String.format(Locale.ENGLISH, "http://maps.google.com/maps?saddr=%f,%f&daddr=%f,%f (%s)",
+                                                            latitude, longitude, address.latLon.latitude, address.latLon.longitude, address.address)
                                     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
                                     startActivity(intent)
                                 }
                     } else {
-                        val uri = String.format(Locale.ENGLISH, "geo:%f,%f?q=%s", address.latLon.latitude, address.latLon.longitude, address.address)
+                        val uri = String.format(Locale.ENGLISH, "http://maps.google.com/maps?daddr=%f,%f (%s)",
+                                                address.latLon.latitude, address.latLon.longitude, address.address)
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
-                        startActivity(Intent.createChooser(intent, getString(R.string.store_cta_goto_msg)))
+                        startActivity(intent)
                     }
                 }
 
             }
         }
-        storeLayoutManager.bind(store)
+        val myStoreId = viewModel.getStore()
+        storeLayoutManager.bind(store, myStoreId.equals(store.pos))
     }
 
     override fun onResume() {

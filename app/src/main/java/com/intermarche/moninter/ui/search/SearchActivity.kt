@@ -31,8 +31,9 @@ import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
-import java.util.*
+import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE
+import android.support.v7.widget.DividerItemDecoration
 
 
 class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListener {
@@ -101,6 +102,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
         recyclerView.apply {
             adapter = this@SearchActivity.adapter
             layoutManager = LinearLayoutManager(this@SearchActivity, LinearLayoutManager.VERTICAL, false)
+            addItemDecoration(DividerItemDecoration(this@SearchActivity, DividerItemDecoration.VERTICAL))
         }
 
         searchView.setOnQueryTextListener(object : OnQueryTextListener {

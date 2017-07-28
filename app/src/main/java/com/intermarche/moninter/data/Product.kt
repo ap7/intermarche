@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data
 
 import com.intermarche.moninter.data.Product.MeasureUnit
+import com.intermarche.moninter.data.Product.MeasureUnitCalculated
 import com.intermarche.moninter.data.Product.ProductType
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.Product.ProductType.PUP
@@ -22,6 +23,7 @@ data class Product @ParcelConstructor constructor(
         val stock: Int,
         val type: ProductType,
         val measureUnit: MeasureUnit,
+        val measureUnitCalculated: MeasureUnitCalculated,
         val imageUrl: String?) {
 
     fun computePrice(quantity: Int): Double {
@@ -33,7 +35,7 @@ data class Product @ParcelConstructor constructor(
                 if ((quantity - minQuantity) % quantityInterval != 0) {
                     throw IllegalArgumentException("quantity should be $minQuantity + n * $quantityInterval")
                 }
-                measureUnit.price * quantity / measureUnit.ratio
+                measureUnitCalculated.price * quantity / measureUnitCalculated.ratio
             }
         }
         return Math.round(100.0 * computedPrice) / 100.0
@@ -48,10 +50,16 @@ data class Product @ParcelConstructor constructor(
     }
 
     @Parcel(Parcel.Serialization.BEAN)
-    data class MeasureUnit @ParcelConstructor constructor(
+    data class MeasureUnitCalculated @ParcelConstructor constructor(
             val label: String,
             val ratio: Int,
             val price: Double
+    )
+
+    @Parcel(Parcel.Serialization.BEAN)
+    data class MeasureUnit @ParcelConstructor constructor(
+            val code: String,
+            val label: String
     )
 }
 
@@ -68,7 +76,8 @@ fun ProductJson.toProduct(): Product {
                    quantityInterval = pvi,
                    stock = stock,
                    type = ProductType.valueOf(type.code),
-                   measureUnit = MeasureUnit(priceType.label, unitRatio, roundedMeasureUnitPrice),
+                   measureUnit = MeasureUnit(measureUnit.code, measureUnit.label),
+                   measureUnitCalculated = MeasureUnitCalculated(priceType.label, unitRatio, roundedMeasureUnitPrice),
                    imageUrl = imageUrl
     )
 }

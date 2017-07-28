@@ -5,29 +5,44 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="140dp"
-    android:paddingBottom="16dp"
-    android:paddingTop="16dp"
-    tools:layout_height="match_parent">
+    android:minHeight="123dp"
+    android:paddingBottom="10dp"
+    android:paddingTop="10dp">
 
     <ImageView
         android:id="@+id/search_result_cell_image"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
+        android:layout_width="95dp"
+        android:layout_height="0dp"
+        android:contentDescription="@null"
         android:padding="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/search_result_cell_description"
         app:layout_constraintHorizontal_chainStyle="spread_inside"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:layout_editor_absoluteX="0dp"/>
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <TextView
+        android:id="@+id/search_result_cell_volume"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/volume_textview_shape"
+        android:gravity="end"
+        android:padding="2dp"
+        android:textColor="@android:color/black"
+        android:textSize="10sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/search_result_cell_image"
+        tools:text="6x50cl"/>
 
     <TextView
         android:id="@+id/search_result_cell_description"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:layout_marginStart="10dp"
         android:ellipsize="end"
         android:maxLines="3"
+        android:textColor="@color/text_black"
         app:layout_constraintBottom_toTopOf="@+id/search_result_cell_conditioning"
         app:layout_constraintEnd_toStartOf="@+id/search_result_cell_description_guideline"
         app:layout_constraintHorizontal_weight="1"
@@ -41,6 +56,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
+        android:textColor="@color/intermarche_basket_grey"
         app:layout_constraintBottom_toTopOf="@+id/search_result_cell_price"
         app:layout_constraintEnd_toEndOf="@+id/search_result_cell_description"
         app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
@@ -48,77 +64,90 @@
         tools:text="La barquette de 100g"/>
 
     <TextView
-        android:id="@+id/search_result_cell_price"
-        android:layout_width="0dp"
+        android:id="@+id/search_result_cell_origin_price"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/search_result_cell_price"
+        app:layout_constraintEnd_toEndOf="@+id/search_result_cell_price"
+        app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
+        android:textColor="@color/text_black"
+        tools:text="5,45 €"
+        />
+
+    <TextView
+        android:id="@+id/search_result_cell_price"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="10dp"
+        android:textColor="@android:color/black"
+        android:textSize="18sp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@+id/search_result_cell_volume_price"
-        app:layout_constraintEnd_toEndOf="@+id/search_result_cell_description"
-        app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
+        app:layout_constraintEnd_toStartOf="@id/search_result_cell_description_guideline"
         app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
         tools:text="3,60 €"/>
 
     <TextView
         android:id="@+id/search_result_cell_volume_price"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:gravity="end"
+        android:maxLines="1"
+        android:textColor="@android:color/black"
+        android:textSize="11sp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@+id/search_result_cell_description"
-        app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
+        app:layout_constraintEnd_toEndOf="@+id/search_result_cell_price"
         app:layout_constraintTop_toBottomOf="@+id/search_result_cell_price"
         tools:text="36,00 €/Kg"/>
 
     <ImageButton
         android:id="@+id/search_result_cell_cart_button"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:background="?selectableItemBackground"
-        android:padding="16dp"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:background="@drawable/cart_button_shape"
+        android:contentDescription="@null"
+        android:foreground="?attr/selectableItemBackground"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_chainStyle="spread_inside"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/ic_shopping_cart"/>
+        app:srcCompat="@drawable/ic_cart_add"/>
 
-    <ImageButton
-        android:id="@+id/search_result_cell_inc_button"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:background="?selectableItemBackground"
-        android:padding="16dp"
-        android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@+id/search_result_cell_quantity"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_chainStyle="packed"
-        app:srcCompat="@drawable/ic_add"
-        tools:visibility="visible"/>
 
     <TextView
         android:id="@+id/search_result_cell_quantity"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@+id/search_result_cell_dec_button"
-        app:layout_constraintEnd_toEndOf="@+id/search_result_cell_inc_button"
-        app:layout_constraintStart_toStartOf="@+id/search_result_cell_inc_button"
-        app:layout_constraintTop_toBottomOf="@+id/search_result_cell_inc_button"
-        tools:text="10"
-        tools:visibility="visible"
-        />
-
-    <ImageButton
-        android:id="@+id/search_result_cell_dec_button"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:background="?selectableItemBackground"
-        android:padding="16dp"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:background="@drawable/cart_textview_shape"
+        android:clickable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:paddingEnd="10dp"
+        android:paddingStart="2dp"
+        android:textColor="@color/intermarche_basket_red"
+        android:textSize="14sp"
+        android:textStyle="bold"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@+id/search_result_cell_inc_button"
-        app:layout_constraintStart_toStartOf="@+id/search_result_cell_inc_button"
-        app:layout_constraintTop_toBottomOf="@+id/search_result_cell_quantity"
-        app:srcCompat="@drawable/ic_remove"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_chainStyle="spread_inside"
+        tools:text="10"
+        tools:visibility="visible"/>
+
+
+    <ImageView
+        android:id="@+id/search_result_cell_up_down_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="?selectableItemBackground"
+        android:contentDescription="@null"
+        android:padding="4dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_quantity"
+        app:layout_constraintEnd_toEndOf="@+id/search_result_cell_quantity"
+        app:layout_constraintTop_toTopOf="@+id/search_result_cell_quantity"
+        app:srcCompat="@drawable/ic_up_down"
         tools:visibility="visible"/>
 
     <android.support.constraint.Guideline
@@ -126,7 +155,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        app:layout_constraintGuide_end="40dp"/>
+        app:layout_constraintGuide_end="50dp"/>
 
 
 </com.intermarche.moninter.ui.search.ProductCellLayout>

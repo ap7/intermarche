@@ -98,7 +98,7 @@ class MockStoreRepository(context: Context) : StoreRepository {
             set(Calendar.MILLISECOND, 0)
         }
         if (cal.timeInMillis > now)
-            return "Ouvert jusqu'à 11:00"
+            return "Ouvert jusqu'à $time"
         else return "Fermé"
     }
 

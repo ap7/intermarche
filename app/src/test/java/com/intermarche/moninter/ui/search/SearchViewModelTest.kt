@@ -5,6 +5,7 @@ import com.intermarche.moninter.data.MemoryShoppingCart
 import com.intermarche.moninter.data.PreferencesStorage
 import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.Product.MeasureUnit
+import com.intermarche.moninter.data.Product.MeasureUnitCalculated
 import com.intermarche.moninter.data.Product.ProductType
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.ProductRepository
@@ -24,8 +25,6 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.ArgumentMatchers
-import org.mockito.BDDMockito.anyString
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.Mockito
@@ -57,9 +56,10 @@ class SearchViewModelTest {
                                   maxQuantity = 99,
                                   stock = 500,
                                   quantityInterval = 1,
-                                  measureUnit = MeasureUnit(label = "€/Kilo",
-                                                            ratio = 1000,
-                                                            price = 57.15),
+                                  measureUnit = MeasureUnit("g", "Gramme"),
+                                  measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo",
+                                                                                ratio = 1000,
+                                                                                price = 57.15),
                                   type = PU,
                                   imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
     private lateinit var searchViewModel: SearchViewModel
@@ -118,7 +118,8 @@ class SearchViewModelTest {
                                                  label = "Saumon fumé BIO",
                                                  conditioning = "La barquette de 4 tranches ",
                                                  price = 7.43,
-                                                 measureUnit = MeasureUnit("Kilo", 1000, 57.15),
+                                                 measureUnit = MeasureUnit("g", "Gramme"),
+                                                 measureUnitCalculated = MeasureUnitCalculated("Kilo", 1000, 57.15),
                                                  minQuantity = 1,
                                                  maxQuantity = 99,
                                                  stock = 500,

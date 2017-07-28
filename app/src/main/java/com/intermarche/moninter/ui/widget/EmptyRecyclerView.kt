@@ -36,10 +36,10 @@ class EmptyRecyclerView(context: Context, attrs: AttributeSet? = null) : Recycle
     }
 
     override fun setAdapter(adapter: Adapter<*>?) {
-        getAdapter()?.unregisterAdapterDataObserver(dataObserver);
+        getAdapter()?.unregisterAdapterDataObserver(dataObserver)
         adapter?.registerAdapterDataObserver(dataObserver)
-        super.setAdapter(adapter);
-        updateEmptyView();
+        super.setAdapter(adapter)
+        updateEmptyView()
     }
 
     private fun updateEmptyView() {

@@ -65,12 +65,15 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
                                     setSpan(StyleSpan(Typeface.BOLD), 0, if (product.brand != null) product.brand.length + 2 else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
                                 }
                                 val priceString = PriceFormatter.format(locale, currency, product.price)
+                                val originPrice = product.priceOrigin?.let {
+                                    PriceFormatter.format(locale, currency, it) as CharSequence
+                                }
                                 val floatIndex = priceString.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
                                 val price = SpannableStringBuilder(priceString).apply {
                                     setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
                                 }
                                 val unitMeasurePrice = "${PriceFormatter.format(locale, product.measureUnitCalculated.price)}${product.measureUnitCalculated.label}"
-                                ProductCellLayout.Model(product, quantity, description, price, unitMeasurePrice)
+                                ProductCellLayout.Model(product, quantity, description, price, originPrice, unitMeasurePrice)
                             }
                             .toList().toObservable()
                 }

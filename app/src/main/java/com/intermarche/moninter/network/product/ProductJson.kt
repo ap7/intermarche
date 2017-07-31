@@ -9,6 +9,7 @@ data class ProductJson(
         @SerializedName("CONDITIONNEMENT") val conditioning: String,
         @SerializedName("POIDSVOLUME") val weightVolume: Int?,
         @SerializedName("PRIXTTC") val price: Double,
+        @SerializedName("PRIXTTCORIGIN") val priceOrigin: Double?,
         @SerializedName("QUANTITEMIN") val minQuantity: Int,
         @SerializedName("QUANTITEMAX") val maxQuantity: Int,
         @SerializedName("PVI") val pvi: Int = 1,

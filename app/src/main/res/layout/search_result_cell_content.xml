@@ -72,7 +72,7 @@
         android:textColor="@color/text_black"
         android:textSize="10sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/search_result_cell_price"
+        app:layout_constraintBottom_toBottomOf="@+id/space"
         app:layout_constraintEnd_toEndOf="@+id/search_result_cell_price"
         tools:text="5,45 €"
         />
@@ -157,6 +157,13 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         app:layout_constraintGuide_end="50dp"/>
+
+    <Space
+        android:id="@+id/space"
+        android:layout_width="wrap_content"
+        android:layout_height="15dp"
+
+        app:layout_constraintTop_toTopOf="@+id/search_result_cell_price"/>
 
 
 </com.intermarche.moninter.ui.search.ProductCellLayout>

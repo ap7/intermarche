@@ -52,6 +52,7 @@ class ProductApiTest {
                                             brand = "labeyrie",
                                             label = "Saumon fumé BIO",
                                             conditioning = "La barquette de 4 tranches ",
+                                            priceOrigin = null,
                                             price = 7.43,
                                             priceType = PriceTypeJson("€/Kilo"),
                                             minQuantity = 1,

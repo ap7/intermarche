@@ -8,6 +8,7 @@ import com.intermarche.moninter.data.Product.ProductType.PUP
 import com.intermarche.moninter.network.product.ProductJson
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
+import java.util.Random
 
 @Parcel(Parcel.Serialization.BEAN)
 data class Product @ParcelConstructor constructor(
@@ -17,6 +18,7 @@ data class Product @ParcelConstructor constructor(
         val conditioning: String,
         val volume: Int?,
         val price: Double,
+        val priceOrigin: Double?,
         val minQuantity: Int,
         val maxQuantity: Int,
         val quantityInterval: Int = 1,
@@ -71,6 +73,28 @@ fun ProductJson.toProduct(): Product {
                    conditioning = conditioning,
                    volume = weightVolume,
                    price = price,
+                   priceOrigin = priceOrigin,
+                   minQuantity = minQuantity,
+                   maxQuantity = maxQuantity,
+                   quantityInterval = pvi,
+                   stock = stock,
+                   type = ProductType.valueOf(type.code),
+                   measureUnit = MeasureUnit(measureUnit.code, measureUnit.label),
+                   measureUnitCalculated = MeasureUnitCalculated(priceType.label, unitRatio, roundedMeasureUnitPrice),
+                   imageUrl = imageUrl
+    )
+}
+
+fun ProductJson.toProductMock(): Product {
+    val roundedMeasureUnitPrice = Math.round(100.0 * price * unitRatio / (weightVolume ?: minQuantity)) / 100.0
+    val random = Random()
+    return Product(ean13 = ean13,
+                   brand = brand,
+                   label = label,
+                   conditioning = conditioning,
+                   volume = weightVolume,
+                   price = price,
+                   priceOrigin = if (random.nextBoolean()) price - 4 else null,
                    minQuantity = minQuantity,
                    maxQuantity = maxQuantity,
                    quantityInterval = pvi,

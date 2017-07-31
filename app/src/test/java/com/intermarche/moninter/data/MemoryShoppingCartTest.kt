@@ -23,6 +23,7 @@ class MemoryShoppingCartTest {
                                     label = "Saumon fumé BIO",
                                     conditioning = "La barquette de 4 tranches ",
                                     price = 7.43,
+                                    priceOrigin = null,
                                     minQuantity = 1,
                                     maxQuantity = 99,
                                     stock = 500,
@@ -33,6 +34,7 @@ class MemoryShoppingCartTest {
                                     imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
 
     private val pupProduct = Product(ean13 = "3571492480010",
+                                     priceOrigin = null,
                                      price = 3.99,
                                      brand = null,
                                      type = PUP,

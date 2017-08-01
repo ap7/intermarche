@@ -2,16 +2,31 @@ package com.intermarche.moninter.ui.store
 
 import android.Manifest.permission
 import android.content.Context
+import android.provider.Settings
+import android.provider.Settings.SettingNotFoundException
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.utils.isPermissionGranted
 import io.reactivex.Maybe
 
+
 interface LocationSource {
     fun observeCurrentLocation(): Maybe<LatLon>
+    fun isLocationEnabled(): Boolean
 }
 
 class AndroidLocationSource(private val context: Context,
                             private val locationProvider: LocationProvider) : LocationSource {
+
+    override fun isLocationEnabled(): Boolean {
+        val locationMode: Int
+        try {
+            locationMode = Settings.Secure.getInt(context.contentResolver, Settings.Secure.LOCATION_MODE)
+        } catch (e: SettingNotFoundException) {
+            e.printStackTrace()
+            return false
+        }
+        return locationMode != Settings.Secure.LOCATION_MODE_OFF
+    }
 
     override fun observeCurrentLocation(): Maybe<LatLon> {
         return Maybe
@@ -29,4 +44,6 @@ class AndroidLocationSource(private val context: Context,
                     }
                 }
     }
+
+
 }

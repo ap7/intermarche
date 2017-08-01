@@ -8,19 +8,17 @@ import android.widget.LinearLayout
 import android.widget.LinearLayout.LayoutParams
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.data.store.StoreLight
 import com.intermarche.moninter.utils.findView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint
-import android.content.Intent
-import android.net.Uri
-import com.intermarche.moninter.data.store.Store
 
 
 class StoreLayoutManager(private val rootView: View) {
 
-    interface onCtaClickListener {
+    interface OnCtaClickListener {
         fun onCallClick(tel: String)
         fun onStoreChosen(store: StoreLight)
         fun onItineraryClick(address: Store.Address)
@@ -43,7 +41,7 @@ class StoreLayoutManager(private val rootView: View) {
         override fun toString() = label
     }
 
-    var onCtaClickClickListener: onCtaClickListener? = null
+    var onCtaClickListener: OnCtaClickListener? = null
         set(value) {
             field = value
         }
@@ -54,9 +52,10 @@ class StoreLayoutManager(private val rootView: View) {
         view.findView<ImageView>(R.id.store_access_mode_cell_icon).setImageResource(resourceId)
     }
 
-    fun bind(store: StoreLight) {
+    fun bind(store: StoreLight, isMyStore: Boolean) {
         store.let {
             val tel = it.tel
+            val address = it.address
             rootView.apply {
                 findView<TextView>(R.id.store_label).text = "Intermarché ${it.tradeNameLabel}"
                 findView<TextView>(R.id.store_address).text = it.address.toString()
@@ -67,14 +66,31 @@ class StoreLayoutManager(private val rootView: View) {
                         compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
 
                         setOnClickListener {
-                            onCtaClickClickListener?.onCallClick(tel)
+                            onCtaClickListener?.onCallClick(tel)
                         }
                     } else {
                         visibility = View.GONE
                     }
                 }
-                findView<Button>(R.id.store_cta_choose).compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
-                findView<Button>(R.id.store_cta_goto).compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
+                findView<Button>(R.id.store_cta_choose).apply {
+                    if (isMyStore) {
+                        compoundDrawables[1].tint(context.getColorCompat(R.color.light_grey))
+                        setTextColor(context.getColorCompat(R.color.light_grey))
+                        setText(R.string.store_locator_cell_chosen_label)
+                    } else {
+                        compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
+                        setTextColor(context.getColorCompat(R.color.accent))
+                        setOnClickListener {
+                            onCtaClickListener?.onStoreChosen(store)
+                        }
+                    }
+                }
+                findView<Button>(R.id.store_cta_goto).apply {
+                    compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
+                    setOnClickListener {
+                        onCtaClickListener?.onItineraryClick(address)
+                    }
+                }
 
                 findView<LinearLayout>(R.id.store_details_view).apply {
                     val dpValue = 8
@@ -130,7 +146,12 @@ class StoreLayoutManager(private val rootView: View) {
                                     findView<TextView>(R.id.store_opening_days_cell_hours)
                                             .apply {
                                                 val hours = (0..slots.size - 1).fold(arrayListOf<String>()) { sb, index ->
-                                                    sb.apply { slots[index].let { if (it.from.isNotEmpty() && it.to.isNotEmpty()) add("${it.from} - ${it.to}") } }
+                                                    sb.apply {
+                                                        slots[index].let {
+                                                            if (it.from.isNotEmpty()
+                                                                    && it.to.isNotEmpty()) add("${it.from} - ${it.to}")
+                                                        }
+                                                    }
                                                 }.joinToString(" / ")
                                                 text = hours
                                             }

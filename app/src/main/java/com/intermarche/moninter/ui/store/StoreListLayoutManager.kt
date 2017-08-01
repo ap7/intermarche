@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.store
 import android.support.design.widget.BottomSheetBehavior
 import android.support.design.widget.BottomSheetBehavior.BottomSheetCallback
 import android.support.design.widget.BottomSheetBehavior.PEEK_HEIGHT_AUTO
+import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.view.View
@@ -93,6 +94,9 @@ class StoreListLayoutManager(private val rootView: View) {
         storesRecyclerView.apply {
             layoutManager = LinearLayoutManager(rootView.context, LinearLayoutManager.VERTICAL, false)
             adapter = storeAdapter
+            addItemDecoration(DividerItemDecoration(rootView.context, DividerItemDecoration.VERTICAL).apply {
+                setDrawable(rootView.context.getDrawable(R.drawable.recyclerview_horizontal_divider))
+            })
         }
 
         storeHeaderBottom.setOnClickListener {

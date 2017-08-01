@@ -1,18 +1,22 @@
 package com.intermarche.moninter.ui.store
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.support.v7.widget.Toolbar
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.store.Store.Address
 import com.intermarche.moninter.data.store.StoreLight
 import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ui.store.StoreLayoutManager.onCtaClickListener
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
 
 
-class StoreDetailActivity : BaseActivity(R.layout.store_activity) {
+class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
 
     companion object {
         private const val EXTRA_STORE = "EXTRA_STORE"
@@ -52,6 +56,23 @@ class StoreDetailActivity : BaseActivity(R.layout.store_activity) {
             }
         }
         storeLayoutManager = StoreLayoutManager(findViewById(android.R.id.content))
+        storeLayoutManager.apply {
+        onCtaClickClickListener = object : onCtaClickListener {
+            override fun onCallClick(tel: String) {
+                val intent = Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", tel, null))
+                startActivity(intent)
+            }
+
+            override fun onStoreChosen(store: StoreLight) {
+                //TODO implement
+            }
+
+            override fun onItineraryClick(address: Address) {
+                //TODO implement
+            }
+
+        }
+        }
         storeLayoutManager.bind(store)
     }
 

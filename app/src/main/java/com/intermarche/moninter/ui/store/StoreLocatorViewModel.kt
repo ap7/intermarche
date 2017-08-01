@@ -60,7 +60,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                     it.map {
                         val distance = it.address.latLon.distance(latLon)
                         StoreCellLayout.Model(
-                                storeDetail = "${distance}m",
+                                storeDetail = "${distance}m • ${it.openTill}",
                                 storeLabel = "Intermarché ${it.tradeNameLabel}",
                                 distance = distance,
                                 store = it

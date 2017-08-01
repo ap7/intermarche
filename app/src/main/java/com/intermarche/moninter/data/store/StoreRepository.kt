@@ -4,12 +4,20 @@ import android.content.Context
 import com.google.gson.Gson
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.Store.Address
+import com.intermarche.moninter.data.store.Store.OpeningDay
+import com.intermarche.moninter.data.store.Store.Service
+import com.intermarche.moninter.data.store.Store.TimeSlot
 import com.intermarche.moninter.network.store.StoreApi
+import com.intermarche.moninter.ui.store.StoreLayoutManager.Services
 import io.reactivex.Single
 import java.io.InputStreamReader
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 import java.util.Random
 
-interface StoreRepository {
+interface
+StoreRepository {
     fun searchStores(query: Query): Single<List<StoreLight>>
     data class Query(val latLon: LatLon, val minResult: Int, val zone: LatLonBounds)
 }
@@ -60,10 +68,36 @@ class MockStoreRepository(context: Context) : StoreRepository {
                                                                         delivery = random.nextBoolean(),
                                                                         drive24 = random.nextBoolean(),
                                                                         pickup = !isDriveAvailable),
-                            openingHours = listOf(),
-                            services = listOf()
+                            openingDays = listOf(OpeningDay("Lundi", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "20:00"))),
+                                                 OpeningDay("Mardi", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "20:00"))),
+                                                 OpeningDay("Mercredi", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "20:00"))),
+                                                 OpeningDay("Jeudi", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "20:00"))),
+                                                 OpeningDay("Vendredi", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "20:00"))),
+                                                 OpeningDay("Samedi", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "20:00"))),
+                                                 OpeningDay("Dimanche", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "20:00")))),
+                            services = listOf(Service(Services.FUEL.value, Services.FUEL.label),
+                                              Service(Services.BAKERY.value, Services.BAKERY.label),
+                                              Service(Services.RESTAURANT.value, Services.RESTAURANT.label)),
+                            openTill = findOpenTill("20:00")
+
                     )
                 }
+    }
+
+    private fun findOpenTill(time: String): String {
+        val formatter = SimpleDateFormat("HH:mm", Locale.FRENCH)
+        val closingTime = Calendar.getInstance().apply { setTime(formatter.parse(time)) }
+        var now: Long = 0
+        val cal = Calendar.getInstance().apply {
+            now = timeInMillis
+            set(Calendar.HOUR_OF_DAY, closingTime.get(Calendar.HOUR_OF_DAY))
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        if (cal.timeInMillis > now)
+            return "Ouvert jusqu'à 11:00"
+        else return "Fermé"
     }
 
     data class StoreJson(val adr: String,

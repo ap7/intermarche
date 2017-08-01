@@ -15,7 +15,7 @@ data class Store @ParcelConstructor constructor(
         val address: Address,
         val services: List<Service>,
         val eCommerceServices: ECommerceServices,
-        val openingHours: List<OpeningHour>) {
+        val openingDays: List<OpeningDay>) {
 
 
     @Parcel(Parcel.Serialization.BEAN)
@@ -49,14 +49,18 @@ data class Store @ParcelConstructor constructor(
             if (drive24) arrayList.add(Pair(AccessMode.DRIVE24, "Prochain créneau: Lundi 03 Juillet, 9:00"))
             return arrayList.toTypedArray()
         }
+
         fun hasAtLeastAService() = drive or pickup or delivery or drive24
     }
 
 
     @Parcel(Parcel.Serialization.BEAN)
-    data class OpeningHour @ParcelConstructor constructor(val day: String,
-                                                          val from: String,
-                                                          val to: String)
+    data class OpeningDay @ParcelConstructor constructor(val day: String,
+                                                         val slots: List<TimeSlot>)
+
+    @Parcel(Parcel.Serialization.BEAN)
+    data class TimeSlot @ParcelConstructor constructor(val from: String,
+                                                       val to: String)
 }
 
 fun StoreJson.Address.toAddress(): Store.Address {
@@ -80,10 +84,14 @@ fun StoreJson.ECommerceServices.toECommerceServices(): Store.ECommerceServices {
                                    drive24 = drive24)
 }
 
-fun StoreJson.OpeningHour.toOpeningHour(): Store.OpeningHour {
-    return Store.OpeningHour(day = day,
-                             from = from,
-                             to = to)
+fun StoreJson.OpeningDay.toOpeningDay(): Store.OpeningDay {
+    return Store.OpeningDay(day = day,
+                            slots = slots.map { it.toTimeSlot() })
+}
+
+fun StoreJson.TimeSlot.toTimeSlot(): Store.TimeSlot {
+    return Store.TimeSlot(from = from,
+                          to = to)
 }
 
 fun StoreJson.toStore(): Store {
@@ -95,5 +103,5 @@ fun StoreJson.toStore(): Store {
                  address = address.toAddress(),
                  services = services.map { it.toService() },
                  eCommerceServices = eCommerceServices.toECommerceServices(),
-                 openingHours = openingHours.map { it.toOpeningHour() })
+                 openingDays = openingDays.map { it.toOpeningDay() })
 }

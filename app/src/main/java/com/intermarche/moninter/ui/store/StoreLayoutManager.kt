@@ -10,7 +10,6 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.data.store.StoreLight
-import com.intermarche.moninter.utils.findView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint
@@ -47,9 +46,9 @@ class StoreLayoutManager(private val rootView: View) {
         }
 
     private fun fillView(resourceId: Int, label: String, detail: String, view: View) {
-        view.findView<TextView>(R.id.store_access_mode_cell_title).text = label
-        view.findView<TextView>(R.id.store_access_mode_cell_detail).text = detail
-        view.findView<ImageView>(R.id.store_access_mode_cell_icon).setImageResource(resourceId)
+        view.findViewById<TextView>(R.id.store_access_mode_cell_title).text = label
+        view.findViewById<TextView>(R.id.store_access_mode_cell_detail).text = detail
+        view.findViewById<ImageView>(R.id.store_access_mode_cell_icon).setImageResource(resourceId)
     }
 
     fun bind(store: StoreLight, isMyStore: Boolean) {
@@ -57,10 +56,10 @@ class StoreLayoutManager(private val rootView: View) {
             val tel = it.tel
             val address = it.address
             rootView.apply {
-                findView<TextView>(R.id.store_label).text = "Intermarché ${it.tradeNameLabel}"
-                findView<TextView>(R.id.store_address).text = it.address.toString()
-                findView<TextView>(R.id.store_tel).text = tel
-                findView<Button>(R.id.store_cta_call).apply {
+                findViewById<TextView>(R.id.store_label).text = "Intermarché ${it.tradeNameLabel}"
+                findViewById<TextView>(R.id.store_address).text = it.address.toString()
+                findViewById<TextView>(R.id.store_tel).text = tel
+                findViewById<Button>(R.id.store_cta_call).apply {
                     if (tel.isNotEmpty()) {
                         visibility = View.VISIBLE
                         compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
@@ -72,7 +71,7 @@ class StoreLayoutManager(private val rootView: View) {
                         visibility = View.GONE
                     }
                 }
-                findView<Button>(R.id.store_cta_choose).apply {
+                findViewById<Button>(R.id.store_cta_choose).apply {
                     if (isMyStore) {
                         compoundDrawables[1].tint(context.getColorCompat(R.color.light_grey))
                         setTextColor(context.getColorCompat(R.color.light_grey))
@@ -85,14 +84,14 @@ class StoreLayoutManager(private val rootView: View) {
                         }
                     }
                 }
-                findView<Button>(R.id.store_cta_goto).apply {
+                findViewById<Button>(R.id.store_cta_goto).apply {
                     compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
                     setOnClickListener {
                         onCtaClickListener?.onItineraryClick(address)
                     }
                 }
 
-                findView<LinearLayout>(R.id.store_details_view).apply {
+                findViewById<LinearLayout>(R.id.store_details_view).apply {
                     val dpValue = 8
                     val d = context.resources.displayMetrics.density
                     val padding = (dpValue * d).toInt()
@@ -141,9 +140,9 @@ class StoreLayoutManager(private val rootView: View) {
                         openingDaysLayout.apply {
                             for ((day, slots) in it.openingDays) {
                                 View.inflate(rootView.context, R.layout.store_opening_days_cell, null).apply {
-                                    findView<TextView>(R.id.store_opening_days_cell_day)
+                                    findViewById<TextView>(R.id.store_opening_days_cell_day)
                                             .apply { text = day }
-                                    findView<TextView>(R.id.store_opening_days_cell_hours)
+                                    findViewById<TextView>(R.id.store_opening_days_cell_hours)
                                             .apply {
                                                 val hours = (0..slots.size - 1).fold(arrayListOf<String>()) { sb, index ->
                                                     sb.apply {
@@ -183,9 +182,9 @@ class StoreLayoutManager(private val rootView: View) {
 
                             for ((serviceCode, serviceName) in it.services) {
                                 View.inflate(rootView.context, R.layout.store_services_cell, null).apply {
-                                    findView<TextView>(R.id.store_services_cell_title)
+                                    findViewById<TextView>(R.id.store_services_cell_title)
                                             .apply { text = serviceName }
-                                    findView<ImageView>(R.id.store_services_cell_icon)
+                                    findViewById<ImageView>(R.id.store_services_cell_icon)
                                             .apply {
                                                 when (serviceCode) {
                                                     Services.FUEL.value -> setImageResource(R.drawable.ic_local_gas_station)

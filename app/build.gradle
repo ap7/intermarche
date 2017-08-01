@@ -15,8 +15,8 @@ kapt {
 }
 
 android {
-    compileSdkVersion 25
-    buildToolsVersion "25.0.3"
+    compileSdkVersion 26
+    buildToolsVersion "26.0.1"
 
     defaultConfig {
         applicationId "com.intermarche.moninter"
@@ -82,7 +82,7 @@ configurations.all rootProject.ext.get("forceVersions")
 
 dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
-
+    compile "com.android.support:support-core-utils:$appcompat_version"
     compile "com.android.support:appcompat-v7:$appcompat_version"
     compile "com.android.support:design:$appcompat_version"
     compile "com.android.support.constraint:constraint-layout:$constraint_layout_version"

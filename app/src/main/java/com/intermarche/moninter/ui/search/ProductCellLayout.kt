@@ -16,6 +16,8 @@ import org.parceler.Parcel
 import org.parceler.ParcelConstructor
 import org.parceler.ParcelPropertyConverter
 import kotlin.properties.Delegates
+import android.graphics.Typeface
+
 
 class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
 
@@ -52,7 +54,20 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
     }
 
+    fun init() {
+        val intermarcheBold = Typeface.createFromAsset(this.context.assets, "fonts/intermarche/intermarche_bold.otf")
+        val intermarcheRegular = Typeface.createFromAsset(this.context.assets, "fonts/intermarche/intermarche_regular.otf")
+        val openSansRegular = Typeface.createFromAsset(this.context.assets, "fonts/open_sans/opensans_regular.ttf")
+        priceTextView.typeface = intermarcheBold
+        volumePriceTextView.typeface = intermarcheRegular
+        descriptionTextView.typeface = openSansRegular
+        conditioningTextView.typeface = openSansRegular
+        volumeTextView.typeface = openSansRegular
+    }
+
+
     fun bind(model: Model) {
+        init()
         model.apply {
             tag = this
             descriptionTextView.text = description

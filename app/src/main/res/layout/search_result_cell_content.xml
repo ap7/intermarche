@@ -41,7 +41,8 @@
         android:layout_marginEnd="10dp"
         android:layout_marginStart="10dp"
         android:ellipsize="end"
-        android:maxLines="3"
+        android:maxLines="2"
+        android:textSize="13sp"
         android:textColor="@color/text_black"
         app:layout_constraintBottom_toTopOf="@+id/search_result_cell_conditioning"
         app:layout_constraintEnd_toStartOf="@+id/search_result_cell_description_guideline"
@@ -57,6 +58,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
         android:textColor="@color/intermarche_basket_grey"
+        android:textSize="13sp"
         app:layout_constraintBottom_toTopOf="@+id/search_result_cell_price"
         app:layout_constraintEnd_toEndOf="@+id/search_result_cell_description"
         app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
@@ -67,12 +69,11 @@
         android:id="@+id/search_result_cell_origin_price"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:textColor="@color/text_black"
         android:textSize="10sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@+id/search_result_cell_price"
         app:layout_constraintEnd_toEndOf="@+id/search_result_cell_price"
-        app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
-        android:textColor="@color/text_black"
         tools:text="5,45 €"
         />
 
@@ -81,12 +82,13 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="10dp"
+        android:layout_marginStart="10dp"
+        android:includeFontPadding="false"
         android:textColor="@android:color/black"
         android:textSize="18sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@+id/search_result_cell_volume_price"
         app:layout_constraintEnd_toStartOf="@id/search_result_cell_description_guideline"
-        app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
         tools:text="3,60 €"/>
 
     <TextView
@@ -94,12 +96,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="end"
+        android:includeFontPadding="false"
         android:maxLines="1"
         android:textColor="@android:color/black"
         android:textSize="11sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="@+id/search_result_cell_price"
-        app:layout_constraintTop_toBottomOf="@+id/search_result_cell_price"
         tools:text="36,00 €/Kg"/>
 
     <ImageButton
@@ -111,7 +113,6 @@
         android:foreground="?attr/selectableItemBackground"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_chainStyle="spread_inside"
         app:srcCompat="@drawable/ic_cart_add"/>
 
 
@@ -132,8 +133,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_chainStyle="spread_inside"
-        tools:text="10"
-        tools:visibility="visible"/>
+        tools:text="10"/>
 
 
     <ImageView

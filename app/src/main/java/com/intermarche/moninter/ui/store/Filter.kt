@@ -28,7 +28,7 @@ class StoreServiceFilter(private val algorithm: FilterAlgorithm<StoreCellLayout.
         DRIVE24(2, "D24"),
         DRIVE_PEDESTRIAN(4, "DP"),
         DELIVERY(8, "LAD"),
-        FUEL(16, "CARBURANT");
+        FUEL(16, "FUE");
 
         fun isAvailable(mask: Int): Boolean = value and mask == value
 

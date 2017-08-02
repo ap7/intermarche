@@ -3,6 +3,7 @@ package com.intermarche.moninter.data
 import com.google.common.truth.Expect
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.Product.MeasureUnit
+import com.intermarche.moninter.data.Product.MeasureUnitCalculated
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.Product.ProductType.PUP
 import com.intermarche.moninter.data.ShoppingCart.Item
@@ -26,7 +27,8 @@ class MemoryShoppingCartTest {
                                     maxQuantity = 99,
                                     stock = 500,
                                     quantityInterval = 1,
-                                    measureUnit = MeasureUnit(label = "€/Kilo", ratio = 1000, price = 57.15),
+                                    measureUnit = MeasureUnit("g","Gramme"),
+                                    measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 57.15),
                                     type = PU,
                                     imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
 
@@ -41,7 +43,8 @@ class MemoryShoppingCartTest {
                                      maxQuantity = 5000,
                                      minQuantity = 500,
                                      quantityInterval = 200,
-                                     measureUnit = MeasureUnit(label = "€/Kilo", ratio = 1000, price = 7.98),
+                                     measureUnit = MeasureUnit("g","Gramme"),
+                                     measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 7.98),
                                      volume = null)
 
     @Before

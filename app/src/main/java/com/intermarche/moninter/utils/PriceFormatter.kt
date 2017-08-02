@@ -6,13 +6,23 @@ import java.util.Locale
 
 object PriceFormatter {
     private var currentLocale: Locale = Locale.getDefault()
-    private var numberFormat: NumberFormat = NumberFormat.getCurrencyInstance(currentLocale)
+    private var currencyFormat: NumberFormat = NumberFormat.getCurrencyInstance(currentLocale)
+    private var numberFormat: NumberFormat = NumberFormat.getInstance(currentLocale)
 
     fun format(locale: Locale, currency: Currency, price: Double): String {
         return synchronized(this) {
-            if (locale != currentLocale) numberFormat = NumberFormat.getCurrencyInstance(locale)
-            numberFormat.run {
+            if (locale != currentLocale) currencyFormat = NumberFormat.getCurrencyInstance(locale)
+            currencyFormat.run {
                 setCurrency(currency)
+                format(price)
+            }
+        }
+    }
+
+    fun format(locale: Locale, price: Double): String {
+        return synchronized(this) {
+            if (locale != currentLocale) numberFormat = NumberFormat.getInstance(locale)
+            numberFormat.run {
                 format(price)
             }
         }

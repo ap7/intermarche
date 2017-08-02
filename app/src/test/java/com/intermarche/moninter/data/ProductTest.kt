@@ -2,9 +2,11 @@ package com.intermarche.moninter.data
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.Product.MeasureUnit
+import com.intermarche.moninter.data.Product.MeasureUnitCalculated
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.Product.ProductType.PUP
 import com.intermarche.moninter.network.product.ProductJson
+import com.intermarche.moninter.network.product.ProductJson.MeasureUnitJson
 import com.intermarche.moninter.network.product.ProductJson.PriceTypeJson
 import com.intermarche.moninter.network.product.ProductJson.ProductTypeJson
 import org.junit.Test
@@ -23,9 +25,10 @@ class ProductTest {
                               maxQuantity = 99,
                               stock = 500,
                               quantityInterval = 1,
-                              measureUnit = MeasureUnit(label = "€/Kilo",
-                                                        ratio = 1000,
-                                                        price = 57.15),
+                              measureUnit = MeasureUnit("g", "Gramme"),
+                              measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo",
+                                                                            ratio = 1000,
+                                                                            price = 57.15),
                               type = PU,
                               imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
         Truth.assertThat(product.computePrice(quantity = 3)).isEqualTo(22.29)
@@ -44,7 +47,8 @@ class ProductTest {
                               maxQuantity = 5000,
                               minQuantity = 500,
                               quantityInterval = 200,
-                              measureUnit = MeasureUnit(label = "€/Kilo", ratio = 1000, price = 7.98),
+                              measureUnit = MeasureUnit("g", "Gramme"),
+                              measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 7.98),
                               volume = null)
 
         Truth.assertThat(product.computePrice(quantity = 700)).isEqualTo(5.59)
@@ -63,7 +67,8 @@ class ProductTest {
                               maxQuantity = 5000,
                               minQuantity = 500,
                               quantityInterval = 200,
-                              measureUnit = MeasureUnit(label = "€/Kilo", ratio = 1000, price = 7.98),
+                              measureUnit = MeasureUnit("g", "Gramme"),
+                              measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 7.98),
                               volume = null)
 
         product.computePrice(600)
@@ -82,7 +87,8 @@ class ProductTest {
                               maxQuantity = 5000,
                               minQuantity = 500,
                               quantityInterval = 200,
-                              measureUnit = MeasureUnit(label = "€/Kilo", ratio = 1000, price = 7.98),
+                              measureUnit = MeasureUnit("g", "Gramme"),
+                              measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 7.98),
                               volume = null)
 
         Truth.assertThat(product.computePrice(quantity = 0)).isEqualTo(0.0)
@@ -102,6 +108,7 @@ class ProductTest {
                                stock = 500,
                                unitRatio = 1000,
                                type = ProductTypeJson("PU"),
+                               measureUnit = MeasureUnitJson("g", "Gramme"),
                                pvi = 1,
                                imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
 
@@ -117,9 +124,10 @@ class ProductTest {
                         maxQuantity = 99,
                         stock = 500,
                         quantityInterval = 1,
-                        measureUnit = MeasureUnit(label = "€/Kilo",
-                                                  ratio = 1000,
-                                                  price = 57.15),
+                        measureUnit = MeasureUnit("g", "Gramme"),
+                        measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo",
+                                                                      ratio = 1000,
+                                                                      price = 57.15),
                         type = PU,
                         imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
         )

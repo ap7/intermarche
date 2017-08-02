@@ -2,6 +2,7 @@ package com.intermarche.moninter.network
 
 import com.intermarche.moninter.network.product.ProductApi
 import com.intermarche.moninter.network.product.ProductJson
+import com.intermarche.moninter.network.product.ProductJson.MeasureUnitJson
 import com.intermarche.moninter.network.product.ProductJson.PriceTypeJson
 import com.intermarche.moninter.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.network.product.ProductsSearchResponse
@@ -57,6 +58,7 @@ class ProductApiTest {
                                             maxQuantity = 99,
                                             stock = 500,
                                             unitRatio = 1000,
+                                            measureUnit = MeasureUnitJson("g", "Gramme"),
                                             type = ProductTypeJson("PU"),
                                             pvi = 1,
                                             imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")

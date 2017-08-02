@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.search
 import android.graphics.Typeface
 import android.text.Spannable
 import android.text.SpannableStringBuilder
+import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
 import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.ProductRepository
@@ -14,11 +15,11 @@ import com.intermarche.moninter.network.NetworkInfoService
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.utils.PriceFormatter
 import com.jakewharton.rxrelay2.PublishRelay
-import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.functions.BiFunction
+import java.text.DecimalFormatSymbols
 import java.util.Currency
 import java.util.Locale
 
@@ -44,7 +45,7 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
                         Single.create<String> { emitter ->
                             userPreferences.getStore()?.let { emitter.onSuccess(it) } ?: emitter.onError(NullPointerException("Store not registered"))
                         }.toObservable(),
-                        BiFunction<String, String, Query> { text, pos -> Query(pos,text) }
+                        BiFunction<String, String, Query> { text, pos -> Query(pos, text) }
                 )
                 .switchMap { query ->
                     productRepository.searchProduct(query).toObservable()
@@ -60,11 +61,15 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
                             .map { product ->
                                 val item = shoppingCart.get(product.ean13)
                                 val quantity = item?.quantity ?: 0
-                                val description = SpannableStringBuilder(if (product.brand != null) "${product.brand} ${product.label}" else product.label).apply {
-                                    setSpan(StyleSpan(Typeface.BOLD), 0, product.brand?.length ?: product.label.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+                                val description = SpannableStringBuilder(if (product.brand != null) "${product.brand} - ${product.label}" else product.label).apply {
+                                    setSpan(StyleSpan(Typeface.BOLD), 0, if (product.brand != null) product.brand.length + 2 else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
                                 }
-                                val price = PriceFormatter.format(locale, currency, product.price)
-                                val unitMeasurePrice = "${PriceFormatter.format(locale, currency, product.measureUnit.price)}/${product.measureUnit.label}"
+                                val priceString = PriceFormatter.format(locale, currency, product.price)
+                                val floatIndex = priceString.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
+                                val price = SpannableStringBuilder(priceString).apply {
+                                    setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+                                }
+                                val unitMeasurePrice = "${PriceFormatter.format(locale, product.measureUnitCalculated.price)}${product.measureUnitCalculated.label}"
                                 ProductCellLayout.Model(product, quantity, description, price, unitMeasurePrice)
                             }
                             .toList().toObservable()

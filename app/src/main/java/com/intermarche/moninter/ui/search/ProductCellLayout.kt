@@ -9,12 +9,15 @@ import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.Product
+import com.intermarche.moninter.data.Product.ProductType.PUP
 import com.intermarche.moninter.utils.CharSequenceParcelConverter
 import com.intermarche.moninter.utils.bindView
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
 import org.parceler.ParcelPropertyConverter
 import kotlin.properties.Delegates
+import android.graphics.Typeface
+
 
 class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
 
@@ -24,41 +27,62 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private val volumePriceTextView by bindView<TextView>(R.id.search_result_cell_volume_price)
     private val imageView by bindView<ImageView>(R.id.search_result_cell_image)
     private val shoppingCartView by bindView<ImageButton>(R.id.search_result_cell_cart_button)
-    private val addToShoppingCartView by bindView<ImageButton>(R.id.search_result_cell_inc_button)
-    private val removeFromShoppingCartView by bindView<ImageButton>(R.id.search_result_cell_dec_button)
+    private val removeFromShoppingCartView by bindView<ImageView>(R.id.search_result_cell_up_down_button)
     private val quantityTextView by bindView<TextView>(R.id.search_result_cell_quantity)
+    private val volumeTextView by bindView<TextView>(R.id.search_result_cell_volume)
 
     private var listener: ShoppingCartClickListener? = null
 
     var quantity: Int by Delegates.observable(0) { _, old, new ->
-        quantityTextView.text = "$new"
+        (tag as Model).apply {
+            if (product.type == PUP)
+                quantityTextView.text = "$new${product.measureUnit.code}"
+            else
+                quantityTextView.text = "$new"
+        }
         when {
             new > old && old == 0 -> {
                 shoppingCartView.visibility = GONE
-                addToShoppingCartView.visibility = VISIBLE
                 removeFromShoppingCartView.visibility = VISIBLE
                 quantityTextView.visibility = VISIBLE
             }
             new == 0 && old > new -> {
                 shoppingCartView.visibility = VISIBLE
-                addToShoppingCartView.visibility = GONE
                 removeFromShoppingCartView.visibility = GONE
                 quantityTextView.visibility = GONE
             }
         }
     }
 
-    fun bind(model: Model) {
-        descriptionTextView.text = model.description
-        conditioningTextView.text = model.product.conditioning
-        priceTextView.text = model.price
-        volumePriceTextView.text = model.unitMeasurePrice
-        quantity = model.quantity
+    fun init() {
+        val intermarcheBold = Typeface.createFromAsset(this.context.assets, "fonts/intermarche/intermarche_bold.otf")
+        val intermarcheRegular = Typeface.createFromAsset(this.context.assets, "fonts/intermarche/intermarche_regular.otf")
+        val openSansRegular = Typeface.createFromAsset(this.context.assets, "fonts/open_sans/opensans_regular.ttf")
+        priceTextView.typeface = intermarcheBold
+        volumePriceTextView.typeface = intermarcheRegular
+        descriptionTextView.typeface = openSansRegular
+        conditioningTextView.typeface = openSansRegular
+        volumeTextView.typeface = openSansRegular
+    }
 
-        Glide.with(this).load(model.product.imageUrl).into(imageView)
+
+    fun bind(model: Model) {
+        init()
+        model.apply {
+            tag = this
+            descriptionTextView.text = description
+            conditioningTextView.text = product.conditioning
+            priceTextView.text = price
+            volumePriceTextView.text = unitMeasurePrice
+            if (product.volume != null) {
+                volumeTextView.text = "${product.volume}${product.measureUnit.code}"
+            } else
+                volumeTextView.visibility = GONE
+            this@ProductCellLayout.quantity = quantity
+            Glide.with(this@ProductCellLayout).load(product.imageUrl).into(imageView)
+        }
 
         shoppingCartView.setOnClickListener { listener?.onAddToShoppingCartClick(this, model) }
-        addToShoppingCartView.setOnClickListener { listener?.onAddToShoppingCartClick(this, model) }
         removeFromShoppingCartView.setOnClickListener { listener?.onRemoveFromShoppingCartClick(this, model) }
     }
 

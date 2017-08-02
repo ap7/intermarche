@@ -4,6 +4,7 @@ import com.intermarche.moninter.data.MemoryShoppingCart
 import com.intermarche.moninter.data.PreferencesStorage
 import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.Product.MeasureUnit
+import com.intermarche.moninter.data.Product.MeasureUnitCalculated
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.ShoppingCart
 import com.intermarche.moninter.data.UserPreferences
@@ -36,9 +37,10 @@ class HomeViewModelTest {
                                   maxQuantity = 99,
                                   stock = 500,
                                   quantityInterval = 1,
-                                  measureUnit = MeasureUnit(label = "€/Kilo",
-                                                            ratio = 1000,
-                                                            price = 57.15),
+                                  measureUnit = MeasureUnit("g", "Gramme"),
+                                  measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo",
+                                                                                ratio = 1000,
+                                                                                price = 57.15),
                                   type = PU,
                                   imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
 

@@ -61,11 +61,14 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         val intermarcheBold = Typeface.createFromAsset(this.context.assets, "fonts/intermarche/intermarche_bold.otf")
         val intermarcheRegular = Typeface.createFromAsset(this.context.assets, "fonts/intermarche/intermarche_regular.otf")
         val openSansRegular = Typeface.createFromAsset(this.context.assets, "fonts/open_sans/opensans_regular.ttf")
+        val openSansBold = Typeface.createFromAsset(this.context.assets, "fonts/open_sans/opensans_bold.ttf")
         priceTextView.typeface = intermarcheBold
         volumePriceTextView.typeface = intermarcheRegular
         descriptionTextView.typeface = openSansRegular
         conditioningTextView.typeface = openSansRegular
         volumeTextView.typeface = openSansRegular
+        quantityTextView.typeface = openSansBold
+        originPriceTextView.typeface = intermarcheBold
     }
 
 

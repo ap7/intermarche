@@ -34,6 +34,7 @@ import io.reactivex.disposables.CompositeDisposable
 import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE
 import android.support.v7.widget.DividerItemDecoration
+import com.intermarche.moninter.data.NetworkProductRepository.MockProductRepository
 
 
 class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListener {
@@ -58,7 +59,8 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
     private val viewModel by lazy(NONE) {
         ViewModelHolder.from(this) {
             SearchViewModel(AndroidNetworkInfoService(this),
-                            NetworkProductRepository(HttpApiFactory(BuildConfig.PRODUCT_API_BASE_URL).createHttpAPi()),
+//                            NetworkProductRepository(HttpApiFactory(BuildConfig.PRODUCT_API_BASE_URL).createHttpAPi()),
+                            MockProductRepository(this),
                             ConcurrentShoppingCart,
                             UserPreferences(AndroidSharedPreferencesStorage(this)),
                             Locale.getDefault())

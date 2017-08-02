@@ -119,7 +119,7 @@ class SearchViewModelTest {
                                                  conditioning = "La barquette de 4 tranches ",
                                                  price = 7.43,
                                                  measureUnit = MeasureUnit("g", "Gramme"),
-                                                 measureUnitCalculated = MeasureUnitCalculated("Kilo", 1000, 57.15),
+                                                 measureUnitCalculated = MeasureUnitCalculated("€/Kilo", 1000, 57.15),
                                                  minQuantity = 1,
                                                  maxQuantity = 99,
                                                  stock = 500,
@@ -135,9 +135,9 @@ class SearchViewModelTest {
 
         observer.assertValue { value ->
             value[0].run {
-                description.toString() == "labeyrie Saumon fumé BIO"
-                        && price == "7,43 €"
-                        && unitMeasurePrice == "57,15 €/Kilo"
+                description.toString() == "labeyrie - Saumon fumé BIO"
+                        && price.toString() == "7,43 €"
+                        && unitMeasurePrice == "57,15€/Kilo"
             }
         }
         observer.assertNotComplete()

@@ -75,9 +75,11 @@ class MockStoreRepository(context: Context) : StoreRepository {
                                                  OpeningDay("Vendredi", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "20:00"))),
                                                  OpeningDay("Samedi", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "20:00"))),
                                                  OpeningDay("Dimanche", listOf(TimeSlot("09:00", "13:00"), TimeSlot("14:00", "20:00")))),
-                            services = listOf(Service(Services.FUEL.value, Services.FUEL.label),
-                                              Service(Services.BAKERY.value, Services.BAKERY.label),
-                                              Service(Services.RESTAURANT.value, Services.RESTAURANT.label)),
+                            services = mutableListOf<Service>().apply {
+                                if (random.nextBoolean()) add(Service(Services.FUEL.value, Services.FUEL.label))
+                                if (random.nextBoolean()) add(Service(Services.BAKERY.value, Services.BAKERY.label))
+                                if (random.nextBoolean()) add(Service(Services.RESTAURANT.value, Services.RESTAURANT.label))
+                            },
                             openTill = findOpenTill("20:00")
 
                     )

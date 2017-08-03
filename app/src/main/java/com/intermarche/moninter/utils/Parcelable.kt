@@ -8,7 +8,7 @@ class CharSequenceParcelConverter : ParcelConverter<CharSequence> {
         return TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel)
     }
 
-    override fun toParcel(input: CharSequence, parcel: android.os.Parcel) {
+    override fun toParcel(input: CharSequence?, parcel: android.os.Parcel) {
         TextUtils.writeToParcel(input, parcel, 0)
     }
 

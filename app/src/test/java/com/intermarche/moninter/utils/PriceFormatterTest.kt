@@ -33,25 +33,25 @@ class PriceFormatterTest {
 
     @Test
     fun should_round_up_price_without_currency() {
-        val formattedPrice = PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 7.986)
-        Truth.assertThat(formattedPrice).isEqualTo("7,99 €")
+        val formattedPrice = PriceFormatter.format(Locale.FRANCE, 7.986)
+        Truth.assertThat(formattedPrice).isEqualTo("7,99")
     }
 
     @Test
     fun should_round_up_price_when_third_decimal_digit_is_5_without_currency() {
-        val formattedPrice = PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 7.985)
-        Truth.assertThat(formattedPrice).isEqualTo("7,99 €")
+        val formattedPrice = PriceFormatter.format(Locale.FRANCE, 7.985)
+        Truth.assertThat(formattedPrice).isEqualTo("7,99")
     }
 
     @Test
     fun should_round_down_price_without_currency() {
-        val formattedPrice = PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 7.984)
-        Truth.assertThat(formattedPrice).isEqualTo("7,98 €")
+        val formattedPrice = PriceFormatter.format(Locale.FRANCE, 7.984)
+        Truth.assertThat(formattedPrice).isEqualTo("7,98")
     }
 
     @Test
     fun should_force_to_2_decimal_digit_without_currency() {
-        val formattedPrice = PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 7.9)
-        Truth.assertThat(formattedPrice).isEqualTo("7,90 €")
+        val formattedPrice = PriceFormatter.format(Locale.FRANCE, 7.9)
+        Truth.assertThat(formattedPrice).isEqualTo("7,90")
     }
 }

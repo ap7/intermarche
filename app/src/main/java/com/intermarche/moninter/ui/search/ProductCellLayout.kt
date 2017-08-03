@@ -66,7 +66,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         volumePriceTextView.typeface = intermarcheRegular
         descriptionTextView.typeface = openSansRegular
         conditioningTextView.typeface = openSansRegular
-        volumeTextView.typeface = openSansRegular
+        volumeTextView.typeface = intermarcheRegular
         quantityTextView.typeface = openSansBold
         originPriceTextView.typeface = intermarcheBold
     }

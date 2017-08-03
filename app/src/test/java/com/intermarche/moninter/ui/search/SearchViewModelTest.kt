@@ -139,7 +139,7 @@ class SearchViewModelTest {
             value[0].run {
                 description.toString() == "labeyrie - Saumon fumé BIO"
                         && price.toString() == "7,43 €"
-                        && unitMeasurePrice == "57,15€/Kilo"
+                        && unitMeasurePrice == "57,15 €/Kilo"
             }
         }
         observer.assertNotComplete()

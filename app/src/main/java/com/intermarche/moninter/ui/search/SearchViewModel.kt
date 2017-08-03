@@ -95,6 +95,10 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
         return shoppingCart.remove(ean13)
     }
 
+    fun updateShoppingCart(product: Product, newQuantity: Int): ShoppingCart.Item {
+        return shoppingCart.update(product, newQuantity)
+    }
+
     fun observeShoppingCart(): Observable<Pair<String, Int>> {
         return shoppingCart.observe().map { (price, count, _) -> Pair(PriceFormatter.format(locale, currency, price), count) }
     }

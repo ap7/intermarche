@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.search
 
 import android.content.Context
 import android.graphics.Paint
+import android.graphics.Typeface
 import android.support.constraint.ConstraintLayout
 import android.util.AttributeSet
 import android.widget.ImageButton
@@ -18,7 +19,6 @@ import org.parceler.Parcel
 import org.parceler.ParcelConstructor
 import org.parceler.ParcelPropertyConverter
 import kotlin.properties.Delegates
-import android.graphics.Typeface
 
 
 class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
@@ -69,6 +69,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         volumeTextView.typeface = intermarcheRegular
         quantityTextView.typeface = openSansBold
         originPriceTextView.typeface = intermarcheBold
+        originPriceTextView.paintFlags = originPriceTextView.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
     }
 
 
@@ -85,7 +86,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             } else
                 volumeTextView.visibility = GONE
             if (priceOrigin != null) {
-                originPriceTextView.paintFlags = originPriceTextView.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
                 originPriceTextView.text = priceOrigin
                 priceTextView.setTextColor(context.getColorCompat(R.color.intermarche_basket_red))
             } else {
@@ -96,8 +96,9 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             Glide.with(this@ProductCellLayout).load(product.imageUrl).into(imageView)
         }
 
-        shoppingCartView.setOnClickListener { listener?.onAddToShoppingCartClick(this, model) }
+        shoppingCartView.setOnClickListener { listener?.onShoppingCartClick(this, model) }
         removeFromShoppingCartView.setOnClickListener { listener?.onRemoveFromShoppingCartClick(this, model) }
+        quantityTextView.setOnClickListener { listener?.onShoppingCartQuantityClick(this, model) }
     }
 
     fun setOnShoppingCartClickListener(l: ShoppingCartClickListener) {
@@ -105,20 +106,21 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     }
 
     interface ShoppingCartClickListener {
-        fun onAddToShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model)
+        fun onShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model)
+        fun onShoppingCartQuantityClick(view: ProductCellLayout, model: ProductCellLayout.Model)
         fun onRemoveFromShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model)
     }
 
 
     @Parcel(Parcel.Serialization.BEAN)
     data class Model @ParcelConstructor constructor(val product: Product,
-                                 val quantity: Int,
-                                 @ParcelPropertyConverter(CharSequenceParcelConverter::class)
-                                 val description: CharSequence,
-                                 @ParcelPropertyConverter(CharSequenceParcelConverter::class)
-                                 val price: CharSequence,
-                                 @ParcelPropertyConverter(CharSequenceParcelConverter::class)
-                                 val priceOrigin: CharSequence?,
-                                 @ParcelPropertyConverter(CharSequenceParcelConverter::class)
-                                 val unitMeasurePrice: CharSequence)
+                                                    val quantity: Int,
+                                                    @ParcelPropertyConverter(CharSequenceParcelConverter::class)
+                                                    val description: CharSequence,
+                                                    @ParcelPropertyConverter(CharSequenceParcelConverter::class)
+                                                    val price: CharSequence,
+                                                    @ParcelPropertyConverter(CharSequenceParcelConverter::class)
+                                                    val priceOrigin: CharSequence?,
+                                                    @ParcelPropertyConverter(CharSequenceParcelConverter::class)
+                                                    val unitMeasurePrice: CharSequence)
 }

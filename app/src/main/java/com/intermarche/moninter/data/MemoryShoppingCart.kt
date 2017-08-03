@@ -69,6 +69,27 @@ class MemoryShoppingCart : ShoppingCart {
         }.apply { subjectRelay.accept(Triple(totalPrice, countTotal, items.values)) }
     }
 
+    override fun update(product: Product, newQuantity: Int): Item {
+        val item = items[product.ean13]?.let {
+            totalPrice -= it.price
+//            val newQuantity = it.quantity + product.quantityInterval
+            val newPrice = product.computePrice(newQuantity)
+            it.copy(quantity = newQuantity, price = newPrice)
+        } ?: ShoppingCart.Item(product,
+                               product.minQuantity,
+                               product.price)
+
+        when (product.type) {
+            PU -> countTotal++
+            PUP -> if (!contains(product.ean13)) countTotal++
+        }
+        totalPrice += item.price
+        return item.apply {
+            items[product.ean13] = this
+            subjectRelay.accept(Triple(totalPrice, countTotal, items.values))
+        }
+    }
+
     override fun observe(): Observable<Triple<Double, Int, Collection<Item>>> {
         return subjectRelay.publish().autoConnect()
     }

@@ -12,6 +12,8 @@ interface ShoppingCart : Iterable<Item> {
 
     fun remove(ean13: String): Item?
 
+    fun update(product: Product, newQuantity: Int): Item
+
     fun get(ean13: String): Item?
 
     fun contains(ean13: String): Boolean

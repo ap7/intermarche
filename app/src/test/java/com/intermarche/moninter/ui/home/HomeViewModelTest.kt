@@ -32,6 +32,7 @@ class HomeViewModelTest {
                                   brand = "labeyrie",
                                   label = "Saumon fumé BIO",
                                   conditioning = "La barquette de 4 tranches ",
+                                  priceOrigin = null,
                                   price = 7.43,
                                   minQuantity = 1,
                                   maxQuantity = 99,

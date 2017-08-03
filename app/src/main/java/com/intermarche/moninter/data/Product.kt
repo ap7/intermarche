@@ -1,5 +1,8 @@
 package com.intermarche.moninter.data
 
+import com.intermarche.moninter.data.Product.CountdownDiscount
+import com.intermarche.moninter.data.Product.Info
+import com.intermarche.moninter.data.Product.Label
 import com.intermarche.moninter.data.Product.MeasureUnit
 import com.intermarche.moninter.data.Product.MeasureUnitCalculated
 import com.intermarche.moninter.data.Product.ProductType
@@ -17,6 +20,7 @@ data class Product @ParcelConstructor constructor(
         val conditioning: String,
         val volume: Int?,
         val price: Double,
+        val priceOrigin: Double? = null,
         val minQuantity: Int,
         val maxQuantity: Int,
         val quantityInterval: Int = 1,
@@ -24,7 +28,22 @@ data class Product @ParcelConstructor constructor(
         val type: ProductType,
         val measureUnit: MeasureUnit,
         val measureUnitCalculated: MeasureUnitCalculated,
+        val labels: List<Label>? = null,
+        val infos: List<Info>? = null,
+        val countdownDiscount: CountdownDiscount? = null,
         val imageUrl: String?) {
+
+    @Parcel(Parcel.Serialization.BEAN)
+    data class Label @ParcelConstructor constructor(val id: String,
+                                                    val label: String)
+
+    @Parcel(Parcel.Serialization.BEAN)
+    data class Info @ParcelConstructor constructor(val id: String,
+                                                   val picture: String)
+
+    @Parcel(Parcel.Serialization.BEAN)
+    data class CountdownDiscount @ParcelConstructor constructor(val countdown: Int,
+                                                                val type: String)
 
     fun computePrice(quantity: Int): Double {
         if (quantity == 0) return 0.0
@@ -71,6 +90,7 @@ fun ProductJson.toProduct(): Product {
                    conditioning = conditioning,
                    volume = weightVolume,
                    price = price,
+                   priceOrigin = priceOrigin,
                    minQuantity = minQuantity,
                    maxQuantity = maxQuantity,
                    quantityInterval = pvi,
@@ -78,6 +98,25 @@ fun ProductJson.toProduct(): Product {
                    type = ProductType.valueOf(type.code),
                    measureUnit = MeasureUnit(measureUnit.code, measureUnit.label),
                    measureUnitCalculated = MeasureUnitCalculated(priceType.label, unitRatio, roundedMeasureUnitPrice),
+                   labels = labels?.map { it.toLabel() },
+                   infos = infos?.map { it.toInfo() },
+                   countdownDiscount = countdownDiscount?.toCountdownDiscount(),
                    imageUrl = imageUrl
     )
+}
+
+fun ProductJson.Label.toLabel(): Label {
+    return Label(id = id,
+                 label = label)
+}
+
+fun ProductJson.Info.toInfo(): Info {
+    return Info(id = id,
+                picture = picture)
+
+}
+
+fun ProductJson.CountdownDiscount.toCountdownDiscount(): CountdownDiscount {
+    return CountdownDiscount(countdown = countdown,
+                             type = type)
 }

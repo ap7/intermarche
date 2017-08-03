@@ -20,6 +20,7 @@ class ProductTest {
                               brand = "labeyrie",
                               label = "Saumon fumé BIO",
                               conditioning = "La barquette de 4 tranches ",
+                              priceOrigin = null,
                               price = 7.43,
                               minQuantity = 1,
                               maxQuantity = 99,
@@ -37,6 +38,7 @@ class ProductTest {
     @Test
     fun should_compute_price_for_pup() {
         val product = Product(ean13 = "3571492480010",
+                              priceOrigin = null,
                               price = 3.99,
                               brand = null,
                               type = PUP,
@@ -57,6 +59,7 @@ class ProductTest {
     @Test(expected = IllegalArgumentException::class)
     fun should_throw_exception_when_wrong_arguments_for_pup() {
         val product = Product(ean13 = "3571492480010",
+                              priceOrigin = null,
                               price = 3.99,
                               brand = null,
                               type = PUP,
@@ -77,6 +80,7 @@ class ProductTest {
     @Test
     fun should_price_be_0_when_quantity_is_0() {
         val product = Product(ean13 = "3571492480010",
+                              priceOrigin = null,
                               price = 3.99,
                               brand = null,
                               type = PUP,
@@ -101,6 +105,7 @@ class ProductTest {
                                brand = "labeyrie",
                                label = "Saumon fumé BIO",
                                conditioning = "La barquette de 4 tranches ",
+                               priceOrigin = null,
                                price = 7.43,
                                priceType = PriceTypeJson("€/Kilo"),
                                minQuantity = 1,
@@ -119,6 +124,7 @@ class ProductTest {
                         brand = "labeyrie",
                         label = "Saumon fumé BIO",
                         conditioning = "La barquette de 4 tranches ",
+                        priceOrigin = null,
                         price = 7.43,
                         minQuantity = 1,
                         maxQuantity = 99,

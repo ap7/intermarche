@@ -25,7 +25,6 @@ import com.intermarche.moninter.ui.ViewModelHolder
 import com.intermarche.moninter.ui.search.ProductCellLayout.Model
 import com.intermarche.moninter.ui.search.SearchAdapter.OnItemClickListener
 import com.intermarche.moninter.ui.search.SearchQuantityPickerDialog.OnDialogInteractionListener
-import com.intermarche.moninter.ui.search.dummy.QuantityContent.Item
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
@@ -77,12 +76,12 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
 
     private val snackbars = arrayListOf<Snackbar>()
 
-    override fun onQuantityItemPicked(item: Item, position: Int) {
+    override fun onQuantityItemPicked(quantityItem: QuantityContent.Item, position: Int) {
 
         recyclerView.findViewHolderForAdapterPosition(position).itemView.apply {
             val model = this.tag as Model
-            val result = viewModel.updateShoppingCart(model.product, item.id)
-            updateProductCell(this as ProductCellLayout, position, model, result.quantity)
+            val cartItem = viewModel.updateShoppingCart(model.product, quantityItem.units)
+            updateProductCell(this as ProductCellLayout, position, model, cartItem.quantity)
         }
     }
 
@@ -94,11 +93,6 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
 
     override fun onShoppingCartQuantityClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model) {
         SearchQuantityPickerDialog.show(this, position, model.product)
-    }
-
-    override fun onRemoveFromShoppingCartClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model) {
-        val item = viewModel.removeFromShoppingCart(model.product.ean13)
-        updateProductCell(view, position, model, item?.quantity ?: 0)
     }
 
     private fun updateProductCell(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model, newQuantity: Int) {
@@ -174,7 +168,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
         }
 
         disposables += viewModel.observeShoppingCart().subscribe { (price, count) ->
-            shoppingCartView.text = "$price ($count)"
+            shoppingCartView.text = getString(R.string.shopping_cart_price_format, price, count)
         }
     }
 

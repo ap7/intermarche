@@ -10,20 +10,21 @@ import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.Product
-import com.intermarche.moninter.ui.search.QuantityRecyclerViewAdapter.OnQuantityPickListener
-import com.intermarche.moninter.ui.search.dummy.QuantityContent
-import com.intermarche.moninter.ui.search.dummy.QuantityContent.Item
+import com.intermarche.moninter.ui.search.QuantityContent.Item
+import com.intermarche.moninter.ui.search.QuantityRecyclerViewAdapter.OnQuantityPickerListener
 import com.intermarche.moninter.utils.inflate
 import org.parceler.Parcels
 import kotlin.LazyThreadSafetyMode.NONE
 
 
-class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickListener {
+class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
 
     interface OnDialogInteractionListener {
-        fun onQuantityItemPicked(item: Item, position: Int)
+        fun onQuantityItemPicked(quantityItem: Item, position: Int)
     }
 
     private lateinit var product: Product
@@ -32,6 +33,7 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickListener {
     private val adapter by lazy(NONE) { QuantityRecyclerViewAdapter(context).apply { setOnQuantityPickListener(this@SearchQuantityPickerDialog) } }
 
     private var listener: OnDialogInteractionListener? = null
+    private lateinit var recyclerView: RecyclerView
 
     companion object {
         private val TAG = SearchQuantityPickerDialog::class.java.canonicalName
@@ -88,34 +90,48 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickListener {
         dialog.window.setLayout(width, height)
     }
 
-    private lateinit var recyclerView: RecyclerView
 
     override fun onCreateView(inflater: LayoutInflater?, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         val view = activity.inflate(R.layout.search_quantiy_picker_dialog, container, false)
 
-        if (view is RecyclerView) {
-            val context = view.getContext()
-            recyclerView = view
-            val items = QuantityContent.getItems(product.minQuantity, product.maxQuantity,
-                                                 product.type, product.quantityInterval,
-                                                 product.measureUnitCalculated.ratio,
-                                                 product.measureUnit.code)
-
-            adapter.setData(items)
-            recyclerView.apply {
-                layoutManager = LinearLayoutManager(context)
-                adapter = this@SearchQuantityPickerDialog.adapter
-                addItemDecoration(DividerItemDecoration(rootView.context, DividerItemDecoration.VERTICAL).apply {
-                    setDrawable(rootView.context.getDrawable(R.drawable.recyclerview_horizontal_divider))
-                })
+        if (product.stock < 10) {
+            val msg = resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, product.stock, product.stock)
+            view.findViewById<TextView>(R.id.search_quantity_picker_msg)?.apply {
+                visibility = View.VISIBLE
+                text = msg
+//                typeface = openSansBold ?: typeface
+                //                title.apply {
+//                    typeface = openSansBold ?: typeface
             }
+        }
+        view.findViewById<ImageView>(R.id.search_quantity_picker_cancel)?.apply {
+            setOnClickListener {
+                this@SearchQuantityPickerDialog.dismiss()
+            }
+        }
+
+        view.findViewById<RecyclerView>(R.id.search_quantity_picker_recylcerview)?.apply {
+            val context = this.context
+            recyclerView = this
+            val items = QuantityContent.getItems(context, product)
+            this@SearchQuantityPickerDialog.adapter.setData(items)
+
+            layoutManager = LinearLayoutManager(context)
+            adapter = this@SearchQuantityPickerDialog.adapter
+            addItemDecoration(DividerItemDecoration(rootView.context, DividerItemDecoration.VERTICAL).apply {
+                setDrawable(rootView.context.getDrawable(R.drawable.recyclerview_horizontal_divider))
+            })
         }
         return view
     }
 
     override fun onQuantityItemPicked(item: Item) {
         listener?.onQuantityItemPicked(item, position)
+        dismiss()
+    }
+
+    override fun onCancelClicked() {
         dismiss()
     }
 
@@ -138,7 +154,7 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickListener {
         if (context is OnDialogInteractionListener) {
             listener = context
         } else {
-            throw RuntimeException(context!!.toString() + " must implement OnQuantityPickListener")
+            throw RuntimeException(context!!.toString() + " must implement OnQuantityPickerListener")
         }
     }
 

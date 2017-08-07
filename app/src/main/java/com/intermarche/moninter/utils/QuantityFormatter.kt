@@ -8,13 +8,23 @@ object QuantityFormatter {
     private var currentLocale: Locale = Locale.getDefault()
     private var numberFormat: NumberFormat = DecimalFormat.getInstance(currentLocale)
 
-    fun format(locale: Locale, quantity: Double): String {
-        return synchronized(this) {
-            if (locale != currentLocale) numberFormat = DecimalFormat.getInstance(locale)
-            numberFormat.run {
-                maximumFractionDigits = 1
-                format(quantity)
-            }
+    private fun format(locale: Locale, quantity: Double): String {
+        if (locale != currentLocale) numberFormat = DecimalFormat.getInstance(locale)
+        numberFormat.run {
+            maximumFractionDigits = 1
+            return format(quantity)
         }
+    }
+
+    fun formatQuantity(locale: Locale, quantity: Int, minQuantity: Int,
+                       ratio: Int, unit: String): String {
+
+        return synchronized(this) {
+            if (quantity > minQuantity)
+                "${QuantityFormatter.format(locale, quantity.toDouble() / ratio)}k$unit"
+            else
+                "${QuantityFormatter.format(locale, quantity.toDouble())}$unit"
+        }
+
     }
 }

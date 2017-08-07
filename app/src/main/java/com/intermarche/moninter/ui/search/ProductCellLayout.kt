@@ -11,13 +11,16 @@ import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.Product
+import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.Product.ProductType.PUP
 import com.intermarche.moninter.utils.CharSequenceParcelConverter
+import com.intermarche.moninter.utils.QuantityFormatter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
 import org.parceler.ParcelPropertyConverter
+import java.util.Locale
 import kotlin.properties.Delegates
 
 
@@ -30,7 +33,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private val volumePriceTextView by bindView<TextView>(R.id.search_result_cell_volume_price)
     private val imageView by bindView<ImageView>(R.id.search_result_cell_image)
     private val shoppingCartView by bindView<ImageButton>(R.id.search_result_cell_cart_button)
-    private val removeFromShoppingCartView by bindView<ImageView>(R.id.search_result_cell_up_down_button)
+    private val upDownShoppingCartView by bindView<ImageView>(R.id.search_result_cell_up_down_button)
     private val quantityTextView by bindView<TextView>(R.id.search_result_cell_quantity)
     private val volumeTextView by bindView<TextView>(R.id.search_result_cell_volume)
 
@@ -38,20 +41,26 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
     var quantity: Int by Delegates.observable(0) { _, old, new ->
         (tag as Model).apply {
-            if (product.type == PUP)
-                quantityTextView.text = "$new${product.measureUnit.code}"
-            else
-                quantityTextView.text = "$new"
+            when (product.type) {
+                PUP ->
+                    quantityTextView.text = QuantityFormatter.formatQuantity(Locale.getDefault(),
+                                                                             new,
+                                                                             product.minQuantity,
+                                                                             product.measureUnitCalculated.ratio,
+                                                                             product.measureUnit.code)
+
+                PU -> quantityTextView.text = "$new"
+            }
         }
         when {
             new > old && old == 0 -> {
                 shoppingCartView.visibility = GONE
-                removeFromShoppingCartView.visibility = VISIBLE
+                upDownShoppingCartView.visibility = VISIBLE
                 quantityTextView.visibility = VISIBLE
             }
             new == 0 && old > new -> {
                 shoppingCartView.visibility = VISIBLE
-                removeFromShoppingCartView.visibility = GONE
+                upDownShoppingCartView.visibility = GONE
                 quantityTextView.visibility = GONE
             }
         }
@@ -97,7 +106,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
 
         shoppingCartView.setOnClickListener { listener?.onShoppingCartClick(this, model) }
-        removeFromShoppingCartView.setOnClickListener { listener?.onRemoveFromShoppingCartClick(this, model) }
         quantityTextView.setOnClickListener { listener?.onShoppingCartQuantityClick(this, model) }
     }
 
@@ -108,7 +116,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     interface ShoppingCartClickListener {
         fun onShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model)
         fun onShoppingCartQuantityClick(view: ProductCellLayout, model: ProductCellLayout.Model)
-        fun onRemoveFromShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model)
     }
 
 

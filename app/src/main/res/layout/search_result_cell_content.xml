@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@android:color/white"
-    android:minHeight="123dp"
+    android:minHeight="@dimen/product_cell_min_height"
     android:paddingBottom="10dp"
     android:paddingTop="10dp">
 
@@ -144,7 +144,6 @@
         android:id="@+id/search_result_cell_up_down_button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="?selectableItemBackground"
         android:contentDescription="@null"
         android:padding="4dp"
         android:visibility="gone"

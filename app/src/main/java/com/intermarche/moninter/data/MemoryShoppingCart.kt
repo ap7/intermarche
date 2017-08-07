@@ -32,7 +32,7 @@ class MemoryShoppingCart : ShoppingCart {
 
     override fun add(product: Product): Item {
         val item = items[product.ean13]?.let {
-            totalPrice -= it.price
+            totalPrice -= Math.round(it.price * 100.0) / 100.0
             val newQuantity = it.quantity + product.quantityInterval
             val newPrice = product.computePrice(newQuantity)
             it.copy(quantity = newQuantity, price = newPrice)
@@ -54,7 +54,7 @@ class MemoryShoppingCart : ShoppingCart {
     override fun remove(ean13: String): Item? {
         val item = items[ean13]
         return item?.let {
-            totalPrice -= it.price
+            totalPrice -= Math.round(it.price * 100.0) / 100.0
             val newQuantity = if (it.quantity == it.product.minQuantity) 0 else it.quantity - it.product.quantityInterval
             if (newQuantity == 0) {
                 items.remove(ean13)
@@ -69,19 +69,26 @@ class MemoryShoppingCart : ShoppingCart {
         }.apply { subjectRelay.accept(Triple(totalPrice, countTotal, items.values)) }
     }
 
-    override fun update(product: Product, newQuantity: Int): Item {
+    override fun update(product: Product, units: Int): Item {
         val item = items[product.ean13]?.let {
-            totalPrice -= it.price
-//            val newQuantity = it.quantity + product.quantityInterval
+            totalPrice -= Math.round(it.price * 100.0) / 100.0
+            when (product.type) {
+                PU -> countTotal -= it.quantity
+                PUP -> countTotal--
+            }
+
+            val newQuantity = product.quantityInterval * units
             val newPrice = product.computePrice(newQuantity)
             it.copy(quantity = newQuantity, price = newPrice)
         } ?: ShoppingCart.Item(product,
                                product.minQuantity,
                                product.price)
+        if (units != 0) {
+            when (product.type) {
+                PU -> countTotal += units
+                PUP -> countTotal++
+            }
 
-        when (product.type) {
-            PU -> countTotal++
-            PUP -> if (!contains(product.ean13)) countTotal++
         }
         totalPrice += item.price
         return item.apply {

@@ -10,7 +10,7 @@ import java.util.Locale
 
 object QuantityContent {
 
-    class Item(val units: Int, val label: String, var msg: String? = null) {
+    class Item(val units: Int, val label: String) {
 
         override fun toString(): String {
             return label

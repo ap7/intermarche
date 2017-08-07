@@ -12,7 +12,7 @@ interface ShoppingCart : Iterable<Item> {
 
     fun remove(ean13: String): Item?
 
-    fun update(product: Product, units: Int): Item
+    fun update(product: Product, units: Int): Item?
 
     fun get(ean13: String): Item?
 
@@ -22,6 +22,7 @@ interface ShoppingCart : Iterable<Item> {
 
     data class Item(val product: Product,
                     val quantity: Int,
-                    val price: Double)
+                    val price: Double,
+                    val units: Int)
 }
 

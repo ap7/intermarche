@@ -81,7 +81,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
         recyclerView.findViewHolderForAdapterPosition(position).itemView.apply {
             val model = this.tag as Model
             val cartItem = viewModel.updateShoppingCart(model.product, quantityItem.units)
-            updateProductCell(this as ProductCellLayout, position, model, cartItem.quantity)
+            updateProductCell(this as ProductCellLayout, position, model, cartItem?.quantity ?: 0)
         }
     }
 
@@ -92,7 +92,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
     }
 
     override fun onShoppingCartQuantityClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model) {
-        SearchQuantityPickerDialog.show(this, position, model.product)
+        SearchQuantityPickerDialog.show(this, position, model.product, viewModel.getShoppingCartItem(model.product.ean13)?.units)
     }
 
     private fun updateProductCell(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model, newQuantity: Int) {

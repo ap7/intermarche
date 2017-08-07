@@ -14,6 +14,8 @@ import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.Product.ProductType.PUP
 import com.intermarche.moninter.utils.CharSequenceParcelConverter
+import com.intermarche.moninter.utils.FontProvider
+import com.intermarche.moninter.utils.FontProvider.FontType
 import com.intermarche.moninter.utils.QuantityFormatter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
@@ -67,17 +69,13 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     }
 
     fun init() {
-        val intermarcheBold = Typeface.createFromAsset(this.context.assets, "fonts/intermarche/intermarche_bold.otf")
-        val intermarcheRegular = Typeface.createFromAsset(this.context.assets, "fonts/intermarche/intermarche_regular.otf")
-        val openSansRegular = Typeface.createFromAsset(this.context.assets, "fonts/open_sans/opensans_regular.ttf")
-        val openSansBold = Typeface.createFromAsset(this.context.assets, "fonts/open_sans/opensans_bold.ttf")
-        priceTextView.typeface = intermarcheBold
-        volumePriceTextView.typeface = intermarcheRegular
-        descriptionTextView.typeface = openSansRegular
-        conditioningTextView.typeface = openSansRegular
-        volumeTextView.typeface = intermarcheRegular
-        quantityTextView.typeface = openSansBold
-        originPriceTextView.typeface = intermarcheBold
+        priceTextView.typeface = FontProvider.getFont(context, FontType.INTER, Typeface.BOLD)
+        volumePriceTextView.typeface = FontProvider.getFont(context, FontType.INTER, Typeface.NORMAL)
+        descriptionTextView.typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.NORMAL)
+        conditioningTextView.typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.NORMAL)
+        volumeTextView.typeface = FontProvider.getFont(context, FontType.INTER, Typeface.NORMAL)
+        quantityTextView.typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD)
+        originPriceTextView.typeface = FontProvider.getFont(context, FontType.INTER, Typeface.BOLD)
         originPriceTextView.paintFlags = originPriceTextView.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
     }
 

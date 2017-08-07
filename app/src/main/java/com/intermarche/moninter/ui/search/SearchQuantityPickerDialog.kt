@@ -3,6 +3,9 @@ package com.intermarche.moninter.ui.search
 import android.app.Activity
 import android.app.DialogFragment
 import android.content.Context
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
@@ -16,6 +19,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.ui.search.QuantityContent.Item
 import com.intermarche.moninter.ui.search.QuantityRecyclerViewAdapter.OnQuantityPickerListener
+import com.intermarche.moninter.utils.FontProvider
+import com.intermarche.moninter.utils.FontProvider.FontType
 import com.intermarche.moninter.utils.inflate
 import org.parceler.Parcels
 import kotlin.LazyThreadSafetyMode.NONE
@@ -29,8 +34,9 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
 
     private lateinit var product: Product
     private var position: Int = -1
+    private var itemSelected: Int = 0
 
-    private val adapter by lazy(NONE) { QuantityRecyclerViewAdapter(context).apply { setOnQuantityPickListener(this@SearchQuantityPickerDialog) } }
+    private val adapter by lazy(NONE) { QuantityRecyclerViewAdapter(context, itemSelected).apply { setOnQuantityPickListener(this@SearchQuantityPickerDialog) } }
 
     private var listener: OnDialogInteractionListener? = null
     private lateinit var recyclerView: RecyclerView
@@ -41,19 +47,21 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         private const val STATE_ADAPTER = "STATE_ADAPTER"
         private const val ARG_PRODUCT = "product"
         private const val ARG_PRODUCT_POSITION = "position"
+        private const val ARG_PRODUCT_QUANTITY_SELECTED = "quantity_selected"
 
-        fun newInstance(position: Int, product: Product): SearchQuantityPickerDialog {
+        fun newInstance(position: Int, product: Product, quantity: Int?): SearchQuantityPickerDialog {
             val fragment = SearchQuantityPickerDialog()
 
             fragment.arguments = Bundle().apply {
                 putParcelable(ARG_PRODUCT, Parcels.wrap(product))
                 putInt(ARG_PRODUCT_POSITION, position)
+                putInt(ARG_PRODUCT_QUANTITY_SELECTED, quantity ?: 0)
             }
             return fragment
         }
 
 
-        fun show(activity: Activity, position: Int, product: Product) {
+        fun show(activity: Activity, position: Int, product: Product, quantity: Int?) {
             //	    mStackLevel++;
 
             val ft = activity.fragmentManager.beginTransaction()
@@ -65,7 +73,7 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             ft.commit()
             val fm = activity.fragmentManager
 
-            val newFragment = SearchQuantityPickerDialog.newInstance(position, product)
+            val newFragment = SearchQuantityPickerDialog.newInstance(position, product, quantity)
             newFragment.show(fm, TAG)
         }
 
@@ -77,16 +85,16 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         if (arguments != null) {
             product = Parcels.unwrap(arguments.getParcelable(ARG_PRODUCT))
             position = arguments.getInt(ARG_PRODUCT_POSITION)
+            itemSelected = arguments.getInt(ARG_PRODUCT_QUANTITY_SELECTED)
+
         }
     }
 
     override fun onResume() {
         super.onResume()
         val metrics = resources.displayMetrics
-        val width = (metrics.widthPixels * 0.70f).toInt()
-        val height = (metrics.heightPixels * 0.75f).toInt()
-//        val width = resources.getDimensionPixelSize(R.dimen.search_product_quantity_dialog_width)
-//        val height = resources.getDimensionPixelSize(R.dimen.search_product_quantity_dialog_height)
+        val width = (metrics.widthPixels * 0.58f).toInt()
+        val height = (metrics.heightPixels * 0.70f).toInt()
         dialog.window.setLayout(width, height)
     }
 
@@ -94,15 +102,14 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     override fun onCreateView(inflater: LayoutInflater?, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         val view = activity.inflate(R.layout.search_quantiy_picker_dialog, container, false)
+        dialog.window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
 
         if (product.stock < 10) {
             val msg = resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, product.stock, product.stock)
             view.findViewById<TextView>(R.id.search_quantity_picker_msg)?.apply {
                 visibility = View.VISIBLE
                 text = msg
-//                typeface = openSansBold ?: typeface
-                //                title.apply {
-//                    typeface = openSansBold ?: typeface
+                typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD) ?: typeface
             }
         }
         view.findViewById<ImageView>(R.id.search_quantity_picker_cancel)?.apply {
@@ -117,11 +124,11 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             val items = QuantityContent.getItems(context, product)
             this@SearchQuantityPickerDialog.adapter.setData(items)
 
-            layoutManager = LinearLayoutManager(context)
+            layoutManager = SmoothScrollLinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
             adapter = this@SearchQuantityPickerDialog.adapter
-            addItemDecoration(DividerItemDecoration(rootView.context, DividerItemDecoration.VERTICAL).apply {
-                setDrawable(rootView.context.getDrawable(R.drawable.recyclerview_horizontal_divider))
-            })
+
+            addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
+            smoothScrollToPosition(itemSelected)
         }
         return view
     }

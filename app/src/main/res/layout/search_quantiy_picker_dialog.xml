@@ -14,7 +14,7 @@
         android:id="@+id/search_quantity_picker_recylcerview"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="@drawable/search_quantity_picker_bottom_shape"
         app:layoutManager="LinearLayoutManager"
         tools:listitem="@layout/search_quantity_picker_cell"/>
 </LinearLayout>

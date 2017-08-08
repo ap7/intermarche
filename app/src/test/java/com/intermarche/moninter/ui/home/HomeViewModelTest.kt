@@ -69,21 +69,4 @@ class HomeViewModelTest {
         }
     }
 
-
-    @Test
-    fun should_observe_shopping_cart_change_when_remove_product() {
-        val observer = TestObserver<Pair<String, Int>>()
-        viewModel.observeShoppingCart().subscribe(observer)
-        shoppingCart.add(product)
-        shoppingCart.remove(product.ean13)
-        observer.assertValueCount(3)
-        observer.assertValueAt(1) { (formattedPrice, count) ->
-            formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), product.price)
-                    && count == 1
-        }
-        observer.assertValueAt(2) { (formattedPrice, count) ->
-            formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), 0.0)
-                    && count == 0
-        }
-    }
 }

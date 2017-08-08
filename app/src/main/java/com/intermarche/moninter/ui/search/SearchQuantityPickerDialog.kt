@@ -3,9 +3,7 @@ package com.intermarche.moninter.ui.search
 import android.app.Activity
 import android.app.DialogFragment
 import android.content.Context
-import android.graphics.Color
 import android.graphics.Typeface
-import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
@@ -62,19 +60,16 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
 
 
         fun show(activity: Activity, position: Int, product: Product, quantity: Int?) {
-            //	    mStackLevel++;
 
             val ft = activity.fragmentManager.beginTransaction()
             val prev = activity.fragmentManager.findFragmentByTag(TAG)
             if (prev != null) {
                 ft.remove(prev)
             }
-            ft.addToBackStack(null)
             ft.commit()
-            val fm = activity.fragmentManager
 
             val newFragment = SearchQuantityPickerDialog.newInstance(position, product, quantity)
-            newFragment.show(fm, TAG)
+            newFragment.show(activity.fragmentManager, TAG)
         }
 
     }
@@ -93,8 +88,8 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     override fun onResume() {
         super.onResume()
         val metrics = resources.displayMetrics
-        val width = (metrics.widthPixels * 0.58f).toInt()
-        val height = (metrics.heightPixels * 0.70f).toInt()
+        val width = (metrics.widthPixels * 0.65f).toInt()
+        val height = (metrics.heightPixels * 0.69f).toInt()
         dialog.window.setLayout(width, height)
     }
 
@@ -102,8 +97,6 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     override fun onCreateView(inflater: LayoutInflater?, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         val view = activity.inflate(R.layout.search_quantiy_picker_dialog, container, false)
-        dialog.window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-
         if (product.stock < 10) {
             val msg = resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, product.stock, product.stock)
             view.findViewById<TextView>(R.id.search_quantity_picker_msg)?.apply {

@@ -91,9 +91,6 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
         return shoppingCart.add(product)
     }
 
-    fun removeFromShoppingCart(ean13: String): ShoppingCart.Item? {
-        return shoppingCart.remove(ean13)
-    }
     fun getShoppingCartItem(ean13: String): ShoppingCart.Item? {
         return shoppingCart.get(ean13)
     }

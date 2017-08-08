@@ -51,24 +51,6 @@ class MemoryShoppingCart : ShoppingCart {
         }
     }
 
-    override fun remove(ean13: String): Item? {
-        val item = items[ean13]
-        return item?.let {
-            totalPrice -= Math.round(it.price * 100.0) / 100.0
-            val newQuantity = if (it.quantity == it.product.minQuantity) 0 else it.quantity - it.product.quantityInterval
-            if (newQuantity == 0) {
-                items.remove(ean13)
-                countTotal--
-                null
-            } else {
-                val newPrice = it.product.computePrice(newQuantity)
-                totalPrice += newPrice
-                if (item.product.type == PU) countTotal--
-                it.copy(quantity = newQuantity, price = newPrice).apply { items[ean13] = this }
-            }
-        }.apply { subjectRelay.accept(Triple(totalPrice, countTotal, items.values)) }
-    }
-
     override fun update(product: Product, units: Int): Item? {
         val item = items[product.ean13]
         return item?.let {

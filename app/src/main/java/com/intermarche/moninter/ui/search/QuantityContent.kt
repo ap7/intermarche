@@ -6,11 +6,14 @@ import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.Product.ProductType.PUP
 import com.intermarche.moninter.utils.QuantityFormatter
+import org.parceler.Parcel
+import org.parceler.ParcelConstructor
 import java.util.Locale
 
 object QuantityContent {
 
-    class Item(val units: Int, val label: String) {
+    @Parcel(Parcel.Serialization.BEAN)
+    class Item @ParcelConstructor constructor(val units: Int, val label: String) {
 
         override fun toString(): String {
             return label

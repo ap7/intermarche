@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/search_quantity_picker_top_shape"
+    android:background="@color/background_grey"
     android:padding="10dp">
 
     <TextView
@@ -15,8 +15,8 @@
         android:text="@string/quantity_picker_title"
         android:textColor="@color/text_grey"
         android:textSize="13sp"
-        app:layout_constraintTop_toTopOf="parent"
-        android:textStyle="bold"/>
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"/>
 
     <TextView
         android:id="@+id/search_quantity_picker_msg"
@@ -32,14 +32,16 @@
 
     <ImageView
         android:id="@+id/search_quantity_picker_cancel"
-        android:layout_width="18dp"
-        android:layout_height="18dp"
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:adjustViewBounds="true"
+        android:background="?attr/actionBarItemBackground"
         android:clickable="true"
         android:contentDescription="@null"
         android:focusable="true"
-        android:foreground="?attr/selectableItemBackground"
-        android:src="@drawable/ic_close"
+        android:scaleType="center"
         app:layout_constraintBottom_toBottomOf="@+id/search_quantity_picker_title"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/search_quantity_picker_title"/>
+        app:layout_constraintTop_toTopOf="@+id/search_quantity_picker_title"
+        app:srcCompat="@drawable/ic_close"/>
 </android.support.constraint.ConstraintLayout>

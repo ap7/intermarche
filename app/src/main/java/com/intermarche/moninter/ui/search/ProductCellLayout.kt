@@ -138,7 +138,10 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             drawable.setStroke(1, context.getColorCompat(R.color.disabled_grey))
             shoppingCartView.setOnClickListener(null)
             quantityTextView.setOnClickListener(null)
-
+            unavailableProductTextView.text = if ((tag as Model).product.countdownDiscount != null)
+                context.getString(R.string.search_product_unavailable_flash)
+            else
+                context.getString(R.string.search_product_unavailable)
         }
     }
 

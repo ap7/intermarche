@@ -1,24 +1,28 @@
 package com.intermarche.moninter.ui.search
 
 import android.content.Context
+import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.support.constraint.ConstraintLayout
 import android.util.AttributeSet
+import android.view.View
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.Product
-import com.intermarche.moninter.data.Product.ProductType.PU
-import com.intermarche.moninter.data.Product.ProductType.PUP
+import com.intermarche.moninter.data.Product.ProductType
 import com.intermarche.moninter.utils.CharSequenceParcelConverter
 import com.intermarche.moninter.utils.FontProvider
 import com.intermarche.moninter.utils.FontProvider.FontType
 import com.intermarche.moninter.utils.QuantityFormatter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.setDisabled
+import com.intermarche.moninter.utils.setEnabled
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
 import org.parceler.ParcelPropertyConverter
@@ -38,20 +42,21 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private val upDownShoppingCartView by bindView<ImageView>(R.id.search_result_cell_up_down_button)
     private val quantityTextView by bindView<TextView>(R.id.search_result_cell_quantity)
     private val volumeTextView by bindView<TextView>(R.id.search_result_cell_volume)
+    private val unavailableProductTextView by bindView<TextView>(R.id.search_result_cell_unavailable_product)
 
     private var listener: ShoppingCartClickListener? = null
 
     var quantity: Int by Delegates.observable(0) { _, old, new ->
         (tag as Model).apply {
             when (product.type) {
-                PUP ->
+                ProductType.PUP ->
                     quantityTextView.text = QuantityFormatter.formatQuantity(Locale.getDefault(),
                                                                              new,
                                                                              product.minQuantity,
                                                                              product.measureUnitCalculated.ratio,
                                                                              product.measureUnit.code)
 
-                PU -> quantityTextView.text = "$new"
+                ProductType.PU -> quantityTextView.text = "$new"
             }
         }
         when {
@@ -101,10 +106,36 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             }
             this@ProductCellLayout.quantity = quantity
             Glide.with(this@ProductCellLayout).load(product.imageUrl).into(imageView)
+            setProductAvailable((product.stock > 0))
         }
 
-        shoppingCartView.setOnClickListener { listener?.onShoppingCartClick(this, model) }
-        quantityTextView.setOnClickListener { listener?.onShoppingCartQuantityClick(this, model) }
+    }
+
+    private fun setProductAvailable(isAvailable: Boolean) {
+        if (isAvailable) {
+            unavailableProductTextView.visibility = View.GONE
+            this@ProductCellLayout.isEnabled = true
+            descriptionTextView.setTextColor(context.getColorCompat(R.color.text_black))
+            conditioningTextView.setTextColor(context.getColorCompat(R.color.intermarche_basket_grey))
+            volumeTextView.setTextColor(Color.BLACK)
+            val drawable = volumeTextView.background as GradientDrawable
+            drawable.setStroke(1, Color.BLACK)
+            imageView.setEnabled()
+            shoppingCartView.setOnClickListener { listener?.onShoppingCartClick(this, tag as Model) }
+            quantityTextView.setOnClickListener { listener?.onShoppingCartQuantityClick(this, tag as Model) }
+        } else {
+            unavailableProductTextView.visibility = VISIBLE
+            this@ProductCellLayout.isEnabled = false
+            descriptionTextView.setTextColor(context.getColorCompat(R.color.disabled_grey))
+            conditioningTextView.setTextColor(context.getColorCompat(R.color.disabled_grey))
+            volumeTextView.setTextColor(context.getColorCompat(R.color.disabled_grey))
+            val drawable = volumeTextView.background as GradientDrawable
+            drawable.setStroke(1, context.getColorCompat(R.color.disabled_grey))
+            imageView.setDisabled()
+            shoppingCartView.setOnClickListener(null)
+            quantityTextView.setOnClickListener(null)
+
+        }
     }
 
     fun setOnShoppingCartClickListener(l: ShoppingCartClickListener) {

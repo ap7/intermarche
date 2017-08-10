@@ -42,7 +42,7 @@
         android:layout_height="wrap_content"
         android:ellipsize="end"
         android:fontFamily="sans-serif"
-        android:text="@string/store_access_mode_title"
+        android:text="@string/store_detail_access_mode_title"
         android:textColor="#1c1c1c"
         android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"

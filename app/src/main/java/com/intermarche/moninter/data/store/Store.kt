@@ -1,5 +1,11 @@
 package com.intermarche.moninter.data.store
 
+import com.intermarche.moninter.data.store.Store.Address
+import com.intermarche.moninter.data.store.Store.Contact
+import com.intermarche.moninter.data.store.Store.ECommerceServices
+import com.intermarche.moninter.data.store.Store.OpeningDay
+import com.intermarche.moninter.data.store.Store.Service
+import com.intermarche.moninter.data.store.Store.TimeSlot
 import com.intermarche.moninter.network.store.StoreJson
 import com.intermarche.moninter.ui.store.StoreLayoutManager.AccessMode
 import org.parceler.Parcel
@@ -12,17 +18,18 @@ data class Store @ParcelConstructor constructor(
         val tradeNameLabel: String,
         val modelId: String,
         val modelLabel: String,
+        val contact: Contact?,
         val address: Address,
-        val services: List<Service>,
-        val eCommerceServices: ECommerceServices,
-        val openingDays: List<OpeningDay>) {
+        val services: List<Service>?,
+        val eCommerceServices: ECommerceServices?,
+        val openingDays: MutableMap<String, List<TimeSlot>>?) {
 
 
     @Parcel(Parcel.Serialization.BEAN)
-    data class Address @ParcelConstructor constructor(val address: String,
+    data class Address @ParcelConstructor constructor(val address: String?,
                                                       val additionalAddress: String? = null,
                                                       val latLon: LatLon,
-                                                      val postCode: String,
+                                                      val postCode: String?,
                                                       val townLabel: String,
                                                       val region: String? = null) {
 
@@ -30,6 +37,11 @@ data class Store @ParcelConstructor constructor(
 
     }
 
+    @Parcel(Parcel.Serialization.BEAN)
+    data class Contact @ParcelConstructor constructor(val tel: String?,
+                                                      val mail: String?,
+                                                      val fax: String?,
+                                                      val mobile: String?)
 
     @Parcel(Parcel.Serialization.BEAN)
     data class Service @ParcelConstructor constructor(val serviceCode: String,
@@ -63,45 +75,56 @@ data class Store @ParcelConstructor constructor(
                                                        val to: String)
 }
 
-fun StoreJson.Address.toAddress(): Store.Address {
-    return Store.Address(address = address,
-                         additionalAddress = additionalAddress,
-                         latLon = LatLon(latitude, longitude),
-                         postCode = postCode,
-                         townLabel = townLabel,
-                         region = region)
+fun StoreJson.Address.toAddress() = Address(address = address,
+                                            additionalAddress = additionalAddress,
+                                            latLon = LatLon(latitude, longitude),
+                                            postCode = postCode,
+                                            townLabel = townLabel,
+                                            region = region)
+
+fun StoreJson.Service.toService() = Service(serviceCode = serviceCode,
+                                            serviceName = serviceName)
+
+fun StoreJson.ECommerceServices.toECommerceServices() = ECommerceServices(pickup = pickup,
+                                                                          drive = drive,
+                                                                          delivery = delivery,
+                                                                          drive24 = drive24)
+
+fun StoreJson.OpeningDay.toOpeningDay() = OpeningDay(day = day,
+                                                     slots = slots.map { it.toTimeSlot() })
+
+fun StoreJson.TimeSlot.toTimeSlot() = TimeSlot(from = from,
+                                               to = to)
+
+fun StoreJson.Contact.toContact() = Contact(tel = tel,
+                                            mail = mail,
+                                            fax = fax,
+                                            mobile = mobile)
+
+fun StoreJson.openingDaysToMap(): LinkedHashMap<String, MutableList<TimeSlot>>? {
+    if (openingDays == null || openingDays.isEmpty())
+        return null
+    val map: LinkedHashMap<String, MutableList<TimeSlot>> = linkedMapOf()
+    openingDays.forEach {
+        map.apply {
+            if (containsKey(it.day))
+                map[it.day]?.addAll(it.toOpeningDay().slots)
+            else
+                map.put(it.day, it.toOpeningDay().slots.toMutableList())
+        }
+
+    }
+
+    return map
 }
 
-fun StoreJson.Service.toService(): Store.Service {
-    return Store.Service(serviceCode = serviceCode,
-                         serviceName = serviceName)
-}
-
-fun StoreJson.ECommerceServices.toECommerceServices(): Store.ECommerceServices {
-    return Store.ECommerceServices(pickup = pickup,
-                                   drive = drive,
-                                   delivery = delivery,
-                                   drive24 = drive24)
-}
-
-fun StoreJson.OpeningDay.toOpeningDay(): Store.OpeningDay {
-    return Store.OpeningDay(day = day,
-                            slots = slots.map { it.toTimeSlot() })
-}
-
-fun StoreJson.TimeSlot.toTimeSlot(): Store.TimeSlot {
-    return Store.TimeSlot(from = from,
-                          to = to)
-}
-
-fun StoreJson.toStore(): Store {
-    return Store(pos = pos,
-                 tradeNameId = tradeNameId,
-                 tradeNameLabel = tradeNameLabel,
-                 modelId = modelId,
-                 modelLabel = modelLabel,
-                 address = address.toAddress(),
-                 services = services.map { it.toService() },
-                 eCommerceServices = eCommerceServices.toECommerceServices(),
-                 openingDays = openingDays.map { it.toOpeningDay() })
-}
+fun StoreJson.toStore() = Store(pos = pos,
+                                tradeNameId = tradeNameId,
+                                tradeNameLabel = tradeNameLabel,
+                                modelId = modelId,
+                                modelLabel = modelLabel,
+                                contact = contact?.toContact(),
+                                address = address.toAddress(),
+                                services = services?.map { it.toService() },
+                                eCommerceServices = eCommerceServices?.toECommerceServices(),
+                                openingDays = openingDays?.associateBy({ it.toOpeningDay().day }, { it.toOpeningDay().slots })?.toMutableMap())

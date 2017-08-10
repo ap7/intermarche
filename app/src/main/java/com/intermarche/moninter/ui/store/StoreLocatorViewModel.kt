@@ -15,6 +15,9 @@ import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.functions.BiFunction
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 class StoreLocatorViewModel(private val locationSource: LocationSource,
                             private val placeSearch: PlaceSearch,
@@ -59,9 +62,12 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                 .map {
                     it.map {
                         val distance = it.address.latLon.distance(latLon)
+
+                        val openTill = it.calculateOpenTill()
+                        it.openTill = openTill
                         StoreCellLayout.Model(
-                                storeDetail = "${distance}m • ${it.openTill}",
-                                storeLabel = "Intermarché ${it.tradeNameLabel}",
+                                storeDetail = if (openTill.isEmpty()) "${it.distance}m" else "${it.distance}m • $openTill",
+                                storeLabel = "${it.modelLabel} ${it.tradeNameLabel}",
                                 distance = distance,
                                 store = it
                         )

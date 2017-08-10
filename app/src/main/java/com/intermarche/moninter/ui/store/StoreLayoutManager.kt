@@ -6,6 +6,7 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.LinearLayout.LayoutParams
+import android.widget.LinearLayout.VISIBLE
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.Store
@@ -53,14 +54,14 @@ class StoreLayoutManager(private val rootView: View) {
 
     fun bind(store: StoreLight, isMyStore: Boolean) {
         store.let {
-            val tel = it.tel
+            val tel = it.contact?.tel
             val address = it.address
             rootView.apply {
-                findViewById<TextView>(R.id.store_label).text = "Intermarché ${it.tradeNameLabel}"
-                findViewById<TextView>(R.id.store_address).text = it.address.toString()
-                findViewById<TextView>(R.id.store_tel).text = tel
+                findViewById<TextView>(R.id.store_label).setText("${it.modelLabel} ${it.tradeNameLabel}")
+                findViewById<TextView>(R.id.store_address).setText(it.address.toString())
+                findViewById<TextView>(R.id.store_tel).setText(tel)
                 findViewById<Button>(R.id.store_cta_call).apply {
-                    if (tel.isNotEmpty()) {
+                    if (tel != null && tel.isNotEmpty()) {
                         visibility = View.VISIBLE
                         compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
 
@@ -96,7 +97,7 @@ class StoreLayoutManager(private val rootView: View) {
                     val d = context.resources.displayMetrics.density
                     val padding = (dpValue * d).toInt()
 
-                    if (it.eCommerceServices.hasAtLeastAService()) {
+                    if (it.eCommerceServices != null && it.eCommerceServices.hasAtLeastAService()) {
                         val accessModesLayout = LinearLayout(this.context).apply {
                             orientation = LinearLayout.VERTICAL
                             layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
@@ -122,7 +123,7 @@ class StoreLayoutManager(private val rootView: View) {
                         addView(accessModesLayout)
                     }
 
-                    if (it.openingDays.isNotEmpty()) {
+                    if (it.openingDays != null && it.openingDays.isNotEmpty()) {
                         val openingDaysLayout = LinearLayout(this.context)
                         openingDaysLayout.apply {
                             layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
@@ -144,7 +145,7 @@ class StoreLayoutManager(private val rootView: View) {
                                             .apply { text = day }
                                     findViewById<TextView>(R.id.store_opening_days_cell_hours)
                                             .apply {
-                                                val hours = (0..slots.size - 1).fold(arrayListOf<String>()) { sb, index ->
+                                                val hours = (0 until slots.size).fold(arrayListOf<String>()) { sb, index ->
                                                     sb.apply {
                                                         slots[index].let {
                                                             if (it.from.isNotEmpty()
@@ -163,7 +164,7 @@ class StoreLayoutManager(private val rootView: View) {
                         header.collapse(openingDaysLayout)
                     }
 
-                    if (it.services.isNotEmpty()) {
+                    if (it.services != null && it.services.isNotEmpty()) {
                         val servicesLayout = LinearLayout(this.context)
                         servicesLayout.apply {
                             layoutParams = LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT)
@@ -173,7 +174,7 @@ class StoreLayoutManager(private val rootView: View) {
                         val header = View.inflate(rootView.context, R.layout.store_expandable_list_header, null)
                         addView((header as StoreExpandableListHeaderLayout)
                                         .apply {
-                                            bind(R.drawable.ic_settings, resources.getString(R.string.store_services_title))
+                                            bind(R.drawable.ic_settings, resources.getString(R.string.store_detail_services_title))
                                             setOnClickListener {
                                                 onExpandableHeaderClick(servicesLayout)
                                             }
@@ -190,6 +191,7 @@ class StoreLayoutManager(private val rootView: View) {
                                                     Services.FUEL.value -> setImageResource(R.drawable.ic_local_gas_station)
                                                     Services.RESTAURANT.value -> setImageResource(R.drawable.ic_restaurant)
                                                     Services.BAKERY.value -> setImageResource(R.drawable.ic_donut_small)
+                                                    else -> visibility = View.GONE
                                                 }
                                             }
 

@@ -35,11 +35,15 @@ class StoreServiceFilter(private val algorithm: FilterAlgorithm<StoreCellLayout.
         companion object {
             fun from(store: StoreLight): Int {
                 var mask = 0
-                mask = mask or if (store.eCommerceServices.delivery) StoreService.DELIVERY.value else 0
-                mask = mask or if (store.eCommerceServices.drive) StoreService.DRIVE.value else 0
-                mask = mask or if (store.eCommerceServices.drive24) StoreService.DRIVE24.value else 0
-                mask = mask or if (store.eCommerceServices.pickup) StoreService.DRIVE_PEDESTRIAN.value else 0
-                mask = mask or if (store.services.find { it.serviceCode == StoreService.FUEL.code } != null) StoreService.FUEL.value else 0
+                store.eCommerceServices?.let {
+                    mask = mask or if (it.delivery) StoreService.DELIVERY.value else 0
+                    mask = mask or if (it.drive) StoreService.DRIVE.value else 0
+                    mask = mask or if (it.drive24) StoreService.DRIVE24.value else 0
+                    mask = mask or if (it.pickup) StoreService.DRIVE_PEDESTRIAN.value else 0
+                }
+                store.services?.let {
+                    mask = mask or if (it.find { it.serviceCode == StoreService.FUEL.code } != null) StoreService.FUEL.value else 0
+                }
                 return mask
 
             }

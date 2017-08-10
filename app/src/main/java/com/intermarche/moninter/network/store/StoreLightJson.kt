@@ -1,16 +1,15 @@
 package com.intermarche.moninter.network.store
 
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.network.store.StoreJson.Contact
 
 data class StoreLightJson(
-        @SerializedName("pos") val pos: String,
-        @SerializedName("tradeNameId") val tradeNameId: String,
+        @SerializedName("codePdv") val pos: String,
         @SerializedName("tradeNameLabel") val tradeNameLabel: String,
-        @SerializedName("modelId") val modelId: String,
         @SerializedName("modelLabel") val modelLabel: String,
-        @SerializedName("distance") val distance: Int,
+        @SerializedName("contact") val contact: Contact?,
+        @SerializedName("distance") val distance: Int?,
         @SerializedName("address") val address: StoreJson.Address,
-        @SerializedName("tel") val tel: String,
-        @SerializedName("services") val services: List<StoreJson.Service>,
-        @SerializedName("ECommerceServices") val eCommerceServices: StoreJson.ECommerceServices,
-        @SerializedName("openingDays") val openingHours: List<StoreJson.OpeningDay>)
+        @SerializedName("services") val services: List<StoreJson.Service>?,
+        @SerializedName("ECommerceServices") val eCommerceServices: StoreJson.ECommerceServices?,
+        @SerializedName("openingHours") val openingDays: List<StoreJson.OpeningDay>?)

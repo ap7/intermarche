@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/background_grey"
+    android:padding="10dp">
+
+    <TextView
+        android:id="@+id/search_quantity_picker_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/quantity_picker_title"
+        android:textColor="@color/text_grey"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <TextView
+        android:id="@+id/search_quantity_picker_msg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/intermarche_basket_red"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@+id/search_quantity_picker_title"
+        tools:text="Plus que 4 disponibles"
+        tools:visibility="visible"/>
+
+    <ImageView
+        android:id="@+id/search_quantity_picker_cancel"
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:adjustViewBounds="true"
+        android:background="?attr/actionBarItemBackground"
+        android:clickable="true"
+        android:contentDescription="@null"
+        android:focusable="true"
+        android:scaleType="center"
+        app:layout_constraintBottom_toBottomOf="@+id/search_quantity_picker_title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/search_quantity_picker_title"
+        app:srcCompat="@drawable/ic_close"/>
+</android.support.constraint.ConstraintLayout>

@@ -26,7 +26,7 @@
         </activity>
         <activity android:name=".ui.home.HomeActivity"/>
         <activity android:name=".ui.search.SearchActivity"/>
-        <activity android:name=".ui.store.StoreDetailActivity"></activity>
+        <activity android:name=".ui.store.StoreDetailActivity"/>
         <activity android:name=".ui.store.StoreLocatorActivity"/>
 
         <meta-data

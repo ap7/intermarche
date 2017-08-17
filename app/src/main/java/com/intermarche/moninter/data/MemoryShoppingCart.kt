@@ -35,10 +35,10 @@ class MemoryShoppingCart : ShoppingCart {
             totalPrice -= it.price
             val newQuantity = it.quantity + product.quantityInterval
             val newPrice = product.computePrice(newQuantity)
-            it.copy(quantity = newQuantity, price = newPrice)
+            it.copy(quantity = newQuantity, price = newPrice, units = it.units + 1)
         } ?: ShoppingCart.Item(product,
                                product.minQuantity,
-                               product.price)
+                               product.computePrice(product.minQuantity), 1)
 
         when (product.type) {
             PU -> countTotal++
@@ -64,9 +64,40 @@ class MemoryShoppingCart : ShoppingCart {
                 val newPrice = it.product.computePrice(newQuantity)
                 totalPrice += newPrice
                 if (item.product.type == PU) countTotal--
-                it.copy(quantity = newQuantity, price = newPrice).apply { items[ean13] = this }
+                it.copy(quantity = newQuantity, price = newPrice, units = it.units - 1).apply { items[ean13] = this }
             }
         }.apply { subjectRelay.accept(Triple(totalPrice, countTotal, items.values)) }
+    }
+
+    override fun update(ean13: String, units: Int): Item? {
+        val item = items[ean13]
+        return item?.let {
+        val product = item.product
+            totalPrice -= it.price
+            when (product.type) {
+                PU -> countTotal -= it.quantity
+                PUP -> countTotal--
+            }
+
+            if (units == 0) {
+                items.remove(ean13)
+                null
+            } else {
+                when (product.type) {
+                    PU -> countTotal += units
+                    PUP -> countTotal++
+                }
+                val newQuantity = product.quantityInterval * units
+                val newPrice = product.computePrice(newQuantity)
+                val newItem = it.copy(quantity = newQuantity, price = newPrice, units = units)
+                items[ean13] = newItem
+                totalPrice += newItem.price
+                newItem
+
+            }
+        }.apply {
+            subjectRelay.accept(Triple(totalPrice, countTotal, items.values))
+        }
     }
 
     override fun observe(): Observable<Triple<Double, Int, Collection<Item>>> {

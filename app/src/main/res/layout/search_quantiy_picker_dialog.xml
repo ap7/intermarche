@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:name="com.intermarche.moninter.ui.search.SearchQuantityDialogFragment"
+              xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:app="http://schemas.android.com/apk/res-auto"
+              xmlns:tools="http://schemas.android.com/tools"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:orientation="vertical"
+              tools:context="com.intermarche.moninter.ui.search.SearchQuantityPickerDialog">
+
+    <include layout="@layout/search_quantity_picker_header"/>
+
+    <android.support.v7.widget.RecyclerView
+        android:id="@+id/search_quantity_picker_recylcerview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layoutManager="LinearLayoutManager"
+        tools:listitem="@layout/search_quantity_picker_cell"/>
+</LinearLayout>

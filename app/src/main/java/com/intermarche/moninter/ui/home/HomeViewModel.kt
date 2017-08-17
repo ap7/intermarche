@@ -7,7 +7,6 @@ import android.text.style.StyleSpan
 import com.intermarche.moninter.data.ShoppingCart
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.utils.PriceFormatter
-import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Maybe
 import io.reactivex.Observable
 import java.util.Currency
@@ -27,20 +26,8 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
         return Maybe.create<CharSequence> { emitter ->
             userPreferences.getStore()?.let { storeId ->
                 emitter.onSuccess(SpannableStringBuilder(storeId)
-                        .apply { setSpan(StyleSpan(Typeface.BOLD_ITALIC), 0, storeId.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) })
+                                          .apply { setSpan(StyleSpan(Typeface.BOLD_ITALIC), 0, storeId.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) })
             } ?: emitter.onComplete()
         }
-    }
-
-    fun saveStore(value: String) {
-        userPreferences.saveStore(value)
-    }
-
-    fun removeStore() {
-        userPreferences.removeStore()
-    }
-
-    fun containsStore(): Boolean {
-        return userPreferences.containsStore()
     }
 }

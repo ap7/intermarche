@@ -21,14 +21,13 @@ class SearchAdapter(private val context: Context) : RecyclerView.Adapter<Product
         holder.view.apply {
             bind(getItem(position))
             setOnShoppingCartClickListener(object : ShoppingCartClickListener {
-                override fun onAddToShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model) {
-                    shoppingCartItemClickListener?.onAddToShoppingCartClick(view, position, model)
+                override fun onShoppingCartQuantityClick(view: ProductCellLayout, model: ProductCellLayout.Model) {
+                    shoppingCartItemClickListener?.onShoppingCartQuantityClick(view, position, model)
                 }
 
-                override fun onRemoveFromShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model) {
-                    shoppingCartItemClickListener?.onRemoveFromShoppingCartClick(view, position, model)
+                override fun onShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model) {
+                    shoppingCartItemClickListener?.onShoppingCartClick(view, position, model)
                 }
-
             })
         }
     }
@@ -61,8 +60,8 @@ class SearchAdapter(private val context: Context) : RecyclerView.Adapter<Product
     }
 
     interface OnItemClickListener {
-        fun onAddToShoppingCartClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model)
-        fun onRemoveFromShoppingCartClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model)
+        fun onShoppingCartClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model)
+        fun onShoppingCartQuantityClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model)
     }
 
     class ProductCellViewHolder(val view: ProductCellLayout) : ViewHolder(view)

@@ -29,6 +29,10 @@ object ConcurrentShoppingCart : ShoppingCart {
         return lock.write { shoppingCart.remove(ean13) }
     }
 
+    override fun update(ean13: String, units: Int): Item? {
+        return lock.write { shoppingCart.update(ean13, units) }
+    }
+
     override fun get(ean13: String): Item? {
         return lock.read { shoppingCart.get(ean13) }
     }

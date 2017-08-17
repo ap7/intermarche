@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.search
 
 import android.content.Context
 import android.graphics.Paint
+import android.graphics.Typeface
 import android.support.constraint.ConstraintLayout
 import android.util.AttributeSet
 import android.widget.ImageButton
@@ -10,15 +11,19 @@ import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.Product
+import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.Product.ProductType.PUP
 import com.intermarche.moninter.utils.CharSequenceParcelConverter
+import com.intermarche.moninter.utils.FontProvider
+import com.intermarche.moninter.utils.FontProvider.FontType
+import com.intermarche.moninter.utils.QuantityFormatter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
 import org.parceler.ParcelPropertyConverter
+import java.util.Locale
 import kotlin.properties.Delegates
-import android.graphics.Typeface
 
 
 class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
@@ -30,7 +35,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private val volumePriceTextView by bindView<TextView>(R.id.search_result_cell_volume_price)
     private val imageView by bindView<ImageView>(R.id.search_result_cell_image)
     private val shoppingCartView by bindView<ImageButton>(R.id.search_result_cell_cart_button)
-    private val removeFromShoppingCartView by bindView<ImageView>(R.id.search_result_cell_up_down_button)
+    private val upDownShoppingCartView by bindView<ImageView>(R.id.search_result_cell_up_down_button)
     private val quantityTextView by bindView<TextView>(R.id.search_result_cell_quantity)
     private val volumeTextView by bindView<TextView>(R.id.search_result_cell_volume)
 
@@ -38,37 +43,40 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
     var quantity: Int by Delegates.observable(0) { _, old, new ->
         (tag as Model).apply {
-            if (product.type == PUP)
-                quantityTextView.text = "$new${product.measureUnit.code}"
-            else
-                quantityTextView.text = "$new"
+            when (product.type) {
+                PUP ->
+                    quantityTextView.text = QuantityFormatter.formatQuantity(Locale.getDefault(),
+                                                                             new,
+                                                                             product.minQuantity,
+                                                                             product.measureUnitCalculated.ratio,
+                                                                             product.measureUnit.code)
+
+                PU -> quantityTextView.text = "$new"
+            }
         }
         when {
             new > old && old == 0 -> {
                 shoppingCartView.visibility = GONE
-                removeFromShoppingCartView.visibility = VISIBLE
+                upDownShoppingCartView.visibility = VISIBLE
                 quantityTextView.visibility = VISIBLE
             }
             new == 0 && old > new -> {
                 shoppingCartView.visibility = VISIBLE
-                removeFromShoppingCartView.visibility = GONE
+                upDownShoppingCartView.visibility = GONE
                 quantityTextView.visibility = GONE
             }
         }
     }
 
     fun init() {
-        val intermarcheBold = Typeface.createFromAsset(this.context.assets, "fonts/intermarche/intermarche_bold.otf")
-        val intermarcheRegular = Typeface.createFromAsset(this.context.assets, "fonts/intermarche/intermarche_regular.otf")
-        val openSansRegular = Typeface.createFromAsset(this.context.assets, "fonts/open_sans/opensans_regular.ttf")
-        val openSansBold = Typeface.createFromAsset(this.context.assets, "fonts/open_sans/opensans_bold.ttf")
-        priceTextView.typeface = intermarcheBold
-        volumePriceTextView.typeface = intermarcheRegular
-        descriptionTextView.typeface = openSansRegular
-        conditioningTextView.typeface = openSansRegular
-        volumeTextView.typeface = intermarcheRegular
-        quantityTextView.typeface = openSansBold
-        originPriceTextView.typeface = intermarcheBold
+        priceTextView.typeface = FontProvider.getFont(context, FontType.INTER, Typeface.BOLD)
+        volumePriceTextView.typeface = FontProvider.getFont(context, FontType.INTER, Typeface.NORMAL)
+        descriptionTextView.typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.NORMAL)
+        conditioningTextView.typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.NORMAL)
+        volumeTextView.typeface = FontProvider.getFont(context, FontType.INTER, Typeface.NORMAL)
+        quantityTextView.typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD)
+        originPriceTextView.typeface = FontProvider.getFont(context, FontType.INTER, Typeface.BOLD)
+        originPriceTextView.paintFlags = originPriceTextView.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
     }
 
 
@@ -85,7 +93,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             } else
                 volumeTextView.visibility = GONE
             if (priceOrigin != null) {
-                originPriceTextView.paintFlags = originPriceTextView.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
                 originPriceTextView.text = priceOrigin
                 priceTextView.setTextColor(context.getColorCompat(R.color.intermarche_basket_red))
             } else {
@@ -96,8 +103,8 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             Glide.with(this@ProductCellLayout).load(product.imageUrl).into(imageView)
         }
 
-        shoppingCartView.setOnClickListener { listener?.onAddToShoppingCartClick(this, model) }
-        removeFromShoppingCartView.setOnClickListener { listener?.onRemoveFromShoppingCartClick(this, model) }
+        shoppingCartView.setOnClickListener { listener?.onShoppingCartClick(this, model) }
+        quantityTextView.setOnClickListener { listener?.onShoppingCartQuantityClick(this, model) }
     }
 
     fun setOnShoppingCartClickListener(l: ShoppingCartClickListener) {
@@ -105,20 +112,20 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     }
 
     interface ShoppingCartClickListener {
-        fun onAddToShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model)
-        fun onRemoveFromShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model)
+        fun onShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model)
+        fun onShoppingCartQuantityClick(view: ProductCellLayout, model: ProductCellLayout.Model)
     }
 
 
     @Parcel(Parcel.Serialization.BEAN)
     data class Model @ParcelConstructor constructor(val product: Product,
-                                 val quantity: Int,
-                                 @ParcelPropertyConverter(CharSequenceParcelConverter::class)
-                                 val description: CharSequence,
-                                 @ParcelPropertyConverter(CharSequenceParcelConverter::class)
-                                 val price: CharSequence,
-                                 @ParcelPropertyConverter(CharSequenceParcelConverter::class)
-                                 val priceOrigin: CharSequence?,
-                                 @ParcelPropertyConverter(CharSequenceParcelConverter::class)
-                                 val unitMeasurePrice: CharSequence)
+                                                    val quantity: Int,
+                                                    @ParcelPropertyConverter(CharSequenceParcelConverter::class)
+                                                    val description: CharSequence,
+                                                    @ParcelPropertyConverter(CharSequenceParcelConverter::class)
+                                                    val price: CharSequence,
+                                                    @ParcelPropertyConverter(CharSequenceParcelConverter::class)
+                                                    val priceOrigin: CharSequence?,
+                                                    @ParcelPropertyConverter(CharSequenceParcelConverter::class)
+                                                    val unitMeasurePrice: CharSequence)
 }

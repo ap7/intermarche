@@ -4,26 +4,27 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.SearchView
 import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.support.v7.widget.Toolbar
 import android.widget.TextView
 import com.intermarche.moninter.BaseActivity
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.ConcurrentShoppingCart
-import com.intermarche.moninter.data.NetworkProductRepository
+import com.intermarche.moninter.data.NetworkProductRepository.MockProductRepository
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.network.AndroidNetworkInfoService
 import com.intermarche.moninter.network.BusinessException
-import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.network.NetworkUnavailableException
 import com.intermarche.moninter.network.ServiceUnavailableException
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.ViewModelHolder
+import com.intermarche.moninter.ui.search.ProductCellLayout.Model
 import com.intermarche.moninter.ui.search.SearchAdapter.OnItemClickListener
+import com.intermarche.moninter.ui.search.SearchQuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
@@ -33,11 +34,9 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE
-import android.support.v7.widget.DividerItemDecoration
-import com.intermarche.moninter.data.NetworkProductRepository.MockProductRepository
 
 
-class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListener {
+class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListener, OnDialogInteractionListener {
 
     companion object {
         private const val EXTRA_DISABLE_ANIMATION = "EXTRA_DISABLE_ANIMATION"
@@ -59,7 +58,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
     private val viewModel by lazy(NONE) {
         ViewModelHolder.from(this) {
             SearchViewModel(AndroidNetworkInfoService(this),
-//                            NetworkProductRepository(HttpApiFactory(BuildConfig.PRODUCT_API_BASE_URL).createHttpAPi()),
+                    //                            NetworkProductRepository(HttpApiFactory(BuildConfig.PRODUCT_API_BASE_URL).createHttpAPi()),
                             MockProductRepository(this),
                             ConcurrentShoppingCart,
                             UserPreferences(AndroidSharedPreferencesStorage(this)),
@@ -77,14 +76,23 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
 
     private val snackbars = arrayListOf<Snackbar>()
 
-    override fun onAddToShoppingCartClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model) {
+    override fun onQuantityItemPicked(quantityItem: QuantityContent.Item, position: Int) {
+
+        recyclerView.findViewHolderForAdapterPosition(position).itemView.apply {
+            val model = this.tag as Model
+            val cartItem = viewModel.updateShoppingCart(model.product.ean13, quantityItem.units)
+            updateProductCell(this as ProductCellLayout, position, model, cartItem?.quantity ?: 0)
+        }
+    }
+
+
+    override fun onShoppingCartClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model) {
         val item = viewModel.addToShoppingCart(model.product)
         updateProductCell(view, position, model, item.quantity)
     }
 
-    override fun onRemoveFromShoppingCartClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model) {
-        val item = viewModel.removeFromShoppingCart(model.product.ean13)
-        updateProductCell(view, position, model, item?.quantity ?: 0)
+    override fun onShoppingCartQuantityClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model) {
+        SearchQuantityPickerDialog.show(this, position, model.product, viewModel.getShoppingCartItem(model.product.ean13)?.units)
     }
 
     private fun updateProductCell(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model, newQuantity: Int) {
@@ -160,7 +168,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
         }
 
         disposables += viewModel.observeShoppingCart().subscribe { (price, count) ->
-            shoppingCartView.text = "$price ($count)"
+            shoppingCartView.text = getString(R.string.shopping_cart_price_format, price, count)
         }
     }
 

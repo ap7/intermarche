@@ -62,7 +62,8 @@ class MemoryShoppingCartTest {
         expect.that(shoppingCart).containsExactly(item)
         expect.that(item).isEqualTo(ShoppingCart.Item(quantity = 1,
                                                       product = puProduct,
-                                                      price = puProduct.price))
+                                                      price = puProduct.price,
+                                                      units = 1))
     }
 
     @Test
@@ -73,7 +74,8 @@ class MemoryShoppingCartTest {
         expect.that(shoppingCart).containsNoDuplicates()
         expect.that(item).isEqualTo(ShoppingCart.Item(quantity = 2,
                                                       product = puProduct,
-                                                      price = 2 * puProduct.price))
+                                                      price = 2 * puProduct.price,
+                                                      units = 2))
     }
 
     @Test
@@ -85,7 +87,8 @@ class MemoryShoppingCartTest {
         expect.that(shoppingCart).isNotEmpty()
         expect.that(item).isEqualTo(ShoppingCart.Item(quantity = 2,
                                                       product = puProduct,
-                                                      price = 2 * puProduct.price))
+                                                      price = 2 * puProduct.price,
+                                                      units = 2))
     }
 
     @Test

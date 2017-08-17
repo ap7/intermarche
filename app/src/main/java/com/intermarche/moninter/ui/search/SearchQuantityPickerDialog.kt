@@ -34,7 +34,7 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     private var position: Int = -1
     private var itemSelected: Int = 0
 
-    private val adapter by lazy(NONE) { QuantityRecyclerViewAdapter(context, itemSelected).apply { setOnQuantityPickListener(this@SearchQuantityPickerDialog) } }
+    private val adapter by lazy(NONE) { QuantityRecyclerViewAdapter(activity, itemSelected).apply { setOnQuantityPickListener(this@SearchQuantityPickerDialog) } }
 
     private var listener: OnDialogInteractionListener? = null
     private lateinit var recyclerView: RecyclerView
@@ -47,7 +47,7 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         private const val ARG_PRODUCT_POSITION = "position"
         private const val ARG_PRODUCT_QUANTITY_SELECTED = "quantity_selected"
 
-        fun newInstance(position: Int, product: Product, quantity: Int?): SearchQuantityPickerDialog {
+        private fun newInstance(position: Int, product: Product, quantity: Int?): SearchQuantityPickerDialog {
             val fragment = SearchQuantityPickerDialog()
 
             fragment.arguments = Bundle().apply {
@@ -114,7 +114,8 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         view.findViewById<RecyclerView>(R.id.search_quantity_picker_recylcerview)?.apply {
             val context = this.context
             recyclerView = this
-            val items = QuantityContent.getItems(context, product)
+            val footerQuantityString = resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, product.stock, product.stock)
+            val items = QuantityContent.getItems(product, footerQuantityString)
             this@SearchQuantityPickerDialog.adapter.setData(items)
 
             layoutManager = SmoothScrollLinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)

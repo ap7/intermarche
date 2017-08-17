@@ -1,7 +1,5 @@
 package com.intermarche.moninter.ui.search
 
-import android.content.Context
-import com.intermarche.moninter.R
 import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.Product.ProductType.PUP
@@ -20,12 +18,11 @@ object QuantityContent {
         }
     }
 
-    fun getItems(context: Context, product: Product): List<Item> {
+    fun getItems(product: Product, footerQuantityString: String): List<Item> {
         return synchronized(this) {
             val items: MutableList<Item> = mutableListOf()
             product.apply {
                 items.add(Item(0, "0"))
-                val msg: String?
                 val max: Int
                 var i = 0
                 var footer: Item? = null
@@ -34,8 +31,7 @@ object QuantityContent {
                         if (stock < maxQuantity) {
                             max = stock
                             if (stock >= 10) {
-                                msg = context.resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, stock, stock)
-                                footer = Item(-1, msg)
+                                footer = Item(-1, footerQuantityString)
                             }
                         } else max = maxQuantity
                         (minQuantity..max step quantityInterval).mapTo(items) {
@@ -47,8 +43,7 @@ object QuantityContent {
                         if (stock * quantityInterval < maxQuantity) {
                             max = stock * quantityInterval
                             if (stock >= 10) {
-                                msg = context.resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, stock, stock)
-                                footer = Item(-1, msg)
+                                footer = Item(-1, footerQuantityString)
                             }
                         } else max = maxQuantity
 

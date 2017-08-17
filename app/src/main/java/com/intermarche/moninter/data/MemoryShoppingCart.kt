@@ -32,13 +32,13 @@ class MemoryShoppingCart : ShoppingCart {
 
     override fun add(product: Product): Item {
         val item = items[product.ean13]?.let {
-            totalPrice -= Math.round(it.price * 100.0) / 100.0
+            totalPrice -= it.price
             val newQuantity = it.quantity + product.quantityInterval
             val newPrice = product.computePrice(newQuantity)
-            it.copy(quantity = newQuantity, price = newPrice)
+            it.copy(quantity = newQuantity, price = newPrice, units = it.units + 1)
         } ?: ShoppingCart.Item(product,
                                product.minQuantity,
-                               product.price, 1)
+                               product.computePrice(product.minQuantity), 1)
 
         when (product.type) {
             PU -> countTotal++
@@ -51,10 +51,28 @@ class MemoryShoppingCart : ShoppingCart {
         }
     }
 
+    override fun remove(ean13: String): Item? {
+        val item = items[ean13]
+        return item?.let {
+            totalPrice -= it.price
+            val newQuantity = if (it.quantity == it.product.minQuantity) 0 else it.quantity - it.product.quantityInterval
+            if (newQuantity == 0) {
+                items.remove(ean13)
+                countTotal--
+                null
+            } else {
+                val newPrice = it.product.computePrice(newQuantity)
+                totalPrice += newPrice
+                if (item.product.type == PU) countTotal--
+                it.copy(quantity = newQuantity, price = newPrice, units = it.units - 1).apply { items[ean13] = this }
+            }
+        }.apply { subjectRelay.accept(Triple(totalPrice, countTotal, items.values)) }
+    }
+
     override fun update(product: Product, units: Int): Item? {
         val item = items[product.ean13]
         return item?.let {
-            totalPrice -= Math.round(it.price * 100.0) / 100.0
+            totalPrice -= it.price
             when (product.type) {
                 PU -> countTotal -= it.quantity
                 PUP -> countTotal--

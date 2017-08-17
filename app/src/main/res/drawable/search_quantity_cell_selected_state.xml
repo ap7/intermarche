@@ -3,6 +3,8 @@
        android:insetRight="-3dp"
        android:insetTop="-3dp">
     <shape android:shape="rectangle">
-        <stroke android:width="2dp" android:color="@color/intermarche_basket_red"/>
+        <stroke
+            android:width="2dp"
+            android:color="@color/intermarche_basket_red"/>
     </shape>
 </inset>

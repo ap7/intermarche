@@ -75,7 +75,34 @@ class MemoryShoppingCartTest {
         expect.that(item).isEqualTo(ShoppingCart.Item(quantity = 2,
                                                       product = puProduct,
                                                       price = 2 * puProduct.price,
-                                                      units = 1))
+                                                      units = 2))
+    }
+
+    @Test
+    fun should_update_item_when_decrease_product_quantity() {
+        (1..3).forEach { shoppingCart.add(puProduct) }
+
+        val item = shoppingCart.remove(puProduct.ean13)
+
+        expect.that(shoppingCart).isNotEmpty()
+        expect.that(item).isEqualTo(ShoppingCart.Item(quantity = 2,
+                                                      product = puProduct,
+                                                      price = 2 * puProduct.price,
+                                                      units = 2))
+    }
+
+    @Test
+    fun should_remove_item_from_cart_when_quantity_is_0() {
+        shoppingCart.add(puProduct)
+        shoppingCart.remove(puProduct.ean13)
+
+        expect.that(shoppingCart).isEmpty()
+    }
+
+    @Test
+    fun should_return_null_when_remove_item_that_does_not_exist() {
+        val item = shoppingCart.remove("fake_ean13")
+        Truth.assertThat(item).isNull()
     }
 
     @Test
@@ -87,8 +114,34 @@ class MemoryShoppingCartTest {
     }
 
     @Test
+    fun should_decrease_total_count_when_remove_pu_product() {
+        val expectedTotalCount = 10
+        (1..expectedTotalCount).forEach { shoppingCart.add(puProduct) }
+
+        shoppingCart.remove(puProduct.ean13)
+        Truth.assertThat(shoppingCart.countTotal).isEqualTo(expectedTotalCount - 1)
+    }
+
+    @Test
     fun should_increase_total_count_when_add_pup_product_that_does_not_exist() {
         shoppingCart.add(pupProduct)
+        Truth.assertThat(shoppingCart.countTotal).isEqualTo(1)
+    }
+
+    @Test
+    fun should_decrease_total_count_when_remove_pup_product_that_does_not_exist_anymore() {
+        shoppingCart.add(pupProduct)
+        shoppingCart.remove(pupProduct.ean13)
+
+        Truth.assertThat(shoppingCart.countTotal).isEqualTo(0)
+    }
+
+    @Test
+    fun should_not_decrease_total_count_when_remove_pup_product_that_still_exists() {
+        shoppingCart.add(pupProduct)
+        shoppingCart.add(pupProduct)
+        shoppingCart.remove(pupProduct.ean13)
+
         Truth.assertThat(shoppingCart.countTotal).isEqualTo(1)
     }
 
@@ -138,6 +191,21 @@ class MemoryShoppingCartTest {
     }
 
     @Test
+    fun should_update_price_when_remove_pu_product() {
+        (1..10).forEach { shoppingCart.add(puProduct) }
+        shoppingCart.remove(puProduct.ean13)
+        Truth.assertThat(shoppingCart.totalPrice).isEqualTo(66.87)
+    }
+
+    @Test
+    fun should_update_price_when_remove_pup_product() {
+        (1..10).forEach { shoppingCart.add(pupProduct) }
+        shoppingCart.remove(pupProduct.ean13)
+        Truth.assertThat(shoppingCart.totalPrice).isEqualTo(16.76)
+    }
+
+
+    @Test
     fun should_observe_emit_first_initial_value() {
         val observer = TestObserver<Triple<Double, Int, Collection<Item>>>()
         shoppingCart.observe().subscribe(observer)
@@ -163,4 +231,39 @@ class MemoryShoppingCartTest {
         observer.assertNotComplete()
     }
 
+    @Test
+    fun should_observe_shopping_cart_update_when_remove_product() {
+        val observer = TestObserver<Triple<Double, Int, Collection<Item>>>()
+        shoppingCart.add(puProduct)
+        shoppingCart.add(puProduct)
+        shoppingCart.observe().subscribe(observer)
+        shoppingCart.remove(puProduct.ean13)
+        observer.assertValueCount(2)
+        observer.assertValueAt(1) { (price, count, items) ->
+            price == shoppingCart.totalPrice
+                    && count == shoppingCart.countTotal
+                    && items.toList() == shoppingCart.toList()
+        }
+        observer.assertNotComplete()
+    }
+
+    @Test
+    fun should_price_be_zero_when_add_and_remove_multiple_products() {
+        val p1 = puProduct.copy(ean13 = "0")
+        val p2 = puProduct.copy(ean13 = "1")
+        val p3 = pupProduct.copy(ean13 = "2")
+        (1..3).forEach {
+            shoppingCart.add(p1)
+            shoppingCart.add(p2)
+            shoppingCart.add(p3)
+        }
+
+        (1..3).forEach {
+            shoppingCart.remove(p1.ean13)
+            shoppingCart.remove(p2.ean13)
+            shoppingCart.remove(p3.ean13)
+        }
+
+        Truth.assertThat(shoppingCart.totalPrice).isZero()
+    }
 }

@@ -95,8 +95,8 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
         return shoppingCart.get(ean13)
     }
 
-    fun updateShoppingCart(product: Product, newQuantity: Int): ShoppingCart.Item? {
-        return shoppingCart.update(product, newQuantity)
+    fun updateShoppingCart(ean13: String, newQuantity: Int): ShoppingCart.Item? {
+        return shoppingCart.update(ean13, newQuantity)
     }
 
     fun observeShoppingCart(): Observable<Pair<String, Int>> {

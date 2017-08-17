@@ -69,9 +69,10 @@ class MemoryShoppingCart : ShoppingCart {
         }.apply { subjectRelay.accept(Triple(totalPrice, countTotal, items.values)) }
     }
 
-    override fun update(product: Product, units: Int): Item? {
-        val item = items[product.ean13]
+    override fun update(ean13: String, units: Int): Item? {
+        val item = items[ean13]
         return item?.let {
+        val product = item.product
             totalPrice -= it.price
             when (product.type) {
                 PU -> countTotal -= it.quantity
@@ -79,7 +80,7 @@ class MemoryShoppingCart : ShoppingCart {
             }
 
             if (units == 0) {
-                items.remove(product.ean13)
+                items.remove(ean13)
                 null
             } else {
                 when (product.type) {
@@ -89,7 +90,7 @@ class MemoryShoppingCart : ShoppingCart {
                 val newQuantity = product.quantityInterval * units
                 val newPrice = product.computePrice(newQuantity)
                 val newItem = it.copy(quantity = newQuantity, price = newPrice, units = units)
-                items[product.ean13] = newItem
+                items[ean13] = newItem
                 totalPrice += newItem.price
                 newItem
 

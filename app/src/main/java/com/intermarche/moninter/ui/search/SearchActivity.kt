@@ -80,7 +80,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
 
         recyclerView.findViewHolderForAdapterPosition(position).itemView.apply {
             val model = this.tag as Model
-            val cartItem = viewModel.updateShoppingCart(model.product, quantityItem.units)
+            val cartItem = viewModel.updateShoppingCart(model.product.ean13, quantityItem.units)
             updateProductCell(this as ProductCellLayout, position, model, cartItem?.quantity ?: 0)
         }
     }

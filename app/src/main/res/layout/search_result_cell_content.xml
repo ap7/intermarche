@@ -36,16 +36,11 @@
 
     <TextView
         android:id="@+id/search_result_cell_description"
+        style="@style/AppTheme.TextAppearence.ProductCell.Description"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginEnd="10dp"
         android:layout_marginStart="10dp"
-        android:ellipsize="end"
-        android:includeFontPadding="false"
-        android:lineSpacingMultiplier="0.8"
-        android:maxLines="2"
-        android:textColor="@color/text_black"
-        android:textSize="13sp"
         app:layout_constraintEnd_toStartOf="@+id/search_result_cell_description_guideline"
         app:layout_constraintStart_toEndOf="@+id/search_result_cell_image"
         app:layout_constraintTop_toTopOf="parent"
@@ -54,15 +49,10 @@
 
     <TextView
         android:id="@+id/search_result_cell_conditioning"
+        style="@style/AppTheme.TextAppearence.ProductCell.Conditioning"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
-        android:ellipsize="end"
-        android:includeFontPadding="false"
-        android:lineSpacingMultiplier="0.8"
-        android:maxLines="1"
-        android:textColor="@color/intermarche_basket_grey"
-        android:textSize="13sp"
         app:layout_constraintEnd_toEndOf="@+id/search_result_cell_description"
         app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
         app:layout_constraintTop_toBottomOf="@+id/search_result_cell_description"
@@ -70,11 +60,9 @@
 
     <TextView
         android:id="@+id/search_result_cell_origin_price"
+        style="@style/AppTheme.TextAppearence.ProductCell.OriginPrice"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="@color/text_black"
-        android:textSize="10sp"
-        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="@+id/space"
         app:layout_constraintEnd_toEndOf="@+id/search_result_cell_price"
         tools:text="5,45 €"
@@ -82,27 +70,21 @@
 
     <TextView
         android:id="@+id/search_result_cell_price"
+        style="@style/AppTheme.TextAppearence.ProductCell.Price"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="10dp"
         android:layout_marginStart="10dp"
-        android:includeFontPadding="false"
-        android:textColor="@android:color/black"
-        android:textSize="18sp"
-        android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@+id/search_result_cell_volume_price"
         app:layout_constraintEnd_toStartOf="@id/search_result_cell_description_guideline"
         tools:text="3,60 €"/>
 
     <TextView
         android:id="@+id/search_result_cell_volume_price"
+        style="@style/AppTheme.TextAppearence.ProductCell.VolumePrice"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="end"
-        android:includeFontPadding="false"
-        android:maxLines="1"
-        android:textColor="@color/intermarche_basket_grey"
-        android:textSize="10sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="@+id/search_result_cell_price"
         tools:text="36,00 €/Kg"/>
@@ -121,6 +103,7 @@
 
     <TextView
         android:id="@+id/search_result_cell_quantity"
+        style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:background="@drawable/cart_textview_shape"
@@ -130,9 +113,6 @@
         android:gravity="center"
         android:paddingEnd="10dp"
         android:paddingStart="2dp"
-        android:textColor="@color/intermarche_basket_red"
-        android:textSize="13sp"
-        android:textStyle="bold"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -152,6 +132,22 @@
         app:layout_constraintTop_toTopOf="@+id/search_result_cell_quantity"
         app:srcCompat="@drawable/ic_up_down"
         tools:visibility="visible"/>
+
+    <TextView
+        android:id="@+id/search_result_cell_unavailable_product"
+        style="@style/AppTheme.TextAppearence.ProductCell.UnvailableProduct"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/product_unavailable_label_shape"
+        android:gravity="center"
+        android:text="@string/search_product_unavailable"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@id/search_result_cell_description"
+        app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
+        app:layout_constraintTop_toTopOf="@+id/search_result_cell_cart_button"
+        tools:visibility="gone"/>
 
     <android.support.constraint.Guideline
         android:id="@+id/search_result_cell_description_guideline"

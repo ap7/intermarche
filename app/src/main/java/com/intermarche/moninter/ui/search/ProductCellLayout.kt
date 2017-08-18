@@ -106,7 +106,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             }
             this@ProductCellLayout.quantity = quantity
             val isProductAvailable = product.stock > 0
-            setProductAvailable(isProductAvailable)
+            setProductAvailable(this, isProductAvailable)
             val options = RequestOptions().transform(GrayscaleTransformation(this@ProductCellLayout.context))
             if (isProductAvailable)
                 Glide.with(this@ProductCellLayout.context).load(product.imageUrl).into(imageView)
@@ -117,7 +117,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
     }
 
-    private fun setProductAvailable(isAvailable: Boolean) {
+    private fun setProductAvailable(model: Model, isAvailable: Boolean) {
         if (isAvailable) {
             unavailableProductTextView.visibility = View.GONE
             this@ProductCellLayout.isEnabled = true
@@ -126,8 +126,8 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             volumeTextView.setTextColor(Color.BLACK)
             val drawable = volumeTextView.background as GradientDrawable
             drawable.setStroke(1, Color.BLACK)
-            shoppingCartView.setOnClickListener { listener?.onShoppingCartClick(this, tag as Model) }
-            quantityTextView.setOnClickListener { listener?.onShoppingCartQuantityClick(this, tag as Model) }
+            shoppingCartView.setOnClickListener { listener?.onShoppingCartClick(this, model) }
+            quantityTextView.setOnClickListener { listener?.onShoppingCartQuantityClick(this, model) }
         } else {
             unavailableProductTextView.visibility = VISIBLE
             this@ProductCellLayout.isEnabled = false
@@ -138,7 +138,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             drawable.setStroke(1, context.getColorCompat(R.color.disabled_grey))
             shoppingCartView.setOnClickListener(null)
             quantityTextView.setOnClickListener(null)
-            unavailableProductTextView.text = if ((tag as Model).product.countdownDiscount != null)
+            unavailableProductTextView.text = if (model.product.countdownDiscount != null)
                 context.getString(R.string.search_product_unavailable_flash)
             else
                 context.getString(R.string.search_product_unavailable)

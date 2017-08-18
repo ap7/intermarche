@@ -16,10 +16,10 @@ import com.bumptech.glide.request.RequestOptions
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.Product.ProductType
+import com.intermarche.moninter.glide.GrayscaleTransformation
 import com.intermarche.moninter.utils.CharSequenceParcelConverter
 import com.intermarche.moninter.utils.FontProvider
 import com.intermarche.moninter.utils.FontProvider.FontType
-import com.intermarche.moninter.utils.GrayscaleTransformation
 import com.intermarche.moninter.utils.QuantityFormatter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
@@ -107,11 +107,10 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             this@ProductCellLayout.quantity = quantity
             val isProductAvailable = product.stock > 0
             setProductAvailable(this, isProductAvailable)
-            val options = RequestOptions().transform(GrayscaleTransformation(this@ProductCellLayout.context))
-            if (isProductAvailable)
-                Glide.with(this@ProductCellLayout.context).load(product.imageUrl).into(imageView)
-            else
-                Glide.with(this@ProductCellLayout).load(product.imageUrl).apply(options).into(imageView)
+            Glide.with(this@ProductCellLayout).load(product.imageUrl).apply {
+                if (!isProductAvailable)
+                    apply(RequestOptions().transform(GrayscaleTransformation(this@ProductCellLayout.context)))
+            }.into(imageView)
 
         }
 

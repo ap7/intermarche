@@ -22,6 +22,7 @@ object PriceFormatter {
         }
     }
 
+    //FIXME Should be removed
     fun format(locale: Locale, price: Double): String {
         return synchronized(this) {
             if (locale != currentLocale) numberFormat = DecimalFormat.getInstance(locale)

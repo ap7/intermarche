@@ -1,0 +1,89 @@
+<ScrollView
+    android:id="@+id/login_form"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="@dimen/activity_vertical_margin"
+    tools:context="com.intermarche.moninter.ui.account.SignUpActivity">
+
+
+    <LinearLayout
+        android:id="@+id/email_login_form"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/form_horizontal_margin"
+        android:layout_marginStart="@dimen/form_horizontal_margin"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/signup_account_creation_header"
+            android:textColor="@color/text_black"
+            android:textSize="13sp"
+            android:textStyle="bold"/>
+
+        <android.support.design.widget.TextInputLayout
+            android:id="@+id/signup_textinput_email"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="33dp">
+
+            <EditText
+                android:id="@+id/signup_email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/signup_prompt_email"
+                android:inputType="textEmailAddress"
+                android:lineSpacingMultiplier="1.31"
+                android:maxLines="1"
+                android:textColorHint="#FF9F9F9F"
+                android:textSize="13sp"/>
+
+        </android.support.design.widget.TextInputLayout>
+
+        <android.support.design.widget.TextInputLayout
+            android:id="@+id/signup_textinput_password"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            app:passwordToggleEnabled="true">
+
+            <EditText
+                android:id="@+id/signup_password"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/signup_prompt_password"
+                android:imeActionLabel="@string/signup_action_next_ime"
+                android:imeOptions="actionNext"
+                android:inputType="textPassword"
+                android:lineSpacingMultiplier="1.31"
+                android:maxLines="1"
+                android:textColorHint="#FF9F9F9F"
+                android:textSize="13sp"/>
+
+        </android.support.design.widget.TextInputLayout>
+
+        <Button
+            android:id="@+id/signup_next_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="74dp"
+            android:text="@string/signup_action_next"
+            android:theme="@style/AppTheme.Button"/>
+
+
+        <Button
+            android:id="@+id/signup_later_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Plus Tard"
+            android:theme="@style/AppTheme.Button.Borderless"/>
+
+    </LinearLayout>
+</ScrollView>

@@ -59,5 +59,17 @@
     </plurals>
     <string name="quantity_picker_title">Quantité</string>
 
+    <string name="title_activity_signup">Mon Compte</string>
+    <string name="signup_prompt_email">Email</string>
+    <string name="signup_prompt_password">Mot de passe</string>
+    <string name="signup_action_next">Suivant</string>
+    <string name="signup_action_next_ime">Suivant</string>
+    <string name="signup_error_invalid_email">L\'email est invalide</string>
+    <string name="signup_error_invalid_password">Le mot de passe ne doit contenir que des chiffres et des lettres</string>
+    <string name="signup_error_field_required">Ce champ est obligatoire</string>
+    <string name="signup_error_email_too_long">L\'email doit faire moins de 64 caractères</string>
+    <string name="signup_error_password_too_short">Le mot de passe doit faire au moins 8 caractères</string>
+    <string name="signup_account_creation_header">Pour créer votre compte choisisser vos informations de connexion</string>
+
 
 </resources>

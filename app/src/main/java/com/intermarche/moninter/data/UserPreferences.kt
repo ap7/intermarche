@@ -1,17 +1,28 @@
 package com.intermarche.moninter.data
 
-class UserPreferences(private val preferencesStorage: PreferencesStorage) {
+import android.util.Log
+import com.google.gson.Gson
+import com.intermarche.moninter.data.store.Store
+
+class UserPreferences(private val preferencesStorage: PreferencesStorage,
+                      private val gson: Gson) {
 
     companion object {
         private const val STORE_KEY = "selected_store"
     }
 
-    fun saveStore(storeId: String) {
-        preferencesStorage.save(STORE_KEY, storeId)
+    fun saveStore(store: Store) {
+        preferencesStorage.save(STORE_KEY, gson.toJson(store))
     }
 
-    fun getStore(): String? {
-        return preferencesStorage.get(STORE_KEY)
+    fun getStore(): Store? {
+        try {
+            val storeJson = preferencesStorage.get(STORE_KEY)
+            return storeJson?.let { gson.fromJson(it, Store::class.java) }
+        } catch (e: Exception) {
+            removeStore()
+            return null
+        }
     }
 
     fun removeStore() {

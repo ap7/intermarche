@@ -17,7 +17,7 @@ import java.util.Locale
 
 @Parcel(Parcel.Serialization.BEAN)
 data class Store @ParcelConstructor constructor(
-        val pos: String,
+        val id: String,
         val tradeNameLabel: String,
         val modelLabel: String,
         val contact: Contact?,
@@ -122,7 +122,7 @@ fun StoreJson.Contact.toContact() = Contact(tel = tel,
 
 fun StoreJson.toStoreLight(): Store {
     val openingDays = openingDaysToMap()
-    return Store(pos = pos,
+    return Store(id = pos,
                  tradeNameLabel = tradeNameLabel.toLowerCase().capitalize(),
                  modelLabel = modelLabel.toLowerCase().capitalize(),
                  address = address.toAddress(),

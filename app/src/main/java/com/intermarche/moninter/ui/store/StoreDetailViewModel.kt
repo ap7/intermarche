@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.store
 
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.LatLon
+import com.intermarche.moninter.data.store.Store
 import io.reactivex.Maybe
 
 class StoreDetailViewModel(private val locationSource: LocationSource,
@@ -11,11 +12,11 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
         return locationSource.observeCurrentLocation()
     }
 
-    fun saveStore(storeId: String) {
-        userPreferences.saveStore(storeId)
+    fun saveStore(store: Store) {
+        userPreferences.saveStore(store)
     }
 
-    fun getStore(): String? {
+    fun getStore(): Store? {
         return userPreferences.getStore()
     }
 

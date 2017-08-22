@@ -7,6 +7,7 @@ import android.text.style.StyleSpan
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.LatLonBounds
+import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.data.store.StoreRepository
 import com.intermarche.moninter.data.store.StoreRepository.Query
 import com.intermarche.moninter.rx.ItmSchedulers
@@ -108,11 +109,11 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
         return errorsRelay
     }
 
-    fun saveStore(storeId: String) {
-        userPreferences.saveStore(storeId)
+    fun saveStore(store: Store) {
+        userPreferences.saveStore(store)
     }
 
-    fun getStore(): String? {
+    fun getStore(): Store? {
         return userPreferences.getStore()
     }
 

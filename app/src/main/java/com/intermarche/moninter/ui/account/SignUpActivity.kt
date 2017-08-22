@@ -53,7 +53,10 @@ class SignUpActivity : BaseActivity(R.layout.signup_activity) {
         })
 
         findViewById<View>(R.id.signup_next_button).setOnClickListener { attemptSubmit() }
-        findViewById<View>(R.id.signup_later_button).setOnClickListener { HomeActivity.start(this) }
+        findViewById<View>(R.id.signup_later_button).setOnClickListener {
+            HomeActivity.start(this)
+            finish()
+        }
     }
 
     private fun attemptSubmit() {

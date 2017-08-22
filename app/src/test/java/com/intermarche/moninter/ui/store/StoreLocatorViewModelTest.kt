@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.store
 
+import com.google.gson.Gson
 import com.intermarche.moninter.data.PreferencesStorage
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.LatLon
@@ -33,7 +34,7 @@ class StoreLocatorViewModelTest {
     private val locale = Locale.FRANCE
     @Before
     fun before() {
-        viewModel = StoreLocatorViewModel(locationSource, placeSearch, storeRepository, UserPreferences(prefsStorage), locale)
+        viewModel = StoreLocatorViewModel(locationSource, placeSearch, storeRepository, UserPreferences(prefsStorage, Gson()), locale)
     }
 
     @Test

@@ -39,7 +39,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
             storeChoose.compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
             storeChoose.setTextColor(context.getColorCompat(R.color.accent))
             storeChoose.setText(R.string.store_locator_cell_choose_label)
-            storeChoose.setOnClickListener { onStoreClickListener?.onStoreChosen(model.storeId) }
+            storeChoose.setOnClickListener { onStoreClickListener?.onStoreChosen(model.store) }
         } else storeSelected()
         toggleServices(StoreService.from(model.store))
     }
@@ -64,7 +64,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
                      val storeDetail: CharSequence,
                      val distance: Int) {
 
-        val storeId = store.pos
+        val storeId = store.id
         val position = store.address.latLon
 
         override fun equals(other: Any?): Boolean {
@@ -87,7 +87,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
     }
 
     interface OnStoreClickListener {
-        fun onStoreChosen(storeId: String)
+        fun onStoreChosen(store: Store)
         fun onStoreClick(store: Model)
     }
 }

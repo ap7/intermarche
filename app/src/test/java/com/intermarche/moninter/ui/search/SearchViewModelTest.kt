@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.search
 
+import com.google.gson.Gson
 import com.intermarche.moninter.data.MemoryShoppingCart
 import com.intermarche.moninter.data.PreferencesStorage
 import com.intermarche.moninter.data.Product
@@ -11,6 +12,9 @@ import com.intermarche.moninter.data.ProductRepository
 import com.intermarche.moninter.data.ProductRepository.Query
 import com.intermarche.moninter.data.ShoppingCart
 import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.store.LatLon
+import com.intermarche.moninter.data.store.Store
+import com.intermarche.moninter.data.store.Store.Address
 import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.network.NetworkInfoService
 import com.intermarche.moninter.network.NetworkUnavailableException
@@ -73,7 +77,7 @@ class SearchViewModelTest {
         searchViewModel = SearchViewModel(networkInfoService,
                                           productRepository,
                                           shoppingCart,
-                                          UserPreferences(prefsStorage),
+                                          UserPreferences(prefsStorage, Gson()),
                                           locale)
     }
 
@@ -83,7 +87,7 @@ class SearchViewModelTest {
 
     @Test
     fun should_compute_search_when_new_query_is_set() {
-        given(prefsStorage.get(any())).willReturn("pdvId")
+        given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
         given(productRepository.searchProduct(Query("pdvId", "query"))).will {
             Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(arrayListOf()) }
         }
@@ -106,7 +110,7 @@ class SearchViewModelTest {
 
     @Test
     fun should_format_search_results() {
-        given(prefsStorage.get(any())).willReturn("pdvId")
+        given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
 
         given(productRepository.searchProduct(Query("pdvId", "query"))).will {
             Single.create<List<Product>> { emitter ->
@@ -144,7 +148,7 @@ class SearchViewModelTest {
 
     @Test
     fun should_observe_error_when_error_in_search() {
-        given(prefsStorage.get(any())).willReturn("pdvId")
+        given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
         given(productRepository.searchProduct(Query("pdvId", "Any Query"))).will {
             Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
         }
@@ -167,13 +171,12 @@ class SearchViewModelTest {
 
     @Test
     fun should_retry_search() {
-        given(prefsStorage.get(any())).willReturn("pdvId")
-
+        given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
         given(productRepository.searchProduct(Query("pdvId", "Any Query"))).will {
             Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
         }
 
-        val resultObserver = TestObserver<List<ProductCellLayout.Model>>()
+        val resultObserver = TestObserver <List <ProductCellLayout . Model>>()
         searchViewModel.observeSearchResults().subscribe(resultObserver)
 
         val errorObserver = TestObserver<Throwable>()
@@ -247,4 +250,19 @@ class SearchViewModelTest {
     }
 
 
+    private fun mockedStore(id: String) = Store(id = id,
+                                                address = Address(address = null,
+                                                                  additionalAddress = null,
+                                                                  latLon = LatLon(0.0, 0.0),
+                                                                  postCode = null,
+                                                                  region = null,
+                                                                  townLabel = ""),
+                                                contact = null,
+                                                distance = 1234,
+                                                eCommerceServices = null,
+                                                modelLabel = "",
+                                                openingDays = null,
+                                                openTill = null,
+                                                services = null,
+                                                tradeNameLabel = "")
 }

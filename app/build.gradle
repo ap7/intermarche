@@ -21,7 +21,7 @@ android {
     defaultConfig {
         applicationId "com.intermarche.moninter"
         minSdkVersion 21
-        targetSdkVersion 25
+        targetSdkVersion 26
         versionCode versionCode
         versionName generateVersionName()
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
@@ -119,7 +119,6 @@ dependencies {
     testCompile "junit:junit:$junit_version"
     testCompile "org.mockito:mockito-core:$mockito_version"
     testCompile "org.robolectric:robolectric:$robolectric_version"
-    testCompile "org.robolectric:shadows-play-services:$robolectric_version"
 }
 
 def shouldApplyReleaseConfig = project.gradle.startParameter.taskNames.any {

@@ -29,6 +29,8 @@ class StoreExpandableListHeaderLayout(context: Context?, attrs: AttributeSet? = 
 
     fun bind(iconResourceId: Int, title: String?) {
         icon.setImageResource(iconResourceId)
+        if (title.isNullOrEmpty())
+            return
         this.title.text = title
     }
 

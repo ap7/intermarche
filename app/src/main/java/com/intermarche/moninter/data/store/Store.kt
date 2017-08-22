@@ -1,28 +1,74 @@
 package com.intermarche.moninter.data.store
 
+import com.intermarche.moninter.data.store.Store.AccessMode
+import com.intermarche.moninter.data.store.Store.Address
+import com.intermarche.moninter.data.store.Store.Contact
+import com.intermarche.moninter.data.store.Store.ECommerceService
+import com.intermarche.moninter.data.store.Store.OpeningDay
+import com.intermarche.moninter.data.store.Store.Service
+import com.intermarche.moninter.data.store.Store.TimeSlot
 import com.intermarche.moninter.network.store.StoreJson
-import com.intermarche.moninter.ui.store.StoreLayoutManager.AccessMode
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 
 @Parcel(Parcel.Serialization.BEAN)
 data class Store @ParcelConstructor constructor(
         val pos: String,
-        val tradeNameId: String,
         val tradeNameLabel: String,
-        val modelId: String,
         val modelLabel: String,
+        val contact: Contact?,
         val address: Address,
-        val services: List<Service>,
-        val eCommerceServices: ECommerceServices,
-        val openingDays: List<OpeningDay>) {
+        val services: List<Service>?,
+        val eCommerceServices: List<ECommerceService>?,
+        val openingDays: LinkedHashMap<String, MutableList<TimeSlot>>?,
+        val distance: Int?,
+        val openTill: Long?) {
+
+
+    fun getOpeningHoursMsg(now: Long, closedMsg: String, openTillMsg: String): String {
+        var msg = closedMsg
+        openTill?.let {
+            val cal = Calendar.getInstance().apply {
+                timeInMillis = now
+            }
+            val formatter = SimpleDateFormat("HH:mm", Locale.FRENCH)
+            if (cal.timeInMillis < it) msg = "$openTillMsg ${formatter.format(Date(it))}"
+        }
+        return msg
+    }
+
+    enum class AccessMode(val value: String, val label: String) {
+        DRIVE("D", "Drive Auto"),
+        DRIVE24("D24", "Drive 24"),
+        DRIVE_PEDESTRIAN("DP", "Retrait"),
+        DELIVERY("LAD", "Livraison");
+
+        companion object {
+            private val map = AccessMode.values().associateBy(AccessMode::value)
+            fun fromValue(type: String) = map[type]
+        }
+
+        override fun toString() = label
+    }
+
+    enum class Services(val value: String, val label: String) {
+        FUEL("FUE", "Carburant"),
+        RESTAURANT("RES", "Restaurant"),
+        BAKERY("BAK", "Boulangerie");
+
+        override fun toString() = label
+    }
 
 
     @Parcel(Parcel.Serialization.BEAN)
-    data class Address @ParcelConstructor constructor(val address: String,
+    data class Address @ParcelConstructor constructor(val address: String?,
                                                       val additionalAddress: String? = null,
                                                       val latLon: LatLon,
-                                                      val postCode: String,
+                                                      val postCode: String?,
                                                       val townLabel: String,
                                                       val region: String? = null) {
 
@@ -30,29 +76,18 @@ data class Store @ParcelConstructor constructor(
 
     }
 
+    @Parcel(Parcel.Serialization.BEAN)
+    data class Contact @ParcelConstructor constructor(val tel: String?,
+                                                      val mail: String?,
+                                                      val fax: String?,
+                                                      val mobile: String?)
 
     @Parcel(Parcel.Serialization.BEAN)
     data class Service @ParcelConstructor constructor(val serviceCode: String,
                                                       val serviceName: String)
 
     @Parcel(Parcel.Serialization.BEAN)
-    data class ECommerceServices @ParcelConstructor constructor(val drive: Boolean,
-                                                                val pickup: Boolean,
-                                                                val delivery: Boolean,
-                                                                val drive24: Boolean) {
-
-        fun toArray(): Array<Pair<AccessMode, String>> {
-            val arrayList: MutableList<Pair<AccessMode, String>> = arrayListOf()
-            if (drive) arrayList.add(Pair(AccessMode.DRIVE, "Prochain créneau: Lundi 03 Juillet, 9:00"))
-            if (pickup) arrayList.add(Pair(AccessMode.DRIVE_PEDESTRIAN, "Prochain créneau: Lundi 03 Juillet, 9:00"))
-            if (delivery) arrayList.add(Pair(AccessMode.DELIVERY, "Prochain créneau: Lundi 03 Juillet, 9:00"))
-            if (drive24) arrayList.add(Pair(AccessMode.DRIVE24, "Prochain créneau: Lundi 03 Juillet, 9:00"))
-            return arrayList.toTypedArray()
-        }
-
-        fun hasAtLeastAService() = drive or pickup or delivery or drive24
-    }
-
+    data class ECommerceService @ParcelConstructor constructor(val accessMode: AccessMode, val nextSlot: String? = null)
 
     @Parcel(Parcel.Serialization.BEAN)
     data class OpeningDay @ParcelConstructor constructor(val day: String,
@@ -63,45 +98,77 @@ data class Store @ParcelConstructor constructor(
                                                        val to: String)
 }
 
-fun StoreJson.Address.toAddress(): Store.Address {
-    return Store.Address(address = address,
-                         additionalAddress = additionalAddress,
-                         latLon = LatLon(latitude, longitude),
-                         postCode = postCode,
-                         townLabel = townLabel,
-                         region = region)
-}
 
-fun StoreJson.Service.toService(): Store.Service {
-    return Store.Service(serviceCode = serviceCode,
-                         serviceName = serviceName)
-}
+fun StoreJson.Address.toAddress() = Address(address = address?.toLowerCase()?.capitalize(),
+                                            additionalAddress = additionalAddress?.toLowerCase()?.capitalize(),
+                                            latLon = LatLon(latitude, longitude),
+                                            postCode = postCode,
+                                            townLabel = townLabel.toLowerCase().capitalize(),
+                                            region = region?.toLowerCase()?.capitalize())
 
-fun StoreJson.ECommerceServices.toECommerceServices(): Store.ECommerceServices {
-    return Store.ECommerceServices(pickup = pickup,
-                                   drive = drive,
-                                   delivery = delivery,
-                                   drive24 = drive24)
-}
+fun StoreJson.Service.toService() = Service(serviceCode = serviceCode,
+                                            serviceName = serviceName)
 
-fun StoreJson.OpeningDay.toOpeningDay(): Store.OpeningDay {
-    return Store.OpeningDay(day = day,
-                            slots = slots.map { it.toTimeSlot() })
-}
+fun StoreJson.OpeningDay.toOpeningDay() = OpeningDay(day = day,
+                                                     slots = slots.map { it.toTimeSlot() })
 
-fun StoreJson.TimeSlot.toTimeSlot(): Store.TimeSlot {
-    return Store.TimeSlot(from = from,
-                          to = to)
-}
+fun StoreJson.TimeSlot.toTimeSlot() = TimeSlot(from = from,
+                                               to = to)
 
-fun StoreJson.toStore(): Store {
+fun StoreJson.Contact.toContact() = Contact(tel = tel,
+                                            mail = mail,
+                                            fax = fax,
+                                            mobile = mobile)
+
+fun StoreJson.toStoreLight(): Store {
+    val openingDays = openingDaysToMap()
     return Store(pos = pos,
-                 tradeNameId = tradeNameId,
-                 tradeNameLabel = tradeNameLabel,
-                 modelId = modelId,
-                 modelLabel = modelLabel,
+                 tradeNameLabel = tradeNameLabel.toLowerCase().capitalize(),
+                 modelLabel = modelLabel.toLowerCase().capitalize(),
                  address = address.toAddress(),
-                 services = services.map { it.toService() },
-                 eCommerceServices = eCommerceServices.toECommerceServices(),
-                 openingDays = openingDays.map { it.toOpeningDay() })
+                 contact = contact?.toContact(),
+                 services = services?.map { it.toService() },
+                 eCommerceServices = eCommerceServices?.filter { AccessMode.fromValue(it) != null }?.map { ECommerceService(AccessMode.fromValue(it)!!) },
+                 openingDays = openingDays,
+                 distance = distance,
+                 openTill = computeOpenTill(openingDays, Calendar.getInstance().timeInMillis))
+
+}
+
+private fun StoreJson.openingDaysToMap(): LinkedHashMap<String, MutableList<TimeSlot>>? {
+    if (openingDays == null || openingDays.isEmpty())
+        return null
+    val map: LinkedHashMap<String, MutableList<TimeSlot>> = linkedMapOf()
+    openingDays.forEach {
+        map.apply {
+            if (containsKey(it.day.toLowerCase()))
+                map[it.day.toLowerCase()]?.addAll(it.toOpeningDay().slots)
+            else
+                map.put(it.day.toLowerCase(), it.toOpeningDay().slots.toMutableList())
+        }
+
+    }
+
+    return map
+}
+
+private fun computeOpenTill(openingDays: LinkedHashMap<String, MutableList<TimeSlot>>?, now: Long): Long? {
+    val nowDate = Date(now)
+    val dateFormat = SimpleDateFormat("EEEE", Locale.FRENCH)
+    val dayOfWeek = dateFormat.format(nowDate)
+    var time: String? = null
+    openingDays?.get(dayOfWeek).apply {
+        time = this?.get(this.lastIndex)?.to
+    }
+    if (time == null) return null
+    val formatter = SimpleDateFormat("HH:mm", Locale.FRENCH)
+    val closingTime = Calendar.getInstance().apply { setTime(formatter.parse(time)) }
+    val cal = Calendar.getInstance().apply {
+        setTime(nowDate)
+        set(Calendar.HOUR_OF_DAY, closingTime.get(Calendar.HOUR_OF_DAY))
+        set(Calendar.MINUTE, closingTime.get(Calendar.MINUTE))
+        set(Calendar.SECOND, 0)
+        set(Calendar.MILLISECOND, 0)
+    }
+    return cal.timeInMillis
 }

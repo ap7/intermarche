@@ -25,11 +25,13 @@ import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListe
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.BaseActivity
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.LatLon
-import com.intermarche.moninter.data.store.MockStoreRepository
+import com.intermarche.moninter.data.store.NetworkStoreRepository
+import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.home.HomeActivity
@@ -77,7 +79,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                                         .addApi(Places.GEO_DATA_API)
                                                         .enableAutoManage(this, this)
                                                         .build(), Geocoder(this, Locale.getDefault())),
-                storeRepository = MockStoreRepository(this),
+                storeRepository = NetworkStoreRepository(HttpApiFactory(BuildConfig.STORE_API_BASE_URL).createHttpAPi()),
                 userPreferences = UserPreferences(AndroidSharedPreferencesStorage(this))
         )
     }
@@ -85,7 +87,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     private val compositeDisposable = CompositeDisposable()
     private var locationPermissionGranted = false
     private var shouldCollapseStoresBottomSheet = false
-    private var minStoreResults = 0
+    private var shouldCenterMap: Boolean = true
+    private var minStoreResults = 20
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -105,6 +108,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 }
 
                 override fun onStoreClick(store: Model) {
+                    shouldCenterMap = false
                     StoreDetailActivity.start(this@StoreLocatorActivity, store.store)
                 }
             }
@@ -202,6 +206,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         super.onResume()
         val myStoreId = viewModel.getStore()
         compositeDisposable += storeMapManager.map.toMaybe()
+                .filter { shouldCenterMap }
                 .flatMap {
                     viewModel.observeLastKnownLocation()
                             .map { it to LOCAL_ZOOM }
@@ -217,6 +222,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 .doOnNext { storeListLayoutManager.isLoading = true }
                 .switchMap { (cameraPosition, latLonBounds) ->
                     viewModel.requestStoresNearby(cameraPosition.target.toLatLon(), latLonBounds, minStoreResults)
+                            .doOnError { runOnUiThread { storeListLayoutManager.isLoading = false } }
                             .onErrorResumeNext(Observable.empty())
                             .subscribeOn(ItmSchedulers.io())
                 }
@@ -257,6 +263,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         }
 
         compositeDisposable += storeMapManager.observeStoreClicked().subscribe {
+            shouldCenterMap = false
             StoreDetailActivity.start(this@StoreLocatorActivity, it.store)
         }
     }

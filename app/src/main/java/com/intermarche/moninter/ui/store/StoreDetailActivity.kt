@@ -15,8 +15,8 @@ import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.data.store.Store.Address
-import com.intermarche.moninter.data.store.StoreLight
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.store.StoreLayoutManager.OnCtaClickListener
@@ -32,7 +32,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
     companion object {
         private const val EXTRA_STORE = "EXTRA_STORE"
 
-        fun start(source: Context, store: StoreLight) {
+        fun start(source: Context, store: Store) {
             val intent = source.intentFor<StoreDetailActivity>().apply {
                 Parcels.wrap(store)
                 putExtra(StoreDetailActivity.EXTRA_STORE, Parcels.wrap(store))
@@ -46,7 +46,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
     private lateinit var storeMapManager: StoreMapManager
     private lateinit var storeLayoutManager: StoreLayoutManager
 
-    private lateinit var store: StoreLight
+    private lateinit var store: Store
 
     private val viewModel by lazy(NONE) {
         StoreDetailViewModel(
@@ -84,7 +84,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
                     startActivity(intent)
                 }
 
-                override fun onStoreChosen(store: StoreLight) {
+                override fun onStoreChosen(store: Store) {
                     viewModel.saveStore(store.pos)
                     Toast.makeText(this@StoreDetailActivity, R.string.store_locator_store_update_toast, Toast.LENGTH_SHORT).show()
                     HomeActivity.start(this@StoreDetailActivity)

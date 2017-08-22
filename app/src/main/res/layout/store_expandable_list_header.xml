@@ -51,7 +51,7 @@
         app:layout_constraintStart_toEndOf="@+id/store_expandable_list_header_guideline"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_chainStyle="packed"
-        tools:text="Horaires d'ouverture"/>
+        android:text="@string/store_detail_opening_hours_title"/>
 
     <android.support.constraint.Guideline
         android:id="@+id/store_expandable_list_header_end_guideline"

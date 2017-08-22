@@ -20,11 +20,13 @@ import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.functions.BiFunction
+import java.util.Locale
 
 class StoreLocatorViewModel(private val locationSource: LocationSource,
                             private val placeSearch: PlaceSearch,
                             private val storeRepository: StoreRepository,
-                            private val userPreferences: UserPreferences) {
+                            private val userPreferences: UserPreferences,
+                            private val locale: Locale) {
 
     private val DEFAULT_BOUNDARIES = LatLonBounds(northEast = LatLon(49.668785, 5.217207),
                                                   southWest = LatLon(43.322318, -1.588831))
@@ -65,7 +67,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                     it.map {
                         val distance = it.address.latLon.distance(latLon)
                         StoreCellLayout.Model(
-                                storeDetail = DistanceFormatter.formatDistance(distance),
+                                storeDetail = DistanceFormatter.formatDistance(locale, distance),
                                 storeLabel = SpannableStringBuilder(it.modelLabel)
                                         .apply {
                                             setSpan(StyleSpan(Typeface.BOLD),

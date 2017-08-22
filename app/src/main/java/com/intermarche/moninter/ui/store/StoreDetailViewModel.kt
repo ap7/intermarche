@@ -20,6 +20,6 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
         return userPreferences.getStore()
     }
 
-    fun  isLocationEnabled(): Boolean = locationSource.isLocationEnabled()
+    fun isLocationEnabled(): Boolean = locationSource.isLocationEnabled()
 
 }

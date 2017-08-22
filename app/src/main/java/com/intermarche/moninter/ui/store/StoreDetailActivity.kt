@@ -20,7 +20,6 @@ import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.data.store.Store.Address
 import com.intermarche.moninter.rx.plusAssign
-import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.store.StoreLayoutManager.OnCtaClickListener
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable

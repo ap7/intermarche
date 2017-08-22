@@ -73,9 +73,10 @@ class FilterDrawerManager(private val filterDrawer: DrawerLayout) {
 
 
     fun isDrawerOpen() = filterDrawer.isDrawerOpen(Gravity.END)
-    fun closeDrawer(){
+    fun closeDrawer() {
         filterDrawer.closeDrawer(Gravity.END)
     }
+
     fun openDrawer() {
         filterDrawer.openDrawer(Gravity.END)
     }

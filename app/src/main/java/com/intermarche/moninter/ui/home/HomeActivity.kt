@@ -45,12 +45,12 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
         findViewById<ImageView>(R.id.home_toolbar_searchview).setOnClickListener {
             SearchActivity.start(this, disableAnimation = true)
         }
-        storeSelectorButton.setOnClickListener { StoreLocatorActivity.startForResult(this@HomeActivity,1) }
+        storeSelectorButton.setOnClickListener { StoreLocatorActivity.startForResult(this@HomeActivity, 1) }
         disposables += viewModel.observeShoppingCart().subscribe { (price, count) ->
             shoppingCartView.text = "$price ($count)"
         }
 
-        storeSelectedView.setOnClickListener { StoreLocatorActivity.startForResult(this@HomeActivity,1) }
+        storeSelectedView.setOnClickListener { StoreLocatorActivity.startForResult(this@HomeActivity, 1) }
 
         disposables += viewModel
                 .observeStoreSaved()

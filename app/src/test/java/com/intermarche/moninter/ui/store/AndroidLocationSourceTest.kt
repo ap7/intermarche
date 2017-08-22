@@ -25,7 +25,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(constants = BuildConfig::class, sdk = intArrayOf(VERSION_CODES.M))
 class AndroidLocationSourceTest {
 
     @Rule @JvmField val mockitoRule = MockitoJUnit.rule()

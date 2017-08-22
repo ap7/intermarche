@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.search
 
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.data.MemoryShoppingCart
 import com.intermarche.moninter.data.PreferencesStorage
 import com.intermarche.moninter.data.Product
@@ -31,13 +30,11 @@ import org.mockito.Mockito
 import org.mockito.MockitoAnnotations
 import org.mockito.junit.MockitoJUnit
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
 import java.util.Currency
 import java.util.Locale
 import io.reactivex.schedulers.Schedulers as RxScheduler
 
 @RunWith(RobolectricTestRunner::class)
-@Config(constants = BuildConfig::class, sdk = intArrayOf(21))
 class SearchViewModelTest {
 
     @Rule @JvmField val mockitoRule = MockitoJUnit.rule()

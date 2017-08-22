@@ -1,8 +1,9 @@
 package com.intermarche.moninter.ui.store
 
 import android.Manifest.permission
+import android.app.Activity
 import android.app.AlertDialog
-import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager.PERMISSION_DENIED
 import android.content.pm.PackageManager.PERMISSION_GRANTED
 import android.location.Geocoder
@@ -24,6 +25,7 @@ import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.places.Places
+import com.google.gson.Gson
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
@@ -31,10 +33,10 @@ import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.NetworkStoreRepository
+import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
-import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.store.SearchLayoutManager.OnQueryListener
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.store.StoreCellLayout.Model
@@ -42,10 +44,11 @@ import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
-import com.intermarche.moninter.utils.startActivity
+import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.tint
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
+import org.parceler.Parcels
 import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE
 
@@ -53,12 +56,15 @@ import kotlin.LazyThreadSafetyMode.NONE
 class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnConnectionFailedListener {
 
     companion object {
+        const val EXTRA_STORE = "EXTRA_STORE"
+        private const val DETAIL_REQUEST_CODE = 1001
         private const val LOCAL_ZOOM = 13f
         private const val DEFAULT_ZOOM = 5.2f
         private val DEFAULT_CENTER = LatLon(46.5, 2.0)
 
-        fun start(source: Context) {
-            source.startActivity<StoreLocatorActivity>()
+        fun startForResult(source: Activity, requestCode: Int) {
+            val intent = source.intentFor<StoreLocatorActivity>()
+            source.startActivityForResult(intent, requestCode)
         }
     }
 
@@ -80,7 +86,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                                         .enableAutoManage(this, this)
                                                         .build(), Geocoder(this, Locale.getDefault())),
                 storeRepository = NetworkStoreRepository(HttpApiFactory(BuildConfig.STORE_API_BASE_URL).createHttpAPi()),
-                userPreferences = UserPreferences(AndroidSharedPreferencesStorage(this)),
+                userPreferences = UserPreferences(AndroidSharedPreferencesStorage(this), Gson()),
                 locale = Locale.getDefault()
         )
     }
@@ -102,15 +108,16 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
         storeListLayoutManager = StoreListLayoutManager(coordinatorView).apply {
             onStoreClickListener = object : OnStoreClickListener {
-                override fun onStoreChosen(storeId: String) {
-                    viewModel.saveStore(storeId)
+                override fun onStoreChosen(store: Store) {
+                    viewModel.saveStore(store)
                     Toast.makeText(this@StoreLocatorActivity, R.string.store_locator_store_update_toast, Toast.LENGTH_SHORT).show()
-                    HomeActivity.start(this@StoreLocatorActivity)
+                    setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, Parcels.wrap(store)) })
+                    finish()
                 }
 
                 override fun onStoreClick(store: Model) {
                     shouldCenterMap = false
-                    StoreDetailActivity.start(this@StoreLocatorActivity, store.store)
+                    StoreDetailActivity.startForResult(this@StoreLocatorActivity, store.store, DETAIL_REQUEST_CODE)
                 }
             }
             onFilterClickListener = object : OnFilterClickListener {
@@ -174,6 +181,15 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         }
     }
 
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == DETAIL_REQUEST_CODE) {
+            setResult(resultCode, data)
+            finish()
+        }
+    }
+
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.store_locator_menu, menu)
         menu.findItem(R.id.store_locator_menu_item_my_location).icon.tint(getColorCompat(R.color.accent))
@@ -205,7 +221,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     override fun onResume() {
         super.onResume()
-        val myStoreId = viewModel.getStore()
+        val myStoreId = viewModel.getStore()?.id
         compositeDisposable += storeMapManager.map.toMaybe()
                 .filter { shouldCenterMap }
                 .flatMap {

@@ -10,6 +10,7 @@ import android.support.v7.widget.SearchView
 import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.support.v7.widget.Toolbar
 import android.widget.TextView
+import com.google.gson.Gson
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
@@ -61,7 +62,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
                     //                            NetworkProductRepository(HttpApiFactory(BuildConfig.PRODUCT_API_BASE_URL).createHttpAPi()),
                             MockProductRepository(this),
                             ConcurrentShoppingCart,
-                            UserPreferences(AndroidSharedPreferencesStorage(this)),
+                            UserPreferences(AndroidSharedPreferencesStorage(this), Gson()),
                             Locale.getDefault())
         }
 

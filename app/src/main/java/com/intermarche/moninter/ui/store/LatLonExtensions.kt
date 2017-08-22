@@ -11,6 +11,7 @@ fun LatLon.distance(other: LatLon): Int {
         Location.distanceBetween(latitude, longitude, other.latitude, other.longitude, this)
     }[0].toInt()
 }
+
 fun LatLon.toLatLng() = LatLng(latitude, longitude)
 fun LatLng.toLatLon() = LatLon(latitude, longitude)
 fun LatLonBounds.toLatLngBounds() = LatLngBounds(southWest.toLatLng(), northEast.toLatLng())

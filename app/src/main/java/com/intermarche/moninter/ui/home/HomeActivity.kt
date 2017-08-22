@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
+import com.google.gson.Gson
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
@@ -30,7 +31,7 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
     private val shoppingCartView by bindView<TextView>(R.id.home_toolbar_shopping_cart)
     private val storeSelectedView by bindView<TextView>(R.id.home_store_selected)
     private val storeSelectorButton by bindView<TextView>(R.id.home_store_selector_button)
-    private val viewModel by lazy(NONE) { HomeViewModel(ConcurrentShoppingCart, Locale.getDefault(), UserPreferences(AndroidSharedPreferencesStorage(this))) }
+    private val viewModel by lazy(NONE) { HomeViewModel(ConcurrentShoppingCart, Locale.getDefault(), UserPreferences(AndroidSharedPreferencesStorage(this), Gson())) }
     private val disposables = CompositeDisposable()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -44,14 +45,12 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
         findViewById<ImageView>(R.id.home_toolbar_searchview).setOnClickListener {
             SearchActivity.start(this, disableAnimation = true)
         }
-        storeSelectorButton.setOnClickListener {
-            StoreLocatorActivity.start(this@HomeActivity)
-        }
+        storeSelectorButton.setOnClickListener { StoreLocatorActivity.startForResult(this@HomeActivity, 1) }
         disposables += viewModel.observeShoppingCart().subscribe { (price, count) ->
             shoppingCartView.text = "$price ($count)"
         }
 
-        storeSelectedView.setOnClickListener { StoreLocatorActivity.start(this@HomeActivity) }
+        storeSelectedView.setOnClickListener { StoreLocatorActivity.startForResult(this@HomeActivity, 1) }
 
         disposables += viewModel
                 .observeStoreSaved()

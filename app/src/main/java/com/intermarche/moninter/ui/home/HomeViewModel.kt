@@ -24,9 +24,9 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
 
     fun observeStoreSaved(): Maybe<CharSequence> {
         return Maybe.create<CharSequence> { emitter ->
-            userPreferences.getStore()?.let { storeId ->
-                emitter.onSuccess(SpannableStringBuilder(storeId)
-                                          .apply { setSpan(StyleSpan(Typeface.BOLD_ITALIC), 0, storeId.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) })
+            userPreferences.getStore()?.let { (id) ->
+                emitter.onSuccess(SpannableStringBuilder(id)
+                                          .apply { setSpan(StyleSpan(Typeface.BOLD_ITALIC), 0, id.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) })
             } ?: emitter.onComplete()
         }
     }

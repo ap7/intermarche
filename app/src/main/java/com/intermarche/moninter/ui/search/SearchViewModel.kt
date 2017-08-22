@@ -43,7 +43,7 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
                 .filter { it.isNotEmpty() }
                 .withLatestFrom(
                         Single.create<String> { emitter ->
-                            userPreferences.getStore()?.let { emitter.onSuccess(it) } ?: emitter.onError(NullPointerException("Store not registered"))
+                            userPreferences.getStore()?.let { emitter.onSuccess(it.id) } ?: emitter.onError(NullPointerException("Store not registered"))
                         }.toObservable(),
                         BiFunction<String, String, Query> { text, pos -> Query(pos, text) }
                 )

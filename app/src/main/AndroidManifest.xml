@@ -14,15 +14,17 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity
-            android:name=".ui.home.SplashScreenActivity"
-            android:screenOrientation="userPortrait"
-            android:theme="@style/AppTheme.Splash">
+
+        <activity android:name=".ui.home.SplashScreenActivity"
+                  android:screenOrientation="userPortrait"
+                  android:theme="@style/AppTheme.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
-
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+        </activity>
+        <activity android:name=".ui.account.SignUpActivity"
+                  android:label="@string/title_activity_signup">
         </activity>
         <activity android:name=".ui.home.HomeActivity"/>
         <activity android:name=".ui.search.SearchActivity"/>
@@ -32,6 +34,7 @@
         <meta-data
             android:name="io.fabric.ApiKey"
             android:value="43af9f7a640c2f8d96fb453a234a4476c696494f"/>
+
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyACQfy5KpxjY-ejVtYLQd1EO2flk5EkAJ0"/>

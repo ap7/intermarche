@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.store
 
 import android.Manifest.permission
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager.PERMISSION_DENIED
@@ -11,6 +12,7 @@ import android.support.v4.content.ContextCompat
 import android.support.v7.widget.Toolbar
 import android.widget.Toast
 import com.google.android.gms.location.LocationServices
+import com.google.gson.Gson
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
@@ -18,7 +20,6 @@ import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.data.store.Store.Address
 import com.intermarche.moninter.rx.plusAssign
-import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.store.StoreLayoutManager.OnCtaClickListener
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
@@ -32,12 +33,19 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
     companion object {
         private const val EXTRA_STORE = "EXTRA_STORE"
 
-        fun start(source: Context, store: Store) {
-            val intent = source.intentFor<StoreDetailActivity>().apply {
+        private fun createIntent(source: Context, store: Store): Intent {
+            return source.intentFor<StoreDetailActivity>().apply {
                 Parcels.wrap(store)
                 putExtra(StoreDetailActivity.EXTRA_STORE, Parcels.wrap(store))
             }
-            source.startActivity(intent)
+        }
+
+        fun startForResult(source: Activity, store: Store, requestCode: Int) {
+            source.startActivityForResult(createIntent(source, store), requestCode)
+        }
+
+        fun start(source: Context, store: Store) {
+            source.startActivity(createIntent(source, store))
         }
     }
 
@@ -52,7 +60,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         StoreDetailViewModel(
                 locationSource = AndroidLocationSource(this,
                                                        AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this))),
-                userPreferences = UserPreferences(AndroidSharedPreferencesStorage(this))
+                userPreferences = UserPreferences(AndroidSharedPreferencesStorage(this), Gson())
         )
     }
 
@@ -85,9 +93,10 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
                 }
 
                 override fun onStoreChosen(store: Store) {
-                    viewModel.saveStore(store.pos)
+                    viewModel.saveStore(store)
                     Toast.makeText(this@StoreDetailActivity, R.string.store_locator_store_update_toast, Toast.LENGTH_SHORT).show()
-                    HomeActivity.start(this@StoreDetailActivity)
+                    setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, Parcels.wrap(store)) })
+                    finish()
                 }
 
                 override fun onItineraryClick(address: Address) {
@@ -110,8 +119,8 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
 
             }
         }
-        val myStoreId = viewModel.getStore()
-        storeLayoutManager.bind(store, myStoreId.equals(store.pos))
+        val myStoreId = viewModel.getStore()?.id
+        storeLayoutManager.bind(store, myStoreId.equals(store.id))
     }
 
     override fun onResume() {

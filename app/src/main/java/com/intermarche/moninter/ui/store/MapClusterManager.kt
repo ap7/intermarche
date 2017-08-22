@@ -79,7 +79,7 @@ class MapClusterManager(context: Context,
         cluster()
     }
 
-    fun addMarker(latLng: LatLng){
+    fun addMarker(latLng: LatLng) {
         map.addMarker(
                 MarkerOptions()
                         .icon(BitmapDescriptorFactory.fromResource(R.drawable.marker_store_selected)).position(latLng)

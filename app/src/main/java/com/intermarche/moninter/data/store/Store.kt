@@ -8,7 +8,6 @@ import com.intermarche.moninter.data.store.Store.OpeningDay
 import com.intermarche.moninter.data.store.Store.Service
 import com.intermarche.moninter.data.store.Store.TimeSlot
 import com.intermarche.moninter.network.store.StoreJson
-import com.intermarche.moninter.utils.Clock
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
 import java.text.SimpleDateFormat
@@ -27,36 +26,14 @@ data class Store @ParcelConstructor constructor(
         val eCommerceServices: List<ECommerceService>?,
         val openingDays: LinkedHashMap<String, MutableList<TimeSlot>>?,
         val distance: Int?,
-        var openTill: Long?) {
+        val openTill: Long?) {
 
 
-    fun computeOpenTill(clock: Clock): Long? {
-        val dateFormat = SimpleDateFormat("EEEE", Locale.FRENCH)
-        val now = Date(clock.getCurrentTime())
-        val dayOfWeek = dateFormat.format(now)
-        var time: String? = null
-        openingDays?.get(dayOfWeek).apply {
-            time = this?.get(this.lastIndex)?.to
-        }
-        if (time == null) return null
-        val formatter = SimpleDateFormat("HH:mm", Locale.FRENCH)
-        val closingTime = Calendar.getInstance().apply { setTime(formatter.parse(time)) }
-        val cal = Calendar.getInstance().apply {
-            setTime(now)
-            set(Calendar.HOUR_OF_DAY, closingTime.get(Calendar.HOUR_OF_DAY))
-            set(Calendar.MINUTE, closingTime.get(Calendar.MINUTE))
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-        }
-        return cal.timeInMillis
-    }
-
-
-    fun getOpeningHoursMsg(clock: Clock, openTill: Long?, closedMsg: String, openTillMsg: String): String {
+    fun getOpeningHoursMsg(now: Long, openTill: Long?, closedMsg: String, openTillMsg: String): String {
         var msg = closedMsg
         openTill?.let {
             val cal = Calendar.getInstance().apply {
-                timeInMillis = clock.getCurrentTime()
+                timeInMillis = now
             }
             val formatter = SimpleDateFormat("HH:mm", Locale.FRENCH)
             if (cal.timeInMillis < it) msg = "$openTillMsg ${formatter.format(Date(it))}"
@@ -144,6 +121,7 @@ fun StoreJson.Contact.toContact() = Contact(tel = tel,
                                             mobile = mobile)
 
 fun StoreJson.toStoreLight(): Store {
+    val openingDays = openingDaysToMap()
     return Store(pos = pos,
                  tradeNameLabel = tradeNameLabel.toLowerCase().capitalize(),
                  modelLabel = modelLabel.toLowerCase().capitalize(),
@@ -151,12 +129,13 @@ fun StoreJson.toStoreLight(): Store {
                  contact = contact?.toContact(),
                  services = services?.map { it.toService() },
                  eCommerceServices = eCommerceServices?.filter { AccessMode.fromValue(it) != null }?.map { ECommerceService(AccessMode.fromValue(it)!!) },
-                 openingDays = openingDaysToMap(),
+                 openingDays = openingDays,
                  distance = distance,
-                 openTill = null)
+                 openTill = computeOpenTill(openingDays, Calendar.getInstance().timeInMillis))
+
 }
 
-fun StoreJson.openingDaysToMap(): LinkedHashMap<String, MutableList<TimeSlot>>? {
+private fun StoreJson.openingDaysToMap(): LinkedHashMap<String, MutableList<TimeSlot>>? {
     if (openingDays == null || openingDays.isEmpty())
         return null
     val map: LinkedHashMap<String, MutableList<TimeSlot>> = linkedMapOf()
@@ -171,4 +150,25 @@ fun StoreJson.openingDaysToMap(): LinkedHashMap<String, MutableList<TimeSlot>>? 
     }
 
     return map
+}
+
+private fun computeOpenTill(openingDays: LinkedHashMap<String, MutableList<TimeSlot>>?, now: Long): Long? {
+    val nowDate = Date(now)
+    val dateFormat = SimpleDateFormat("EEEE", Locale.FRENCH)
+    val dayOfWeek = dateFormat.format(nowDate)
+    var time: String? = null
+    openingDays?.get(dayOfWeek).apply {
+        time = this?.get(this.lastIndex)?.to
+    }
+    if (time == null) return null
+    val formatter = SimpleDateFormat("HH:mm", Locale.FRENCH)
+    val closingTime = Calendar.getInstance().apply { setTime(formatter.parse(time)) }
+    val cal = Calendar.getInstance().apply {
+        setTime(nowDate)
+        set(Calendar.HOUR_OF_DAY, closingTime.get(Calendar.HOUR_OF_DAY))
+        set(Calendar.MINUTE, closingTime.get(Calendar.MINUTE))
+        set(Calendar.SECOND, 0)
+        set(Calendar.MILLISECOND, 0)
+    }
+    return cal.timeInMillis
 }

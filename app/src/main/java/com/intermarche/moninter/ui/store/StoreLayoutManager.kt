@@ -11,7 +11,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.data.store.Store.AccessMode
 import com.intermarche.moninter.data.store.Store.Services
-import com.intermarche.moninter.utils.Clock
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint
@@ -122,9 +121,7 @@ class StoreLayoutManager(private val rootView: View) {
                         addView((header as StoreExpandableListHeaderLayout)
                                         .apply {
                                             bind(R.drawable.ic_access_time,
-                                                 it.getOpeningHoursMsg(object : Clock {
-                                                     override fun getCurrentTime() = Calendar.getInstance().timeInMillis
-                                                 },
+                                                 it.getOpeningHoursMsg(Calendar.getInstance().timeInMillis,
                                                                        it.openTill,
                                                                        context.getString(R.string.store_locator_cell_closed_msg),
                                                                        context.getString(R.string.store_locator_cell_open_till_msg)))

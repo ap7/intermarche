@@ -10,7 +10,6 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
-import com.intermarche.moninter.utils.Clock
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.tint
@@ -32,9 +31,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
         storeNameTextView.text = model.storeLabel
 
         storeDetail.text = context.getString(R.string.store_locator_cell_detail, model.storeDetail,
-                                             model.store.getOpeningHoursMsg(object : Clock {
-                                                 override fun getCurrentTime() = Calendar.getInstance().timeInMillis
-                                             },
+                                             model.store.getOpeningHoursMsg(Calendar.getInstance().timeInMillis,
                                                                             model.store.openTill,
                                                                             context.getString(R.string.store_locator_cell_closed_msg),
                                                                             context.getString(R.string.store_locator_cell_open_till_msg)))

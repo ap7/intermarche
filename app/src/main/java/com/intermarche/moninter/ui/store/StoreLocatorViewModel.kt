@@ -66,9 +66,6 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                 .map {
                     it.map {
                         val distance = it.address.latLon.distance(latLon)
-                        it.openTill = it.computeOpenTill(object : Clock {
-                            override fun getCurrentTime() = Calendar.getInstance().timeInMillis
-                        })
                         StoreCellLayout.Model(
                                 storeDetail = DistanceFormatter.formatDistance(distance),
                                 storeLabel = SpannableStringBuilder(it.modelLabel)

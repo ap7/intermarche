@@ -80,7 +80,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                                         .enableAutoManage(this, this)
                                                         .build(), Geocoder(this, Locale.getDefault())),
                 storeRepository = NetworkStoreRepository(HttpApiFactory(BuildConfig.STORE_API_BASE_URL).createHttpAPi()),
-                userPreferences = UserPreferences(AndroidSharedPreferencesStorage(this))
+                userPreferences = UserPreferences(AndroidSharedPreferencesStorage(this)),
+                locale = Locale.getDefault()
         )
     }
 

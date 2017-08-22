@@ -19,6 +19,7 @@ import org.mockito.BDDMockito
 import org.mockito.Mock
 import org.mockito.Mockito
 import org.mockito.junit.MockitoJUnitRunner
+import java.util.Locale
 
 @RunWith(MockitoJUnitRunner.Silent::class)
 class StoreLocatorViewModelTest {
@@ -29,9 +30,10 @@ class StoreLocatorViewModelTest {
     @Mock lateinit var placeSearch: PlaceSearch
     @Mock lateinit var storeRepository: StoreRepository
     @Mock lateinit var prefsStorage: PreferencesStorage
+    private val locale = Locale.FRANCE
     @Before
     fun before() {
-        viewModel = StoreLocatorViewModel(locationSource, placeSearch, storeRepository, UserPreferences(prefsStorage))
+        viewModel = StoreLocatorViewModel(locationSource, placeSearch, storeRepository, UserPreferences(prefsStorage), locale)
     }
 
     @Test

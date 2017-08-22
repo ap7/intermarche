@@ -32,7 +32,6 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
 
         storeDetail.text = context.getString(R.string.store_locator_cell_detail, model.storeDetail,
                                              model.store.getOpeningHoursMsg(Calendar.getInstance().timeInMillis,
-                                                                            model.store.openTill,
                                                                             context.getString(R.string.store_locator_cell_closed_msg),
                                                                             context.getString(R.string.store_locator_cell_open_till_msg)))
         setOnClickListener { onStoreClickListener?.onStoreClick(model) }

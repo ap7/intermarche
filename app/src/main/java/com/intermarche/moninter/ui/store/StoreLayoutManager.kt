@@ -122,7 +122,6 @@ class StoreLayoutManager(private val rootView: View) {
                                         .apply {
                                             bind(R.drawable.ic_access_time,
                                                  it.getOpeningHoursMsg(Calendar.getInstance().timeInMillis,
-                                                                       it.openTill,
                                                                        context.getString(R.string.store_locator_cell_closed_msg),
                                                                        context.getString(R.string.store_locator_cell_open_till_msg)))
                                             setOnClickListener {

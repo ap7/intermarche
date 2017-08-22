@@ -29,7 +29,7 @@ data class Store @ParcelConstructor constructor(
         val openTill: Long?) {
 
 
-    fun getOpeningHoursMsg(now: Long, openTill: Long?, closedMsg: String, openTillMsg: String): String {
+    fun getOpeningHoursMsg(now: Long, closedMsg: String, openTillMsg: String): String {
         var msg = closedMsg
         openTill?.let {
             val cal = Calendar.getInstance().apply {

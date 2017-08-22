@@ -11,7 +11,7 @@ object DistanceFormatter {
 
     fun formatDistance(locale: Locale, distance: Int): String {
         return synchronized(this) {
-            if (locale != DistanceFormatter.currentLocale) DistanceFormatter.numberFormat = NumberFormat.getCurrencyInstance(locale)
+            if (locale != DistanceFormatter.currentLocale) DistanceFormatter.numberFormat = DecimalFormat.getInstance(locale)
             if (distance > 1000)
                 "${numberFormat.apply {
                     maximumFractionDigits = 1

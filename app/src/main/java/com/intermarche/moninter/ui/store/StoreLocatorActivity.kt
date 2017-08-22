@@ -87,6 +87,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     private val compositeDisposable = CompositeDisposable()
     private var locationPermissionGranted = false
     private var shouldCollapseStoresBottomSheet = false
+    private var shouldCenterMap: Boolean = true
     private var minStoreResults = 20
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -107,6 +108,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 }
 
                 override fun onStoreClick(store: Model) {
+                    shouldCenterMap = false
                     StoreDetailActivity.start(this@StoreLocatorActivity, store.store)
                 }
             }
@@ -204,6 +206,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         super.onResume()
         val myStoreId = viewModel.getStore()
         compositeDisposable += storeMapManager.map.toMaybe()
+                .filter { shouldCenterMap }
                 .flatMap {
                     viewModel.observeLastKnownLocation()
                             .map { it to LOCAL_ZOOM }
@@ -219,6 +222,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 .doOnNext { storeListLayoutManager.isLoading = true }
                 .switchMap { (cameraPosition, latLonBounds) ->
                     viewModel.requestStoresNearby(cameraPosition.target.toLatLon(), latLonBounds, minStoreResults)
+                            .doOnError { runOnUiThread { storeListLayoutManager.isLoading = false } }
                             .onErrorResumeNext(Observable.empty())
                             .subscribeOn(ItmSchedulers.io())
                 }
@@ -259,6 +263,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         }
 
         compositeDisposable += storeMapManager.observeStoreClicked().subscribe {
+            shouldCenterMap = false
             StoreDetailActivity.start(this@StoreLocatorActivity, it.store)
         }
     }

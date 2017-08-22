@@ -6,7 +6,7 @@ data class StoresSearchResponse(@SerializedName("longitude") val longitude: Doub
                                 @SerializedName("latitute") val latitude: Double,
                                 @SerializedName("zone") val zone: StoresSearchResponse.Zone,
                                 @SerializedName("nombreResult") val nbResult: Int,
-                                @SerializedName("resultats") val results: List<StoreLightJson>) {
+                                @SerializedName("resultats") val results: List<StoreJson>) {
 
     data class Zone(@SerializedName("nw") val northWest: LatLon,
                     @SerializedName("se") val southEast: LatLon)

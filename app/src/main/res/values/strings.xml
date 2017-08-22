@@ -20,12 +20,16 @@
     <string name="store_detail_cta_goto_label">Aller</string>
     <string name="store_detail_cta_goto_msg">Choisissez votre application</string>
     <string name="store_detail_cta_call_label">Appeler</string>
+    <string name="store_detail_label">%1$s %2$s %3$s</string>
     <string name="store_detail_opening_hours_title">Horaires d\'ouverture</string>
     <string name="store_detail_opening_hours_value">%1$s - %2$s</string>
     <string name="store_detail_services_title">Services</string>
     <string name="store_locator_access_mode">Mode d\'accès</string>
     <string name="store_locator_cell_choose_label">Choisir</string>
     <string name="store_locator_cell_chosen_label">Mon magasin</string>
+    <string name="store_locator_cell_open_till_msg">Ouvert jusqu\'à</string>
+    <string name="store_locator_cell_closed_msg">Fermé</string>
+    <string name="store_locator_cell_detail">%1$s • %2$s</string>
     <string name="store_locator_delivery">Livraison</string>
     <string name="store_locator_drive">Drive</string>
     <string name="store_locator_drive_24">Drive 24/24</string>

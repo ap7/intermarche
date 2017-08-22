@@ -1,5 +1,9 @@
 package com.intermarche.moninter.ui.store
 
+import android.graphics.Typeface
+import android.text.Spannable
+import android.text.SpannableStringBuilder
+import android.text.style.StyleSpan
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.LatLonBounds
@@ -9,15 +13,15 @@ import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
+import com.intermarche.moninter.utils.Clock
+import com.intermarche.moninter.utils.DistanceFormatter
 import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.functions.BiFunction
-import java.text.SimpleDateFormat
 import java.util.Calendar
-import java.util.Locale
 
 class StoreLocatorViewModel(private val locationSource: LocationSource,
                             private val placeSearch: PlaceSearch,
@@ -62,12 +66,17 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                 .map {
                     it.map {
                         val distance = it.address.latLon.distance(latLon)
-
-                        val openTill = it.calculateOpenTill()
-                        it.openTill = openTill
+                        it.openTill = it.computeOpenTill(object : Clock {
+                            override fun getCurrentTime() = Calendar.getInstance().timeInMillis
+                        })
                         StoreCellLayout.Model(
-                                storeDetail = if (openTill.isEmpty()) "${it.distance}m" else "${it.distance}m • $openTill",
-                                storeLabel = "${it.modelLabel} ${it.tradeNameLabel}",
+                                storeDetail = DistanceFormatter.formatDistance(distance),
+                                storeLabel = SpannableStringBuilder(it.modelLabel)
+                                        .apply {
+                                            setSpan(StyleSpan(Typeface.BOLD),
+                                                    0, it.modelLabel.length,
+                                                    Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+                                        }.append(" ${it.tradeNameLabel} ${it.address.townLabel}"),
                                 distance = distance,
                                 store = it
                         )
@@ -76,10 +85,9 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
         return Observable.combineLatest(
                 storesNearBy.toObservable(), storeServiceFilterRelay,
                 BiFunction<StoreServiceFilter, List<StoreService>, StoreServiceFilter.Result> { filter, storeServices ->
-                    val services = storeServices
-                    if (services.isEmpty()) services.toMutableList().apply { add(StoreService.NONE) }
-                    filter.find(services)
-                })
+                    if (storeServices.isEmpty()) storeServices.toMutableList().apply { add(StoreService.NONE) }
+                    filter.find(storeServices)
+                }).doOnError { errorsRelay.accept(it) }
     }
 
     fun observePlaceSearchResult(scheduler: Scheduler = ItmSchedulers.io()): Observable<PlaceSearch.Address> {

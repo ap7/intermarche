@@ -4,16 +4,14 @@ import com.google.gson.annotations.SerializedName
 
 data class StoreJson(
         @SerializedName("codePdv") val pos: String,
-        @SerializedName("tradeNameId") val tradeNameId: String,
         @SerializedName("tradeNameLabel") val tradeNameLabel: String,
-        @SerializedName("modelId") val modelId: String,
         @SerializedName("modelLabel") val modelLabel: String,
-        @SerializedName("distance") val distance: Int?,
         @SerializedName("contact") val contact: Contact?,
+        @SerializedName("distance") val distance: Int?,
         @SerializedName("address") val address: Address,
         @SerializedName("services") val services: List<Service>?,
-        @SerializedName("ECommerceServices") val eCommerceServices: ECommerceServices?,
-        @SerializedName("openingHours") val openingDays: MutableList<OpeningDay>?) {
+        @SerializedName("serviceEcom") val eCommerceServices: List<String>?,
+        @SerializedName("openingHours") val openingDays: List<OpeningDay>?) {
 
     data class Address(@SerializedName("address") val address: String?,
                        @SerializedName("additionalAddress") val additionalAddress: String?,
@@ -26,11 +24,6 @@ data class StoreJson(
     data class Service(@SerializedName("serviceCode") val serviceCode: String,
                        @SerializedName("serviceName") val serviceName: String,
                        @SerializedName("serviceLabel") val serviceLabel: String)
-
-    data class ECommerceServices(@SerializedName("drive") val drive: Boolean,
-                                 @SerializedName("pickup") val pickup: Boolean,
-                                 @SerializedName("delivery") val delivery: Boolean,
-                                 @SerializedName("drive24") val drive24: Boolean)
 
     data class OpeningDay(@SerializedName("day") val day: String,
                           @SerializedName("creneaux") val slots: MutableList<TimeSlot>)

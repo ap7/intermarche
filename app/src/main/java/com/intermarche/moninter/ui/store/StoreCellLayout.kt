@@ -8,13 +8,13 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.store.StoreLight
+import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
-import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.FUEL
-import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.NONE
+import com.intermarche.moninter.utils.Clock
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.tint
+import java.util.Calendar
 
 class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
     private val storeNameTextView by bindView<TextView>(R.id.store_locator_store_cell_name)
@@ -30,7 +30,14 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
 
     fun bind(model: Model, isMyStore: Boolean) {
         storeNameTextView.text = model.storeLabel
-        storeDetail.text = model.storeDetail
+
+        storeDetail.text = context.getString(R.string.store_locator_cell_detail, model.storeDetail,
+                                             model.store.getOpeningHoursMsg(object : Clock {
+                                                 override fun getCurrentTime() = Calendar.getInstance().timeInMillis
+                                             },
+                                                                            model.store.openTill,
+                                                                            context.getString(R.string.store_locator_cell_closed_msg),
+                                                                            context.getString(R.string.store_locator_cell_open_till_msg)))
         setOnClickListener { onStoreClickListener?.onStoreClick(model) }
         if (!isMyStore) {
             storeChoose.compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
@@ -49,14 +56,14 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
         if (StoreService.FUEL.isAvailable(servicesArray)) gas.visibility = View.VISIBLE else gas.visibility = View.GONE
     }
 
-    fun storeSelected() {
+    private fun storeSelected() {
         storeChoose.compoundDrawables[1].tint(context.getColorCompat(R.color.light_grey))
         storeChoose.setTextColor(context.getColorCompat(R.color.light_grey))
         storeChoose.setText(R.string.store_locator_cell_chosen_label)
         storeChoose.setOnClickListener(null)
     }
 
-    data class Model(val store: StoreLight,
+    data class Model(val store: Store,
                      val storeLabel: CharSequence,
                      val storeDetail: CharSequence,
                      val distance: Int) {

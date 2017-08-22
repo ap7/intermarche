@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.store
 
-import com.intermarche.moninter.data.store.StoreLight
+import com.intermarche.moninter.data.store.Store
 import java.util.TreeMap
 
 
@@ -28,18 +28,21 @@ class StoreServiceFilter(private val algorithm: FilterAlgorithm<StoreCellLayout.
         DRIVE24(2, "D24"),
         DRIVE_PEDESTRIAN(4, "DP"),
         DELIVERY(8, "LAD"),
-        FUEL(16, "FUE");
+        FUEL(16, "ess24");
 
         fun isAvailable(mask: Int): Boolean = value and mask == value
 
         companion object {
-            fun from(store: StoreLight): Int {
+            fun from(store: Store): Int {
                 var mask = 0
-                store.eCommerceServices?.let {
-                    mask = mask or if (it.delivery) StoreService.DELIVERY.value else 0
-                    mask = mask or if (it.drive) StoreService.DRIVE.value else 0
-                    mask = mask or if (it.drive24) StoreService.DRIVE24.value else 0
-                    mask = mask or if (it.pickup) StoreService.DRIVE_PEDESTRIAN.value else 0
+                store.eCommerceServices?.forEach {
+                    mask = when (it.accessMode) {
+
+                        Store.AccessMode.DRIVE -> mask or StoreService.DRIVE.value
+                        Store.AccessMode.DRIVE24 -> mask or StoreService.DRIVE24.value
+                        Store.AccessMode.DRIVE_PEDESTRIAN -> mask or StoreService.DRIVE_PEDESTRIAN.value
+                        Store.AccessMode.DELIVERY -> mask or StoreService.DELIVERY.value
+                    }
                 }
                 store.services?.let {
                     mask = mask or if (it.find { it.serviceCode == StoreService.FUEL.code } != null) StoreService.FUEL.value else 0

@@ -28,8 +28,10 @@ class SplashScreenActivity : AppCompatActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        val store = Parcels.unwrap<Store>(data?.getParcelableExtra(StoreLocatorActivity.EXTRA_STORE))
-        SignUpActivity.start(this, store)
+        if (resultCode == RESULT_OK) {
+            val store = Parcels.unwrap<Store>(data?.getParcelableExtra(StoreLocatorActivity.EXTRA_STORE))
+            SignUpActivity.start(this, store)
+        }
         finish()
     }
 }

@@ -20,7 +20,7 @@ import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.data.store.Store.Address
 import com.intermarche.moninter.rx.plusAssign
-import com.intermarche.moninter.ui.store.StoreLayoutManager.OnCtaClickListener
+import com.intermarche.moninter.ui.store.StoreDetailLayoutManager.OnCtaClickListener
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
@@ -52,7 +52,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
     private val compositeDisposable = CompositeDisposable()
 
     private lateinit var storeMapManager: StoreMapManager
-    private lateinit var storeLayoutManager: StoreLayoutManager
+    private lateinit var storeDetailLayoutManager: StoreDetailLayoutManager
 
     private lateinit var store: Store
 
@@ -84,8 +84,8 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
                 }
             }
         }
-        storeLayoutManager = StoreLayoutManager(findViewById(android.R.id.content))
-        storeLayoutManager.apply {
+        storeDetailLayoutManager = StoreDetailLayoutManager(findViewById(android.R.id.content))
+        storeDetailLayoutManager.apply {
             onCtaClickListener = object : OnCtaClickListener {
                 override fun onCallClick(tel: String) {
                     val intent = Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", tel, null))
@@ -120,7 +120,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
             }
         }
         val myStoreId = viewModel.getStore()?.id
-        storeLayoutManager.bind(store, myStoreId.equals(store.id))
+        storeDetailLayoutManager.bind(store, myStoreId.equals(store.id))
     }
 
     override fun onResume() {

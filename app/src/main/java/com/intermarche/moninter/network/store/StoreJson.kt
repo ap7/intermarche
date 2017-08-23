@@ -22,8 +22,7 @@ data class StoreJson(
                        @SerializedName("region") val region: String?)
 
     data class Service(@SerializedName("serviceCode") val serviceCode: String,
-                       @SerializedName("serviceName") val serviceName: String,
-                       @SerializedName("serviceLabel") val serviceLabel: String)
+                       @SerializedName("serviceName") val serviceName: String)
 
     data class OpeningDay(@SerializedName("day") val day: String,
                           @SerializedName("creneaux") val slots: MutableList<TimeSlot>)

@@ -28,7 +28,6 @@ data class Store @ParcelConstructor constructor(
         val distance: Int?,
         val openTill: Long?) {
 
-
     fun getOpeningHoursMsg(now: Long, closedMsg: String, openTillMsg: String): String {
         var msg = closedMsg
         openTill?.let {
@@ -41,7 +40,7 @@ data class Store @ParcelConstructor constructor(
         return msg
     }
 
-    fun getTimeSlotsMsg(slots: MutableList<TimeSlot>): String {
+    fun getTimeSlotsMsg(slots: List<TimeSlot>): String {
         return (0 until slots.size).fold(arrayListOf<String>()) { sb, index ->
             sb.apply {
                 slots[index].let {
@@ -169,8 +168,7 @@ private fun computeOpenTill(openingDays: LinkedHashMap<String, MutableList<TimeS
     val dayOfWeek = dateFormat.format(nowDate)
     var time: String? = null
     openingDays?.get(dayOfWeek)?.let {
-        if (it.isNotEmpty())
-            time = it[it.lastIndex].to
+        if (it.isNotEmpty()) time = it[it.lastIndex].to
     }
     if (time == null) return null
     val formatter = SimpleDateFormat("HH:mm", Locale.FRENCH)

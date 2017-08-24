@@ -10,6 +10,7 @@ import android.location.Geocoder
 import android.os.Bundle
 import android.support.design.widget.BottomSheetBehavior.STATE_COLLAPSED
 import android.support.design.widget.BottomSheetBehavior.STATE_HIDDEN
+import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat.requestPermissions
 import android.support.v4.app.ActivityCompat.shouldShowRequestPermissionRationale
 import android.support.v4.content.ContextCompat.checkSelfPermission
@@ -34,7 +35,10 @@ import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.NetworkStoreRepository
 import com.intermarche.moninter.data.store.Store
+import com.intermarche.moninter.network.BusinessException
 import com.intermarche.moninter.network.HttpApiFactory
+import com.intermarche.moninter.network.NetworkUnavailableException
+import com.intermarche.moninter.network.ServiceUnavailableException
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.store.SearchLayoutManager.OnQueryListener
@@ -96,6 +100,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     private var shouldCollapseStoresBottomSheet = false
     private var shouldCenterMap: Boolean = true
     private var minStoreResults = 20
+
+    private val snackbars = arrayListOf<Snackbar>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -239,12 +245,13 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 .doOnNext { storeListLayoutManager.isLoading = true }
                 .switchMap { (cameraPosition, latLonBounds) ->
                     viewModel.requestStoresNearby(cameraPosition.target.toLatLon(), latLonBounds, minStoreResults)
-                            .doOnError { runOnUiThread { storeListLayoutManager.isLoading = false } }
                             .onErrorResumeNext(Observable.empty())
+                            .defaultIfEmpty(StoreServiceFilter.Result(listOf(), 0))
                             .subscribeOn(ItmSchedulers.io())
                 }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { result ->
+                    if (result.filteredStores.isNotEmpty()) snackbars.forEach { it.dismiss() }
                     storeListLayoutManager.bind(result.filteredStores, myStoreId)
                     storeMapManager.setMarkers(result.filteredStores)
                     filterDrawerManager.setActivatedFilters(result.activatedFilters)
@@ -270,6 +277,14 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
         compositeDisposable += viewModel.observeErrors().subscribe { error ->
             Log.e(StoreLocatorActivity::class.java.canonicalName, "error happened during communication with server ", error)
+            val message = when (error) {
+                is NetworkUnavailableException, is ServiceUnavailableException -> R.string.search_error_service_unavailable
+                is BusinessException -> R.string.search_error_business
+                else -> R.string.search_error_unexpected
+            }
+            displaySnackbar(message, R.string.search_snackbar_cta_ok) { snackbar ->
+                snackbar.dismiss()
+            }
         }
 
         compositeDisposable += storeMapManager.observeStoreSelection().subscribe {
@@ -344,5 +359,12 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
          * An unresolvable error has occurred and a connection to Google APIs could not be established.
          * Display an error message, or handle the failure silently
          **/
+    }
+
+    fun displaySnackbar(messageResId: Int, actionResId: Int, action: (Snackbar) -> Unit) {
+        snackbars += Snackbar.make(findViewById(android.R.id.content), messageResId, Snackbar.LENGTH_INDEFINITE).apply {
+            setAction(actionResId) { action(this) }
+            setActionTextColor(getColorCompat(R.color.white))
+        }.apply { show() }
     }
 }

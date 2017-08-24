@@ -17,7 +17,7 @@ import com.intermarche.moninter.utils.tint
 import java.util.Calendar
 
 
-class StoreLayoutManager(private val rootView: View) {
+class StoreDetailLayoutManager(private val rootView: View) {
 
     interface OnCtaClickListener {
         fun onCallClick(tel: String)
@@ -135,14 +135,7 @@ class StoreLayoutManager(private val rootView: View) {
                                             .apply { text = day.capitalize() }
                                     findViewById<TextView>(R.id.store_opening_days_cell_hours)
                                             .apply {
-                                                val hours = (0 until slots.size).fold(arrayListOf<String>()) { sb, index ->
-                                                    sb.apply {
-                                                        slots[index].let {
-                                                            if (it.from.isNotEmpty()
-                                                                    && it.to.isNotEmpty()) add("${it.from} - ${it.to}")
-                                                        }
-                                                    }
-                                                }.joinToString(" / ")
+                                                val hours = it.getTimeSlotsMsg(slots)
                                                 text = hours
                                             }
 
@@ -197,4 +190,5 @@ class StoreLayoutManager(private val rootView: View) {
             }
         }
     }
+
 }

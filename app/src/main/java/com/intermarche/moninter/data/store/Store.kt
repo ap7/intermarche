@@ -28,7 +28,6 @@ data class Store @ParcelConstructor constructor(
         val distance: Int?,
         val openTill: Long?) {
 
-
     fun getOpeningHoursMsg(now: Long, closedMsg: String, openTillMsg: String): String {
         var msg = closedMsg
         openTill?.let {
@@ -39,6 +38,17 @@ data class Store @ParcelConstructor constructor(
             if (cal.timeInMillis < it) msg = "$openTillMsg ${formatter.format(Date(it))}"
         }
         return msg
+    }
+
+    fun getTimeSlotsMsg(slots: List<TimeSlot>): String {
+        return (0 until slots.size).fold(arrayListOf<String>()) { sb, index ->
+            sb.apply {
+                slots[index].let {
+                    if (it.from.isNotEmpty()
+                            && it.to.isNotEmpty()) add("${it.from} - ${it.to}")
+                }
+            }
+        }.joinToString(" / ")
     }
 
     enum class AccessMode(val value: String, val label: String) {
@@ -120,7 +130,7 @@ fun StoreJson.Contact.toContact() = Contact(tel = tel,
                                             fax = fax,
                                             mobile = mobile)
 
-fun StoreJson.toStoreLight(): Store {
+fun StoreJson.toStore(now: Long = Calendar.getInstance().timeInMillis): Store {
     val openingDays = openingDaysToMap()
     return Store(id = pos,
                  tradeNameLabel = tradeNameLabel.toLowerCase().capitalize(),
@@ -131,7 +141,7 @@ fun StoreJson.toStoreLight(): Store {
                  eCommerceServices = eCommerceServices?.filter { AccessMode.fromValue(it) != null }?.map { ECommerceService(AccessMode.fromValue(it)!!) },
                  openingDays = openingDays,
                  distance = distance,
-                 openTill = computeOpenTill(openingDays, Calendar.getInstance().timeInMillis))
+                 openTill = computeOpenTill(openingDays, now))
 
 }
 
@@ -157,8 +167,8 @@ private fun computeOpenTill(openingDays: LinkedHashMap<String, MutableList<TimeS
     val dateFormat = SimpleDateFormat("EEEE", Locale.FRENCH)
     val dayOfWeek = dateFormat.format(nowDate)
     var time: String? = null
-    openingDays?.get(dayOfWeek).apply {
-        time = this?.get(this.lastIndex)?.to
+    openingDays?.get(dayOfWeek)?.let {
+        if (it.isNotEmpty()) time = it[it.lastIndex].to
     }
     if (time == null) return null
     val formatter = SimpleDateFormat("HH:mm", Locale.FRENCH)

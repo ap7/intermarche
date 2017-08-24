@@ -18,7 +18,7 @@ class NetworkStoreRepository(private val storeApi: StoreApi) : StoreRepository {
                                query.minResult,
                                query.latLon.latitude,
                                query.latLon.longitude).map { response ->
-            response.results.map { it.toStoreLight() }
+            response.results.map { it.toStore() }
         }
     }
 }

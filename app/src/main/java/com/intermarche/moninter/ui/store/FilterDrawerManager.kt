@@ -58,19 +58,20 @@ class FilterDrawerManager(private val filterDrawer: DrawerLayout) {
         initListeners(onCheckedChangeListener)
 
         resetButton.setOnClickListener {
-            invokeListener = false
-
-            driveCheckBox.isChecked = false
-            drivePedestrianCheckBox.isChecked = false
-            drive24CheckBox.isChecked = false
-            deliveryCheckBox.isChecked = false
-            fuelCheckBox.isChecked = false
-
-            onFilterChangedListener?.invoke(activeFilters)
-            invokeListener = true
+            resetFilters()
         }
     }
 
+    fun resetFilters(){
+        invokeListener = false
+        driveCheckBox.isChecked = false
+        drivePedestrianCheckBox.isChecked = false
+        drive24CheckBox.isChecked = false
+        deliveryCheckBox.isChecked = false
+        fuelCheckBox.isChecked = false
+        onFilterChangedListener?.invoke(activeFilters)
+        invokeListener = true
+    }
 
     fun isDrawerOpen() = filterDrawer.isDrawerOpen(Gravity.END)
     fun closeDrawer() {

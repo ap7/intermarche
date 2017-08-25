@@ -147,6 +147,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             onQueryListener = object : OnQueryListener {
                 override fun onQuerySubmit(query: PlaceQuery): Boolean {
                     clearFocus()
+                    filterDrawerManager.resetFilters()
                     return viewModel.newPlaceQuery(query)
                 }
 

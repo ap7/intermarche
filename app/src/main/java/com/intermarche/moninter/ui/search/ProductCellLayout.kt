@@ -6,10 +6,12 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.support.constraint.ConstraintLayout
+import android.support.constraint.Guideline
 import android.util.AttributeSet
 import android.view.View
 import android.widget.ImageButton
 import android.widget.ImageView
+import android.widget.Space
 import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
@@ -43,8 +45,13 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private val quantityTextView by bindView<TextView>(R.id.search_result_cell_quantity)
     private val volumeTextView by bindView<TextView>(R.id.search_result_cell_volume)
     private val unavailableProductTextView by bindView<TextView>(R.id.search_result_cell_unavailable_product)
+    private val moreDetailsCtaTextView by bindView<TextView>(R.id.search_result_cell_more_details_cta)
+    private val closeQuickView by bindView<ImageView>(R.id.search_result_cell_quickview_close)
+    private val imageVerGuideline by bindView<Guideline>(R.id.search_result_cell_image_ver_guideline)
+    private val imageHorGuideline by bindView<Guideline>(R.id.search_result_cell_image_hor_guideline)
+    private val quickViewPromoLabel by bindView<Space>(R.id.space_quickview_promo_label)
 
-    private var listener: ShoppingCartClickListener? = null
+    private var listener: ProductClickListener? = null
 
     var quantity: Int by Delegates.observable(0) { _, old, new ->
         (tag as Model).apply {
@@ -73,6 +80,52 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
     }
 
+    private var isExpanded: Boolean by Delegates.observable(false) { _, _, new ->
+        when (new) {
+            true -> {
+                quickViewPromoLabel.visibility = View.VISIBLE
+                closeQuickView.visibility = View.VISIBLE
+                moreDetailsCtaTextView.visibility = View.VISIBLE
+                descriptionTextView.maxLines = 3
+                (descriptionTextView.layoutParams as ConstraintLayout.LayoutParams).apply {
+                    endToStart = ConstraintLayout.LayoutParams.UNSET
+                    endToEnd = ConstraintLayout.LayoutParams.PARENT_ID
+
+                }
+                (imageVerGuideline.layoutParams as ConstraintLayout.LayoutParams).apply {
+                    guideBegin = context.resources.getDimension(R.dimen.product_cell_image_expanded_width).toInt()
+                    imageVerGuideline.layoutParams = this
+                }
+
+                (imageHorGuideline.layoutParams as ConstraintLayout.LayoutParams).apply {
+                    guideBegin = context.resources.getDimension(R.dimen.product_cell_image_expanded_height).toInt()
+                    imageHorGuideline.layoutParams = this
+                }
+            }
+            false -> {
+                quickViewPromoLabel.visibility = View.GONE
+                closeQuickView.visibility = View.GONE
+                moreDetailsCtaTextView.visibility = View.GONE
+                descriptionTextView.maxLines = 2
+                (descriptionTextView.layoutParams as ConstraintLayout.LayoutParams).apply {
+                    endToStart = R.id.search_result_cell_description_guideline
+                    endToEnd = ConstraintLayout.LayoutParams.UNSET
+
+                }
+                (imageVerGuideline.layoutParams as ConstraintLayout.LayoutParams).apply {
+                    guideBegin = context.resources.getDimension(R.dimen.product_cell_image_normal_width).toInt()
+                    imageVerGuideline.layoutParams = this
+                }
+
+                (imageHorGuideline.layoutParams as ConstraintLayout.LayoutParams).apply {
+                    guideBegin = context.resources.getDimension(R.dimen.product_cell_image_normal_height).toInt()
+                    imageHorGuideline.layoutParams = this
+                }
+
+            }
+        }
+    }
+
     fun init() {
         priceTextView.typeface = FontProvider.getFont(context, FontType.INTER, Typeface.BOLD)
         volumePriceTextView.typeface = FontProvider.getFont(context, FontType.INTER, Typeface.NORMAL)
@@ -84,8 +137,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         originPriceTextView.paintFlags = originPriceTextView.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
     }
 
-
-    fun bind(model: Model) {
+    fun bind(model: Model, isExpanded: Boolean) {
         init()
         model.apply {
             tag = this
@@ -94,7 +146,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             priceTextView.text = price
             volumePriceTextView.text = unitMeasurePrice
             if (product.volume != null) {
-                volumeTextView.text = "${product.volume}${product.measureUnit.code}"
+                volumeTextView.text = context.getString(R.string.search_product_volume, product.volume, product.measureUnit.code)
             } else
                 volumeTextView.visibility = GONE
             if (priceOrigin != null) {
@@ -104,6 +156,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 priceTextView.setTextColor(context.getColorCompat(R.color.text_black))
                 originPriceTextView.visibility = GONE
             }
+            this@ProductCellLayout.isExpanded = isExpanded
             this@ProductCellLayout.quantity = quantity
             val isProductAvailable = product.stock > 0
             setProductAvailable(this, isProductAvailable)
@@ -111,6 +164,18 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 if (!isProductAvailable)
                     apply(RequestOptions().transform(GrayscaleTransformation(this@ProductCellLayout.context)))
             }.into(imageView)
+
+            closeQuickView.setOnClickListener {
+                listener?.onQuickViewCloseClick(this)
+            }
+
+            setOnClickListener {
+                if (!this@ProductCellLayout.isExpanded) {
+                    listener?.onProductFirstClick(this)
+                } else {
+                    //TODO Open product details
+                }
+            }
 
         }
 
@@ -144,11 +209,13 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
     }
 
-    fun setOnShoppingCartClickListener(l: ShoppingCartClickListener) {
+    fun setOnShoppingCartClickListener(l: ProductClickListener) {
         listener = l
     }
 
-    interface ShoppingCartClickListener {
+    interface ProductClickListener {
+        fun onProductFirstClick(model: Model)
+        fun onQuickViewCloseClick(model: Model)
         fun onShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model)
         fun onShoppingCartQuantityClick(view: ProductCellLayout, model: ProductCellLayout.Model)
     }

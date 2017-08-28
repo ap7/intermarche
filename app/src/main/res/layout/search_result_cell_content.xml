@@ -1,26 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--<android.support.constraint.ConstraintLayout-->
 <com.intermarche.moninter.ui.search.ProductCellLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:animateLayoutChanges="true"
     android:background="@android:color/white"
     android:minHeight="@dimen/product_cell_min_height"
-    android:paddingBottom="10dp"
-    android:paddingTop="10dp">
+    android:paddingBottom="10dp">
+
+    <ImageView
+        android:id="@+id/search_result_cell_quickview_close"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginTop="8dp"
+        android:background="?attr/actionBarItemBackground"
+        android:clickable="true"
+        android:contentDescription="@null"
+        android:focusable="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_close"/>
 
     <ImageView
         android:id="@+id/search_result_cell_image"
-        android:layout_width="95dp"
+        android:layout_width="0dp"
         android:layout_height="0dp"
+        android:layout_marginTop="10dp"
         android:contentDescription="@null"
-        android:padding="16dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/search_result_cell_description"
+        app:layout_constraintBottom_toTopOf="@+id/search_result_cell_image_hor_guideline"
+        app:layout_constraintEnd_toStartOf="@+id/search_result_cell_image_ver_guideline"
         app:layout_constraintHorizontal_chainStyle="spread_inside"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"/>
+        app:layout_constraintTop_toTopOf="@id/search_result_cell_quickview_close"/>
+    <!--app:layout_constraintBottom_toTopOf="@+id/space_quickview_promo_label"-->
+
+    <Space android:id="@+id/space_quickview_promo_label"
+           android:layout_width="100dp"
+           android:layout_height="50dp"
+           android:visibility="gone"
+           app:layout_constraintBottom_toBottomOf="parent"
+           app:layout_constraintStart_toStartOf="parent"
+           app:layout_constraintTop_toBottomOf="@+id/search_result_cell_image"/>
+
+    <android.support.constraint.Guideline
+        android:id="@+id/search_result_cell_image_ver_guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_begin="@dimen/product_cell_image_normal_width"/>
+
+    <android.support.constraint.Guideline
+        android:id="@+id/search_result_cell_image_hor_guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_begin="@dimen/product_cell_image_normal_height"/>
 
     <TextView
         android:id="@+id/search_result_cell_volume"
@@ -30,7 +68,7 @@
         android:padding="2dp"
         android:textColor="@android:color/black"
         android:textSize="10sp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image"
         app:layout_constraintEnd_toEndOf="@+id/search_result_cell_image"
         tools:text="6x50cl"/>
 
@@ -43,7 +81,7 @@
         android:layout_marginStart="10dp"
         app:layout_constraintEnd_toStartOf="@+id/search_result_cell_description_guideline"
         app:layout_constraintStart_toEndOf="@+id/search_result_cell_image"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/search_result_cell_image"
         app:layout_constraintVertical_chainStyle="packed"
         tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette"/>
 
@@ -57,6 +95,16 @@
         app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
         app:layout_constraintTop_toBottomOf="@+id/search_result_cell_description"
         tools:text="La barquette de 100g"/>
+
+    <TextView android:id="@+id/search_result_cell_more_details_cta"
+              style="@style/AppTheme.TextAppearence.ProductCell.MoreDetails"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:background="@drawable/product_more_details_label_shape"
+              android:text="@string/search_product_see_details"
+              app:layout_constraintBottom_toTopOf="@+id/search_result_cell_cart_button"
+              app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"/>
+
 
     <TextView
         android:id="@+id/search_result_cell_origin_price"
@@ -135,7 +183,7 @@
 
     <TextView
         android:id="@+id/search_result_cell_unavailable_product"
-        style="@style/AppTheme.TextAppearence.ProductCell.UnvailableProduct"
+        style="@style/AppTheme.TextAppearence.ProductCell.UnavailableProduct"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:background="@drawable/product_unavailable_label_shape"
@@ -158,8 +206,9 @@
 
     <Space
         android:id="@+id/space"
-        android:layout_width="wrap_content"
+        android:layout_width="60dp"
         android:layout_height="7dp"
+        app:layout_constraintStart_toStartOf="@id/search_result_cell_price"
         app:layout_constraintTop_toTopOf="@+id/search_result_cell_price"/>
 
 

@@ -53,8 +53,8 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
     }
 
     private fun storeSelected() {
-        storeChoose.compoundDrawables[1].tint(context.getColorCompat(R.color.light_grey))
-        storeChoose.setTextColor(context.getColorCompat(R.color.light_grey))
+        storeChoose.compoundDrawables[1].tint(context.getColorCompat(R.color.grey_border))
+        storeChoose.setTextColor(context.getColorCompat(R.color.grey_border))
         storeChoose.setText(R.string.store_locator_cell_chosen_label)
         storeChoose.setOnClickListener(null)
     }

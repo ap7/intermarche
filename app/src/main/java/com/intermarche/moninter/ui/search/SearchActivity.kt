@@ -96,6 +96,14 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
         SearchQuantityPickerDialog.show(this, position, model.product, viewModel.getShoppingCartItem(model.product.ean13)?.units)
     }
 
+    override fun onProductFirstClick(position: Int) {
+        recyclerView.postDelayed({ recyclerView.scrollToPosition(position) }, 10)
+    }
+
+    override fun onQuickViewCloseClick(position: Int) {
+        recyclerView.postDelayed({ recyclerView.scrollToPosition(position) }, 10)
+    }
+
     private fun updateProductCell(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model, newQuantity: Int) {
         adapter.setItemAt(position, model.copy(quantity = newQuantity))
         view.quantity = newQuantity

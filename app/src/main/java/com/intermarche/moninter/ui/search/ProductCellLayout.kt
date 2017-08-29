@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.search
 import android.content.Context
 import android.graphics.Color
 import android.graphics.Paint
-import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.support.constraint.ConstraintLayout
 import android.support.constraint.Guideline
@@ -20,8 +19,6 @@ import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.Product.ProductType
 import com.intermarche.moninter.glide.GrayscaleTransformation
 import com.intermarche.moninter.utils.CharSequenceParcelConverter
-import com.intermarche.moninter.utils.FontProvider
-import com.intermarche.moninter.utils.FontProvider.FontType
 import com.intermarche.moninter.utils.QuantityFormatter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
@@ -126,19 +123,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
     }
 
-    fun init() {
-        priceTextView.typeface = FontProvider.getFont(context, FontType.INTER, Typeface.BOLD)
-        volumePriceTextView.typeface = FontProvider.getFont(context, FontType.INTER, Typeface.NORMAL)
-        descriptionTextView.typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.NORMAL)
-        conditioningTextView.typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.NORMAL)
-        volumeTextView.typeface = FontProvider.getFont(context, FontType.INTER, Typeface.NORMAL)
-        quantityTextView.typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD)
-        originPriceTextView.typeface = FontProvider.getFont(context, FontType.INTER, Typeface.BOLD)
-        originPriceTextView.paintFlags = originPriceTextView.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
-    }
-
     fun bind(model: Model, isExpanded: Boolean) {
-        init()
         model.apply {
             tag = this
             descriptionTextView.text = description
@@ -147,11 +132,14 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             volumePriceTextView.text = unitMeasurePrice
             if (product.volume != null) {
                 volumeTextView.text = context.getString(R.string.search_product_volume, product.volume, product.measureUnit.code)
+                volumeTextView.visibility = View.VISIBLE
             } else
                 volumeTextView.visibility = GONE
             if (priceOrigin != null) {
+                originPriceTextView.paintFlags = originPriceTextView.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
                 originPriceTextView.text = priceOrigin
                 priceTextView.setTextColor(context.getColorCompat(R.color.intermarche_basket_red))
+                originPriceTextView.visibility = View.VISIBLE
             } else {
                 priceTextView.setTextColor(context.getColorCompat(R.color.text_black))
                 originPriceTextView.visibility = GONE
@@ -186,7 +174,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             unavailableProductTextView.visibility = View.GONE
             this@ProductCellLayout.isEnabled = true
             descriptionTextView.setTextColor(context.getColorCompat(R.color.text_black))
-            conditioningTextView.setTextColor(context.getColorCompat(R.color.intermarche_basket_grey))
+            conditioningTextView.setTextColor(context.getColorCompat(R.color.text_light))
             volumeTextView.setTextColor(Color.BLACK)
             val drawable = volumeTextView.background as GradientDrawable
             drawable.setStroke(1, Color.BLACK)
@@ -209,7 +197,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
     }
 
-    fun setOnShoppingCartClickListener(l: ProductClickListener) {
+    fun setOnProductClickListener(l: ProductClickListener) {
         listener = l
     }
 

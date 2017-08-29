@@ -14,7 +14,7 @@ import org.parceler.Parcels
 
 class SearchAdapter(private val context: Context) : RecyclerView.Adapter<ProductCellViewHolder>() {
 
-    private var shoppingCartItemClickListener: OnItemClickListener? = null
+    private var itemClickListener: OnItemClickListener? = null
 
     private enum class ViewType {
         EXPANDED, COLLAPSED
@@ -25,23 +25,25 @@ class SearchAdapter(private val context: Context) : RecyclerView.Adapter<Product
     override fun onBindViewHolder(holder: ProductCellViewHolder, position: Int) {
         holder.view.apply {
             bind(getItem(holder.adapterPosition), holder.isExpanded)
-            setOnShoppingCartClickListener(object : ProductClickListener {
+            setOnProductClickListener(object : ProductClickListener {
                 override fun onQuickViewCloseClick(model: Model) {
                     viewsExpanded.remove(model.product.ean13)
                     notifyItemChanged(holder.adapterPosition)
+                    itemClickListener?.onQuickViewCloseClick(holder.adapterPosition)
                 }
 
                 override fun onProductFirstClick(model: Model) {
                     viewsExpanded.add(model.product.ean13)
                     notifyItemChanged(holder.adapterPosition)
+                    itemClickListener?.onProductFirstClick(holder.adapterPosition)
                 }
 
                 override fun onShoppingCartQuantityClick(view: ProductCellLayout, model: ProductCellLayout.Model) {
-                    shoppingCartItemClickListener?.onShoppingCartQuantityClick(view, holder.adapterPosition, model)
+                    itemClickListener?.onShoppingCartQuantityClick(view, holder.adapterPosition, model)
                 }
 
                 override fun onShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model) {
-                    shoppingCartItemClickListener?.onShoppingCartClick(view, holder.adapterPosition, model)
+                    itemClickListener?.onShoppingCartClick(view, holder.adapterPosition, model)
                 }
             })
         }
@@ -79,12 +81,14 @@ class SearchAdapter(private val context: Context) : RecyclerView.Adapter<Product
     fun onRestoreInstanceState(state: Parcelable) = setData(Parcels.unwrap(state))
 
     fun setOnItemClickListener(l: OnItemClickListener) {
-        shoppingCartItemClickListener = l
+        itemClickListener = l
     }
 
     interface OnItemClickListener {
         fun onShoppingCartClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model)
         fun onShoppingCartQuantityClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model)
+        fun onProductFirstClick(position: Int)
+        fun onQuickViewCloseClick(position: Int)
     }
 
     class ProductCellViewHolder(val view: ProductCellLayout, var isExpanded: Boolean) : ViewHolder(view)

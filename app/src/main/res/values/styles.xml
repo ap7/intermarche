@@ -38,6 +38,7 @@
 
     <style name="AppTheme.TextAppearence.ProductCell.Description" parent="AppTheme">
         <item name="android:textColor">@color/text_black</item>
+        <item name="android:fontFamily">@font/opensans_regular</item>
         <item name="android:textSize">13sp</item>
         <item name="android:ellipsize">end</item>
         <item name="android:maxLines">2</item>
@@ -47,11 +48,12 @@
 
     <style name="AppTheme.TextAppearence.ProductCell.Conditioning"
            parent="AppTheme.TextAppearence.ProductCell.Description">
-        <item name="android:textColor">@color/intermarche_basket_grey</item>
+        <item name="android:textColor">@color/text_light</item>
         <item name="android:maxLines">1</item>
     </style>
 
     <style name="AppTheme.TextAppearence.ProductCell.Price" parent="AppTheme">
+        <item name="android:fontFamily">@font/intermarche_bold</item>
         <item name="android:textColor">@android:color/black</item>
         <item name="android:textSize">18sp</item>
         <item name="android:textStyle">bold</item>
@@ -65,17 +67,24 @@
     </style>
 
     <style name="AppTheme.TextAppearence.ProductCell.VolumePrice" parent="AppTheme">
-        <item name="android:textColor">@color/intermarche_basket_grey</item>
+        <item name="android:textColor">@color/text_light</item>
+        <item name="android:fontFamily">@font/intermarche_regular</item>
         <item name="android:textSize">10sp</item>
-        <item name="android:textStyle">bold</item>
         <item name="android:maxLines">1</item>
         <item name="android:includeFontPadding">false</item>
     </style>
 
     <style name="AppTheme.TextAppearence.ProductCell.Quantity" parent="AppTheme">
         <item name="android:textColor">@color/intermarche_basket_red</item>
+        <item name="android:fontFamily">@font/opensans_bold</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="AppTheme.TextAppearence.ProductCell.Volume" parent="AppTheme">
+        <item name="android:textColor">@android:color/black</item>
+        <item name="android:fontFamily">@font/intermarche_regular</item>
+        <item name="android:textSize">10sp</item>
     </style>
 
 
@@ -89,7 +98,7 @@
         <item name="android:textColor">@android:color/black</item>
         <item name="android:textSize">11sp</item>
         <item name="android:padding">3dp</item>
-        <item name ="android:fontFamily">@font/intermarche_regular</item>
+        <item name="android:fontFamily">@font/intermarche_regular</item>
     </style>
 
     <style name="AppTheme.Button">

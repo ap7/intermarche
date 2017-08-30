@@ -1,153 +1,161 @@
 {
-  "reponse": {
-    "status" : "success",
-    "nombreDeResultat" : 99,
-    "nombreDeResultatParPage" : 10,
-    "pageCourrante" : 2,
-    "currency" : "EUR"
+  "searchResultsMetaData": {
+    "status": "success",
+    "resultNbre": 99,
+    "resultNbrePerPage": 10,
+    "totalPageNbre": 2
   },
-  "resultats" : [
+  "results": [
     {
-      "ITM8" : 116,
-      "EAN13" : "3571492480009",
-      "id_type_produit" : {
-        "code" : "PU",
-        "libelle" : "Pièce Unitaire"
+      "productItm8": 116,
+      "productEan13": "3571492480009",
+      "productId": "3571492480009",
+      "productType": {
+        "code": "PU",
+        "value": "Pièce Unitaire"
       },
-      "id_type_unite_prix_vente" : {
-        "code" : "P",
-        "libelle" : "€/Kilo"
+      "unitSalesPriceType": {
+        "code": "P",
+        "value": "€/Kilo"
       },
-      "PVI" : 1,
-      "UNITEMESURE" : {
-        "code" : "g",
-        "libelle" : "Gramme"
-      },
-      "POIDSVOLUME" : 130,
-      "unite_de_base" : 1000,
-      "QUANTITEMIN" : 1,
-      "QUANTITEMAX" : 99,
-      "MARQUE" : "labeyrie",
-      "LIBELLECOURT": "Saumon fumé BIO",
-      "CONDITIONNEMENT" : "La barquette de 4 tranches ",
-      "TXTVA" : 5.50,
-      "PRIXHT" : 6.00,
-      "PRIXTTC" : 7.43,
-      "QTESTK" : 500,
-      "IMAGE" : "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg"
+      "pviIncrement": 1,
+      "unitMeasure": "g",
+      "productCapacity": 130,
+      "baseUnit": 1000,
+      "minAmount": 1,
+      "maxAmount": 99,
+      "brand": "labeyrie",
+      "shortLabel": "Saumon fumé BIO",
+      "packaging": "La barquette de 4 tranches ",
+      "vatRate": 5.50,
+      "priceNoVat": 6.00,
+      "price": 7.43,
+      "stock": 500,
+      "image": "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg"
     },
     {
-      "ITM8" : 117,
-      "EAN13" : "3571492480010",
-      "id_type_produit" : {
-        "code" : "PUP",
-        "libelle" : "Pièce Avec Poids"
+      "productItm8": 117,
+      "productEan13": "3571492480010",
+      "productId": "3571492480010",
+      "productType": {
+        "code": "PUP",
+        "value": "Pièce Avec Poids"
       },
-      "id_type_unite_prix_vente" : {
-        "code" : "P",
-        "libelle" : "€/Kilo"
+      "unitSalesPriceType": {
+        "code": "P",
+        "value": "€/Kilo"
       },
-      "PVI" : 200,
-      "UNITEMESURE" : {
-        "code" : "g",
-        "libelle" : "Gramme"
-      },
-      "POIDSVOLUME" : null,
-      "unite_de_base" : 1000,
-      "QUANTITEMIN" : 500,
-      "QUANTITEMAX" : 5000,
-      "MARQUE" : null,
-      "LIBELLECOURT": "Pomme tentation",
-      "CONDITIONNEMENT" : "La portion à la demande à partir de 500g",
-      "TXTVA" : 5.50,
-      "PRIXHT" : 3.00,
-      "PRIXTTC" : 3.99,
-      "QTESTK" : 50000,
-      "IMAGE" : "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480010.jpg"
+      "pviIncrement": 200,
+      "unitMeasure": "g",
+      "productCapacity": null,
+      "baseUnit": 1000,
+      "minAmount": 500,
+      "maxAmount": 5000,
+      "brand": null,
+      "shortLabel": "Pomme tentation",
+      "packaging": "La portion à la demande à partir de 500g",
+      "vatRate": 5.50,
+      "priceNoVat": 3.00,
+      "price": 3.99,
+      "stock": 50000,
+      "image": "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480010.jpg"
     },
     {
-      "ITM8" : 119,
-      "EAN13" : "3571492480011",
-      "id_type_produit" : {
-        "code" : "PU",
-        "libelle" : "Pièce Unitaire"
+      "productItm8": 119,
+      "productEan13": "3571492480011",
+      "productId": "3571492480011",
+      "productType": {
+        "code": "PU",
+        "value": "Pièce Unitaire"
       },
-      "id_type_unite_prix_vente" : {
-        "code" : "P",
-        "libelle" : "€/Kilo"
+      "unitSalesPriceType": {
+        "code": "P",
+        "value": "€/Kilo"
       },
-      "PVI" : 1,
-      "UNITEMESURE" : {
-        "code" : "g",
-        "libelle" : "Gramme"
-      },
-      "POIDSVOLUME" : 100,
-      "unite_de_base" : 1000,
-      "QUANTITEMIN" : 1,
-      "QUANTITEMAX" : 99,
-      "MARQUE" : "Boursin",
-      "LIBELLECOURT": "Roulé de jambon & ciboulette",
-      "CONDITIONNEMENT" : "Barquette de 100g",
-      "PRIXHT" : 6.00,
-      "PRIXTTC" : 3.60,
-      "QTESTK" : 16,
-      "IMAGE" : "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480011.jpg"
+      "pviIncrement": 1,
+      "unitMeasure": "g",
+      "productCapacity": 100,
+      "baseUnit": 1000,
+      "minAmount": 1,
+      "maxAmount": 99,
+      "brand": "Boursin",
+      "shortLabel": "Roulé de jambon & ciboulette",
+      "packaging": "Barquette de 100g",
+      "priceNoVat": 6.00,
+      "price": 3.60,
+      "stock": 16,
+      "image": "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480011.jpg"
     },
     {
-      "ITM8" : 1120,
-      "EAN13" : "3571492480231",
-      "id_type_produit" : {
-        "code" : "PU",
-        "libelle" : "Pièce Unitaire"
+      "productItm8": 1120,
+      "productEan13": "3571492480231",
+      "productId": "3571492480231",
+      "productType": {
+        "code": "PU",
+        "value": "Pièce Unitaire"
       },
-      "id_type_unite_prix_vente" : {
-        "code" : "P",
-        "libelle" : "€/Kilo"
+      "unitSalesPriceType": {
+        "code": "P",
+        "value": "€/Kilo"
       },
-      "PVI" : 1,
-      "UNITEMESURE" : {
-        "code" : "g",
-        "libelle" : "Gramme"
-      },
-      "POIDSVOLUME" : 125,
-      "unite_de_base" : 1000,
-      "QUANTITEMIN" : 1,
-      "QUANTITEMAX" : 99,
-      "MARQUE" : "Apéricube",
-      "LIBELLECOURT": "Fromage fondue campagne 3 saveurs",
-      "CONDITIONNEMENT" : "Boîte de 24 cubes 125g",
-      "PRIXHT" : 6.00,
-      "PRIXTTC" : 5.60,
-      "QTESTK" : 16,
-      "IMAGE" : "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480231.jpg"
+      "pviIncrement": 1,
+      "unitMeasure": "g",
+      "productCapacity": 125,
+      "baseUnit": 1000,
+      "minAmount": 1,
+      "maxAmount": 99,
+      "brand": "Apéricube",
+      "shortLabel": "Fromage fondue campagne 3 saveurs",
+      "packaging": "Boîte de 24 cubes 125g",
+      "priceNoVat": 6.00,
+      "price": 5.60,
+      "stock": 16,
+      "image": "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480231.jpg"
     },
     {
-      "ITM8" : 1121,
-      "EAN13" : "3571492480321",
-      "id_type_produit" : {
-        "code" : "PU",
-        "libelle" : "Pièce Unitaire"
+      "productItm8": 1121,
+      "productEan13": "3571492480321",
+      "productId": "3571492480321",
+      "productType": {
+        "code": "PU",
+        "value": "Pièce Unitaire"
       },
-      "id_type_unite_prix_vente" : {
-        "code" : "L",
-        "libelle" : "€/Litre"
+      "unitSalesPriceType": {
+        "code": "L",
+        "value": "€/Litre"
       },
-      "PVI" : 1,
-      "UNITEMESURE" : {
-        "code" : "ml",
-        "libelle" : "Mililitre"
+      "pviIncrement": 1,
+      "unitMeasure": "ml",
+      "productCapacity": 750,
+      "baseUnit": 1000,
+      "minAmount": 1,
+      "maxAmount": 99,
+      "brand": "Lanson",
+      "shortLabel": "Tsarine Millésimé + Dragonne-RI 15%, champagne brut",
+      "packaging": "la bouteille de 75cl",
+      "priceNoVat": 20.00,
+      "price": 29.99,
+      "stock": 123,
+      "image": "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480321.jpg"
+    },
+    {
+      "productId": "2800506000000",
+      "productEan13": "2800506000000",
+      "productType": {
+        "code": "PVI",
+        "value": "Poids variable à intervalle"
       },
-      "POIDSVOLUME" : 750,
-      "unite_de_base" : 1000,
-      "QUANTITEMIN" : 1,
-      "QUANTITEMAX" : 99,
-      "MARQUE" : "Lanson",
-      "LIBELLECOURT": "Tsarine Millésimé + Dragonne-RI 15%, champagne brut",
-      "CONDITIONNEMENT" : "la bouteille de 75cl",
-      "PRIXHT" : 20.00,
-      "PRIXTTC" : 29.99,
-      "QTESTK" : 123,
-      "IMAGE" : "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480321.jpg"
+      "unitSalesPriceType": {
+        "value": "€/Kg"
+      },
+      "pviIncrement": 500,
+      "productCapacity": "500",
+      "maxAmount": 99,
+      "brand": "Notre sélection",
+      "shortLabel": "Carottes SABLES",
+      "packaging": "la portion à la demande à partir de 500 gr environ ",
+      "price": 1.49,
+      "image": "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/3E114801F800E2D12260D0E59787FEA0.jpg"
     }
   ]
 }

@@ -68,13 +68,13 @@ data class Product @ParcelConstructor constructor(
     enum class ProductType {
         /**Product sold by piece*/
         PU,
-        /**Product sold by weight*/
+        /**Product sold by piece / weight*/
         PUP,
-        /**Product sold by volume*/
+        /**Product sold by piece / volume*/
         PUV,
         /**Product sold by weight interval*/
         PVI,
-        /**Product sold by variable weight*/
+        /**Product sold by piece / variable weight*/
         PPV
     }
 

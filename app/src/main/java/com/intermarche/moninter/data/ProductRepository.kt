@@ -20,21 +20,4 @@ class NetworkProductRepository(private val productApi: ProductApi) : ProductRepo
                 .map { response -> response.results.map { it.toProduct() } }
     }
 
-    class MockProductRepository(context: Context) : ProductRepository {
-
-        private val response = context.resources.openRawResource(R.raw.search).use {
-            Gson().fromJson(InputStreamReader(it), ProductsSearchResponse::class.java)
-        }
-
-        override fun searchProduct(query: Query): Single<List<Product>> {
-            return Single.create { emitter ->
-                try {
-                    emitter.onSuccess(response.results.map { it.toProduct() })
-                } catch (e: Exception) {
-                    emitter.onError(e)
-                }
-
-            }
-        }
-    }
 }

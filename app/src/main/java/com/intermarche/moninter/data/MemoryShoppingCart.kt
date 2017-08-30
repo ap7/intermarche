@@ -34,7 +34,7 @@ class MemoryShoppingCart : ShoppingCart {
     override fun contains(ean13: String) = get(ean13) != null
 
     override fun add(product: Product): Item {
-        val item = items[product.ean13]?.let {
+         val item = items[product.ean13]?.let {
             totalPrice -= it.price
             val newQuantity = it.quantity + product.quantityInterval
             val newPrice = product.computePrice(newQuantity)

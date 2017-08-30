@@ -22,6 +22,7 @@ import com.intermarche.moninter.data.Product.ProductType.PUP
 import com.intermarche.moninter.data.Product.ProductType.PUV
 import com.intermarche.moninter.data.Product.ProductType.PVI
 import com.intermarche.moninter.glide.GrayscaleTransformation
+import com.intermarche.moninter.utils.CapacityFormatter
 import com.intermarche.moninter.utils.CharSequenceParcelConverter
 import com.intermarche.moninter.utils.QuantityFormatter
 import com.intermarche.moninter.utils.bindView
@@ -134,8 +135,12 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             conditioningTextView.text = product.conditioning
             priceTextView.text = price
             volumePriceTextView.text = unitMeasurePrice
-            if (product.volume != null) {
-                volumeTextView.text = context.getString(R.string.search_product_volume, product.volume, product.measureUnit)
+            if (product.type != PU && product.volume != null && product.volume != 0) {
+                volumeTextView.text = CapacityFormatter.formatCapacity(Locale.getDefault(),
+                                                                       product.volume,
+                                                                       1000,
+                                                                       if (product.type == PUV) "ml" else "g",
+                                                                       if (product.type == PUV) "l" else "kg")
                 volumeTextView.visibility = View.VISIBLE
             } else
                 volumeTextView.visibility = GONE

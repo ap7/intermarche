@@ -4,7 +4,6 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.MemoryShoppingCart
 import com.intermarche.moninter.data.PreferencesStorage
 import com.intermarche.moninter.data.Product
-import com.intermarche.moninter.data.Product.MeasureUnit
 import com.intermarche.moninter.data.Product.MeasureUnitCalculated
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.ShoppingCart
@@ -39,7 +38,7 @@ class HomeViewModelTest {
                                   maxQuantity = 99,
                                   stock = 500,
                                   quantityInterval = 1,
-                                  measureUnit = MeasureUnit("g", "Gramme"),
+                                  measureUnit = "g",
                                   measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo",
                                                                                 ratio = 1000,
                                                                                 price = 57.15),

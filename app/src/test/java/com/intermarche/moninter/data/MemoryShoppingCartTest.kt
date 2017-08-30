@@ -4,7 +4,7 @@ import com.google.common.truth.Expect
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.Product.MeasureUnitCalculated
 import com.intermarche.moninter.data.Product.ProductType.PU
-import com.intermarche.moninter.data.Product.ProductType.PUP
+import com.intermarche.moninter.data.Product.ProductType.PVI
 import com.intermarche.moninter.data.ShoppingCart.Item
 import io.reactivex.observers.TestObserver
 import org.junit.Before
@@ -32,11 +32,11 @@ class MemoryShoppingCartTest {
                                     type = PU,
                                     imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
 
-    private val pupProduct = Product(ean13 = "3571492480010",
+    private val pviProduct = Product(ean13 = "3571492480010",
                                      priceOrigin = null,
                                      price = 3.99,
                                      brand = null,
-                                     type = PUP,
+                                     type = PVI,
                                      stock = 50000,
                                      conditioning = "La portion à la demande à partir de 500g",
                                      imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480010.jpg",
@@ -123,37 +123,37 @@ class MemoryShoppingCartTest {
 
     @Test
     fun should_increase_total_count_when_add_pup_product_that_does_not_exist() {
-        shoppingCart.add(pupProduct)
+        shoppingCart.add(pviProduct)
         Truth.assertThat(shoppingCart.countTotal).isEqualTo(1)
     }
 
     @Test
     fun should_decrease_total_count_when_remove_pup_product_that_does_not_exist_anymore() {
-        shoppingCart.add(pupProduct)
-        shoppingCart.remove(pupProduct.ean13)
+        shoppingCart.add(pviProduct)
+        shoppingCart.remove(pviProduct.ean13)
 
         Truth.assertThat(shoppingCart.countTotal).isEqualTo(0)
     }
 
     @Test
     fun should_not_decrease_total_count_when_remove_pup_product_that_still_exists() {
-        shoppingCart.add(pupProduct)
-        shoppingCart.add(pupProduct)
-        shoppingCart.remove(pupProduct.ean13)
+        shoppingCart.add(pviProduct)
+        shoppingCart.add(pviProduct)
+        shoppingCart.remove(pviProduct.ean13)
 
         Truth.assertThat(shoppingCart.countTotal).isEqualTo(1)
     }
 
     @Test
     fun should_not_increase_total_count_when_add_pup_product_that_already_exists() {
-        (1..3).forEach { shoppingCart.add(pupProduct) }
+        (1..3).forEach { shoppingCart.add(pviProduct) }
         Truth.assertThat(shoppingCart.countTotal).isEqualTo(1)
     }
 
     @Test
     fun should_not_contains_duplicate() {
         (1..3).forEach { shoppingCart.add(puProduct) }
-        (1..3).forEach { shoppingCart.add(pupProduct) }
+        (1..3).forEach { shoppingCart.add(pviProduct) }
 
         Truth.assertThat(shoppingCart).containsNoDuplicates()
     }
@@ -173,7 +173,7 @@ class MemoryShoppingCartTest {
     @Test
     fun should_not_contains_product() {
         shoppingCart.add(puProduct)
-        shoppingCart.add(pupProduct)
+        shoppingCart.add(pviProduct)
         Truth.assertThat(shoppingCart.contains("fake_ean13")).isFalse()
     }
 
@@ -184,8 +184,8 @@ class MemoryShoppingCartTest {
     }
 
     @Test
-    fun should_update_price_when_add_pup_products() {
-        (1..10).forEach { shoppingCart.add(pupProduct) }
+    fun should_update_price_when_add_pvi_products() {
+        (1..10).forEach { shoppingCart.add(pviProduct) }
         Truth.assertThat(shoppingCart.totalPrice).isEqualTo(18.35)
     }
 
@@ -198,8 +198,8 @@ class MemoryShoppingCartTest {
 
     @Test
     fun should_update_price_when_remove_pup_product() {
-        (1..10).forEach { shoppingCart.add(pupProduct) }
-        shoppingCart.remove(pupProduct.ean13)
+        (1..10).forEach { shoppingCart.add(pviProduct) }
+        shoppingCart.remove(pviProduct.ean13)
         Truth.assertThat(shoppingCart.totalPrice).isEqualTo(16.76)
     }
 
@@ -250,7 +250,7 @@ class MemoryShoppingCartTest {
     fun should_price_be_zero_when_add_and_remove_multiple_products() {
         val p1 = puProduct.copy(ean13 = "0")
         val p2 = puProduct.copy(ean13 = "1")
-        val p3 = pupProduct.copy(ean13 = "2")
+        val p3 = pviProduct.copy(ean13 = "2")
         (1..3).forEach {
             shoppingCart.add(p1)
             shoppingCart.add(p2)

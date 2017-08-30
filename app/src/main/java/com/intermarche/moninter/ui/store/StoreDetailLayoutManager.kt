@@ -61,8 +61,8 @@ class StoreDetailLayoutManager(private val rootView: View) {
                 }
                 findViewById<Button>(R.id.store_cta_choose).apply {
                     if (isMyStore) {
-                        compoundDrawables[1].tint(context.getColorCompat(R.color.light_grey))
-                        setTextColor(context.getColorCompat(R.color.light_grey))
+                        compoundDrawables[1].tint(context.getColorCompat(R.color.grey_border))
+                        setTextColor(context.getColorCompat(R.color.grey_border))
                         setText(R.string.store_locator_cell_chosen_label)
                     } else {
                         compoundDrawables[1].tint(context.getColorCompat(R.color.accent))

@@ -4,7 +4,7 @@ import android.text.TextUtils
 import org.parceler.ParcelConverter
 
 class CharSequenceParcelConverter : ParcelConverter<CharSequence> {
-    override fun fromParcel(parcel: android.os.Parcel): CharSequence {
+    override fun fromParcel(parcel: android.os.Parcel): CharSequence? {
         return TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel)
     }
 

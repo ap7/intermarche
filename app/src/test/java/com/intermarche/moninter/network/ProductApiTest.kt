@@ -3,7 +3,7 @@ package com.intermarche.moninter.network
 import com.intermarche.moninter.network.product.ProductApi
 import com.intermarche.moninter.network.product.ProductJson
 import com.intermarche.moninter.network.product.ProductJson.MeasureUnitJson
-import com.intermarche.moninter.network.product.ProductJson.PriceTypeJson
+import com.intermarche.moninter.network.product.ProductJson.UnitSalesPriceTypeJson
 import com.intermarche.moninter.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.network.product.ProductsSearchResponse
 import com.intermarche.moninter.utils.MockServer
@@ -51,17 +51,17 @@ class ProductApiTest {
                                             weightVolume = 130,
                                             brand = "labeyrie",
                                             label = "Saumon fumé BIO",
-                                            conditioning = "La barquette de 4 tranches ",
+                                            packaging = "La barquette de 4 tranches ",
                                             priceOrigin = null,
                                             price = 7.43,
-                                            priceType = PriceTypeJson("€/Kilo"),
-                                            minQuantity = 1,
-                                            maxQuantity = 99,
+                                            unitSalesPriceType = UnitSalesPriceTypeJson("€/Kilo"),
+                                            minAmount = 1,
+                                            maxAmount = 99,
                                             stock = 500,
                                             unitRatio = 1000,
-                                            measureUnit = MeasureUnitJson("g", "Gramme"),
+                                            measureUnit = "g",
                                             type = ProductTypeJson("PU"),
-                                            pvi = 1,
+                                            pviIncrement = 1,
                                             imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
         }
         observer.assertComplete()

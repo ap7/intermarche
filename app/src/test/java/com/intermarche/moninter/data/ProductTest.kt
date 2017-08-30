@@ -7,7 +7,7 @@ import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.Product.ProductType.PUP
 import com.intermarche.moninter.network.product.ProductJson
 import com.intermarche.moninter.network.product.ProductJson.MeasureUnitJson
-import com.intermarche.moninter.network.product.ProductJson.PriceTypeJson
+import com.intermarche.moninter.network.product.ProductJson.UnitSalesPriceTypeJson
 import com.intermarche.moninter.network.product.ProductJson.ProductTypeJson
 import org.junit.Test
 
@@ -104,17 +104,17 @@ class ProductTest {
                                weightVolume = 130,
                                brand = "labeyrie",
                                label = "Saumon fumé BIO",
-                               conditioning = "La barquette de 4 tranches ",
+                               packaging = "La barquette de 4 tranches ",
                                priceOrigin = null,
                                price = 7.43,
-                               priceType = PriceTypeJson("€/Kilo"),
-                               minQuantity = 1,
-                               maxQuantity = 99,
+                               unitSalesPriceType = UnitSalesPriceTypeJson("€/Kilo"),
+                               minAmount = 1,
+                               maxAmount = 99,
                                stock = 500,
                                unitRatio = 1000,
                                type = ProductTypeJson("PU"),
                                measureUnit = MeasureUnitJson("g", "Gramme"),
-                               pvi = 1,
+                               pviIncrement = 1,
                                imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
 
         val product = json.toProduct()

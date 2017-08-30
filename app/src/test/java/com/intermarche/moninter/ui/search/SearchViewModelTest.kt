@@ -176,7 +176,7 @@ class SearchViewModelTest {
             Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
         }
 
-        val resultObserver = TestObserver <List <ProductCellLayout . Model>>()
+        val resultObserver = TestObserver<List<ProductCellLayout.Model>>()
         searchViewModel.observeSearchResults().subscribe(resultObserver)
 
         val errorObserver = TestObserver<Throwable>()

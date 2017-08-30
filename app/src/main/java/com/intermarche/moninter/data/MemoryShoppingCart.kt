@@ -1,7 +1,10 @@
 package com.intermarche.moninter.data
 
+import com.intermarche.moninter.data.Product.ProductType.PPV
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.Product.ProductType.PUP
+import com.intermarche.moninter.data.Product.ProductType.PUV
+import com.intermarche.moninter.data.Product.ProductType.PVI
 import com.intermarche.moninter.data.ShoppingCart.Item
 import com.jakewharton.rxrelay2.BehaviorRelay
 import io.reactivex.Observable
@@ -42,7 +45,7 @@ class MemoryShoppingCart : ShoppingCart {
 
         when (product.type) {
             PU -> countTotal++
-            PUP -> if (!contains(product.ean13)) countTotal++
+            PPV, PVI, PUV, PUP -> if (!contains(product.ean13)) countTotal++
         }
         totalPrice += item.price
         return item.apply {
@@ -72,11 +75,11 @@ class MemoryShoppingCart : ShoppingCart {
     override fun update(ean13: String, units: Int): Item? {
         val item = items[ean13]
         return item?.let {
-        val product = item.product
+            val product = item.product
             totalPrice -= it.price
             when (product.type) {
                 PU -> countTotal -= it.quantity
-                PUP -> countTotal--
+                PPV, PVI, PUV, PUP -> countTotal--
             }
 
             if (units == 0) {
@@ -85,7 +88,7 @@ class MemoryShoppingCart : ShoppingCart {
             } else {
                 when (product.type) {
                     PU -> countTotal += units
-                    PUP -> countTotal++
+                    PPV, PVI, PUV, PUP -> countTotal++
                 }
                 val newQuantity = product.quantityInterval * units
                 val newPrice = product.computePrice(newQuantity)

@@ -1,8 +1,11 @@
 package com.intermarche.moninter.ui.search
 
 import com.intermarche.moninter.data.Product
+import com.intermarche.moninter.data.Product.ProductType.PPV
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.Product.ProductType.PUP
+import com.intermarche.moninter.data.Product.ProductType.PUV
+import com.intermarche.moninter.data.Product.ProductType.PVI
 import com.intermarche.moninter.utils.QuantityFormatter
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
@@ -18,7 +21,7 @@ object QuantityContent {
         }
     }
 
-    fun getItems(product: Product, footerQuantityString: String): List<Item> {
+    fun getItems(product: Product, footerQuantityString: String?): List<Item> {
         return synchronized(this) {
             val items: MutableList<Item> = mutableListOf()
             product.apply {
@@ -27,32 +30,33 @@ object QuantityContent {
                 var i = 0
                 var footer: Item? = null
                 when (type) {
-                    PU -> {
-                        if (stock < maxQuantity) {
+                        PPV, PUV, PUP, PU -> {
+                        if (stock != null && stock < maxQuantity) {
                             max = stock
                             if (stock >= 10) {
-                                footer = Item(-1, footerQuantityString)
+                                footer = Item(-1, footerQuantityString!!)
                             }
-                        } else max = maxQuantity
+                        } else
+                            max = maxQuantity
                         (minQuantity..max step quantityInterval).mapTo(items) {
                             i++
                             Item(i, "$it")
                         }
                     }
-                    PUP -> {
-                        if (stock * quantityInterval < maxQuantity) {
+                    PVI -> {
+                        if (stock != null && stock * quantityInterval < maxQuantity) {
                             max = stock * quantityInterval
                             if (stock >= 10) {
-                                footer = Item(-1, footerQuantityString)
+                                footer = Item(-1, footerQuantityString!!)
                             }
-                        } else max = maxQuantity
+                        } else max = maxQuantity * quantityInterval
 
                         (minQuantity..max step quantityInterval).mapTo(items) {
                             i++
                             Item(i, QuantityFormatter.formatQuantity(Locale.getDefault(), it,
                                                                      quantityInterval,
                                                                      measureUnitCalculated.ratio,
-                                                                     measureUnit.code))
+                                                                     measureUnit))
                         }
                     }
                 }

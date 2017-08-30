@@ -97,13 +97,16 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     override fun onCreateView(inflater: LayoutInflater?, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         val view = activity.inflate(R.layout.search_quantiy_picker_dialog, container, false)
-        if (product.stock < 10) {
-            val msg = resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, product.stock, product.stock)
-            view.findViewById<TextView>(R.id.search_quantity_picker_msg)?.apply {
-                visibility = View.VISIBLE
-                text = msg
-                typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD) ?: typeface
+        product.stock?.let {
+            if (it < 10) {
+                val msg = resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, it, it)
+                view.findViewById<TextView>(R.id.search_quantity_picker_msg)?.apply {
+                    visibility = View.VISIBLE
+                    text = msg
+                    typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD) ?: typeface
+                }
             }
+
         }
         view.findViewById<ImageView>(R.id.search_quantity_picker_cancel)?.apply {
             setOnClickListener {
@@ -114,7 +117,8 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         view.findViewById<RecyclerView>(R.id.search_quantity_picker_recylcerview)?.apply {
             val context = this.context
             recyclerView = this
-            val footerQuantityString = resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, product.stock, product.stock)
+            var footerQuantityString: String? = null
+            product.stock?.let { footerQuantityString = resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, it, it) }
             val items = QuantityContent.getItems(product, footerQuantityString)
             this@SearchQuantityPickerDialog.adapter.setData(items)
 

@@ -96,11 +96,11 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
         SearchQuantityPickerDialog.show(this, position, model.product, viewModel.getShoppingCartItem(model.product.ean13)?.units)
     }
 
-    override fun onProductFirstClick(position: Int) {
+    override fun onQuickViewOpen(position: Int) {
         recyclerView.postDelayed({ recyclerView.scrollToPosition(position) }, 10)
     }
 
-    override fun onQuickViewCloseClick(position: Int) {
+    override fun onQuickViewClose(position: Int) {
         recyclerView.postDelayed({ recyclerView.scrollToPosition(position) }, 10)
     }
 

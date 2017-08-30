@@ -154,12 +154,12 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             }.into(imageView)
 
             closeQuickView.setOnClickListener {
-                listener?.onQuickViewCloseClick(this)
+                listener?.onQuickViewClose(this)
             }
 
             setOnClickListener {
                 if (!this@ProductCellLayout.isExpanded) {
-                    listener?.onProductFirstClick(this)
+                    listener?.onQuickViewOpen(this)
                 } else {
                     //TODO Open product details
                 }
@@ -202,8 +202,8 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     }
 
     interface ProductClickListener {
-        fun onProductFirstClick(model: Model)
-        fun onQuickViewCloseClick(model: Model)
+        fun onQuickViewOpen(model: Model)
+        fun onQuickViewClose(model: Model)
         fun onShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model)
         fun onShoppingCartQuantityClick(view: ProductCellLayout, model: ProductCellLayout.Model)
     }

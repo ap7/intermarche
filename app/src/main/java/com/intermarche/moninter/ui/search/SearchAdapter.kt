@@ -26,16 +26,16 @@ class SearchAdapter(private val context: Context) : RecyclerView.Adapter<Product
         holder.view.apply {
             bind(getItem(holder.adapterPosition), holder.isExpanded)
             setOnProductClickListener(object : ProductClickListener {
-                override fun onQuickViewCloseClick(model: Model) {
+                override fun onQuickViewClose(model: Model) {
                     viewsExpanded.remove(model.product.ean13)
                     notifyItemChanged(holder.adapterPosition)
-                    itemClickListener?.onQuickViewCloseClick(holder.adapterPosition)
+                    itemClickListener?.onQuickViewClose(holder.adapterPosition)
                 }
 
-                override fun onProductFirstClick(model: Model) {
+                override fun onQuickViewOpen(model: Model) {
                     viewsExpanded.add(model.product.ean13)
                     notifyItemChanged(holder.adapterPosition)
-                    itemClickListener?.onProductFirstClick(holder.adapterPosition)
+                    itemClickListener?.onQuickViewOpen(holder.adapterPosition)
                 }
 
                 override fun onShoppingCartQuantityClick(view: ProductCellLayout, model: ProductCellLayout.Model) {
@@ -87,8 +87,8 @@ class SearchAdapter(private val context: Context) : RecyclerView.Adapter<Product
     interface OnItemClickListener {
         fun onShoppingCartClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model)
         fun onShoppingCartQuantityClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model)
-        fun onProductFirstClick(position: Int)
-        fun onQuickViewCloseClick(position: Int)
+        fun onQuickViewOpen(position: Int)
+        fun onQuickViewClose(position: Int)
     }
 
     class ProductCellViewHolder(val view: ProductCellLayout, var isExpanded: Boolean) : ViewHolder(view)

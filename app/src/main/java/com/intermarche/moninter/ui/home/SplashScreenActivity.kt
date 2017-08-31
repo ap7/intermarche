@@ -7,7 +7,7 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.Store
-import com.intermarche.moninter.ui.account.SignUpActivity
+import com.intermarche.moninter.ui.account.SignUpEmailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import org.parceler.Parcels
 import kotlin.LazyThreadSafetyMode.NONE
@@ -19,7 +19,7 @@ class SplashScreenActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (userPreferences.containsStore()) {
-            SignUpActivity.start(this, userPreferences.getStore()!!)
+            SignUpEmailActivity.start(this, userPreferences.getStore()!!)
             finish()
         } else {
             StoreLocatorActivity.startForResult(this, 1)
@@ -28,10 +28,8 @@ class SplashScreenActivity : AppCompatActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (resultCode == RESULT_OK) {
-            val store = Parcels.unwrap<Store>(data?.getParcelableExtra(StoreLocatorActivity.EXTRA_STORE))
-            SignUpActivity.start(this, store)
-        }
+        if (resultCode == RESULT_OK) {val store = Parcels.unwrap<Store>(data?.getParcelableExtra(StoreLocatorActivity.EXTRA_STORE))
+        SignUpEmailActivity.start(this, store)}
         finish()
     }
 }

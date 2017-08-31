@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    android:id="@+id/signup_identity_form_pro_scrollview"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true"
+    app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingEnd="@dimen/form_horizontal_margin"
+        android:paddingStart="@dimen/form_horizontal_margin">
+
+        <com.intermarche.moninter.ui.account.FormTextInputLayout
+            android:id="@+id/signup_identity_form_pro_textinput_company_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="33dp"
+            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+            app:isRequired="true">
+
+            <android.support.design.widget.TextInputEditText
+                style="@style/AppTheme.TextAppearance.EditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Nom de la société"
+                android:inputType="text"
+                />
+
+        </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+        <com.intermarche.moninter.ui.account.FormTextInputLayout
+            android:id="@+id/signup_identity_form_pro_textinput_gender"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="33dp"
+            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+            app:isRequired="true">
+
+            <com.intermarche.moninter.ui.account.AutoCompleteSpinner
+                android:id="@+id/signup_identity_form_pro_gender_autocomplete"
+                style="@style/AppTheme.TextAppearance.EditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Civilité"/>
+
+        </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+        <com.intermarche.moninter.ui.account.FormTextInputLayout
+            android:id="@+id/signup_identity_form_pro_textinput_lastname"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="33dp"
+            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+            app:isRequired="true">
+
+            <android.support.design.widget.TextInputEditText
+                style="@style/AppTheme.TextAppearance.EditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Nom du contact"
+                android:inputType="textPersonName"
+                />
+
+        </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+
+        <com.intermarche.moninter.ui.account.FormTextInputLayout
+            android:id="@+id/signup_identity_form_pro_textinput_firstname"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="33dp"
+            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+            app:isRequired="true">
+
+            <android.support.design.widget.TextInputEditText
+                style="@style/AppTheme.TextAppearance.EditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Prénom du contact"
+                android:inputType="textPersonName"
+                />
+
+        </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+
+        <Button
+            android:id="@+id/signup_identity_form_pro_next_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="37dp"
+            android:layout_marginTop="74dp"
+            android:text="@string/signup_action_next"
+            android:theme="@style/AppTheme.Button"/>
+
+
+    </LinearLayout>
+</ScrollView>

@@ -74,8 +74,21 @@
     <string name="signup_account_creation_header">Pour créer votre compte, choisissez vos informations de connexion</string>
     <string name="signup_selectedstore_change">Changer</string>
     <string name="signup_selectedstore_title">MAGASIN SÉLECTIONNÉ</string>
-    <string name="signup_title">Mon compte</string>
+    <string name="signup_email_title">Mon compte</string>
     <string name="signup_action_later">Plus Tard</string>
+    <string name="signup_part_pro_title">Mon identité</string>
+    <string name="signup_identity_form_part_title">PARTICULIER</string>
+    <string name="signup_identity_form_pro_title">PROFESSIONNEL</string>
+    <string name="signup_form_terms_of_service">En créant mon compte, je confirme avoir plus de 18 ans et j\'accepte <a href="https://www.intermarche.com/home/conditions-generales.html">les conditions générales d\'utilisation</a> du service.</string>
+    <string name="signup_error_invalid_phone">Le numéro de téléphone doit être au format 0x xx xx xx xx</string>
+    <string-array name="signup_gender">
+        <item>Madame</item>
+        <item>Monsieur</item>
+    </string-array>
 
+    <string-array name="signup_optin">
+        <item>Oui</item>
+        <item>Non</item>
+    </string-array>
 
 </resources>

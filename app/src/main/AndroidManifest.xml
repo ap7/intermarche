@@ -23,9 +23,14 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name=".ui.account.SignUpActivity"
-                  android:label="@string/title_activity_signup">
-        </activity>
+
+        <activity android:name=".ui.account.SignUpEmailActivity"
+                  android:launchMode="singleTop"/>
+
+        <activity android:name=".ui.account.SignUpIdentityActivity"
+                  android:launchMode="singleTop"
+                  android:parentActivityName=".ui.account.SignUpEmailActivity"/>
+
         <activity android:name=".ui.home.HomeActivity"/>
         <activity android:name=".ui.search.SearchActivity"/>
         <activity android:name=".ui.store.StoreDetailActivity"/>

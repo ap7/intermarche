@@ -104,6 +104,7 @@ class StoreListLayoutManager(private val rootView: View) {
         }
 
         storeHeaderTop.setOnClickListener {
+            storesRecyclerView.scrollToPosition(0)
             bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
         }
     }

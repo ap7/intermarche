@@ -191,7 +191,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == DETAIL_REQUEST_CODE) {
+        if (requestCode == DETAIL_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
             setResult(resultCode, data)
             finish()
         }

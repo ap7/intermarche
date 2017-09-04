@@ -75,7 +75,7 @@
     <string name="signup_selectedstore_change">Changer</string>
     <string name="signup_selectedstore_title">MAGASIN SÉLECTIONNÉ</string>
     <string name="signup_email_title">Mon compte</string>
-    <string name="signup_action_later">Plus Tard</string>
+    <string name="signup_action_later">Plus tard</string>
     <string name="signup_part_pro_title">Mon identité</string>
     <string name="signup_identity_form_part_title">PARTICULIER</string>
     <string name="signup_identity_form_pro_title">PROFESSIONNEL</string>

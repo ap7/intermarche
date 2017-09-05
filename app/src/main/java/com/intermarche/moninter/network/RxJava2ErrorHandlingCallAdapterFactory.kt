@@ -52,10 +52,11 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
                             val error = Gson().fromJson(t.response().errorBody()!!.charStream(), HttpError::class.java)
                             BusinessException(error.response.errorMessage)
                         } catch (e: Exception) {
-                            UnexpectedException(e)
+                            UnexpectedHttpException(t)
                         }
                     }
-                    else -> ServiceUnavailableException(t)
+                    404 -> ServiceUnavailableException(t)
+                    else -> UnexpectedHttpException(t)
                 }
                 else -> UnexpectedException(t)
             }

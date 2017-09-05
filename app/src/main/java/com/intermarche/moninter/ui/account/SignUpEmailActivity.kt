@@ -12,9 +12,13 @@ import android.text.style.ForegroundColorSpan
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.TextView
+import com.google.gson.Gson
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.NetworkAccountService
 import com.intermarche.moninter.data.store.Store
+import com.intermarche.moninter.network.HttpApiFactory
+import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.bindView
@@ -22,8 +26,10 @@ import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.isEmailValid
 import com.intermarche.moninter.utils.isPasswordValid
+import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.tint
 import com.intermarche.moninter.utils.validateField
+import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
 
 
@@ -47,6 +53,11 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
 
     private val emailInputLayout by bindView<TextInputLayout>(R.id.signup_email_textinput_email)
     private val passwordInputLayout by bindView<TextInputLayout>(R.id.signup_email_textinput_password)
+
+
+    private val viewModel = SignUpEmailViewModel(NetworkAccountService(HttpApiFactory("").createHttpAPi(), Gson()))
+
+    private val disposable = CompositeDisposable()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -87,6 +98,7 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
     }
+
     private fun bindStore(store: Store) {
         storeName.text = SpannableStringBuilder(store.modelLabel)
                 .apply {
@@ -114,7 +126,21 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
         if (!passwordInputLayout.validateField(true) { it.isPasswordValid() }) focusView = passwordInputLayout.editText
         if (!emailInputLayout.validateField(true) { it.isEmailValid() }) focusView = emailInputLayout.editText
 
-        focusView?.requestFocus() ?: SignUpIdentityActivity.start(this)
+        if (focusView != null) {
+            focusView.requestFocus()
+        } else {
+            disposable += viewModel.validateForm(emailInputLayout.text!!, passwordInputLayout.text!!).subscribe(
+                    { SignUpIdentityActivity.start(this) },
+                    { t ->
+                        
+                    }
+            )
+        }
+
     }
 
+    override fun onPause() {
+        super.onPause()
+        disposable.dispose()
+    }
 }

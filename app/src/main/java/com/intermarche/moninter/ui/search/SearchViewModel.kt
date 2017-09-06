@@ -19,6 +19,7 @@ import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.functions.BiFunction
+import io.reactivex.functions.Function4
 import java.text.DecimalFormatSymbols
 import java.util.Currency
 import java.util.Locale
@@ -31,6 +32,8 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
 
     private val currency = Currency.getInstance("EUR")
     private val queryRelay = PublishRelay.create<String>()
+    private val paginationRelay = PublishRelay.create<Int>()
+    private val sortOrderRelay = PublishRelay.create<Int>()
     private val errorsRelay = PublishRelay.create<Throwable>()
     private val retryRelay = PublishRelay.create<Int>()
 
@@ -39,13 +42,16 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
     }
 
     fun observeSearchResults(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<ProductCellLayout.Model>> {
-        return queryRelay
-                .filter { it.isNotEmpty() }
-                .withLatestFrom(
-                        Single.create<String> { emitter ->
-                            userPreferences.getStore()?.let { emitter.onSuccess(it.id) } ?: emitter.onError(NullPointerException("Store not registered"))
-                        }.toObservable(),
-                        BiFunction<String, String, Query> { text, pos -> Query(pos, text, 0, 20) }
+        return Observable
+                .combineLatest(queryRelay.filter { it.isNotBlank() },
+                               paginationRelay.startWith(0),
+                               sortOrderRelay.startWith(0),
+                               Single.create<String> { emitter ->
+                                   userPreferences.getStore()?.let { emitter.onSuccess(it.id) } ?: emitter.onError(NullPointerException("Store not registered"))
+                               }.toObservable(),
+                               Function4<String, Int, Int, String, Query> { query, page, sortOrder, posId ->
+                                   Query(posId, query, page, 20, sortOrder)
+                               }
                 )
                 .switchMap { query ->
                     productRepository.searchProduct(query).toObservable()
@@ -85,6 +91,10 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
 
     fun setSearchQuery(query: CharSequence) {
         queryRelay.accept(query.toString())
+    }
+
+    fun setSortOrder(sortOrder: Int) {
+        sortOrderRelay.accept(sortOrder)
     }
 
     fun addToShoppingCart(product: Product): ShoppingCart.Item {

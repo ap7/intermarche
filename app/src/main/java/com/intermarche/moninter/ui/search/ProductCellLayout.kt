@@ -155,7 +155,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             }
             this@ProductCellLayout.isExpanded = isExpanded
             this@ProductCellLayout.quantity = quantity
-            val isProductAvailable = if (product.stock != null) product.stock > 0 else true
+            val isProductAvailable = product.stock?.let { it > 0 } ?: true
             setProductAvailable(this, isProductAvailable)
             Glide.with(this@ProductCellLayout).load(product.imageUrl).apply {
                 if (!isProductAvailable)

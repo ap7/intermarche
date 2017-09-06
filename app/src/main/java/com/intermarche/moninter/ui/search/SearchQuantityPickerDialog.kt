@@ -117,8 +117,7 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         view.findViewById<RecyclerView>(R.id.search_quantity_picker_recylcerview)?.apply {
             val context = this.context
             recyclerView = this
-            var footerQuantityString: String? = null
-            product.stock?.let { footerQuantityString = resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, it, it) }
+            val footerQuantityString = product.stock?.let {  resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, it, it) }
             val items = QuantityContent.getItems(product, footerQuantityString)
             this@SearchQuantityPickerDialog.adapter.setData(items)
 

@@ -8,6 +8,7 @@ import android.text.style.StyleSpan
 import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.ProductRepository
 import com.intermarche.moninter.data.ProductRepository.Query
+import com.intermarche.moninter.data.ProductRepository.SortOrder
 import com.intermarche.moninter.data.ShoppingCart
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.network.NetworkInfo
@@ -33,7 +34,7 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
     private val currency = Currency.getInstance("EUR")
     private val queryRelay = PublishRelay.create<String>()
     private val paginationRelay = PublishRelay.create<Int>()
-    private val sortOrderRelay = PublishRelay.create<Int>()
+    private val sortOrderRelay = PublishRelay.create<SortOrder>()
     private val errorsRelay = PublishRelay.create<Throwable>()
     private val retryRelay = PublishRelay.create<Int>()
 
@@ -45,12 +46,12 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
         return Observable
                 .combineLatest(queryRelay.filter { it.isNotBlank() },
                                paginationRelay.startWith(0),
-                               sortOrderRelay.startWith(0),
+                               sortOrderRelay.startWith(SortOrder.DEFAULT),
                                Single.create<String> { emitter ->
                                    userPreferences.getStore()?.let { emitter.onSuccess(it.id) } ?: emitter.onError(NullPointerException("Store not registered"))
                                }.toObservable(),
-                               Function4<String, Int, Int, String, Query> { query, page, sortOrder, posId ->
-                                   Query(posId, query, page, 20, sortOrder)
+                               Function4<String, Int, SortOrder, String, Query> { query, page, sortOrder, posId ->
+                                   Query(posId, query, page, sortOrder)
                                }
                 )
                 .switchMap { query ->
@@ -93,7 +94,7 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
         queryRelay.accept(query.toString())
     }
 
-    fun setSortOrder(sortOrder: Int) {
+    fun setSortOrder(sortOrder: SortOrder) {
         sortOrderRelay.accept(sortOrder)
     }
 

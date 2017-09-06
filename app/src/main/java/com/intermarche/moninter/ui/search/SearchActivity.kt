@@ -144,7 +144,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
 
         })
         sortDrawerManager = SortDrawerManager(findViewById((R.id.search_drawer_layout))).apply {
-            onSortChangedListener = { viewModel.setSortOrder(it.value) }
+            onSortChangedListener = { viewModel.setSortOrder(it) }
         }
 
     }

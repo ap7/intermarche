@@ -93,17 +93,14 @@
 
     </LinearLayout>
 
+    <ListView android:id="@+id/search_sort_list_view"
+              android:layout_width="240dp"
+              android:layout_height="match_parent"
+              android:layout_gravity="end"
+              android:background="?attr/colorPrimary"
+              android:choiceMode="singleChoice"
+              android:divider="@color/grey_border"
+              android:dividerHeight="0.5dp"/>
 
-    <android.support.design.widget.NavigationView
-        android:id="@+id/search_sort_navigation_view"
-        android:layout_width="240dp"
-        android:layout_height="match_parent"
-        android:layout_gravity="end"
-        android:background="?attr/colorPrimary"
-        android:dividerHeight="1dp"
-        compat:headerLayout="@layout/search_sort_header"
-        compat:itemTextAppearance="@style/AppTheme.TextAppearance"
-        compat:itemBackground="?attr/selectableItemBackground"
-        compat:menu="@menu/search_product_drawer"/>
 
 </android.support.v4.widget.DrawerLayout>

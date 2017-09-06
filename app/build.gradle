@@ -26,6 +26,7 @@ android {
         versionName generateVersionName()
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
+        buildConfigField "String", "ACCOUNT_API_BASE_URL", "\"http://fo-gestion-de-compte.int.red.mousquetaires.com/\""
         buildConfigField "String", "PRODUCT_API_BASE_URL", "\"http://api-product-search.int.red.mousquetaires.com/\""
         buildConfigField "String", "STORE_API_BASE_URL", "\"https://api-pdv-selector.int.red.mousquetaires.com/\""
         ext.betaDistributionGroupAliases = "RED"

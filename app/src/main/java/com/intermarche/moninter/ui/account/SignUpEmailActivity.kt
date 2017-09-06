@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.TextInputLayout
+import android.support.v7.app.AlertDialog
 import android.support.v7.widget.Toolbar
 import android.text.Spannable
 import android.text.SpannableStringBuilder
@@ -14,12 +15,15 @@ import android.view.inputmethod.EditorInfo
 import android.widget.TextView
 import com.google.gson.Gson
 import com.intermarche.moninter.BaseActivity
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.NetworkAccountService
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.network.HttpApiFactory
+import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.home.HomeActivity
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
@@ -55,9 +59,11 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
     private val passwordInputLayout by bindView<TextInputLayout>(R.id.signup_email_textinput_password)
 
 
-    private val viewModel = SignUpEmailViewModel(NetworkAccountService(HttpApiFactory("").createHttpAPi(), Gson()))
+    private val viewModel = SignUpEmailViewModel(NetworkAccountService(HttpApiFactory(BuildConfig.ACCOUNT_API_BASE_URL).createHttpAPi(), Gson()))
 
-    private val disposable = CompositeDisposable()
+    private var disposable: CompositeDisposable? = null
+
+    private var alertDialog: AlertDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -129,18 +135,48 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
         if (focusView != null) {
             focusView.requestFocus()
         } else {
-            disposable += viewModel.validateForm(emailInputLayout.text!!, passwordInputLayout.text!!).subscribe(
-                    { SignUpIdentityActivity.start(this) },
-                    { t ->
-                        
-                    }
-            )
+            disposable = CompositeDisposable()
+            disposable!! += viewModel.validateForm(emailInputLayout.text!!, passwordInputLayout.text!!)
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe(
+                            { SignUpIdentityActivity.start(this@SignUpEmailActivity) },
+                            { t ->
+                                when (t) {
+                                    is EmailAlreadyExistException -> {
+                                        alertDialog = showAlertDialog {
+                                            setTitle(R.string.signup_email_error_dialog_already_exist_title)
+                                            setMessage(R.string.signup_email_error_dialog_already_exist_message)
+                                            setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ -> dialog.dismiss() }
+                                        }
+                                    }
+                                    is InactiveAccountException -> {
+                                        alertDialog = showAlertDialog {
+                                            setTitle(R.string.signup_email_error_dialog_inactive_account_title)
+                                            setMessage(R.string.signup_email_error_dialog_inactive_account_message)
+                                            setPositiveButton(R.string.signup_email_error_dialog_inactive_account_action) { dialog, _ -> dialog.dismiss() }
+                                        }
+                                    }
+                                    else -> {
+                                        alertDialog = showAlertDialog {
+                                            setTitle(R.string.signup_email_error_dialog_unkown_title)
+                                            t.message?.let { setMessage(it) }
+                                            setPositiveButton(android.R.string.ok) { dialog, _ -> dialog.dismiss() }
+                                        }
+                                    }
+                                }
+                            }
+                    )
         }
-
     }
 
     override fun onPause() {
         super.onPause()
-        disposable.dispose()
+        alertDialog?.dismiss()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        disposable?.dispose()
     }
 }

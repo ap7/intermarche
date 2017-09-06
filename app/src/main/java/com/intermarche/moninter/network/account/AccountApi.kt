@@ -1,10 +1,11 @@
 package com.intermarche.moninter.network.account
 
-import io.reactivex.Single
-import okhttp3.ResponseBody
+import io.reactivex.Completable
 import retrofit2.http.Body
+import retrofit2.http.POST
 
 interface AccountApi {
 
-    fun validateFields(@Body fields: Map<String, Any?>): Single<ResponseBody>
+    @POST("api/moncompte/validation")
+    fun validateFields(@Body fields: Any): Completable
 }

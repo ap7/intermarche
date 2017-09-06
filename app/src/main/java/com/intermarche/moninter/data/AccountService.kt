@@ -1,10 +1,10 @@
 package com.intermarche.moninter.data
 
 import com.google.gson.Gson
+import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.network.BadRequestException
 import com.intermarche.moninter.network.account.AccountApi
 import io.reactivex.Completable
-import io.reactivex.Single
 
 interface AccountService {
     fun validateFields(account: Account): Completable
@@ -17,12 +17,18 @@ class NetworkAccountService(private val accountApi: AccountApi,
         return accountApi.validateFields(account.toMap())
                 .onErrorResumeNext { t ->
                     when (t) {
-                        is BadRequestException -> Single.error(t)
-                        else -> Single.error(t)
+                        is BadRequestException -> {
+                            Completable.error(gson.fromJson(t.body.charStream(), FieldValidationException::class.java))
+                        }
+                        else -> Completable.error(t)
                     }
                 }
-                .toCompletable()
     }
+
+    data class FieldValidationException(@SerializedName("err") val errors: List<FieldError>) : Exception()
+    data class FieldError(val code: String,
+                          val message: String,
+                          val fields: List<String>)
 }
 
 class Account {

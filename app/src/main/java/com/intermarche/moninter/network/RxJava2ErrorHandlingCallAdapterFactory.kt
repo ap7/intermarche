@@ -55,6 +55,7 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
                             UnexpectedHttpException(t)
                         }
                     }
+                    400 -> BadRequestException(t.response().errorBody()!!)
                     404 -> ServiceUnavailableException(t)
                     else -> UnexpectedHttpException(t)
                 }

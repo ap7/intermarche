@@ -81,6 +81,13 @@
     <string name="signup_identity_form_pro_title">PROFESSIONNEL</string>
     <string name="signup_form_terms_of_service">En créant mon compte, je confirme avoir plus de 18 ans et j\'accepte <a href="https://www.intermarche.com/home/conditions-generales.html">les conditions générales d\'utilisation</a> du service.</string>
     <string name="signup_error_invalid_phone">Le numéro de téléphone doit être au format 0x xx xx xx xx</string>
+    <string name="signup_email_error_dialog_already_exist_title">Cette adresse email est déjà associée à un compte.</string>
+    <string name="signup_email_error_dialog_already_exist_message">Saisissez une autre adresse ou connectez vous avec une autre adresse</string>
+    <string name="signup_email_error_dialog_already_exist_action">Se connecter</string>
+    <string name="signup_email_error_dialog_inactive_account_title">Cette adresse email est déjà associée à un compte en cours de création.</string>
+    <string name="signup_email_error_dialog_inactive_account_message">Saisissez une autre adresse ou activez le compte en cliquant sur le lien reçu dans l\'email de confirmation</string>
+    <string name="signup_email_error_dialog_inactive_account_action">Renvoyer le lien</string>
+    <string name="signup_email_error_dialog_unkown_title">Une erreur est survenue</string>
     <string-array name="signup_gender">
         <item>Madame</item>
         <item>Monsieur</item>

@@ -8,6 +8,7 @@ import android.text.style.StyleSpan
 import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.ProductRepository
 import com.intermarche.moninter.data.ProductRepository.Query
+import com.intermarche.moninter.data.ProductRepository.SortOrder
 import com.intermarche.moninter.data.ShoppingCart
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.network.NetworkInfo
@@ -19,6 +20,7 @@ import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.functions.BiFunction
+import io.reactivex.functions.Function4
 import java.text.DecimalFormatSymbols
 import java.util.Currency
 import java.util.Locale
@@ -31,6 +33,8 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
 
     private val currency = Currency.getInstance("EUR")
     private val queryRelay = PublishRelay.create<String>()
+    private val paginationRelay = PublishRelay.create<Int>()
+    private val sortOrderRelay = PublishRelay.create<SortOrder>()
     private val errorsRelay = PublishRelay.create<Throwable>()
     private val retryRelay = PublishRelay.create<Int>()
 
@@ -39,13 +43,16 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
     }
 
     fun observeSearchResults(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<ProductCellLayout.Model>> {
-        return queryRelay
-                .filter { it.isNotEmpty() }
-                .withLatestFrom(
-                        Single.create<String> { emitter ->
-                            userPreferences.getStore()?.let { emitter.onSuccess(it.id) } ?: emitter.onError(NullPointerException("Store not registered"))
-                        }.toObservable(),
-                        BiFunction<String, String, Query> { text, pos -> Query(pos, text, 0, 20) }
+        return Observable
+                .combineLatest(queryRelay.filter { it.isNotBlank() },
+                               paginationRelay.startWith(1),
+                               sortOrderRelay.startWith(SortOrder.DEFAULT),
+                               Single.create<String> { emitter ->
+                                   userPreferences.getStore()?.let { emitter.onSuccess(it.id) } ?: emitter.onError(NullPointerException("Store not registered"))
+                               }.toObservable(),
+                               Function4<String, Int, SortOrder, String, Query> { query, page, sortOrder, posId ->
+                                   Query(posId, query, page, sortOrder)
+                               }
                 )
                 .switchMap { query ->
                     productRepository.searchProduct(query).toObservable()
@@ -85,6 +92,10 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
 
     fun setSearchQuery(query: CharSequence) {
         queryRelay.accept(query.toString())
+    }
+
+    fun setSortOrder(sortOrder: SortOrder) {
+        sortOrderRelay.accept(sortOrder)
     }
 
     fun addToShoppingCart(product: Product): ShoppingCart.Item {

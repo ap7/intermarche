@@ -27,6 +27,7 @@ import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.ViewModelHolder
 import com.intermarche.moninter.ui.search.ProductCellLayout.Model
 import com.intermarche.moninter.ui.search.SearchAdapter.OnItemClickListener
+import com.intermarche.moninter.ui.search.SearchListHeaderLayout.OnSortOrderClickListener
 import com.intermarche.moninter.ui.search.SearchQuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.bindView
@@ -68,12 +69,15 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
         }
 
     }
+
     private val disposables = CompositeDisposable()
 
+    private lateinit var sortOrderDrawerManager: SortOrderDrawerManager
     private val searchView by bindView<SearchView>(R.id.search_toolbar_searchview)
     private val shoppingCartView by bindView<TextView>(R.id.search_toolbar_shopping_cart)
     private val emptyView by bindView<TextView>(R.id.search_emptyview)
     private val recyclerView by bindView<EmptyRecyclerView>(R.id.search_recyclerview)
+    private val searchListResultHeader by bindView<SearchListHeaderLayout>(R.id.search_result_list_header)
     private val adapter by lazy(NONE) { SearchAdapter(this).apply { setOnItemClickListener(this@SearchActivity) } }
 
     private val snackbars = arrayListOf<Snackbar>()
@@ -138,6 +142,10 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
             }
 
         })
+        sortOrderDrawerManager = SortOrderDrawerManager(findViewById((R.id.search_drawer_layout))).apply {
+            onSortChangedListener = { viewModel.setSortOrder(it) }
+        }
+
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -159,6 +167,13 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe { results ->
                     snackbars.forEach { it.dismiss() }
+                    searchListResultHeader.bind(results.size)
+
+                    searchListResultHeader.onSortOrderClickListener = object : OnSortOrderClickListener {
+                        override fun onSortOrderClick() {
+                            sortOrderDrawerManager.openDrawer()
+                        }
+                    }
                     adapter.setData(results)
                     if (results.isEmpty()) {
                         recyclerView.emptyView = emptyView.apply { setText(R.string.search_zero_results) }

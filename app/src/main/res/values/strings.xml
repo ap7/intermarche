@@ -7,6 +7,12 @@
     <string name="search_error_business">Une erreur métier s\'est produite</string>
     <string name="search_error_service_unavailable">Le serveur ne répond pas</string>
     <string name="search_error_unexpected">Une erreur inattendue s\'est produite</string>
+    <plurals name="search_header_results_nbr">
+        <item quantity="zero">%d résultat</item>
+        <item quantity="one">%d résultat</item>
+        <item quantity="other">%d résultats</item>
+    </plurals>
+    <string name="search_header_sort_order">Trier</string>
     <string name="search_product_see_details">Voir plus de détails</string>
     <string name="search_product_unavailable">Bientôt disponible</string>
     <string name="search_product_unavailable_flash">Victime de son succès</string>
@@ -15,6 +21,12 @@
     <string name="search_snackbar_no_network">Oups! Il semblerait que vous soyez coupé du monde :/</string>
     <string name="search_snackbar_cta_ok">OK</string>
     <string name="search_snackbar_cta_retry">RETRY</string>
+    <string name="search_sort_title">Trier par</string>
+    <string name="search_sort_default">Défaut</string>
+    <string name="search_sort_price_asc">Prix croissant</string>
+    <string name="search_sort_price_cap_asc">Prix au kg/litre croissant</string>
+    <string name="search_sort_price_cap_desc">Prix au kg/litre décroissant</string>
+    <string name="search_sort_price_desc">Prix décroissant</string>
     <string name="search_zero_results">Aucun Résultat</string>
     <string name="shopping_cart_price_format">%1$s (%2$d)</string>
     <string name="store_detail_access_mode_title">Mode d\'accès</string>

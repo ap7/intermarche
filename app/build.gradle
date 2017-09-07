@@ -28,7 +28,7 @@ android {
         vectorDrawables.useSupportLibrary = true
         buildConfigField "String", "ACCOUNT_API_BASE_URL", "\"http://fo-gestion-de-compte.int.red.mousquetaires.com/\""
         buildConfigField "String", "PRODUCT_API_BASE_URL", "\"http://api-product-search.int.red.mousquetaires.com/\""
-        buildConfigField "String", "STORE_API_BASE_URL", "\"https://api-pdv-selector.int.red.mousquetaires.com/\""
+        buildConfigField "String", "STORE_API_BASE_URL", "\"http://api-referentiel-pdv.int.red.mousquetaires.com/\""
         ext.betaDistributionGroupAliases = "RED"
     }
     buildTypes {
@@ -89,7 +89,7 @@ dependencies {
     compile "com.android.support:design:$appcompat_version"
     compile "com.android.support.constraint:constraint-layout:$constraint_layout_version"
     compile("com.crashlytics.sdk.android:crashlytics:$crashlytics_version@aar") {
-        transitive = true;
+        transitive = true
     }
     compile "com.github.bumptech.glide:glide:$glide_version"
     kapt "com.github.bumptech.glide:compiler:$glide_version"
@@ -137,11 +137,11 @@ private String generateVersionName() {
     def date = new Date()
     def formattedDate = date.format('MMddHHmm')
     String versionName = generateVersion() + "-" + formattedDate
-    return versionName;
+    return versionName
 }
 
 private String generateVersion() {
     String version = "${ext.versionMajor}.${ext.versionMinor}.${ext.versionPatch}"
-    return version;
+    return version
 }
 

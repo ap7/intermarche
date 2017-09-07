@@ -12,13 +12,15 @@ import android.support.v7.widget.Toolbar
 import android.widget.TextView
 import com.google.gson.Gson
 import com.intermarche.moninter.BaseActivity
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.ConcurrentShoppingCart
-import com.intermarche.moninter.data.NetworkProductRepository.MockProductRepository
+import com.intermarche.moninter.data.NetworkProductRepository
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.network.AndroidNetworkInfoService
 import com.intermarche.moninter.network.BusinessException
+import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.network.NetworkUnavailableException
 import com.intermarche.moninter.network.ServiceUnavailableException
 import com.intermarche.moninter.rx.plusAssign
@@ -59,8 +61,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
     private val viewModel by lazy(NONE) {
         ViewModelHolder.from(this) {
             SearchViewModel(AndroidNetworkInfoService(this),
-                    //                            NetworkProductRepository(HttpApiFactory(BuildConfig.PRODUCT_API_BASE_URL).createHttpAPi()),
-                            MockProductRepository(this),
+                            NetworkProductRepository(HttpApiFactory(BuildConfig.PRODUCT_API_BASE_URL).createHttpAPi()),
                             ConcurrentShoppingCart,
                             UserPreferences(AndroidSharedPreferencesStorage(this), Gson()),
                             Locale.getDefault())

@@ -16,8 +16,13 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.Product
-import com.intermarche.moninter.data.Product.ProductType
+import com.intermarche.moninter.data.Product.ProductType.PPV
+import com.intermarche.moninter.data.Product.ProductType.PU
+import com.intermarche.moninter.data.Product.ProductType.PUP
+import com.intermarche.moninter.data.Product.ProductType.PUV
+import com.intermarche.moninter.data.Product.ProductType.PVI
 import com.intermarche.moninter.glide.GrayscaleTransformation
+import com.intermarche.moninter.utils.CapacityFormatter
 import com.intermarche.moninter.utils.CharSequenceParcelConverter
 import com.intermarche.moninter.utils.QuantityFormatter
 import com.intermarche.moninter.utils.bindView
@@ -53,14 +58,14 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     var quantity: Int by Delegates.observable(0) { _, old, new ->
         (tag as Model).apply {
             when (product.type) {
-                ProductType.PUP ->
+                PVI ->
                     quantityTextView.text = QuantityFormatter.formatQuantity(Locale.getDefault(),
                                                                              new,
                                                                              product.minQuantity,
                                                                              product.measureUnitCalculated.ratio,
-                                                                             product.measureUnit.code)
+                                                                             product.measureUnit)
 
-                ProductType.PU -> quantityTextView.text = "$new"
+                PPV, PUV, PUP, PU -> quantityTextView.text = "$new"
             }
         }
         when {
@@ -130,8 +135,12 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             conditioningTextView.text = product.conditioning
             priceTextView.text = price
             volumePriceTextView.text = unitMeasurePrice
-            if (product.volume != null) {
-                volumeTextView.text = context.getString(R.string.search_product_volume, product.volume, product.measureUnit.code)
+            if (product.type != PU && product.volume != null && product.volume != 0) {
+                volumeTextView.text = CapacityFormatter.formatCapacity(Locale.getDefault(),
+                                                                       product.volume,
+                                                                       1000,
+                                                                       if (product.type == PUV) "ml" else "g",
+                                                                       if (product.type == PUV) "l" else "kg")
                 volumeTextView.visibility = View.VISIBLE
             } else
                 volumeTextView.visibility = GONE
@@ -146,7 +155,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             }
             this@ProductCellLayout.isExpanded = isExpanded
             this@ProductCellLayout.quantity = quantity
-            val isProductAvailable = product.stock > 0
+            val isProductAvailable = product.stock?.let { it > 0 } ?: true
             setProductAvailable(this, isProductAvailable)
             Glide.with(this@ProductCellLayout).load(product.imageUrl).apply {
                 if (!isProductAvailable)

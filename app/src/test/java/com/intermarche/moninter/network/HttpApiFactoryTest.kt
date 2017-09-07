@@ -92,5 +92,5 @@ class HttpApiFactoryTest {
         httpApiFactory.createHttpAPi<TestService>().query().subscribe(observer)
         observer.assertError(ServiceUnavailableException::class.java)
     }
-    
+
 }

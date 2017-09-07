@@ -4,12 +4,10 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.MemoryShoppingCart
 import com.intermarche.moninter.data.PreferencesStorage
 import com.intermarche.moninter.data.Product
-import com.intermarche.moninter.data.Product.MeasureUnit
 import com.intermarche.moninter.data.Product.MeasureUnitCalculated
 import com.intermarche.moninter.data.Product.ProductType
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.ProductRepository
-import com.intermarche.moninter.data.ProductRepository.Query
 import com.intermarche.moninter.data.ShoppingCart
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.LatLon
@@ -58,7 +56,7 @@ class SearchViewModelTest {
                                   maxQuantity = 99,
                                   stock = 500,
                                   quantityInterval = 1,
-                                  measureUnit = MeasureUnit("g", "Gramme"),
+                                  measureUnit = "g",
                                   measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo",
                                                                                 ratio = 1000,
                                                                                 price = 57.15),
@@ -88,7 +86,7 @@ class SearchViewModelTest {
     @Test
     fun should_compute_search_when_new_query_is_set() {
         given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
-        given(productRepository.searchProduct(Query("pdvId", "query"))).will {
+        given(productRepository.searchProduct(any())).will {
             Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(arrayListOf()) }
         }
         val observer = TestObserver<List<ProductCellLayout.Model>>()
@@ -112,7 +110,7 @@ class SearchViewModelTest {
     fun should_format_search_results() {
         given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
 
-        given(productRepository.searchProduct(Query("pdvId", "query"))).will {
+        given(productRepository.searchProduct(any())).will {
             Single.create<List<Product>> { emitter ->
                 emitter.onSuccess(listOf(Product(ean13 = "3571492480009",
                                                  volume = 130,
@@ -121,7 +119,7 @@ class SearchViewModelTest {
                                                  conditioning = "La barquette de 4 tranches ",
                                                  priceOrigin = null,
                                                  price = 7.43,
-                                                 measureUnit = MeasureUnit("g", "Gramme"),
+                                                 measureUnit = "g",
                                                  measureUnitCalculated = MeasureUnitCalculated("€/Kilo", 1000, 57.15),
                                                  minQuantity = 1,
                                                  maxQuantity = 99,
@@ -149,7 +147,7 @@ class SearchViewModelTest {
     @Test
     fun should_observe_error_when_error_in_search() {
         given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
-        given(productRepository.searchProduct(Query("pdvId", "Any Query"))).will {
+        given(productRepository.searchProduct(any())).will {
             Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
         }
 
@@ -160,7 +158,7 @@ class SearchViewModelTest {
         searchViewModel.observeErrors().subscribe(errorObserver)
         searchViewModel.setSearchQuery("Any Query")
 
-        errorObserver.assertValue { throwable -> throwable is NetworkUnavailableException }
+        errorObserver.assertValue { throwable -> throwable is NetworkUnavailableException && throwable.message == "message"}
         errorObserver.assertNotComplete()
 
         resultObserver.assertNoErrors()
@@ -172,11 +170,11 @@ class SearchViewModelTest {
     @Test
     fun should_retry_search() {
         given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
-        given(productRepository.searchProduct(Query("pdvId", "Any Query"))).will {
+        given(productRepository.searchProduct(any())).will {
             Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
         }
 
-        val resultObserver = TestObserver <List <ProductCellLayout . Model>>()
+        val resultObserver = TestObserver<List<ProductCellLayout.Model>>()
         searchViewModel.observeSearchResults().subscribe(resultObserver)
 
         val errorObserver = TestObserver<Throwable>()

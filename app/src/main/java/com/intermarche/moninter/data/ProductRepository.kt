@@ -11,31 +11,13 @@ import java.io.InputStreamReader
 
 interface ProductRepository {
     fun searchProduct(query: Query): Single<List<Product>>
-    data class Query(val pos: String, val text: String)
+    data class Query(val pos: String, val text: String, val page: Int, val size: Int)
 }
 
 class NetworkProductRepository(private val productApi: ProductApi) : ProductRepository {
     override fun searchProduct(query: Query): Single<List<Product>> {
-        return productApi.search(query.pos, query.text)
+        return productApi.search(query.pos, query.text, query.page, query.size)
                 .map { response -> response.results.map { it.toProduct() } }
     }
 
-
-    class MockProductRepository(context: Context) : ProductRepository {
-
-        private val response = context.resources.openRawResource(R.raw.search).use {
-            Gson().fromJson(InputStreamReader(it), ProductsSearchResponse::class.java)
-        }
-
-        override fun searchProduct(query: Query): Single<List<Product>> {
-            return Single.create { emitter ->
-                try {
-                    emitter.onSuccess(response.results.map { it.toProduct() })
-                } catch (e: Exception) {
-                    emitter.onError(e)
-                }
-
-            }
-        }
-    }
 }

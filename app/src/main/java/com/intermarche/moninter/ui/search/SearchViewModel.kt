@@ -45,7 +45,7 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
                         Single.create<String> { emitter ->
                             userPreferences.getStore()?.let { emitter.onSuccess(it.id) } ?: emitter.onError(NullPointerException("Store not registered"))
                         }.toObservable(),
-                        BiFunction<String, String, Query> { text, pos -> Query(pos, text) }
+                        BiFunction<String, String, Query> { text, pos -> Query(pos, text, 0, 20) }
                 )
                 .switchMap { query ->
                     productRepository.searchProduct(query).toObservable()

@@ -1,8 +1,7 @@
 package com.intermarche.moninter.ui.search
 
 import com.intermarche.moninter.data.Product
-import com.intermarche.moninter.data.Product.ProductType.PU
-import com.intermarche.moninter.data.Product.ProductType.PUP
+import com.intermarche.moninter.data.Product.ProductType.PVI
 import com.intermarche.moninter.utils.QuantityFormatter
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
@@ -18,49 +17,38 @@ object QuantityContent {
         }
     }
 
-    fun getItems(product: Product, footerQuantityString: String): List<Item> {
+    fun getItems(product: Product, footerQuantityString: String?): List<Item> {
         return synchronized(this) {
-            val items: MutableList<Item> = mutableListOf()
-            product.apply {
-                items.add(Item(0, "0"))
-                val max: Int
-                var i = 0
-                var footer: Item? = null
-                when (type) {
-                    PU -> {
-                        if (stock < maxQuantity) {
-                            max = stock
-                            if (stock >= 10) {
-                                footer = Item(-1, footerQuantityString)
-                            }
-                        } else max = maxQuantity
-                        (minQuantity..max step quantityInterval).mapTo(items) {
-                            i++
-                            Item(i, "$it")
-                        }
-                    }
-                    PUP -> {
-                        if (stock * quantityInterval < maxQuantity) {
-                            max = stock * quantityInterval
-                            if (stock >= 10) {
-                                footer = Item(-1, footerQuantityString)
-                            }
-                        } else max = maxQuantity
-
-                        (minQuantity..max step quantityInterval).mapTo(items) {
-                            i++
-                            Item(i, QuantityFormatter.formatQuantity(Locale.getDefault(), it,
-                                                                     quantityInterval,
-                                                                     measureUnitCalculated.ratio,
-                                                                     measureUnit.code))
-                        }
-                    }
-                }
-                footer?.let { items.add(it) }
-            }
-            items
+            val (max, footer) = computeMaxItemsAndFooterIfNecessary(product, footerQuantityString)
+            populateItems(product, max).apply { footer?.let { add(it) } }
         }
+    }
 
+    private fun populateItems(product: Product, max: Int): MutableList<Item> {
+        val items: MutableList<Item> = mutableListOf()
+        items.add(Item(0, "0"))
+        return (product.minQuantity..max step product.quantityInterval).mapIndexedTo(items) { i, quantity ->
+            when (product.type) {
+                PVI ->
+                    Item(i + 1, QuantityFormatter.formatQuantity(Locale.getDefault(), quantity,
+                                                                 product.quantityInterval,
+                                                                 product.measureUnitCalculated.ratio,
+                                                                 product.measureUnit))
+                else ->
+                    Item(i + 1, "$quantity")
+            }
+        }
+    }
+
+    private fun computeMaxItemsAndFooterIfNecessary(product: Product, footerQuantityString: String?): Pair<Int, Item?> {
+        val max: Int
+        var footer: Item? = null
+        if (product.stock != null && product.stock * product.quantityInterval < product.maxQuantity) {
+            max = product.stock * product.quantityInterval
+            if (product.stock >= 10) footer = Item(-1, footerQuantityString!!)
+        } else
+            max = product.maxQuantity * product.quantityInterval
+        return max to footer
     }
 
 }

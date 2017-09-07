@@ -17,7 +17,7 @@ object QuantityFormatter {
     }
 
     fun formatQuantity(locale: Locale, quantity: Int, minQuantity: Int,
-                       ratio: Int, unit: String): String {
+                       ratio: Int, unit: String?): String {
 
         return synchronized(this) {
             if (quantity > minQuantity)

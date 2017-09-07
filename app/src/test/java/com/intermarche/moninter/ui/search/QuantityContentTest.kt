@@ -6,9 +6,11 @@ import com.intermarche.moninter.data.Product.MeasureUnitCalculated
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.Product.ProductType.PVI
 import org.junit.Test
+import java.util.Locale
 
 class QuantityContentTest {
 
+    private val locale = Locale.FRANCE
 
     @Test
     fun should_insert_zero_as_first_quantity_element() {
@@ -85,7 +87,7 @@ class QuantityContentTest {
                                                                                price = 57.15),
                                  type = PVI,
                                  imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
-        val list = QuantityContent.getItems(productPvi, null)
+        val list = QuantityContent.getItems(productPvi, null, locale)
         Truth.assertThat(list.size).isEqualTo(10)
         Truth.assertThat(list[0].label).isEqualTo("0")
         Truth.assertThat(list[0].units).isEqualTo(0)
@@ -116,7 +118,7 @@ class QuantityContentTest {
                                  type = PVI,
                                  imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
         val footerMsg = "Plus que ${productPvi.stock} restants"
-        val list = QuantityContent.getItems(productPvi, footerMsg)
+        val list = QuantityContent.getItems(productPvi, footerMsg, locale)
         Truth.assertThat(list.size).isEqualTo(14)
         Truth.assertThat(list[list.size - 1].label).isEqualTo(footerMsg)
         Truth.assertThat(list[list.size - 2].units).isEqualTo(12)
@@ -143,7 +145,7 @@ class QuantityContentTest {
                                  type = PVI,
                                  imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
         val footerMsg = "Plus que ${productPvi.stock} restants"
-        val list = QuantityContent.getItems(productPvi, footerMsg)
+        val list = QuantityContent.getItems(productPvi, footerMsg, locale)
         Truth.assertThat(list.size).isEqualTo(10)
         Truth.assertThat(list[list.size - 1].label).isEqualTo("4,5kg")
         Truth.assertThat(list[list.size - 1].units).isEqualTo(9)

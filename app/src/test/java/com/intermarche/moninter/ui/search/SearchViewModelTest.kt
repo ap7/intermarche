@@ -92,8 +92,9 @@ class SearchViewModelTest {
         val observer = TestObserver<List<ProductCellLayout.Model>>()
         searchViewModel.observeSearchResults(ItmSchedulers.trampoline()).subscribe(observer)
         searchViewModel.setSearchQuery("query")
+        searchViewModel.setSearchQuery("query")
 
-        observer.assertValueCount(1)
+        observer.assertValueCount(2)
         observer.assertNotComplete()
     }
 

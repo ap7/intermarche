@@ -9,7 +9,6 @@ import kotlin.LazyThreadSafetyMode.NONE
 inline fun <reified T> View.findById(resId: Int): T = findViewById<View>(resId) as T
 inline fun <reified T : View?> View.bindView(viewId: Int): Lazy<T> = lazy(NONE) { findViewById<View>(viewId) as T }
 
-
 inline fun TextInputLayout.validateField(required: Boolean, f: (String) -> Either<Boolean, Int>): Boolean {
     val isEmpty = editText?.text?.toString()?.isBlank() ?: false
 
@@ -17,7 +16,7 @@ inline fun TextInputLayout.validateField(required: Boolean, f: (String) -> Eithe
     val result = if (isEmpty) {
         if (required) Either(false, R.string.signup_error_field_required) else Either(true, 0)
     } else {
-        f(editText!!.text.toString())
+        f(text!!.toString())
     }
 
     if (!result.value) {
@@ -29,6 +28,10 @@ inline fun TextInputLayout.validateField(required: Boolean, f: (String) -> Eithe
 fun TextInputLayout.validateField(required: Boolean): Boolean {
     return validateField(required) { Either(true, 0) }
 }
+
+val TextInputLayout.text: String?
+    get() = editText?.text?.toString()
+
 
 inline fun TypedArray.use(f: TypedArray.() -> Unit) {
     try {

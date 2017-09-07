@@ -17,20 +17,20 @@ object QuantityContent {
         }
     }
 
-    fun getItems(product: Product, footerQuantityString: String?): List<Item> {
+    fun getItems(product: Product, footerQuantityString: String?, locale: Locale = Locale.getDefault()): List<Item> {
         return synchronized(this) {
             val (max, footer) = computeMaxItemsAndFooterIfNecessary(product, footerQuantityString)
-            populateItems(product, max).apply { footer?.let { add(it) } }
+            populateItems(product, max, locale).apply { footer?.let { add(it) } }
         }
     }
 
-    private fun populateItems(product: Product, max: Int): MutableList<Item> {
+    private fun populateItems(product: Product, max: Int, locale: Locale): MutableList<Item> {
         val items: MutableList<Item> = mutableListOf()
         items.add(Item(0, "0"))
         return (product.minQuantity..max step product.quantityInterval).mapIndexedTo(items) { i, quantity ->
             when (product.type) {
                 PVI ->
-                    Item(i + 1, QuantityFormatter.formatQuantity(Locale.getDefault(), quantity,
+                    Item(i + 1, QuantityFormatter.formatQuantity(locale, quantity,
                                                                  product.quantityInterval,
                                                                  product.measureUnitCalculated.ratio,
                                                                  product.measureUnit))

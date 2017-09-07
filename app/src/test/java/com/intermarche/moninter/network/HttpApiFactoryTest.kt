@@ -76,9 +76,17 @@ class HttpApiFactoryTest {
     }
 
     @Test
-    fun should_throw_service_unavailable_exception_when_http_error_other_than_500() {
+    fun should_throw_bad_request_exception(){
+        mockServer.setDispatcher { MockResponse().setResponseCode(400) }
+        val observer = TestObserver<String>()
+        httpApiFactory.createHttpAPi<TestService>().query().subscribe(observer)
+        observer.assertError(BadRequestException::class.java)
+    }
+
+    @Test
+    fun should_throw_service_unexpected_http_exception_when_http_error_not_handled() {
         mockServer.setDispatcher {
-            MockResponse().setResponseCode(400).setBody("""
+            MockResponse().setResponseCode(403).setBody("""
                 {
                   "reponse": {
                     "status" : "error",
@@ -90,7 +98,7 @@ class HttpApiFactoryTest {
         }
         val observer = TestObserver<String>()
         httpApiFactory.createHttpAPi<TestService>().query().subscribe(observer)
-        observer.assertError(ServiceUnavailableException::class.java)
+        observer.assertError(UnexpectedHttpException::class.java)
     }
 
 }

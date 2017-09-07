@@ -15,6 +15,8 @@ import java.util.Locale
 
 class ProductTest {
 
+    private val locale = Locale.FRANCE
+
     @Test
     fun should_compute_price_for_pu() {
         val product = Product(ean13 = "3571492480009",
@@ -162,7 +164,7 @@ class ProductTest {
                               volume = 500)
 
 
-        val capacity = CapacityFormatter.formatCapacity(Locale.getDefault(),
+        val capacity = CapacityFormatter.formatCapacity(locale,
                                                         product.volume!!,
                                                         1000,
                                                         if (product.type == PUV)"ml" else "g",
@@ -192,7 +194,7 @@ class ProductTest {
                               imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
 
 
-        val capacity = CapacityFormatter.formatCapacity(Locale.getDefault(),
+        val capacity = CapacityFormatter.formatCapacity(locale,
                                                         product.volume!!,
                                                         1000,
                                                         if (product.type == PUV)"ml" else "g",
@@ -222,7 +224,7 @@ class ProductTest {
                               imageUrl = "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/515941752A9833F9FE6C31C3EA5C27B1.jpg")
 
 
-        val capacity = CapacityFormatter.formatCapacity(Locale.getDefault(),
+        val capacity = CapacityFormatter.formatCapacity(locale,
                                                         product.volume!!,
                                                         1000,
                                                         if (product.type == PUV)"ml" else "g",

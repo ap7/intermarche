@@ -19,35 +19,36 @@ object QuantityContent {
 
     fun getItems(product: Product, footerQuantityString: String?): List<Item> {
         return synchronized(this) {
-            val items: MutableList<Item> = mutableListOf()
-            items.add(Item(0, "0"))
-            val max: Int
-            var i = 0
-            var footer: Item? = null
-            if (product.stock != null && product.stock * product.quantityInterval < product.maxQuantity) {
-                max = product.stock * product.quantityInterval
-                if (product.stock >= 10) {
-                    footer = Item(-1, footerQuantityString!!)
-                }
-            } else
-                max = product.maxQuantity * product.quantityInterval
+            val (max, footer) = computeMaxItemsAndFooterIfNecessary(product, footerQuantityString)
+            populateItems(product, max).apply { footer?.let { add(it) } }
+        }
+    }
 
-            (product.minQuantity..max step product.quantityInterval).mapTo(items) {
-                i++
-                when (product.type) {
-                    PVI ->
-                        Item(i, QuantityFormatter.formatQuantity(Locale.getDefault(), it,
+    private fun populateItems(product: Product, max: Int): MutableList<Item> {
+        val items: MutableList<Item> = mutableListOf()
+        items.add(Item(0, "0"))
+        return (product.minQuantity..max step product.quantityInterval).mapIndexedTo(items) { i, quantity ->
+            when (product.type) {
+                PVI ->
+                    Item(i + 1, QuantityFormatter.formatQuantity(Locale.getDefault(), quantity,
                                                                  product.quantityInterval,
                                                                  product.measureUnitCalculated.ratio,
                                                                  product.measureUnit))
-                    else ->
-                        Item(i, "$it")
-                }
+                else ->
+                    Item(i + 1, "$quantity")
             }
-            footer?.let { items.add(it) }
-            items
         }
+    }
 
+    private fun computeMaxItemsAndFooterIfNecessary(product: Product, footerQuantityString: String?): Pair<Int, Item?> {
+        val max: Int
+        var footer: Item? = null
+        if (product.stock != null && product.stock * product.quantityInterval < product.maxQuantity) {
+            max = product.stock * product.quantityInterval
+            if (product.stock >= 10) footer = Item(-1, footerQuantityString!!)
+        } else
+            max = product.maxQuantity * product.quantityInterval
+        return max to footer
     }
 
 }

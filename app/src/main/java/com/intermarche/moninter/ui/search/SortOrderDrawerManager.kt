@@ -8,7 +8,7 @@ import com.intermarche.moninter.R.id
 import com.intermarche.moninter.data.ProductRepository.SortOrder
 import com.intermarche.moninter.utils.inflate
 
-class SortDrawerManager(private val sortDrawer: DrawerLayout) {
+class SortOrderDrawerManager(private val sortDrawer: DrawerLayout) {
 
     var onSortChangedListener: ((SortOrder) -> Unit)? = null
 
@@ -21,10 +21,10 @@ class SortDrawerManager(private val sortDrawer: DrawerLayout) {
         sortDrawer.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         itemListView.apply {
             addHeaderView(sortDrawer.context.inflate(R.layout.search_sort_header))
-            adapter = this@SortDrawerManager.adapter
+            adapter = this@SortOrderDrawerManager.adapter
             setOnItemClickListener { _, _, position, _ ->
-                if (invokeListener) onSortChangedListener?.invoke(adapter.getItem(position) as SortOrder)
-                this@SortDrawerManager.adapter.notifyDataSetChanged()
+                onSortChangedListener?.invoke(adapter.getItem(position) as SortOrder)
+                this@SortOrderDrawerManager.adapter.notifyDataSetChanged()
                 closeDrawer()
             }
             setItemChecked(1, true)

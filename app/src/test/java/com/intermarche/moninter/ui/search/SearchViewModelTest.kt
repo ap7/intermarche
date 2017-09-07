@@ -8,6 +8,10 @@ import com.intermarche.moninter.data.Product.MeasureUnitCalculated
 import com.intermarche.moninter.data.Product.ProductType
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.ProductRepository
+import com.intermarche.moninter.data.ProductRepository.Query
+import com.intermarche.moninter.data.ProductRepository.SortOrder.CAP_DESC
+import com.intermarche.moninter.data.ProductRepository.SortOrder.DEFAULT
+import com.intermarche.moninter.data.ProductRepository.SortOrder.PRICE_ASC
 import com.intermarche.moninter.data.ShoppingCart
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.LatLon
@@ -95,6 +99,43 @@ class SearchViewModelTest {
         searchViewModel.setSearchQuery("query")
 
         observer.assertValueCount(2)
+        observer.assertNotComplete()
+    }
+
+    @Test
+    fun should_compute_search_with_sort_order_default_when_no_sort_order_set() {
+        given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
+        given(productRepository.searchProduct(Query("pdvId", "query", 1, DEFAULT))).will {
+            Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(arrayListOf()) }
+        }
+
+        val observer = TestObserver<List<ProductCellLayout.Model>>()
+        searchViewModel.observeSearchResults(ItmSchedulers.trampoline()).subscribe(observer)
+        searchViewModel.setSearchQuery("query")
+
+        observer.assertValueCount(1)
+        observer.assertNotComplete()
+    }
+
+    @Test
+    fun should_compute_search_when_new_sort_order_is_set() {
+        given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
+        given(productRepository.searchProduct(Query("pdvId", "query", 1, DEFAULT))).will {
+            Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(arrayListOf()) }
+        }
+        given(productRepository.searchProduct(Query("pdvId", "query", 1, PRICE_ASC))).will {
+            Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(arrayListOf()) }
+        }
+        given(productRepository.searchProduct(Query("pdvId", "query", 1, CAP_DESC))).will {
+            Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(arrayListOf()) }
+        }
+        val observer = TestObserver<List<ProductCellLayout.Model>>()
+        searchViewModel.observeSearchResults(ItmSchedulers.trampoline()).subscribe(observer)
+        searchViewModel.setSearchQuery("query")
+        searchViewModel.setSortOrder(PRICE_ASC)
+        searchViewModel.setSortOrder(CAP_DESC)
+
+        observer.assertValueCount(3)
         observer.assertNotComplete()
     }
 

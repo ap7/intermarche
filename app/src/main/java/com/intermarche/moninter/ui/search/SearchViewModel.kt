@@ -45,7 +45,7 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
     fun observeSearchResults(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<ProductCellLayout.Model>> {
         return Observable
                 .combineLatest(queryRelay.filter { it.isNotBlank() },
-                               paginationRelay.startWith(0),
+                               paginationRelay.startWith(1),
                                sortOrderRelay.startWith(SortOrder.DEFAULT),
                                Single.create<String> { emitter ->
                                    userPreferences.getStore()?.let { emitter.onSuccess(it.id) } ?: emitter.onError(NullPointerException("Store not registered"))

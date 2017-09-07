@@ -69,10 +69,10 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
         }
 
     }
-    private lateinit var sortDrawerManager: SortDrawerManager
 
     private val disposables = CompositeDisposable()
 
+    private lateinit var sortOrderDrawerManager: SortOrderDrawerManager
     private val searchView by bindView<SearchView>(R.id.search_toolbar_searchview)
     private val shoppingCartView by bindView<TextView>(R.id.search_toolbar_shopping_cart)
     private val emptyView by bindView<TextView>(R.id.search_emptyview)
@@ -114,7 +114,6 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
         view.quantity = newQuantity
     }
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val searchToolbar by bindView<Toolbar>(R.id.search_toolbar)
@@ -143,7 +142,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
             }
 
         })
-        sortDrawerManager = SortDrawerManager(findViewById((R.id.search_drawer_layout))).apply {
+        sortOrderDrawerManager = SortOrderDrawerManager(findViewById((R.id.search_drawer_layout))).apply {
             onSortChangedListener = { viewModel.setSortOrder(it) }
         }
 
@@ -172,7 +171,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
 
                     searchListResultHeader.onSortOrderClickListener = object : OnSortOrderClickListener {
                         override fun onSortOrderClick() {
-                            sortDrawerManager.openDrawer()
+                            sortOrderDrawerManager.openDrawer()
                         }
                     }
                     adapter.setData(results)

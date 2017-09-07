@@ -1,9 +1,9 @@
-package com.intermarche.moninter.data
+package com.intermarche.moninter.network.account
 
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.network.BadRequestException
-import com.intermarche.moninter.network.account.AccountApi
+import com.intermarche.moninter.network.UnexpectedException
 import io.reactivex.Completable
 
 interface AccountService {
@@ -18,7 +18,11 @@ class NetworkAccountService(private val accountApi: AccountApi,
                 .onErrorResumeNext { t ->
                     when (t) {
                         is BadRequestException -> {
-                            Completable.error(gson.fromJson(t.body.charStream(), FieldValidationException::class.java))
+                            try {
+                                Completable.error(gson.fromJson(t.body.charStream(), FieldValidationException::class.java))
+                            } catch (e: Exception) {
+                                Completable.error(UnexpectedException(e))
+                            }
                         }
                         else -> Completable.error(t)
                     }
@@ -27,8 +31,7 @@ class NetworkAccountService(private val accountApi: AccountApi,
 
     data class FieldValidationException(@SerializedName("err") val errors: List<FieldError>) : Exception()
     data class FieldError(val code: String,
-                          val message: String,
-                          val fields: List<String>)
+                          val message: String)
 }
 
 class Account {

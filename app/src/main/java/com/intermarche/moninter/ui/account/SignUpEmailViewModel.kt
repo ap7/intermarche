@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.account
 
-import com.intermarche.moninter.data.Account
-import com.intermarche.moninter.data.AccountService
-import com.intermarche.moninter.data.NetworkAccountService.FieldValidationException
+import com.intermarche.moninter.network.account.Account
+import com.intermarche.moninter.network.account.AccountService
+import com.intermarche.moninter.network.account.NetworkAccountService.FieldValidationException
 import io.reactivex.Completable
 import io.reactivex.internal.operators.completable.CompletableError
 

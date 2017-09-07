@@ -17,7 +17,7 @@ import com.google.gson.Gson
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.NetworkAccountService
+import com.intermarche.moninter.network.account.NetworkAccountService
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.rx.ItmSchedulers

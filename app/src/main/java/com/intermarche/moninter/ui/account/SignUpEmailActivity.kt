@@ -12,7 +12,6 @@ import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
 import android.view.View
 import android.view.inputmethod.EditorInfo
-import android.widget.LinearLayout
 import android.widget.TextView
 import com.google.gson.Gson
 import com.intermarche.moninter.BaseActivity
@@ -28,13 +27,13 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.isEmailValid
 import com.intermarche.moninter.utils.isPasswordValid
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.tint
 import com.intermarche.moninter.utils.validateField
-import io.fabric.sdk.android.services.common.CommonUtils
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
 
@@ -72,10 +71,8 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
         setSupportActionBar(toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
 
-        findViewById<LinearLayout>(R.id.signup_form_container)?.apply {
-            setOnFocusChangeListener { _, hasFocus ->
-                if (hasFocus) CommonUtils.hideKeyboard(this@SignUpEmailActivity, this)
-            }
+        findViewById<View>(R.id.signup_form_container)?.setOnFocusChangeListener { v, hasFocus ->
+            if (hasFocus) hideKeyboard(v)
         }
 
         emailInputLayout.editText!!.setOnFocusChangeListener { _, hasFocus ->

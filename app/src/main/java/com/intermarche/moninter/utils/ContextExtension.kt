@@ -37,3 +37,8 @@ val Context.networkInfo: NetworkInfo
     }
 
 fun Context.getColorCompat(resId: Int) = ContextCompat.getColor(this, resId)
+
+fun Activity.hideKeyboard(view: View?) {
+    val focusedView = view ?: window.currentFocus ?: return
+    inputMethodManager.hideSoftInputFromWindow(focusedView.windowToken, 0)
+}

@@ -20,14 +20,6 @@ class StoreExpandableListHeaderLayout(context: Context?, attrs: AttributeSet? = 
     private val groupIndicator by bindView<ImageView>(R.id.store_expandable_list_header_group_indicator)
     var initialLayoutHeight = 0
 
-//    init {
-//            this.viewTreeObserver.addOnGlobalLayoutListener(object : OnGlobalLayoutListener {
-//                override fun onGlobalLayout() {
-//                    viewTreeObserver.removeOnGlobalLayoutListener(this)
-//                }
-//            })
-//        }
-
     private var isExpanded: Boolean = false
         set(value) {
             field = value

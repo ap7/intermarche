@@ -17,9 +17,9 @@ import com.google.gson.Gson
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.network.account.NetworkAccountService
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.network.HttpApiFactory
+import com.intermarche.moninter.network.account.NetworkAccountService
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.home.HomeActivity
@@ -27,6 +27,7 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.isEmailValid
 import com.intermarche.moninter.utils.isPasswordValid
@@ -69,6 +70,10 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
         super.onCreate(savedInstanceState)
         setSupportActionBar(toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
+
+        findViewById<View>(R.id.signup_form_container)?.setOnFocusChangeListener { v, hasFocus ->
+            if (hasFocus) hideKeyboard(v)
+        }
 
         emailInputLayout.editText!!.setOnFocusChangeListener { _, hasFocus ->
             if (!hasFocus && emailInputLayout.validateField(true) { it.isEmailValid() }) {

@@ -108,7 +108,7 @@
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:drawableTop="@drawable/ic_store"
+                    android:drawableTop="@drawable/ic_store_pin"
                     android:text="@string/signup_selectedstore_change"
                     android:textColor="?attr/colorAccent"/>
             </RelativeLayout>

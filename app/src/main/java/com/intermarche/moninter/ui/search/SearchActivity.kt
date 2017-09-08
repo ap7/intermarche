@@ -11,7 +11,6 @@ import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.support.v7.widget.Toolbar
 import android.widget.TextView
 import com.google.gson.Gson
-import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
@@ -24,6 +23,7 @@ import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.network.NetworkUnavailableException
 import com.intermarche.moninter.network.ServiceUnavailableException
 import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.ViewModelHolder
 import com.intermarche.moninter.ui.search.ProductCellLayout.Model
 import com.intermarche.moninter.ui.search.SearchAdapter.OnItemClickListener
@@ -40,7 +40,7 @@ import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE
 
 
-class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListener, OnDialogInteractionListener {
+class SearchActivity : NavigableActivity(R.layout.search_activity), OnItemClickListener, OnDialogInteractionListener {
 
     companion object {
         private const val EXTRA_DISABLE_ANIMATION = "EXTRA_DISABLE_ANIMATION"
@@ -51,6 +51,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
             val intent = source.intentFor<SearchActivity>().apply {
                 putExtra(EXTRA_DISABLE_ANIMATION, disableAnimation)
                 if (disableAnimation) addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
+                addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
             }
             source.startActivity(intent)
             if (disableAnimation) {
@@ -142,7 +143,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
             }
 
         })
-        sortOrderDrawerManager = SortOrderDrawerManager(findViewById((R.id.search_drawer_layout))).apply {
+        sortOrderDrawerManager = SortOrderDrawerManager(findViewById((R.id.navigable_drawer_layout))).apply {
             onSortChangedListener = { viewModel.setSortOrder(it) }
         }
 

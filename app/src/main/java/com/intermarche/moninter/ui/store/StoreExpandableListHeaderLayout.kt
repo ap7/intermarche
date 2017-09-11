@@ -66,7 +66,6 @@ class StoreExpandableListHeaderLayout(context: Context?, attrs: AttributeSet? = 
 
     fun collapse(v: View) {
         initialLayoutHeight= maxOf(v.height,initialLayoutHeight)
-//        if (initialLayoutHeight == 0) initialLayoutHeight = v.height
         val a = object : Animation() {
             override fun applyTransformation(interpolatedTime: Float, t: Transformation) {
                 if (interpolatedTime == 1f) {

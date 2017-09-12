@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context="com.intermarche.moninter.ui.account.SignUpProActivity">
+
+    <android.support.v7.widget.Toolbar
+        android:id="@+id/signup_pro_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:elevation="1dp">
+
+        <TextView
+            style="@style/AppTheme.TextAppearance.Title.H1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=" Créer compte professionnel"/>
+
+    </android.support.v7.widget.Toolbar>
+
+    <ScrollView
+        android:id="@+id/signup_pro_scrollview"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.intermarche.moninter.ui.account.FormTextInputLayout
+                android:id="@+id/signup_pro_textinput_gender"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="33dp"
+                android:hint="Civilité"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintEnabled="true"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
+
+                <com.intermarche.moninter.ui.account.AutoCompleteSpinner
+                    android:id="@+id/signup_pro_gender_autocomplete"
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    />
+
+            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+            <com.intermarche.moninter.ui.account.FormTextInputLayout
+                android:id="@+id/signup_pro_textinput_firstname"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="33dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
+
+                <android.support.design.widget.TextInputEditText
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Prénom"
+                    android:inputType="textPersonName"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"
+                    />
+            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+            <com.intermarche.moninter.ui.account.FormTextInputLayout
+                android:id="@+id/signup_pro_textinput_lastname"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="33dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
+
+                <android.support.design.widget.TextInputEditText
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Nom"
+                    android:inputType="textPersonName"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"
+                    />
+
+            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+
+            <com.intermarche.moninter.ui.account.FormTextInputLayout
+                android:id="@+id/signup_pro_textinput_email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="33dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
+
+                <android.support.design.widget.TextInputEditText
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Email"
+                    android:inputType="textPersonName"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"
+                    />
+
+            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+            <com.intermarche.moninter.ui.account.FormTextInputLayout
+                android:id="@+id/signup_pro_textinput_company_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="33dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
+
+                <android.support.design.widget.TextInputEditText
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Nom de la société"
+                    android:inputType="textPersonName"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"
+                    />
+
+            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+            <com.intermarche.moninter.ui.account.FormTextInputLayout
+                android:id="@+id/signup_pro_textinput_siren"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="33dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
+
+                <android.support.design.widget.TextInputEditText
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Siren"
+                    android:inputType="textPersonName"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"
+                    />
+
+            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+            <com.intermarche.moninter.ui.account.FormTextInputLayout
+                android:id="@+id/signup_pro_textinput_address"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="33dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
+
+                <android.support.design.widget.TextInputEditText
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Adresse"
+                    android:inputType="textPersonName"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"
+                    />
+
+            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+            <com.intermarche.moninter.ui.account.FormTextInputLayout
+                android:id="@+id/signup_pro_textinput_sublocality"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="33dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
+
+                <android.support.design.widget.TextInputEditText
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Lieu-dit ou boîte postale"
+                    android:inputType="textPersonName"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"
+                    />
+
+            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+            <com.intermarche.moninter.ui.account.FormTextInputLayout
+                android:id="@+id/signup_pro_textinput_building"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="33dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
+
+                <android.support.design.widget.TextInputEditText
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Bât, résidence, immeuble"
+                    android:inputType="textPersonName"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"
+                    />
+
+            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+            <com.intermarche.moninter.ui.account.FormTextInputLayout
+                android:id="@+id/signup_pro_textinput_postcode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="33dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
+
+                <android.support.design.widget.TextInputEditText
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Code Postal"
+                    android:inputType="textPersonName"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"
+                    />
+
+            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+            <com.intermarche.moninter.ui.account.FormTextInputLayout
+                android:id="@+id/signup_pro_textinput_locality"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="33dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
+
+                <android.support.design.widget.TextInputEditText
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Ville"
+                    android:inputType="textPersonName"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"
+                    />
+
+            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+            <com.intermarche.moninter.ui.account.FormTextInputLayout
+                android:id="@+id/signup_pro_textinput_country"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="33dp"
+                android:hint="Pays"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintEnabled="true"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
+
+                <com.intermarche.moninter.ui.account.AutoCompleteSpinner
+                    android:id="@+id/signup_pro_country_autocomplete"
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    />
+
+            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+            <com.intermarche.moninter.ui.account.FormTextInputLayout
+                android:id="@+id/signup_pro_textinput_phone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="33dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
+
+                <android.support.design.widget.TextInputEditText
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Téléphone (de préférence portable)"
+                    android:inputType="textPersonName"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"
+                    />
+
+            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+
+            <TextView
+                style="@style/AppTheme.TextAppearance.Title.H4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="50dp"
+                android:background="@color/light_grey"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingTop="37dp"
+                android:text="Recevoir les promotions et actualités"/>
+
+
+            <TextView
+                style="@style/AppTheme.TextAppearance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/light_grey"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                android:text="Recevoir les informations d'intermarché et de ses filiales"/>
+
+            <TextView
+                style="@style/AppTheme.TextAppearance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/light_grey"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingTop="33dp"
+                android:text="Par email"/>
+
+            <com.intermarche.moninter.ui.account.FormTextInputLayout
+                android:id="@+id/signup_pro_textinput_optin_email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/light_grey"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
+
+                <com.intermarche.moninter.ui.account.AutoCompleteSpinner
+                    android:id="@+id/signup_pro_optin_email_autocomplete"
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Sélectionner"
+                    android:inputType="textPersonName"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"/>
+
+            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+            <TextView
+                style="@style/AppTheme.TextAppearance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/light_grey"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingTop="33dp"
+                android:text="Par sms"/>
+
+            <com.intermarche.moninter.ui.account.FormTextInputLayout
+                android:id="@+id/signup_pro_textinput_optin_sms"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/light_grey"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
+
+                <com.intermarche.moninter.ui.account.AutoCompleteSpinner
+                    android:id="@+id/signup_pro_optin_sms_autocomplete"
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Sélectionner"
+                    android:inputType="textPersonName"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"/>
+
+            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+            <TextView
+                style="@style/AppTheme.TextAppearance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/light_grey"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingTop="33dp"
+                android:text="Par courrier"/>
+
+
+            <com.intermarche.moninter.ui.account.FormTextInputLayout
+                android:id="@+id/signup_pro_textinput_optin_mail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/light_grey"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
+
+                <com.intermarche.moninter.ui.account.AutoCompleteSpinner
+                    android:id="@+id/signup_pro_optin_mail_autocomplete"
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Sélectionner"
+                    android:inputType="textPersonName"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"/>
+
+            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+            <TextView
+                style="@style/AppTheme.TextAppearance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/light_grey"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingTop="33dp"
+                android:text="Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions."/>
+
+            <com.intermarche.moninter.ui.account.FormTextInputLayout
+                android:id="@+id/signup_pro_textinput_optin_share_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/light_grey"
+                android:paddingBottom="37dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
+
+                <com.intermarche.moninter.ui.account.AutoCompleteSpinner
+                    android:id="@+id/signup_pro_optin_share_details_autocomplete"
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Sélectionner"
+                    android:inputType="textPersonName"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"/>
+
+            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+
+            <Button
+                android:id="@+id/signup_pro_next_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="37dp"
+                android:layout_marginEnd="@dimen/form_horizontal_margin"
+                android:layout_marginStart="@dimen/form_horizontal_margin"
+                android:layout_marginTop="37dp"
+                android:text="Créer mon compte"
+                android:theme="@style/AppTheme.Button"/>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

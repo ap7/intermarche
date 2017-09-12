@@ -5,14 +5,20 @@ import android.support.design.widget.TextInputLayout
 import android.support.v7.widget.AppCompatAutoCompleteTextView
 import android.text.InputType
 import android.util.AttributeSet
+import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
+import android.widget.AdapterView
+import android.widget.AdapterView.OnItemSelectedListener
 
 
 class AutoCompleteSpinner(context: Context, attrs: AttributeSet? = null) : AppCompatAutoCompleteTextView(context, attrs) {
 
     private var clickListener: OnClickListener? = null
     private var focusChangeListener: OnFocusChangeListener? = null
+
+    var selectedItem: Any? = null
+        private set
 
     init {
         inputType = InputType.TYPE_NULL

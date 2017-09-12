@@ -2,12 +2,14 @@ package com.intermarche.moninter.data
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.store.Store
+import com.intermarche.moninter.network.account.AuthToken
 
 class UserPreferences(private val preferencesStorage: PreferencesStorage,
                       private val gson: Gson) {
 
     companion object {
         private const val STORE_KEY = "selected_store"
+        private const val TOKEN_KEY = "token"
     }
 
     fun saveStore(store: Store) {
@@ -18,12 +20,12 @@ class UserPreferences(private val preferencesStorage: PreferencesStorage,
 
     fun getStore(): Store? {
         synchronized(this) {
-            try {
+            return try {
                 val storeJson = preferencesStorage.get(STORE_KEY)
-                return storeJson?.let { gson.fromJson(it, Store::class.java) }
+                storeJson?.let { gson.fromJson(it, Store::class.java) }
             } catch (e: Exception) {
                 removeStore()
-                return null
+                null
             }
         }
     }
@@ -39,5 +41,24 @@ class UserPreferences(private val preferencesStorage: PreferencesStorage,
             return preferencesStorage.contains(STORE_KEY)
         }
     }
+
+    fun saveToken(token: AuthToken) {
+        synchronized(this) {
+            preferencesStorage.save(TOKEN_KEY, token.accessToken)
+        }
+    }
+
+    fun removeToken() {
+        synchronized(this) {
+            preferencesStorage.remove(TOKEN_KEY)
+        }
+    }
+
+    fun containsToken(): Boolean {
+        synchronized(this) {
+            return preferencesStorage.contains(TOKEN_KEY)
+        }
+    }
+
 
 }

@@ -164,14 +164,15 @@ private fun StoreJson.openingDaysToMap(): LinkedHashMap<String, MutableList<Time
 
 private fun computeOpenTill(openingDays: LinkedHashMap<String, MutableList<TimeSlot>>?, now: Long): Long? {
     val nowDate = Date(now)
-    val dateFormat = SimpleDateFormat("EEEE", Locale.FRENCH)
+    val locale = Locale.ENGLISH
+    val dateFormat = SimpleDateFormat("EEEE", locale)
     val dayOfWeek = dateFormat.format(nowDate)
     var time: String? = null
-    openingDays?.get(dayOfWeek)?.let {
+    openingDays?.get(dayOfWeek.toLowerCase())?.let {
         if (it.isNotEmpty()) time = it[it.lastIndex].to
     }
     if (time == null) return null
-    val formatter = SimpleDateFormat("HH:mm", Locale.FRENCH)
+    val formatter = SimpleDateFormat("HH:mm", locale)
     val closingTime = Calendar.getInstance().apply { setTime(formatter.parse(time)) }
     val cal = Calendar.getInstance().apply {
         setTime(nowDate)

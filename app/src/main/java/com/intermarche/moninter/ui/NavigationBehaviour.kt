@@ -4,7 +4,7 @@ import android.app.Activity
 import com.intermarche.moninter.ui.account.AccountActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.HomeActivity
-import com.intermarche.moninter.ui.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.search.SearchActivity
 
 object NavigationBehaviour {

@@ -40,10 +40,13 @@
             android:windowSoftInputMode="adjustPan"/>
         <activity android:name=".ui.store.StoreDetailActivity"/>
         <activity android:name=".ui.store.StoreLocatorActivity"/>
-        <activity android:name=".ui.loyalty.LoyaltyActivity"/>
+        <activity android:name=".ui.account.loyalty.LoyaltyActivity"/>
         <activity android:name=".ui.favourite.FavouriteActivity"/>
         <activity android:name=".ui.account.AccountActivity"/>
         <activity android:name=".ui.account.SignInActivity"/>
+        <activity android:name=".ui.RouterActivity"/>
+        <activity android:name=".ui.account.loyalty.LoyaltyAssociation"/>
+        <activity android:name=".ui.account.loyalty.LoyaltyStore"/>
 
         <meta-data
             android:name="io.fabric.ApiKey"

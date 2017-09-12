@@ -30,6 +30,7 @@ android {
         buildConfigField "String", "ACCOUNT_API_BASE_URL", "\"http://api-gestion-de-compte.int.red.mousquetaires.com/\""
         buildConfigField "String", "PRODUCT_API_BASE_URL", "\"http://api-product-search.int.red.mousquetaires.com/\""
         buildConfigField "String", "STORE_API_BASE_URL", "\"http://api-referentiel-pdv.int.red.mousquetaires.com/\""
+        buildConfigField "String", "SIGNIN_API_BASE_URL", "\"http://rc-authenticator.int.red.mousquetaires.com/\""
         ext.betaDistributionGroupAliases = "RED"
     }
     buildTypes {

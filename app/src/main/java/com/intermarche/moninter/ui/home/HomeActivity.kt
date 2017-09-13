@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.home
 
-import android.content.Context
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
@@ -20,12 +20,14 @@ import io.reactivex.disposables.CompositeDisposable
 import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE
 
-class HomeActivity : NavigableActivity(R.layout.home_activity) {
+class HomeActivity : NavigableActivity(R.layout.home_activity, 0) {
 
     companion object {
-        fun start(source: Context) {
-            val intent = source.intentFor<HomeActivity>()
-            intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+        fun start(source: Activity) {
+            val intent = source.intentFor<HomeActivity>().apply {
+                addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
+                addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+            }
             source.startActivity(intent)
         }
     }
@@ -45,14 +47,16 @@ class HomeActivity : NavigableActivity(R.layout.home_activity) {
     override fun onResume() {
         super.onResume()
         findViewById<ImageView>(R.id.home_toolbar_searchview).setOnClickListener {
-            SearchActivity.start(this, disableAnimation = true)
+            SearchActivity.start(this)
         }
         storeSelectorButton.setOnClickListener { StoreLocatorActivity.startForResult(this@HomeActivity, 1) }
         disposables += viewModel.observeShoppingCart().subscribe { (price, count) ->
             shoppingCartView.text = "$price ($count)"
         }
 
-        storeSelectedView.setOnClickListener { StoreLocatorActivity.startForResult(this@HomeActivity, 1) }
+        storeSelectedView.setOnClickListener {
+            StoreLocatorActivity.startForResult(this@HomeActivity, 1)
+        }
 
         disposables += viewModel
                 .observeStoreSaved()

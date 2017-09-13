@@ -17,7 +17,7 @@ class SortOrderDrawerManager(private val sortDrawer: DrawerLayout) {
 
     init {
         itemListView.apply {
-            addHeaderView(sortDrawer.context.inflate(R.layout.search_sort_header))
+            addHeaderView(sortDrawer.context.inflate(R.layout.search_sort_header), null, false)
             adapter = this@SortOrderDrawerManager.adapter
             setOnItemClickListener { _, _, position, _ ->
                 onSortChangedListener?.invoke(adapter.getItem(position) as SortOrder)

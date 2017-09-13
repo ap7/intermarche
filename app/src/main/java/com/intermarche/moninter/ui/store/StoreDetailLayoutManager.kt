@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.store
 
-import android.animation.LayoutTransition
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
@@ -11,7 +10,6 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.data.store.Store.AccessMode
-import com.intermarche.moninter.data.store.Store.Services
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint
@@ -94,13 +92,13 @@ class StoreDetailLayoutManager(private val rootView: View) {
                     if (it.openingDays != null && it.openingDays.isNotEmpty()) {
                         val openingDaysLayout = LinearLayout(this.context)
                         setExpandableHeaderParam(openingDaysLayout, padding)
-                        setOpeningDays(this, openingDaysLayout, padding, store)
+                        setOpeningDays(this, openingDaysLayout, store)
                     }
 
                     if (it.services != null && it.services.isNotEmpty()) {
                         val servicesLayout = LinearLayout(this.context)
                         setExpandableHeaderParam(servicesLayout, padding)
-                        setServices(this, servicesLayout, padding, store)
+                        setServices(this, servicesLayout, store)
                     }
 
                 }
@@ -117,22 +115,22 @@ class StoreDetailLayoutManager(private val rootView: View) {
     private fun setEcommerceServices(parentView: LinearLayout, targetLinearlayout: LinearLayout, store: Store) {
         targetLinearlayout.apply {
             parentView.addView(View.inflate(rootView.context, R.layout.store_access_mode_header, null))
-                for ((first, second) in store.eCommerceServices!!) {
-                    View.inflate(rootView.context, R.layout.store_access_mode_cell, null).apply {
-                        when (first) {
-                            AccessMode.DRIVE -> fillView(R.drawable.ic_directions_car, AccessMode.DRIVE.label, second, this)
-                            AccessMode.DRIVE_PEDESTRIAN -> fillView(R.drawable.ic_directions_walk, AccessMode.DRIVE_PEDESTRIAN.label, second, this)
-                            AccessMode.DELIVERY -> fillView(R.drawable.ic_local_shipping, AccessMode.DELIVERY.label, second, this)
-                            AccessMode.DRIVE24 -> fillView(R.drawable.ic_local_convenience_store, AccessMode.DRIVE24.label, second, this)
-                        }
-                        addView(this)
+            for ((first, second) in store.eCommerceServices!!) {
+                View.inflate(rootView.context, R.layout.store_access_mode_cell, null).apply {
+                    when (first) {
+                        AccessMode.DRIVE -> fillView(R.drawable.ic_directions_car, AccessMode.DRIVE.label, second, this)
+                        AccessMode.DRIVE_PEDESTRIAN -> fillView(R.drawable.ic_directions_walk, AccessMode.DRIVE_PEDESTRIAN.label, second, this)
+                        AccessMode.DELIVERY -> fillView(R.drawable.ic_local_shipping, AccessMode.DELIVERY.label, second, this)
+                        AccessMode.DRIVE24 -> fillView(R.drawable.ic_local_convenience_store, AccessMode.DRIVE24.label, second, this)
                     }
+                    addView(this)
                 }
+            }
         }
         parentView.addView(targetLinearlayout)
     }
 
-    private fun setOpeningDays(parentView: LinearLayout, targetLinearlayout: LinearLayout, padding: Int, store: Store) {
+    private fun setOpeningDays(parentView: LinearLayout, targetLinearlayout: LinearLayout, store: Store) {
         val header = rootView.context.inflate(R.layout.store_expandable_list_header, rootView as ViewGroup, false)
         parentView.addView((header as StoreExpandableListHeaderLayout)
                                    .apply {
@@ -155,7 +153,7 @@ class StoreDetailLayoutManager(private val rootView: View) {
         header.collapse(targetLinearlayout)
     }
 
-    private fun setServices(parentView: LinearLayout, targetLinearlayout: LinearLayout, padding: Int, store: Store) {
+    private fun setServices(parentView: LinearLayout, targetLinearlayout: LinearLayout, store: Store) {
         val header = View.inflate(rootView.context, R.layout.store_expandable_list_header, null)
         parentView.addView((header as StoreExpandableListHeaderLayout)
                                    .apply {
@@ -165,12 +163,12 @@ class StoreDetailLayoutManager(private val rootView: View) {
                                        }
                                    })
 
-            for ((serviceCode, serviceName) in store.services!!) {
-                View.inflate(rootView.context, R.layout.store_services_cell, null).apply {
-                    findViewById<TextView>(R.id.store_services_cell_title)?.setText(serviceName)
-                    targetLinearlayout.addView(this)
-                }
+        for ((_, serviceName) in store.services!!) {
+            View.inflate(rootView.context, R.layout.store_services_cell, null).apply {
+                findViewById<TextView>(R.id.store_services_cell_title)?.setText(serviceName)
+                targetLinearlayout.addView(this)
             }
+        }
 
         parentView.addView(targetLinearlayout)
         header.collapse(targetLinearlayout)

@@ -3,7 +3,7 @@
     <string name="nav_bar_store">Magasin</string>
     <string name="nav_bar_account">Compte</string>
     <string name="nav_bar_shelves">Rayons</string>
-    <string name="nav_bar_my_products">Mes produits</string>
+    <string name="nav_bar_my_products">Habituels</string>
     <string name="nav_bar_loyalty">Fidélité</string>
     <string name="home_action_search">Rechercher</string>
     <string name="home_change_store">Changer de magasin</string>
@@ -106,6 +106,14 @@
     <string name="signup_email_error_dialog_inactive_account_message">Saisissez une autre adresse ou activez le compte en cliquant sur le lien reçu dans l\'email de confirmation</string>
     <string name="signup_email_error_dialog_inactive_account_action">Renvoyer le lien</string>
     <string name="signup_email_error_dialog_unkown_title">Une erreur est survenue</string>
+    <string name="loyalty_association_text">Associez-la à votre compte en quelques étapes ! Munissez-vous de votre numéro fidélité (présent sur votre carte ou dans vos emails fidélité). Pour le reste, on s’occupe de tout.</string>
+    <string name="loyalty_association_title">Associez ou créer votre carte</string>
+    <string name="loyalty_cta_associate">Associer une carte</string>
+    <string name="loyalty_cta_create_card">Créer ma carte</string>
+    <string name="loaylty_no_card_question">Pas encore de carte ?</string>
+    <string name="loyalty_title">Ma carte fidélité</string>
+    <string name="favourite_title">Habituels</string>
+    <string name="account_title">Compte</string>
     <string-array name="signup_gender">
         <item>Madame</item>
         <item>Monsieur</item>

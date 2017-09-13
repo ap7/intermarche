@@ -40,23 +40,18 @@ import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE
 
 
-class SearchActivity : NavigableActivity(R.layout.search_activity), OnItemClickListener, OnDialogInteractionListener {
+class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemClickListener, OnDialogInteractionListener {
 
     companion object {
-        private const val EXTRA_DISABLE_ANIMATION = "EXTRA_DISABLE_ANIMATION"
         private const val STATE_RECYCLERVIEW = "STATE_RECYCLERVIEW"
         private const val STATE_ADAPTER = "STATE_ADAPTER"
 
-        fun start(source: Activity, disableAnimation: Boolean = false) {
+        fun start(source: Activity) {
             val intent = source.intentFor<SearchActivity>().apply {
-                putExtra(EXTRA_DISABLE_ANIMATION, disableAnimation)
-                if (disableAnimation) addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
+                addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
                 addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
             }
             source.startActivity(intent)
-            if (disableAnimation) {
-                source.overridePendingTransition(0, 0)
-            }
         }
     }
 
@@ -201,9 +196,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity), OnItemClickL
     override fun onPause() {
         super.onPause()
         disposables.clear()
-        if (intent.getBooleanExtra(EXTRA_DISABLE_ANIMATION, false)) {
-            overridePendingTransition(0, 0)
-        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

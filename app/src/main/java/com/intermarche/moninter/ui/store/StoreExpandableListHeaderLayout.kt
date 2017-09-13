@@ -17,6 +17,7 @@ class StoreExpandableListHeaderLayout(context: Context?, attrs: AttributeSet? = 
     private val icon by bindView<ImageView>(R.id.store_expandable_list_header_icon)
     private val title by bindView<TextView>(R.id.store_expandable_list_header_title)
     private val groupIndicator by bindView<ImageView>(R.id.store_expandable_list_header_group_indicator)
+    var initialLayoutHeight = 0
 
     private var isExpanded: Boolean = false
         set(value) {
@@ -43,9 +44,7 @@ class StoreExpandableListHeaderLayout(context: Context?, attrs: AttributeSet? = 
     }
 
     fun expand(v: View) {
-        v.measure(android.widget.LinearLayout.LayoutParams.MATCH_PARENT, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT)
-        val targetHeight = v.measuredHeight
-
+        initialLayoutHeight= maxOf(v.height,initialLayoutHeight)
         v.layoutParams.height = 0
         v.visibility = View.VISIBLE
         val a = object : Animation() {
@@ -53,7 +52,7 @@ class StoreExpandableListHeaderLayout(context: Context?, attrs: AttributeSet? = 
                 v.layoutParams.height = if (interpolatedTime == 1f)
                     android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
                 else
-                    (targetHeight * interpolatedTime).toInt()
+                    (initialLayoutHeight * interpolatedTime).toInt()
                 v.requestLayout()
             }
 
@@ -61,20 +60,18 @@ class StoreExpandableListHeaderLayout(context: Context?, attrs: AttributeSet? = 
                 return true
             }
         }
-
-        a.duration = (targetHeight / v.context.resources.displayMetrics.density).toLong()
+        a.duration = (initialLayoutHeight / v.context.resources.displayMetrics.density).toLong()
         v.startAnimation(a)
     }
 
     fun collapse(v: View) {
-        val initialHeight = v.measuredHeight
-
+        initialLayoutHeight= maxOf(v.height,initialLayoutHeight)
         val a = object : Animation() {
             override fun applyTransformation(interpolatedTime: Float, t: Transformation) {
                 if (interpolatedTime == 1f) {
                     v.visibility = View.GONE
                 } else {
-                    v.layoutParams.height = initialHeight - (initialHeight * interpolatedTime).toInt()
+                    v.layoutParams.height = initialLayoutHeight - (initialLayoutHeight * interpolatedTime).toInt()
                     v.requestLayout()
                 }
             }
@@ -83,8 +80,7 @@ class StoreExpandableListHeaderLayout(context: Context?, attrs: AttributeSet? = 
                 return true
             }
         }
-
-        a.duration = (initialHeight / v.context.resources.displayMetrics.density).toLong()
+        a.duration = (initialLayoutHeight / v.context.resources.displayMetrics.density).toLong()
         v.startAnimation(a)
     }
 

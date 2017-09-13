@@ -6,6 +6,7 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.LinearLayout.LayoutParams
+import android.widget.ScrollView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.Store
@@ -102,6 +103,8 @@ class StoreDetailLayoutManager(private val rootView: View) {
                     }
 
                 }
+
+
             }
         }
     }
@@ -172,5 +175,9 @@ class StoreDetailLayoutManager(private val rootView: View) {
 
         parentView.addView(targetLinearlayout)
         header.collapse(targetLinearlayout)
+    }
+
+    fun scrollToBottom(){
+        rootView.findViewById<ScrollView>(R.id.store_details_scrollView).fullScroll(ScrollView.SCROLL_INDICATOR_BOTTOM)
     }
 }

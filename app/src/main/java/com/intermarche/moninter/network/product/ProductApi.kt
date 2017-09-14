@@ -10,5 +10,6 @@ interface ProductApi {
     fun search(@Query("pdv") posId: String,
                @Query("keyword") query: String,
                @Query("page") page: Int,
-               @Query("size") size: Int): Single<ProductsSearchResponse>
+               @Query("size") size: Int?,
+               @Query("sort") sort: Int?): Single<ProductsSearchResponse>
 }

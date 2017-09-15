@@ -63,16 +63,16 @@ class StoreExpandableListHeaderLayout(context: Context?, attrs: AttributeSet? = 
         }
         a.duration = (initialLayoutHeight / v.context.resources.displayMetrics.density).toLong()
         a.setAnimationListener(object : Animation.AnimationListener {
-            override fun onAnimationStart(p0: Animation?) {
+            override fun onAnimationStart(animation: Animation?) {
 
             }
 
-            override fun onAnimationRepeat(p0: Animation?) {
+            override fun onAnimationRepeat(animation: Animation?) {
 
             }
 
-            override fun onAnimationEnd(p0: Animation?) {
-                var sv = rootView.findViewById<ScrollView>(R.id.store_details_scrollView)
+            override fun onAnimationEnd(animation: Animation?) {
+                val sv = rootView.findViewById<ScrollView>(R.id.store_details_scrollView)
                 sv.smoothScrollTo(0, (v.top - (rootView.findViewById<TextView>(R.id.store_expandable_list_header_title).height)))
             }
         })

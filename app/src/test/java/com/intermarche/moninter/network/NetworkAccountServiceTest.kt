@@ -1,7 +1,7 @@
 package com.intermarche.moninter.network
 
 import com.google.gson.Gson
-import com.intermarche.moninter.network.account.Account
+import com.intermarche.moninter.data.account.AccountBuilder
 import com.intermarche.moninter.network.account.AccountService
 import com.intermarche.moninter.network.account.NetworkAccountService
 import com.intermarche.moninter.network.account.NetworkAccountService.FieldValidationException
@@ -43,7 +43,7 @@ class NetworkAccountServiceTest {
             """)
         }
         val observer = TestObserver<Unit>()
-        accountService.validateFields(Account()).subscribe(observer)
+        accountService.validateFields(AccountBuilder.createAccount { }).subscribe(observer)
         observer.assertError(FieldValidationException::class.java)
         observer.assertError {
             it is FieldValidationException
@@ -67,7 +67,7 @@ class NetworkAccountServiceTest {
             """)
         }
         val observer = TestObserver<Unit>()
-        accountService.validateFields(Account()).subscribe(observer)
+        accountService.validateFields(AccountBuilder.createAccount { }).subscribe(observer)
         observer.assertError(UnexpectedException::class.java)
 
     }
@@ -76,7 +76,7 @@ class NetworkAccountServiceTest {
     fun should_complete_when_request_successful() {
         mockServer.setDispatcher { MockResponse().setResponseCode(200) }
         val observer = TestObserver<Unit>()
-        accountService.validateFields(Account()).subscribe(observer)
+        accountService.validateFields(AccountBuilder.createAccount { }).subscribe(observer)
         observer.assertNoErrors()
         observer.assertComplete()
     }

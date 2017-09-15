@@ -7,5 +7,10 @@ import retrofit2.http.POST
 interface AccountApi {
 
     @POST("api/moncompte/validation")
-    fun validateFields(@Body fields: Account): Completable
+    fun validateFields(@Body fields: AccountJson): Completable
+
+    @POST("api/moncompte")
+    fun createAccount(@Body account: AccountJson):Completable
 }
+
+

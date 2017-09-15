@@ -42,3 +42,4 @@ fun Activity.hideKeyboard(view: View?) {
     val focusedView = view ?: window.currentFocus ?: return
     inputMethodManager.hideSoftInputFromWindow(focusedView.windowToken, 0)
 }
+

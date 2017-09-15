@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account
 
+import android.content.Context
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.view.LayoutInflater
@@ -8,10 +9,14 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Button
 import com.intermarche.moninter.R
-import com.intermarche.moninter.network.account.Field.CompanyNameField
-import com.intermarche.moninter.network.account.Field.FirstNameField
-import com.intermarche.moninter.network.account.Field.LastNameField
+import com.intermarche.moninter.injector
+import com.intermarche.moninter.ui.account.Field.CompanyNameField
+import com.intermarche.moninter.ui.account.Field.FirstNameField
+import com.intermarche.moninter.ui.account.Field.LastNameField
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.set
+import com.intermarche.moninter.utils.text
+import javax.inject.Inject
 
 class SignUpIdentityFormProFragment : Fragment() {
 
@@ -23,9 +28,15 @@ class SignUpIdentityFormProFragment : Fragment() {
 
     private val formValidator = FormValidator()
 
+    @Inject lateinit var viewModel: SignUpViewModel
 
     companion object {
         fun newInstance() = SignUpIdentityFormProFragment()
+    }
+
+    override fun onAttach(context: Context?) {
+        super.onAttach(context)
+        activity.injector.signUpComponent().inject(this)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -36,15 +47,30 @@ class SignUpIdentityFormProFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         formValidator.setFormRootView(view as ViewGroup)
 
-        val genderAdapter = ArrayAdapter.createFromResource(activity, R.array.signup_gender, android.R.layout.simple_spinner_item)
-        genderAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        val genderAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.genders)
         genderSpinner.setAdapter(genderAdapter)
+        genderSpinner.setOnItemClickListener { _, _, position, _ -> viewModel.form.gender = genderAdapter.getItem(position) }
+        viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
 
         nextButton.setOnClickListener { attemptSubmit() }
 
-        lastNameInput.validator = LastNameField::validate
-        firstNameInput.validator = FirstNameField::validate
-        companyNameInput.validator = CompanyNameField::validate
+        lastNameInput.apply {
+            text = viewModel.form.lastName
+            validator = LastNameField::validate
+            textChangeListener = viewModel.form::lastName::set
+        }
+
+        firstNameInput.apply {
+            text = viewModel.form.firstName
+            validator = FirstNameField::validate
+            textChangeListener = viewModel.form::firstName::set
+        }
+
+        companyNameInput.apply {
+            text = viewModel.form.companyName
+            validator = CompanyNameField::validate
+            textChangeListener = viewModel.form::companyName::set
+        }
     }
 
     private fun attemptSubmit() {

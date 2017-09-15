@@ -11,19 +11,15 @@ import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
 import android.view.View
 import android.view.ViewGroup
-import android.view.inputmethod.EditorInfo
 import android.widget.TextView
-import com.google.gson.Gson
 import com.intermarche.moninter.BaseActivity
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.Store
-import com.intermarche.moninter.network.HttpApiFactory
-import com.intermarche.moninter.network.account.Field.EmailField
-import com.intermarche.moninter.network.account.Field.PasswordField
-import com.intermarche.moninter.network.account.NetworkAccountService
+import com.intermarche.moninter.injector
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ui.account.Field.EmailField
+import com.intermarche.moninter.ui.account.Field.PasswordField
 import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -31,10 +27,10 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.tint
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
+import javax.inject.Inject
 
 
 class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
@@ -58,16 +54,18 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
     private val emailInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_email)
     private val passwordInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_password)
 
-
-    private val viewModel = SignUpEmailViewModel(NetworkAccountService(HttpApiFactory(BuildConfig.ACCOUNT_API_BASE_URL).createHttpAPi(), Gson()))
-
     private var disposable: CompositeDisposable? = null
 
     private var alertDialog: AlertDialog? = null
 
     private val formValidator = FormValidator()
+
+    @Inject lateinit var viewModel: SignUpViewModel
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        injector.signUpComponent().inject(this)
+
         setSupportActionBar(toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
 
@@ -76,19 +74,22 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
 
         formValidator.setFormRootView(formContainer)
 
-        emailInputLayout.validator = EmailField::validate
-        passwordInputLayout.validator = PasswordField::validate
-
-        passwordInputLayout.editText!!.setOnEditorActionListener(TextView.OnEditorActionListener { _, id, _ ->
-            if (id == EditorInfo.IME_ACTION_NEXT || id == EditorInfo.IME_NULL) {
+        emailInputLayout.apply {
+            validator = EmailField::validate
+            textChangeListener = { viewModel.form.email = it }
+        }
+        passwordInputLayout.apply {
+            validator = PasswordField::validate
+            textChangeListener = { viewModel.form.password = it }
+            editText!!.setOnEditorActionListener(TextView.OnEditorActionListener { _, _, _ ->
                 attemptSubmit()
                 return@OnEditorActionListener true
-            }
-            false
-        })
+            })
+        }
 
         findViewById<View>(R.id.signup_email_next_button).setOnClickListener { attemptSubmit() }
         findViewById<View>(R.id.signup_email_later_button).setOnClickListener {
+            injector.releaseSignUpComponent()
             HomeActivity.start(this)
             finish()
         }
@@ -99,7 +100,9 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
         bindStore(Parcels.unwrap<Store>(intent.getParcelableExtra(EXTRA_STORE)))
     }
 
+
     private fun bindStore(store: Store) {
+        viewModel.form.storeId = store.id
         storeName.text = SpannableStringBuilder(store.modelLabel)
                 .apply {
                     setSpan(ForegroundColorSpan(getColorCompat(R.color.accent)), 0,
@@ -117,16 +120,22 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        disposable = CompositeDisposable()
+    }
+
     private fun attemptSubmit() {
         if (formValidator.validateForm()) {
-            disposable = CompositeDisposable()
-            disposable!! += viewModel.validateForm(emailInputLayout.text!!, passwordInputLayout.text!!)
+            disposable!! += viewModel.validateCredentials()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe(
-                            { SignUpIdentityActivity.start(this@SignUpEmailActivity) },
-                            { t ->
+                            {
+                                viewModel.shouldResetSignUpFlow = false
                                 SignUpIdentityActivity.start(this@SignUpEmailActivity)
+                            },
+                            { t ->
                                 when (t) {
                                     is EmailAlreadyExistException -> {
                                         alertDialog = showAlertDialog {

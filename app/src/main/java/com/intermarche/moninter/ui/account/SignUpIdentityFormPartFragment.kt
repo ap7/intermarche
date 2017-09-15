@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account
 
+import android.content.Context
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.view.LayoutInflater
@@ -8,12 +9,15 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Button
 import com.intermarche.moninter.R
-import com.intermarche.moninter.network.account.AccountBuilder.Country
-import com.intermarche.moninter.network.account.Field.FirstNameField
-import com.intermarche.moninter.network.account.Field.LastNameField
-import com.intermarche.moninter.network.account.Field.PhoneField
+import com.intermarche.moninter.injector
+import com.intermarche.moninter.ui.account.Field.FirstNameField
+import com.intermarche.moninter.ui.account.Field.LastNameField
+import com.intermarche.moninter.ui.account.Field.PhoneField
 import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.set
+import com.intermarche.moninter.utils.text
+import javax.inject.Inject
 
 class SignUpIdentityFormPartFragment : Fragment() {
 
@@ -27,8 +31,15 @@ class SignUpIdentityFormPartFragment : Fragment() {
 
     private val formValidator = FormValidator()
 
+    @Inject lateinit var viewModel: SignUpViewModel
+
     companion object {
         fun newInstance() = SignUpIdentityFormPartFragment()
+    }
+
+    override fun onAttach(context: Context?) {
+        super.onAttach(context)
+        activity.injector.signUpComponent().inject(this)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -40,24 +51,41 @@ class SignUpIdentityFormPartFragment : Fragment() {
 
         formValidator.setFormRootView(view as ViewGroup)
 
-        val genderAdapter = ArrayAdapter.createFromResource(activity, R.array.signup_gender, android.R.layout.simple_spinner_item)
-        genderAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        genderSpinner.setAdapter(genderAdapter)
 
-        val optinSmsAdapter = ArrayAdapter.createFromResource(activity, R.array.signup_optin, android.R.layout.simple_spinner_item)
+        val genderAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.genders)
+        genderSpinner.setAdapter(genderAdapter)
+        genderSpinner.setOnItemClickListener { _, _, position, _ -> viewModel.form.gender = genderAdapter.getItem(position) }
+        viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
+
+
+        val optinSmsAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.optinValues)
         optinSmsAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         optinSms.setAdapter(optinSmsAdapter)
+        optinSms.setOnItemClickListener { _, _, position, _ -> viewModel.form.optinSms = optinSmsAdapter.getItem(position) }
+        viewModel.form.optinSms?.let { optinSms.text.set(it.toString()) }
 
-        val optinEmailAdapter = ArrayAdapter.createFromResource(activity, R.array.signup_optin, android.R.layout.simple_spinner_item)
+        val optinEmailAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.optinValues)
         optinEmailAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         optinEmail.setAdapter(optinEmailAdapter)
+        optinEmail.setOnItemClickListener { _, _, position, _ -> viewModel.form.optinEmail = optinEmailAdapter.getItem(position) }
+        viewModel.form.optinEmail?.let { optinEmail.text.set(it.toString()) }
 
-        val france = resources.getStringArray(R.array.country_code)
-                .zip(resources.getStringArray(R.array.countries)) { code, label -> Country(code, label) }
-                .find { (code) -> code == "FRA" }!!
-        phoneInput.validator = { text, isRequired -> PhoneField(france).validate(text, isRequired) }
-        lastNameInput.validator = LastNameField::validate
-        firstNameInput.validator = FirstNameField::validate
+
+        phoneInput.apply {
+            validator = PhoneField(viewModel.countries.find { it.code == "FRA" }!!, false)::validate
+            text = viewModel.form.phone
+            textChangeListener = viewModel.form::phone::set
+        }
+        lastNameInput.apply {
+            validator = LastNameField::validate
+            text = viewModel.form.lastName
+            textChangeListener = viewModel.form::lastName::set
+        }
+        firstNameInput.apply {
+            validator = FirstNameField::validate
+            text = viewModel.form.firstName
+            textChangeListener = viewModel.form::firstName::set
+        }
 
         button.setOnClickListener { attemptSubmit() }
     }

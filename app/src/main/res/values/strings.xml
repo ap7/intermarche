@@ -10,14 +10,6 @@
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
     <string name="home_pick_store">Sélectionner un magasin</string>
 
-    <string name="loyalty_association_text">Associez-la à votre compte en quelques étapes ! Munissez-vous de votre numéro fidélité (présent sur votre carte ou dans vos emails fidélité). Pour le reste, on s’occupe de tout.</string>
-    <string name="loyalty_association_title">Associez ou créer votre carte</string>
-    <string name="loyalty_cta_associate">Associer une carte</string>
-    <string name="loyalty_cta_create_card">Créer ma carte</string>*
-    <string name="loaylty_no_card_question">Pas encore de carte ?</string>
-    <string name="loyalty_signin_desc">Vous devez être identifié pour associer ou créer une carte de fidélité</string>
-    <string name="loyalty_title">Ma carte fidélité</string>
-
     <string name="menu_action_sopping_cart">Panier</string>
     <string name="search_error_business">Une erreur métier s\'est produite</string>
     <string name="search_error_service_unavailable">Le serveur ne répond pas</string>
@@ -55,34 +47,6 @@
     <string name="signin_next_button">Suivant</string>
     <string name="signin_prompt_email">Email</string>
     <string name="signin_prompt_password">Mot de passe</string>
-
-    <string name="signup_account_creation_header">Pour créer votre compte, choisissez vos informations de connexion</string>
-    <string name="signup_action_later">Plus tard</string>
-    <string name="signup_action_next">Suivant</string>
-    <string name="signup_action_next_ime">Suivant</string>
-    <string name="signup_email_title">Mon compte</string>
-    <string name="signup_email_error_dialog_already_exist_action">Se connecter</string>
-    <string name="signup_email_error_dialog_already_exist_message">Saisissez une autre adresse ou connectez vous avec une autre adresse</string>
-    <string name="signup_email_error_dialog_already_exist_title">Cette adresse email est déjà associée à un compte.</string>
-    <string name="signup_email_error_dialog_inactive_account_action">Renvoyer le lien</string>
-    <string name="signup_email_error_dialog_inactive_account_message">Saisissez une autre adresse ou activez le compte en cliquant sur le lien reçu dans l\'email de confirmation</string>
-    <string name="signup_email_error_dialog_inactive_account_title">Cette adresse email est déjà associée à un compte en cours de création.</string>
-    <string name="signup_email_error_dialog_unkown_title">Une erreur est survenue</string>
-    <string name="signup_error_email_too_long">L\'email doit faire moins de 65 caractères</string>
-    <string name="signup_error_field_required">Ce champ est obligatoire</string>
-    <string name="signup_error_invalid_email">L\'email est invalide</string>
-    <string name="signup_error_invalid_password">Le mot de passe ne doit contenir que des chiffres et des lettres</string>
-    <string name="signup_error_invalid_phone">Le numéro de téléphone doit être au format 0x xx xx xx xx</string>
-    <string name="signup_error_password_too_short">Le mot de passe doit faire au moins 8 caractères</string>
-    <string name="signup_form_terms_of_service">En créant mon compte, je confirme avoir plus de 18 ans et j\'accepte <a
-        href="https://www.intermarche.com/home/conditions-generales.html">les conditions générales d\'utilisation</a> du service.</string>
-    <string name="signup_identity_form_part_title">PARTICULIER</string>
-    <string name="signup_identity_form_pro_title">PROFESSIONNEL</string>
-    <string name="signup_part_pro_title">Mon identité</string>
-    <string name="signup_prompt_email">Email</string>
-    <string name="signup_prompt_password">Mot de passe</string>
-    <string name="signup_selectedstore_change">Changer</string>
-    <string name="signup_selectedstore_title">MAGASIN SÉLECTIONNÉ</string>
 
     <string name="store_detail_access_mode_title">Mode d\'accès</string>
     <string name="store_detail_cta_choose_label">Choisir</string>
@@ -171,18 +135,10 @@
     <string name="loyalty_association_title">Associez ou créer votre carte</string>
     <string name="loyalty_cta_associate">Associer une carte</string>
     <string name="loyalty_cta_create_card">Créer ma carte</string>
-    <string name="loaylty_no_card_question">Pas encore de carte ?</string>
+    <string name="loyalty_no_card_question">Pas encore de carte ?</string>
+    <string name="loyalty_signin_desc">Vous devez être identifié pour associer ou créer une carte de fidélité</string>
     <string name="loyalty_title">Ma carte fidélité</string>
     <string name="favourite_title">Habituels</string>
     <string name="account_title">Compte</string>
-    <string-array name="signup_gender">
-        <item>Madame</item>
-        <item>Monsieur</item>
-    </string-array>
-
-    <string-array name="signup_optin">
-        <item>Oui</item>
-        <item>Non</item>
-    </string-array>
 
 </resources>

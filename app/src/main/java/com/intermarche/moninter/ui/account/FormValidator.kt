@@ -21,9 +21,12 @@ class FormValidator {
     }
 
     fun setFormRootView(view: ViewGroup) {
-        lookupFields(view)
+        lookupAndFillFields(view)
     }
 
+    fun getNextEmptyField(): FormTextInputLayout? {
+        return fields.find { it.isEmpty() }
+    }
 
     fun validateFields(checkIfEmpty: Boolean, vararg views: FormTextInputLayout) {
         views.forEach { validateField(it, checkIfEmpty) }
@@ -41,7 +44,7 @@ class FormValidator {
         } else true
     }
 
-    private fun lookupFields(view: ViewGroup) {
+    private fun lookupAndFillFields(view: ViewGroup) {
         view.forEachChild { v ->
             when (v) {
                 is FormTextInputLayout -> {
@@ -52,7 +55,7 @@ class FormValidator {
                         }
                     }
                 }
-                is ViewGroup -> lookupFields(v)
+                is ViewGroup -> lookupAndFillFields(v)
             }
         }
     }

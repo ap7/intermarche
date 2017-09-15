@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account
 import com.intermarche.moninter.network.account.AccountService
 import com.intermarche.moninter.network.account.NetworkAccountService.FieldError
 import com.intermarche.moninter.network.account.NetworkAccountService.FieldValidationException
+import com.intermarche.moninter.ui.account.SignUpViewModel.SignUpFormModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -10,16 +11,20 @@ import io.reactivex.Completable
 import io.reactivex.observers.TestObserver
 import org.junit.Test
 
-class SignUpEmailViewModelTest {
+class SignUpViewModelTest {
 
     private val mockedAccountService = mock<AccountService>()
-    private val viewModel = SignUpEmailViewModel(mockedAccountService)
+    private val viewModel = SignUpViewModel(mockedAccountService,
+                                            SignUpFormModel(null),
+                                            listOf(),
+                                            listOf(),
+                                            listOf(), true)
 
     @Test
     fun should_complete_when_no_errors() {
         given(mockedAccountService.validateFields(any())).willReturn(Completable.complete())
         val observer = TestObserver<Unit>()
-        viewModel.validateForm("email", "password").subscribe(observer)
+        viewModel.validateCredentials().subscribe(observer)
         observer.assertComplete()
     }
 
@@ -30,7 +35,7 @@ class SignUpEmailViewModelTest {
                 Completable.error(FieldValidationException(errors = listOf(expectedError)))
         )
         val observer = TestObserver<Unit>()
-        viewModel.validateForm("email", "password").subscribe(observer)
+        viewModel.validateCredentials().subscribe(observer)
         observer.assertError(EmailAlreadyExistException::class.java)
     }
 
@@ -41,7 +46,7 @@ class SignUpEmailViewModelTest {
                 Completable.error(FieldValidationException(errors = listOf(expectedError)))
         )
         val observer = TestObserver<Unit>()
-        viewModel.validateForm("email", "password").subscribe(observer)
+        viewModel.validateCredentials().subscribe(observer)
         observer.assertError(InactiveAccountException::class.java)
     }
 
@@ -53,7 +58,7 @@ class SignUpEmailViewModelTest {
                         FieldError("erreur2", "message2"))))
         )
         val observer = TestObserver<Unit>()
-        viewModel.validateForm("email", "password").subscribe(observer)
+        viewModel.validateCredentials().subscribe(observer)
         observer.assertError(UnexpectedAccoundException::class.java)
         observer.assertErrorMessage("""
             |- message1
@@ -66,7 +71,7 @@ class SignUpEmailViewModelTest {
         given(mockedAccountService.validateFields(any())).willReturn(Completable.error(Exception()))
 
         val observer = TestObserver<Unit>()
-        viewModel.validateForm("email", "password").subscribe(observer)
+        viewModel.validateCredentials().subscribe(observer)
         observer.assertError(UnexpectedAccoundException::class.java)
         observer.assertErrorMessage(null)
     }

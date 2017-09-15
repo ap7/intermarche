@@ -7,6 +7,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
     tools:context="com.intermarche.moninter.ui.account.SignUpProActivity">
 
     <android.support.v7.widget.Toolbar
@@ -16,10 +18,10 @@
         android:elevation="1dp">
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Title.H1"
+            style="@style/AppTheme.TextAppearance.Title.H3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text=" Créer compte professionnel"/>
+            android:text=" Créer mon compte"/>
 
     </android.support.v7.widget.Toolbar>
 

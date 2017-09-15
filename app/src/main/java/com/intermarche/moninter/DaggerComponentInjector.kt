@@ -1,0 +1,21 @@
+package com.intermarche.moninter
+
+import com.intermarche.moninter.ui.account.SignUpComponent
+import com.intermarche.moninter.ui.account.SignUpModule
+
+class DaggerComponentInjector(private val application: MonInterApplication) {
+
+    private var signUpComponent: SignUpComponent? = null
+
+    fun appComponent(): AppComponent = application.component
+
+    fun signUpComponent(): SignUpComponent {
+        return signUpComponent ?: application.component.signUpComponentBuilder()
+                .signUpModule(SignUpModule())
+                .build().apply { signUpComponent = this }
+    }
+
+    fun releaseSignUpComponent() {
+        signUpComponent = null
+    }
+}

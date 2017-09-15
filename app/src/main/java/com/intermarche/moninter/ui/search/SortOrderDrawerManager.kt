@@ -12,15 +12,12 @@ class SortOrderDrawerManager(private val sortDrawer: DrawerLayout) {
 
     var onSortChangedListener: ((SortOrder) -> Unit)? = null
 
-    private val itemListView = sortDrawer.findViewById<ListView>(id.search_sort_list_view)
+    private val itemListView = sortDrawer.findViewById<ListView>(id.navigable_drawer_list_view)
     private val adapter = SortOrderAdapter(sortDrawer.context)
 
-    private var invokeListener = true
-
     init {
-        sortDrawer.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         itemListView.apply {
-            addHeaderView(sortDrawer.context.inflate(R.layout.search_sort_header))
+            addHeaderView(sortDrawer.context.inflate(R.layout.search_sort_header), null, false)
             adapter = this@SortOrderDrawerManager.adapter
             setOnItemClickListener { _, _, position, _ ->
                 onSortChangedListener?.invoke(adapter.getItem(position) as SortOrder)

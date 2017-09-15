@@ -1,16 +1,16 @@
 package com.intermarche.moninter.ui.home
 
-import android.content.Context
+import android.app.Activity
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
 import com.google.gson.Gson
-import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.ConcurrentShoppingCart
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.search.SearchActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.bindView
@@ -19,12 +19,11 @@ import io.reactivex.disposables.CompositeDisposable
 import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE
 
-class HomeActivity : BaseActivity(R.layout.home_activity) {
+class HomeActivity : NavigableActivity(R.layout.home_activity, 0) {
 
     companion object {
-        fun start(source: Context) {
-            val intent = source.intentFor<HomeActivity>()
-            source.startActivity(intent)
+        fun start(source: Activity) {
+            source.startActivity(source.intentFor<HomeActivity>())
         }
     }
 
@@ -43,14 +42,16 @@ class HomeActivity : BaseActivity(R.layout.home_activity) {
     override fun onResume() {
         super.onResume()
         findViewById<ImageView>(R.id.home_toolbar_searchview).setOnClickListener {
-            SearchActivity.start(this, disableAnimation = true)
+            SearchActivity.start(this)
         }
         storeSelectorButton.setOnClickListener { StoreLocatorActivity.startForResult(this@HomeActivity, 1) }
         disposables += viewModel.observeShoppingCart().subscribe { (price, count) ->
             shoppingCartView.text = "$price ($count)"
         }
 
-        storeSelectedView.setOnClickListener { StoreLocatorActivity.startForResult(this@HomeActivity, 1) }
+        storeSelectedView.setOnClickListener {
+            StoreLocatorActivity.startForResult(this@HomeActivity, 1)
+        }
 
         disposables += viewModel
                 .observeStoreSaved()

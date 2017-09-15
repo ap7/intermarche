@@ -192,11 +192,11 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         } else {
             unavailableProductTextView.visibility = VISIBLE
             this@ProductCellLayout.isEnabled = false
-            descriptionTextView.setTextColor(context.getColorCompat(R.color.disabled_grey))
-            conditioningTextView.setTextColor(context.getColorCompat(R.color.disabled_grey))
-            volumeTextView.setTextColor(context.getColorCompat(R.color.disabled_grey))
+            descriptionTextView.setTextColor(context.getColorCompat(R.color.text_light))
+            conditioningTextView.setTextColor(context.getColorCompat(R.color.text_light))
+            volumeTextView.setTextColor(context.getColorCompat(R.color.text_light))
             val drawable = volumeTextView.background as GradientDrawable
-            drawable.setStroke(1, context.getColorCompat(R.color.disabled_grey))
+            drawable.setStroke(1, context.getColorCompat(R.color.text_light))
             shoppingCartView.setOnClickListener(null)
             quantityTextView.setOnClickListener(null)
             unavailableProductTextView.text = if (model.product.countdownDiscount != null)

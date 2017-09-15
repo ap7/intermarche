@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.search
 
 import android.app.Activity
-import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v7.widget.DividerItemDecoration
@@ -11,7 +10,6 @@ import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.support.v7.widget.Toolbar
 import android.widget.TextView
 import com.google.gson.Gson
-import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
@@ -24,6 +22,7 @@ import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.network.NetworkUnavailableException
 import com.intermarche.moninter.network.ServiceUnavailableException
 import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.ViewModelHolder
 import com.intermarche.moninter.ui.search.ProductCellLayout.Model
 import com.intermarche.moninter.ui.search.SearchAdapter.OnItemClickListener
@@ -40,22 +39,14 @@ import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE
 
 
-class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListener, OnDialogInteractionListener {
+class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemClickListener, OnDialogInteractionListener {
 
     companion object {
-        private const val EXTRA_DISABLE_ANIMATION = "EXTRA_DISABLE_ANIMATION"
         private const val STATE_RECYCLERVIEW = "STATE_RECYCLERVIEW"
         private const val STATE_ADAPTER = "STATE_ADAPTER"
 
-        fun start(source: Activity, disableAnimation: Boolean = false) {
-            val intent = source.intentFor<SearchActivity>().apply {
-                putExtra(EXTRA_DISABLE_ANIMATION, disableAnimation)
-                if (disableAnimation) addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
-            }
-            source.startActivity(intent)
-            if (disableAnimation) {
-                source.overridePendingTransition(0, 0)
-            }
+        fun start(source: Activity) {
+            source.startActivity(source.intentFor<SearchActivity>())
         }
     }
 
@@ -142,7 +133,7 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
             }
 
         })
-        sortOrderDrawerManager = SortOrderDrawerManager(findViewById((R.id.search_drawer_layout))).apply {
+        sortOrderDrawerManager = SortOrderDrawerManager(findViewById((R.id.navigable_drawer_layout))).apply {
             onSortChangedListener = { viewModel.setSortOrder(it) }
         }
 
@@ -200,9 +191,6 @@ class SearchActivity : BaseActivity(R.layout.search_activity), OnItemClickListen
     override fun onPause() {
         super.onPause()
         disposables.clear()
-        if (intent.getBooleanExtra(EXTRA_DISABLE_ANIMATION, false)) {
-            overridePendingTransition(0, 0)
-        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

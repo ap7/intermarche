@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.TabLayout
 import android.support.design.widget.TabLayout.OnTabSelectedListener
@@ -8,11 +9,6 @@ import android.support.v4.widget.DrawerLayout
 import android.widget.TextView
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.account.AccountActivity
-import com.intermarche.moninter.ui.favourite.FavouriteActivity
-import com.intermarche.moninter.ui.home.HomeActivity
-import com.intermarche.moninter.ui.loyalty.LoyaltyActivity
-import com.intermarche.moninter.ui.search.SearchActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inflate
@@ -22,6 +18,15 @@ import com.intermarche.moninter.utils.tint
 abstract class NavigableActivity(private val layoutId: Int, private val navItemPosition: Int) : BaseActivity(R.layout.navigable_activity), OnTabSelectedListener {
 
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
+
+    override fun startActivity(intent: Intent) {
+        intent.apply {
+            addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
+            addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+        }
+        super.startActivity(intent)
+
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,20 +45,13 @@ abstract class NavigableActivity(private val layoutId: Int, private val navItemP
     }
 
     override fun onTabSelected(tab: Tab) {
-        bottomNavigationTab.postDelayed(
-                {
-                    when (tab.position) {
-                        0 -> if (this !is HomeActivity) HomeActivity.start(this)
-                        1 -> if (this !is SearchActivity) SearchActivity.start(this)
-                        2 -> if (this !is FavouriteActivity) FavouriteActivity.start(this)
-                        3 -> if (this !is LoyaltyActivity) LoyaltyActivity.start(this)
-                        4 -> if (this !is AccountActivity) AccountActivity.start(this)
-                    }
-                    (tab.customView as TextView).apply {
-                        compoundDrawables[1].tint(getColorCompat(R.color.accent))
-                        setTextColor(getColorCompat(R.color.accent))
-                    }
-                }, 300)
+        bottomNavigationTab.postDelayed({ NavigableTabRouter.changeTab(this, tab.position) }, 300)
+
+        (tab.customView as TextView).apply {
+            compoundDrawables[1].tint(getColorCompat(R.color.accent))
+            setTextColor(getColorCompat(R.color.accent))
+        }
+
     }
 
     override fun onStart() {
@@ -63,16 +61,23 @@ abstract class NavigableActivity(private val layoutId: Int, private val navItemP
             addOnTabSelectedListener(this@NavigableActivity)
             removeAllTabs()
             rotationX = 180f
-            addTab(newTab().setCustomView(R.layout.nav_bar_store_item), navItemPosition == 0)
-            addTab(newTab().setCustomView(R.layout.nav_bar_shelves_item), navItemPosition == 1)
-            addTab(newTab().setCustomView(R.layout.nav_bar_my_products_item), navItemPosition == 2)
-            addTab(newTab().setCustomView(R.layout.nav_bar_loyalty_item), navItemPosition == 3)
-            addTab(newTab().setCustomView(R.layout.nav_bar_account_item), navItemPosition == 4)
+            addTab(newTab().setCustomView(getNabBarItem(R.string.nav_bar_store, R.drawable.ic_store)), navItemPosition == 0)
+            addTab(newTab().setCustomView(getNabBarItem(R.string.nav_bar_shelves, R.drawable.ic_shelves)), navItemPosition == 1)
+            addTab(newTab().setCustomView(getNabBarItem(R.string.nav_bar_my_products, R.drawable.ic_my_products)), navItemPosition == 2)
+            addTab(newTab().setCustomView(getNabBarItem(R.string.nav_bar_loyalty, R.drawable.ic_loyalty)), navItemPosition == 3)
+            addTab(newTab().setCustomView(getNabBarItem(R.string.nav_bar_account, R.drawable.ic_account)), navItemPosition == 4)
         }
 
         (bottomNavigationTab.getTabAt(navItemPosition)?.customView as TextView).apply {
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
             setTextColor(getColorCompat(R.color.accent))
+        }
+    }
+
+    private fun getNabBarItem(textResId: Int, imgResId: Int): TextView {
+        return (inflate(R.layout.nav_bar_item) as TextView).apply {
+            setText(textResId)
+            setCompoundDrawablesRelativeWithIntrinsicBounds(0, imgResId, 0, 0)
         }
     }
 

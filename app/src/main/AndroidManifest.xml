@@ -33,7 +33,8 @@
                   android:parentActivityName=".ui.account.SignUpEmailActivity"/>
 
         <activity android:name=".ui.home.HomeActivity"/>
-        <activity android:name=".ui.search.SearchActivity"/>
+        <activity android:name=".ui.search.SearchActivity"
+            android:windowSoftInputMode="adjustPan"/>
         <activity android:name=".ui.store.StoreDetailActivity"/>
         <activity android:name=".ui.store.StoreLocatorActivity"/>
         <activity android:name=".ui.loyalty.LoyaltyActivity"/>

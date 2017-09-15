@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.home
 
 import android.app.Activity
-import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
@@ -24,11 +23,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, 0) {
 
     companion object {
         fun start(source: Activity) {
-            val intent = source.intentFor<HomeActivity>().apply {
-                addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
-                addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-            }
-            source.startActivity(intent)
+            source.startActivity(source.intentFor<HomeActivity>())
         }
     }
 

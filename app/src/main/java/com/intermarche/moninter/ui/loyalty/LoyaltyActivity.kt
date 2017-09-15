@@ -11,11 +11,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, 3) {
 
     companion object {
         fun start(source: Activity) {
-            val intent = source.intentFor<LoyaltyActivity>().apply {
-                addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
-                addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-            }
-            source.startActivity(intent)
+            source.startActivity(source.intentFor<LoyaltyActivity>())
         }
     }
 

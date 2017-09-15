@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    >
+
+    <android.support.v7.widget.Toolbar
+        android:id="@+id/loyalty_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintTop_toTopOf="parent"
+        app:popupTheme="@style/AppTheme.PopupOverlay"
+        app:title="@string/loyalty_title"
+        app:titleTextAppearance="@style/AppTheme.TextAppearance.Title.H3"/>
+
+    <ImageView android:id="@+id/img_loyalty"
+               android:layout_width="match_parent"
+               android:layout_height="wrap_content"
+               android:layout_marginTop="42dp"
+               android:contentDescription="@null"
+               android:src="@drawable/img_loyalty_card_creation"
+               app:layout_constraintEnd_toEndOf="@+id/loyalty_toolbar"
+               app:layout_constraintStart_toStartOf="@+id/loyalty_toolbar"
+               app:layout_constraintTop_toBottomOf="@+id/loyalty_toolbar"/>
+
+    <TextView android:id="@+id/loyalty_car_creation_title"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_marginEnd="42dp"
+              android:layout_marginStart="42dp"
+              android:lineSpacingMultiplier="1.25"
+              android:paddingTop="8dp"
+              android:text="@string/loyalty_card_creation_title"
+              android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
+              app:layout_constraintEnd_toEndOf="@+id/img_loyalty"
+              app:layout_constraintStart_toStartOf="@+id/img_loyalty"
+              app:layout_constraintTop_toBottomOf="@+id/img_loyalty"
+        />
+
+    <TextView android:id="@+id/loyalty_auth_text"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_marginBottom="8dp"
+              android:lineSpacingMultiplier="1.31"
+              android:paddingTop="8dp"
+              android:text="@string/loyalty_auth_text"
+              app:layout_constraintBottom_toTopOf="@+id/loyalty_car_creation_title"
+              app:layout_constraintEnd_toEndOf="@+id/loyalty_car_creation_title"
+              app:layout_constraintStart_toStartOf="@id/loyalty_car_creation_title"
+              app:layout_constraintTop_toBottomOf="@+id/loyalty_car_creation_title"
+              app:layout_constraintVertical_bias="0.08"/>
+
+    <Button
+        android:id="@+id/loyalty_cta_next"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="19dp"
+        android:background="@drawable/button_shape"
+        android:text="@string/loyalty_cta_next"
+        android:textAppearance="@style/AppTheme.TextAppearance.White"
+        app:layout_constraintBottom_toTopOf="@+id/loyalty_cta_creation"
+        app:layout_constraintEnd_toEndOf="@id/loyalty_car_creation_title"
+        app:layout_constraintStart_toStartOf="@id/loyalty_car_creation_title"
+        />
+
+    <LinearLayout
+        android:id="@+id/loyalty_cta_creation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:layout_marginTop="18dp"
+        android:gravity="center_horizontal"
+        android:orientation="horizontal"
+
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/loyalty_car_creation_title"
+        app:layout_constraintStart_toStartOf="@id/loyalty_car_creation_title"
+        >
+
+        <TextView android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:text="@string/loaylty_no_card_question"
+                  android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"/>
+
+        <TextView
+            android:id="@+id/loyalty_cta_create_card"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:text="@string/loyalty_cta_create_card"
+            android:textAppearance="@style/AppTheme.TextAppearance.Link"
+            />
+
+    </LinearLayout>
+
+
+</android.support.constraint.ConstraintLayout>

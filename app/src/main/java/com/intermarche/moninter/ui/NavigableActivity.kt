@@ -19,20 +19,19 @@ abstract class NavigableActivity(private val layoutId: Int, private val navItemP
 
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (layoutId > 0) inflate(layoutId, findViewById(R.id.nav_bar_view_container), true)
+        findViewById<DrawerLayout>(R.id.navigable_drawer_layout)
+                .setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+    }
+
     override fun startActivity(intent: Intent) {
         intent.apply {
             addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
             addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
         }
         super.startActivity(intent)
-
-    }
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        if (layoutId > 0) inflate(layoutId, findViewById(R.id.nav_bar_view_container), true)
-        findViewById<DrawerLayout>(R.id.navigable_drawer_layout)
-                .setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
     }
 
     override fun onTabReselected(tab: Tab) {}
@@ -46,7 +45,6 @@ abstract class NavigableActivity(private val layoutId: Int, private val navItemP
 
     override fun onTabSelected(tab: Tab) {
         bottomNavigationTab.postDelayed({ NavigableTabRouter.changeTab(this, tab.position) }, 300)
-
         (tab.customView as TextView).apply {
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
             setTextColor(getColorCompat(R.color.accent))
@@ -61,11 +59,11 @@ abstract class NavigableActivity(private val layoutId: Int, private val navItemP
             addOnTabSelectedListener(this@NavigableActivity)
             removeAllTabs()
             rotationX = 180f
-            addTab(newTab().setCustomView(getNabBarItem(R.string.nav_bar_store, R.drawable.ic_store)), navItemPosition == 0)
-            addTab(newTab().setCustomView(getNabBarItem(R.string.nav_bar_shelves, R.drawable.ic_shelves)), navItemPosition == 1)
-            addTab(newTab().setCustomView(getNabBarItem(R.string.nav_bar_my_products, R.drawable.ic_my_products)), navItemPosition == 2)
-            addTab(newTab().setCustomView(getNabBarItem(R.string.nav_bar_loyalty, R.drawable.ic_loyalty)), navItemPosition == 3)
-            addTab(newTab().setCustomView(getNabBarItem(R.string.nav_bar_account, R.drawable.ic_account)), navItemPosition == 4)
+            addTab(newTab().setCustomView(createNavBarItem(R.string.nav_bar_store, R.drawable.ic_store)), navItemPosition == 0)
+            addTab(newTab().setCustomView(createNavBarItem(R.string.nav_bar_shelves, R.drawable.ic_shelves)), navItemPosition == 1)
+            addTab(newTab().setCustomView(createNavBarItem(R.string.nav_bar_my_products, R.drawable.ic_my_products)), navItemPosition == 2)
+            addTab(newTab().setCustomView(createNavBarItem(R.string.nav_bar_loyalty, R.drawable.ic_loyalty)), navItemPosition == 3)
+            addTab(newTab().setCustomView(createNavBarItem(R.string.nav_bar_account, R.drawable.ic_account)), navItemPosition == 4)
         }
 
         (bottomNavigationTab.getTabAt(navItemPosition)?.customView as TextView).apply {
@@ -74,7 +72,7 @@ abstract class NavigableActivity(private val layoutId: Int, private val navItemP
         }
     }
 
-    private fun getNabBarItem(textResId: Int, imgResId: Int): TextView {
+    private fun createNavBarItem(textResId: Int, imgResId: Int): TextView {
         return (inflate(R.layout.nav_bar_item) as TextView).apply {
             setText(textResId)
             setCompoundDrawablesRelativeWithIntrinsicBounds(0, imgResId, 0, 0)

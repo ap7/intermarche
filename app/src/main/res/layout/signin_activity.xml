@@ -1,0 +1,137 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical"
+    tools:context=".ui.account.SignInActivity">
+
+    <android.support.v7.widget.Toolbar
+        android:id="@+id/signin_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:titleTextAppearance="@style/AppTheme.TextAppearance.Title.H3"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        >
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/form_horizontal_margin"
+            android:layout_marginStart="@dimen/form_horizontal_margin"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/form_horizontal_margin"
+                android:contentDescription="@null"
+                android:src="@drawable/img_signin"
+                />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="@string/signin_desc_title"
+                android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
+                />
+
+            <TextView
+                android:id="@+id/signin_description"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingMultiplier="1.31"
+                android:paddingTop="8dp"
+                android:text="@string/signin_default_desc"
+                />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="32dp"
+                android:layout_marginTop="32dp"
+                android:focusableInTouchMode="true"
+                android:orientation="vertical">
+
+                <com.intermarche.moninter.ui.account.FormTextInputLayout
+                    android:id="@+id/signin_textinput_email"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
+
+                    <android.support.design.widget.TextInputEditText
+                        android:id="@+id/signin_email"
+                        style="@style/AppTheme.TextAppearance.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/signin_prompt_email"
+                        android:inputType="textEmailAddress"/>
+
+                </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+                <com.intermarche.moninter.ui.account.FormTextInputLayout
+                    android:id="@+id/signin_textinput_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                    app:passwordToggleEnabled="true">
+
+                    <android.support.design.widget.TextInputEditText
+                        android:id="@+id/signin_password"
+                        style="@style/AppTheme.TextAppearance.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/signin_prompt_password"
+                        android:imeActionLabel="@string/signin_action_next_ime"
+                        android:imeOptions="actionNext"
+                        android:inputType="textPassword"/>
+
+                </com.intermarche.moninter.ui.account.FormTextInputLayout>
+
+                <Button
+                    android:id="@+id/signin_next_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/form_horizontal_margin"
+                    android:text="@string/signin_next_button"
+                    android:theme="@style/AppTheme.Button"
+                    />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="25dp"
+                    android:gravity="center_horizontal"
+                    android:orientation="horizontal"
+                    >
+
+                    <TextView android:layout_width="wrap_content"
+                              android:layout_height="wrap_content"
+                              android:text="@string/signin_new_client_question"
+                              android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"/>
+
+                    <TextView
+                        android:id="@+id/signin_cta_signup"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="3dp"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:text="@string/signin_cta_signup"
+                        android:textAppearance="@style/AppTheme.TextAppearance.Link"
+                        />
+
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

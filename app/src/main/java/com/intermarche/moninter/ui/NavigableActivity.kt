@@ -28,7 +28,6 @@ abstract class NavigableActivity(private val layoutId: Int, private val navItemP
 
     override fun startActivity(intent: Intent) {
         intent.apply {
-            addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
             addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
         }
         super.startActivity(intent)
@@ -49,7 +48,6 @@ abstract class NavigableActivity(private val layoutId: Int, private val navItemP
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
             setTextColor(getColorCompat(R.color.accent))
         }
-
     }
 
     override fun onStart() {
@@ -79,10 +77,13 @@ abstract class NavigableActivity(private val layoutId: Int, private val navItemP
         }
     }
 
-    override fun onPause() {
-        super.onPause()
-        overridePendingTransition(0, 0)
-        bottomNavigationTab.clearOnTabSelectedListeners()
+    override fun onBackPressed() {
+        super.onBackPressed()
+        NavigableTabRouter.onBackPressed(this)
     }
 
+    override fun onPause() {
+        super.onPause()
+        bottomNavigationTab.clearOnTabSelectedListeners()
+    }
 }

@@ -38,12 +38,15 @@ import org.mockito.junit.MockitoJUnit
 import org.robolectric.RobolectricTestRunner
 import java.util.Currency
 import java.util.Locale
+import java.util.Random
 import io.reactivex.schedulers.Schedulers as RxScheduler
 
 @RunWith(RobolectricTestRunner::class)
 class SearchViewModelTest {
 
-    @Rule @JvmField val mockitoRule = MockitoJUnit.rule()
+    @Rule
+    @JvmField
+    val mockitoRule = MockitoJUnit.rule()
 
     @Mock lateinit var networkInfoService: NetworkInfoService
     @Mock lateinit var productRepository: ProductRepository
@@ -66,6 +69,7 @@ class SearchViewModelTest {
                                                                                 price = 57.15),
                                   type = PU,
                                   imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
+
     private lateinit var searchViewModel: SearchViewModel
     private lateinit var shoppingCart: ShoppingCart
     private val locale = Locale.FRANCE
@@ -119,15 +123,19 @@ class SearchViewModelTest {
 
     @Test
     fun should_compute_search_when_new_sort_order_is_set() {
+        val defaultList1 = mutableListOf<Product>(mockedRandomProductFixedEan(1))
+        val priceAscList2 = mutableListOf<Product>(mockedRandomProductFixedEan(2))
+        val capDescList3 = mutableListOf<Product>(mockedRandomProductFixedEan(3))
+
         given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
         given(productRepository.searchProduct(Query("pdvId", "query", 1, DEFAULT))).will {
-            Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(arrayListOf()) }
+            Single.create<List<Product>> { emitter -> emitter.onSuccess(defaultList1) }
         }
         given(productRepository.searchProduct(Query("pdvId", "query", 1, PRICE_ASC))).will {
-            Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(arrayListOf()) }
+            Single.create<List<Product>> { emitter -> emitter.onSuccess(priceAscList2) }
         }
         given(productRepository.searchProduct(Query("pdvId", "query", 1, CAP_DESC))).will {
-            Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(arrayListOf()) }
+            Single.create<List<Product>> { emitter -> emitter.onSuccess(capDescList3) }
         }
         val observer = TestObserver<List<ProductCellLayout.Model>>()
         searchViewModel.observeSearchResults(ItmSchedulers.trampoline()).subscribe(observer)
@@ -136,6 +144,9 @@ class SearchViewModelTest {
         searchViewModel.setSortOrder(CAP_DESC)
 
         observer.assertValueCount(3)
+        observer.assertValueAt(0, { it -> it[0].product.ean13 == defaultList1[0].ean13 })
+        observer.assertValueAt(1, { it -> it[0].product.ean13 == priceAscList2[0].ean13 })
+        observer.assertValueAt(2, { it -> it[0].product.ean13 == capDescList3[0].ean13 })
         observer.assertNotComplete()
     }
 
@@ -200,7 +211,7 @@ class SearchViewModelTest {
         searchViewModel.observeErrors().subscribe(errorObserver)
         searchViewModel.setSearchQuery("Any Query")
 
-        errorObserver.assertValue { throwable -> throwable is NetworkUnavailableException && throwable.message == "message"}
+        errorObserver.assertValue { throwable -> throwable is NetworkUnavailableException && throwable.message == "message" }
         errorObserver.assertNotComplete()
 
         resultObserver.assertNoErrors()
@@ -305,4 +316,12 @@ class SearchViewModelTest {
                                                 openTill = null,
                                                 services = null,
                                                 tradeNameLabel = "")
+
+    private fun mockedRandomProductFixedEan(int: Int): Product {
+        val random = Random()
+        return Product("${int}", "Brand" + "${random.nextInt(100)}",
+                       "Label" + "${random.nextInt(100)}", "Conditionning" + "${random.nextInt(100)}",
+                       null, random.nextDouble(), null, 1, 99, 1, null, PU, "Kg",
+                       Product.MeasureUnitCalculated("Kg", 1, random.nextDouble()), null, null, null, "")
+    }
 }

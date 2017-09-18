@@ -8,6 +8,7 @@ import android.view.animation.Animation
 import android.view.animation.Transformation
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.bindView
@@ -44,14 +45,14 @@ class StoreExpandableListHeaderLayout(context: Context?, attrs: AttributeSet? = 
     }
 
     fun expand(v: View) {
-        initialLayoutHeight= maxOf(v.height,initialLayoutHeight)
+        initialLayoutHeight = maxOf(v.height, initialLayoutHeight)
         v.layoutParams.height = 0
         v.visibility = View.VISIBLE
         val a = object : Animation() {
             override fun applyTransformation(interpolatedTime: Float, t: Transformation) {
-                v.layoutParams.height = if (interpolatedTime == 1f)
+                v.layoutParams.height = if (interpolatedTime == 1f) {
                     android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
-                else
+                } else
                     (initialLayoutHeight * interpolatedTime).toInt()
                 v.requestLayout()
             }
@@ -61,11 +62,27 @@ class StoreExpandableListHeaderLayout(context: Context?, attrs: AttributeSet? = 
             }
         }
         a.duration = (initialLayoutHeight / v.context.resources.displayMetrics.density).toLong()
+        a.setAnimationListener(object : Animation.AnimationListener {
+            override fun onAnimationStart(animation: Animation?) {
+
+            }
+
+            override fun onAnimationRepeat(animation: Animation?) {
+
+            }
+
+            override fun onAnimationEnd(animation: Animation?) {
+                val sv = rootView.findViewById<ScrollView>(R.id.store_details_scrollView)
+                sv.smoothScrollTo(0, (v.top - (rootView.findViewById<TextView>(R.id.store_expandable_list_header_title).height)))
+            }
+        })
+
         v.startAnimation(a)
+
     }
 
     fun collapse(v: View) {
-        initialLayoutHeight= maxOf(v.height,initialLayoutHeight)
+        initialLayoutHeight = maxOf(v.height, initialLayoutHeight)
         val a = object : Animation() {
             override fun applyTransformation(interpolatedTime: Float, t: Transformation) {
                 if (interpolatedTime == 1f) {

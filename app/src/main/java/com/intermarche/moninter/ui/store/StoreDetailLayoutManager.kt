@@ -100,7 +100,6 @@ class StoreDetailLayoutManager(private val rootView: View) {
                         setExpandableHeaderParam(servicesLayout, padding)
                         setServices(this, servicesLayout, store)
                     }
-
                 }
             }
         }

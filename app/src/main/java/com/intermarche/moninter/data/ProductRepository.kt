@@ -7,29 +7,18 @@ import io.reactivex.Single
 interface ProductRepository {
     fun searchProduct(query: Query): Single<List<Product>>
     data class Query(val pos: String, val text: String, val page: Int, val sortOrder: SortOrder)
-    enum class SortOrder {
-        DEFAULT,
-        PRICE_ASC,
-        PRICE_DESC,
-        CAP_ASC,
-        CAP_DESC
-    }
-
-    fun getSortOrderValue(order: SortOrder): Int {
-        return when (order) {
-            ProductRepository.SortOrder.DEFAULT -> 0
-            ProductRepository.SortOrder.PRICE_ASC -> 1
-            ProductRepository.SortOrder.PRICE_DESC -> 2
-            ProductRepository.SortOrder.CAP_ASC -> 3
-            ProductRepository.SortOrder.CAP_DESC -> 4
-        }
+    enum class SortOrder(val value: Int) {
+        DEFAULT(0),
+        PRICE_ASC(1),
+        PRICE_DESC(2),
+        CAP_ASC(3),
+        CAP_DESC(4)
     }
 }
 
 class NetworkProductRepository(private val productApi: ProductApi) : ProductRepository {
     override fun searchProduct(query: Query): Single<List<Product>> {
-        return productApi.search(query.pos, query.text, query.page, 20, getSortOrderValue(query.sortOrder))
+        return productApi.search(query.pos, query.text, query.page, 20, query.sortOrder.value)
                 .map { response -> response.results.map { it.toProduct() } }
     }
-
 }

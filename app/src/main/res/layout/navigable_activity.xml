@@ -40,6 +40,15 @@
                 />
         </FrameLayout>
 
+        <android.support.design.widget.CoordinatorLayout
+            android:id="@+id/snackbar_anchor"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            app:layout_constraintBottom_toTopOf="@+id/nav_bar_navigation_tab_container"
+            app:layout_constraintEnd_toEndOf="@+id/nav_bar_navigation_tab_container"
+            app:layout_constraintStart_toStartOf="@+id/nav_bar_navigation_tab_container"
+            />
+
 
     </android.support.constraint.ConstraintLayout>
 

@@ -30,6 +30,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, 3) {
         }
 
         creationCta.setOnClickListener {
+            SignInActivity.start(this, R.string.loyalty_title, R.string.loyalty_signin_desc)
         }
     }
 }

@@ -12,20 +12,17 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Test
 
-/**
- * Created by MNGUYEN on 18/09/2017.
- */
 class NetworkStoreRepositoryTest {
     private lateinit var mockServer: MockServer
     private lateinit var httpApiFactory: HttpApiFactory
     private lateinit var networkStoreRepository: NetworkStoreRepository
+
     @Before()
     fun before() {
         mockServer = MockServer().apply { start() }
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
         networkStoreRepository = NetworkStoreRepository(httpApiFactory.createHttpAPi())
     }
-
 
     @Test
     fun should_not_throw_exception_when_receiving_null_body() {
@@ -38,11 +35,9 @@ class NetworkStoreRepositoryTest {
         observer.assertNoErrors()
     }
 
-
     @After
     fun after() {
         httpApiFactory.clearCache()
         mockServer.stop()
     }
-
 }

@@ -6,6 +6,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/white"
     android:orientation="vertical"
     tools:context=".ui.search.SearchActivity">
 
@@ -83,8 +84,10 @@
 
     <TextView
         android:id="@+id/search_emptyview"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
         android:visibility="gone"/>
 
 </LinearLayout>

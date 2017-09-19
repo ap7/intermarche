@@ -90,7 +90,7 @@ abstract class NavigableActivity(private val layoutId: Int, private val navItemP
     }
 
     fun displaySnackbar(messageResId: Int, actionResId: Int, action: (Snackbar) -> Unit) {
-        snackbars += Snackbar.make(findViewById(R.id.snackbar_anchor), messageResId, Snackbar.LENGTH_INDEFINITE).apply {
+        snackbars += Snackbar.make(findViewById(R.id.nav_bar_view_container), messageResId, Snackbar.LENGTH_INDEFINITE).apply {
             setAction(actionResId) { action(this) }
             setActionTextColor(getColorCompat(R.color.white))
         }.apply { show() }

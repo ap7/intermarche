@@ -7,11 +7,11 @@ import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.search.SearchActivity
 
-object NavigableTabRouter {
+object NavigationBehaviour {
 
-    fun changeTab(source: Activity, position: Int) {
+    fun changeTab(source: Activity, destinationPosition: Int) {
 
-        when (position) {
+        when (destinationPosition) {
             0 -> if (source !is HomeActivity) HomeActivity.start(source)
             1 -> if (source !is SearchActivity) SearchActivity.start(source)
             2 -> if (source !is FavouriteActivity) FavouriteActivity.start(source)
@@ -19,5 +19,9 @@ object NavigableTabRouter {
             4 -> if (source !is AccountActivity) AccountActivity.start(source)
         }
 
+    }
+
+    fun onBackPressed(source: Activity) {
+        source.finishAffinity()
     }
 }

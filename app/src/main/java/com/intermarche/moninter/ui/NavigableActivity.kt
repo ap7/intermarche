@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.support.design.widget.Snackbar
 import android.support.design.widget.TabLayout
 import android.support.design.widget.TabLayout.OnTabSelectedListener
 import android.support.design.widget.TabLayout.Tab
@@ -18,6 +19,7 @@ import com.intermarche.moninter.utils.tint
 abstract class NavigableActivity(private val layoutId: Int, private val navItemPosition: Int) : BaseActivity(R.layout.navigable_activity), OnTabSelectedListener {
 
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
+    internal val snackbars = arrayListOf<Snackbar>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,7 +30,6 @@ abstract class NavigableActivity(private val layoutId: Int, private val navItemP
 
     override fun startActivity(intent: Intent) {
         intent.apply {
-            addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
             addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
         }
         super.startActivity(intent)
@@ -44,12 +45,11 @@ abstract class NavigableActivity(private val layoutId: Int, private val navItemP
     }
 
     override fun onTabSelected(tab: Tab) {
-        bottomNavigationTab.postDelayed({ NavigableTabRouter.changeTab(this, tab.position) }, 300)
+        bottomNavigationTab.postDelayed({ NavigationBehaviour.changeTab(this, tab.position) }, 300)
         (tab.customView as TextView).apply {
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
             setTextColor(getColorCompat(R.color.accent))
         }
-
     }
 
     override fun onStart() {
@@ -79,10 +79,19 @@ abstract class NavigableActivity(private val layoutId: Int, private val navItemP
         }
     }
 
+    override fun onBackPressed() {
+        NavigationBehaviour.onBackPressed(this)
+    }
+
     override fun onPause() {
         super.onPause()
-        overridePendingTransition(0, 0)
         bottomNavigationTab.clearOnTabSelectedListeners()
     }
 
+    fun displaySnackbar(messageResId: Int, actionResId: Int, action: (Snackbar) -> Unit) {
+        snackbars += Snackbar.make(findViewById(R.id.nav_bar_view_container), messageResId, Snackbar.LENGTH_INDEFINITE).apply {
+            setAction(actionResId) { action(this) }
+            setActionTextColor(getColorCompat(R.color.white))
+        }.apply { show() }
+    }
 }

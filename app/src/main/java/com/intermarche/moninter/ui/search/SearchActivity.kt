@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.search
 
 import android.app.Activity
 import android.os.Bundle
-import android.support.design.widget.Snackbar
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.SearchView
@@ -30,7 +29,6 @@ import com.intermarche.moninter.ui.search.SearchListHeaderLayout.OnSortOrderClic
 import com.intermarche.moninter.ui.search.SearchQuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -70,8 +68,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
     private val recyclerView by bindView<EmptyRecyclerView>(R.id.search_recyclerview)
     private val searchListResultHeader by bindView<SearchListHeaderLayout>(R.id.search_result_list_header)
     private val adapter by lazy(NONE) { SearchAdapter(this).apply { setOnItemClickListener(this@SearchActivity) } }
-
-    private val snackbars = arrayListOf<Snackbar>()
 
     override fun onQuantityItemPicked(quantityItem: QuantityContent.Item, position: Int) {
 
@@ -204,13 +200,5 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
         adapter.onRestoreInstanceState(savedInstanceState.getParcelable(STATE_ADAPTER))
         recyclerView.layoutManager.onRestoreInstanceState(savedInstanceState.getParcelable(STATE_RECYCLERVIEW))
     }
-
-    fun displaySnackbar(messageResId: Int, actionResId: Int, action: (Snackbar) -> Unit) {
-        snackbars += Snackbar.make(findViewById(R.id.search_rootview), messageResId, Snackbar.LENGTH_INDEFINITE).apply {
-            setAction(actionResId) { action(this) }
-            setActionTextColor(getColorCompat(R.color.white))
-        }.apply { show() }
-    }
-
 }
 

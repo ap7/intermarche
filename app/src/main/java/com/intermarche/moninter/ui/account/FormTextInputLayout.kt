@@ -17,8 +17,6 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextI
         context.obtainStyledAttributes(attrs, R.styleable.FormTextInputLayout, 0, 0).use {
             isRequired = getBoolean(R.styleable.FormTextInputLayout_isRequired, false)
         }
-        isFocusableInTouchMode = true
-
     }
 
     override fun onFinishInflate() {

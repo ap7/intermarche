@@ -7,7 +7,7 @@ import retrofit2.http.Query
 
 interface StoreApi {
 
-    @GET("api/v1/pdvs/latitudeNW/{latNW}/longitudeNW/{lonNW}/latitudeSE/{latSE}/longitudeSE/{lonSE}/nbMinimumResultat/{nbMinResults}")
+    @GET("pdvs/api/v1/pdvs/latitudeNW/{latNW}/longitudeNW/{lonNW}/latitudeSE/{latSE}/longitudeSE/{lonSE}/nbMinimumResultat/{nbMinResults}")
     fun search(@Path("latNW") latNW: Double,
                @Path("lonNW") lonNW: Double,
                @Path("latSE") latSE: Double,

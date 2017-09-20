@@ -11,6 +11,8 @@
         <item name="android:textAppearance">@style/AppTheme.TextAppearance</item>
         <item name="android:spinnerItemStyle">@style/AppTheme.SpinnerItem</item>
         <item name="android:textColorLink">?attr/colorAccent</item>
+        <item name="android:windowBackground">@color/white</item>
+        <item name="android:panelBackground">@color/white</item>
         <item name="android:homeAsUpIndicator">@drawable/ic_arrow_back</item>
     </style>
 

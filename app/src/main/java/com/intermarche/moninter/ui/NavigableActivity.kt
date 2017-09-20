@@ -45,7 +45,7 @@ abstract class NavigableActivity(private val layoutId: Int, private val navItemP
     }
 
     override fun onTabSelected(tab: Tab) {
-        bottomNavigationTab.postDelayed({ NavigableTabRouter.changeTab(this, tab.position) }, 300)
+        bottomNavigationTab.postDelayed({ NavigationBehaviour.changeTab(this, tab.position) }, 300)
         (tab.customView as TextView).apply {
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
             setTextColor(getColorCompat(R.color.accent))
@@ -80,8 +80,7 @@ abstract class NavigableActivity(private val layoutId: Int, private val navItemP
     }
 
     override fun onBackPressed() {
-        super.onBackPressed()
-        NavigableTabRouter.onBackPressed(this)
+        NavigationBehaviour.onBackPressed(this)
     }
 
     override fun onPause() {

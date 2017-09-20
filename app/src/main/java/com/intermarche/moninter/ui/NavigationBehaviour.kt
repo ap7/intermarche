@@ -7,7 +7,7 @@ import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.search.SearchActivity
 
-object NavigableTabRouter {
+object NavigationBehaviour {
 
     fun changeTab(source: Activity, destinationPosition: Int) {
 

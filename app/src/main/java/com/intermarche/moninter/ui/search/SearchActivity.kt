@@ -162,6 +162,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
                     adapter.setData(results)
                     if (results.isEmpty()) {
                         recyclerView.emptyView = emptyView.apply { setText(R.string.search_zero_results) }
+                    } else {
+                        recyclerView.scrollToPosition(0)
                     }
                 }
 

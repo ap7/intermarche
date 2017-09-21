@@ -2,35 +2,28 @@ package com.intermarche.moninter.utils
 
 import android.content.res.TypedArray
 import android.support.design.widget.TextInputLayout
+import android.text.Editable
 import android.view.View
-import com.intermarche.moninter.R
+import android.view.ViewGroup
 import kotlin.LazyThreadSafetyMode.NONE
 
 inline fun <reified T> View.findById(resId: Int): T = findViewById<View>(resId) as T
 inline fun <reified T : View?> View.bindView(viewId: Int): Lazy<T> = lazy(NONE) { findViewById<View>(viewId) as T }
 
-inline fun TextInputLayout.validateField(required: Boolean, f: (String) -> Either<Boolean, Int>): Boolean {
-    val isEmpty = editText?.text?.toString()?.isBlank() ?: false
-
-    if (!required && isEmpty) Either(true, 0)
-    val result = if (isEmpty) {
-        if (required) Either(false, R.string.signup_error_field_required) else Either(true, 0)
-    } else {
-        f(text!!.toString())
-    }
-
-    if (!result.value) {
-        error = context.getString(result.message)
-    }
-    return result.value
+fun View.hideKeyboard() {
+    context.inputMethodManager.hideSoftInputFromWindow(windowToken, 0)
 }
 
-fun TextInputLayout.validateField(required: Boolean): Boolean {
-    return validateField(required) { Either(true, 0) }
-}
-
-val TextInputLayout.text: String?
+var TextInputLayout.text: String?
     get() = editText?.text?.toString()
+    set(value) {
+        value?.let { editText?.text?.set(value) }
+    }
+
+fun Editable.set(text: CharSequence) {
+    clear()
+    insert(0, text)
+}
 
 
 inline fun TypedArray.use(f: TypedArray.() -> Unit) {
@@ -39,4 +32,8 @@ inline fun TypedArray.use(f: TypedArray.() -> Unit) {
     } finally {
         recycle()
     }
+}
+
+inline fun ViewGroup.forEachChild(f: (View) -> Unit) {
+    (0 until childCount).forEach { f(getChildAt(it)) }
 }

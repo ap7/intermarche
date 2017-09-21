@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account
 
+import android.content.Context
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.view.LayoutInflater
@@ -7,24 +8,35 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Button
-import android.widget.ScrollView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.home.HomeActivity
+import com.intermarche.moninter.injector
+import com.intermarche.moninter.ui.account.Field.CompanyNameField
+import com.intermarche.moninter.ui.account.Field.FirstNameField
+import com.intermarche.moninter.ui.account.Field.LastNameField
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.validateField
+import com.intermarche.moninter.utils.set
+import com.intermarche.moninter.utils.text
+import javax.inject.Inject
 
 class SignUpIdentityFormProFragment : Fragment() {
 
-    private val scrollView by bindView<ScrollView>(R.id.signup_identity_form_pro_scrollview)
-    private val genderInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_pro_textinput_gender)
     private val genderSpinner by bindView<AutoCompleteSpinner>(R.id.signup_identity_form_pro_gender_autocomplete)
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_pro_textinput_lastname)
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_pro_textinput_firstname)
     private val companyNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_pro_textinput_company_name)
     private val nextButton by bindView<Button>(R.id.signup_identity_form_pro_next_button)
 
+    private val formValidator = FormValidator()
+
+    @Inject lateinit var viewModel: SignUpViewModel
+
     companion object {
         fun newInstance() = SignUpIdentityFormProFragment()
+    }
+
+    override fun onAttach(context: Context?) {
+        super.onAttach(context)
+        activity.injector.signUpComponent().inject(this)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -33,26 +45,37 @@ class SignUpIdentityFormProFragment : Fragment() {
 
     override fun onViewCreated(view: View?, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val genderAdapter = ArrayAdapter.createFromResource(activity, R.array.signup_gender, android.R.layout.simple_spinner_item)
-        genderAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        formValidator.setFormRootView(view as ViewGroup)
+
+        val genderAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.genders)
         genderSpinner.setAdapter(genderAdapter)
+        genderSpinner.setOnItemClickListener { _, _, position, _ -> viewModel.form.gender = genderAdapter.getItem(position) }
+        viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
 
         nextButton.setOnClickListener { attemptSubmit() }
+
+        lastNameInput.apply {
+            text = viewModel.form.lastName
+            validator = LastNameField::validate
+            textChangeListener = viewModel.form::lastName::set
+        }
+
+        firstNameInput.apply {
+            text = viewModel.form.firstName
+            validator = FirstNameField::validate
+            textChangeListener = viewModel.form::firstName::set
+        }
+
+        companyNameInput.apply {
+            text = viewModel.form.companyName
+            validator = CompanyNameField::validate
+            textChangeListener = viewModel.form::companyName::set
+        }
     }
 
     private fun attemptSubmit() {
-        var focusView: View? = null
-        companyNameInput.error = null
-        lastNameInput.error = null
-        firstNameInput.error = null
-        genderInput.error = null
-        if (!firstNameInput.validateField(firstNameInput.isRequired)) focusView = firstNameInput.editText
-        if (!lastNameInput.validateField(lastNameInput.isRequired)) focusView = lastNameInput.editText
-        if (!genderInput.validateField(genderInput.isRequired)) focusView = genderInput.editText
-        if (!companyNameInput.validateField(companyNameInput.isRequired)) focusView = firstNameInput.editText
-        focusView?.let {
-            scrollView.post { scrollView.smoothScrollTo(it.x.toInt(), it.y.toInt()) }
-            it.requestFocus()
-        } ?: HomeActivity.start(activity)
+        if (formValidator.validateForm()) {
+            SignUpProActivity.start(activity)
+        }
     }
 }

@@ -28,6 +28,7 @@ ext.set("forceVersions", {
         force "org.codehaus.plexus:plexus-utils:$plexus_utils_version"
         force "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
         force "com.google.auto:auto-common:0.6"
+        force "com.squareup:javapoet:1.8.0"
     }
 })
 

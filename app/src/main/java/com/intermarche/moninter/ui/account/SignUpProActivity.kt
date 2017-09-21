@@ -1,0 +1,210 @@
+package com.intermarche.moninter.ui.account
+
+import android.content.Context
+import android.os.Bundle
+import android.util.Log
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.ScrollView
+import com.intermarche.moninter.BaseActivity
+import com.intermarche.moninter.R
+import com.intermarche.moninter.injector
+import com.intermarche.moninter.rx.ItmSchedulers
+import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ui.account.Field.AddressField
+import com.intermarche.moninter.ui.account.Field.BuildingField
+import com.intermarche.moninter.ui.account.Field.CompanyNameField
+import com.intermarche.moninter.ui.account.Field.EmailField
+import com.intermarche.moninter.ui.account.Field.FirstNameField
+import com.intermarche.moninter.ui.account.Field.LastNameField
+import com.intermarche.moninter.ui.account.Field.LocalityField
+import com.intermarche.moninter.ui.account.Field.PhoneField
+import com.intermarche.moninter.ui.account.Field.PostCodeField
+import com.intermarche.moninter.ui.account.Field.SirenField
+import com.intermarche.moninter.ui.account.Field.SublocalityField
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.set
+import com.intermarche.moninter.utils.startActivity
+import com.intermarche.moninter.utils.text
+import io.reactivex.disposables.CompositeDisposable
+import javax.inject.Inject
+
+class SignUpProActivity : BaseActivity(R.layout.signup_pro_activity) {
+
+    companion object {
+        fun start(source: Context) {
+            source.startActivity<SignUpProActivity>()
+        }
+    }
+
+    private val scrollView by bindView<ScrollView>(R.id.signup_pro_scrollview)
+    private val genderSpinner by bindView<AutoCompleteSpinner>(R.id.signup_pro_gender_autocomplete)
+    private val lastNameInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_lastname)
+    private val firstNameInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_firstname)
+    private val emailInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_email)
+    private val companyNameInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_company_name)
+    private val sirenInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_siren)
+    private val addressInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_address)
+    private val buildingInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_building)
+    private val sublocalityInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_sublocality)
+    private val localityInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_locality)
+    private val postCodeInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_postcode)
+    private val countrySpinner by bindView<AutoCompleteSpinner>(R.id.signup_pro_country_autocomplete)
+    private val phoneInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_phone)
+
+    private val optinSms by bindView<AutoCompleteSpinner>(R.id.signup_pro_optin_sms_autocomplete)
+    private val optinEmail by bindView<AutoCompleteSpinner>(R.id.signup_pro_optin_email_autocomplete)
+    private val optinMail by bindView<AutoCompleteSpinner>(R.id.signup_pro_optin_mail_autocomplete)
+    private val optinShareDetails by bindView<AutoCompleteSpinner>(R.id.signup_pro_optin_share_details_autocomplete)
+
+    private val button by bindView<Button>(R.id.signup_pro_next_button)
+
+    private val disposable = CompositeDisposable()
+    private val formValidator = FormValidator()
+
+    @Inject lateinit var viewModel: SignUpViewModel
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        injector.signUpComponent().inject(this)
+
+        setSupportActionBar(findViewById(R.id.signup_pro_toolbar))
+        supportActionBar?.setDisplayShowTitleEnabled(false)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+        formValidator.setFormRootView(scrollView)
+
+        val genderAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.genders)
+        genderSpinner.setAdapter(genderAdapter)
+        genderSpinner.setOnItemClickListener { _, _, position, _ -> viewModel.form.gender = genderAdapter.getItem(position) }
+        viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
+
+        val optinSmsAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.optinValues)
+        optinSms.setAdapter(optinSmsAdapter)
+        optinSms.setOnItemClickListener { _, _, position, _ ->
+            val optinSms = optinSmsAdapter.getItem(position)
+            viewModel.form.optinSms = optinSms
+            viewModel.form.country?.let { country -> phoneInput.validator = PhoneField(country, optinSms.value)::validate }
+            formValidator.validateFields(false, phoneInput)
+        }
+        viewModel.form.optinSms?.let { optinSms.text.set(it.toString()) }
+
+        val optinEmailAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.optinValues)
+        optinEmail.setAdapter(optinEmailAdapter)
+        optinEmail.setOnItemClickListener { _, _, position, _ -> viewModel.form.optinEmail = optinEmailAdapter.getItem(position) }
+        viewModel.form.optinEmail?.let { optinEmail.text.set(it.toString()) }
+
+        val optinMailAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.optinValues)
+        optinMail.setAdapter(optinMailAdapter)
+        optinMail.setOnItemClickListener { _, _, position, _ -> viewModel.form.optinMail = optinMailAdapter.getItem(position) }
+        viewModel.form.optinMail?.let { optinMail.text.set(it.toString()) }
+
+        val optinShareDetailsAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.optinValues)
+        optinShareDetails.setAdapter(optinShareDetailsAdapter)
+        optinShareDetails.setOnItemClickListener { _, _, position, _ -> viewModel.form.optinShareDetails = optinShareDetailsAdapter.getItem(position) }
+        viewModel.form.optinShareDetails?.let { optinShareDetails.text.set(it.toString()) }
+
+
+        val countriesAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.countries)
+        countrySpinner.setAdapter(countriesAdapter)
+        countrySpinner.setOnItemClickListener { _, _, position, _ ->
+            val country = countriesAdapter.getItem(position)
+            viewModel.form.country = country
+            postCodeInput.validator = PostCodeField(country)::validate
+            phoneInput.validator = PhoneField(country, viewModel.form.optinSms?.value ?: false)::validate
+            formValidator.validateFields(false, postCodeInput, phoneInput)
+        }
+        viewModel.form.country?.let { countrySpinner.text.set(it.toString()) }
+
+
+        lastNameInput.apply {
+            text = viewModel.form.lastName
+            validator = LastNameField::validate
+            textChangeListener = viewModel.form::lastName::set
+        }
+
+        firstNameInput.apply {
+            text = viewModel.form.firstName
+            validator = FirstNameField::validate
+            textChangeListener = viewModel.form::firstName::set
+        }
+
+        companyNameInput.apply {
+            text = viewModel.form.companyName
+            validator = CompanyNameField::validate
+            textChangeListener = viewModel.form::companyName::set
+        }
+
+        emailInput.apply {
+            text = viewModel.form.email
+            validator = EmailField::validate
+            textChangeListener = viewModel.form::email::set
+        }
+
+        phoneInput.apply {
+            text = viewModel.form.phone
+            textChangeListener = viewModel.form::phone::set
+
+        }
+
+        sirenInput.apply {
+            text = viewModel.form.siren
+            validator = SirenField::validate
+            textChangeListener = viewModel.form::siren::set
+        }
+        addressInput.apply {
+            text = viewModel.form.address
+            textChangeListener = viewModel.form::address::set
+            validator = AddressField::validate
+        }
+        buildingInput.apply {
+            text = viewModel.form.building
+            textChangeListener = viewModel.form::building::set
+            validator = BuildingField::validate
+        }
+        sublocalityInput.apply {
+            text = viewModel.form.sublocality
+            textChangeListener = viewModel.form::sublocality::set
+            validator = SublocalityField::validate
+        }
+
+        postCodeInput.apply {
+            text = viewModel.form.postCode
+            textChangeListener = viewModel.form::postCode::set
+        }
+
+        localityInput.apply {
+            text = viewModel.form.locality
+            textChangeListener = viewModel.form::locality::set
+            validator = LocalityField::validate
+        }
+
+        formValidator.getNextEmptyField()?.requestFocus()
+
+    }
+
+    override fun onResume() {
+        super.onResume()
+        button.setOnClickListener {
+            if (formValidator.validateForm()) {
+                disposable += viewModel.createAccount()
+                        .subscribeOn(ItmSchedulers.io())
+                        .observeOn(ItmSchedulers.mainThread())
+                        .subscribe(
+                                {
+                                    //GO to next screen
+                                    injector.releaseSignUpComponent()
+                                },
+                                { t ->
+                                    Log.e("SignUpProActivity", t.message, t)
+                                }
+                        )
+            }
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        disposable.clear()
+    }
+}

@@ -2,5 +2,6 @@
 <resources>
     <declare-styleable name="FormTextInputLayout">
         <attr name="isRequired" format="boolean"/>
+        <attr name="star_suffix" format="boolean"/>
     </declare-styleable>
 </resources>

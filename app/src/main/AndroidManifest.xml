@@ -31,6 +31,9 @@
         <activity android:name=".ui.account.SignUpIdentityActivity"
                   android:launchMode="singleTop"
                   android:parentActivityName=".ui.account.SignUpEmailActivity"/>
+        <activity android:name=".ui.account.SignUpProActivity"
+                  android:launchMode="singleTop"
+                  android:parentActivityName=".ui.account.SignUpIdentityActivity"/>
 
         <activity android:name=".ui.home.HomeActivity"/>
         <activity android:name=".ui.search.SearchActivity"

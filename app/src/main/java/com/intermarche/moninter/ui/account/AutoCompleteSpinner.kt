@@ -7,6 +7,8 @@ import android.text.InputType
 import android.util.AttributeSet
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
+import android.widget.AutoCompleteTextView
+import com.intermarche.moninter.utils.hideKeyboard
 
 
 class AutoCompleteSpinner(context: Context, attrs: AttributeSet? = null) : AppCompatAutoCompleteTextView(context, attrs) {
@@ -16,6 +18,14 @@ class AutoCompleteSpinner(context: Context, attrs: AttributeSet? = null) : AppCo
 
     init {
         inputType = InputType.TYPE_NULL
+        validator = object : AutoCompleteTextView.Validator {
+            override fun fixText(invalidText: CharSequence?): CharSequence = ""
+
+            override fun isValid(text: CharSequence?): Boolean {
+                return (0 until adapter.count).find { adapter.getItem(it).toString() == text.toString() } != null
+            }
+
+        }
     }
 
     override fun onFinishInflate() {
@@ -30,10 +40,20 @@ class AutoCompleteSpinner(context: Context, attrs: AttributeSet? = null) : AppCo
         }
 
         super.setOnFocusChangeListener { view, hasFocus ->
-            post { if (hasFocus) showDropDown() else dismissDropDown() }
+            post {
+                if (hasFocus) {
+                    if (text.isNotEmpty()) filter.filter(null)
+                    hideKeyboard()
+                    showDropDown()
+                } else {
+                    dismissDropDown()
+                }
+            }
             focusChangeListener?.onFocusChange(view, hasFocus)
         }
     }
+
+    override fun enoughToFilter() = true
 
     override fun onCreateInputConnection(outAttrs: EditorInfo): InputConnection? {
         val ic = super.onCreateInputConnection(outAttrs)
@@ -48,7 +68,9 @@ class AutoCompleteSpinner(context: Context, attrs: AttributeSet? = null) : AppCo
         return ic
     }
 
+
     override fun setOnFocusChangeListener(l: OnFocusChangeListener?) {
         focusChangeListener = l
     }
+
 }

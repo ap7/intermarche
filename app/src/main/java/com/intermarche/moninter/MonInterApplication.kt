@@ -1,6 +1,5 @@
 package com.intermarche.moninter
 
-import android.app.Activity
 import com.crashlytics.android.Crashlytics
 import com.crashlytics.android.core.CrashlyticsCore
 import com.intermarche.moninter.rx.ItmSchedulers
@@ -19,6 +18,3 @@ class MonInterApplication : BaseApplication() {
 
     }
 }
-
-val Activity.injector
-    get() = (application as MonInterApplication).injector

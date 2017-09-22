@@ -15,7 +15,6 @@ import android.widget.TextView
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.Store
-import com.intermarche.moninter.injector
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.account.Field.EmailField
@@ -25,7 +24,9 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.tint
 import io.reactivex.disposables.CompositeDisposable
@@ -37,11 +38,8 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
 
     companion object {
         private val EXTRA_STORE = "EXTRA_STORE"
-        fun start(source: Context, store: Store) {
-            val intent = source.intentFor<SignUpEmailActivity>()
-            intent.putExtra(EXTRA_STORE, Parcels.wrap(store))
-            source.startActivity(intent)
-        }
+        fun createIntent(source: Context, store: Store) = source.intentFor<SignUpEmailActivity>()
+                .apply { putExtra(EXTRA_STORE, Parcels.wrap(store)) }
     }
 
     private val toolbar by bindView<Toolbar>(R.id.signup_email_toolbar)
@@ -90,7 +88,7 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
         findViewById<View>(R.id.signup_email_next_button).setOnClickListener { attemptSubmit() }
         findViewById<View>(R.id.signup_email_later_button).setOnClickListener {
             injector.releaseSignUpComponent()
-            HomeActivity.start(this)
+            goTo(HomeActivity.createIntent(this))
             finish()
         }
         storeChange.apply {
@@ -133,7 +131,7 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
                     .subscribe(
                             {
                                 viewModel.shouldResetSignUpFlow = false
-                                SignUpIdentityActivity.start(this@SignUpEmailActivity)
+                                goTo(SignUpIdentityActivity.createIntent(this@SignUpEmailActivity))
                             },
                             { t ->
                                 when (t) {

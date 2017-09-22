@@ -17,7 +17,7 @@ import java.util.Calendar
 import java.util.Locale
 
 class StoreTest {
-    private val dateFormatter = SimpleDateFormat("EEEE HH:mm dd/MM/yyyy", Locale.FRENCH)
+    private val dateFormatter = SimpleDateFormat("EEEE HH:mm dd/MM/yyyy", Locale.ENGLISH)
 
     @Test
     fun should_map_storejson_to_store() {
@@ -42,15 +42,15 @@ class StoreTest {
                                                               mobile = null),
                                   distance = 22834,
                                   eCommerceServices = listOf("D", "D24"),
-                                  openingDays = listOf(OpeningDay("lundi", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("mardi", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("mercredi", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))))
+                                  openingDays = listOf(OpeningDay("monday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
+                                                       OpeningDay("tuesday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
+                                                       OpeningDay("wednesday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))))
 
 
         )
 
-        val closingTime = Calendar.getInstance().apply { time = dateFormatter.parse("Mardi 20:00 22/08/2017") }
-        val now = Calendar.getInstance().apply { time = dateFormatter.parse("Mardi 13:27 22/08/2017") }
+        val closingTime = Calendar.getInstance().apply { time = dateFormatter.parse("tuesday 20:00 22/08/2017") }
+        val now = Calendar.getInstance().apply { time = dateFormatter.parse("tuesday 13:27 22/08/2017") }
         val store = storeJson.toStore(now.timeInMillis)
 
         Truth.assertThat(store).isEqualTo(
@@ -72,9 +72,9 @@ class StoreTest {
                                         mobile = null),
                       distance = 22834,
                       eCommerceServices = listOf(ECommerceService(AccessMode.DRIVE), ECommerceService(AccessMode.DRIVE24)),
-                      openingDays = linkedMapOf(Pair("lundi", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                Pair("mardi", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                Pair("mercredi", mutableListOf(Store.TimeSlot("09:00", "20:00")))),
+                      openingDays = linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
+                                                Pair("tuesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
+                                                Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00")))),
                       openTill = closingTime.timeInMillis
                 ))
 
@@ -103,26 +103,26 @@ class StoreTest {
                                                               mobile = null),
                                   distance = 22834,
                                   eCommerceServices = listOf("D", "D24"),
-                                  openingDays = listOf(OpeningDay("lundi", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"), StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("mardi", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"), StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("mercredi", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("jeudi", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"), StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("vendredi", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"), StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("samedi", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"), StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("dimanche", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))))
+                                  openingDays = listOf(OpeningDay("monday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"), StoreJson.TimeSlot("14:00", "19:45"))),
+                                                       OpeningDay("tuesday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"), StoreJson.TimeSlot("14:00", "19:45"))),
+                                                       OpeningDay("wednesday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
+                                                       OpeningDay("thursday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"), StoreJson.TimeSlot("14:00", "19:45"))),
+                                                       OpeningDay("friday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"), StoreJson.TimeSlot("14:00", "19:45"))),
+                                                       OpeningDay("saturday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"), StoreJson.TimeSlot("14:00", "19:45"))),
+                                                       OpeningDay("sunday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))))
 
 
         )
 
         val store = storeJson.toStore()
 
-        Truth.assertThat(store.openingDays).isEqualTo(linkedMapOf(Pair("lundi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("mardi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("mercredi", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                                  Pair("jeudi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("vendredi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("samedi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("dimanche", mutableListOf(Store.TimeSlot("08:00", "12:45")))))
+        Truth.assertThat(store.openingDays).isEqualTo(linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                                  Pair("tuesday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                                  Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
+                                                                  Pair("thursday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                                  Pair("friday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                                  Pair("saturday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                                  Pair("sunday", mutableListOf(Store.TimeSlot("08:00", "12:45")))))
     }
 
     @Test
@@ -148,31 +148,31 @@ class StoreTest {
                                                               mobile = null),
                                   distance = 22834,
                                   eCommerceServices = listOf("D", "D24"),
-                                  openingDays = listOf(OpeningDay("lundi", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))),
-                                                       OpeningDay("lundi", mutableListOf(StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("mardi", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))),
-                                                       OpeningDay("mardi", mutableListOf(StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("mercredi", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("jeudi", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))),
-                                                       OpeningDay("jeudi", mutableListOf(StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("vendredi", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))),
-                                                       OpeningDay("vendredi", mutableListOf(StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("samedi", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))),
-                                                       OpeningDay("samedi", mutableListOf(StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("dimanche", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))))
+                                  openingDays = listOf(OpeningDay("monday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))),
+                                                       OpeningDay("monday", mutableListOf(StoreJson.TimeSlot("14:00", "19:45"))),
+                                                       OpeningDay("tuesday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))),
+                                                       OpeningDay("tuesday", mutableListOf(StoreJson.TimeSlot("14:00", "19:45"))),
+                                                       OpeningDay("wednesday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
+                                                       OpeningDay("thursday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))),
+                                                       OpeningDay("thursday", mutableListOf(StoreJson.TimeSlot("14:00", "19:45"))),
+                                                       OpeningDay("friday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))),
+                                                       OpeningDay("friday", mutableListOf(StoreJson.TimeSlot("14:00", "19:45"))),
+                                                       OpeningDay("saturday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))),
+                                                       OpeningDay("saturday", mutableListOf(StoreJson.TimeSlot("14:00", "19:45"))),
+                                                       OpeningDay("sunday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))))
 
 
         )
 
         val store = storeJson.toStore()
 
-        Truth.assertThat(store.openingDays).isEqualTo(linkedMapOf(Pair("lundi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("mardi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("mercredi", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                                  Pair("jeudi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("vendredi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("samedi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("dimanche", mutableListOf(Store.TimeSlot("08:00", "12:45")))))
+        Truth.assertThat(store.openingDays).isEqualTo(linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                                  Pair("tuesday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                                  Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
+                                                                  Pair("thursday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                                  Pair("friday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                                  Pair("saturday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                                  Pair("sunday", mutableListOf(Store.TimeSlot("08:00", "12:45")))))
     }
 
     @Test
@@ -198,14 +198,14 @@ class StoreTest {
                                                               mobile = null),
                                   distance = 22834,
                                   eCommerceServices = listOf("D", "D24"),
-                                  openingDays = listOf(OpeningDay("lundi", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("mardi", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("mercredi", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))))
+                                  openingDays = listOf(OpeningDay("monday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
+                                                       OpeningDay("tuesday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
+                                                       OpeningDay("wednesday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))))
 
 
         )
 
-        val now = Calendar.getInstance().apply { time = dateFormatter.parse("Jeudi 13:27 24/08/2017") }
+        val now = Calendar.getInstance().apply { time = dateFormatter.parse("thursday 13:27 24/08/2017") }
         val store = storeJson.toStore(now.timeInMillis)
 
         Truth.assertThat(store.openTill).isNull()
@@ -234,15 +234,15 @@ class StoreTest {
                                                               mobile = null),
                                   distance = 22834,
                                   eCommerceServices = listOf("D", "D24"),
-                                  openingDays = listOf(OpeningDay("lundi", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("mardi", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("mercredi", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("jeudi", mutableListOf()))
+                                  openingDays = listOf(OpeningDay("monday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
+                                                       OpeningDay("tuesday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
+                                                       OpeningDay("wednesday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
+                                                       OpeningDay("thursday", mutableListOf()))
 
 
         )
 
-        val now = Calendar.getInstance().apply { time = dateFormatter.parse("Jeudi 13:27 24/08/2017") }
+        val now = Calendar.getInstance().apply { time = dateFormatter.parse("Thursday 13:27 24/08/2017") }
         val store = storeJson.toStore(now.timeInMillis)
 
         Truth.assertThat(store.openTill).isNull()
@@ -270,17 +270,17 @@ class StoreTest {
                                             mobile = null),
                           distance = 22834,
                           eCommerceServices = listOf(ECommerceService(AccessMode.DRIVE), ECommerceService(AccessMode.DRIVE24)),
-                          openingDays = linkedMapOf(Pair("lundi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                    Pair("mardi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                    Pair("mercredi", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("jeudi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                    Pair("vendredi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                    Pair("samedi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                    Pair("dimanche", mutableListOf(Store.TimeSlot("08:00", "12:45")))),
+                          openingDays = linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                    Pair("tuesday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                    Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
+                                                    Pair("thursday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                    Pair("friday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                    Pair("saturday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                    Pair("sunday", mutableListOf(Store.TimeSlot("08:00", "12:45")))),
                           openTill = null
 
         )
-        val msg = store.getTimeSlotsMsg(store.openingDays!!["mercredi"]!!)
+        val msg = store.getTimeSlotsMsg(store.openingDays!!["wednesday"]!!)
         val expectedMsg = "09:00 - 20:00"
 
         Truth.assertThat(msg).isEqualTo(expectedMsg)
@@ -307,17 +307,17 @@ class StoreTest {
                                             mobile = null),
                           distance = 22834,
                           eCommerceServices = listOf(ECommerceService(AccessMode.DRIVE), ECommerceService(AccessMode.DRIVE24)),
-                          openingDays = linkedMapOf(Pair("lundi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                    Pair("mardi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                    Pair("mercredi", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("jeudi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                    Pair("vendredi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                    Pair("samedi", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                    Pair("dimanche", mutableListOf(Store.TimeSlot("08:00", "12:45")))),
+                          openingDays = linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                    Pair("tuesday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                    Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
+                                                    Pair("thursday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                    Pair("friday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                    Pair("saturday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
+                                                    Pair("sunday", mutableListOf(Store.TimeSlot("08:00", "12:45")))),
                           openTill = null
 
         )
-        val msg = store.getTimeSlotsMsg(store.openingDays!!["lundi"]!!)
+        val msg = store.getTimeSlotsMsg(store.openingDays!!["monday"]!!)
         val expectedMsg = "08:00 - 12:45 / 14:00 - 19:45"
 
         Truth.assertThat(msg).isEqualTo(expectedMsg)
@@ -326,8 +326,8 @@ class StoreTest {
     @Test
     fun should_show_closed_msg() {
 
-        val closingTime = Calendar.getInstance().apply { time = dateFormatter.parse("Mardi 20:00 22/08/2017") }
-        val now = Calendar.getInstance().apply { time = dateFormatter.parse("Mardi 20:27 22/08/2017") }
+        val closingTime = Calendar.getInstance().apply { time = dateFormatter.parse("Tuesday 20:00 22/08/2017") }
+        val now = Calendar.getInstance().apply { time = dateFormatter.parse("Tuesday 20:27 22/08/2017") }
         val store = Store(id = "50302",
                           tradeNameLabel = "Intermarche",
                           modelLabel = "Contact",
@@ -346,9 +346,9 @@ class StoreTest {
                                             mobile = null),
                           distance = 22834,
                           eCommerceServices = listOf(ECommerceService(AccessMode.DRIVE), ECommerceService(AccessMode.DRIVE24)),
-                          openingDays = linkedMapOf(Pair("lundi", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("mardi", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("mercredi", mutableListOf(Store.TimeSlot("09:00", "20:00")))),
+                          openingDays = linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
+                                                    Pair("tuesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
+                                                    Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00")))),
                           openTill = closingTime.timeInMillis
 
         )
@@ -363,8 +363,8 @@ class StoreTest {
     @Test
     fun should_show_open_till_msg() {
 
-        val closingTime = Calendar.getInstance().apply { time = dateFormatter.parse("Mardi 20:00 22/08/2017") }
-        val now = Calendar.getInstance().apply { time = dateFormatter.parse("Mardi 19:59 22/08/2017") }
+        val closingTime = Calendar.getInstance().apply { time = dateFormatter.parse("tuesday 20:00 22/08/2017") }
+        val now = Calendar.getInstance().apply { time = dateFormatter.parse("tuesday 19:59 22/08/2017") }
         val store = Store(id = "50302",
                           tradeNameLabel = "Intermarche",
                           modelLabel = "Contact",
@@ -383,9 +383,9 @@ class StoreTest {
                                             mobile = null),
                           distance = 22834,
                           eCommerceServices = listOf(ECommerceService(AccessMode.DRIVE), ECommerceService(AccessMode.DRIVE24)),
-                          openingDays = linkedMapOf(Pair("lundi", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("mardi", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("mercredi", mutableListOf(Store.TimeSlot("09:00", "20:00")))),
+                          openingDays = linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
+                                                    Pair("tuesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
+                                                    Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00")))),
                           openTill = closingTime.timeInMillis
 
         )
@@ -401,7 +401,7 @@ class StoreTest {
     @Test
     fun should_show_closed_msg_when_no_closing_time_found() {
 
-        val now = Calendar.getInstance().apply { time = dateFormatter.parse("Jeudi 13:27 24/08/2017") }
+        val now = Calendar.getInstance().apply { time = dateFormatter.parse("thursday 13:27 24/08/2017") }
         val store = Store(id = "50302",
                           tradeNameLabel = "Intermarche",
                           modelLabel = "Contact",
@@ -420,9 +420,9 @@ class StoreTest {
                                             mobile = null),
                           distance = 22834,
                           eCommerceServices = listOf(ECommerceService(AccessMode.DRIVE), ECommerceService(AccessMode.DRIVE24)),
-                          openingDays = linkedMapOf(Pair("lundi", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("mardi", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("mercredi", mutableListOf(Store.TimeSlot("09:00", "20:00")))),
+                          openingDays = linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
+                                                    Pair("tuesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
+                                                    Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00")))),
                           openTill = null
 
         )

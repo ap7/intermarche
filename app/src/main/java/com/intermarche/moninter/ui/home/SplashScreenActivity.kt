@@ -3,23 +3,24 @@ package com.intermarche.moninter.ui.home
 import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
-import com.google.gson.Gson
-import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.ui.account.SignUpEmailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
 import org.parceler.Parcels
-import kotlin.LazyThreadSafetyMode.NONE
+import javax.inject.Inject
 
 class SplashScreenActivity : AppCompatActivity() {
 
-    private val userPreferences by lazy(NONE) { UserPreferences(AndroidSharedPreferencesStorage(this), Gson()) }
+    @Inject lateinit var userPreferences: UserPreferences
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
         if (userPreferences.containsStore()) {
-            SignUpEmailActivity.start(this, userPreferences.getStore()!!)
+            goTo(SignUpEmailActivity.createIntent(this, userPreferences.getStore()!!))
             finish()
         } else {
             StoreLocatorActivity.startForResult(this, 1)
@@ -28,8 +29,10 @@ class SplashScreenActivity : AppCompatActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (resultCode == RESULT_OK) {val store = Parcels.unwrap<Store>(data?.getParcelableExtra(StoreLocatorActivity.EXTRA_STORE))
-        SignUpEmailActivity.start(this, store)}
+        if (resultCode == RESULT_OK) {
+            val store = Parcels.unwrap<Store>(data?.getParcelableExtra(StoreLocatorActivity.EXTRA_STORE))
+            goTo(SignUpEmailActivity.createIntent(this, store))
+        }
         finish()
     }
 }

@@ -33,7 +33,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
     companion object {
         private const val EXTRA_STORE = "EXTRA_STORE"
 
-        private fun createIntent(source: Context, store: Store): Intent {
+        fun createIntent(source: Context, store: Store): Intent {
             return source.intentFor<StoreDetailActivity>().apply {
                 Parcels.wrap(store)
                 putExtra(StoreDetailActivity.EXTRA_STORE, Parcels.wrap(store))
@@ -42,10 +42,6 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
 
         fun startForResult(source: Activity, store: Store, requestCode: Int) {
             source.startActivityForResult(createIntent(source, store), requestCode)
-        }
-
-        fun start(source: Context, store: Store) {
-            source.startActivity(createIntent(source, store))
         }
     }
 

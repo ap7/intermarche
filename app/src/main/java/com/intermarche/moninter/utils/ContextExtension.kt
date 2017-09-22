@@ -11,7 +11,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
+import com.intermarche.moninter.MonInterApplication
 import com.intermarche.moninter.network.NetworkInfo
+import com.intermarche.moninter.ui.RouterActivity
 
 inline fun <reified T> Context.intentFor() = Intent(this, T::class.java)
 inline fun <reified T : Activity> Context.startActivity() = startActivity(intentFor<T>())
@@ -43,3 +45,9 @@ fun Activity.hideKeyboard(view: View?) {
     inputMethodManager.hideSoftInputFromWindow(focusedView.windowToken, 0)
 }
 
+fun Activity.goTo(intent: Intent) {
+    RouterActivity.goTo(this, intent)
+}
+
+val Activity.injector
+    get() = (application as MonInterApplication).injector

@@ -16,6 +16,21 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
+        <activity android:name=".ui.account.AccountActivity"/>
+        <activity android:name=".ui.account.loyalty.LoyaltyActivity"/>
+        <activity android:name=".ui.account.loyalty.LoyaltyAssociationActivity"/>
+        <activity android:name=".ui.account.loyalty.LoyaltyStoreActivity"/>
+        <activity android:name=".ui.account.SignInActivity"/>
+        <activity android:name=".ui.account.SignUpEmailActivity"
+                  android:launchMode="singleTop"/>
+        <activity android:name=".ui.account.SignUpIdentityActivity"
+                  android:launchMode="singleTop"
+                  android:parentActivityName=".ui.account.SignUpEmailActivity"/>
+        <activity android:name=".ui.account.SignUpProActivity"
+                  android:launchMode="singleTop"
+                  android:parentActivityName=".ui.account.SignUpIdentityActivity"/>
+        <activity android:name=".ui.favourite.FavouriteActivity"/>
+        <activity android:name=".ui.home.HomeActivity"/>
         <activity android:name=".ui.home.SplashScreenActivity"
                   android:screenOrientation="userPortrait"
                   android:theme="@style/AppTheme.Splash">
@@ -24,29 +39,11 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-
-        <activity android:name=".ui.account.SignUpEmailActivity"
-                  android:launchMode="singleTop"/>
-
-        <activity android:name=".ui.account.SignUpIdentityActivity"
-                  android:launchMode="singleTop"
-                  android:parentActivityName=".ui.account.SignUpEmailActivity"/>
-        <activity android:name=".ui.account.SignUpProActivity"
-                  android:launchMode="singleTop"
-                  android:parentActivityName=".ui.account.SignUpIdentityActivity"/>
-
-        <activity android:name=".ui.home.HomeActivity"/>
+        <activity android:name=".ui.RouterActivity"/>
         <activity android:name=".ui.search.SearchActivity"
-            android:windowSoftInputMode="adjustPan"/>
+                  android:windowSoftInputMode="adjustPan"/>
         <activity android:name=".ui.store.StoreDetailActivity"/>
         <activity android:name=".ui.store.StoreLocatorActivity"/>
-        <activity android:name=".ui.account.loyalty.LoyaltyActivity"/>
-        <activity android:name=".ui.favourite.FavouriteActivity"/>
-        <activity android:name=".ui.account.AccountActivity"/>
-        <activity android:name=".ui.account.SignInActivity"/>
-        <activity android:name=".ui.RouterActivity"/>
-        <activity android:name=".ui.account.loyalty.LoyaltyAssociation"/>
-        <activity android:name=".ui.account.loyalty.LoyaltyStore"/>
 
         <meta-data
             android:name="io.fabric.ApiKey"

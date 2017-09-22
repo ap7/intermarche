@@ -48,6 +48,7 @@ import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.tint
 import io.reactivex.Observable
@@ -297,7 +298,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
         compositeDisposable += storeMapManager.observeStoreClicked().subscribe {
             shouldCenterMap = false
-            StoreDetailActivity.start(this@StoreLocatorActivity, it.store)
+            goTo(StoreDetailActivity.createIntent(this@StoreLocatorActivity, it.store))
         }
     }
 

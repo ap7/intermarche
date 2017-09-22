@@ -8,8 +8,8 @@ import android.support.design.widget.TabLayout.Tab
 import android.support.v4.view.ViewPager
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.injector
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
@@ -17,10 +17,7 @@ import javax.inject.Inject
 class SignUpIdentityActivity : BaseActivity(R.layout.signup_identity_activity), OnTabSelectedListener {
 
     companion object {
-        fun start(source: Context) {
-            val intent = source.intentFor<SignUpIdentityActivity>()
-            source.startActivity(intent)
-        }
+        fun createIntent(source: Context) = source.intentFor<SignUpIdentityActivity>()
     }
 
     private val viewpager by bindView<ViewPager>(R.id.signup_identity_viewpager)

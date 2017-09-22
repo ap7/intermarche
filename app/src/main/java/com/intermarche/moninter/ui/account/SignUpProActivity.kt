@@ -8,7 +8,6 @@ import android.widget.Button
 import android.widget.ScrollView
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.injector
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.account.Field.AddressField
@@ -23,8 +22,9 @@ import com.intermarche.moninter.ui.account.Field.PostCodeField
 import com.intermarche.moninter.ui.account.Field.SirenField
 import com.intermarche.moninter.ui.account.Field.SublocalityField
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.set
-import com.intermarche.moninter.utils.startActivity
 import com.intermarche.moninter.utils.text
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
@@ -32,9 +32,7 @@ import javax.inject.Inject
 class SignUpProActivity : BaseActivity(R.layout.signup_pro_activity) {
 
     companion object {
-        fun start(source: Context) {
-            source.startActivity<SignUpProActivity>()
-        }
+        fun createIntent(source: Context) = source.intentFor<SignUpProActivity>()
     }
 
     private val scrollView by bindView<ScrollView>(R.id.signup_pro_scrollview)

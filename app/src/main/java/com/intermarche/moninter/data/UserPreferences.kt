@@ -1,8 +1,8 @@
 package com.intermarche.moninter.data
 
 import com.google.gson.Gson
+import com.intermarche.moninter.data.auth.AuthToken
 import com.intermarche.moninter.data.store.Store
-import com.intermarche.moninter.network.account.AuthToken
 
 class UserPreferences(private val preferencesStorage: PreferencesStorage,
                       private val gson: Gson) {

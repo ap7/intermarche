@@ -3,8 +3,9 @@ package com.intermarche.moninter.ui.account
 import android.os.Bundle
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.DaggerInjectionException
+import com.intermarche.moninter.utils.goTo
 
-abstract class SignupFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
+abstract class SignUpFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
 
     abstract var viewModel: SignUpViewModel
 
@@ -12,7 +13,7 @@ abstract class SignupFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
         super.onCreate(savedInstanceState)
         try {
             if (viewModel.shouldResetSignUpFlow) {
-                SignUpEmailActivity.start(this)
+                goTo(SignUpEmailActivity.createIntent(this))
                 finish()
             }
         } catch (e: UninitializedPropertyAccessException) {

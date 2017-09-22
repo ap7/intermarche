@@ -4,12 +4,10 @@ import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
 import com.intermarche.moninter.data.UserPreferences
-import com.intermarche.moninter.injector
 import com.intermarche.moninter.ui.account.SignUpEmailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import javax.inject.Inject
 import javax.inject.Inject
 
 class SplashScreenActivity : AppCompatActivity() {

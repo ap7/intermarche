@@ -134,6 +134,10 @@
     <string name="signup_error_sublocality">Ce champ doit contenir 38 caractères maximum</string>
     <string name="signup_error_locality">La ville doit contenir 38 caractères maximum</string>
     <string name="signup_error_postcode">Le code postal ne peut contenir que 5 chiffres</string>
+    <string name="signup_success_title">Merci !</string>
+    <string name="signup_success_header">Votre compte est en cours de création, il ne vous reste plus qu\'à l\'activer.</string>
+    <string name="signup_success_body">Vous allez recevoir un email à l\'adresse %1$s, veuillez cliquer dans le lien contenu dans cet email pour finaliser la création de votre compte.\n\nCe lien n\'est valable que pour une durée de 7 jours. Passé ce délai, vos informations seront effacées.</string>
+    <string name="signup_success_footer">Une fois votre compte activé vous pourrez associer ou créer une  carte de fidélité</string>
 
     <string name="loyalty_association_text">Associez-la à votre compte en quelques étapes ! Munissez-vous de votre numéro fidélité (présent sur votre carte ou dans vos emails fidélité). Pour le reste, on s’occupe de tout.</string>
     <string name="loyalty_association_title">Associez ou créer votre carte</string>
@@ -144,5 +148,39 @@
     <string name="loyalty_title">Ma carte fidélité</string>
     <string name="favourite_title">Habituels</string>
     <string name="account_title">Compte</string>
+    <string name="signup_success_cta">Commencer mes courses</string>
+    <string name="signup_identity_pro_field_company_name">Nom de la société</string>
+    <string name="signup_identity_pro_field_gender">Civilité</string>
+    <string name="signup_identity_pro_field_lastname">Nom du contact</string>
+    <string name="signup_identity_pro_field_firstname">Prénom du contact</string>
+    <string name="signup_identity_part_field_gender">Civilité</string>
+    <string name="signup_identity_part_field_firstname">Prénom</string>
+    <string name="signup_identity_part_field_lastname">Nom</string>
+    <string name="signup_identity_part_field_phone">Numéro de téléphone</string>
+    <string name="signup_identity_part_field_optin_email">Recevoir les promotions et news par email</string>
+    <string name="signup_identity_part_field_optin_sms">Recevoir les promotions et news par SMS</string>
+    <string name="signup_optin_spinner_hint">Sélectionner</string>
+    <string name="signup_identity_part_cta">Créer un compte</string>
+    <string name="signup_pro_field_gender">Civilité</string>
+    <string name="signup_pro_field_firstname">Prénom</string>
+    <string name="signup_pro_field_lastname">Nom</string>
+    <string name="signup_pro_field_email">Email</string>
+    <string name="signup_pro_field_company_name">Nom de la société</string>
+    <string name="signup_pro_field_siren">Siren</string>
+    <string name="signup_pro_field_address">Adresse</string>
+    <string name="signup_pro_field_sublocality">Lieu-dit ou boîte postale</string>
+    <string name="signup_pro_field_building">Bât, résidence, immeuble</string>
+    <string name="signup_pro_field_postcode">Code Postal</string>
+    <string name="signup_pro_field_locality">Ville</string>
+    <string name="signup_pro_field_country">Pays</string>
+    <string name="signup_pro_field_phone">Téléphone (de préférence portable)</string>
+    <string name="signup_pro_optin_title">Recevoir les promotions et actualités</string>
+    <string name="signup_pro_optin_body">Recevoir les informations d\'intermarché et de ses filiales</string>
+    <string name="signup_pro_optin_email">Par email</string>
+    <string name="signup_pro_optin_sms">Par sms</string>
+    <string name="signup_pro_optin_mail">Par courrier</string>
+    <string name="signup_pro_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.</string>
+    <string name="signup_pro_cta">Créer mon compte</string>
+    <string name="signup_pro_title">Créer mon compte</string>
 
 </resources>

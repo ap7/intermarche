@@ -48,7 +48,6 @@ class AutoCompleteSpinner(context: Context, attrs: AttributeSet? = null) : AppCo
                     dismissDropDown()
                 }
             }
-
             focusChangeListener?.onFocusChange(view, hasFocus)
         }
     }

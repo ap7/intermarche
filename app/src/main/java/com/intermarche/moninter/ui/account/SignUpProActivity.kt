@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.account
 
 import android.content.Context
 import android.os.Bundle
-import android.util.Log
+import android.support.v7.app.AlertDialog
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.ScrollView
@@ -20,7 +20,9 @@ import com.intermarche.moninter.ui.account.Field.PhoneField
 import com.intermarche.moninter.ui.account.Field.PostCodeField
 import com.intermarche.moninter.ui.account.Field.SirenField
 import com.intermarche.moninter.ui.account.Field.SublocalityField
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.set
@@ -28,7 +30,7 @@ import com.intermarche.moninter.utils.text
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
-class SignUpProActivity : SignupFlowActivity(R.layout.signup_pro_activity) {
+class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<SignUpProActivity>()
@@ -58,6 +60,8 @@ class SignUpProActivity : SignupFlowActivity(R.layout.signup_pro_activity) {
 
     private val disposable = CompositeDisposable()
     private val formValidator = FormValidator()
+
+    private var alertDialog: AlertDialog? = null
 
     @Inject override lateinit var viewModel: SignUpViewModel
 
@@ -189,11 +193,33 @@ class SignUpProActivity : SignupFlowActivity(R.layout.signup_pro_activity) {
                         .observeOn(ItmSchedulers.mainThread())
                         .subscribe(
                                 {
-                                    //GO to next screen
+                                    goTo(SignUpSuccessActivity.createIntent(this, viewModel.form.email!!))
                                     injector.releaseSignUpComponent()
                                 },
                                 { t ->
-                                    Log.e("SignUpProActivity", t.message, t)
+                                    when (t) {
+                                        is EmailAlreadyExistException -> {
+                                            alertDialog = showAlertDialog {
+                                                setTitle(R.string.signup_email_error_dialog_already_exist_title)
+                                                setMessage(R.string.signup_email_error_dialog_already_exist_message)
+                                                setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ -> dialog.dismiss() }
+                                            }
+                                        }
+                                        is InactiveAccountException -> {
+                                            alertDialog = showAlertDialog {
+                                                setTitle(R.string.signup_email_error_dialog_inactive_account_title)
+                                                setMessage(R.string.signup_email_error_dialog_inactive_account_message)
+                                                setPositiveButton(R.string.signup_email_error_dialog_inactive_account_action) { dialog, _ -> dialog.dismiss() }
+                                            }
+                                        }
+                                        else -> {
+                                            alertDialog = showAlertDialog {
+                                                setTitle(R.string.signup_email_error_dialog_unkown_title)
+                                                t.message?.let { setMessage(it) }
+                                                setPositiveButton(android.R.string.ok) { dialog, _ -> dialog.dismiss() }
+                                            }
+                                        }
+                                    }
                                 }
                         )
             }
@@ -203,5 +229,6 @@ class SignUpProActivity : SignupFlowActivity(R.layout.signup_pro_activity) {
     override fun onPause() {
         super.onPause()
         disposable.clear()
+        alertDialog?.dismiss()
     }
 }

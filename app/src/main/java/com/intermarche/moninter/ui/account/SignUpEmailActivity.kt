@@ -30,11 +30,11 @@ import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 
-class SignUpEmailActivity : SignupFlowActivity(R.layout.signup_email_activity) {
+class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
 
 
     companion object {
-        fun createIntent(source: Context, store: Store) = source.intentFor<SignUpEmailActivity>()
+        fun createIntent(source: Context) = source.intentFor<SignUpEmailActivity>()
     }
 
     private val toolbar by bindView<Toolbar>(R.id.signup_email_toolbar)

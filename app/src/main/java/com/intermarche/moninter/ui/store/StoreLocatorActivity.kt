@@ -14,7 +14,6 @@ import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat.requestPermissions
 import android.support.v4.app.ActivityCompat.shouldShowRequestPermissionRationale
 import android.support.v4.content.ContextCompat.checkSelfPermission
-import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.MotionEvent
@@ -54,6 +53,7 @@ import com.intermarche.moninter.utils.tint
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
+import timber.log.Timber
 import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE
 
@@ -278,7 +278,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 .subscribe(searchLayoutManager::setPredictions)
 
         compositeDisposable += viewModel.observeErrors().subscribe { error ->
-            Log.e(StoreLocatorActivity::class.java.canonicalName, "error happened during communication with server ", error)
+            Timber.e(StoreLocatorActivity::class.java.canonicalName, "error happened during communication with server ", error)
             val message = when (error) {
                 is NetworkUnavailableException, is ServiceUnavailableException -> R.string.search_error_service_unavailable
                 is BusinessException -> R.string.search_error_business

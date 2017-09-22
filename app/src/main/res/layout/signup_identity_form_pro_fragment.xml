@@ -30,7 +30,7 @@
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Nom de la société"
+                android:hint="@string/signup_identity_pro_field_company_name"
                 android:inputType="text"
                 />
 
@@ -49,7 +49,7 @@
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Civilité"/>
+                android:hint="@string/signup_identity_pro_field_gender"/>
 
         </com.intermarche.moninter.ui.account.FormTextInputLayout>
 
@@ -65,7 +65,7 @@
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Nom du contact"
+                android:hint="@string/signup_identity_pro_field_lastname"
                 android:inputType="textPersonName"
                 />
 
@@ -84,7 +84,7 @@
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Prénom du contact"
+                android:hint="@string/signup_identity_pro_field_firstname"
                 android:inputType="textPersonName"
                 />
 

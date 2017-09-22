@@ -16,5 +16,4 @@ interface AppComponent {
     fun inject(activity: SplashScreenActivity)
     fun inject(activity: SignInActivity)
     fun inject(activity: RouterActivity)
-    fun inject(activity: SplashScreenActivity)
 }

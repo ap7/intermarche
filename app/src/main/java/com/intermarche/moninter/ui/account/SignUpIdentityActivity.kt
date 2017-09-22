@@ -13,7 +13,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 
-class SignUpIdentityActivity : SignupFlowActivity(R.layout.signup_identity_activity), OnTabSelectedListener {
+class SignUpIdentityActivity : SignUpFlowActivity(R.layout.signup_identity_activity), OnTabSelectedListener {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<SignUpIdentityActivity>()

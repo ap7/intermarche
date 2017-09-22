@@ -29,11 +29,15 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun providePreferencesStorage(context: Context): PreferencesStorage = AndroidSharedPreferencesStorage(context)
+    fun providePreferencesStorage(context: Context): PreferencesStorage {
+        return AndroidSharedPreferencesStorage(context)
+    }
 
     @Provides
     @Singleton
-    fun provideUserPreferences(preferencesStorage: PreferencesStorage, gson: Gson): UserPreferences = UserPreferences(preferencesStorage, gson)
+    fun provideUserPreferences(preferencesStorage: PreferencesStorage, gson: Gson): UserPreferences {
+        return UserPreferences(preferencesStorage, gson)
+    }
 
     @Provides
     fun provideAccountService(gson: Gson): AccountService {

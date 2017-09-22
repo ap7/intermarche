@@ -19,7 +19,7 @@ class UserPreferences(private val preferencesStorage: PreferencesStorage,
     }
 
     fun getStore(): Store? {
-        synchronized(this) {
+        return synchronized(this) {
             return try {
                 val storeJson = preferencesStorage.get(STORE_KEY)
                 storeJson?.let { gson.fromJson(it, Store::class.java) }

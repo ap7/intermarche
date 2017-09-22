@@ -22,9 +22,8 @@ class AutoCompleteSpinner(context: Context, attrs: AttributeSet? = null) : AppCo
             override fun fixText(invalidText: CharSequence?): CharSequence = ""
 
             override fun isValid(text: CharSequence?): Boolean {
-                return (0 until adapter.count).find { adapter.getItem(it).toString() == text.toString() } != null
+                return (0 until adapter.count).find { adapter.getItem(it).toString() == text?.toString() } != null
             }
-
         }
     }
 
@@ -49,6 +48,7 @@ class AutoCompleteSpinner(context: Context, attrs: AttributeSet? = null) : AppCo
                     dismissDropDown()
                 }
             }
+
             focusChangeListener?.onFocusChange(view, hasFocus)
         }
     }
@@ -73,4 +73,7 @@ class AutoCompleteSpinner(context: Context, attrs: AttributeSet? = null) : AppCo
         focusChangeListener = l
     }
 
+    override fun setOnClickListener(listener: OnClickListener?) {
+        clickListener = listener
+    }
 }

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account
 
 import android.content.Context
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.account.Account.Country
 import com.intermarche.moninter.data.account.Account.Gender
 import com.intermarche.moninter.network.account.AccountService
@@ -37,10 +38,11 @@ class SignUpModule {
     @SignUpScope
     @Provides
     fun provideSignUpViewModel(accountService: AccountService,
+                               userPreferences: UserPreferences,
                                countries: List<Country>,
                                genders: List<Gender>,
                                optinValues: List<OptinValue>): SignUpViewModel {
         val form = SignUpFormModel(defaultCountry = countries.find { it.code == "FRA" })
-        return SignUpViewModel(accountService, form, countries, genders, optinValues, true)
+        return SignUpViewModel(accountService, userPreferences, form, countries, genders, optinValues, true)
     }
 }

@@ -1,8 +1,6 @@
 package com.intermarche.moninter.ui.account
 
-import android.app.Activity
 import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.support.v7.widget.Toolbar
@@ -12,7 +10,6 @@ import android.text.style.ForegroundColorSpan
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.rx.ItmSchedulers
@@ -30,16 +27,14 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.tint
 import io.reactivex.disposables.CompositeDisposable
-import org.parceler.Parcels
 import javax.inject.Inject
 
 
-class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
+class SignUpEmailActivity : SignupFlowActivity(R.layout.signup_email_activity) {
+
 
     companion object {
-        private val EXTRA_STORE = "EXTRA_STORE"
         fun createIntent(source: Context, store: Store) = source.intentFor<SignUpEmailActivity>()
-                .apply { putExtra(EXTRA_STORE, Parcels.wrap(store)) }
     }
 
     private val toolbar by bindView<Toolbar>(R.id.signup_email_toolbar)
@@ -52,17 +47,18 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
     private val emailInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_email)
     private val passwordInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_password)
 
-    private var disposable: CompositeDisposable? = null
+    private lateinit var disposable: CompositeDisposable
 
     private var alertDialog: AlertDialog? = null
 
     private val formValidator = FormValidator()
 
-    @Inject lateinit var viewModel: SignUpViewModel
+    @Inject override lateinit var viewModel: SignUpViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
         injector.signUpComponent().inject(this)
+        viewModel.shouldResetSignUpFlow = false
+        super.onCreate(savedInstanceState)
 
         setSupportActionBar(toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
@@ -95,9 +91,7 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
             setOnClickListener { StoreLocatorActivity.startForResult(this@SignUpEmailActivity, 1) }
         }
-        bindStore(Parcels.unwrap<Store>(intent.getParcelableExtra(EXTRA_STORE)))
     }
-
 
     private fun bindStore(store: Store) {
         viewModel.form.storeId = store.id
@@ -111,26 +105,19 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
         storeCity.text = "${store.address.postCode} ${store.address.townLabel}"
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (resultCode == Activity.RESULT_OK) {
-            bindStore(Parcels.unwrap(data?.getParcelableExtra(StoreLocatorActivity.EXTRA_STORE)))
-        }
-    }
-
     override fun onStart() {
         super.onStart()
         disposable = CompositeDisposable()
+        disposable += viewModel.observePreferedStore().subscribe(this::bindStore)
     }
 
     private fun attemptSubmit() {
         if (formValidator.validateForm()) {
-            disposable!! += viewModel.validateCredentials()
+            disposable += viewModel.validateCredentials()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe(
                             {
-                                viewModel.shouldResetSignUpFlow = false
                                 goTo(SignUpIdentityActivity.createIntent(this@SignUpEmailActivity))
                             },
                             { t ->
@@ -169,6 +156,6 @@ class SignUpEmailActivity : BaseActivity(R.layout.signup_email_activity) {
 
     override fun onStop() {
         super.onStop()
-        disposable?.dispose()
+        disposable.dispose()
     }
 }

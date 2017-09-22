@@ -6,7 +6,6 @@ import android.util.Log
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.ScrollView
-import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
@@ -29,7 +28,7 @@ import com.intermarche.moninter.utils.text
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
-class SignUpProActivity : BaseActivity(R.layout.signup_pro_activity) {
+class SignUpProActivity : SignupFlowActivity(R.layout.signup_pro_activity) {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<SignUpProActivity>()
@@ -60,11 +59,11 @@ class SignUpProActivity : BaseActivity(R.layout.signup_pro_activity) {
     private val disposable = CompositeDisposable()
     private val formValidator = FormValidator()
 
-    @Inject lateinit var viewModel: SignUpViewModel
+    @Inject override lateinit var viewModel: SignUpViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
         injector.signUpComponent().inject(this)
+        super.onCreate(savedInstanceState)
 
         setSupportActionBar(findViewById(R.id.signup_pro_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)

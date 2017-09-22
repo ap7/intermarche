@@ -43,9 +43,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
         private const val STATE_RECYCLERVIEW = "STATE_RECYCLERVIEW"
         private const val STATE_ADAPTER = "STATE_ADAPTER"
 
-        fun start(source: Activity) {
-            source.startActivity(source.intentFor<SearchActivity>())
-        }
+        fun createIntent(source: Activity) = source.intentFor<SearchActivity>()
     }
 
     private val viewModel by lazy(NONE) {

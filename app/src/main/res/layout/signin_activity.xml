@@ -112,14 +112,13 @@
                           android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"/>
 
                 <TextView
-                    android:id="@+id/signin_cta_signup"
+                    android:id="@+id/signin_signup_cta"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="3dp"
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true"
-                    android:focusableInTouchMode="true"
                     android:text="@string/signin_cta_signup"
                     android:textAppearance="@style/AppTheme.TextAppearance.Link"
                     />

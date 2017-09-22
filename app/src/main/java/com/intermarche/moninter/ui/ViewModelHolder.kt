@@ -34,7 +34,7 @@ class ViewModelHolder<T> : Fragment() {
     }
 }
 
-fun FragmentManager.doInTransaction(body: FragmentTransaction.() -> Unit) {
+inline fun FragmentManager.doInTransaction(body: FragmentTransaction.() -> Unit) {
     val transaction = beginTransaction()
     transaction.body()
     transaction.commit()

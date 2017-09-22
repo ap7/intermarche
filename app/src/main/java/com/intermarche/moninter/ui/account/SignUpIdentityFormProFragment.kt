@@ -9,11 +9,12 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Button
 import com.intermarche.moninter.R
-import com.intermarche.moninter.injector
 import com.intermarche.moninter.ui.account.Field.CompanyNameField
 import com.intermarche.moninter.ui.account.Field.FirstNameField
 import com.intermarche.moninter.ui.account.Field.LastNameField
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 import javax.inject.Inject
@@ -75,7 +76,7 @@ class SignUpIdentityFormProFragment : Fragment() {
 
     private fun attemptSubmit() {
         if (formValidator.validateForm()) {
-            SignUpProActivity.start(activity)
+            activity.goTo(SignUpProActivity.createIntent(activity))
         }
     }
 }

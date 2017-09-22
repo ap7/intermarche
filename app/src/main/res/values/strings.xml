@@ -43,6 +43,10 @@
     <string name="signin_default_title">Authentification</string>
     <string name="signin_default_desc">Vous devez être authentifié</string>
     <string name="signin_desc_title">Identifiez-vous</string>
+    <string name="signin_email_error_dialog_bad_credentials_action">Réessayer</string>
+    <string name="signin_email_error_dialog_bad_credentials_msg">Veuillez réessayer</string>
+    <string name="signin_email_error_dialog_bad_credentials_title">Email ou mot de passe incorrect</string>
+    <string name="signin_email_error_dialog_unknown_title">Une erreur est survenue</string>
     <string name="signin_new_client_question">Nouveau client ?</string>
     <string name="signin_next_button">Suivant</string>
     <string name="signin_prompt_email">Email</string>

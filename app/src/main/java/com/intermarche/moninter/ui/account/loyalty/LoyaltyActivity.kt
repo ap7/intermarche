@@ -1,20 +1,18 @@
-package com.intermarche.moninter.ui.loyalty
+package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.Activity
 import android.os.Bundle
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.SignInActivity
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 
 class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, 3) {
 
     companion object {
-        fun start(source: Activity) {
-            source.startActivity(source.intentFor<LoyaltyActivity>())
-        }
+        fun createIntent(source: Activity) = source.intentFor<LoyaltyActivity>()
     }
 
     val associateButton by bindView<TextView>(R.id.loyalty_association_button)
@@ -26,11 +24,11 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, 3) {
         supportActionBar?.setDisplayShowTitleEnabled(true)
 
         associateButton.setOnClickListener {
-            SignInActivity.start(this, R.string.loyalty_title, R.string.loyalty_signin_desc)
+            goTo(intentFor<LoyaltyAssociationActivity>())
         }
 
         creationCta.setOnClickListener {
-            SignInActivity.start(this, R.string.loyalty_title, R.string.loyalty_signin_desc)
+            goTo(intentFor<LoyaltyStoreActivity>())
         }
     }
 }

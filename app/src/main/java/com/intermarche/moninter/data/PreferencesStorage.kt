@@ -8,7 +8,7 @@ interface PreferencesStorage {
     fun contains(savedStoreKey: String): Boolean
     fun get(key: String): String?
     fun save(key: String, value: String)
-    fun remove(storeKey: String)
+    fun remove(savedStoreKey: String)
 }
 
 class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {

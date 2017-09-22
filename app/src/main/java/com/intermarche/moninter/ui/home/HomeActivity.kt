@@ -14,6 +14,7 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.search.SearchActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import java.util.Locale
@@ -22,9 +23,7 @@ import kotlin.LazyThreadSafetyMode.NONE
 class HomeActivity : NavigableActivity(R.layout.home_activity, 0) {
 
     companion object {
-        fun start(source: Activity) {
-            source.startActivity(source.intentFor<HomeActivity>())
-        }
+        fun createIntent(source: Activity) = source.intentFor<HomeActivity>()
     }
 
     private val shoppingCartView by bindView<TextView>(R.id.home_toolbar_shopping_cart)
@@ -42,11 +41,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, 0) {
     override fun onResume() {
         super.onResume()
         findViewById<ImageView>(R.id.home_toolbar_searchview).setOnClickListener {
-            SearchActivity.start(this)
+            goTo(SearchActivity.createIntent(this))
         }
         storeSelectorButton.setOnClickListener { StoreLocatorActivity.startForResult(this@HomeActivity, 1) }
         disposables += viewModel.observeShoppingCart().subscribe { (price, count) ->
-            shoppingCartView.text = "$price ($count)"
+            shoppingCartView.text = getString(R.string.shopping_cart_price_format, price, count)
         }
 
         storeSelectedView.setOnClickListener {

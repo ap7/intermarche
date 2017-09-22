@@ -9,9 +9,7 @@ import com.intermarche.moninter.utils.intentFor
 class AccountActivity : NavigableActivity(R.layout.account_activity, 4) {
 
     companion object {
-        fun start(source: Activity) {
-            source.startActivity(source.intentFor<AccountActivity>())
-        }
+        fun createIntent(source: Activity) = source.intentFor<AccountActivity>()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -1,0 +1,205 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.account.loyalty.LoyaltyStoreActivity">
+
+    <android.support.v7.widget.Toolbar
+        android:id="@+id/loyalty_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:paddingEnd="@dimen/form_horizontal_margin"
+        android:paddingStart="@dimen/form_horizontal_margin"
+        app:title="@string/loyalty_store_title"
+        app:titleTextAppearance="@style/AppTheme.TextAppearance.Title.H3"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        >
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:contentDescription="@null"
+                android:src="@drawable/img_loyalty_store"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/form_horizontal_margin"
+                android:layout_marginStart="@dimen/form_horizontal_margin"
+                android:layout_marginTop="22dp"
+                android:lineSpacingMultiplier="1.31"
+                android:text="@string/loyalty_store_text"
+                />
+
+            <TextView
+                android:id="@+id/loyalty_selectedstore_title"
+                style="@style/AppTheme.TextAppearance.Title.H5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/form_horizontal_margin"
+                android:background="@color/light_grey"
+                android:paddingBottom="3dp"
+                android:paddingLeft="@dimen/form_horizontal_margin"
+                android:paddingRight="@dimen/form_horizontal_margin"
+                android:paddingTop="3dp"
+                android:text="@string/loyalty_store_selected_title"
+                />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="13dp"
+                android:paddingLeft="@dimen/form_horizontal_margin"
+                android:paddingRight="@dimen/form_horizontal_margin"
+                android:paddingTop="13dp">
+
+
+                <TextView
+                    android:id="@+id/loyalty_store_selectedstore_name"
+                    style="@style/AppTheme.TextAppearance.Title.H4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignEnd="@+id/loyalty_store_selectedstore_separator"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginBottom="3dp"
+                    tools:text="Express Intermarché Paris"/>
+
+                <TextView
+                    android:id="@+id/loyalty_store_selectedstore_address"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignEnd="@+id/loyalty_store_selectedstore_separator"
+                    android:layout_alignParentStart="true"
+                    android:layout_below="@+id/loyalty_store_selectedstore_name"
+                    tools:text="30 rue du chemin vert"/>
+
+                <TextView
+                    android:id="@+id/loyalty_store_selectedstore_city"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignEnd="@+id/loyalty_store_selectedstore_separator"
+                    android:layout_alignParentStart="true"
+                    android:layout_below="@+id/loyalty_store_selectedstore_address"
+                    tools:text="75001 Paris"/>
+
+                <View
+                    android:id="@+id/loyalty_store_selectedstore_separator"
+                    android:layout_width="1dp"
+                    android:layout_height="wrap_content"
+                    android:layout_alignBottom="@id/loyalty_store_selectedstore_city"
+                    android:layout_alignTop="@id/loyalty_store_selectedstore_name"
+                    android:layout_marginEnd="10dp"
+                    android:layout_marginStart="@dimen/form_horizontal_margin"
+                    android:layout_toStartOf="@+id/loyalty_store_selectedstore_change"
+                    android:background="@color/grey_border"/>
+
+                <TextView
+                    android:id="@+id/loyalty_store_selectedstore_change"
+                    style="@style/AppTheme.TextAppearance.Title.H4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignBottom="@+id/loyalty_store_selectedstore_separator"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginBottom="10dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:drawableTop="@drawable/ic_store_pin"
+                    android:text="@string/loyalty_store_selected_change"
+                    android:textColor="?attr/colorAccent"/>
+
+                <LinearLayout
+                    android:id="@+id/store_locator_store_cell_services"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/loyalty_store_selectedstore_city"
+                    android:orientation="horizontal"
+                    >
+
+                    <ImageView
+                        android:id="@+id/store_locator_store_cell_drive"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_drive"
+                        android:visibility="gone"
+                        tools:visibility="visible"
+                        />
+
+                    <ImageView
+                        android:id="@+id/store_locator_store_cell_drive_pedestrian"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_pedestrian"
+                        android:visibility="gone"
+                        tools:visibility="visible"
+                        />
+
+
+                    <ImageView
+                        android:id="@+id/store_locator_store_cell_drive_24"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_drive_24"
+                        android:visibility="gone"
+                        tools:visibility="visible"
+                        />
+
+                    <ImageView
+                        android:id="@+id/store_locator_store_cell_gas"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_gas_station"
+                        android:visibility="gone"
+                        tools:visibility="visible"
+                        />
+
+                    <ImageView
+                        android:id="@+id/store_locator_store_cell_delivery"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_shipping"
+                        android:visibility="gone"
+                        tools:visibility="visible"
+                        />
+
+                </LinearLayout>
+            </RelativeLayout>
+
+            <View android:layout_width="match_parent"
+                  android:layout_height="1dp"
+                  android:background="@color/grey_border"/>
+
+            <Button
+                android:id="@+id/loyalty_store_next_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="19dp"
+                android:layout_marginEnd="@dimen/form_horizontal_margin"
+                android:layout_marginStart="@dimen/form_horizontal_margin"
+                android:layout_marginTop="47dp"
+                android:text="@string/loyalty_store_button"
+                android:theme="@style/AppTheme.Button"
+                />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

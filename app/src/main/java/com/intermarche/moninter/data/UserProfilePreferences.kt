@@ -45,7 +45,7 @@ class IntermarcheUserProfilePreferences(private val localPreferences: LocalPrefe
     }
 
     override fun getLoyaltyStore(): Store? {
-        return onlinePreferences.getLoyaltyStore()
+        return onlinePreferences.getLoyaltyStore() ?: getStore()
     }
 
     override fun removeLoyaltyStore() {

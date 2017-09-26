@@ -30,7 +30,9 @@ import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
-import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.IntermarcheLocalPreferences
+import com.intermarche.moninter.data.IntermarcheOnlinePreferences
+import com.intermarche.moninter.data.IntermarcheUserProfilePreferences
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.NetworkStoreRepository
 import com.intermarche.moninter.data.store.Store
@@ -45,6 +47,7 @@ import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.store.StoreCellLayout.Model
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
+import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
@@ -62,13 +65,16 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     companion object {
         const val EXTRA_STORE = "EXTRA_STORE"
+        const val EXTRA_STORE_TYPE = "EXTRA_STORE_TYPE"
         private const val DETAIL_REQUEST_CODE = 1001
         private const val LOCAL_ZOOM = 13f
         private const val DEFAULT_ZOOM = 5.2f
         private val DEFAULT_CENTER = LatLon(46.5, 2.0)
 
-        fun startForResult(source: Activity, requestCode: Int) {
-            val intent = source.intentFor<StoreLocatorActivity>()
+        fun startForResult(source: Activity, requestCode: Int, storeType: StoreType = StoreType.DRIVE) {
+            val intent = source.intentFor<StoreLocatorActivity>().apply {
+                putExtra(EXTRA_STORE_TYPE, storeType.value)
+            }
             source.startActivityForResult(intent, requestCode)
         }
     }
@@ -89,9 +95,11 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                                 GoogleApiClient.Builder(this)
                                                         .addApi(Places.GEO_DATA_API)
                                                         .enableAutoManage(this, this)
-                                                        .build(), Geocoder(this, Locale.getDefault())),
+                                                        .build(),
+                                                Geocoder(this, Locale.getDefault())),
                 storeRepository = NetworkStoreRepository(HttpApiFactory(BuildConfig.STORE_API_BASE_URL).createHttpAPi()),
-                userPreferences = UserPreferences(AndroidSharedPreferencesStorage(this), Gson()),
+                userPreferences = IntermarcheUserProfilePreferences(IntermarcheLocalPreferences(AndroidSharedPreferencesStorage(this), Gson()),
+                                                                    IntermarcheOnlinePreferences(AndroidSharedPreferencesStorage(this), Gson())),
                 locale = Locale.getDefault()
         )
     }
@@ -104,10 +112,13 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     private val snackbars = arrayListOf<Snackbar>()
 
+    private var storeType = StoreType.DRIVE
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setSupportActionBar(findViewById(R.id.store_locator_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
+        storeType = StoreType.fromInt(intent.getIntExtra(EXTRA_STORE_TYPE, StoreType.DRIVE.value))!!
 
         filterDrawerManager = FilterDrawerManager(findViewById((R.id.store_locator_drawer_layout))).apply {
             onFilterChangedListener = { viewModel.filterStores(it) }
@@ -116,7 +127,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         storeListLayoutManager = StoreListLayoutManager(coordinatorView).apply {
             onStoreClickListener = object : OnStoreClickListener {
                 override fun onStoreChosen(store: Store) {
-                    viewModel.saveStore(store)
+                    viewModel.saveStore(store, storeType)
                     Toast.makeText(this@StoreLocatorActivity, R.string.store_locator_store_update_toast, Toast.LENGTH_SHORT).show()
                     setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, Parcels.wrap(store)) })
                     finish()
@@ -229,7 +240,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     override fun onResume() {
         super.onResume()
-        val myStoreId = viewModel.getStore()?.id
+        val myStoreId = viewModel.getStore(storeType)?.id
         compositeDisposable += storeMapManager.map.toMaybe()
                 .filter { shouldCenterMap }
                 .flatMap {

@@ -7,6 +7,7 @@ import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.SearchView
 import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.support.v7.widget.Toolbar
+import android.view.View
 import android.widget.TextView
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
@@ -33,6 +34,7 @@ import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
+import me.zhanghai.android.materialprogressbar.MaterialProgressBar
 import java.util.Locale
 import kotlin.LazyThreadSafetyMode.NONE
 
@@ -61,6 +63,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
 
     private lateinit var sortOrderDrawerManager: SortOrderDrawerManager
     private val searchView by bindView<SearchView>(R.id.search_toolbar_searchview)
+    private val searchProgressBar by bindView<MaterialProgressBar>(R.id.product_search_progressbar2)
     private val shoppingCartView by bindView<TextView>(R.id.search_toolbar_shopping_cart)
     private val emptyView by bindView<TextView>(R.id.search_emptyview)
     private val recyclerView by bindView<EmptyRecyclerView>(R.id.search_recyclerview)
@@ -116,6 +119,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
 
         searchView.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
+                searchProgressBar.visibility = View.VISIBLE
                 currentFocus?.windowToken?.let { inputMethodManager.hideSoftInputFromWindow(it, 0) }
                 searchView.clearFocus()
                 viewModel.setSearchQuery(text)
@@ -128,7 +132,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
 
         })
         sortOrderDrawerManager = SortOrderDrawerManager(findViewById((R.id.navigable_drawer_layout))).apply {
-            onSortChangedListener = { viewModel.setSortOrder(it) }
+            onSortChangedListener = {
+                searchProgressBar.visibility = View.VISIBLE
+                viewModel.setSortOrder(it)
+            }
         }
 
     }
@@ -163,6 +170,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
                     if (results.isEmpty()) {
                         recyclerView.emptyView = emptyView.apply { setText(R.string.search_zero_results) }
                     }
+                    searchProgressBar.visibility = View.INVISIBLE
                 }
 
         disposables += viewModel.observeErrors().subscribe { error ->

@@ -19,35 +19,51 @@
             android:layout_height="?attr/actionBarSize"
             android:elevation="0dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:paddingEnd="16dp"
-                android:paddingStart="16dp">
 
-                <android.support.v7.widget.SearchView
-                    android:id="@+id/search_toolbar_searchview"
-                    android:layout_width="0dp"
-                    android:layout_height="40dp"
-                    android:layout_gravity="center"
-                    android:layout_weight="1"
-                    compat:iconifiedByDefault="false"
-                    compat:queryHint="@string/search_query_hint"
-                    compat:searchIcon="@drawable/ic_search_expanded"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:id="@+id/toolbar_product_search_container"
+                    android:orientation="horizontal"
+                    android:paddingEnd="16dp"
+                    android:paddingStart="16dp">
 
-                <TextView
-                    android:id="@+id/search_toolbar_shopping_cart"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:layout_gravity="center"
-                    android:padding="8dp"
-                    android:textSize="16sp"
-                    tools:text="167,99 €"/>
-            </LinearLayout>
+                    <android.support.v7.widget.SearchView
+                        android:id="@+id/search_toolbar_searchview"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_gravity="center"
+                        android:layout_weight="1"
+                        compat:iconifiedByDefault="false"
+                        compat:queryHint="@string/search_query_hint"
+                        compat:searchIcon="@drawable/ic_search_expanded"/>
+
+                    <TextView
+                        android:id="@+id/search_toolbar_shopping_cart"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_gravity="center"
+                        android:padding="8dp"
+                        android:textSize="16sp"
+                        tools:text="167,99 €"/>
+
+                </LinearLayout>
 
         </android.support.v7.widget.Toolbar>
 
+            <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+                android:id="@+id/product_search_progressbar2"
+                style="@style/Widget.MaterialProgressBar.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:indeterminate="true"
+                android:visibility="invisible"
+                compat:layout_constraintTop_toTopOf="@+id/search_result_list_header"
+                compat:layout_constraintLeft_toLeftOf="@+id/search_result_list_header"
+                compat:layout_constraintRight_toRightOf="@+id/search_result_list_header"
+                compat:mpb_progressStyle="horizontal"
+                compat:mpb_useIntrinsicPadding="false"
+                tools:visibility="visible"/>
         <com.intermarche.moninter.ui.search.SearchListHeaderLayout
             android:id="@+id/search_result_list_header"
             android:layout_width="match_parent"
@@ -74,6 +90,7 @@
                       tools:visibility="visible"/>
 
         </com.intermarche.moninter.ui.search.SearchListHeaderLayout>
+
     </android.support.design.widget.AppBarLayout>
 
     <com.intermarche.moninter.ui.widget.EmptyRecyclerView

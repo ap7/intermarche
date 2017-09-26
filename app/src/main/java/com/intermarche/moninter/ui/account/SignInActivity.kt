@@ -8,7 +8,7 @@ import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.LocalPreferences
 import com.intermarche.moninter.network.UnauthorizedException
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
@@ -40,7 +40,7 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
     private lateinit var disposable: CompositeDisposable
 
     private var alertDialog: AlertDialog? = null
-    @Inject lateinit var userPreferences: UserPreferences
+    @Inject lateinit var userPreferences: LocalPreferences
 
     @Inject lateinit var viewModel: SignInViewModel
 

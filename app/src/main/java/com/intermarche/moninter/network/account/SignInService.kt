@@ -1,7 +1,7 @@
 package com.intermarche.moninter.network.account
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.OnlinePreferences
 import com.intermarche.moninter.network.UnauthorizedException
 import io.reactivex.Completable
 import io.reactivex.internal.operators.completable.CompletableError
@@ -10,7 +10,7 @@ interface SignInService {
     fun signIn(email: String, password: String): Completable
 }
 
-class NetworkSignInService(private val signInApi: SignInApi, private val userPreferences: UserPreferences, private val gson: Gson) : SignInService {
+class NetworkSignInService(private val signInApi: SignInApi, private val userPreferences: OnlinePreferences, private val gson: Gson) : SignInService {
 
     override fun signIn(email: String, password: String): Completable {
         return signInApi.signIn(email = email,

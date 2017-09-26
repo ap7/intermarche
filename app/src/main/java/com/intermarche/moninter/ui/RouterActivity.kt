@@ -5,7 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.OnlinePreferences
 import com.intermarche.moninter.ui.account.SignInActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAssociationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
@@ -30,7 +30,7 @@ class RouterActivity : BaseActivity() {
         }
     }
 
-    @Inject lateinit var userPreferences: UserPreferences
+    @Inject lateinit var userPreferences: OnlinePreferences
 
     private val targetActivity by lazy(NONE) { intent!!.getParcelableExtra<Intent>("intent") }
 

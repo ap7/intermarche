@@ -13,7 +13,7 @@ import com.intermarche.moninter.data.ProductRepository.SortOrder.CAP_DESC
 import com.intermarche.moninter.data.ProductRepository.SortOrder.DEFAULT
 import com.intermarche.moninter.data.ProductRepository.SortOrder.PRICE_ASC
 import com.intermarche.moninter.data.ShoppingCart
-import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.data.store.Store.Address
@@ -81,7 +81,7 @@ class SearchViewModelTest {
         searchViewModel = SearchViewModel(networkInfoService,
                                           productRepository,
                                           shoppingCart,
-                                          UserPreferences(prefsStorage, Gson()),
+                                          IntermarcheLocalPreferences(prefsStorage, Gson()),
                                           locale)
     }
 

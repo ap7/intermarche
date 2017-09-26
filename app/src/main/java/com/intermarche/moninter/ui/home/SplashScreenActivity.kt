@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.home
 import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
-import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.LocalPreferences
 import com.intermarche.moninter.ui.account.SignUpEmailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.goTo
@@ -12,7 +12,7 @@ import javax.inject.Inject
 
 class SplashScreenActivity : AppCompatActivity() {
 
-    @Inject lateinit var userPreferences: UserPreferences
+    @Inject lateinit var userPreferences: LocalPreferences
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

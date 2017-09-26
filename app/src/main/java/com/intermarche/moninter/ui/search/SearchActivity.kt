@@ -14,7 +14,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.ConcurrentShoppingCart
 import com.intermarche.moninter.data.NetworkProductRepository
-import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.network.AndroidNetworkInfoService
 import com.intermarche.moninter.network.BusinessException
 import com.intermarche.moninter.network.HttpApiFactory
@@ -51,7 +51,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
             SearchViewModel(AndroidNetworkInfoService(this),
                             NetworkProductRepository(HttpApiFactory(BuildConfig.PRODUCT_API_BASE_URL).createHttpAPi()),
                             ConcurrentShoppingCart,
-                            UserPreferences(AndroidSharedPreferencesStorage(this), Gson()),
+                            IntermarcheLocalPreferences(AndroidSharedPreferencesStorage(this), Gson()),
                             Locale.getDefault())
         }
 

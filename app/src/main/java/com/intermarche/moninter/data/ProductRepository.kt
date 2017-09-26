@@ -18,7 +18,7 @@ interface ProductRepository {
 
 class NetworkProductRepository(private val productApi: ProductApi) : ProductRepository {
     override fun searchProduct(query: Query): Single<List<Product>> {
-        return productApi.search(query.pos, query.text, query.page, 20, query.sortOrder.value)
+        return productApi.search(query.pos, query.text, query.page, 0, query.sortOrder.value)
                 .map { response -> response.results.map { it.toProduct() } }
     }
 }

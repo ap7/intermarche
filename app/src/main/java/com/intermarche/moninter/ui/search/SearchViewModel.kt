@@ -10,7 +10,7 @@ import com.intermarche.moninter.data.ProductRepository
 import com.intermarche.moninter.data.ProductRepository.Query
 import com.intermarche.moninter.data.ProductRepository.SortOrder
 import com.intermarche.moninter.data.ShoppingCart
-import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.network.NetworkInfoService
 import com.intermarche.moninter.rx.ItmSchedulers
@@ -28,7 +28,7 @@ import java.util.Locale
 class SearchViewModel(private val networkInfoService: NetworkInfoService,
                       private val productRepository: ProductRepository,
                       private val shoppingCart: ShoppingCart,
-                      private val userPreferences: UserPreferences,
+                      private val userPreferences: IntermarcheLocalPreferences,
                       private val locale: Locale) {
 
     private val currency = Currency.getInstance("EUR")
@@ -45,7 +45,7 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
     fun observeSearchResults(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<ProductCellLayout.Model>> {
         return Observable
                 .combineLatest(queryRelay.filter { it.isNotBlank() },
-                               paginationRelay.startWith(1),
+                               paginationRelay.startWith(0),
                                sortOrderRelay.startWith(SortOrder.DEFAULT),
                                Single.create<String> { emitter ->
                                    userPreferences.getStore()?.let { emitter.onSuccess(it.id) } ?: emitter.onError(NullPointerException("Store not registered"))

@@ -16,7 +16,7 @@ import com.google.gson.Gson
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
-import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.data.store.Store.Address
 import com.intermarche.moninter.rx.plusAssign
@@ -56,7 +56,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         StoreDetailViewModel(
                 locationSource = AndroidLocationSource(this,
                                                        AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this))),
-                userPreferences = UserPreferences(AndroidSharedPreferencesStorage(this), Gson())
+                userPreferences = IntermarcheLocalPreferences(AndroidSharedPreferencesStorage(this), Gson())
         )
     }
 

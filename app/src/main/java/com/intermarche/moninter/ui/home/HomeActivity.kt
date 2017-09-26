@@ -8,7 +8,7 @@ import com.google.gson.Gson
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.ConcurrentShoppingCart
-import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.search.SearchActivity
@@ -29,7 +29,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, 0) {
     private val shoppingCartView by bindView<TextView>(R.id.home_toolbar_shopping_cart)
     private val storeSelectedView by bindView<TextView>(R.id.home_store_selected)
     private val storeSelectorButton by bindView<TextView>(R.id.home_store_selector_button)
-    private val viewModel by lazy(NONE) { HomeViewModel(ConcurrentShoppingCart, Locale.getDefault(), UserPreferences(AndroidSharedPreferencesStorage(this), Gson())) }
+    private val viewModel by lazy(NONE) { HomeViewModel(ConcurrentShoppingCart, Locale.getDefault(), IntermarcheLocalPreferences(AndroidSharedPreferencesStorage(this), Gson())) }
     private val disposables = CompositeDisposable()
 
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -6,9 +6,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:focusable="true"
     android:focusableInTouchMode="true"
+    android:orientation="vertical"
     tools:context="com.intermarche.moninter.ui.account.SignUpProActivity">
 
     <android.support.v7.widget.Toolbar
@@ -37,6 +37,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
             android:orientation="vertical">
 
             <com.intermarche.moninter.ui.account.FormTextInputLayout
@@ -474,16 +475,17 @@
             </com.intermarche.moninter.ui.account.FormTextInputLayout>
 
 
-            <Button
+            <br.com.simplepass.loading_button_lib.customViews.CircularProgressButton
                 android:id="@+id/signup_pro_next_button"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="38dp"
                 android:layout_marginBottom="37dp"
-                android:layout_marginEnd="@dimen/form_horizontal_margin"
-                android:layout_marginStart="@dimen/form_horizontal_margin"
+                android:layout_marginEnd="46dp"
+                android:layout_marginStart="46dp"
                 android:layout_marginTop="37dp"
                 android:text="@string/signup_pro_cta"
-                android:theme="@style/AppTheme.Button"/>
+                android:theme="@style/AppTheme.ProgressButton"/>
+
 
         </LinearLayout>
     </ScrollView>

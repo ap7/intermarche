@@ -54,6 +54,7 @@ ext {
     rxrelay_version = "2.0.0"
     timber_version = "4.5.1"
     truth_version = "0.33"
+    progress_button_version = "1.8.1"
 
 }
 

@@ -14,6 +14,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
         android:orientation="vertical">
 
         <com.intermarche.moninter.ui.account.FormTextInputLayout
@@ -179,16 +180,15 @@
             android:paddingStart="@dimen/form_horizontal_margin"
             android:text="@string/signup_form_terms_of_service"/>
 
-        <Button
+        <br.com.simplepass.loading_button_lib.customViews.CircularProgressButton
             android:id="@+id/signup_identity_form_next_button"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="38dp"
             android:layout_marginBottom="37dp"
-            android:layout_marginEnd="@dimen/form_horizontal_margin"
-            android:layout_marginStart="@dimen/form_horizontal_margin"
+            android:layout_marginEnd="46dp"
+            android:layout_marginStart="46dp"
             android:layout_marginTop="37dp"
             android:text="@string/signup_identity_part_cta"
-            android:theme="@style/AppTheme.Button"/>
-
+            android:theme="@style/AppTheme.ProgressButton"/>
     </LinearLayout>
 </ScrollView>

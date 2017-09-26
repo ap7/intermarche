@@ -10,6 +10,7 @@ import android.text.style.ForegroundColorSpan
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import br.com.simplepass.loading_button_lib.customViews.CircularProgressButton
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.rx.ItmSchedulers
@@ -46,7 +47,7 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
 
     private val emailInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_email)
     private val passwordInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_password)
-
+    private val progressButton by bindView<CircularProgressButton>(R.id.signup_email_next_button)
     private lateinit var disposable: CompositeDisposable
 
     private var alertDialog: AlertDialog? = null
@@ -81,7 +82,9 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
             })
         }
 
-        findViewById<View>(R.id.signup_email_next_button).setOnClickListener { attemptSubmit() }
+        progressButton.setOnClickListener {
+            attemptSubmit()
+        }
         findViewById<View>(R.id.signup_email_later_button).setOnClickListener {
             injector.releaseSignUpComponent()
             goTo(HomeActivity.createIntent(this))
@@ -112,12 +115,14 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
     }
 
     private fun attemptSubmit() {
+        progressButton.startAnimation()
         if (formValidator.validateForm()) {
             disposable += viewModel.validateCredentials()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .subscribe(
                             {
+                                progressButton.revertAnimation()
                                 goTo(SignUpIdentityActivity.createIntent(this@SignUpEmailActivity))
                             },
                             { t ->
@@ -144,9 +149,11 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
                                         }
                                     }
                                 }
+                                progressButton.revertAnimation()
                             }
+
                     )
-        }
+        } else progressButton.revertAnimation()
     }
 
     override fun onPause() {

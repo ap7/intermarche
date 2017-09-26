@@ -122,7 +122,7 @@ dependencies {
     kapt "org.parceler:parceler:$parceler_version"
 
     compile "me.zhanghai.android.materialprogressbar:library:$materialprogressbar_version"
-
+    compile "br.com.simplepass:loading-button-android:$progress_button_version"
     testCompile "com.google.truth:truth:$truth_version"
     testCompile "com.squareup.okhttp3:mockwebserver:$okhttp_version"
     testCompile "junit:junit:$junit_version"

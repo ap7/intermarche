@@ -64,7 +64,7 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
         descriptionTextView.setText(intent.getIntExtra(EXTRA_DESC_RESOURCE, R.string.signin_default_desc))
 
         signInNextButton.setOnClickListener { attemptSignIn() }
-        createSignUpCta.setOnClickListener { goTo(SignUpEmailActivity.createIntent(this, userPreferences.getStore()!!)) }
+        createSignUpCta.setOnClickListener { goTo(SignUpEmailActivity.createIntent(this)) }
     }
 
     override fun onResume() {

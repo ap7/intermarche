@@ -1,5 +1,8 @@
 package com.intermarche.moninter.ui.account
 
+import com.google.gson.Gson
+import com.intermarche.moninter.data.PreferencesStorage
+import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.network.account.AccountService
 import com.intermarche.moninter.network.account.NetworkAccountService.FieldError
 import com.intermarche.moninter.network.account.NetworkAccountService.FieldValidationException
@@ -9,16 +12,37 @@ import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
 import io.reactivex.observers.TestObserver
+import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnit
+import org.mockito.junit.MockitoJUnitRunner
 
+@RunWith(MockitoJUnitRunner::class)
 class SignUpViewModelTest {
 
     private val mockedAccountService = mock<AccountService>()
-    private val viewModel = SignUpViewModel(mockedAccountService,
-                                            SignUpFormModel(null),
-                                            listOf(),
-                                            listOf(),
-                                            listOf(), true)
+
+
+    @Rule
+    @JvmField
+    val mockitoRule = MockitoJUnit.rule()
+
+    @Mock lateinit var prefsStorage: PreferencesStorage
+
+    private lateinit var viewModel: SignUpViewModel
+
+    @Before
+    fun before() {
+        viewModel = SignUpViewModel(mockedAccountService,
+                                    UserPreferences(prefsStorage, Gson()),
+                                    SignUpFormModel(null),
+                                    listOf(),
+                                    listOf(),
+                                    listOf(), true)
+    }
 
     @Test
     fun should_complete_when_no_errors() {

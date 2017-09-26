@@ -6,7 +6,6 @@ import android.support.design.widget.TabLayout
 import android.support.design.widget.TabLayout.OnTabSelectedListener
 import android.support.design.widget.TabLayout.Tab
 import android.support.v4.view.ViewPager
-import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
@@ -14,7 +13,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 
-class SignUpIdentityActivity : BaseActivity(R.layout.signup_identity_activity), OnTabSelectedListener {
+class SignUpIdentityActivity : SignUpFlowActivity(R.layout.signup_identity_activity), OnTabSelectedListener {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<SignUpIdentityActivity>()
@@ -23,11 +22,12 @@ class SignUpIdentityActivity : BaseActivity(R.layout.signup_identity_activity), 
     private val viewpager by bindView<ViewPager>(R.id.signup_identity_viewpager)
     private val tabLayout by bindView<TabLayout>(R.id.signup_identity_tablayout)
 
-    @Inject lateinit var viewModel: SignUpViewModel
+    @Inject override lateinit var viewModel: SignUpViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
         injector.signUpComponent().inject(this)
+        super.onCreate(savedInstanceState)
+
         setSupportActionBar(findViewById(R.id.signup_identity_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)

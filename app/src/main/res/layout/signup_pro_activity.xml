@@ -21,7 +21,7 @@
             style="@style/AppTheme.TextAppearance.Title.H3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text=" Créer mon compte"/>
+            android:text="@string/signup_pro_title"/>
 
     </android.support.v7.widget.Toolbar>
 
@@ -44,7 +44,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="33dp"
-                android:hint="Civilité"
+                android:hint="@string/signup_pro_field_gender"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 app:hintEnabled="true"
@@ -74,7 +74,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Prénom"
+                    android:hint="@string/signup_pro_field_firstname"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -95,7 +95,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Nom"
+                    android:hint="@string/signup_pro_field_lastname"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -118,8 +118,8 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Email"
-                    android:inputType="textPersonName"
+                    android:hint="@string/signup_pro_field_email"
+                    android:inputType="textEmailAddress"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
                     />
@@ -140,7 +140,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Nom de la société"
+                    android:hint="@string/signup_pro_field_company_name"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -162,8 +162,8 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Siren"
-                    android:inputType="textPersonName"
+                    android:hint="@string/signup_pro_field_siren"
+                    android:inputType="number"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
                     />
@@ -184,8 +184,8 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Adresse"
-                    android:inputType="textPersonName"
+                    android:hint="@string/signup_pro_field_address"
+                    android:inputType="textPostalAddress"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
                     />
@@ -205,8 +205,8 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Lieu-dit ou boîte postale"
-                    android:inputType="textPersonName"
+                    android:hint="@string/signup_pro_field_sublocality"
+                    android:inputType="textPostalAddress"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
                     />
@@ -226,8 +226,8 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Bât, résidence, immeuble"
-                    android:inputType="textPersonName"
+                    android:hint="@string/signup_pro_field_building"
+                    android:inputType="textPostalAddress"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
                     />
@@ -248,8 +248,8 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Code Postal"
-                    android:inputType="textPersonName"
+                    android:hint="@string/signup_pro_field_postcode"
+                    android:inputType="number"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
                     />
@@ -270,8 +270,8 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Ville"
-                    android:inputType="textPersonName"
+                    android:hint="@string/signup_pro_field_locality"
+                    android:inputType="textPostalAddress"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
                     />
@@ -283,7 +283,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="33dp"
-                android:hint="Pays"
+                android:hint="@string/signup_pro_field_country"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 app:hintEnabled="true"
@@ -313,8 +313,8 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Téléphone (de préférence portable)"
-                    android:inputType="textPersonName"
+                    android:hint="@string/signup_pro_field_phone"
+                    android:inputType="phone"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
                     />
@@ -331,7 +331,7 @@
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="37dp"
-                android:text="Recevoir les promotions et actualités"/>
+                android:text="@string/signup_pro_optin_title"/>
 
 
             <TextView
@@ -341,7 +341,7 @@
                 android:background="@color/light_grey"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                android:text="Recevoir les informations d'intermarché et de ses filiales"/>
+                android:text="@string/signup_pro_optin_body"/>
 
             <TextView
                 style="@style/AppTheme.TextAppearance"
@@ -351,7 +351,7 @@
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="33dp"
-                android:text="Par email"/>
+                android:text="@string/signup_pro_optin_email"/>
 
             <com.intermarche.moninter.ui.account.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_optin_email"
@@ -368,7 +368,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Sélectionner"
+                    android:hint="@string/signup_optin_spinner_hint"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"/>
@@ -383,7 +383,7 @@
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="33dp"
-                android:text="Par sms"/>
+                android:text="@string/signup_pro_optin_sms"/>
 
             <com.intermarche.moninter.ui.account.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_optin_sms"
@@ -400,7 +400,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Sélectionner"
+                    android:hint="@string/signup_optin_spinner_hint"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"/>
@@ -415,7 +415,7 @@
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="33dp"
-                android:text="Par courrier"/>
+                android:text="@string/signup_pro_optin_mail"/>
 
 
             <com.intermarche.moninter.ui.account.FormTextInputLayout
@@ -433,7 +433,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Sélectionner"
+                    android:hint="@string/signup_optin_spinner_hint"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"/>
@@ -448,7 +448,7 @@
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="33dp"
-                android:text="Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions."/>
+                android:text="@string/signup_pro_optin_share_details"/>
 
             <com.intermarche.moninter.ui.account.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_optin_share_details"
@@ -466,7 +466,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Sélectionner"
+                    android:hint="@string/signup_optin_spinner_hint"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"/>
@@ -482,7 +482,7 @@
                 android:layout_marginEnd="@dimen/form_horizontal_margin"
                 android:layout_marginStart="@dimen/form_horizontal_margin"
                 android:layout_marginTop="37dp"
-                android:text="Créer mon compte"
+                android:text="@string/signup_pro_cta"
                 android:theme="@style/AppTheme.Button"/>
 
         </LinearLayout>

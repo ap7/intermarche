@@ -1,0 +1,55 @@
+package com.intermarche.moninter.ui.account
+
+import com.google.common.truth.Expect
+import com.google.common.truth.Truth
+import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
+import com.intermarche.moninter.data.account.Account.Country
+import com.intermarche.moninter.ui.account.Field.PasswordField
+import com.intermarche.moninter.ui.account.Field.PhoneField
+import com.intermarche.moninter.utils.Either
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+@RunWith(RobolectricTestRunner::class)
+class PhoneFieldTest {
+
+    @Rule
+    @JvmField
+    val expect = Expect.create()
+
+    @Test
+    fun should_be_valid_with_spaces() {
+        val phoneField = PhoneField(Country("FRA", ""), false)
+        Truth.assertThat(phoneField.validate("01 23 45 67 89     ", true)).isEqualTo(Either(true, 0))
+    }
+
+    @Test
+    fun should_be_valid_without_spaces() {
+        val phoneField = PhoneField(Country("FRA", ""), false)
+        Truth.assertThat(phoneField.validate("0123456789", true)).isEqualTo(Either(true, 0))
+    }
+
+    @Test
+    fun should_be_valid_only_if_mobile() {
+        val phoneField = PhoneField(Country("FRA", ""), true)
+        expect.withFailureMessage("'0612345789' is valid")
+                .that(phoneField.validate("0612345789", true)).isEqualTo(Either(true, 0))
+        expect.withFailureMessage("'0712345689' is valid")
+                .that(phoneField.validate("0712345689", true)).isEqualTo(Either(true, 0))
+        expect.withFailureMessage("'0112345789' is not mobile")
+                .that(phoneField.validate("0112345789", true)).isEqualTo(Either(false, R.string.signup_error_invalid_phone))
+    }
+
+    @Test
+    fun should_not_start_with_08_or_00() {
+        val phoneField = PhoneField(Country("FRA", ""), false)
+        expect.withFailureMessage("Phone number should not start with 08")
+                .that(phoneField.validate("0823456789", true)).isEqualTo(Either(false, string.signup_error_invalid_phone))
+        expect.withFailureMessage("Phone number should not start with 00")
+                .that(phoneField.validate("0023456789", true)).isEqualTo(Either(false, string.signup_error_invalid_phone))
+    }
+
+}

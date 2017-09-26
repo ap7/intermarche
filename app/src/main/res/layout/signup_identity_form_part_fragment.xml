@@ -21,7 +21,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="33dp"
-            android:hint="Civilité"
+            android:hint="@string/signup_identity_part_field_gender"
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
             app:hintEnabled="true"
@@ -51,7 +51,7 @@
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Prénom"
+                android:hint="@string/signup_identity_part_field_firstname"
                 android:inputType="textPersonName"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
@@ -72,7 +72,7 @@
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Nom"
+                android:hint="@string/signup_identity_part_field_lastname"
                 android:inputType="textPersonName"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
@@ -94,8 +94,8 @@
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Numéro de téléphone"
-                android:inputType="textPersonName"
+                android:hint="@string/signup_identity_part_field_phone"
+                android:inputType="phone"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
                 />
@@ -112,7 +112,7 @@
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
             android:paddingTop="37dp"
-            android:text="Recevoir les promotions et news par email"/>
+            android:text="@string/signup_identity_part_field_optin_email"/>
 
         <com.intermarche.moninter.ui.account.FormTextInputLayout
             android:id="@+id/signup_identity_form_part_textinput_optin_email"
@@ -129,8 +129,8 @@
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Sélectionner"
-                android:inputType="textPersonName"
+                android:hint="@string/signup_optin_spinner_hint"
+                android:inputType="none"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"/>
 
@@ -144,7 +144,7 @@
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
             android:paddingTop="33dp"
-            android:text="Recevoir les promotions et news par SMS"/>
+            android:text="@string/signup_identity_part_field_optin_sms"/>
 
         <com.intermarche.moninter.ui.account.FormTextInputLayout
             android:id="@+id/signup_identity_form_part_textinput_optin_sms"
@@ -162,8 +162,8 @@
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Sélectionner"
-                android:inputType="textPersonName"
+                android:hint="@string/signup_optin_spinner_hint"
+                android:inputType="none"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"/>
 
@@ -187,7 +187,7 @@
             android:layout_marginEnd="@dimen/form_horizontal_margin"
             android:layout_marginStart="@dimen/form_horizontal_margin"
             android:layout_marginTop="37dp"
-            android:text="Créer un compte"
+            android:text="@string/signup_identity_part_cta"
             android:theme="@style/AppTheme.Button"/>
 
     </LinearLayout>

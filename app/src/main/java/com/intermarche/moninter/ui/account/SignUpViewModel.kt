@@ -1,22 +1,30 @@
 package com.intermarche.moninter.ui.account
 
+import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.data.account.Account.Country
 import com.intermarche.moninter.data.account.Account.Gender
 import com.intermarche.moninter.data.account.AccountBuilder
+import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.network.account.AccountService
 import com.intermarche.moninter.network.account.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.ui.account.SignUpViewModel.SignUpFormModel.OptinValue
 import io.reactivex.Completable
+import io.reactivex.Single
 import io.reactivex.internal.operators.completable.CompletableError
 
 
 class SignUpViewModel(private val accountService: AccountService,
+                      private val userPreferences: UserPreferences,
                       val form: SignUpFormModel,
                       val countries: List<Country>,
                       val genders: List<Gender>,
                       val optinValues: List<OptinValue>,
                       var shouldResetSignUpFlow: Boolean) {
 
+
+    fun observePreferedStore(): Single<Store> {
+        return Single.create { emitter -> emitter.onSuccess(userPreferences.getStore()!!) }
+    }
 
     fun validateCredentials(): Completable {
         val account = AccountBuilder.createAccount {

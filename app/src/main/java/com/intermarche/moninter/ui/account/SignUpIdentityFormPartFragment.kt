@@ -3,21 +3,25 @@ package com.intermarche.moninter.ui.account
 import android.content.Context
 import android.os.Bundle
 import android.support.v4.app.Fragment
+import android.support.v7.app.AlertDialog
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Button
 import com.intermarche.moninter.R
+import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.ui.account.Field.FirstNameField
 import com.intermarche.moninter.ui.account.Field.LastNameField
 import com.intermarche.moninter.ui.account.Field.PhoneField
-import com.intermarche.moninter.ui.home.HomeActivity
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
+import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
 import javax.inject.Inject
 
 class SignUpIdentityFormPartFragment : Fragment() {
@@ -91,10 +95,41 @@ class SignUpIdentityFormPartFragment : Fragment() {
         button.setOnClickListener { attemptSubmit() }
     }
 
+    private var alertDialog: AlertDialog? = null
+
+    private lateinit var disposable: CompositeDisposable
+
+    override fun onResume() {
+        super.onResume()
+        disposable = CompositeDisposable()
+    }
+
     private fun attemptSubmit() {
         if (formValidator.validateForm()) {
-            activity.goTo(HomeActivity.createIntent(activity))
+            viewModel.createAccount()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .subscribe(
+                            {
+                                activity.injector.releaseSignUpComponent()
+                                activity.goTo(SignUpSuccessActivity.createIntent(activity, viewModel.form.email!!))
+                            },
+                            { t ->
+                                Timber.w(t)
+                                alertDialog = activity.showAlertDialog {
+                                    setTitle(R.string.signup_email_error_dialog_unkown_title)
+                                    t.message?.let { setMessage(it) }
+                                    setPositiveButton(android.R.string.ok) { dialog, _ -> dialog.dismiss() }
+                                }
+                            }
+                    )
         }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        alertDialog?.dismiss()
+        disposable.dispose()
     }
 
 }

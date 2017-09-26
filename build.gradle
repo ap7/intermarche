@@ -37,6 +37,7 @@ ext {
     appcompat_version = "26.0.2"
     crashlytics_version = "2.6.8"
     constraint_layout_version = "1.0.2"
+    dagger_version = "2.11"
     glide_version = "4.0.0"
     guava_version = "20.0"
     junit_version = "4.12"
@@ -51,6 +52,7 @@ ext {
     rxandroid_version = "2.0.1"
     rxjava_version = "2.1.0"
     rxrelay_version = "2.0.0"
+    timber_version = "4.5.1"
     truth_version = "0.33"
 
 }

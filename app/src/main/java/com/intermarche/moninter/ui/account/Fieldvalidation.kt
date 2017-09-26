@@ -167,7 +167,7 @@ sealed class Field<T> {
     object LocalityField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (it.length > 38 || !Pattern.matches("^\\p{Lu}\\p{L}*(?:[\\s-]\\p{Lu}\\p{L}*)*\$", it)) {
+                if (it.length > 38) {
                     Either(false, R.string.signup_error_locality)
                 } else {
                     Either(true, 0)

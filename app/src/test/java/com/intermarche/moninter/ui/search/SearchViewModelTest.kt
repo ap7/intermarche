@@ -44,9 +44,7 @@ import io.reactivex.schedulers.Schedulers as RxScheduler
 @RunWith(RobolectricTestRunner::class)
 class SearchViewModelTest {
 
-    @Rule
-    @JvmField
-    val mockitoRule = MockitoJUnit.rule()
+    @Rule @JvmField val mockitoRule = MockitoJUnit.rule()
 
     @Mock lateinit var networkInfoService: NetworkInfoService
     @Mock lateinit var productRepository: ProductRepository

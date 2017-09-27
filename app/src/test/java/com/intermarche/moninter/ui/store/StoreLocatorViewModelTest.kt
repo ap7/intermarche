@@ -1,8 +1,6 @@
 package com.intermarche.moninter.ui.store
 
-import com.google.gson.Gson
-import com.intermarche.moninter.data.PreferencesStorage
-import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.UserProfile
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.LatLonBounds
 import com.intermarche.moninter.data.store.StoreRepository
@@ -27,14 +25,14 @@ class StoreLocatorViewModelTest {
 
     private lateinit var viewModel: StoreLocatorViewModel
 
-    @Mock lateinit var locationSource: LocationSource
-    @Mock lateinit var placeSearch: PlaceSearch
-    @Mock lateinit var storeRepository: StoreRepository
-    @Mock lateinit var prefsStorage: PreferencesStorage
+    @Mock private lateinit var locationSource: LocationSource
+    @Mock private lateinit var placeSearch: PlaceSearch
+    @Mock private lateinit var storeRepository: StoreRepository
+    @Mock private lateinit var userProfilePref: UserProfile
     private val locale = Locale.FRANCE
     @Before
     fun before() {
-        viewModel = StoreLocatorViewModel(locationSource, placeSearch, storeRepository, UserPreferences(prefsStorage, Gson()), locale)
+        viewModel = StoreLocatorViewModel(locationSource, placeSearch, storeRepository, userProfilePref, locale)
     }
 
     @Test

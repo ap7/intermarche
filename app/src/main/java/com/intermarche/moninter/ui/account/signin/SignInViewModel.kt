@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account
+package com.intermarche.moninter.ui.account.signin
 
 import com.intermarche.moninter.network.account.SignInService
 import io.reactivex.Completable

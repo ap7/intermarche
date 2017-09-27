@@ -118,7 +118,8 @@
     <string name="signup_part_pro_title">Mon identité</string>
     <string name="signup_identity_form_part_title">PARTICULIER</string>
     <string name="signup_identity_form_pro_title">PROFESSIONNEL</string>
-    <string name="signup_form_terms_of_service">En créant mon compte, je confirme avoir plus de 18 ans et j\'accepte <a href="https://www.intermarche.com/home/conditions-generales.html">les conditions générales d\'utilisation</a> du service.</string>
+    <string name="signup_form_terms_of_service">En créant mon compte, je confirme avoir plus de 18 ans et j\'accepte <a
+        href="https://www.intermarche.com/home/conditions-generales.html">les conditions générales d\'utilisation</a> du service.</string>
     <string name="signup_error_invalid_phone">Le numéro de téléphone doit être au format 0x xx xx xx xx</string>
     <string name="signup_email_error_dialog_already_exist_title">Cette adresse email est déjà associée à un compte.</string>
     <string name="signup_email_error_dialog_already_exist_message">Saisissez une autre adresse ou connectez vous avec une autre adresse</string>
@@ -141,10 +142,23 @@
 
     <string name="loyalty_association_text">Associez-la à votre compte en quelques étapes ! Munissez-vous de votre numéro fidélité (présent sur votre carte ou dans vos emails fidélité). Pour le reste, on s’occupe de tout.</string>
     <string name="loyalty_association_title">Associez ou créer votre carte</string>
-    <string name="loyalty_cta_associate">Associer une carte</string>
+    <string name="loyalty_associate_cta">Associer une carte</string>
+    <string name="loyalty_creation_field_gender">Civilité</string>
+    <string name="loyalty_creation_field_firstname">Prénom</string>
+    <string name="loyalty_creation_field_lastname">Nom</string>
+    <string name="loyalty_creation_field_phone">Numéro de téléphone</string>
+    <string name="loyalty_creation_field_optin_email">Recevoir les promotions et news par email</string>
+    <string name="loyalty_creation_field_optin_sms">Recevoir les promotions et news par SMS</string>
+    <string name="loyalty_creation_cta">Créer carte</string>
     <string name="loyalty_cta_create_card">Créer ma carte</string>
     <string name="loyalty_no_card_question">Pas encore de carte ?</string>
     <string name="loyalty_signin_desc">Vous devez être identifié pour associer ou créer une carte de fidélité</string>
+    <string name="loyalty_store_button">Suivant</string>
+    <string name="loyalty_store_selected_change">Changer</string>
+    <string name="loyalty_store_selected_title">MON MAGASIN FIDÉLITÉ</string>
+    <string name="loyalty_store_selected_postcode_town">%1$s %2$s</string>
+    <string name="loyalty_store_text">Choisissez votre magasin fidélité, dans lequel vous pourrez utiliser votre solde d\'euros disponibles sur votre carte Intermarché.</string>
+    <string name="loyalty_store_title">Votre magasin fidélité</string>
     <string name="loyalty_title">Ma carte fidélité</string>
     <string name="favourite_title">Habituels</string>
     <string name="account_title">Compte</string>

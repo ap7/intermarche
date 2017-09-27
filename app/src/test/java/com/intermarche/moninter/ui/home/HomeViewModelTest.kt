@@ -7,7 +7,7 @@ import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.Product.MeasureUnitCalculated
 import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.ShoppingCart
-import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.observers.TestObserver
 import org.junit.Before
@@ -24,7 +24,7 @@ class HomeViewModelTest {
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var viewModel: HomeViewModel
     @Mock lateinit var sharedPreferencesStorage: PreferencesStorage
-    private lateinit var userPreferences: UserPreferences
+    private lateinit var userPreferences: IntermarcheLocalPreferences
     private val locale = Locale.FRANCE
 
     private val product = Product(ean13 = "3571492480009",
@@ -48,7 +48,7 @@ class HomeViewModelTest {
     @Before
     fun before() {
         shoppingCart = MemoryShoppingCart()
-        userPreferences = UserPreferences(sharedPreferencesStorage, Gson())
+        userPreferences = IntermarcheLocalPreferences(sharedPreferencesStorage, Gson())
         viewModel = HomeViewModel(shoppingCart, locale, userPreferences)
     }
 

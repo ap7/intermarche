@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account
+package com.intermarche.moninter.ui.account.signin
 
 import android.app.Activity
 import android.os.Bundle
@@ -8,10 +8,11 @@ import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.LocalPreferences
 import com.intermarche.moninter.network.UnauthorizedException
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ui.account.SignUpEmailActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
@@ -40,7 +41,7 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
     private lateinit var disposable: CompositeDisposable
 
     private var alertDialog: AlertDialog? = null
-    @Inject lateinit var userPreferences: UserPreferences
+    @Inject lateinit var userPreferences: LocalPreferences
 
     @Inject lateinit var viewModel: SignInViewModel
 
@@ -53,7 +54,7 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        injector.appComponent().inject(this)
+        injector.signInComponent().inject(this)
         setSupportActionBar(findViewById(R.id.signin_toolbar))
 
         supportActionBar?.apply {

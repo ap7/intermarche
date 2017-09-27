@@ -5,7 +5,7 @@ import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
 import com.intermarche.moninter.data.ShoppingCart
-import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Maybe
 import io.reactivex.Observable
@@ -14,7 +14,7 @@ import java.util.Locale
 
 class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val locale: Locale,
-                    private val userPreferences: UserPreferences) {
+                    private val userPreferences: IntermarcheLocalPreferences) {
 
     private val currency = Currency.getInstance("EUR")
 

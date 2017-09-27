@@ -113,7 +113,7 @@ class ProductTest {
                                packaging = "La barquette de 4 tranches ",
                                priceOrigin = null,
                                price = 7.43,
-                               unitSalesPriceType = UnitSalesPriceTypeJson("P","€/Kilo"),
+                               unitSalesPriceType = UnitSalesPriceTypeJson("P", "€/Kilo"),
                                minAmount = 1,
                                maxAmount = 99,
                                stock = 500,
@@ -167,8 +167,8 @@ class ProductTest {
         val capacity = CapacityFormatter.formatCapacity(locale,
                                                         product.volume!!,
                                                         1000,
-                                                        if (product.type == PUV)"ml" else "g",
-                                                        if (product.type == PUV)"l" else "kg")
+                                                        if (product.type == PUV) "ml" else "g",
+                                                        if (product.type == PUV) "l" else "kg")
 
         Truth.assertThat(capacity).isEqualTo("500g")
     }
@@ -197,8 +197,8 @@ class ProductTest {
         val capacity = CapacityFormatter.formatCapacity(locale,
                                                         product.volume!!,
                                                         1000,
-                                                        if (product.type == PUV)"ml" else "g",
-                                                        if (product.type == PUV)"l" else "kg")
+                                                        if (product.type == PUV) "ml" else "g",
+                                                        if (product.type == PUV) "l" else "kg")
 
         Truth.assertThat(capacity).isEqualTo("1,3kg")
     }
@@ -227,8 +227,8 @@ class ProductTest {
         val capacity = CapacityFormatter.formatCapacity(locale,
                                                         product.volume!!,
                                                         1000,
-                                                        if (product.type == PUV)"ml" else "g",
-                                                        if (product.type == PUV)"l" else "kg")
+                                                        if (product.type == PUV) "ml" else "g",
+                                                        if (product.type == PUV) "l" else "kg")
 
         Truth.assertThat(capacity).isEqualTo("1,5l")
     }

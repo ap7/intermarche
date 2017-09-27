@@ -5,10 +5,10 @@ import android.content.SharedPreferences
 
 interface PreferencesStorage {
 
-    fun contains(savedStoreKey: String): Boolean
+    fun contains(key: String): Boolean
     fun get(key: String): String?
     fun save(key: String, value: String)
-    fun remove(savedStoreKey: String)
+    fun remove(key: String)
 }
 
 class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {
@@ -23,11 +23,11 @@ class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {
         sharedPref.edit().putString(key, value).apply()
     }
 
-    override fun contains(savedStoreKey: String): Boolean {
-        return sharedPref.contains(savedStoreKey)
+    override fun contains(key: String): Boolean {
+        return sharedPref.contains(key)
     }
 
-    override fun remove(savedStoreKey: String) {
-        sharedPref.edit().remove(savedStoreKey).apply()
+    override fun remove(key: String) {
+        sharedPref.edit().remove(key).apply()
     }
 }

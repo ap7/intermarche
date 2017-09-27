@@ -4,7 +4,7 @@ import android.graphics.Typeface
 import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
-import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.UserProfile
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.LatLonBounds
 import com.intermarche.moninter.data.store.Store
@@ -13,6 +13,8 @@ import com.intermarche.moninter.data.store.StoreRepository.Query
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
+import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
+import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import com.intermarche.moninter.utils.DistanceFormatter
 import com.jakewharton.rxrelay2.BehaviorRelay
@@ -26,7 +28,7 @@ import java.util.Locale
 class StoreLocatorViewModel(private val locationSource: LocationSource,
                             private val placeSearch: PlaceSearch,
                             private val storeRepository: StoreRepository,
-                            private val userPreferences: UserPreferences,
+                            private val userProfile: UserProfile,
                             private val locale: Locale) {
 
     private val DEFAULT_BOUNDARIES = LatLonBounds(northEast = LatLon(49.668785, 5.217207),
@@ -35,6 +37,17 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
     private val geocodeQueryRelay = PublishRelay.create<PlaceQuery>()
     private val errorsRelay = PublishRelay.create<Throwable>()
     private val storeServiceFilterRelay = BehaviorRelay.createDefault<List<StoreService>>(listOf(StoreService.NONE))
+
+
+    enum class StoreType(val value: Int) {
+        DRIVE(0),
+        LOYALTY(1);
+
+        companion object {
+            private val map = StoreType.values().associateBy(StoreType::value)
+            fun fromInt(type: Int) = map[type]
+        }
+    }
 
     fun observeLastKnownLocation(): Maybe<LatLon> {
         return locationSource.observeCurrentLocation()
@@ -109,12 +122,19 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
         return errorsRelay
     }
 
-    fun saveStore(store: Store) {
-        userPreferences.saveStore(store)
+    fun saveStore(store: Store, storeType: StoreType) {
+        when (storeType) {
+            DRIVE -> userProfile.saveStore(store)
+            LOYALTY -> userProfile.saveLoyaltyStore(store)
+        }
+
     }
 
-    fun getStore(): Store? {
-        return userPreferences.getStore()
+    fun getStore(storeType: StoreType): Store? {
+        return when (storeType) {
+            DRIVE -> userProfile.getStore()
+            LOYALTY -> userProfile.getLoyaltyStore() ?: userProfile.getStore()
+        }
     }
 
 }

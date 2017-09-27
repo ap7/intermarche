@@ -117,10 +117,10 @@ class StoreDetailLayoutManager(private val rootView: View) {
             for ((first, second) in store.eCommerceServices!!) {
                 View.inflate(rootView.context, R.layout.store_access_mode_cell, null).apply {
                     when (first) {
-                        AccessMode.DRIVE -> fillView(R.drawable.ic_directions_car, AccessMode.DRIVE.label, second, this)
-                        AccessMode.DRIVE_PEDESTRIAN -> fillView(R.drawable.ic_directions_walk, AccessMode.DRIVE_PEDESTRIAN.label, second, this)
-                        AccessMode.DELIVERY -> fillView(R.drawable.ic_local_shipping, AccessMode.DELIVERY.label, second, this)
-                        AccessMode.DRIVE24 -> fillView(R.drawable.ic_local_convenience_store, AccessMode.DRIVE24.label, second, this)
+                        AccessMode.DRIVE -> fillView(R.drawable.ic_drive, AccessMode.DRIVE.label, second, this)
+                        AccessMode.DRIVE_PEDESTRIAN -> fillView(R.drawable.ic_pedestrian, AccessMode.DRIVE_PEDESTRIAN.label, second, this)
+                        AccessMode.DELIVERY -> fillView(R.drawable.ic_shipping, AccessMode.DELIVERY.label, second, this)
+                        AccessMode.DRIVE24 -> fillView(R.drawable.ic_drive_24, AccessMode.DRIVE24.label, second, this)
                     }
                     addView(this)
                 }

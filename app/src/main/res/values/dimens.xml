@@ -1,6 +1,7 @@
 <resources>
     <dimen name="app_bar_height">290dp</dimen>
     <dimen name="store_locator_cell_service_ic_dimen">18dp</dimen>
+    <dimen name="store_locator_cell_min_height">100dp</dimen>
     <dimen name="product_cell_min_height">123dp</dimen>
     <dimen name="product_cell_image_normal_width">95dp</dimen>
     <dimen name="product_cell_image_expanded_width">125dp</dimen>

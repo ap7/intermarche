@@ -24,7 +24,7 @@
 
         <activity android:name=".ui.account.loyalty.LoyaltyStoreActivity"/>
 
-        <activity android:name=".ui.account.SignInActivity"/>
+        <activity android:name=".ui.account.signin.SignInActivity"/>
 
         <activity android:name=".ui.account.SignUpEmailActivity"
                   android:launchMode="singleTop"/>

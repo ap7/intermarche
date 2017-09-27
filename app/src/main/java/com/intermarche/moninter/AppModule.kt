@@ -16,8 +16,6 @@ import com.intermarche.moninter.data.UserProfile
 import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.network.account.AccountService
 import com.intermarche.moninter.network.account.NetworkAccountService
-import com.intermarche.moninter.network.account.NetworkSignInService
-import com.intermarche.moninter.network.account.SignInService
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.LocationProvider
@@ -83,11 +81,6 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideAccountService(gson: Gson): AccountService {
         return NetworkAccountService(HttpApiFactory(BuildConfig.ACCOUNT_API_BASE_URL).createHttpAPi(), gson)
-    }
-
-    @Provides
-    fun provideSignInService(userPreferences: OnlinePreferences, gson: Gson): SignInService {
-        return NetworkSignInService(HttpApiFactory(BuildConfig.SIGNIN_API_BASE_URL).createHttpAPi(), userPreferences, gson)
     }
 
     @Provides

@@ -9,6 +9,7 @@ import com.intermarche.moninter.network.account.AccountService
 import com.intermarche.moninter.network.account.SignInService
 import com.intermarche.moninter.ui.account.SignUpViewModel.SignUpFormModel
 import com.intermarche.moninter.ui.account.SignUpViewModel.SignUpFormModel.OptinValue
+import com.intermarche.moninter.ui.account.signin.SignInViewModel
 import dagger.Module
 import dagger.Provides
 

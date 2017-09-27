@@ -10,7 +10,7 @@ interface SignInService {
     fun signIn(email: String, password: String): Completable
 }
 
-class NetworkSignInService(private val signInApi: SignInApi, private val userPreferences: OnlinePreferences, private val gson: Gson) : SignInService {
+class DirectAccessSignInService(private val signInApi: SignInApi, private val userPreferences: OnlinePreferences, private val gson: Gson) : SignInService {
 
     override fun signIn(email: String, password: String): Completable {
         return signInApi.signIn(email = email,

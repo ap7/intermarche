@@ -14,7 +14,6 @@ interface SignUpComponent {
 
     fun inject(activity: LoyaltyStoreActivity)
     fun inject(activity: LoyaltyAssociationActivity)
-    fun inject(activity: SignInActivity)
 
     fun inject(fragment: SignUpIdentityFormPartFragment)
     fun inject(fragment: SignUpIdentityFormProFragment)

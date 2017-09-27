@@ -7,12 +7,13 @@ import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
 import android.view.View
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.color
-import com.intermarche.moninter.data.UserProfilePreferences
+import com.intermarche.moninter.data.UserProfile
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
@@ -26,28 +27,30 @@ import javax.inject.Inject
 
 class LoyaltyStoreActivity : BaseActivity(R.layout.loyalty_store_activity) {
 
-    @Inject lateinit var userPreferences: UserProfilePreferences
+    @Inject lateinit var userPreferences: UserProfile
 
     private val storeChange by bindView<TextView>(R.id.loyalty_store_selectedstore_change)
     private val storeName by bindView<TextView>(R.id.loyalty_store_selectedstore_name)
     private val storeAddress by bindView<TextView>(R.id.loyalty_store_selectedstore_address)
     private val storeCity by bindView<TextView>(R.id.loyalty_store_selectedstore_city)
-    private val drive by bindView<ImageView>(R.id.store_locator_store_cell_drive)
-    private val drivePedestrian by bindView<ImageView>(R.id.store_locator_store_cell_drive_pedestrian)
-    private val delivery by bindView<ImageView>(R.id.store_locator_store_cell_delivery)
-    private val drive24 by bindView<ImageView>(R.id.store_locator_store_cell_drive_24)
-    private val gas by bindView<ImageView>(R.id.store_locator_store_cell_gas)
+    private val drive by bindView<ImageView>(R.id.loyalty_store_cell_drive)
+    private val drivePedestrian by bindView<ImageView>(R.id.loyalty_store_cell_drive_pedestrian)
+    private val delivery by bindView<ImageView>(R.id.loyalty_store_cell_delivery)
+    private val drive24 by bindView<ImageView>(R.id.loyalty_store_cell_drive_24)
+    private val gas by bindView<ImageView>(R.id.loyalty_store_cell_gas)
+    private val nextButton by bindView<Button>(R.id.loyalty_store_next_button)
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        injector.appComponent().inject(this)
+        injector.signUpComponent().inject(this)
 
         storeChange.apply {
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
             setOnClickListener { StoreLocatorActivity.startForResult(this@LoyaltyStoreActivity, 1, StoreType.LOYALTY) }
         }
         bindStore(userPreferences.getLoyaltyStore()!!)
+        nextButton.setOnClickListener {  }
     }
 
     private fun bindStore(store: Store) {

@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.account
 
 import com.google.gson.Gson
+import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.PreferencesStorage
-import com.intermarche.moninter.data.UserPreferences
 import com.intermarche.moninter.network.account.AccountService
 import com.intermarche.moninter.network.account.NetworkAccountService.FieldError
 import com.intermarche.moninter.network.account.NetworkAccountService.FieldValidationException
@@ -37,7 +37,7 @@ class SignUpViewModelTest {
     @Before
     fun before() {
         viewModel = SignUpViewModel(mockedAccountService,
-                                    UserPreferences(prefsStorage, Gson()),
+                                    IntermarcheLocalPreferences(prefsStorage, Gson()),
                                     SignUpFormModel(null),
                                     listOf(),
                                     listOf(),
@@ -83,7 +83,7 @@ class SignUpViewModelTest {
         )
         val observer = TestObserver<Unit>()
         viewModel.validateCredentials().subscribe(observer)
-        observer.assertError(UnexpectedAccoundException::class.java)
+        observer.assertError(UnexpectedAccountException::class.java)
         observer.assertErrorMessage("""
             |- message1
             |- message2
@@ -96,7 +96,7 @@ class SignUpViewModelTest {
 
         val observer = TestObserver<Unit>()
         viewModel.validateCredentials().subscribe(observer)
-        observer.assertError(UnexpectedAccoundException::class.java)
+        observer.assertError(UnexpectedAccountException::class.java)
         observer.assertErrorMessage(null)
     }
 }

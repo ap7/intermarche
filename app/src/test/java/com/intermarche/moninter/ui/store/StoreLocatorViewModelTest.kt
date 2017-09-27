@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.store
 
-import com.intermarche.moninter.data.UserProfilePreferences
+import com.intermarche.moninter.data.UserProfile
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.LatLonBounds
 import com.intermarche.moninter.data.store.StoreRepository
@@ -28,7 +28,7 @@ class StoreLocatorViewModelTest {
     @Mock private lateinit var locationSource: LocationSource
     @Mock private lateinit var placeSearch: PlaceSearch
     @Mock private lateinit var storeRepository: StoreRepository
-    @Mock private lateinit var userProfilePref: UserProfilePreferences
+    @Mock private lateinit var userProfilePref: UserProfile
     private val locale = Locale.FRANCE
     @Before
     fun before() {

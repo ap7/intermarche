@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.account
 
-import com.intermarche.moninter.data.UserPreferences
+import com.intermarche.moninter.data.LocalPreferences
 import com.intermarche.moninter.data.account.Account.Country
 import com.intermarche.moninter.data.account.Account.Gender
 import com.intermarche.moninter.data.account.AccountBuilder
@@ -14,7 +14,7 @@ import io.reactivex.internal.operators.completable.CompletableError
 
 
 class SignUpViewModel(private val accountService: AccountService,
-                      private val userPreferences: UserPreferences,
+                      private val userPreferences: LocalPreferences,
                       val form: SignUpFormModel,
                       val countries: List<Country>,
                       val genders: List<Gender>,
@@ -88,10 +88,10 @@ class SignUpViewModel(private val accountService: AccountService,
                     t.errors.find { it.code == "erreur.compte.inactif" } != null -> {
                         Completable.error(InactiveAccountException())
                     }
-                    else -> CompletableError(UnexpectedAccoundException(t.errors.joinToString("\n") { "- ${it.message}" }))
+                    else -> CompletableError(UnexpectedAccountException(t.errors.joinToString("\n") { "- ${it.message}" }))
                 }
             }
-            else -> CompletableError(UnexpectedAccoundException())
+            else -> CompletableError(UnexpectedAccountException())
         }
     }
 
@@ -128,4 +128,4 @@ class SignUpViewModel(private val accountService: AccountService,
 
 class EmailAlreadyExistException : Exception()
 class InactiveAccountException : Exception()
-class UnexpectedAccoundException(message: String? = null) : Exception(message)
+class UnexpectedAccountException(message: String? = null) : Exception(message)

@@ -12,19 +12,19 @@ import org.robolectric.RobolectricTestRunner
 class RequiredFieldTest {
 
     @Test
-    fun should_not_be_valid_if_text_is_empty_and_required(){
+    fun should_not_be_valid_if_text_is_empty_and_required() {
         Truth.assertThat(RequiredField.validate("", true))
                 .isEqualTo(Either(false, R.string.signup_error_field_required))
     }
 
     @Test
-    fun should_not_be_valid_if_text_is_blank_and_required(){
+    fun should_not_be_valid_if_text_is_blank_and_required() {
         Truth.assertThat(RequiredField.validate("        ", true))
                 .isEqualTo(Either(false, R.string.signup_error_field_required))
     }
 
     @Test
-    fun should_be_valid_if_text_is_empty_and_not_required(){
+    fun should_be_valid_if_text_is_empty_and_not_required() {
         Truth.assertThat(RequiredField.validate("", false))
                 .isEqualTo(Either(true, 0))
     }

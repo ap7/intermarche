@@ -107,7 +107,7 @@ class SearchViewModelTest {
     @Test
     fun should_compute_search_with_sort_order_default_when_no_sort_order_set() {
         given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
-        given(productRepository.searchProduct(Query("pdvId", "query", 1, DEFAULT))).will {
+        given(productRepository.searchProduct(Query("pdvId", "query", 0, DEFAULT))).will {
             Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(arrayListOf()) }
         }
 
@@ -126,13 +126,13 @@ class SearchViewModelTest {
         val capDescList3 = mutableListOf<Product>(mockedRandomProductFixedEan(3))
 
         given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
-        given(productRepository.searchProduct(Query("pdvId", "query", 1, DEFAULT))).will {
+        given(productRepository.searchProduct(Query("pdvId", "query", 0, DEFAULT))).will {
             Single.create<List<Product>> { emitter -> emitter.onSuccess(defaultList1) }
         }
-        given(productRepository.searchProduct(Query("pdvId", "query", 1, PRICE_ASC))).will {
+        given(productRepository.searchProduct(Query("pdvId", "query", 0, PRICE_ASC))).will {
             Single.create<List<Product>> { emitter -> emitter.onSuccess(priceAscList2) }
         }
-        given(productRepository.searchProduct(Query("pdvId", "query", 1, CAP_DESC))).will {
+        given(productRepository.searchProduct(Query("pdvId", "query", 0, CAP_DESC))).will {
             Single.create<List<Product>> { emitter -> emitter.onSuccess(capDescList3) }
         }
         val observer = TestObserver<List<ProductCellLayout.Model>>()

@@ -53,7 +53,7 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        injector.appComponent().inject(this)
+        injector.signUpComponent().inject(this)
         setSupportActionBar(findViewById(R.id.signin_toolbar))
 
         supportActionBar?.apply {

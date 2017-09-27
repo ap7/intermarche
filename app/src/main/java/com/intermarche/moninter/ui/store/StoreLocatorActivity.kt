@@ -32,7 +32,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.IntermarcheOnlinePreferences
-import com.intermarche.moninter.data.IntermarcheUserProfilePreferences
+import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.NetworkStoreRepository
 import com.intermarche.moninter.data.store.Store
@@ -98,8 +98,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                                         .build(),
                                                 Geocoder(this, Locale.getDefault())),
                 storeRepository = NetworkStoreRepository(HttpApiFactory(BuildConfig.STORE_API_BASE_URL).createHttpAPi()),
-                userPreferences = IntermarcheUserProfilePreferences(IntermarcheLocalPreferences(AndroidSharedPreferencesStorage(this), Gson()),
-                                                                    IntermarcheOnlinePreferences(AndroidSharedPreferencesStorage(this), Gson())),
+                userProfile = IntermarcheUserProfile(IntermarcheLocalPreferences(AndroidSharedPreferencesStorage(this), Gson()),
+                                                     IntermarcheOnlinePreferences(AndroidSharedPreferencesStorage(this), Gson())),
                 locale = Locale.getDefault()
         )
     }
@@ -135,7 +135,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
                 override fun onStoreClick(store: Model) {
                     shouldCenterMap = false
-                    StoreDetailActivity.startForResult(this@StoreLocatorActivity, store.store, DETAIL_REQUEST_CODE)
+                    StoreDetailActivity.startForResult(this@StoreLocatorActivity, store.store, storeType, DETAIL_REQUEST_CODE)
                 }
             }
             onFilterClickListener = object : OnFilterClickListener {
@@ -309,7 +309,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
         compositeDisposable += storeMapManager.observeStoreClicked().subscribe {
             shouldCenterMap = false
-            goTo(StoreDetailActivity.createIntent(this@StoreLocatorActivity, it.store))
+            goTo(StoreDetailActivity.createIntent(this@StoreLocatorActivity, it.store, storeType))
         }
     }
 

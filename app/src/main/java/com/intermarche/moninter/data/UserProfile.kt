@@ -3,10 +3,10 @@ package com.intermarche.moninter.data
 import com.intermarche.moninter.data.auth.AuthToken
 import com.intermarche.moninter.data.store.Store
 
-interface UserProfilePreferences : OnlinePreferences, LocalPreferences
+interface UserProfile : OnlinePreferences, LocalPreferences
 
-class IntermarcheUserProfilePreferences(private val localPreferences: LocalPreferences,
-                                        private val onlinePreferences: OnlinePreferences) : UserProfilePreferences {
+class IntermarcheUserProfile(private val localPreferences: LocalPreferences,
+                             private val onlinePreferences: OnlinePreferences) : UserProfile {
 
     override fun saveStore(store: Store) {
         localPreferences.saveStore(store)

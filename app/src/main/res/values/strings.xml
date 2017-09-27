@@ -143,6 +143,13 @@
     <string name="loyalty_association_text">Associez-la à votre compte en quelques étapes ! Munissez-vous de votre numéro fidélité (présent sur votre carte ou dans vos emails fidélité). Pour le reste, on s’occupe de tout.</string>
     <string name="loyalty_association_title">Associez ou créer votre carte</string>
     <string name="loyalty_associate_cta">Associer une carte</string>
+    <string name="loyalty_creation_field_gender">Civilité</string>
+    <string name="loyalty_creation_field_firstname">Prénom</string>
+    <string name="loyalty_creation_field_lastname">Nom</string>
+    <string name="loyalty_creation_field_phone">Numéro de téléphone</string>
+    <string name="loyalty_creation_field_optin_email">Recevoir les promotions et news par email</string>
+    <string name="loyalty_creation_field_optin_sms">Recevoir les promotions et news par SMS</string>
+    <string name="loyalty_creation_cta">Créer carte</string>
     <string name="loyalty_cta_create_card">Créer ma carte</string>
     <string name="loyalty_no_card_question">Pas encore de carte ?</string>
     <string name="loyalty_signin_desc">Vous devez être identifié pour associer ou créer une carte de fidélité</string>

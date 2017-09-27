@@ -11,37 +11,36 @@ import android.os.Bundle
 import android.support.v4.content.ContextCompat
 import android.support.v7.widget.Toolbar
 import android.widget.Toast
-import com.google.android.gms.location.LocationServices
-import com.google.gson.Gson
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
-import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.data.store.Store.Address
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.store.StoreDetailLayoutManager.OnCtaClickListener
+import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
 import java.util.Locale
-import kotlin.LazyThreadSafetyMode.NONE
+import javax.inject.Inject
 
 
 class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
 
     companion object {
         private const val EXTRA_STORE = "EXTRA_STORE"
+        private const val EXTRA_STORE_TYPE = "EXTRA_STORE_TYPE"
 
-        fun createIntent(source: Context, store: Store): Intent {
+        fun createIntent(source: Context, store: Store, storeType: StoreType): Intent {
             return source.intentFor<StoreDetailActivity>().apply {
-                Parcels.wrap(store)
-                putExtra(StoreDetailActivity.EXTRA_STORE, Parcels.wrap(store))
+                putExtra(EXTRA_STORE_TYPE, storeType.value)
+                putExtra(EXTRA_STORE, Parcels.wrap(store))
             }
         }
 
-        fun startForResult(source: Activity, store: Store, requestCode: Int) {
-            source.startActivityForResult(createIntent(source, store), requestCode)
+        fun startForResult(source: Activity, store: Store, storeType: StoreType, requestCode: Int) {
+            source.startActivityForResult(createIntent(source, store, storeType), requestCode)
         }
     }
 
@@ -50,15 +49,11 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
     private lateinit var storeMapManager: StoreMapManager
     private lateinit var storeDetailLayoutManager: StoreDetailLayoutManager
 
+    private var storeType = StoreType.DRIVE
+
     private lateinit var store: Store
 
-    private val viewModel by lazy(NONE) {
-        StoreDetailViewModel(
-                locationSource = AndroidLocationSource(this,
-                                                       AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this))),
-                userPreferences = IntermarcheLocalPreferences(AndroidSharedPreferencesStorage(this), Gson())
-        )
-    }
+    @Inject lateinit var viewModel: StoreDetailViewModel
 
     private var locationPermissionGranted: Boolean = false
 
@@ -66,7 +61,9 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         super.onCreate(savedInstanceState)
         val toolbar = findViewById<Toolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
-        if (intent.hasExtra(EXTRA_STORE)) store = Parcels.unwrap(intent.getParcelableExtra(EXTRA_STORE))
+        injector.appComponent().inject(this)
+        store = Parcels.unwrap(intent.getParcelableExtra(EXTRA_STORE))
+        storeType = StoreType.fromInt(intent.getIntExtra(StoreLocatorActivity.EXTRA_STORE_TYPE, StoreType.DRIVE.value))!!
 
         val mapFragment = supportFragmentManager.findFragmentById(R.id.store_map) as TouchableMapFragment
         storeMapManager = StoreMapManager(mapFragment).apply {
@@ -89,7 +86,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
                 }
 
                 override fun onStoreChosen(store: Store) {
-                    viewModel.saveStore(store)
+                    viewModel.saveStore(store, storeType)
                     Toast.makeText(this@StoreDetailActivity, R.string.store_locator_store_update_toast, Toast.LENGTH_SHORT).show()
                     setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, Parcels.wrap(store)) })
                     finish()
@@ -115,7 +112,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
 
             }
         }
-        val myStoreId = viewModel.getStore()?.id
+        val myStoreId = viewModel.getStore(storeType)?.id
         storeDetailLayoutManager.bind(store, myStoreId.equals(store.id))
     }
 

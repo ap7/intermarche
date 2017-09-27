@@ -4,7 +4,7 @@ import android.graphics.Typeface
 import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
-import com.intermarche.moninter.data.UserProfilePreferences
+import com.intermarche.moninter.data.UserProfile
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.LatLonBounds
 import com.intermarche.moninter.data.store.Store
@@ -28,7 +28,7 @@ import java.util.Locale
 class StoreLocatorViewModel(private val locationSource: LocationSource,
                             private val placeSearch: PlaceSearch,
                             private val storeRepository: StoreRepository,
-                            private val userPreferences: UserProfilePreferences,
+                            private val userProfile: UserProfile,
                             private val locale: Locale) {
 
     private val DEFAULT_BOUNDARIES = LatLonBounds(northEast = LatLon(49.668785, 5.217207),
@@ -124,16 +124,16 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
 
     fun saveStore(store: Store, storeType: StoreType) {
         when (storeType) {
-            DRIVE -> userPreferences.saveStore(store)
-            LOYALTY -> userPreferences.saveLoyaltyStore(store)
+            DRIVE -> userProfile.saveStore(store)
+            LOYALTY -> userProfile.saveLoyaltyStore(store)
         }
 
     }
 
     fun getStore(storeType: StoreType): Store? {
         return when (storeType) {
-            DRIVE -> userPreferences.getStore()
-            LOYALTY -> userPreferences.getLoyaltyStore() ?: userPreferences.getStore()
+            DRIVE -> userProfile.getStore()
+            LOYALTY -> userProfile.getLoyaltyStore() ?: userProfile.getStore()
         }
     }
 

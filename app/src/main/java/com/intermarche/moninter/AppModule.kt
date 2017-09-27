@@ -2,23 +2,30 @@ package com.intermarche.moninter
 
 import android.app.Application
 import android.content.Context
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
 import com.google.gson.Gson
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.IntermarcheOnlinePreferences
-import com.intermarche.moninter.data.IntermarcheUserProfilePreferences
+import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.LocalPreferences
 import com.intermarche.moninter.data.OnlinePreferences
 import com.intermarche.moninter.data.PreferencesStorage
-import com.intermarche.moninter.data.UserProfilePreferences
+import com.intermarche.moninter.data.UserProfile
 import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.network.account.AccountService
 import com.intermarche.moninter.network.account.NetworkAccountService
 import com.intermarche.moninter.network.account.NetworkSignInService
 import com.intermarche.moninter.network.account.SignInService
-import com.intermarche.moninter.ui.account.SignInViewModel
+import com.intermarche.moninter.ui.store.AndroidLocationProvider
+import com.intermarche.moninter.ui.store.AndroidLocationSource
+import com.intermarche.moninter.ui.store.LocationProvider
+import com.intermarche.moninter.ui.store.LocationSource
+import com.intermarche.moninter.ui.store.StoreDetailViewModel
 import dagger.Module
 import dagger.Provides
+import java.util.Locale
 import javax.inject.Singleton
 
 @Module
@@ -32,7 +39,7 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideGson(): Gson = Gson()
 
-    /*@Provides
+    @Provides
     @Singleton
     fun provideLocale(): Locale = Locale.getDefault()
 
@@ -42,47 +49,11 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideLocationProvider(context: Context, fusedLocationProviderClient: FusedLocationProviderClient): LocationProvider = AndroidLocationProvider(fusedLocationProviderClient)
+    fun provideLocationProvider(fusedLocationProviderClient: FusedLocationProviderClient): LocationProvider = AndroidLocationProvider(fusedLocationProviderClient)
 
     @Provides
     @Singleton
     fun provideLocationSource(context: Context, locationProvider: LocationProvider): LocationSource = AndroidLocationSource(context, locationProvider)
-
-    @Provides
-    @Singleton
-    fun provideGeoDataApi(): GeoDataApi = Places.GeoDataApi
-
-    @Provides
-    @Singleton
-    fun provideGoogleApiClient(context: Context): GoogleApiClient {
-        return GoogleApiClient.Builder(context)
-                .addApi(Places.GEO_DATA_API)
-                .build()
-    }
-
-    @Provides
-    @Singleton
-    fun provideGeoCoder(context: Context, locale: Locale): Geocoder = Geocoder(context, locale)
-
-    @Provides
-    @Singleton
-    fun providePlaceSearch(geoDataApi: GeoDataApi, googleApiClient: GoogleApiClient, geocoder: Geocoder): PlaceSearch {
-        return GooglePlaceSearch(geoDataApi = geoDataApi, googleApiClient = googleApiClient, geocoder = geocoder)
-    }
-
-       @Provides
-    fun provideStoreRepository(): StoreRepository {
-        return NetworkStoreRepository(HttpApiFactory(BuildConfig.STORE_API_BASE_URL).createHttpAPi())
-    }
-
-    @Provides
-    fun provideStoreLocatorViewModel(locationSource: LocationSource,
-                                     placeSearch: PlaceSearch,
-                                     storeRepository: StoreRepository,
-                                     userPreferences: UserProfilePreferences,
-                                     locale: Locale): StoreLocatorViewModel {
-        return StoreLocatorViewModel(locationSource, placeSearch, storeRepository, userPreferences, locale)
-    }*/
 
     @Provides
     @Singleton
@@ -105,8 +76,8 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideUserProfilePreferences(localPreferences: LocalPreferences, onlinePreferences: OnlinePreferences):
-            UserProfilePreferences {
-        return IntermarcheUserProfilePreferences(localPreferences, onlinePreferences)
+            UserProfile {
+        return IntermarcheUserProfile(localPreferences, onlinePreferences)
     }
 
     @Provides
@@ -120,7 +91,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideSignInViewModel(signInService: SignInService): SignInViewModel {
-        return SignInViewModel(signInService)
+    fun provideStoreDetailViewModel(locationSource: LocationSource,
+                                    userPreferences: UserProfile): StoreDetailViewModel {
+        return StoreDetailViewModel(locationSource, userPreferences)
     }
 }

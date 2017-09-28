@@ -48,6 +48,20 @@
 
         </android.support.v7.widget.Toolbar>
 
+        <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+            android:id="@+id/product_search_progressbar2"
+            style="@style/Widget.MaterialProgressBar.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:indeterminate="true"
+            android:visibility="invisible"
+            compat:layout_constraintLeft_toLeftOf="@+id/search_result_list_header"
+            compat:layout_constraintRight_toRightOf="@+id/search_result_list_header"
+            compat:layout_constraintTop_toTopOf="@+id/search_result_list_header"
+            compat:mpb_progressStyle="horizontal"
+            compat:mpb_useIntrinsicPadding="false"
+            tools:visibility="visible"/>
+
         <com.intermarche.moninter.ui.search.SearchListHeaderLayout
             android:id="@+id/search_result_list_header"
             android:layout_width="match_parent"
@@ -74,6 +88,7 @@
                       tools:visibility="visible"/>
 
         </com.intermarche.moninter.ui.search.SearchListHeaderLayout>
+
     </android.support.design.widget.AppBarLayout>
 
     <com.intermarche.moninter.ui.widget.EmptyRecyclerView

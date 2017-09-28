@@ -8,7 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
-import android.widget.Button
+import br.com.simplepass.loading_button_lib.customViews.CircularProgressButton
 import com.intermarche.moninter.R
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.ui.account.Field.FirstNameField
@@ -32,7 +32,7 @@ class SignUpIdentityFormPartFragment : Fragment() {
     private val phoneInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_textinput_phone)
     private val optinSms by bindView<AutoCompleteSpinner>(R.id.signup_identity_form_optin_sms_autocomplete)
     private val optinEmail by bindView<AutoCompleteSpinner>(R.id.signup_identity_form_optin_email_autocomplete)
-    private val button by bindView<Button>(R.id.signup_identity_form_next_button)
+    private val button by bindView<CircularProgressButton>(R.id.signup_identity_form_next_button)
 
     private val formValidator = FormValidator()
 
@@ -109,6 +109,8 @@ class SignUpIdentityFormPartFragment : Fragment() {
             viewModel.createAccount()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
+                    .doOnSubscribe {button.startAnimation()}
+                    .doFinally {button.revertAnimation()}
                     .subscribe(
                             {
                                 activity.injector.releaseSignUpComponent()
@@ -132,4 +134,8 @@ class SignUpIdentityFormPartFragment : Fragment() {
         disposable.dispose()
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        button.dispose()
+    }
 }

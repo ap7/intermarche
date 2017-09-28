@@ -4,8 +4,8 @@ import android.content.Context
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.widget.ArrayAdapter
-import android.widget.Button
 import android.widget.ScrollView
+import br.com.simplepass.loading_button_lib.customViews.CircularProgressButton
 import com.intermarche.moninter.R
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
@@ -56,7 +56,7 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
     private val optinMail by bindView<AutoCompleteSpinner>(R.id.signup_pro_optin_mail_autocomplete)
     private val optinShareDetails by bindView<AutoCompleteSpinner>(R.id.signup_pro_optin_share_details_autocomplete)
 
-    private val button by bindView<Button>(R.id.signup_pro_next_button)
+    private val button by bindView<CircularProgressButton>(R.id.signup_pro_next_button)
 
     private val disposable = CompositeDisposable()
     private val formValidator = FormValidator()
@@ -191,6 +191,8 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
                 disposable += viewModel.createAccount()
                         .subscribeOn(ItmSchedulers.io())
                         .observeOn(ItmSchedulers.mainThread())
+                        .doOnSubscribe { button.startAnimation() }
+                        .doFinally { button.revertAnimation() }
                         .subscribe(
                                 {
                                     goTo(SignUpSuccessActivity.createIntent(this, viewModel.form.email!!))
@@ -230,5 +232,10 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
         super.onPause()
         disposable.clear()
         alertDialog?.dismiss()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        button.dispose()
     }
 }

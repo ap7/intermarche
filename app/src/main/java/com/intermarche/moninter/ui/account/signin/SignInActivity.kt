@@ -4,8 +4,8 @@ import android.app.Activity
 import android.os.Bundle
 import android.support.design.widget.TextInputLayout
 import android.support.v7.app.AlertDialog
-import android.widget.Button
 import android.widget.TextView
+import br.com.simplepass.loading_button_lib.customViews.CircularProgressButton
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.LocalPreferences
@@ -45,7 +45,7 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
 
     @Inject lateinit var viewModel: SignInViewModel
 
-    private val signInNextButton by bindView<Button>(R.id.signin_next_button)
+    private val signInNextButton by bindView<CircularProgressButton>(R.id.signin_next_button)
     private val createSignUpCta by bindView<TextView>(R.id.signin_signup_cta)
 
     private val descriptionTextView by bindView<TextView>(R.id.signin_description)
@@ -77,6 +77,8 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
         disposable += viewModel.signIn(emailInputLayout.text!!, passwordInputLayout.text!!)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe { signInNextButton.startAnimation() }
+                .doFinally { signInNextButton.revertAnimation() }
                 .subscribe({
                                setResult(RESULT_OK)
                                finish()
@@ -110,5 +112,10 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
     override fun onStop() {
         super.onStop()
         disposable.dispose()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        signInNextButton.dispose()
     }
 }

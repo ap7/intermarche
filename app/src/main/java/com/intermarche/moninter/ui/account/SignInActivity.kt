@@ -73,13 +73,13 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
     }
 
     private fun attemptSignIn() {
-        signInNextButton.startAnimation()
         disposable += viewModel.signIn(emailInputLayout.text!!, passwordInputLayout.text!!)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe { signInNextButton.startAnimation() }
+                .doFinally { signInNextButton.revertAnimation() }
                 .subscribe({
                                setResult(RESULT_OK)
-                               signInNextButton.revertAnimation()
                                finish()
                            },
                            { t ->
@@ -99,7 +99,6 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
                                        }
                                    }
                                }
-                               signInNextButton.revertAnimation()
                            })
 
     }
@@ -112,5 +111,10 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
     override fun onStop() {
         super.onStop()
         disposable.dispose()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        signInNextButton.dispose()
     }
 }

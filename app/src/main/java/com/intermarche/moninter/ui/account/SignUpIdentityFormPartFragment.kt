@@ -105,14 +105,14 @@ class SignUpIdentityFormPartFragment : Fragment() {
     }
 
     private fun attemptSubmit() {
-        button.startAnimation()
         if (formValidator.validateForm()) {
             viewModel.createAccount()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
+                    .doOnSubscribe {button.startAnimation()}
+                    .doFinally {button.revertAnimation()}
                     .subscribe(
                             {
-                                button.revertAnimation()
                                 activity.injector.releaseSignUpComponent()
                                 activity.goTo(SignUpSuccessActivity.createIntent(activity, viewModel.form.email!!))
                             },
@@ -123,10 +123,9 @@ class SignUpIdentityFormPartFragment : Fragment() {
                                     t.message?.let { setMessage(it) }
                                     setPositiveButton(android.R.string.ok) { dialog, _ -> dialog.dismiss() }
                                 }
-                                button.revertAnimation()
                             }
                     )
-        } else button.revertAnimation()
+        }
     }
 
     override fun onPause() {
@@ -135,4 +134,8 @@ class SignUpIdentityFormPartFragment : Fragment() {
         disposable.dispose()
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        button.dispose()
+    }
 }

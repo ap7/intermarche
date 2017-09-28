@@ -187,14 +187,14 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
     override fun onResume() {
         super.onResume()
         button.setOnClickListener {
-            button.startAnimation()
             if (formValidator.validateForm()) {
                 disposable += viewModel.createAccount()
                         .subscribeOn(ItmSchedulers.io())
                         .observeOn(ItmSchedulers.mainThread())
+                        .doOnSubscribe { button.startAnimation() }
+                        .doFinally { button.revertAnimation() }
                         .subscribe(
                                 {
-                                    button.revertAnimation()
                                     goTo(SignUpSuccessActivity.createIntent(this, viewModel.form.email!!))
                                     injector.releaseSignUpComponent()
                                 },
@@ -222,10 +222,9 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
                                             }
                                         }
                                     }
-                                    button.revertAnimation()
                                 }
                         )
-            } else button.revertAnimation()
+            }
         }
     }
 
@@ -233,5 +232,10 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
         super.onPause()
         disposable.clear()
         alertDialog?.dismiss()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        button.dispose()
     }
 }

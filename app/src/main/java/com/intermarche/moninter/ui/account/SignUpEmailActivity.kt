@@ -115,14 +115,15 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
     }
 
     private fun attemptSubmit() {
-        progressButton.startAnimation()
+
         if (formValidator.validateForm()) {
             disposable += viewModel.validateCredentials()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
+                    .doOnSubscribe { progressButton.startAnimation() }
+                    .doFinally { progressButton.revertAnimation() }
                     .subscribe(
                             {
-                                progressButton.revertAnimation()
                                 goTo(SignUpIdentityActivity.createIntent(this@SignUpEmailActivity))
                             },
                             { t ->
@@ -149,11 +150,9 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
                                         }
                                     }
                                 }
-                                progressButton.revertAnimation()
                             }
-
                     )
-        } else progressButton.revertAnimation()
+        }
     }
 
     override fun onPause() {
@@ -164,5 +163,10 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
     override fun onStop() {
         super.onStop()
         disposable.dispose()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        progressButton.dispose()
     }
 }

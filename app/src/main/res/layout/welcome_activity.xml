@@ -20,9 +20,10 @@
             style="@style/AppTheme.TextAppearance.Title.H1"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Bienvenue"/>
+            android:text="@string/welcome_title"/>
 
     </android.support.v7.widget.Toolbar>
+
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -43,7 +44,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:text="Déjà enregistré ?"
+                    android:text="@string/welcome_signin_title"
                     android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
                     />
 
@@ -83,14 +84,17 @@
 
                 </com.intermarche.moninter.ui.account.FormTextInputLayout>
 
-                <Button
+                <br.com.simplepass.loading_button_lib.customViews.CircularProgressButton
                     android:id="@+id/welcome_signin_button"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
                     android:layout_marginTop="@dimen/form_horizontal_margin"
-                    android:text="Se connecter"
                     android:theme="@style/AppTheme.Button"
+                    android:text="@string/welcome_signin_cta"
                     />
+
+                <Button android:layout_width="match_parent" android:layout_height="wrap_content"/>
             </LinearLayout>
 
             <LinearLayout android:layout_width="match_parent"
@@ -104,7 +108,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Commencer vos courses"
+                    android:text="@string/welcome_start_shopping_title"
                     android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
                     />
 
@@ -112,7 +116,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:text="En premier temps choisissez un magasin. Vous pourrez créer un compte par la suite."
+                    android:text="@string/welcome_start_shopping_description"
                     android:textAppearance="@style/AppTheme.TextAppearance"
                     />
 
@@ -121,7 +125,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="28dp"
-                    android:text="Entrer dans un magasin"
+                    android:text="@string/welcome_start_shopping_cta"
                     android:theme="@style/AppTheme.Button"
                     />
 

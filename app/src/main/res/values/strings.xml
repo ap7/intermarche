@@ -196,5 +196,11 @@
     <string name="signup_pro_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.</string>
     <string name="signup_pro_cta">Créer mon compte</string>
     <string name="signup_pro_title">Créer mon compte</string>
+    <string name="welcome_signin_cta">Se connecter</string>
+    <string name="welcome_start_shopping_title">Commencer vos courses</string>
+    <string name="welcome_signin_title">Déjà enregistré ?</string>
+    <string name="welcome_start_shopping_cta">Entrer dans un magasin</string>
+    <string name="welcome_start_shopping_description">En premier temps choisissez un magasin. Vous pourrez créer un compte par la suite.</string>
+    <string name="welcome_title">Bienvenue</string>
 
 </resources>

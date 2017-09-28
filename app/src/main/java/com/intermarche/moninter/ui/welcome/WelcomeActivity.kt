@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import br.com.simplepass.loading_button_lib.customViews.CircularProgressButton
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.LocalPreferences
@@ -32,7 +33,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
     }
 
     private val startShoppingButton by bindView<Button>(R.id.welcome_store_button)
-    private val signInButton by bindView<Button>(R.id.welcome_signin_button)
+    private val signInButton by bindView<CircularProgressButton>(R.id.welcome_signin_button)
     private val emailInput by bindView<FormTextInputLayout>(R.id.signin_textinput_email)
     private val passwordInput by bindView<FormTextInputLayout>(R.id.signin_textinput_password)
 
@@ -57,12 +58,14 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
         disposable += viewModel.signIn(emailInput.text!!, passwordInput.text!!)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe { signInButton.startAnimation() }
+                .doFinally { signInButton.revertAnimation() }
                 .subscribe(
                         {
                             goTo(HomeActivity.createIntent(this))
                             finish()
                         },
-                        { t ->
+                        {
                             showAlertDialog {
                                 setTitle(R.string.signin_email_error_dialog_bad_credentials_title)
                                 setMessage(R.string.signin_email_error_dialog_bad_credentials_msg)
@@ -71,7 +74,6 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
                         }
                 )
     }
-
 
     private fun startShopping() {
         if (userPreferences.containsStore()) {

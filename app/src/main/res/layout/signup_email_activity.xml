@@ -36,7 +36,6 @@
             android:clickable="true"
             android:focusable="true"
             android:focusableInTouchMode="true"
-            android:gravity="center_horizontal"
             android:orientation="vertical">
 
 
@@ -177,6 +176,7 @@
                 style="@style/AppTheme.Button.Progress"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
                 android:layout_marginEnd="@dimen/form_horizontal_margin"
                 android:layout_marginStart="@dimen/form_horizontal_margin"
                 android:layout_marginTop="74dp"

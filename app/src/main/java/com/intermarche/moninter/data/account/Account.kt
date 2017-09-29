@@ -119,14 +119,6 @@ class AccountBuilder private constructor() {
 
 }
 
-fun AccountJson.genderFromInt(gender: Int?): Gender? {
-    return when (gender) {
-        1 -> Gender(1, "Monsieur")
-        2 -> Gender(2, "Madame")
-        else -> null
-    }
-}
-
 fun AccountJson.toAccount(genders: List<Gender>, countries: List<Country>): Account {
     val corporationLocal = corporation?.let {
         if (it.companyName != null && it.siren != null)

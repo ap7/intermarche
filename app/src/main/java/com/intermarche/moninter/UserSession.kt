@@ -7,12 +7,11 @@ import com.intermarche.moninter.data.account.Account.Country
 import com.intermarche.moninter.data.account.Account.Gender
 import com.intermarche.moninter.data.account.toAccount
 import com.intermarche.moninter.data.auth.AuthProfile
-import com.intermarche.moninter.network.account.AuthTokenPayload
 import com.intermarche.moninter.network.UnauthorizedException
 import com.intermarche.moninter.network.UnexpectedException
 import com.intermarche.moninter.network.account.AccountApi
+import com.intermarche.moninter.network.account.AuthTokenPayload
 import com.intermarche.moninter.network.account.SignInApi
-import com.intermarche.moninter.ui.account.SignUpViewModel.SignUpFormModel.OptinValue
 import io.reactivex.Completable
 import io.reactivex.internal.operators.completable.CompletableError
 import timber.log.Timber
@@ -24,8 +23,7 @@ class UserSession(private val signInApi: SignInApi,
                   private val onlinePreferences: OnlinePreferences,
                   private val gson: Gson,
                   private val genders: List<Gender>,
-                  private val countries: List<Country>,
-                  private val optinValues: List<OptinValue>) {
+                  private val countries: List<Country>) {
 
     fun signIn(email: String, password: String): Completable {
         return signInApi.signIn(email = email,

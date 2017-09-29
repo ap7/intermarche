@@ -70,12 +70,6 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideFormOptins(context: Context): List<OptinValue> {
-        return context.resources.getIntArray(R.array.optins_code)
-                .zip(context.resources.getStringArray(R.array.optins_label)) { code, label -> OptinValue(code == 1, label) }
-    }
-
-    @Provides
     @Singleton
     fun provideNetworkInfo(context: Context): NetworkInfoService = AndroidNetworkInfoService(context)
 
@@ -151,14 +145,12 @@ class AppModule(private val application: Application) {
                            signInApi: SignInApi,
                            accountApi: AccountApi,
                            genders: List<Gender>,
-                           countries: List<Country>,
-                           optinValues: List<OptinValue>): UserSession {
+                           countries: List<Country>): UserSession {
         return UserSession(signInApi = signInApi,
                            accountApi = accountApi,
                            onlinePreferences = onlinePreferences,
                            gson = gson,
                            genders = genders,
-                           countries = countries,
-                           optinValues = optinValues)
+                           countries = countries)
     }
 }

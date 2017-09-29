@@ -42,8 +42,6 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
 
     private var alertDialog: AlertDialog? = null
 
-    @Inject lateinit var userPreferences: LocalPreferences
-
     @Inject lateinit var viewModel: SignInViewModel
 
     private val signInNextButton by bindView<CircularProgressButton>(R.id.signin_next_button)

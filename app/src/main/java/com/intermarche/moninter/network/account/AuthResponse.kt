@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.auth
+package com.intermarche.moninter.network.account
 
 import com.google.gson.annotations.SerializedName
 

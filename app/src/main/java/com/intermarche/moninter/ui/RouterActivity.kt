@@ -5,7 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.OnlinePreferences
+import com.intermarche.moninter.UserSession
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAssociationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.signin.SignInActivity
@@ -30,7 +30,7 @@ class RouterActivity : BaseActivity() {
         }
     }
 
-    @Inject lateinit var userPreferences: OnlinePreferences
+    @Inject lateinit var userSession: UserSession
 
     private val targetActivity by lazy(NONE) { intent!!.getParcelableExtra<Intent>("intent") }
 
@@ -38,7 +38,7 @@ class RouterActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         val isActivityDestinationSecured = securedActivities.contains(targetActivity.component.className)
-        if (!userPreferences.containsAuthProfile() && isActivityDestinationSecured) {
+        if (!userSession.isLoggedIn() && isActivityDestinationSecured) {
             var titleResource = R.string.signin_default_title
             var descResource = R.string.signin_default_desc
             when (targetActivity.component.className) {

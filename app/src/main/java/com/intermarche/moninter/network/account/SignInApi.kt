@@ -1,6 +1,5 @@
 package com.intermarche.moninter.network.account
 
-import com.intermarche.moninter.data.auth.AuthResponse
 import io.reactivex.Single
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded

@@ -7,8 +7,9 @@ import com.intermarche.moninter.data.account.Account.Country
 import com.intermarche.moninter.data.account.Account.Gender
 import com.intermarche.moninter.data.account.toAccount
 import com.intermarche.moninter.data.auth.AuthProfile
-import com.intermarche.moninter.data.auth.AuthTokenPayload
+import com.intermarche.moninter.network.account.AuthTokenPayload
 import com.intermarche.moninter.network.UnauthorizedException
+import com.intermarche.moninter.network.UnexpectedException
 import com.intermarche.moninter.network.account.AccountApi
 import com.intermarche.moninter.network.account.SignInApi
 import com.intermarche.moninter.ui.account.SignUpViewModel.SignUpFormModel.OptinValue
@@ -40,16 +41,7 @@ class UserSession(private val signInApi: SignInApi,
                             .toCompletable()
                 }
                 .onErrorResumeNext { t ->
-                    when (t) {
-                        is UnauthorizedException -> {
-                            try {
-                                Completable.error(gson.fromJson(t.body.charStream(), UnauthorizedException::class.java))
-                            } catch (e: Exception) {
-                                CompletableError(UnexpectedSignInException())
-                            }
-                        }
-                        else -> CompletableError(UnexpectedSignInException())
-                    }
+                    CompletableError(t as? UnauthorizedException ?: UnexpectedException(t))
                 }
     }
 
@@ -58,20 +50,18 @@ class UserSession(private val signInApi: SignInApi,
     }
 
     fun signOut() {
-        onlinePreferences.removeAccount()
-        onlinePreferences.removeAuthProfile()
-        onlinePreferences.removeLoyaltyStore()
+        onlinePreferences.apply {
+            removeAccount()
+            removeAuthProfile()
+            removeLoyaltyStore()
+        }
     }
 
     @Throws(UnsupportedEncodingException::class)
     private fun decode(JWTEncoded: String): String {
-        try {
-            val split = JWTEncoded.split("\\.".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
-            Timber.d("JWT_DECODED Payload : ${getJson(split[1])}")
-            return getJson(split[1])
-        } catch (e: UnsupportedEncodingException) {
-            throw e
-        }
+        val split = JWTEncoded.split("\\.".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
+        Timber.d("JWT_DECODED Payload : ${getJson(split[1])}")
+        return getJson(split[1])
 
     }
 

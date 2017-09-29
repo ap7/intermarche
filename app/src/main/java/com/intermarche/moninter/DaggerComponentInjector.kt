@@ -8,7 +8,6 @@ import com.intermarche.moninter.ui.account.signin.SignInModule
 class DaggerComponentInjector(private val application: MonInterApplication) {
 
     private var signUpComponent: SignUpComponent? = null
-    private var signInComponent: SignInComponent? = null
 
     fun appComponent(): AppComponent = application.component
 
@@ -18,13 +17,14 @@ class DaggerComponentInjector(private val application: MonInterApplication) {
                 .build().apply { signUpComponent = this }
     }
 
-    fun signInComponent(): SignInComponent {
-        return signInComponent ?: application.component.signInComponentBuilder()
-                .signInModule(SignInModule())
-                .build().apply { signInComponent = this }
-    }
-
     fun releaseSignUpComponent() {
         signUpComponent = null
     }
+
+    fun signInComponent(): SignInComponent {
+        return application.component.signInComponentBuilder()
+                .signInModule(SignInModule())
+                .build()
+    }
+
 }

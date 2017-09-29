@@ -84,14 +84,15 @@
 
                 </com.intermarche.moninter.ui.account.FormTextInputLayout>
 
-                <br.com.simplepass.loading_button_lib.customViews.CircularProgressButton
+                <com.intermarche.moninter.ui.widget.LoadingButton
                     android:id="@+id/welcome_signin_button"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="@dimen/form_horizontal_margin"
-                    android:text="@string/welcome_signin_cta"
                     android:theme="@style/AppTheme.Button"
+                    style="@style/progressButtonStyle"
+                    android:text="@string/welcome_signin_cta"
                     />
 
             </LinearLayout>

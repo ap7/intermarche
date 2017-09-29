@@ -179,15 +179,16 @@
             android:paddingStart="@dimen/form_horizontal_margin"
             android:text="@string/signup_form_terms_of_service"/>
 
-        <br.com.simplepass.loading_button_lib.customViews.CircularProgressButton
+        <com.intermarche.moninter.ui.widget.LoadingButton
             android:id="@+id/signup_identity_form_next_button"
-            style="@style/AppTheme.Button.Progress"
+            style="@style/progressButtonStyle"
             android:layout_width="match_parent"
             android:layout_height="38dp"
             android:layout_marginBottom="37dp"
             android:layout_marginEnd="@dimen/form_horizontal_margin"
             android:layout_marginStart="@dimen/form_horizontal_margin"
             android:layout_marginTop="37dp"
-            android:text="@string/signup_identity_part_cta"/>
+            android:text="@string/signup_identity_part_cta"
+            android:theme="@style/AppTheme.Button"/>
     </LinearLayout>
 </ScrollView>

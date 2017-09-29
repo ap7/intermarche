@@ -4,4 +4,10 @@
         <attr name="isRequired" format="boolean"/>
         <attr name="star_suffix" format="boolean"/>
     </declare-styleable>
+
+    <declare-styleable name="LoadingButton">
+        <attr name="itm_spinner_width" format="dimension"/>
+        <attr name="itm_spinner_color" format="color"/>
+        <attr name="itm_spinner_padding" format="dimension"/>
+    </declare-styleable>
 </resources>

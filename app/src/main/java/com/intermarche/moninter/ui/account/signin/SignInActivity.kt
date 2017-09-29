@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.support.design.widget.TextInputLayout
 import android.support.v7.app.AlertDialog
 import android.widget.TextView
-import br.com.simplepass.loading_button_lib.customViews.CircularProgressButton
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.LocalPreferences
@@ -14,6 +13,7 @@ import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.account.SignUpEmailActivity
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -44,7 +44,7 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
 
     @Inject lateinit var viewModel: SignInViewModel
 
-    private val signInNextButton by bindView<CircularProgressButton>(R.id.signin_next_button)
+    private val signInNextButton by bindView<LoadingButton>(R.id.signin_next_button)
     private val createSignUpCta by bindView<TextView>(R.id.signin_signup_cta)
 
     private val descriptionTextView by bindView<TextView>(R.id.signin_description)

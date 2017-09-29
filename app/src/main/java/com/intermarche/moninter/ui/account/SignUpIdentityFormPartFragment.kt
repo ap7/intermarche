@@ -8,13 +8,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
-import br.com.simplepass.loading_button_lib.customViews.CircularProgressButton
 import com.intermarche.moninter.R
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.ui.account.Field.FirstNameField
 import com.intermarche.moninter.ui.account.Field.LastNameField
 import com.intermarche.moninter.ui.account.Field.PhoneField
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -32,7 +32,7 @@ class SignUpIdentityFormPartFragment : Fragment() {
     private val phoneInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_textinput_phone)
     private val optinSms by bindView<AutoCompleteSpinner>(R.id.signup_identity_form_optin_sms_autocomplete)
     private val optinEmail by bindView<AutoCompleteSpinner>(R.id.signup_identity_form_optin_email_autocomplete)
-    private val button by bindView<CircularProgressButton>(R.id.signup_identity_form_next_button)
+    private val button by bindView<LoadingButton>(R.id.signup_identity_form_next_button)
 
     private val formValidator = FormValidator()
 

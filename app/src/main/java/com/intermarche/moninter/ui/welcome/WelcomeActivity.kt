@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
-import br.com.simplepass.loading_button_lib.customViews.CircularProgressButton
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.LocalPreferences
@@ -16,6 +15,7 @@ import com.intermarche.moninter.ui.account.signin.SignInViewModel
 import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -33,7 +33,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
     }
 
     private val startShoppingButton by bindView<Button>(R.id.welcome_store_button)
-    private val signInButton by bindView<CircularProgressButton>(R.id.welcome_signin_button)
+    private val signInButton by bindView<LoadingButton>(R.id.welcome_signin_button)
     private val emailInput by bindView<FormTextInputLayout>(R.id.signin_textinput_email)
     private val passwordInput by bindView<FormTextInputLayout>(R.id.signin_textinput_password)
 
@@ -95,6 +95,11 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
     override fun onPause() {
         super.onPause()
         disposable.clear()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        signInButton.dispose()
     }
 
 }

@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.widget.ArrayAdapter
 import android.widget.ScrollView
-import br.com.simplepass.loading_button_lib.customViews.CircularProgressButton
 import com.intermarche.moninter.R
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
@@ -21,6 +20,7 @@ import com.intermarche.moninter.ui.account.Field.PostCodeField
 import com.intermarche.moninter.ui.account.Field.SirenField
 import com.intermarche.moninter.ui.account.Field.SublocalityField
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -56,7 +56,7 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
     private val optinMail by bindView<AutoCompleteSpinner>(R.id.signup_pro_optin_mail_autocomplete)
     private val optinShareDetails by bindView<AutoCompleteSpinner>(R.id.signup_pro_optin_share_details_autocomplete)
 
-    private val button by bindView<CircularProgressButton>(R.id.signup_pro_next_button)
+    private val button by bindView<LoadingButton>(R.id.signup_pro_next_button)
 
     private val disposable = CompositeDisposable()
     private val formValidator = FormValidator()

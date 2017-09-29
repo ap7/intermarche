@@ -6,16 +6,28 @@ import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.gson.Gson
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
+import com.intermarche.moninter.data.ConcurrentShoppingCart
 import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.LocalPreferences
+import com.intermarche.moninter.data.NetworkProductRepository
 import com.intermarche.moninter.data.OnlinePreferences
 import com.intermarche.moninter.data.PreferencesStorage
+import com.intermarche.moninter.data.ProductRepository
+import com.intermarche.moninter.data.ShoppingCart
 import com.intermarche.moninter.data.UserProfile
-import com.intermarche.moninter.network.HttpApiFactory
+import com.intermarche.moninter.data.account.Account.Country
+import com.intermarche.moninter.data.account.Account.Gender
+import com.intermarche.moninter.network.AndroidNetworkInfoService
+import com.intermarche.moninter.network.NetworkInfoService
+import com.intermarche.moninter.network.account.AccountApi
 import com.intermarche.moninter.network.account.AccountService
 import com.intermarche.moninter.network.account.NetworkAccountService
+import com.intermarche.moninter.network.account.SignInApi
+import com.intermarche.moninter.network.product.ProductApi
+import com.intermarche.moninter.ui.account.SignUpViewModel.SignUpFormModel.OptinValue
+import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.LocationProvider
@@ -35,11 +47,41 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
+    fun provideApplication(): Application = application
+
+    @Provides
+    @Singleton
     fun provideGson(): Gson = Gson()
 
     @Provides
     @Singleton
     fun provideLocale(): Locale = Locale.getDefault()
+
+    @Provides
+    fun provideFormCountries(context: Context): List<Country> {
+        return context.resources.getStringArray(R.array.country_code)
+                .zip(context.resources.getStringArray(R.array.countries)) { code, label -> Country(code, label) }
+    }
+
+    @Provides
+    fun provideFormGenders(context: Context): List<Gender> {
+        return context.resources.getIntArray(R.array.genders_code)
+                .zip(context.resources.getStringArray(R.array.genders_label)) { code, label -> Gender(code, label) }
+    }
+
+    @Provides
+    fun provideFormOptins(context: Context): List<OptinValue> {
+        return context.resources.getIntArray(R.array.optins_code)
+                .zip(context.resources.getStringArray(R.array.optins_label)) { code, label -> OptinValue(code == 1, label) }
+    }
+
+    @Provides
+    @Singleton
+    fun provideNetworkInfo(context: Context): NetworkInfoService = AndroidNetworkInfoService(context)
+
+    @Provides
+    @Singleton
+    fun provideShoppingCart(): ShoppingCart = ConcurrentShoppingCart
 
     @Provides
     @Singleton
@@ -79,13 +121,44 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideAccountService(gson: Gson): AccountService {
-        return NetworkAccountService(HttpApiFactory(BuildConfig.ACCOUNT_API_BASE_URL).createHttpAPi(), gson)
+    fun provideAccountService(accountApi: AccountApi, gson: Gson): AccountService {
+        return NetworkAccountService(accountApi, gson)
     }
 
     @Provides
     fun provideStoreDetailViewModel(locationSource: LocationSource,
                                     userPreferences: UserProfile): StoreDetailViewModel {
         return StoreDetailViewModel(locationSource, userPreferences)
+    }
+
+    @Provides
+    fun provideProductRepository(productApi: ProductApi): ProductRepository {
+        return NetworkProductRepository(productApi)
+    }
+
+    @Provides
+    fun provideSearchViewModel(networkInfoService: NetworkInfoService,
+                               productRepository: ProductRepository,
+                               shoppingCart: ShoppingCart,
+                               localPreferences: LocalPreferences,
+                               locale: Locale): SearchViewModel {
+        return SearchViewModel(networkInfoService, productRepository, shoppingCart, localPreferences, locale)
+    }
+
+    @Provides
+    fun provideUserSession(onlinePreferences: OnlinePreferences,
+                           gson: Gson,
+                           signInApi: SignInApi,
+                           accountApi: AccountApi,
+                           genders: List<Gender>,
+                           countries: List<Country>,
+                           optinValues: List<OptinValue>): UserSession {
+        return UserSession(signInApi = signInApi,
+                           accountApi = accountApi,
+                           onlinePreferences = onlinePreferences,
+                           gson = gson,
+                           genders = genders,
+                           countries = countries,
+                           optinValues = optinValues)
     }
 }

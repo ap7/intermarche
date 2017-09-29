@@ -6,9 +6,9 @@ import android.os.Bundle
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.OnlinePreferences
-import com.intermarche.moninter.ui.account.signin.SignInActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAssociationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
+import com.intermarche.moninter.ui.account.signin.SignInActivity
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -38,7 +38,7 @@ class RouterActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         val isActivityDestinationSecured = securedActivities.contains(targetActivity.component.className)
-        if (!userPreferences.containsToken() && isActivityDestinationSecured) {
+        if (!userPreferences.containsAuthProfile() && isActivityDestinationSecured) {
             var titleResource = R.string.signin_default_title
             var descResource = R.string.signin_default_desc
             when (targetActivity.component.className) {

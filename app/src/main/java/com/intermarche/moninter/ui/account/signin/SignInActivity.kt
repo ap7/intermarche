@@ -41,6 +41,7 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
     private lateinit var disposable: CompositeDisposable
 
     private var alertDialog: AlertDialog? = null
+
     @Inject lateinit var userPreferences: LocalPreferences
 
     @Inject lateinit var viewModel: SignInViewModel

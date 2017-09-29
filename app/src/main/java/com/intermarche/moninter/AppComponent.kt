@@ -1,15 +1,18 @@
 package com.intermarche.moninter
 
+import com.intermarche.moninter.network.NetworkModule
 import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.account.SignUpComponent
 import com.intermarche.moninter.ui.account.signin.SignInComponent
 import com.intermarche.moninter.ui.home.SplashScreenActivity
+import com.intermarche.moninter.ui.search.SearchActivity
 import com.intermarche.moninter.ui.store.StoreDetailActivity
+import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import dagger.Component
 import javax.inject.Singleton
 
 @Singleton
-@Component(modules = arrayOf(AppModule::class))
+@Component(modules = arrayOf(AppModule::class, NetworkModule::class))
 interface AppComponent {
 
     fun signUpComponentBuilder(): SignUpComponent.Builder
@@ -18,4 +21,6 @@ interface AppComponent {
     fun inject(activity: SplashScreenActivity)
     fun inject(activity: RouterActivity)
     fun inject(activity: StoreDetailActivity)
+    fun inject(activity: StoreLocatorActivity)
+    fun inject(activity: SearchActivity)
 }

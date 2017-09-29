@@ -25,7 +25,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
 
     override fun getStore(): Store? {
         return synchronized(this) {
-            return try {
+            try {
                 val storeJson = preferencesStorage.get(STORE_KEY)
                 storeJson?.let { gson.fromJson(it, Store::class.java) }
             } catch (e: Exception) {

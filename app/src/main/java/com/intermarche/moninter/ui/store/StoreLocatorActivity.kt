@@ -51,6 +51,7 @@ import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.tint
 import io.reactivex.Observable
@@ -116,6 +117,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
         setSupportActionBar(findViewById(R.id.store_locator_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
         storeType = StoreType.fromInt(intent.getIntExtra(EXTRA_STORE_TYPE, StoreType.DRIVE.value))!!

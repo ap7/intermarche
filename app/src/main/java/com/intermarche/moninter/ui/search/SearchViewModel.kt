@@ -5,12 +5,12 @@ import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
+import com.intermarche.moninter.data.LocalPreferences
 import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.ProductRepository
 import com.intermarche.moninter.data.ProductRepository.Query
 import com.intermarche.moninter.data.ProductRepository.SortOrder
 import com.intermarche.moninter.data.ShoppingCart
-import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.network.NetworkInfoService
 import com.intermarche.moninter.rx.ItmSchedulers
@@ -28,7 +28,7 @@ import java.util.Locale
 class SearchViewModel(private val networkInfoService: NetworkInfoService,
                       private val productRepository: ProductRepository,
                       private val shoppingCart: ShoppingCart,
-                      private val userPreferences: IntermarcheLocalPreferences,
+                      private val localPreferences: LocalPreferences,
                       private val locale: Locale) {
 
     private val currency = Currency.getInstance("EUR")
@@ -48,7 +48,7 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
                                paginationRelay.startWith(0),
                                sortOrderRelay.startWith(SortOrder.DEFAULT),
                                Single.create<String> { emitter ->
-                                   userPreferences.getStore()?.let { emitter.onSuccess(it.id) } ?: emitter.onError(NullPointerException("Store not registered"))
+                                   localPreferences.getStore()?.let { emitter.onSuccess(it.id) } ?: emitter.onError(NullPointerException("Store not registered"))
                                }.toObservable(),
                                Function4<String, Int, SortOrder, String, Query> { query, page, sortOrder, posId ->
                                    Query(posId, query, page, sortOrder)

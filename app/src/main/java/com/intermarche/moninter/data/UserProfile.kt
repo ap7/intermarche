@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data
 
-import com.intermarche.moninter.data.auth.AuthToken
+import com.intermarche.moninter.data.account.Account
+import com.intermarche.moninter.data.auth.AuthProfile
 import com.intermarche.moninter.data.store.Store
 
 interface UserProfile : OnlinePreferences, LocalPreferences
@@ -24,20 +25,36 @@ class IntermarcheUserProfile(private val localPreferences: LocalPreferences,
         return localPreferences.containsStore()
     }
 
-    override fun getToken(): String? {
-        return onlinePreferences.getToken()
+    override fun getAuthProfile(): AuthProfile? {
+        return onlinePreferences.getAuthProfile()
     }
 
-    override fun saveToken(token: AuthToken) {
-        onlinePreferences.saveToken(token)
+    override fun saveAuthProfile(authProfile: AuthProfile) {
+        onlinePreferences.saveAuthProfile(authProfile)
     }
 
-    override fun removeToken() {
-        onlinePreferences.removeToken()
+    override fun removeAuthProfile() {
+        onlinePreferences.removeAuthProfile()
     }
 
-    override fun containsToken(): Boolean {
-        return onlinePreferences.containsToken()
+    override fun containsAuthProfile(): Boolean {
+        return onlinePreferences.containsAuthProfile()
+    }
+
+    override fun saveAccount(account: Account) {
+        onlinePreferences.saveAccount(account)
+    }
+
+    override fun getAccount(): Account? {
+        return onlinePreferences.getAccount()
+    }
+
+    override fun removeAccount() {
+        onlinePreferences.removeAccount()
+    }
+
+    override fun containsAccount(): Boolean {
+        return onlinePreferences.containsAccount()
     }
 
     override fun saveLoyaltyStore(store: Store) {
@@ -49,7 +66,7 @@ class IntermarcheUserProfile(private val localPreferences: LocalPreferences,
     }
 
     override fun removeLoyaltyStore() {
-        onlinePreferences.removeToken()
+        onlinePreferences.removeAuthProfile()
     }
 
     override fun containsLoyaltyStore(): Boolean {

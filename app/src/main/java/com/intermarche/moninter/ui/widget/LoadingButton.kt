@@ -1,0 +1,102 @@
+package com.intermarche.moninter.ui.widget
+
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.drawable.Drawable
+import android.util.AttributeSet
+import android.widget.Button
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.widget.LoadingButton.State.IDLE
+import com.intermarche.moninter.ui.widget.LoadingButton.State.PROGRESS
+import com.intermarche.moninter.ui.widget.LoadingButton.State.STOPPED
+import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.use
+
+class LoadingButton(context: Context, attrs: AttributeSet? = null) : Button(context, attrs) {
+
+    private enum class State {
+        PROGRESS, IDLE, STOPPED
+    }
+
+    private var state = IDLE
+    private var spinnerDrawable: LoadingSpinnerDrawable? = null
+
+    private val params = Params()
+
+    init {
+        context.obtainStyledAttributes(attrs, R.styleable.LoadingButton).use {
+            params.spinningBarWidth = getDimension(R.styleable.LoadingButton_itm_spinner_width, 10f)
+            params.spinningBarColor = getColor(R.styleable.LoadingButton_itm_spinner_color, context.getColorCompat(R.color.white))
+            params.paddingProgress = getDimension(R.styleable.LoadingButton_itm_spinner_padding, 0f)
+        }
+        params.text = this.text.toString()
+        params.drawables = this.compoundDrawablesRelative
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        if (state == PROGRESS) drawIndeterminateProgress(canvas)
+    }
+
+    private fun drawIndeterminateProgress(canvas: Canvas) {
+        if (spinnerDrawable == null || !spinnerDrawable!!.isRunning) {
+            spinnerDrawable = LoadingSpinnerDrawable(this,
+                                                     params.spinningBarWidth,
+                                                     params.spinningBarColor).apply {
+
+                val offset = (width - height) / 2
+
+                val left = offset + params.paddingProgress.toInt()
+                val right = width - offset - params.paddingProgress.toInt()
+                val bottom = height - params.paddingProgress.toInt()
+                val top = params.paddingProgress.toInt()
+
+                setBounds(left, top, right, bottom)
+                callback = this@LoadingButton
+                start()
+            }
+        } else {
+            spinnerDrawable!!.draw(canvas)
+        }
+    }
+
+    fun stopAnimation() {
+        if (state == PROGRESS) {
+            state = STOPPED
+            spinnerDrawable?.stop()
+        }
+    }
+
+    fun revertAnimation() {
+        if (state == IDLE) return
+        state = IDLE
+
+        if (spinnerDrawable != null && spinnerDrawable!!.isRunning) {
+            stopAnimation()
+        }
+        text = params.text
+        params.drawables?.let { setCompoundDrawablesRelative(it[0], it[1], it[2], it[3]) }
+        isClickable = true
+    }
+
+    fun startAnimation() {
+        if (state != State.IDLE) return
+        state = State.PROGRESS
+        setCompoundDrawables(null, null, null, null)
+        text = null
+        isClickable = false
+        invalidate()
+    }
+
+    fun dispose() {
+        spinnerDrawable?.dispose()
+    }
+
+    private inner class Params {
+        var spinningBarWidth: Float = 0f
+        var spinningBarColor: Int = 0
+        var paddingProgress: Float = 0f
+        var text: String? = null
+        var drawables: Array<Drawable>? = null
+    }
+}

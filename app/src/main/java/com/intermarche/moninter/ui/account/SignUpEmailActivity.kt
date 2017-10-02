@@ -10,7 +10,6 @@ import android.text.style.ForegroundColorSpan
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import br.com.simplepass.loading_button_lib.customViews.CircularProgressButton
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.rx.ItmSchedulers
@@ -20,6 +19,7 @@ import com.intermarche.moninter.ui.account.Field.PasswordField
 import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
@@ -47,7 +47,7 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
 
     private val emailInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_email)
     private val passwordInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_password)
-    private val progressButton by bindView<CircularProgressButton>(R.id.signup_email_next_button)
+    private val progressButton by bindView<LoadingButton>(R.id.signup_email_next_button)
     private lateinit var disposable: CompositeDisposable
 
     private var alertDialog: AlertDialog? = null

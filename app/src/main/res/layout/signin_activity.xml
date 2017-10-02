@@ -89,9 +89,10 @@
             </com.intermarche.moninter.ui.account.FormTextInputLayout>
 
 
-            <br.com.simplepass.loading_button_lib.customViews.CircularProgressButton
+            <com.intermarche.moninter.ui.widget.LoadingButton
                 android:id="@+id/signin_next_button"
-                style="@style/AppTheme.Button.Progress"
+                android:theme="@style/AppTheme.Button"
+                style="@style/progressButtonStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"

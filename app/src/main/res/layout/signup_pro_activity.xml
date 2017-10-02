@@ -472,17 +472,17 @@
 
             </com.intermarche.moninter.ui.account.FormTextInputLayout>
 
-            <br.com.simplepass.loading_button_lib.customViews.CircularProgressButton
+            <com.intermarche.moninter.ui.widget.LoadingButton
                 android:id="@+id/signup_pro_next_button"
-                style="@style/AppTheme.Button.Progress"
+                style="@style/progressButtonStyle"
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
-                android:layout_gravity="center_horizontal"
+                android:layout_height="wrap_content"
                 android:layout_marginBottom="37dp"
                 android:layout_marginEnd="46dp"
                 android:layout_marginStart="46dp"
                 android:layout_marginTop="37dp"
-                android:text="@string/signup_pro_cta"/>
+                android:text="@string/signup_pro_cta"
+                android:theme="@style/AppTheme.Button"/>
 
         </LinearLayout>
     </ScrollView>

@@ -7,6 +7,7 @@ class AccountJson(@SerializedName("email") val email: String?,
                   @SerializedName("civilite") val gender: Int?,
                   @SerializedName("prenom") val firstName: String?,
                   @SerializedName("nom") val lastName: String?,
+                  @SerializedName("dateN") val birthDate: String?,
                   @SerializedName("tel") val phone: String?,
                   @SerializedName("mob") val cellPhone: String?,
                   @SerializedName("adresse3") val address: String?,
@@ -26,6 +27,6 @@ class AccountJson(@SerializedName("email") val email: String?,
                     @SerializedName("valeur") val value: Boolean)
 
 
-    class CorporationJson(@SerializedName("raisonSociale") val companyName: String,
+    class CorporationJson(@SerializedName("raisonSociale") val companyName: String?,
                           @SerializedName("siren") val siren: String?)
 }

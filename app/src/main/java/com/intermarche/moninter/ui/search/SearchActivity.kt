@@ -9,33 +9,25 @@ import android.support.v7.widget.SearchView.OnQueryTextListener
 import android.support.v7.widget.Toolbar
 import android.view.View
 import android.widget.TextView
-import com.google.gson.Gson
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
-import com.intermarche.moninter.data.ConcurrentShoppingCart
-import com.intermarche.moninter.data.NetworkProductRepository
-import com.intermarche.moninter.data.IntermarcheLocalPreferences
-import com.intermarche.moninter.network.AndroidNetworkInfoService
 import com.intermarche.moninter.network.BusinessException
-import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.network.NetworkUnavailableException
 import com.intermarche.moninter.network.ServiceUnavailableException
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.ViewModelHolder
 import com.intermarche.moninter.ui.search.ProductCellLayout.Model
 import com.intermarche.moninter.ui.search.SearchAdapter.OnItemClickListener
 import com.intermarche.moninter.ui.search.SearchListHeaderLayout.OnSortOrderClickListener
 import com.intermarche.moninter.ui.search.SearchQuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import me.zhanghai.android.materialprogressbar.MaterialProgressBar
-import java.util.Locale
+import javax.inject.Inject
 import kotlin.LazyThreadSafetyMode.NONE
 
 
@@ -48,16 +40,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
         fun createIntent(source: Activity) = source.intentFor<SearchActivity>()
     }
 
-    private val viewModel by lazy(NONE) {
-        ViewModelHolder.from(this) {
-            SearchViewModel(AndroidNetworkInfoService(this),
-                            NetworkProductRepository(HttpApiFactory(BuildConfig.PRODUCT_API_BASE_URL).createHttpAPi()),
-                            ConcurrentShoppingCart,
-                            IntermarcheLocalPreferences(AndroidSharedPreferencesStorage(this), Gson()),
-                            Locale.getDefault())
-        }
-
-    }
+    @Inject lateinit var viewModel: SearchViewModel
 
     private val disposables = CompositeDisposable()
 
@@ -104,6 +87,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
         val searchToolbar by bindView<Toolbar>(R.id.search_toolbar)
         setSupportActionBar(searchToolbar)
         supportActionBar?.apply {

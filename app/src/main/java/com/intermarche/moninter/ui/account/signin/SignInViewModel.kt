@@ -1,11 +1,11 @@
 package com.intermarche.moninter.ui.account.signin
 
-import com.intermarche.moninter.network.account.SignInService
+import com.intermarche.moninter.UserSession
 import io.reactivex.Completable
 
-class SignInViewModel(private val signInService: SignInService) {
+class SignInViewModel(private val userSession: UserSession) {
 
     fun signIn(email: String, password: String): Completable {
-        return signInService.signIn(email, password)
+        return userSession.signIn(email, password)
     }
 }

@@ -111,7 +111,7 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
     override fun onStart() {
         super.onStart()
         disposable = CompositeDisposable()
-        disposable += viewModel.observePreferedStore().subscribe(this::bindStore)
+        disposable += viewModel.observePreferredStore().subscribe(this::bindStore)
     }
 
     private fun attemptSubmit() {

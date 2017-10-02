@@ -1,0 +1,105 @@
+package com.intermarche.moninter.network
+
+import android.app.Application
+import com.google.gson.Gson
+import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.data.OnlinePreferences
+import com.intermarche.moninter.network.account.AccountApi
+import com.intermarche.moninter.network.account.SignInApi
+import com.intermarche.moninter.network.product.ProductApi
+import com.intermarche.moninter.network.store.StoreApi
+import dagger.Module
+import dagger.Provides
+import okhttp3.Cache
+import okhttp3.OkHttpClient
+import okhttp3.OkHttpClient.Builder
+import okhttp3.logging.HttpLoggingInterceptor
+import okhttp3.logging.HttpLoggingInterceptor.Level.BODY
+import okhttp3.logging.HttpLoggingInterceptor.Level.NONE
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import java.util.concurrent.TimeUnit.SECONDS
+import javax.inject.Singleton
+
+@Module
+class NetworkModule {
+    companion object {
+        const val CONNECTION_TIMEOUT = 5L
+        const val READ_TIMEOUT = 5L
+    }
+
+    @Provides
+    @Singleton
+    fun provideHttpCache(application: Application): Cache {
+        val cacheSize = 10 * 1024 * 1024
+        return Cache(application.cacheDir, cacheSize.toLong())
+    }
+
+    @Provides
+    @Singleton
+    fun provideAuthorizationInterceptor(onlinePreferences: OnlinePreferences): AuthorizationInterceptor {
+        return AuthorizationInterceptor(onlinePreferences)
+    }
+
+    @Provides
+    @Singleton
+    fun provideOkHttpClient(cache: Cache, authorizationInterceptor: AuthorizationInterceptor): OkHttpClient {
+        return Builder()
+                .connectTimeout(CONNECTION_TIMEOUT, SECONDS)
+                .readTimeout(READ_TIMEOUT, SECONDS)
+                .addInterceptor(HttpLoggingInterceptor().apply {
+                    level = if (BuildConfig.DEBUG) BODY else NONE
+                })
+                .addInterceptor(authorizationInterceptor)
+                .cache(cache)
+                .build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideGsonConverterFactory(gson: Gson): GsonConverterFactory {
+        return GsonConverterFactory.create(gson)
+    }
+
+    private fun buildRetrofit(okHttpClient: OkHttpClient, baseUrl: String, gsonConverterFactory: GsonConverterFactory): Retrofit {
+        return Retrofit.Builder()
+                .addConverterFactory(gsonConverterFactory)
+                .baseUrl(baseUrl)
+                .addCallAdapterFactory(RxJava2ErrorHandlingCallAdapterFactory.create())
+                .client(okHttpClient)
+                .build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideSignInApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory): SignInApi {
+        return buildRetrofit(okHttpClient = okHttpClient,
+                             baseUrl = BuildConfig.SIGNIN_API_BASE_URL,
+                             gsonConverterFactory = gsonConverterFactory).create(SignInApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAccountApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory): AccountApi {
+        return buildRetrofit(okHttpClient = okHttpClient,
+                             baseUrl = BuildConfig.ACCOUNT_API_BASE_URL,
+                             gsonConverterFactory = gsonConverterFactory).create(AccountApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideProductApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory): ProductApi {
+        return buildRetrofit(okHttpClient = okHttpClient,
+                             baseUrl = BuildConfig.PRODUCT_API_BASE_URL,
+                             gsonConverterFactory = gsonConverterFactory).create(ProductApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideStoreApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory): StoreApi {
+        return buildRetrofit(okHttpClient = okHttpClient,
+                             baseUrl = BuildConfig.STORE_API_BASE_URL,
+                             gsonConverterFactory = gsonConverterFactory).create(StoreApi::class.java)
+    }
+
+}

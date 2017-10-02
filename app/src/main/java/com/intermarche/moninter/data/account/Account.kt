@@ -4,6 +4,7 @@ import com.intermarche.moninter.data.account.Account.Corporation
 import com.intermarche.moninter.data.account.Account.Country
 import com.intermarche.moninter.data.account.Account.Gender
 import com.intermarche.moninter.data.account.Account.Optins
+import com.intermarche.moninter.network.account.AccountJson
 
 class Account(val isPro: Boolean,
               val email: String?,
@@ -11,6 +12,7 @@ class Account(val isPro: Boolean,
               val gender: Gender?,
               val firstName: String?,
               val lastName: String?,
+              val birthdate: String?,
               val phone: String?,
               val cellPhone: String?,
               val address: String?,
@@ -63,6 +65,7 @@ class AccountBuilder private constructor() {
                            password = accountBuilder.password,
                            firstName = accountBuilder.firstName,
                            lastName = accountBuilder.lastName,
+                           birthdate = accountBuilder.birthDate,
                            gender = accountBuilder.gender,
                            phone = accountBuilder.phone,
                            cellPhone = accountBuilder.cellPhone,
@@ -82,6 +85,7 @@ class AccountBuilder private constructor() {
     var isPro: Boolean = false
     var firstName: String? = null
     var lastName: String? = null
+    var birthDate: String? = null
     var email: String? = null
     var password: String? = null
     var phone: String? = null
@@ -113,4 +117,33 @@ class AccountBuilder private constructor() {
         corporation = Corporation(companyName = corporationBuilder.companyName, siren = corporationBuilder.siren)
     }
 
+}
+
+fun AccountJson.toAccount(genders: List<Gender>, countries: List<Country>): Account {
+    val corporationLocal = corporation?.let {
+        if (it.companyName != null && it.siren != null)
+            Corporation(companyName = it.companyName, siren = it.siren) else null
+    }
+    val birthDateLocal = birthDate
+
+    return Account(
+            storeId = storeId,
+            cellPhone = cellPhone,
+            phone = phone,
+            lastName = lastName,
+            firstName = firstName,
+            birthdate = birthDateLocal,
+            email = email,
+            password = password,
+            address = address,
+            building = building,
+            sublocality = sublocality,
+            postCode = postCode,
+            locality = locality,
+            optins = optins?.let { Optins(optins[0].value, optins[1].value, optins[2].value, optins[3].value) },
+            corporation = corporationLocal,
+            country = countries.find { it.code == country },
+            isPro = corporationLocal != null && birthDateLocal != null,
+            gender = genders.find { it.value == gender }
+    )
 }

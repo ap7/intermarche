@@ -1,15 +1,21 @@
 package com.intermarche.moninter.data
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.auth.AuthToken
+import com.intermarche.moninter.data.account.Account
+import com.intermarche.moninter.data.auth.AuthProfile
 import com.intermarche.moninter.data.store.Store
 
 interface OnlinePreferences {
 
-    fun saveToken(token: AuthToken)
-    fun getToken(): String?
-    fun removeToken()
-    fun containsToken(): Boolean
+    fun saveAuthProfile(authProfile: AuthProfile)
+    fun getAuthProfile(): AuthProfile?
+    fun removeAuthProfile()
+    fun containsAuthProfile(): Boolean
+
+    fun saveAccount(account: Account)
+    fun getAccount(): Account?
+    fun removeAccount()
+    fun containsAccount(): Boolean
 
     fun saveLoyaltyStore(store: Store)
     fun getLoyaltyStore(): Store?
@@ -22,31 +28,67 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
 
     companion object {
         private const val LOYALTY_STORE_KEY = "loyalty_selected_store"
-        private const val TOKEN_KEY = "token"
+        private const val AUTH_PROFILE_KEY = "auth_profile"
+        private const val USER_ACCOUNT_KEY = "user_account"
     }
 
-
-    override fun getToken(): String? {
+    override fun getAuthProfile(): AuthProfile? {
         synchronized(this) {
-            return preferencesStorage.get(TOKEN_KEY)
+            return try {
+                val storeJson = preferencesStorage.get(AUTH_PROFILE_KEY)
+                storeJson?.let { gson.fromJson(it, AuthProfile::class.java) }
+            } catch (e: Exception) {
+                removeLoyaltyStore()
+                null
+            }
         }
     }
 
-    override fun saveToken(token: AuthToken) {
+    override fun saveAuthProfile(authProfile: AuthProfile) {
         synchronized(this) {
-            preferencesStorage.save(TOKEN_KEY, token.accessToken)
+            preferencesStorage.save(AUTH_PROFILE_KEY, gson.toJson(authProfile))
         }
     }
 
-    override fun removeToken() {
+    override fun removeAuthProfile() {
         synchronized(this) {
-            preferencesStorage.remove(TOKEN_KEY)
+            preferencesStorage.remove(AUTH_PROFILE_KEY)
         }
     }
 
-    override fun containsToken(): Boolean {
+    override fun containsAuthProfile(): Boolean {
         synchronized(this) {
-            return preferencesStorage.contains(TOKEN_KEY)
+            return preferencesStorage.contains(AUTH_PROFILE_KEY)
+        }
+    }
+
+    override fun saveAccount(account: Account) {
+        synchronized(this) {
+            preferencesStorage.save(USER_ACCOUNT_KEY, gson.toJson(account))
+        }
+    }
+
+    override fun getAccount(): Account? {
+        synchronized(this) {
+            return try {
+                val storeJson = preferencesStorage.get(USER_ACCOUNT_KEY)
+                storeJson?.let { gson.fromJson(it, Account::class.java) }
+            } catch (e: Exception) {
+                removeLoyaltyStore()
+                null
+            }
+        }
+    }
+
+    override fun removeAccount() {
+        synchronized(this) {
+            preferencesStorage.remove(USER_ACCOUNT_KEY)
+        }
+    }
+
+    override fun containsAccount(): Boolean {
+        synchronized(this) {
+            return preferencesStorage.contains(USER_ACCOUNT_KEY)
         }
     }
 

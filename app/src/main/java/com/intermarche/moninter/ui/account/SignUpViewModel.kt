@@ -22,7 +22,7 @@ class SignUpViewModel(private val accountService: AccountService,
                       var shouldResetSignUpFlow: Boolean) {
 
 
-    fun observePreferedStore(): Single<Store> {
+    fun observePreferredStore(): Single<Store> {
         return Single.create { emitter -> emitter.onSuccess(userPreferences.getStore()!!) }
     }
 

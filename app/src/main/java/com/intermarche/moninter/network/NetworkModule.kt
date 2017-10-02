@@ -37,7 +37,7 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideAuhtorizationInterceptor(onlinePreferences: OnlinePreferences): AuthorizationInterceptor {
+    fun provideAuthorizationInterceptor(onlinePreferences: OnlinePreferences): AuthorizationInterceptor {
         return AuthorizationInterceptor(onlinePreferences)
     }
 

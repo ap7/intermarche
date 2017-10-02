@@ -12,5 +12,4 @@ class SignInModule {
     fun provideSignInViewModel(userSession: UserSession): SignInViewModel {
         return SignInViewModel(userSession = userSession)
     }
-
 }

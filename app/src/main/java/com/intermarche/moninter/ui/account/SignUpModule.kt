@@ -16,7 +16,7 @@ class SignUpModule {
 
     @SignUpScope
     @Provides
-    fun provideSignupFormOptins(context: Context): List<OptinValue> {
+    fun provideSignUpFormOptins(context: Context): List<OptinValue> {
         return context.resources.getIntArray(R.array.optins_code)
                 .zip(context.resources.getStringArray(R.array.optins_label)) { code, label -> OptinValue(code == 1, label) }
     }

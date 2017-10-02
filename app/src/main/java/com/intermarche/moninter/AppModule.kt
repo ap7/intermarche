@@ -23,10 +23,11 @@ import com.intermarche.moninter.network.AndroidNetworkInfoService
 import com.intermarche.moninter.network.NetworkInfoService
 import com.intermarche.moninter.network.account.AccountApi
 import com.intermarche.moninter.network.account.AccountService
+import com.intermarche.moninter.network.account.DirectAccessSignInService
 import com.intermarche.moninter.network.account.NetworkAccountService
 import com.intermarche.moninter.network.account.SignInApi
+import com.intermarche.moninter.network.account.SignInService
 import com.intermarche.moninter.network.product.ProductApi
-import com.intermarche.moninter.ui.account.SignUpViewModel.SignUpFormModel.OptinValue
 import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
@@ -140,17 +141,23 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideUserSession(onlinePreferences: OnlinePreferences,
-                           gson: Gson,
-                           signInApi: SignInApi,
-                           accountApi: AccountApi,
-                           genders: List<Gender>,
-                           countries: List<Country>): UserSession {
-        return UserSession(signInApi = signInApi,
-                           accountApi = accountApi,
-                           onlinePreferences = onlinePreferences,
-                           gson = gson,
-                           genders = genders,
-                           countries = countries)
+    fun provideUserSession(signInService: SignInService, onlinePreferences: OnlinePreferences): UserSession {
+        return UserSession(signInService, onlinePreferences)
     }
+
+    @Provides
+    fun provideSignInService(onlinePreferences: OnlinePreferences,
+                             gson: Gson,
+                             signInApi: SignInApi,
+                             accountApi: AccountApi,
+                             genders: List<Gender>,
+                             countries: List<Country>): SignInService {
+        return DirectAccessSignInService(signInApi = signInApi,
+                                         accountApi = accountApi,
+                                         onlinePreferences = onlinePreferences,
+                                         gson = gson,
+                                         genders = genders,
+                                         countries = countries)
+    }
+
 }

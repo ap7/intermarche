@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account
 import android.content.Context
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.LocalPreferences
+import com.intermarche.moninter.data.UserProfile
 import com.intermarche.moninter.data.account.Account.Country
 import com.intermarche.moninter.data.account.Account.Gender
 import com.intermarche.moninter.network.account.AccountService
@@ -42,12 +43,11 @@ class SignUpModule {
 
     @SignUpScope
     @Provides
-    fun provideLoyaltyViewModel(accountService: AccountService,
-                                userPreferences: LocalPreferences,
+    fun provideLoyaltyViewModel(userProfile: UserProfile,
                                 countries: List<Country>,
                                 genders: List<Gender>,
                                 optinValues: List<LoyaltyCreationFormModel.OptinValue>): LoyaltyViewModel {
         val form = LoyaltyCreationFormModel(defaultCountry = countries.find { it.code == "FRA" })
-        return LoyaltyViewModel(accountService, userPreferences, form, countries, genders, optinValues, true)
+        return LoyaltyViewModel(userProfile, form, countries, genders, optinValues, true)
     }
 }

@@ -1,13 +1,12 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.DatePickerDialog
+import android.app.DatePickerDialog.OnDateSetListener
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.ScrollView
-import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.UserProfile
 import com.intermarche.moninter.ui.account.AutoCompleteSpinner
 import com.intermarche.moninter.ui.account.Field.AddressField
 import com.intermarche.moninter.ui.account.Field.BuildingField
@@ -22,8 +21,8 @@ import com.intermarche.moninter.ui.account.FormTextInputLayout
 import com.intermarche.moninter.ui.account.FormValidator
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 import java.text.SimpleDateFormat
@@ -32,10 +31,9 @@ import java.util.Locale
 import javax.inject.Inject
 
 
-class LoyaltyCreationFormActivity : BaseActivity(R.layout.loyalty_creation_form) {
+class LoyaltyCreationFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_form) {
 
-    @Inject lateinit var userPreferences: UserProfile
-    @Inject lateinit var viewModel: LoyaltyViewModel
+    @Inject override lateinit var viewModel: LoyaltyViewModel
 
     private val scrollView by bindView<ScrollView>(R.id.loyalty_creation_form_scrollview)
     private val genderSpinner by bindView<AutoCompleteSpinner>(R.id.loyalty_creation_form_gender_autocomplete)
@@ -61,17 +59,17 @@ class LoyaltyCreationFormActivity : BaseActivity(R.layout.loyalty_creation_form)
     private val formValidator = FormValidator()
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
         injector.signUpComponent().inject(this)
-
+        super.onCreate(savedInstanceState)
         setSupportActionBar(findViewById(R.id.loyalty_toolbar))
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         initFormFields()
-
     }
 
     private fun initFormFields() {
+
+        formValidator.setFormRootView(scrollView)
 
         val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
             val calendar = Calendar.getInstance()
@@ -80,20 +78,23 @@ class LoyaltyCreationFormActivity : BaseActivity(R.layout.loyalty_creation_form)
             calendar.set(Calendar.DAY_OF_MONTH, dayOfMonth)
             updateLabel(calendar)
         }
-
-        birthDate.editText?.setOnClickListener {
-            val calendar = Calendar.getInstance()
-            calendar.set(Calendar.YEAR, calendar.get(Calendar.YEAR) - 18)
-
-            DatePickerDialog(this, listener, calendar
-                    .get(Calendar.YEAR), calendar.get(Calendar.MONTH),
-                             calendar.get(Calendar.DAY_OF_MONTH)).apply {
-                datePicker.maxDate = calendar.timeInMillis
-                show()
+        birthDate.editText?.apply {
+            keyListener = null
+            setOnClickListener { view ->
+                hideKeyboard(view)
+                post {
+                    showBirthdatePicker(listener)
+                }
+            }
+            setOnFocusChangeListener { view, hasFocus ->
+                if (hasFocus) {
+                    view.performClick()
+                }
             }
         }
 
-        formValidator.setFormRootView(scrollView)
+        viewModel.form.birthDate?.let { birthDate.text = it }
+
         val genderAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.genders)
         genderSpinner.setAdapter(genderAdapter)
         genderSpinner.setOnItemClickListener { _, _, position, _ -> viewModel.form.gender = genderAdapter.getItem(position) }
@@ -111,23 +112,17 @@ class LoyaltyCreationFormActivity : BaseActivity(R.layout.loyalty_creation_form)
 
         val optinEmailAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.optinValues)
         optinEmail.setAdapter(optinEmailAdapter)
-        optinEmail.setOnItemClickListener { _, _, position, _ ->
-            viewModel.form.optinEmail = optinEmailAdapter.getItem(position)
-        }
+        optinEmail.setOnItemClickListener { _, _, position, _ -> viewModel.form.optinEmail = optinEmailAdapter.getItem(position) }
         viewModel.form.optinEmail?.let { optinEmail.text.set(it.toString()) }
 
         val optinMailAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.optinValues)
         optinMail.setAdapter(optinMailAdapter)
-        optinMail.setOnItemClickListener { _, _, position, _ ->
-            viewModel.form.optinMail = optinMailAdapter.getItem(position)
-        }
+        optinMail.setOnItemClickListener { _, _, position, _ -> viewModel.form.optinMail = optinMailAdapter.getItem(position) }
         viewModel.form.optinMail?.let { optinMail.text.set(it.toString()) }
 
         val optinShareDetailsAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.optinValues)
         optinShareDetails.setAdapter(optinShareDetailsAdapter)
-        optinShareDetails.setOnItemClickListener { _, _, position, _ ->
-            viewModel.form.optinShareDetails = optinShareDetailsAdapter.getItem(position)
-        }
+        optinShareDetails.setOnItemClickListener { _, _, position, _ -> viewModel.form.optinShareDetails = optinShareDetailsAdapter.getItem(position) }
         viewModel.form.optinShareDetails?.let { optinShareDetails.text.set(it.toString()) }
 
 
@@ -198,15 +193,29 @@ class LoyaltyCreationFormActivity : BaseActivity(R.layout.loyalty_creation_form)
         button.setOnClickListener { attemptNext() }
     }
 
+    private fun showBirthdatePicker(listener: OnDateSetListener) {
+        val calendar = Calendar.getInstance()
+        calendar.set(Calendar.YEAR, viewModel.getLegalSubscriptionYear(calendar.get(Calendar.YEAR)))
+        DatePickerDialog(this,
+                         listener,
+                         calendar.get(Calendar.YEAR),
+                         calendar.get(Calendar.MONTH),
+                         calendar.get(Calendar.DAY_OF_MONTH)).apply {
+            datePicker.maxDate = calendar.timeInMillis
+            show()
+        }
+    }
+
     private fun updateLabel(calendar: Calendar) {
         val dateFormat = "dd/MM/yyyy"
         val sdf = SimpleDateFormat(dateFormat, Locale.getDefault())
-        birthDate.text = (sdf.format(calendar.time))
+        viewModel.form.birthDate = sdf.format(calendar.time)
+        viewModel.form.birthDate?.let { birthDate.text = it }
     }
 
     private fun attemptNext() {
         if (formValidator.validateForm()) {
-            goTo(intentFor<LoyaltyTosActivity>())
+            goTo(LoyaltyTosActivity.createIntent(this))
         }
     }
 }

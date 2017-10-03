@@ -31,25 +31,26 @@ class AutoCompleteSpinner(context: Context, attrs: AttributeSet? = null) : AppCo
         super.onFinishInflate()
         threshold = 0
         super.setOnClickListener { view ->
-            post {
-                if (text.isNotEmpty()) filter.filter(null)
-                showDropDown()
-                clickListener?.onClick(view)
-            }
+            if (text.isNotEmpty()) filter.filter(null)
+            if (isAttachedToWindow) showDropDown()
+            clickListener?.onClick(view)
         }
 
         super.setOnFocusChangeListener { view, hasFocus ->
-            post {
-                if (hasFocus) {
-                    if (text.isNotEmpty()) filter.filter(null)
-                    hideKeyboard()
-                    showDropDown()
-                } else {
-                    dismissDropDown()
-                }
+            if (hasFocus) {
+                if (text.isNotEmpty()) filter.filter(null)
+                hideKeyboard()
+                if (isAttachedToWindow) showDropDown()
+            } else {
+                dismissDropDown()
             }
             focusChangeListener?.onFocusChange(view, hasFocus)
         }
+    }
+
+    override fun onDetachedFromWindow() {
+        super.onDetachedFromWindow()
+        dismissDropDown()
     }
 
     override fun enoughToFilter() = true
@@ -66,7 +67,6 @@ class AutoCompleteSpinner(context: Context, attrs: AttributeSet? = null) : AppCo
         }
         return ic
     }
-
 
     override fun setOnFocusChangeListener(l: OnFocusChangeListener?) {
         focusChangeListener = l

@@ -11,8 +11,6 @@
         android:id="@+id/loyalty_toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:paddingEnd="@dimen/form_horizontal_margin"
-        android:paddingStart="@dimen/form_horizontal_margin"
         app:title="@string/loyalty_store_title"
         app:titleTextAppearance="@style/AppTheme.TextAppearance.Title.H3"/>
 

@@ -53,7 +53,7 @@ class SignUpViewModel(private val accountService: AccountService,
             sublocality = form.sublocality
             building = form.building
             postCode = form.postCode
-            locality = form.locality
+            city = form.city
             country = form.country
 
             form.phone?.let {
@@ -109,7 +109,7 @@ class SignUpViewModel(private val accountService: AccountService,
         var sublocality: String? = null
         var building: String? = null
         var postCode: String? = null
-        var locality: String? = null
+        var city: String? = null
         var country: Country? = defaultCountry
             set(value) {
                 field = value ?: defaultCountry

@@ -14,7 +14,7 @@ import com.intermarche.moninter.ui.account.Field.CompanyNameField
 import com.intermarche.moninter.ui.account.Field.EmailField
 import com.intermarche.moninter.ui.account.Field.FirstNameField
 import com.intermarche.moninter.ui.account.Field.LastNameField
-import com.intermarche.moninter.ui.account.Field.LocalityField
+import com.intermarche.moninter.ui.account.Field.CityField
 import com.intermarche.moninter.ui.account.Field.PhoneField
 import com.intermarche.moninter.ui.account.Field.PostCodeField
 import com.intermarche.moninter.ui.account.Field.SirenField
@@ -46,7 +46,7 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
     private val addressInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_address)
     private val buildingInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_building)
     private val sublocalityInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_sublocality)
-    private val localityInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_locality)
+    private val cityInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_locality)
     private val postCodeInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_postcode)
     private val countrySpinner by bindView<AutoCompleteSpinner>(R.id.signup_pro_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_phone)
@@ -174,10 +174,10 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
             textChangeListener = viewModel.form::postCode::set
         }
 
-        localityInput.apply {
-            text = viewModel.form.locality
-            textChangeListener = viewModel.form::locality::set
-            validator = LocalityField::validate
+        cityInput.apply {
+            text = viewModel.form.city
+            textChangeListener = viewModel.form::city::set
+            validator = CityField::validate
         }
 
         formValidator.getNextEmptyField()?.requestFocus()

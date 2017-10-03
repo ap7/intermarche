@@ -20,7 +20,9 @@ import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.tint
 import org.parceler.Parcels
 import javax.inject.Inject
@@ -45,12 +47,15 @@ class LoyaltyStoreActivity : BaseActivity(R.layout.loyalty_store_activity) {
         super.onCreate(savedInstanceState)
         injector.signUpComponent().inject(this)
 
+        setSupportActionBar(findViewById(R.id.loyalty_toolbar))
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
         storeChange.apply {
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
             setOnClickListener { StoreLocatorActivity.startForResult(this@LoyaltyStoreActivity, 1, StoreType.LOYALTY) }
         }
         bindStore(userPreferences.getLoyaltyStore()!!)
-        nextButton.setOnClickListener {  }
+        nextButton.setOnClickListener { goTo(intentFor<LoyaltyCreationFormActivity>()) }
     }
 
     private fun bindStore(store: Store) {

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account
 
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAssociationActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyCreationFormActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import dagger.Subcomponent
 
@@ -14,6 +15,7 @@ interface SignUpComponent {
 
     fun inject(activity: LoyaltyStoreActivity)
     fun inject(activity: LoyaltyAssociationActivity)
+    fun inject(activity: LoyaltyCreationFormActivity)
 
     fun inject(fragment: SignUpIdentityFormPartFragment)
     fun inject(fragment: SignUpIdentityFormProFragment)

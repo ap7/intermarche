@@ -20,13 +20,14 @@ import com.intermarche.moninter.ui.account.FormTextInputLayout
 import com.intermarche.moninter.ui.account.FormValidator
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.atLocalTimeZoneStartOfDayMillis
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
-import java.util.Calendar
+import org.threeten.bp.LocalDate
 import java.util.Locale
 import javax.inject.Inject
 
@@ -72,21 +73,15 @@ class LoyaltyCreationFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creatio
         formValidator.setFormRootView(scrollView)
 
         val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
-            val calendar = Calendar.getInstance()
-            calendar.set(Calendar.YEAR, year)
-            calendar.set(Calendar.MONTH, monthOfYear)
-            calendar.set(Calendar.DAY_OF_MONTH, dayOfMonth)
-
-            viewModel.form.birthDate = DateFormatter.format(Locale.getDefault(), calendar)
+            viewModel.form.birthDate = DateFormatter.format(LocalDate.of(year, monthOfYear, dayOfMonth),
+                                                            Locale.getDefault())
             birthDate.text = viewModel.form.birthDate
         }
         birthDate.editText?.apply {
             keyListener = null
             setOnClickListener { view ->
-                hideKeyboard(view)
-                post {
-                    showBirthdatePicker(listener)
-                }
+                post { hideKeyboard(view) }
+                post { showBirthDatePicker(listener) }
             }
             setOnFocusChangeListener { view, hasFocus ->
                 if (hasFocus) {
@@ -195,15 +190,17 @@ class LoyaltyCreationFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creatio
         button.setOnClickListener { attemptNext() }
     }
 
-    private fun showBirthdatePicker(listener: OnDateSetListener) {
-        val calendar = viewModel.getLegalSubscriptionCalendar()
+    private fun showBirthDatePicker(listener: OnDateSetListener) {
+
+        val legalSubscriptionBirthDate = viewModel.getLegalSubscriptionBirthDate()
+        val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(viewModel.form.birthDate!!, Locale.getDefault()) }
 
         DatePickerDialog(this,
                          listener,
-                         calendar.get(Calendar.YEAR),
-                         calendar.get(Calendar.MONTH),
-                         calendar.get(Calendar.DAY_OF_MONTH)).apply {
-            datePicker.maxDate = calendar.timeInMillis
+                         birthDate?.year ?: legalSubscriptionBirthDate.year,
+                         birthDate?.monthValue?.minus(1) ?: legalSubscriptionBirthDate.monthValue.minus(1),
+                         birthDate?.dayOfMonth ?: legalSubscriptionBirthDate.dayOfMonth).apply {
+            datePicker.maxDate = legalSubscriptionBirthDate.atLocalTimeZoneStartOfDayMillis()
             show()
         }
     }

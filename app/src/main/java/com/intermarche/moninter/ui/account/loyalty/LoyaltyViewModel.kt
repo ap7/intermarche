@@ -6,7 +6,7 @@ import com.intermarche.moninter.data.account.Account.Gender
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyCreationFormModel.OptinValue
 import io.reactivex.Single
-import java.util.Calendar
+import org.threeten.bp.LocalDate
 
 class LoyaltyViewModel(private val userProfile: UserProfile,
                        val form: LoyaltyCreationFormModel,
@@ -16,20 +16,20 @@ class LoyaltyViewModel(private val userProfile: UserProfile,
                        var shouldResetLoyaltyFlow: Boolean) {
 
     init {
-        userProfile.getAccount()?.apply {
-            form.also {
-                it.lastName = lastName
-                it.firstName = firstName
-                it.birthDate = birthdate
-                it.gender = gender
-                it.address = address
-                it.building = building
-                it.sublocality = sublocality
-                it.postCode = postCode
-                it.city = city
-                it.country = country
-                it.email = email
-                it.phone = cellPhone ?: phone
+        userProfile.getAccount()?.let { account ->
+            form.apply {
+                lastName = account.lastName
+                firstName = account.firstName
+                birthDate = account.birthdate
+                gender = account.gender
+                address = account.address
+                building = account.building
+                sublocality = account.sublocality
+                postCode = account.postCode
+                city = account.city
+                country = account.country
+                email = account.email
+                phone = account.cellPhone ?: account.phone
             }
         }
     }
@@ -38,10 +38,8 @@ class LoyaltyViewModel(private val userProfile: UserProfile,
         return Single.create { emitter -> emitter.onSuccess(userProfile.getLoyaltyStore()!!) }
     }
 
-    fun getLegalSubscriptionCalendar(): Calendar {
-        return Calendar.getInstance().apply {
-            set(Calendar.YEAR, get(Calendar.YEAR) - 18)
-        }
+    fun getLegalSubscriptionBirthDate(): LocalDate {
+        return LocalDate.now().minusYears(18)
     }
 
     class LoyaltyCreationFormModel(private val defaultCountry: Country?) {

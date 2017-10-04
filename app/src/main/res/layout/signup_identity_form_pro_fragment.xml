@@ -44,7 +44,7 @@
             app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
             app:isRequired="true">
 
-            <com.intermarche.moninter.ui.account.AutoCompleteSpinner
+            <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
                 android:id="@+id/signup_identity_form_pro_gender_autocomplete"
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"

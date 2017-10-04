@@ -28,7 +28,7 @@
             app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
             app:isRequired="true">
 
-            <com.intermarche.moninter.ui.account.AutoCompleteSpinner
+            <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
                 android:id="@+id/signup_identity_form_gender_autocomplete"
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
@@ -124,7 +124,7 @@
             app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
             app:isRequired="true">
 
-            <com.intermarche.moninter.ui.account.AutoCompleteSpinner
+            <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
                 android:id="@+id/signup_identity_form_optin_email_autocomplete"
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
@@ -157,7 +157,7 @@
             app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
             app:isRequired="true">
 
-            <com.intermarche.moninter.ui.account.AutoCompleteSpinner
+            <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
                 android:id="@+id/signup_identity_form_optin_sms_autocomplete"
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"

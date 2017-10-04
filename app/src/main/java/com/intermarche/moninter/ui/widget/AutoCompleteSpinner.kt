@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account
+package com.intermarche.moninter.ui.widget
 
 import android.content.Context
 import android.support.design.widget.TextInputLayout

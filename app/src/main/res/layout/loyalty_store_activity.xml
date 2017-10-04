@@ -99,9 +99,10 @@
                     android:layout_alignBottom="@id/loyalty_store_selectedstore_city"
                     android:layout_alignTop="@id/loyalty_store_selectedstore_name"
                     android:layout_marginEnd="10dp"
-                    android:layout_marginStart="@dimen/form_horizontal_margin"
+                    android:layout_marginStart="10dp"
                     android:layout_toStartOf="@+id/loyalty_store_selectedstore_change"
-                    android:background="@color/grey_border"/>
+                    android:background="@color/grey_border"
+                    />
 
                 <TextView
                     android:id="@+id/loyalty_store_selectedstore_change"
@@ -111,6 +112,7 @@
                     android:layout_alignBottom="@+id/loyalty_store_selectedstore_separator"
                     android:layout_alignParentEnd="true"
                     android:layout_marginBottom="10dp"
+                    android:layout_marginStart="10dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:drawableTop="@drawable/ic_store_pin"
                     android:text="@string/loyalty_store_selected_change"

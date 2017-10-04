@@ -51,7 +51,7 @@
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true">
 
-                <com.intermarche.moninter.ui.account.AutoCompleteSpinner
+                <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
                     android:id="@+id/signup_pro_gender_autocomplete"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
@@ -290,7 +290,7 @@
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true">
 
-                <com.intermarche.moninter.ui.account.AutoCompleteSpinner
+                <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
                     android:id="@+id/signup_pro_country_autocomplete"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
@@ -362,7 +362,7 @@
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true">
 
-                <com.intermarche.moninter.ui.account.AutoCompleteSpinner
+                <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
                     android:id="@+id/signup_pro_optin_email_autocomplete"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
@@ -394,7 +394,7 @@
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true">
 
-                <com.intermarche.moninter.ui.account.AutoCompleteSpinner
+                <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
                     android:id="@+id/signup_pro_optin_sms_autocomplete"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
@@ -427,7 +427,7 @@
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true">
 
-                <com.intermarche.moninter.ui.account.AutoCompleteSpinner
+                <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
                     android:id="@+id/signup_pro_optin_mail_autocomplete"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
@@ -460,7 +460,7 @@
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true">
 
-                <com.intermarche.moninter.ui.account.AutoCompleteSpinner
+                <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
                     android:id="@+id/signup_pro_optin_share_details_autocomplete"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"

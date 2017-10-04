@@ -7,7 +7,6 @@ import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.ScrollView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.account.AutoCompleteSpinner
 import com.intermarche.moninter.ui.account.Field.AddressField
 import com.intermarche.moninter.ui.account.Field.BuildingField
 import com.intermarche.moninter.ui.account.Field.CityField
@@ -19,13 +18,14 @@ import com.intermarche.moninter.ui.account.Field.PostCodeField
 import com.intermarche.moninter.ui.account.Field.SublocalityField
 import com.intermarche.moninter.ui.account.FormTextInputLayout
 import com.intermarche.moninter.ui.account.FormValidator
+import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
+import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
-import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 import javax.inject.Inject
@@ -76,7 +76,9 @@ class LoyaltyCreationFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creatio
             calendar.set(Calendar.YEAR, year)
             calendar.set(Calendar.MONTH, monthOfYear)
             calendar.set(Calendar.DAY_OF_MONTH, dayOfMonth)
-            updateLabel(calendar)
+
+            viewModel.form.birthDate = DateFormatter.format(Locale.getDefault(), calendar)
+            birthDate.text = viewModel.form.birthDate
         }
         birthDate.editText?.apply {
             keyListener = null
@@ -194,8 +196,8 @@ class LoyaltyCreationFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creatio
     }
 
     private fun showBirthdatePicker(listener: OnDateSetListener) {
-        val calendar = Calendar.getInstance()
-        calendar.set(Calendar.YEAR, viewModel.getLegalSubscriptionYear(calendar.get(Calendar.YEAR)))
+        val calendar = viewModel.getLegalSubscriptionCalendar()
+
         DatePickerDialog(this,
                          listener,
                          calendar.get(Calendar.YEAR),
@@ -204,13 +206,6 @@ class LoyaltyCreationFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creatio
             datePicker.maxDate = calendar.timeInMillis
             show()
         }
-    }
-
-    private fun updateLabel(calendar: Calendar) {
-        val dateFormat = "dd/MM/yyyy"
-        val sdf = SimpleDateFormat(dateFormat, Locale.getDefault())
-        viewModel.form.birthDate = sdf.format(calendar.time)
-        viewModel.form.birthDate?.let { birthDate.text = it }
     }
 
     private fun attemptNext() {

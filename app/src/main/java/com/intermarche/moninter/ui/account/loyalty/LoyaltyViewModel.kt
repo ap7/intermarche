@@ -6,6 +6,7 @@ import com.intermarche.moninter.data.account.Account.Gender
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyCreationFormModel.OptinValue
 import io.reactivex.Single
+import java.util.Calendar
 
 class LoyaltyViewModel(private val userProfile: UserProfile,
                        val form: LoyaltyCreationFormModel,
@@ -14,12 +15,33 @@ class LoyaltyViewModel(private val userProfile: UserProfile,
                        val optinValues: List<OptinValue>,
                        var shouldResetLoyaltyFlow: Boolean) {
 
+    init {
+        userProfile.getAccount()?.apply {
+            form.also {
+                it.lastName = lastName
+                it.firstName = firstName
+                it.birthDate = birthdate
+                it.gender = gender
+                it.address = address
+                it.building = building
+                it.sublocality = sublocality
+                it.postCode = postCode
+                it.city = city
+                it.country = country
+                it.email = email
+                it.phone = cellPhone ?: phone
+            }
+        }
+    }
+
     fun observePreferredStore(): Single<Store> {
         return Single.create { emitter -> emitter.onSuccess(userProfile.getLoyaltyStore()!!) }
     }
 
-    fun getLegalSubscriptionYear(year: Int): Int {
-        return year - 18
+    fun getLegalSubscriptionCalendar(): Calendar {
+        return Calendar.getInstance().apply {
+            set(Calendar.YEAR, get(Calendar.YEAR) - 18)
+        }
     }
 
     class LoyaltyCreationFormModel(private val defaultCountry: Country?) {

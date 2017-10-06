@@ -155,6 +155,11 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
         }
     }
 
+    override fun onBackPressed() {
+        super.onBackPressed()
+        injector.releaseSignUpComponent()
+    }
+
     override fun onPause() {
         super.onPause()
         alertDialog?.dismiss()

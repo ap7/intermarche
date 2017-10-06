@@ -19,7 +19,7 @@ class Account(val isPro: Boolean,
               val building: String?,
               val sublocality: String?,
               val postCode: String?,
-              val locality: String?,
+              val city: String?,
               val country: Country?,
               val optins: Optins?,
               val corporation: Corporation?,
@@ -72,7 +72,7 @@ class AccountBuilder private constructor() {
                            address = accountBuilder.address,
                            building = accountBuilder.building,
                            sublocality = accountBuilder.sublocality,
-                           locality = accountBuilder.locality,
+                           city = accountBuilder.city,
                            postCode = accountBuilder.postCode,
                            country = accountBuilder.country,
                            corporation = accountBuilder.corporation,
@@ -95,7 +95,7 @@ class AccountBuilder private constructor() {
     var sublocality: String? = null
     var building: String? = null
     var postCode: String? = null
-    var locality: String? = null
+    var city: String? = null
     var country: Country? = null
 
     private var optins: Optins? = null
@@ -139,7 +139,7 @@ fun AccountJson.toAccount(genders: List<Gender>, countries: List<Country>): Acco
             building = building,
             sublocality = sublocality,
             postCode = postCode,
-            locality = locality,
+            city = city,
             optins = optins?.let { Optins(optins[0].value, optins[1].value, optins[2].value, optins[3].value) },
             corporation = corporationLocal,
             country = countries.find { it.code == country },

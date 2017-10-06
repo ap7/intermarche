@@ -20,9 +20,17 @@
 
         <activity android:name=".ui.account.loyalty.LoyaltyActivity"/>
 
-        <activity android:name=".ui.account.loyalty.LoyaltyAssociationActivity"/>
+        <activity android:name=".ui.account.loyalty.LoyaltyAssociationActivity"
+                  android:launchMode="singleTop"
+                  android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
 
-        <activity android:name=".ui.account.loyalty.LoyaltyStoreActivity"/>
+        <activity android:name=".ui.account.loyalty.LoyaltyCreationFormActivity"
+                  android:launchMode="singleTop"
+                  android:parentActivityName=".ui.account.loyalty.LoyaltyStoreActivity"/>
+
+        <activity android:name=".ui.account.loyalty.LoyaltyStoreActivity"
+                  android:launchMode="singleTop"
+                  android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
 
         <activity android:name=".ui.account.signin.SignInActivity"/>
 
@@ -60,6 +68,10 @@
         <activity android:name=".ui.store.StoreDetailActivity"/>
 
         <activity android:name=".ui.store.StoreLocatorActivity"/>
+
+        <activity android:name=".ui.account.loyalty.LoyaltyTosActivity"
+                  android:launchMode="singleTop"
+                  android:parentActivityName=".ui.account.loyalty.LoyaltyCreationFormActivity"/>
 
         <activity android:name=".ui.welcome.WelcomeActivity"/>
 

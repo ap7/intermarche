@@ -1,7 +1,5 @@
 package com.intermarche.moninter.ui.account.loyalty
 
-import android.app.Activity
-import android.content.Intent
 import android.os.Bundle
 import android.text.Spannable
 import android.text.SpannableStringBuilder
@@ -10,24 +8,27 @@ import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
-import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.color
 import com.intermarche.moninter.data.UserProfile
 import com.intermarche.moninter.data.store.Store
+import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.tint
-import org.parceler.Parcels
+import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
-class LoyaltyStoreActivity : BaseActivity(R.layout.loyalty_store_activity) {
+class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity) {
 
     @Inject lateinit var userPreferences: UserProfile
+    @Inject override lateinit var viewModel: LoyaltyViewModel
 
     private val storeChange by bindView<TextView>(R.id.loyalty_store_selectedstore_change)
     private val storeName by bindView<TextView>(R.id.loyalty_store_selectedstore_name)
@@ -39,21 +40,27 @@ class LoyaltyStoreActivity : BaseActivity(R.layout.loyalty_store_activity) {
     private val drive24 by bindView<ImageView>(R.id.loyalty_store_cell_drive_24)
     private val gas by bindView<ImageView>(R.id.loyalty_store_cell_gas)
     private val nextButton by bindView<Button>(R.id.loyalty_store_next_button)
+    private lateinit var disposable: CompositeDisposable
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
         injector.signUpComponent().inject(this)
+        viewModel.shouldResetLoyaltyFlow = false
+        super.onCreate(savedInstanceState)
+
+        setSupportActionBar(findViewById(R.id.loyalty_toolbar))
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         storeChange.apply {
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
             setOnClickListener { StoreLocatorActivity.startForResult(this@LoyaltyStoreActivity, 1, StoreType.LOYALTY) }
         }
         bindStore(userPreferences.getLoyaltyStore()!!)
-        nextButton.setOnClickListener {  }
+        nextButton.setOnClickListener { goTo(intentFor<LoyaltyCreationFormActivity>()) }
     }
 
     private fun bindStore(store: Store) {
+        viewModel.form.storeId = store.id
         storeName.text = SpannableStringBuilder(store.modelLabel)
                 .apply {
                     setSpan(ForegroundColorSpan(getColorCompat(color.accent)), 0,
@@ -73,10 +80,19 @@ class LoyaltyStoreActivity : BaseActivity(R.layout.loyalty_store_activity) {
         if (StoreService.FUEL.isAvailable(servicesArray)) gas.visibility = View.VISIBLE else gas.visibility = View.GONE
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (resultCode == Activity.RESULT_OK) {
-            bindStore(Parcels.unwrap(data?.getParcelableExtra(StoreLocatorActivity.EXTRA_STORE)))
-        }
+    override fun onBackPressed() {
+        super.onBackPressed()
+        injector.releaseSignUpComponent()
+    }
+
+    override fun onNavigateUp(): Boolean {
+        injector.releaseSignUpComponent()
+        return super.onNavigateUp()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        disposable = CompositeDisposable()
+        disposable += viewModel.observePreferredStore().subscribe(this::bindStore)
     }
 }

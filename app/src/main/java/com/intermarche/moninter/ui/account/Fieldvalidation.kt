@@ -164,7 +164,7 @@ sealed class Field<T> {
         }
     }
 
-    object LocalityField : Field<String>() {
+    object CityField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
                 if (it.length > 38) {

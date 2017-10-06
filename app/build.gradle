@@ -17,12 +17,13 @@ kapt {
 
 android {
     compileSdkVersion 26
-    buildToolsVersion "26.0.1"
+    buildToolsVersion "26.0.2"
 
     defaultConfig {
         applicationId "com.intermarche.moninter"
         minSdkVersion 21
         targetSdkVersion 26
+        multiDexEnabled true
         versionCode versionCode
         versionName generateVersionName()
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
@@ -106,6 +107,7 @@ dependencies {
     compile "com.google.maps.android:android-maps-utils:$android_maps_utils_version"
     compile "com.jakewharton.rxrelay2:rxrelay:$rxrelay_version"
     compile "com.jakewharton.timber:timber:$timber_version"
+    compile "com.jakewharton.threetenabp:threetenabp:$threetenabp_version"
 
     compile "com.squareup.okhttp3:okhttp:$okhttp_version"
     compile "com.squareup.okhttp3:logging-interceptor:$okhttp_version"
@@ -128,6 +130,9 @@ dependencies {
     testCompile "junit:junit:$junit_version"
     testCompile "org.mockito:mockito-core:$mockito_version"
     testCompile "org.robolectric:robolectric:$robolectric_version"
+    testCompile('org.threeten:threetenbp:1.3.3') {
+        exclude group: 'com.jakewharton.threetenabp', module: 'threetenabp'
+    }
 }
 
 def shouldApplyReleaseConfig = project.gradle.startParameter.taskNames.any {

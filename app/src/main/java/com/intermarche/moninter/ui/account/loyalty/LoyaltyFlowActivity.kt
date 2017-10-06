@@ -1,0 +1,23 @@
+package com.intermarche.moninter.ui.account.loyalty
+
+import android.os.Bundle
+import com.intermarche.moninter.BaseActivity
+import com.intermarche.moninter.DaggerInjectionException
+import com.intermarche.moninter.utils.goTo
+
+abstract class LoyaltyFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
+
+    abstract var viewModel: LoyaltyViewModel
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        try {
+            if (viewModel.shouldResetLoyaltyFlow) {
+                goTo(LoyaltyActivity.createIntent(this))
+                finish()
+            }
+        } catch (e: UninitializedPropertyAccessException) {
+            throw DaggerInjectionException("You must make injection before calling super.onCreate()").initCause(e)
+        }
+    }
+}

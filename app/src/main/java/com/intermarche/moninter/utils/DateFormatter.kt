@@ -6,21 +6,27 @@ import java.util.Locale
 
 object DateFormatter {
 
-    const val DATE_PATTERN = "dd/MM/yyyy"
+    private const val DATE_PATTERN = "dd/MM/yyyy"
 
     private var currentLocale: Locale = Locale.getDefault()
     private var formatter = DateTimeFormatter.ofPattern(DATE_PATTERN, currentLocale)
 
     fun format(date: LocalDate, locale: Locale): String {
         return synchronized(this) {
-            if (locale != currentLocale) formatter = formatter.withLocale(locale)
+            if (locale != currentLocale) {
+                currentLocale = locale
+                formatter = formatter.withLocale(locale)
+            }
             date.format(formatter)
         }
     }
 
     fun parse(date: String, locale: Locale): LocalDate {
         return synchronized(this) {
-            if (locale != currentLocale) formatter = formatter.withLocale(locale)
+            if (locale != currentLocale) {
+                currentLocale = locale
+                formatter = formatter.withLocale(locale)
+            }
             LocalDate.parse(date, formatter)
         }
     }

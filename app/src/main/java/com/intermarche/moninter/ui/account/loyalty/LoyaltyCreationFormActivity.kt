@@ -20,13 +20,13 @@ import com.intermarche.moninter.ui.account.FormTextInputLayout
 import com.intermarche.moninter.ui.account.FormValidator
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.utils.DateFormatter
-import com.intermarche.moninter.utils.atLocalTimeZoneStartOfDayMillis
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
+import com.intermarche.moninter.utils.toEpochMilli
 import org.threeten.bp.LocalDate
 import java.util.Locale
 import javax.inject.Inject
@@ -71,7 +71,6 @@ class LoyaltyCreationFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creatio
     private fun initFormFields() {
 
         formValidator.setFormRootView(scrollView)
-
         val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
             viewModel.form.birthDate = DateFormatter.format(LocalDate.of(year, monthOfYear, dayOfMonth),
                                                             Locale.getDefault())
@@ -192,16 +191,18 @@ class LoyaltyCreationFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creatio
 
     private fun showBirthDatePicker(listener: OnDateSetListener) {
 
-        val legalSubscriptionBirthDate = viewModel.getLegalSubscriptionBirthDate()
+        val legalSubscriptionBirthDate = viewModel.legalSubscriptionBirthDate
         val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(viewModel.form.birthDate!!, Locale.getDefault()) }
 
-        DatePickerDialog(this,
-                         listener,
-                         birthDate?.year ?: legalSubscriptionBirthDate.year,
-                         birthDate?.monthValue?.minus(1) ?: legalSubscriptionBirthDate.monthValue.minus(1),
-                         birthDate?.dayOfMonth ?: legalSubscriptionBirthDate.dayOfMonth).apply {
-            datePicker.maxDate = legalSubscriptionBirthDate.atLocalTimeZoneStartOfDayMillis()
-            show()
+        (birthDate ?: legalSubscriptionBirthDate).let { date ->
+            DatePickerDialog(this,
+                             listener,
+                             date.year,
+                             date.monthValue.minus(1),
+                             date.dayOfMonth).apply {
+                datePicker.maxDate = legalSubscriptionBirthDate.toEpochMilli()
+                show()
+            }
         }
     }
 

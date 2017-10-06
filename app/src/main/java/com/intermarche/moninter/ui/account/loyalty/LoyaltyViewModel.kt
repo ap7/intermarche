@@ -15,6 +15,8 @@ class LoyaltyViewModel(private val userProfile: UserProfile,
                        val optinValues: List<OptinValue>,
                        var shouldResetLoyaltyFlow: Boolean) {
 
+    val legalSubscriptionBirthDate: LocalDate = LocalDate.now().minusYears(18)
+
     init {
         userProfile.getAccount()?.let { account ->
             form.apply {
@@ -36,10 +38,6 @@ class LoyaltyViewModel(private val userProfile: UserProfile,
 
     fun observePreferredStore(): Single<Store> {
         return Single.create { emitter -> emitter.onSuccess(userProfile.getLoyaltyStore()!!) }
-    }
-
-    fun getLegalSubscriptionBirthDate(): LocalDate {
-        return LocalDate.now().minusYears(18)
     }
 
     class LoyaltyCreationFormModel(private val defaultCountry: Country?) {

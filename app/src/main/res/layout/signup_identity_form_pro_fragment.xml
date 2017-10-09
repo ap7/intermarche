@@ -8,7 +8,6 @@
     android:layout_height="wrap_content"
     android:fillViewport="true"
     android:focusable="true"
-    android:focusableInTouchMode="true"
     app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
     <LinearLayout
@@ -16,13 +15,14 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingEnd="@dimen/form_horizontal_margin"
-        android:paddingStart="@dimen/form_horizontal_margin">
+        android:paddingStart="@dimen/form_horizontal_margin"
+		android:focusableInTouchMode="true">
 
         <com.intermarche.moninter.ui.account.FormTextInputLayout
             android:id="@+id/signup_identity_form_pro_textinput_company_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="33dp"
+            android:layout_marginTop="@dimen/form_field_vertical_margin"
             app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
             app:isRequired="true">
 
@@ -40,7 +40,7 @@
             android:id="@+id/signup_identity_form_pro_textinput_gender"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="33dp"
+            android:layout_marginTop="@dimen/form_field_vertical_margin"
             app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
             app:isRequired="true">
 
@@ -57,7 +57,7 @@
             android:id="@+id/signup_identity_form_pro_textinput_lastname"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="33dp"
+            android:layout_marginTop="@dimen/form_field_vertical_margin"
             app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
             app:isRequired="true">
 
@@ -71,12 +71,11 @@
 
         </com.intermarche.moninter.ui.account.FormTextInputLayout>
 
-
         <com.intermarche.moninter.ui.account.FormTextInputLayout
             android:id="@+id/signup_identity_form_pro_textinput_firstname"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="33dp"
+            android:layout_marginTop="@dimen/form_field_vertical_margin"
             app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
             app:isRequired="true">
 
@@ -97,8 +96,8 @@
             android:id="@+id/signup_identity_form_pro_next_button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="37dp"
-            android:layout_marginTop="74dp"
+            android:layout_marginBottom="36dp"
+            android:layout_marginTop="36dp"
             android:text="@string/signup_action_next"
             android:theme="@style/AppTheme.Button"/>
 

@@ -8,19 +8,19 @@
     android:layout_height="wrap_content"
     android:fillViewport="true"
     android:focusable="true"
-    android:focusableInTouchMode="true"
     app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+		android:focusableInTouchMode="true"
+		android:orientation="vertical">
 
         <com.intermarche.moninter.ui.account.FormTextInputLayout
             android:id="@+id/signup_identity_form_textinput_gender"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="33dp"
+            android:layout_marginTop="@dimen/form_field_vertical_margin"
             android:hint="@string/signup_identity_part_field_gender"
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
@@ -32,8 +32,7 @@
                 android:id="@+id/signup_identity_form_gender_autocomplete"
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                />
+                android:layout_height="wrap_content" />
 
         </com.intermarche.moninter.ui.account.FormTextInputLayout>
 
@@ -41,7 +40,7 @@
             android:id="@+id/signup_identity_form_textinput_firstname"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="33dp"
+            android:layout_marginTop="@dimen/form_field_vertical_margin"
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
             app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -62,7 +61,7 @@
             android:id="@+id/signup_identity_form_textinput_lastname"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="33dp"
+            android:layout_marginTop="@dimen/form_field_vertical_margin"
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
             app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -85,7 +84,7 @@
             android:id="@+id/signup_identity_form_textinput_phone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="33dp"
+            android:layout_marginTop="@dimen/form_field_vertical_margin"
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
             app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
@@ -99,19 +98,17 @@
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
                 />
-
         </com.intermarche.moninter.ui.account.FormTextInputLayout>
-
 
         <TextView
             style="@style/AppTheme.TextAppearance.Title.H4"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="50dp"
+            android:layout_marginTop="32dp"
             android:background="@color/light_grey"
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
-            android:paddingTop="37dp"
+            android:paddingTop="24dp"
             android:text="@string/signup_identity_part_field_optin_email"/>
 
         <com.intermarche.moninter.ui.account.FormTextInputLayout
@@ -143,7 +140,7 @@
             android:background="@color/light_grey"
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
-            android:paddingTop="33dp"
+            android:paddingTop="@dimen/form_field_vertical_margin"
             android:text="@string/signup_identity_part_field_optin_sms"/>
 
         <com.intermarche.moninter.ui.account.FormTextInputLayout
@@ -151,7 +148,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/light_grey"
-            android:paddingBottom="37dp"
+            android:paddingBottom="@dimen/form_field_vertical_margin"
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
             app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -171,23 +168,26 @@
         </com.intermarche.moninter.ui.account.FormTextInputLayout>
 
         <TextView
+			android:id="@+id/signup_identity_form_part_terms_of_service"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="33dp"
-            android:autoLink="web"
-            android:paddingEnd="@dimen/form_horizontal_margin"
-            android:paddingStart="@dimen/form_horizontal_margin"
+            android:layout_marginTop="24dp"
+			android:autoLink="web"
+			android:linksClickable="true"
+            android:paddingEnd="46dp"
+            android:paddingStart="46dp"
+			android:focusable="false"
             android:text="@string/signup_form_terms_of_service"/>
 
         <com.intermarche.moninter.ui.widget.LoadingButton
             android:id="@+id/signup_identity_form_next_button"
             style="@style/progressButtonStyle"
             android:layout_width="match_parent"
-            android:layout_height="38dp"
-            android:layout_marginBottom="37dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
             android:layout_marginEnd="@dimen/form_horizontal_margin"
             android:layout_marginStart="@dimen/form_horizontal_margin"
-            android:layout_marginTop="37dp"
+            android:layout_marginTop="24dp"
             android:text="@string/signup_identity_part_cta"
             android:theme="@style/AppTheme.Button"/>
     </LinearLayout>

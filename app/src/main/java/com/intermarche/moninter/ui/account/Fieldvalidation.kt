@@ -53,6 +53,7 @@ sealed class Field<T> {
             return validateRequired(value, required) {
                 when {
                     it.length < 8 -> Either(false, R.string.signup_error_password_too_short)
+                    it.length > 64 -> Either(false, R.string.signup_error_password_too_long)
                     !Pattern.matches("^[a-zA-Z0-9]*\$", it) -> Either(false, R.string.signup_error_invalid_password)
                     else -> Either(true, 0)
                 }

@@ -172,11 +172,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-			android:autoLink="web"
-			android:linksClickable="true"
             android:paddingEnd="46dp"
             android:paddingStart="46dp"
-			android:focusable="false"
             android:text="@string/signup_form_terms_of_service"/>
 
         <com.intermarche.moninter.ui.widget.LoadingButton

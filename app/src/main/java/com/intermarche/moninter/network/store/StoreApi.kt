@@ -1,6 +1,9 @@
 package com.intermarche.moninter.network.store
 
+import io.reactivex.Maybe
 import io.reactivex.Single
+import retrofit2.Response
+import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -14,5 +17,5 @@ interface StoreApi {
                @Path("lonSE") lonSE: Double,
                @Path("nbMinResults") minResult: Int,
                @Query("locationLat") lat: Double,
-               @Query("locationLong") long: Double): Single<StoresSearchResponse>
+               @Query("locationLong") long: Double): Single<Response<StoresSearchResponse>>
 }

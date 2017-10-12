@@ -5,6 +5,7 @@ import io.reactivex.Single
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.PUT
 import retrofit2.http.Path
 
 interface AccountApi {
@@ -16,7 +17,10 @@ interface AccountApi {
     fun createAccount(@Body account: AccountJson): Completable
 
     @GET("api/moncompte/{accountId}")
-    fun getAccount(@Path("accountId") idAccount: String): Single<AccountJson>
+    fun getAccount(@Path("accountId") accountId: String): Single<AccountJson>
+
+    @PUT("api/moncompte/{accountId}")
+    fun updateAccount(@Path("accountId") accountId: String, @Body account: AccountJson): Completable
 }
 
 

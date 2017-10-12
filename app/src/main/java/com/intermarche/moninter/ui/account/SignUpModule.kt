@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account
 
 import android.content.Context
+import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.LocalPreferences
 import com.intermarche.moninter.data.UserProfile
@@ -9,9 +10,10 @@ import com.intermarche.moninter.data.account.Account.Gender
 import com.intermarche.moninter.network.account.AccountService
 import com.intermarche.moninter.ui.account.SignUpViewModel.SignUpFormModel
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyCreationFormModel
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyFormModel
 import dagger.Module
 import dagger.Provides
+import io.reactivex.subjects.PublishSubject
 
 @Module
 class SignUpModule {
@@ -25,9 +27,9 @@ class SignUpModule {
 
     @SignUpScope
     @Provides
-    fun provideLoyaltyCreationFormOptins(context: Context): List<LoyaltyCreationFormModel.OptinValue> {
+    fun provideLoyaltyCreationFormOptins(context: Context): List<LoyaltyFormModel.OptinValue> {
         return context.resources.getIntArray(R.array.optins_code)
-                .zip(context.resources.getStringArray(R.array.optins_label)) { code, label -> LoyaltyCreationFormModel.OptinValue(code == 1, label) }
+                .zip(context.resources.getStringArray(R.array.optins_label)) { code, label -> LoyaltyFormModel.OptinValue(code == 1, label) }
     }
 
     @SignUpScope
@@ -43,11 +45,13 @@ class SignUpModule {
 
     @SignUpScope
     @Provides
-    fun provideLoyaltyViewModel(userProfile: UserProfile,
+    fun provideLoyaltyViewModel(accountService: AccountService,
+                                userProfile: UserProfile,
+                                barCodeEmitter: PublishSubject<Barcode>,
                                 countries: List<Country>,
                                 genders: List<Gender>,
-                                optinValues: List<LoyaltyCreationFormModel.OptinValue>): LoyaltyViewModel {
-        val form = LoyaltyCreationFormModel(defaultCountry = countries.find { it.code == "FRA" })
-        return LoyaltyViewModel(userProfile, form, countries, genders, optinValues, true)
+                                optinValues: List<LoyaltyFormModel.OptinValue>): LoyaltyViewModel {
+        val form = LoyaltyFormModel(defaultCountry = countries.find { it.code == "FRA" })
+        return LoyaltyViewModel(accountService, userProfile, form, barCodeEmitter, countries, genders, optinValues, true)
     }
 }

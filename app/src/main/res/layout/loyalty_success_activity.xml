@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.account.SignUpSuccessActivity">
+
+
+    <android.support.v7.widget.Toolbar
+        android:id="@+id/loyalty_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:title="@string/loyalty_success_title"
+        app:titleTextAppearance="@style/AppTheme.TextAppearance.Title.H3"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="37dp"
+        android:layout_weight="1"
+        android:paddingEnd="@dimen/form_horizontal_margin"
+        android:paddingStart="@dimen/form_horizontal_margin"
+        android:scrollbarStyle="outsideOverlay">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/form_horizontal_margin"
+                android:contentDescription="@null"
+                app:srcCompat="@drawable/img_loyalty_success"/>
+
+            <TextView
+                android:id="@+id/loyalty_success_title"
+                style="@style/AppTheme.TextAppearance.Title.H3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                tools:text="@string/loyalty_success_creation_title"/>
+
+            <TextView
+                android:id="@+id/loyalty_success_msg"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                tools:text="@string/loyalty_success_creation_msg"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/loyalty_success_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/form_horizontal_margin"
+        android:layout_marginEnd="@dimen/form_horizontal_margin"
+        android:layout_marginStart="@dimen/form_horizontal_margin"
+        android:text="@string/loyalty_success_button"
+        android:theme="@style/AppTheme.Button"/>
+</LinearLayout>

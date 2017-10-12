@@ -25,7 +25,6 @@ class SignUpViewModelTest {
 
     private val mockedAccountService = mock<AccountService>()
 
-
     @Rule
     @JvmField
     val mockitoRule = MockitoJUnit.rule()

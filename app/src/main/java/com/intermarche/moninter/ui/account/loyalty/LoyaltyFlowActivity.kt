@@ -13,7 +13,7 @@ abstract class LoyaltyFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
         super.onCreate(savedInstanceState)
         try {
             if (viewModel.shouldResetLoyaltyFlow) {
-                goTo(LoyaltyActivity.createIntent(this))
+                goTo(LoyaltySetupActivity.createIntent(this))
                 finish()
             }
         } catch (e: UninitializedPropertyAccessException) {

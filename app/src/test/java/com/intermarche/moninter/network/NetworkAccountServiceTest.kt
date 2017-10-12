@@ -1,7 +1,11 @@
 package com.intermarche.moninter.network
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.account.AccountBuilder
+import com.intermarche.moninter.data.IntermarcheOnlinePreferences
+import com.intermarche.moninter.data.OnlinePreferences
+import com.intermarche.moninter.data.PreferencesStorage
+import com.intermarche.moninter.data.account.AccountRequestBuilder
+import com.intermarche.moninter.network.account.AccountApi
 import com.intermarche.moninter.network.account.AccountService
 import com.intermarche.moninter.network.account.NetworkAccountService
 import com.intermarche.moninter.network.account.NetworkAccountService.FieldValidationException
@@ -11,18 +15,27 @@ import okhttp3.mockwebserver.MockResponse
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnitRunner
 
+@RunWith(MockitoJUnitRunner::class)
 class NetworkAccountServiceTest {
 
     private lateinit var mockServer: MockServer
     private lateinit var httpApiFactory: HttpApiFactory
     private lateinit var accountService: AccountService
+    private lateinit var onLinePreferences: OnlinePreferences
+    private lateinit var accountApi: AccountApi
+    @Mock lateinit var prefsStorage: PreferencesStorage
 
     @Before
     fun before() {
         mockServer = MockServer().apply { start() }
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
-        accountService = NetworkAccountService(httpApiFactory.createHttpAPi(), Gson())
+        onLinePreferences = IntermarcheOnlinePreferences(prefsStorage, Gson())
+        accountApi = httpApiFactory.createHttpAPi<AccountApi>()
+        accountService = NetworkAccountService(accountApi, onLinePreferences, listOf(), listOf(), Gson())
     }
 
     @Test
@@ -43,7 +56,7 @@ class NetworkAccountServiceTest {
             """)
         }
         val observer = TestObserver<Unit>()
-        accountService.validateFields(AccountBuilder.createAccount { }).subscribe(observer)
+        accountService.validateFields(AccountRequestBuilder.createAccount { }).subscribe(observer)
         observer.assertError(FieldValidationException::class.java)
         observer.assertError {
             it is FieldValidationException
@@ -67,7 +80,7 @@ class NetworkAccountServiceTest {
             """)
         }
         val observer = TestObserver<Unit>()
-        accountService.validateFields(AccountBuilder.createAccount { }).subscribe(observer)
+        accountService.validateFields(AccountRequestBuilder.createAccount { }).subscribe(observer)
         observer.assertError(UnexpectedException::class.java)
 
     }
@@ -76,9 +89,38 @@ class NetworkAccountServiceTest {
     fun should_complete_when_request_successful() {
         mockServer.setDispatcher { MockResponse().setResponseCode(200) }
         val observer = TestObserver<Unit>()
-        accountService.validateFields(AccountBuilder.createAccount { }).subscribe(observer)
+        accountService.validateFields(AccountRequestBuilder.createAccount { }).subscribe(observer)
         observer.assertNoErrors()
         observer.assertComplete()
+    }
+
+    @Test
+    fun should_complete_when_update_request_successful() {
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(200).setBody("""
+                {
+                "civilite": "1",
+                "nom": "DUPONT",
+                "prenom": "Yop",
+                "dateN": "15/01/1982"
+                }
+            """)
+        }
+        val observer = TestObserver<Unit>()
+        accountService.updateAccount("idAccount", AccountRequestBuilder.createAccount { }).subscribe(observer)
+        observer.assertNoErrors()
+        observer.assertComplete()
+    }
+
+    @Test
+    fun should_throw_exception_when_update_failed() {
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(401)
+        }
+        val observer = TestObserver<Unit>()
+        accountService.updateAccount("idAccount", AccountRequestBuilder.createAccount { }).subscribe(observer)
+        observer.assertError(Exception::class.java)
+
     }
 
     @After

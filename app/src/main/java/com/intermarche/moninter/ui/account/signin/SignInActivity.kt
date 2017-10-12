@@ -7,7 +7,6 @@ import android.support.v7.app.AlertDialog
 import android.widget.TextView
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.LocalPreferences
 import com.intermarche.moninter.network.UnauthorizedException
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
@@ -16,6 +15,7 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.text
@@ -65,6 +65,12 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
 
         signInNextButton.setOnClickListener { attemptSignIn() }
         createSignUpCta.setOnClickListener { goTo(SignUpEmailActivity.createIntent(this)) }
+
+        passwordInputLayout.editText!!.setOnEditorActionListener(TextView.OnEditorActionListener { view, _, _ ->
+            hideKeyboard(view)
+            attemptSignIn()
+            return@OnEditorActionListener true
+        })
     }
 
     override fun onResume() {

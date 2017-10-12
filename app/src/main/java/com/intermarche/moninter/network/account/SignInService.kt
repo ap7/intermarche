@@ -36,7 +36,7 @@ class DirectAccessSignInService(private val signInApi: SignInApi,
                 .flatMapCompletable { token ->
                     val tokenPayload = gson.fromJson(decode(token.accessToken), AuthTokenPayload::class.java)
                     onlinePreferences.saveAuthProfile(AuthProfile(accessToken = token.accessToken, accountId = tokenPayload.accountId))
-                    accountApi.getAccount(idAccount = tokenPayload.accountId)
+                    accountApi.getAccount(accountId = tokenPayload.accountId)
                             .doOnSuccess { accountJson -> onlinePreferences.saveAccount(accountJson.toAccount(genders, countries)) }
                             .toCompletable()
                 }

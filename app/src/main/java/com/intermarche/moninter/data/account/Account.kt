@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.account
 import com.intermarche.moninter.data.account.Account.Corporation
 import com.intermarche.moninter.data.account.Account.Country
 import com.intermarche.moninter.data.account.Account.Gender
+import com.intermarche.moninter.data.account.Account.LoyaltyCard
 import com.intermarche.moninter.data.account.Account.Optins
 import com.intermarche.moninter.network.account.AccountJson
 
@@ -12,7 +13,7 @@ class Account(val isPro: Boolean,
               val gender: Gender?,
               val firstName: String?,
               val lastName: String?,
-              val birthdate: String?,
+              val birthDate: String?,
               val phone: String?,
               val cellPhone: String?,
               val address: String?,
@@ -23,7 +24,9 @@ class Account(val isPro: Boolean,
               val country: Country?,
               val optins: Optins?,
               val corporation: Corporation?,
-              val storeId: String?) {
+              val storeId: String?,
+              val isLoyaltyPending: Boolean,
+              val loyaltyCard: LoyaltyCard?) {
 
     data class Optins(val email: Boolean,
                       val sms: Boolean,
@@ -40,82 +43,7 @@ class Account(val isPro: Boolean,
 
     data class Corporation(val companyName: String, val siren: String)
 
-}
-
-class AccountBuilder private constructor() {
-
-    inner class OptinBuilder {
-        var email: Boolean = false
-        var mail: Boolean = false
-        var sms: Boolean = false
-        var shareDetails: Boolean = false
-    }
-
-    class CorporationBuilder {
-        lateinit var companyName: String
-        lateinit var siren: String
-    }
-
-    companion object {
-        fun createAccount(f: AccountBuilder.() -> Unit): Account {
-            val accountBuilder = AccountBuilder()
-            accountBuilder.f()
-            return Account(isPro = accountBuilder.isPro,
-                           email = accountBuilder.email,
-                           password = accountBuilder.password,
-                           firstName = accountBuilder.firstName,
-                           lastName = accountBuilder.lastName,
-                           birthdate = accountBuilder.birthDate,
-                           gender = accountBuilder.gender,
-                           phone = accountBuilder.phone,
-                           cellPhone = accountBuilder.cellPhone,
-                           address = accountBuilder.address,
-                           building = accountBuilder.building,
-                           sublocality = accountBuilder.sublocality,
-                           city = accountBuilder.city,
-                           postCode = accountBuilder.postCode,
-                           country = accountBuilder.country,
-                           corporation = accountBuilder.corporation,
-                           optins = accountBuilder.optins,
-                           storeId = accountBuilder.storeId)
-        }
-    }
-
-    var storeId: String? = null
-    var isPro: Boolean = false
-    var firstName: String? = null
-    var lastName: String? = null
-    var birthDate: String? = null
-    var email: String? = null
-    var password: String? = null
-    var phone: String? = null
-    var cellPhone: String? = null
-    var gender: Gender? = null
-    var address: String? = null
-    var sublocality: String? = null
-    var building: String? = null
-    var postCode: String? = null
-    var city: String? = null
-    var country: Country? = null
-
-    private var optins: Optins? = null
-    private var corporation: Corporation? = null
-
-    fun optins(f: OptinBuilder.() -> Unit) {
-        val optinsBuilder = OptinBuilder()
-        optinsBuilder.f()
-        optins = Optins(email = optinsBuilder.email,
-                        mail = optinsBuilder.mail,
-                        sms = optinsBuilder.sms,
-                        shareDetails = optinsBuilder.shareDetails)
-
-    }
-
-    fun corporation(f: CorporationBuilder.() -> Unit) {
-        val corporationBuilder = CorporationBuilder()
-        corporationBuilder.f()
-        corporation = Corporation(companyName = corporationBuilder.companyName, siren = corporationBuilder.siren)
-    }
+    data class LoyaltyCard(val cardNumber: String, val storeId: String)
 
 }
 
@@ -124,7 +52,8 @@ fun AccountJson.toAccount(genders: List<Gender>, countries: List<Country>): Acco
         if (it.companyName != null && it.siren != null)
             Corporation(companyName = it.companyName, siren = it.siren) else null
     }
-    val birthDateLocal = birthDate
+    val birthDate = birthDate
+    val isLoyaltyPending = loyaltyCardNumber == null || loyaltyStoreId == null
 
     return Account(
             storeId = storeId,
@@ -132,7 +61,7 @@ fun AccountJson.toAccount(genders: List<Gender>, countries: List<Country>): Acco
             phone = phone,
             lastName = lastName,
             firstName = firstName,
-            birthdate = birthDateLocal,
+            birthDate = birthDate,
             email = email,
             password = password,
             address = address,
@@ -143,7 +72,8 @@ fun AccountJson.toAccount(genders: List<Gender>, countries: List<Country>): Acco
             optins = optins?.let { Optins(optins[0].value, optins[1].value, optins[2].value, optins[3].value) },
             corporation = corporationLocal,
             country = countries.find { it.code == country },
-            isPro = corporationLocal != null && birthDateLocal != null,
-            gender = genders.find { it.value == gender }
-    )
+            isPro = corporationLocal != null && birthDate != null,
+            gender = genders.find { it.value == gender },
+            isLoyaltyPending = isLoyaltyPending,
+            loyaltyCard = if (isLoyaltyPending) null else LoyaltyCard(cardNumber = loyaltyCardNumber!!, storeId = loyaltyStoreId!!))
 }

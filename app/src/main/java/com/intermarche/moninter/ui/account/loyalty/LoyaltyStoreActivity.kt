@@ -1,18 +1,20 @@
 package com.intermarche.moninter.ui.account.loyalty
 
+import android.app.Activity
 import android.os.Bundle
 import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
+import android.view.MenuItem
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.color
-import com.intermarche.moninter.data.UserProfile
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
@@ -27,7 +29,10 @@ import javax.inject.Inject
 
 class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity) {
 
-    @Inject lateinit var userPreferences: UserProfile
+    companion object {
+        fun createIntent(source: Activity) = source.intentFor<LoyaltyStoreActivity>()
+    }
+
     @Inject override lateinit var viewModel: LoyaltyViewModel
 
     private val storeChange by bindView<TextView>(R.id.loyalty_store_selectedstore_change)
@@ -45,8 +50,14 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
+        if (viewModel.userHasCardNumber()) {
+            injector.releaseSignUpComponent()
+            goTo(LoyaltyActivity.createIntent(this))
+        }
         viewModel.shouldResetLoyaltyFlow = false
+        viewModel.flowType = CREATION
         super.onCreate(savedInstanceState)
+
 
         setSupportActionBar(findViewById(R.id.loyalty_toolbar))
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -55,12 +66,12 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
             setOnClickListener { StoreLocatorActivity.startForResult(this@LoyaltyStoreActivity, 1, StoreType.LOYALTY) }
         }
-        bindStore(userPreferences.getLoyaltyStore()!!)
-        nextButton.setOnClickListener { goTo(intentFor<LoyaltyCreationFormActivity>()) }
+        bindStore(viewModel.getLoyaltyStore())
+        nextButton.setOnClickListener { goTo(LoyaltyFormActivity.createIntent(this)) }
     }
 
     private fun bindStore(store: Store) {
-        viewModel.form.storeId = store.id
+        viewModel.form.loyaltyStoreId = store.id
         storeName.text = SpannableStringBuilder(store.modelLabel)
                 .apply {
                     setSpan(ForegroundColorSpan(getColorCompat(color.accent)), 0,
@@ -85,9 +96,9 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         injector.releaseSignUpComponent()
     }
 
-    override fun onNavigateUp(): Boolean {
-        injector.releaseSignUpComponent()
-        return super.onNavigateUp()
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) injector.releaseSignUpComponent()
+        return super.onOptionsItemSelected(item)
     }
 
     override fun onStart() {

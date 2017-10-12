@@ -4,25 +4,36 @@ import com.intermarche.moninter.data.account.Account
 import com.intermarche.moninter.data.auth.AuthProfile
 import com.intermarche.moninter.data.store.Store
 
-interface UserProfile : OnlinePreferences, LocalPreferences
+interface UserProfile : OnlinePreferences, LocalPreferences {
+    fun hasLoyaltyCard(): Boolean
+    fun isLoyaltyPending(): Boolean
+}
 
 class IntermarcheUserProfile(private val localPreferences: LocalPreferences,
                              private val onlinePreferences: OnlinePreferences) : UserProfile {
 
-    override fun saveStore(store: Store) {
-        localPreferences.saveStore(store)
+    override fun isLoyaltyPending(): Boolean {
+        return getAccount()!!.isLoyaltyPending
     }
 
-    override fun getStore(): Store? {
-        return localPreferences.getStore()
+    override fun hasLoyaltyCard(): Boolean {
+        return getAccount()!!.loyaltyCard != null
     }
 
-    override fun removeStore() {
-        localPreferences.removeStore()
+    override fun saveDriveStore(store: Store) {
+        localPreferences.saveDriveStore(store)
     }
 
-    override fun containsStore(): Boolean {
-        return localPreferences.containsStore()
+    override fun getDriveStore(): Store? {
+        return localPreferences.getDriveStore()
+    }
+
+    override fun removeDriveStore() {
+        localPreferences.removeDriveStore()
+    }
+
+    override fun containsDriveStore(): Boolean {
+        return localPreferences.containsDriveStore()
     }
 
     override fun getAuthProfile(): AuthProfile? {
@@ -62,7 +73,7 @@ class IntermarcheUserProfile(private val localPreferences: LocalPreferences,
     }
 
     override fun getLoyaltyStore(): Store? {
-        return onlinePreferences.getLoyaltyStore() ?: getStore()
+        return onlinePreferences.getLoyaltyStore()
     }
 
     override fun removeLoyaltyStore() {
@@ -72,5 +83,4 @@ class IntermarcheUserProfile(private val localPreferences: LocalPreferences,
     override fun containsLoyaltyStore(): Boolean {
         return onlinePreferences.containsLoyaltyStore()
     }
-
 }

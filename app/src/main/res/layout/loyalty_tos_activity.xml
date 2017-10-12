@@ -5,88 +5,54 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".ui.account.loyalty.LoyaltyActivity">
+    tools:context=".ui.account.loyalty.LoyaltySetupActivity">
 
     <android.support.v7.widget.Toolbar
         android:id="@+id/loyalty_toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        app:title="Acceptez les CGU en bas"
+        app:title="@string/loyalty_tos_title"
         app:titleTextAppearance="@style/AppTheme.TextAppearance.Title.H3"/>
 
-    <!--<ScrollView
+    <android.support.v4.widget.NestedScrollView
+        android:id="@+id/loyalty_tos_scrollview"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         >
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_marginEnd="@dimen/form_horizontal_margin"
             android:layout_marginStart="@dimen/form_horizontal_margin"
             android:orientation="vertical">
 
-
-            <ImageView
+            <WebView
+                android:id="@+id/loyalty_tos_webview"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/form_horizontal_margin"
-                android:contentDescription="@null"
-                android:src="@drawable/img_loyalty"/>
+                android:layout_height="wrap_content"/>
 
             <TextView
+                android:id="@+id/loyalty_tos_msg"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="@string/loyalty_association_title"
-                android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
-                />
+                android:layout_marginTop="29dp"
+                android:text="@string/loyalty_tos_msg"
+                android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                android:visibility="invisible"/>
 
-            <TextView
+            <com.intermarche.moninter.ui.widget.LoadingButton
+                android:id="@+id/loyalty_tos_accept_button"
+                style="@style/progressButtonStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:lineSpacingMultiplier="1.31"
-                android:text="@string/loyalty_association_text"
-                />
-
-            <Button
-                android:id="@+id/loyalty_association_button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="19dp"
-                android:layout_marginTop="74dp"
-                android:text="@string/loyalty_cta_associate"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="@dimen/form_horizontal_margin"
+                android:layout_marginTop="29dp"
+                android:text="@string/loyalty_tos_accept_button"
                 android:theme="@style/AppTheme.Button"
-                />
+                android:visibility="invisible"/>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="32dp"
-                android:layout_marginTop="19dp"
-                android:gravity="center_horizontal"
-                android:orientation="horizontal"
-                >
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/loaylty_no_card_question"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"/>
-
-                <TextView
-                    android:id="@+id/loyalty_creation_cta"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="3dp"
-                    android:focusableInTouchMode="true"
-                    android:text="@string/loyalty_cta_create_card"
-                    android:background="?attr/selectableItemBackground"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Link"
-                    />
-
-            </LinearLayout>
         </LinearLayout>
-    </ScrollView>-->
+    </android.support.v4.widget.NestedScrollView>
 </LinearLayout>

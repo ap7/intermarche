@@ -15,11 +15,6 @@ import com.intermarche.moninter.utils.intentFor
 class SignUpSuccessActivity : BaseActivity(R.layout.signup_success_activity) {
 
     companion object {
-        fun start(source: Activity, email: String) {
-            val intent = source.intentFor<SignUpSuccessActivity>().putExtra("email", email)
-            source.startActivity(intent)
-        }
-
         fun createIntent(source: Activity, email: String): Intent {
             return source.intentFor<SignUpSuccessActivity>().putExtra("email", email)
         }

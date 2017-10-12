@@ -76,7 +76,8 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
         passwordInputLayout.apply {
             validator = PasswordField::validate
             textChangeListener = { viewModel.form.password = it }
-            editText!!.setOnEditorActionListener(TextView.OnEditorActionListener { _, _, _ ->
+            editText!!.setOnEditorActionListener(TextView.OnEditorActionListener { view, _, _ ->
+                hideKeyboard(view)
                 attemptSubmit()
                 return@OnEditorActionListener true
             })

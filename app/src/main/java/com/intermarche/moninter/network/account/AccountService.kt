@@ -2,32 +2,59 @@ package com.intermarche.moninter.network.account
 
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.data.account.Account
+import com.intermarche.moninter.data.OnlinePreferences
+import com.intermarche.moninter.data.account.Account.Country
+import com.intermarche.moninter.data.account.Account.Gender
+import com.intermarche.moninter.data.account.AccountRequest
+import com.intermarche.moninter.data.account.toAccount
 import com.intermarche.moninter.network.BadRequestException
 import com.intermarche.moninter.network.UnexpectedException
 import com.intermarche.moninter.network.account.AccountJson.CorporationJson
 import com.intermarche.moninter.network.account.AccountJson.OptinJson
+import com.intermarche.moninter.utils.DateFormatter
 import io.reactivex.Completable
 import io.reactivex.Single
-import java.text.SimpleDateFormat
-import java.util.Date
+import org.threeten.bp.LocalDate
 import java.util.Locale
 
 interface AccountService {
-    fun validateFields(account: Account): Completable
-    fun createAccount(account: Account): Completable
+    fun validateFields(account: AccountRequest): Completable
+    fun createAccount(account: AccountRequest): Completable
+    fun updateAccount(accountId: String, account: AccountRequest): Completable
+    fun identifyCard(accountId: String, account: AccountRequest): Completable
 }
 
 class NetworkAccountService(private val accountApi: AccountApi,
+                            private val onlinePreferences: OnlinePreferences,
+                            private val genders: List<Gender>,
+                            private val countries: List<Country>,
                             private val gson: Gson) : AccountService {
 
-    private val dateFormatter = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+    override fun identifyCard(accountId: String, account: AccountRequest): Completable {
+        return Completable.create { emitter ->
+            try {
+                Thread.sleep(1000)
+            } catch (e: InterruptedException) {
+            } finally {
+                emitter.onComplete()
+            }
+        }
+    }
 
-    override fun createAccount(account: Account): Completable {
+    override fun createAccount(account: AccountRequest): Completable {
         return account.toJson().flatMapCompletable { accountApi.createAccount(it).onErrorResumeNext(this::handleError) }
     }
 
-    override fun validateFields(account: Account): Completable {
+    override fun updateAccount(accountId: String, account: AccountRequest): Completable {
+        return account.toJson().flatMapCompletable { it ->
+            accountApi.updateAccount(accountId, it)
+                    .andThen(accountApi.getAccount(accountId)
+                                     .doOnSuccess { accountJson -> onlinePreferences.saveAccount(accountJson.toAccount(genders, countries)) }
+                                     .toCompletable())
+        }
+    }
+
+    override fun validateFields(account: AccountRequest): Completable {
         return account.toJson().flatMapCompletable { accountApi.validateFields(it).onErrorResumeNext(this::handleError) }
     }
 
@@ -44,7 +71,7 @@ class NetworkAccountService(private val accountApi: AccountApi,
         }
     }
 
-    private fun Account.toJson(): Single<AccountJson> {
+    private fun AccountRequest.toJson(): Single<AccountJson> {
         return Single.create<AccountJson> { emitter ->
             try {
                 val json = AccountJson(
@@ -54,7 +81,7 @@ class NetworkAccountService(private val accountApi: AccountApi,
                         gender = gender?.value,
                         lastName = lastName,
                         firstName = firstName,
-                        birthDate = birthdate,
+                        birthDate = birthDate,
                         email = email,
                         password = password,
                         address = address,
@@ -63,8 +90,11 @@ class NetworkAccountService(private val accountApi: AccountApi,
                         postCode = postCode,
                         city = city,
                         country = country?.code,
-                        addressValidationDate = dateFormatter.format(Date()),
+                        addressValidationDate = DateFormatter.format(LocalDate.now(), Locale.getDefault()),
                         addressValidationStatus = 1,
+                        loyaltyCardNumber = loyaltyCardNumber,
+                        loyaltyStoreId = loyaltyStoreId,
+                        isCreatingLoyaltyCard = isCreatingLoyaltyCard,
                         optins = optins?.run {
                             listOf(OptinJson("email", email),
                                    OptinJson("mobile", sms),

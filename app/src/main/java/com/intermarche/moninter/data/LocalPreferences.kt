@@ -4,10 +4,10 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.store.Store
 
 interface LocalPreferences {
-    fun saveStore(store: Store)
-    fun getStore(): Store?
-    fun removeStore()
-    fun containsStore(): Boolean
+    fun saveDriveStore(store: Store)
+    fun getDriveStore(): Store?
+    fun removeDriveStore()
+    fun containsDriveStore(): Boolean
 }
 
 class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesStorage,
@@ -17,31 +17,31 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         private const val STORE_KEY = "selected_store"
     }
 
-    override fun saveStore(store: Store) {
+    override fun saveDriveStore(store: Store) {
         synchronized(this) {
             preferencesStorage.save(STORE_KEY, gson.toJson(store))
         }
     }
 
-    override fun getStore(): Store? {
+    override fun getDriveStore(): Store? {
         return synchronized(this) {
             try {
                 val storeJson = preferencesStorage.get(STORE_KEY)
                 storeJson?.let { gson.fromJson(it, Store::class.java) }
             } catch (e: Exception) {
-                removeStore()
+                removeDriveStore()
                 null
             }
         }
     }
 
-    override fun removeStore() {
+    override fun removeDriveStore() {
         synchronized(this) {
             preferencesStorage.remove(STORE_KEY)
         }
     }
 
-    override fun containsStore(): Boolean {
+    override fun containsDriveStore(): Boolean {
         synchronized(this) {
             return preferencesStorage.contains(STORE_KEY)
         }

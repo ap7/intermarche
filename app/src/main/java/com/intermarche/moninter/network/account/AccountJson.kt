@@ -19,6 +19,9 @@ class AccountJson(@SerializedName("email") val email: String?,
                   @SerializedName("optins") val optins: List<OptinJson>?,
                   @SerializedName("personneMorale") val corporation: CorporationJson?,
                   @SerializedName("pdvDrive") val storeId: String?,
+                  @SerializedName("pdvFid") val loyaltyStoreId: String?,
+                  @SerializedName("numfid") val loyaltyCardNumber: String?,
+                  @SerializedName("veutCarteDemat") val isCreatingLoyaltyCard: Boolean?,
                   @SerializedName("statutAdrOrda") private val addressValidationStatus: Int?,
                   @SerializedName("dateAdrOrda") private val addressValidationDate: String?) {
 

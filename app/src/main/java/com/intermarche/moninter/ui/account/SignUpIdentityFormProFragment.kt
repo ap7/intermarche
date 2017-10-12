@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.Field.CompanyNameField
 import com.intermarche.moninter.ui.account.Field.FirstNameField
@@ -15,6 +16,7 @@ import com.intermarche.moninter.ui.account.Field.LastNameField
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
@@ -66,6 +68,11 @@ class SignUpIdentityFormProFragment : Fragment() {
             text = viewModel.form.firstName
             validator = FirstNameField::validate
             textChangeListener = viewModel.form::firstName::set
+            editText!!.setOnEditorActionListener(TextView.OnEditorActionListener { view, _, _ ->
+                activity.hideKeyboard(view)
+                attemptSubmit()
+                return@OnEditorActionListener true
+            })
         }
 
         companyNameInput.apply {

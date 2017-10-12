@@ -1,0 +1,196 @@
+package com.intermarche.moninter.ui.account.loyalty
+
+import android.app.DatePickerDialog
+import android.app.DatePickerDialog.OnDateSetListener
+import android.content.Intent
+import android.os.Bundle
+import android.support.v7.app.AlertDialog
+import android.view.MenuItem
+import android.view.MotionEvent
+import android.view.View
+import android.view.View.OnTouchListener
+import android.widget.EditText
+import android.widget.ScrollView
+import android.widget.TextView
+import com.intermarche.moninter.R
+import com.intermarche.moninter.rx.ItmSchedulers
+import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ui.account.Field.FirstNameField
+import com.intermarche.moninter.ui.account.Field.LastNameField
+import com.intermarche.moninter.ui.account.FormTextInputLayout
+import com.intermarche.moninter.ui.account.FormValidator
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType.LINKING
+import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.widget.LoadingButton
+import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hideKeyboard
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.text
+import com.intermarche.moninter.utils.toEpochMilli
+import io.reactivex.disposables.CompositeDisposable
+import org.threeten.bp.LocalDate
+import timber.log.Timber
+import java.util.Locale
+import javax.inject.Inject
+
+
+class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_activity) {
+
+    companion object {
+        const val BARCODE_REQUEST_CODE = 1002
+    }
+
+    @Inject override lateinit var viewModel: LoyaltyViewModel
+    private val scrollView by bindView<ScrollView>(R.id.loyalty_association_form_scrollview)
+    private val lastNameInput by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_lastname)
+    private val firstNameInput by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_firstname)
+    private val birthDate by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_birthdate)
+    private val button by bindView<LoadingButton>(R.id.loyalty_associate_card_button)
+    private val fidNumberText by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_card_number)
+    private val formValidator = FormValidator()
+
+    private val compositeDisposable = CompositeDisposable()
+    private var alertDialog: AlertDialog? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        injector.signUpComponent().inject(this)
+        viewModel.shouldResetLoyaltyFlow = false
+        viewModel.flowType = LINKING
+        super.onCreate(savedInstanceState)
+        setSupportActionBar(findViewById(R.id.loyalty_toolbar))
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        initFormFields()
+        button.setOnClickListener { attemptIdentification() }
+    }
+
+    private fun attemptIdentification() {
+        if (formValidator.validateForm()) {
+            compositeDisposable += viewModel.identifyCard()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .doOnSubscribe { button.post { button.startAnimation() } }
+                    .doFinally { button.post { button.revertAnimation() } }
+                    .subscribe(
+                            {
+                                goTo(LoyaltyFormActivity.createIntent(this))
+                            },
+                            { t ->
+                                Timber.e(t)
+                                alertDialog = showAlertDialog {
+                                    setTitle(R.string.loyalty_form_error_dialog_unkown_title)
+                                    setMessage(R.string.loyalty_form_error_dialog_unkown_msg)
+                                    setPositiveButton(android.R.string.ok) { dialog, _ -> dialog.dismiss() }
+                                }
+                            }
+                    )
+
+        }
+    }
+
+    private fun initFormFields() {
+
+        formValidator.setFormRootView(scrollView)
+
+        val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
+            viewModel.form.birthDate = DateFormatter.format(LocalDate.of(year, monthOfYear + 1, dayOfMonth),
+                                                            Locale.getDefault())
+            birthDate.text = viewModel.form.birthDate
+        }
+        birthDate.editText?.apply {
+            keyListener = null
+            setOnClickListener { view ->
+                post { hideKeyboard(view) }
+                post { showBirthDatePicker(listener) }
+            }
+            setOnFocusChangeListener { view, hasFocus ->
+                if (hasFocus) {
+                    (view as EditText).error = null
+                    view.performClick()
+                }
+            }
+        }
+
+        viewModel.form.birthDate?.let { birthDate.text = it }
+
+        lastNameInput.apply {
+            text = viewModel.form.lastName
+            validator = LastNameField::validate
+            textChangeListener = viewModel.form::lastName::set
+        }
+
+        firstNameInput.apply {
+            text = viewModel.form.firstName
+            validator = FirstNameField::validate
+            textChangeListener = viewModel.form::firstName::set
+        }
+
+        fidNumberText.editText?.let {
+            it.setOnTouchListener(getDrawableRightOnTouchListener(it, { startBarcodeScanner() }))
+        }
+
+        formValidator.getNextEmptyField()?.requestFocus()
+    }
+
+    private fun startBarcodeScanner() {
+        startActivityForResult(intentFor<LoyaltyBarCodeScannerActivity>(), BARCODE_REQUEST_CODE)
+    }
+
+    private fun getDrawableRightOnTouchListener(it: TextView, f: () -> Unit): View.OnTouchListener {
+        return OnTouchListener { _, event ->
+            if (event.action == MotionEvent.ACTION_UP) {
+                if (event.rawX >= it.right - it.compoundDrawables[2].bounds.width()) {
+                    f()
+                    return@OnTouchListener true
+                }
+            }
+            false
+        }
+    }
+
+    private fun showBirthDatePicker(listener: OnDateSetListener) {
+        val legalSubscriptionBirthDate = viewModel.legalSubscriptionBirthDate
+        val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(viewModel.form.birthDate!!, Locale.getDefault()) }
+
+        (birthDate ?: legalSubscriptionBirthDate).let { date ->
+            DatePickerDialog(this,
+                             listener,
+                             date.year,
+                             date.monthValue.minus(1),
+                             date.dayOfMonth).apply {
+                datePicker.maxDate = legalSubscriptionBirthDate.toEpochMilli()
+                show()
+            }
+        }
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) injector.releaseSignUpComponent()
+        return super.onOptionsItemSelected(item)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == BARCODE_REQUEST_CODE && resultCode == RESULT_OK) {
+            val cardNumber = data?.extras?.getString(LoyaltyBarCodeScannerActivity.EXTRA_BARCODE)
+            viewModel.form.loyaltyCardNumber = cardNumber
+            fidNumberText.apply {
+                text = cardNumber
+            }
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        alertDialog?.dismiss()
+        compositeDisposable.clear()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        button.dispose()
+        compositeDisposable.dispose()
+    }
+}

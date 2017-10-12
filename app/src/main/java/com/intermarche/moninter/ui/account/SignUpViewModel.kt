@@ -3,10 +3,11 @@ package com.intermarche.moninter.ui.account
 import com.intermarche.moninter.data.LocalPreferences
 import com.intermarche.moninter.data.account.Account.Country
 import com.intermarche.moninter.data.account.Account.Gender
-import com.intermarche.moninter.data.account.AccountBuilder
+import com.intermarche.moninter.data.account.AccountRequestBuilder
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.network.account.AccountService
 import com.intermarche.moninter.network.account.NetworkAccountService.FieldValidationException
+import com.intermarche.moninter.ui.account.Field.PhoneField
 import com.intermarche.moninter.ui.account.SignUpViewModel.SignUpFormModel.OptinValue
 import io.reactivex.Completable
 import io.reactivex.Single
@@ -23,11 +24,11 @@ class SignUpViewModel(private val accountService: AccountService,
 
 
     fun observePreferredStore(): Single<Store> {
-        return Single.create { emitter -> emitter.onSuccess(userPreferences.getStore()!!) }
+        return Single.create { emitter -> emitter.onSuccess(userPreferences.getDriveStore()!!) }
     }
 
     fun validateCredentials(): Completable {
-        val account = AccountBuilder.createAccount {
+        val account = AccountRequestBuilder.createAccount {
             email = form.email
             password = form.password
         }
@@ -35,7 +36,7 @@ class SignUpViewModel(private val accountService: AccountService,
     }
 
     fun createAccount(): Completable {
-        val account = AccountBuilder.createAccount {
+        val account = AccountRequestBuilder.createAccount {
             storeId = form.storeId
             isPro = form.isPro
             gender = form.gender
@@ -57,7 +58,7 @@ class SignUpViewModel(private val accountService: AccountService,
             country = form.country
 
             form.phone?.let {
-                if (isMobilePhone(it, form.country?.code)) {
+                if (PhoneField(form.country, false).isMobilePhone(it)) {
                     cellPhone = it
                 } else {
                     phone = it
@@ -72,10 +73,6 @@ class SignUpViewModel(private val accountService: AccountService,
             }
         }
         return accountService.createAccount(account).onErrorResumeNext(this::handleError)
-    }
-
-    private fun isMobilePhone(number: String, countryCode: String?): Boolean {
-        return countryCode == "FRA" && (number[1] == '6' || number[1] == '7')
     }
 
     private fun handleError(t: Throwable): Completable {

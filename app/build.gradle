@@ -32,6 +32,7 @@ android {
         buildConfigField "String", "PRODUCT_API_BASE_URL", "\"http://api-product-search.int.red.mousquetaires.com/\""
         buildConfigField "String", "STORE_API_BASE_URL", "\"http://api-referentiel-pdv.int.red.mousquetaires.com/\""
         buildConfigField "String", "SIGNIN_API_BASE_URL", "\"http://rc-authenticator.int.red.mousquetaires.com/\""
+        buildConfigField "String", "TOS_BASE_URL", "\"http://www.coolhunting.com/tech/leblox-3d-app/\""
         ext.betaDistributionGroupAliases = "RED"
     }
     buildTypes {
@@ -100,6 +101,7 @@ dependencies {
     compile "com.google.android.gms:play-services-location:$play_services_version"
     compile "com.google.android.gms:play-services-maps:$play_services_version"
     compile "com.google.android.gms:play-services-places:$play_services_version"
+    compile "com.google.android.gms:play-services-vision:$play_services_version"
 
     compile "com.google.dagger:dagger:$dagger_version"
     kapt "com.google.dagger:dagger-compiler:$dagger_version"

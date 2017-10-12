@@ -19,7 +19,7 @@ class SplashScreenActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
 
-        if (userSession.isLoggedIn() || localPreferences.containsStore()) {
+        if (userSession.isLoggedIn() || localPreferences.containsDriveStore()) {
             goTo(HomeActivity.createIntent(this))
         } else {
             goTo(WelcomeActivity.createIntent(this))

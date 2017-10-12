@@ -80,6 +80,7 @@
                         android:layout_height="wrap_content"
                         android:hint="@string/signin_prompt_password"
                         android:imeActionLabel="@string/signin_action_next_ime"
+                        android:imeOptions="actionGo"
                         android:inputType="textPassword"/>
 
                 </com.intermarche.moninter.ui.account.FormTextInputLayout>

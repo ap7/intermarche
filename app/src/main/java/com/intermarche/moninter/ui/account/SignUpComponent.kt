@@ -1,8 +1,10 @@
 package com.intermarche.moninter.ui.account
 
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyAssociationActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyCreationFormActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyBarCodeScannerActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFormActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltySuccessActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import dagger.Subcomponent
 
@@ -18,9 +20,11 @@ interface SignUpComponent {
     fun inject(fragment: SignUpIdentityFormProFragment)
 
     fun inject(activity: LoyaltyStoreActivity)
-    fun inject(activity: LoyaltyAssociationActivity)
-    fun inject(activity: LoyaltyCreationFormActivity)
+    fun inject(activity: LoyaltyLinkingActivity)
+    fun inject(activity: LoyaltyFormActivity)
     fun inject(activity: LoyaltyTosActivity)
+    fun inject(activity: LoyaltySuccessActivity)
+    fun inject(activity: LoyaltyBarCodeScannerActivity)
 
     @Subcomponent.Builder
     interface Builder {

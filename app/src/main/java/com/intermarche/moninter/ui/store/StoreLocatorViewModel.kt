@@ -124,7 +124,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
 
     fun saveStore(store: Store, storeType: StoreType) {
         when (storeType) {
-            DRIVE -> userProfile.saveStore(store)
+            DRIVE -> userProfile.saveDriveStore(store)
             LOYALTY -> userProfile.saveLoyaltyStore(store)
         }
 
@@ -132,8 +132,8 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
 
     fun getStore(storeType: StoreType): Store? {
         return when (storeType) {
-            DRIVE -> userProfile.getStore()
-            LOYALTY -> userProfile.getLoyaltyStore() ?: userProfile.getStore()
+            DRIVE -> userProfile.getDriveStore()
+            LOYALTY -> userProfile.getLoyaltyStore()
         }
     }
 

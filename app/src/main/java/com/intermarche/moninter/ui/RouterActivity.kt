@@ -6,7 +6,9 @@ import android.os.Bundle
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.UserSession
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyAssociationActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltySetupActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.signin.SignInActivity
 import com.intermarche.moninter.utils.injector
@@ -21,7 +23,8 @@ class RouterActivity : BaseActivity() {
         private val SIGNIN_REQUEST_CODE = 1000
         private val securedActivities = setOf(
                 LoyaltyStoreActivity::class.java.name,
-                LoyaltyAssociationActivity::class.java.name)
+                LoyaltyActivity::class.java.name,
+                LoyaltyLinkingActivity::class.java.name)
 
         fun goTo(source: Activity, intent: Intent) {
             source.startActivity(source.intentFor<RouterActivity>().apply {
@@ -35,24 +38,28 @@ class RouterActivity : BaseActivity() {
     private val targetActivity by lazy(NONE) { intent!!.getParcelableExtra<Intent>("intent") }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        super.onCreate(savedInstanceState)
         val isActivityDestinationSecured = securedActivities.contains(targetActivity.component.className)
         if (!userSession.isLoggedIn() && isActivityDestinationSecured) {
-            var titleResource = R.string.signin_default_title
-            var descResource = R.string.signin_default_desc
+            val titleResource: Int
+            val descResource: Int
             when (targetActivity.component.className) {
                 LoyaltyStoreActivity::class.java.name -> {
                     titleResource = R.string.loyalty_title
                     descResource = R.string.loyalty_signin_desc
+                    SignInActivity.start(this, titleResource, descResource, SIGNIN_REQUEST_CODE)
                 }
-                LoyaltyAssociationActivity::class.java.name -> {
+                LoyaltyLinkingActivity::class.java.name -> {
                     titleResource = R.string.loyalty_title
                     descResource = R.string.loyalty_signin_desc
+                    SignInActivity.start(this, titleResource, descResource, SIGNIN_REQUEST_CODE)
                 }
-
+                LoyaltyActivity::class.java.name -> {
+                    startActivity(LoyaltySetupActivity.createIntent(this))
+                    finish()
+                }
             }
-            SignInActivity.start(this, titleResource, descResource, SIGNIN_REQUEST_CODE)
 
         } else {
             startActivity(targetActivity)

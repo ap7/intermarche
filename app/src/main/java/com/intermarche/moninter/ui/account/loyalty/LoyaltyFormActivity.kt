@@ -2,7 +2,9 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.DatePickerDialog
 import android.app.DatePickerDialog.OnDateSetListener
+import android.content.Context
 import android.os.Bundle
+import android.view.MenuItem
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.ScrollView
@@ -18,12 +20,14 @@ import com.intermarche.moninter.ui.account.Field.PostCodeField
 import com.intermarche.moninter.ui.account.Field.SublocalityField
 import com.intermarche.moninter.ui.account.FormTextInputLayout
 import com.intermarche.moninter.ui.account.FormValidator
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.toEpochMilli
@@ -32,7 +36,11 @@ import java.util.Locale
 import javax.inject.Inject
 
 
-class LoyaltyCreationFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_form) {
+class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_form_activity) {
+
+    companion object {
+        fun createIntent(source: Context) = source.intentFor<LoyaltyFormActivity>()
+    }
 
     @Inject override lateinit var viewModel: LoyaltyViewModel
 
@@ -64,29 +72,41 @@ class LoyaltyCreationFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creatio
         super.onCreate(savedInstanceState)
         setSupportActionBar(findViewById(R.id.loyalty_toolbar))
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        formValidator.setFormRootView(scrollView)
 
         initFormFields()
     }
 
     private fun initFormFields() {
+        if (viewModel.flowType == FlowType.CREATION) {
+            setTitle(R.string.loyalty_form_title)
 
-        formValidator.setFormRootView(scrollView)
-        val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
-            viewModel.form.birthDate = DateFormatter.format(LocalDate.of(year, monthOfYear, dayOfMonth),
-                                                            Locale.getDefault())
-            birthDate.text = viewModel.form.birthDate
-        }
-        birthDate.editText?.apply {
-            keyListener = null
-            setOnClickListener { view ->
-                post { hideKeyboard(view) }
-                post { showBirthDatePicker(listener) }
+            val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
+                viewModel.form.birthDate = DateFormatter.format(LocalDate.of(year, monthOfYear + 1, dayOfMonth),
+                                                                Locale.getDefault())
+                birthDate.text = viewModel.form.birthDate
             }
-            setOnFocusChangeListener { view, hasFocus ->
-                if (hasFocus) {
-                    view.performClick()
+            birthDate.editText?.apply {
+                keyListener = null
+                setOnClickListener { view ->
+                    post { hideKeyboard(view) }
+                    post { showBirthDatePicker(listener) }
+                }
+                setOnFocusChangeListener { view, hasFocus ->
+                    if (hasFocus) {
+                        view.performClick()
+                    }
                 }
             }
+        } else {
+            setTitle(R.string.loyalty_linking_title)
+            birthDate.editText?.apply {
+                isEnabled = false
+                isFocusable = false
+                isFocusableInTouchMode = false
+            }
+            firstNameInput.editText?.isEnabled = false
+            lastNameInput.editText?.isEnabled = false
         }
 
         viewModel.form.birthDate?.let { birthDate.text = it }
@@ -190,7 +210,6 @@ class LoyaltyCreationFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creatio
     }
 
     private fun showBirthDatePicker(listener: OnDateSetListener) {
-
         val legalSubscriptionBirthDate = viewModel.legalSubscriptionBirthDate
         val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(viewModel.form.birthDate!!, Locale.getDefault()) }
 
@@ -210,5 +229,10 @@ class LoyaltyCreationFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creatio
         if (formValidator.validateForm()) {
             goTo(LoyaltyTosActivity.createIntent(this))
         }
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) onBackPressed()
+        return super.onOptionsItemSelected(item)
     }
 }

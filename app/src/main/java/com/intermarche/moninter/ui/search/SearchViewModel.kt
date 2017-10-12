@@ -48,7 +48,7 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
                                paginationRelay.startWith(0),
                                sortOrderRelay.startWith(SortOrder.DEFAULT),
                                Single.create<String> { emitter ->
-                                   localPreferences.getStore()?.let { emitter.onSuccess(it.id) } ?: emitter.onError(NullPointerException("Store not registered"))
+                                   localPreferences.getDriveStore()?.let { emitter.onSuccess(it.id) } ?: emitter.onError(NullPointerException("Store not registered"))
                                }.toObservable(),
                                Function4<String, Int, SortOrder, String, Query> { query, page, sortOrder, posId ->
                                    Query(posId, query, page, sortOrder)

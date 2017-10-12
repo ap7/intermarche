@@ -3,6 +3,8 @@ package com.intermarche.moninter.ui
 import android.app.Activity
 import com.intermarche.moninter.ui.account.AccountActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyPendingActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltySetupActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.search.SearchActivity
@@ -11,12 +13,13 @@ import com.intermarche.moninter.utils.goTo
 object NavigationBehaviour {
 
     fun changeTab(source: Activity, destinationPosition: Int) {
-
         when (destinationPosition) {
             0 -> if (source !is HomeActivity) source.goTo(HomeActivity.createIntent(source))
             1 -> if (source !is SearchActivity) source.goTo(SearchActivity.createIntent(source))
             2 -> if (source !is FavouriteActivity) source.goTo(FavouriteActivity.createIntent(source))
-            3 -> if (source !is LoyaltyActivity) source.goTo(LoyaltyActivity.createIntent(source))
+            3 -> if (source !is LoyaltyActivity
+                    && source !is LoyaltySetupActivity
+                    && source !is LoyaltyPendingActivity) source.goTo(LoyaltyActivity.createIntent(source))
             4 -> if (source !is AccountActivity) source.goTo(AccountActivity.createIntent(source))
         }
 

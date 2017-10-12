@@ -32,62 +32,17 @@
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/form_horizontal_margin"
+                android:layout_marginTop="88dp"
                 android:contentDescription="@null"
-                android:src="@drawable/img_loyalty"/>
+                android:src="@drawable/img_loyalty_success"/>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:text="@string/loyalty_association_title"
-                android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
-                />
+                android:layout_marginTop="24dp"
+                android:text="Retrouvez ici les informations de votre carte."
+                android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"/>
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:lineSpacingMultiplier="1.31"
-                android:text="@string/loyalty_association_text"
-                />
-
-            <Button
-                android:id="@+id/loyalty_association_button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="19dp"
-                android:layout_marginTop="74dp"
-                android:text="@string/loyalty_associate_cta"
-                android:theme="@style/AppTheme.Button"
-                />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="32dp"
-                android:layout_marginTop="19dp"
-                android:gravity="center_horizontal"
-                android:orientation="horizontal"
-                >
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/loyalty_no_card_question"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"/>
-
-                <TextView
-                    android:id="@+id/loyalty_creation_cta"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="3dp"
-                    android:background="?attr/selectableItemBackground"
-                    android:text="@string/loyalty_cta_create_card"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Link"
-                    />
-
-            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

@@ -6,13 +6,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".ui.account.loyalty.LoyaltyCreationFormActivity">
+    tools:context=".ui.account.loyalty.LoyaltyFormActivity">
 
     <android.support.v7.widget.Toolbar
         android:id="@+id/loyalty_toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        app:title="@string/loyalty_creation_title"
+        app:title="@string/loyalty_form_title"
         app:titleTextAppearance="@style/AppTheme.TextAppearance.Title.H3"/>
 
     <ScrollView
@@ -36,7 +36,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="33dp"
-                android:hint="@string/loyalty_creation_field_gender"
+                android:hint="@string/loyalty_form_field_gender"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 app:hintEnabled="true"
@@ -66,7 +66,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/loyalty_creation_field_firstname"
+                    android:hint="@string/loyalty_form_field_firstname"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -87,7 +87,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/loyalty_creation_field_lastname"
+                    android:hint="@string/loyalty_form_field_lastname"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -110,7 +110,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/loyalty_creation_prompt_email"
+                    android:hint="@string/loyalty_form_prompt_email"
                     android:inputType="textEmailAddress"/>
 
             </com.intermarche.moninter.ui.account.FormTextInputLayout>
@@ -133,7 +133,7 @@
                     android:cursorVisible="false"
                     android:drawableEnd="@drawable/ic_calendar"
                     android:focusable="true"
-                    android:hint="@string/loyalty_creation_field_birthdate"
+                    android:hint="@string/loyalty_form_field_birthdate"
                     android:maxLines="1"/>
 
             </com.intermarche.moninter.ui.account.FormTextInputLayout>
@@ -152,7 +152,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/loyalty_creation_field_address"
+                    android:hint="@string/loyalty_form_field_address"
                     android:inputType="textPostalAddress"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -173,7 +173,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/loyalty_creation_field_locality"
+                    android:hint="@string/loyalty_form_field_locality"
                     android:inputType="textPostalAddress"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -194,7 +194,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/loyalty_creation_field_building"
+                    android:hint="@string/loyalty_form_field_building"
                     android:inputType="textPostalAddress"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -216,7 +216,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/loyalty_creation_field_postcode"
+                    android:hint="@string/loyalty_form_field_postcode"
                     android:inputType="number"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -238,7 +238,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/loyalty_creation_field_city"
+                    android:hint="@string/loyalty_form_field_city"
                     android:inputType="textPostalAddress"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -251,7 +251,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="33dp"
-                android:hint="@string/loyalty_creation_field_country"
+                android:hint="@string/loyalty_form_field_country"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 app:hintEnabled="true"
@@ -281,7 +281,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/loyalty_creation_field_phone"
+                    android:hint="@string/loyalty_form_field_phone"
                     android:inputType="phone"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -298,7 +298,7 @@
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="37dp"
-                android:text="@string/loyalty_creation_optin_title"/>
+                android:text="@string/loyalty_form_optin_title"/>
 
 
             <TextView
@@ -308,7 +308,7 @@
                 android:background="@color/light_grey"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                android:text="@string/loyalty_creation_optin_body"/>
+                android:text="@string/loyalty_form_optin_body"/>
 
             <TextView
                 style="@style/AppTheme.TextAppearance"
@@ -318,7 +318,7 @@
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="33dp"
-                android:text="@string/loyalty_creation_optin_email"/>
+                android:text="@string/loyalty_form_optin_email"/>
 
             <com.intermarche.moninter.ui.account.FormTextInputLayout
                 android:id="@+id/loyalty_creation_textinput_optin_email"
@@ -335,7 +335,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/loyalty_creation_optin_spinner_hint"
+                    android:hint="@string/loyalty_form_optin_spinner_hint"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"/>
@@ -350,7 +350,7 @@
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="33dp"
-                android:text="@string/loyalty_creation_optin_sms"/>
+                android:text="@string/loyalty_form_optin_sms"/>
 
             <com.intermarche.moninter.ui.account.FormTextInputLayout
                 android:id="@+id/loyalty_creation_textinput_optin_sms"
@@ -367,7 +367,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/loyalty_creation_optin_spinner_hint"
+                    android:hint="@string/loyalty_form_optin_spinner_hint"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"/>
@@ -382,7 +382,7 @@
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="33dp"
-                android:text="@string/loyalty_creation_optin_mail"/>
+                android:text="@string/loyalty_form_optin_mail"/>
 
 
             <com.intermarche.moninter.ui.account.FormTextInputLayout
@@ -400,7 +400,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/loyalty_creation_optin_spinner_hint"
+                    android:hint="@string/loyalty_form_optin_spinner_hint"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"/>
@@ -415,7 +415,7 @@
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="33dp"
-                android:text="@string/loyalty_creation_optin_share_details"/>
+                android:text="@string/loyalty_form_optin_share_details"/>
 
             <com.intermarche.moninter.ui.account.FormTextInputLayout
                 android:id="@+id/loyalty_creation_textinput_optin_share_details"
@@ -433,7 +433,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/loyalty_creation_optin_spinner_hint"
+                    android:hint="@string/loyalty_form_optin_spinner_hint"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"/>
@@ -448,7 +448,7 @@
                 android:layout_marginEnd="@dimen/form_horizontal_margin"
                 android:layout_marginStart="@dimen/form_horizontal_margin"
                 android:layout_marginTop="37dp"
-                android:text="@string/loyalty_creation_cta"
+                android:text="@string/loyalty_form_cta"
                 android:theme="@style/AppTheme.Button"/>
 
         </LinearLayout>

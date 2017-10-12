@@ -1,0 +1,57 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.account.loyalty.LoyaltyActivity">
+
+    <android.support.v7.widget.Toolbar
+        android:id="@+id/loyalty_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:paddingEnd="@dimen/form_horizontal_margin"
+        android:paddingStart="@dimen/form_horizontal_margin"
+        app:title="@string/loyalty_title"
+        app:titleTextAppearance="@style/AppTheme.TextAppearance.Title.H3"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        >
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/form_horizontal_margin"
+            android:layout_marginStart="@dimen/form_horizontal_margin"
+            android:layout_marginTop="123dp"
+            android:orientation="vertical">
+
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/form_horizontal_margin"
+                android:contentDescription="@null"
+                android:src="@drawable/img_loyalty"/>
+
+            <TextView
+                android:id="@+id/loyalty_pending_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="25dp"
+                android:text="@string/loyalty_pending_title"
+                android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"/>
+
+            <TextView
+                android:id="@+id/loyalty_pending_msg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/loyalty_pending_msg"/>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

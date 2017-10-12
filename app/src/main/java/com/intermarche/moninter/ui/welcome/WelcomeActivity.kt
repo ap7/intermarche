@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.TextView
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.LocalPreferences
@@ -18,6 +19,7 @@ import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.text
@@ -52,6 +54,12 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
 
         signInButton.setOnClickListener { signIn() }
         startShoppingButton.setOnClickListener { startShopping() }
+
+        passwordInput.editText!!.setOnEditorActionListener(TextView.OnEditorActionListener { view, _, _ ->
+            hideKeyboard(view)
+            signIn()
+            return@OnEditorActionListener true
+        })
     }
 
     private fun signIn() {
@@ -76,7 +84,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
     }
 
     private fun startShopping() {
-        if (userPreferences.containsStore()) {
+        if (userPreferences.containsDriveStore()) {
             goTo(SignUpEmailActivity.createIntent(this))
             finish()
         } else {

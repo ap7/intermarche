@@ -5,38 +5,18 @@ import android.content.Context
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.gson.Gson
-import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
-import com.intermarche.moninter.data.ConcurrentShoppingCart
-import com.intermarche.moninter.data.IntermarcheLocalPreferences
-import com.intermarche.moninter.data.IntermarcheOnlinePreferences
-import com.intermarche.moninter.data.IntermarcheUserProfile
-import com.intermarche.moninter.data.LocalPreferences
-import com.intermarche.moninter.data.NetworkProductRepository
-import com.intermarche.moninter.data.OnlinePreferences
-import com.intermarche.moninter.data.PreferencesStorage
-import com.intermarche.moninter.data.ProductRepository
-import com.intermarche.moninter.data.ShoppingCart
-import com.intermarche.moninter.data.UserProfile
+import com.intermarche.moninter.data.*
 import com.intermarche.moninter.data.account.Account.Country
 import com.intermarche.moninter.data.account.Account.Gender
 import com.intermarche.moninter.network.AndroidNetworkInfoService
 import com.intermarche.moninter.network.NetworkInfoService
-import com.intermarche.moninter.network.account.AccountApi
-import com.intermarche.moninter.network.account.AccountService
-import com.intermarche.moninter.network.account.DirectAccessSignInService
-import com.intermarche.moninter.network.account.NetworkAccountService
-import com.intermarche.moninter.network.account.SignInApi
-import com.intermarche.moninter.network.account.SignInService
+import com.intermarche.moninter.network.account.*
 import com.intermarche.moninter.network.product.ProductApi
 import com.intermarche.moninter.ui.search.SearchViewModel
-import com.intermarche.moninter.ui.store.AndroidLocationProvider
-import com.intermarche.moninter.ui.store.AndroidLocationSource
-import com.intermarche.moninter.ui.store.LocationProvider
-import com.intermarche.moninter.ui.store.LocationSource
-import com.intermarche.moninter.ui.store.StoreDetailViewModel
+import com.intermarche.moninter.ui.store.*
 import dagger.Module
 import dagger.Provides
-import java.util.Locale
+import java.util.*
 import javax.inject.Singleton
 
 @Module
@@ -159,5 +139,4 @@ class AppModule(private val application: Application) {
                                          genders = genders,
                                          countries = countries)
     }
-
 }

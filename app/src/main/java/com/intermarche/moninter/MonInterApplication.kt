@@ -2,6 +2,7 @@ package com.intermarche.moninter
 
 import com.crashlytics.android.Crashlytics
 import com.crashlytics.android.core.CrashlyticsCore
+import com.intermarche.moninter.data.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.jakewharton.threetenabp.AndroidThreeTen
 import io.fabric.sdk.android.Fabric
@@ -21,5 +22,6 @@ class MonInterApplication : BaseApplication() {
         AndroidThreeTen.init(this)
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
 
+        LocalFeatureFlipping.init(this)
     }
 }

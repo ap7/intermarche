@@ -1,10 +1,10 @@
 package com.intermarche.moninter
 
 import android.os.Bundle
-import android.support.v7.app.AppCompatActivity
+import com.intermarche.moninter.ui.BuildTypeActivity
 
 
-abstract class BaseActivity(private val layoutId: Int = 0) : AppCompatActivity() {
+abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

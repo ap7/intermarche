@@ -11,10 +11,9 @@ import org.threeten.bp.format.DateTimeFormatter
 
 // Event
 fun Event.toJson() = ShoppingCartSynchronizeRequest.EventJson(
-        ShoppingCartSynchronizeRequest.EventJson.ProductJson(
-                productId,
-                productPrivateData,
-                date.toJson()),
+        productId,
+        productPrivateData,
+        date.toJson(),
         quantityDiff)
 
 // Cart Items

@@ -21,14 +21,10 @@ data class ShoppingCartSynchronizeRequest(
     }
 
     data class EventJson(
-            @SerializedName("product") val productId: ProductJson,
-            @SerializedName("quantity") val quantityDiff: Int) {
-
-        data class ProductJson(
-                @SerializedName("productId") val productId: String,
-                @SerializedName("privateData") val privateData: String?,
-                @SerializedName("modificationDate") val modificationDate: String)
-    }
+            @SerializedName("productId") val productId: String,
+            @SerializedName("privateData") val privateData: String?,
+            @SerializedName("modificationDate") val modificationDate: String,
+            @SerializedName("quantity") val quantityDiff: Int)
 }
 
 

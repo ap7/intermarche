@@ -46,6 +46,7 @@
     <string name="signin_email_error_dialog_bad_credentials_action">Réessayer</string>
     <string name="signin_email_error_dialog_bad_credentials_msg">Veuillez réessayer</string>
     <string name="signin_email_error_dialog_bad_credentials_title">Email ou mot de passe incorrect</string>
+    <string name="signin_email_error_dialog_unknown_msg">L\'authentification a échoué, veuillez réessayer</string>
     <string name="signin_email_error_dialog_unknown_title">Une erreur est survenue</string>
     <string name="signin_new_client_question">Nouveau client ?</string>
     <string name="signin_next_button">Suivant</string>

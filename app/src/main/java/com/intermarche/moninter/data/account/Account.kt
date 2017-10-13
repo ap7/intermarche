@@ -53,7 +53,7 @@ fun AccountJson.toAccount(genders: List<Gender>, countries: List<Country>): Acco
             Corporation(companyName = it.companyName, siren = it.siren) else null
     }
     val birthDate = birthDate
-    val isLoyaltyPending = loyaltyCardNumber == null || loyaltyStoreId == null
+    val isLoyaltyPending = loyaltyCardNumber == null && loyaltyStoreId != null
 
     return Account(
             storeId = storeId,
@@ -75,5 +75,5 @@ fun AccountJson.toAccount(genders: List<Gender>, countries: List<Country>): Acco
             isPro = corporationLocal != null && birthDate != null,
             gender = genders.find { it.value == gender },
             isLoyaltyPending = isLoyaltyPending,
-            loyaltyCard = if (isLoyaltyPending) null else LoyaltyCard(cardNumber = loyaltyCardNumber!!, storeId = loyaltyStoreId!!))
+            loyaltyCard = if (loyaltyCardNumber == null) null else LoyaltyCard(cardNumber = loyaltyCardNumber, storeId = loyaltyStoreId!!))
 }

@@ -57,6 +57,10 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
+        if (viewModel.userHasCardNumber() || viewModel.isLoyaltyPending()) {
+            injector.releaseSignUpComponent()
+            goTo(LoyaltyActivity.createIntent(this))
+        }
         viewModel.shouldResetLoyaltyFlow = false
         viewModel.flowType = LINKING
         super.onCreate(savedInstanceState)

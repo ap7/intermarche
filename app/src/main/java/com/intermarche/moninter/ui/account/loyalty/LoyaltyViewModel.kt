@@ -118,6 +118,10 @@ class LoyaltyViewModel(private val accountService: AccountService,
         return userProfile.hasLoyaltyCard()
     }
 
+    fun isLoyaltyPending(): Boolean {
+        return userProfile.isLoyaltyPending()
+    }
+
     class LoyaltyFormModel(private val defaultCountry: Country?) {
         var loyaltyStoreId: String? = null
         var gender: Gender? = null

@@ -50,7 +50,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
-        if (viewModel.userHasCardNumber()) {
+        if (viewModel.userHasCardNumber() || viewModel.isLoyaltyPending()) {
             injector.releaseSignUpComponent()
             goTo(LoyaltyActivity.createIntent(this))
         }

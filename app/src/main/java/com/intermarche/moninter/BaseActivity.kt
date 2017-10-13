@@ -1,7 +1,6 @@
 package com.intermarche.moninter
 
 import android.os.Bundle
-import com.intermarche.moninter.ui.BuildTypeActivity
 
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
@@ -15,5 +14,4 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         super.setTitle(titleId)
         supportActionBar?.setTitle(titleId)
     }
-
 }

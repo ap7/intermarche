@@ -2,7 +2,6 @@ package com.intermarche.moninter
 
 import com.crashlytics.android.Crashlytics
 import com.crashlytics.android.core.CrashlyticsCore
-import com.intermarche.moninter.data.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.rx.ItmSchedulers
 import com.jakewharton.threetenabp.AndroidThreeTen
 import io.fabric.sdk.android.Fabric
@@ -10,7 +9,7 @@ import timber.log.Timber
 import timber.log.Timber.DebugTree
 import kotlin.LazyThreadSafetyMode.NONE
 
-class MonInterApplication : BaseApplication() {
+class MonInterApplication : BuildTypeApplication() {
 
     val injector by lazy(NONE) { DaggerComponentInjector(this) }
 
@@ -21,7 +20,5 @@ class MonInterApplication : BaseApplication() {
                     Crashlytics.Builder().core(CrashlyticsCore.Builder().disabled(BuildConfig.DEBUG).build()).build())
         AndroidThreeTen.init(this)
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
-
-        LocalFeatureFlipping.init(this)
     }
 }

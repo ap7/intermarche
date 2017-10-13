@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui
+package com.intermarche.moninter
 
 import android.support.design.widget.NavigationView
 import android.support.v4.view.MenuItemCompat
@@ -9,9 +9,10 @@ import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.FrameLayout
 import android.widget.Switch
-import com.intermarche.moninter.R
-import com.intermarche.moninter.data.featureflipping.Feature
-import com.intermarche.moninter.data.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.Feature
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.Companion
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.inflate
 
 
@@ -53,27 +54,25 @@ abstract class BuildTypeActivity : AppCompatActivity() {
 
     private fun initializeFeatureToggleSection() {
         var i = 0
-        while(i < debugNavigationView.menu.size()) {
+        while (i < debugNavigationView.menu.size()) {
             val menuItem = debugNavigationView.menu.getItem(i)
 
             if (menuItem.groupId == R.id.feature_flipping_group) {
 
                 // Add a toggle button to each menu item in the toggle section
                 val menuItemSwitchView = Switch(this)
-                menuItemSwitchView.setOnClickListener { switch -> toggleFeature(menuItem) }
+                menuItemSwitchView.setOnClickListener { _ -> toggleFeature(menuItem) }
                 MenuItemCompat.setActionView(menuItem, menuItemSwitchView)
 
                 // Display toggled features as checked in the menu
-                val featureName = resources.getResourceEntryName(menuItem.itemId)
-                menuItemSwitchView.isChecked = LocalFeatureFlipping.isFeatureActivated(featureName)
+                menuItemSwitchView.isChecked = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.fromFeatureId(menuItem.itemId)!!)
             }
             i++
         }
     }
 
     private fun toggleFeature(menuItem: MenuItem) {
-        val featureName = resources.getResourceEntryName(menuItem.itemId)
         val menuItemSwitchView: Switch = MenuItemCompat.getActionView(menuItem) as Switch
-        LocalFeatureFlipping.updateFeature(Feature(featureName, menuItemSwitchView.isChecked))
+        LocalFeatureFlipping.updateFeature(Feature(FeatureEnum.fromFeatureId(menuItem.itemId)!!, menuItemSwitchView.isChecked))
     }
 }

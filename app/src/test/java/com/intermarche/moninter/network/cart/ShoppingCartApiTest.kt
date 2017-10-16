@@ -1,14 +1,19 @@
 package com.intermarche.moninter.network.cart
 
 import com.intermarche.moninter.data.remote.cart.ShoppingCartApi
+import com.intermarche.moninter.data.remote.cart.ShoppingCartSynchronizeRequest
+import com.intermarche.moninter.data.remote.cart.ShoppingCartSynchronizeResponse
 import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.network.ProductApiTest
 import com.intermarche.moninter.utils.MockServer
+import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.RecordedRequest
 import okio.Buffer
 import org.junit.After
 import org.junit.Before
+import org.junit.Test
+import org.skyscreamer.jsonassert.JSONAssert
 
 class ShoppingCartApiTest {
 
@@ -31,8 +36,7 @@ class ShoppingCartApiTest {
         httpApiFactory.clearCache()
     }
 
-    // FIXME
-    /*@Test
+    @Test
     fun should_parse_synchronize_response() {
         // Given
         mockServer.setDispatcher { request -> dispatchSynchronize(request, "shopping_cart_synchronize_response.json") }
@@ -61,7 +65,7 @@ class ShoppingCartApiTest {
         // Then
         val requestBody = request?.body?.readUtf8()
         JSONAssert.assertEquals(readStringContentFile("shopping_cart_synchronize_request.json"), requestBody, true)
-    }*/
+    }
 
     private fun dispatchSynchronize(request: RecordedRequest, fileName: String) = when {
         request.path.startsWith("/panier/v1/paniers/synchronize") -> {

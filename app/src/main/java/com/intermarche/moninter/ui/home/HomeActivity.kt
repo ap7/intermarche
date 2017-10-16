@@ -10,8 +10,6 @@ import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.ConcurrentShoppingCart
 import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.rx.plusAssign
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.search.SearchActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity

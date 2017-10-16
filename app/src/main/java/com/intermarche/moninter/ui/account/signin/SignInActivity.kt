@@ -20,6 +20,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.text
 import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
 import javax.inject.Inject
 
 class SignInActivity : BaseActivity(R.layout.signin_activity) {
@@ -100,7 +101,8 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
                                    else -> {
                                        alertDialog = showAlertDialog {
                                            setTitle(R.string.signin_email_error_dialog_unknown_title)
-                                           t.message?.let { setMessage(it) }
+                                           setMessage(R.string.signin_email_error_dialog_unknown_msg)
+                                           t.message?.let { Timber.e(t) }
                                            setPositiveButton(android.R.string.ok) { dialog, _ -> dialog.dismiss() }
                                        }
                                    }

@@ -43,7 +43,7 @@
                 android:id="@+id/signup_pro_textinput_gender"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="33dp"
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:hint="@string/signup_pro_field_gender"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
@@ -64,7 +64,7 @@
                 android:id="@+id/signup_pro_textinput_firstname"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="33dp"
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -85,7 +85,7 @@
                 android:id="@+id/signup_pro_textinput_lastname"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="33dp"
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -108,7 +108,7 @@
                 android:id="@+id/signup_pro_textinput_email"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="33dp"
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -130,7 +130,7 @@
                 android:id="@+id/signup_pro_textinput_company_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="33dp"
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -152,7 +152,7 @@
                 android:id="@+id/signup_pro_textinput_siren"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="33dp"
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -174,7 +174,7 @@
                 android:id="@+id/signup_pro_textinput_address"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="33dp"
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -196,7 +196,7 @@
                 android:id="@+id/signup_pro_textinput_sublocality"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="33dp"
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
@@ -217,7 +217,7 @@
                 android:id="@+id/signup_pro_textinput_building"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="33dp"
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
@@ -238,7 +238,7 @@
                 android:id="@+id/signup_pro_textinput_postcode"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="33dp"
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -260,7 +260,7 @@
                 android:id="@+id/signup_pro_textinput_locality"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="33dp"
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -282,7 +282,7 @@
                 android:id="@+id/signup_pro_textinput_country"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="33dp"
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:hint="@string/signup_pro_field_country"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
@@ -303,7 +303,7 @@
                 android:id="@+id/signup_pro_textinput_phone"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="33dp"
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -329,7 +329,7 @@
                 android:background="@color/light_grey"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                android:paddingTop="37dp"
+                android:paddingTop="20dp"
                 android:text="@string/signup_pro_optin_title"/>
 
 
@@ -349,7 +349,7 @@
                 android:background="@color/light_grey"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                android:paddingTop="33dp"
+                android:paddingTop="@dimen/form_field_vertical_margin"
                 android:text="@string/signup_pro_optin_email"/>
 
             <com.intermarche.moninter.ui.account.FormTextInputLayout
@@ -381,7 +381,7 @@
                 android:background="@color/light_grey"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                android:paddingTop="33dp"
+                android:paddingTop="@dimen/form_field_vertical_margin"
                 android:text="@string/signup_pro_optin_sms"/>
 
             <com.intermarche.moninter.ui.account.FormTextInputLayout
@@ -413,7 +413,7 @@
                 android:background="@color/light_grey"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                android:paddingTop="33dp"
+                android:paddingTop="@dimen/form_field_vertical_margin"
                 android:text="@string/signup_pro_optin_mail"/>
 
 
@@ -446,7 +446,7 @@
                 android:background="@color/light_grey"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                android:paddingTop="33dp"
+                android:paddingTop="@dimen/form_field_vertical_margin"
                 android:text="@string/signup_pro_optin_share_details"/>
 
             <com.intermarche.moninter.ui.account.FormTextInputLayout
@@ -480,7 +480,7 @@
                 android:layout_marginBottom="37dp"
                 android:layout_marginEnd="46dp"
                 android:layout_marginStart="46dp"
-                android:layout_marginTop="37dp"
+                android:layout_marginTop="20dp"
                 android:text="@string/signup_pro_cta"
                 android:theme="@style/AppTheme.Button"/>
 

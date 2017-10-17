@@ -4,26 +4,27 @@ import android.content.Context
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.support.v7.app.AlertDialog
+import android.text.Html
+import android.text.Spannable
+import android.text.method.LinkMovementMethod
+import android.text.style.URLSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
+import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.rx.ItmSchedulers
-import com.intermarche.moninter.ui.account.Field.FirstNameField
-import com.intermarche.moninter.ui.account.Field.LastNameField
-import com.intermarche.moninter.ui.account.Field.PhoneField
+import com.intermarche.moninter.ui.ItmLinkSpan
+import com.intermarche.moninter.ui.account.Field.*
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.set
-import com.intermarche.moninter.utils.text
+import com.intermarche.moninter.utils.*
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
+
 
 class SignUpIdentityFormPartFragment : Fragment() {
 
@@ -34,6 +35,7 @@ class SignUpIdentityFormPartFragment : Fragment() {
     private val optinSms by bindView<AutoCompleteSpinner>(R.id.signup_identity_form_optin_sms_autocomplete)
     private val optinEmail by bindView<AutoCompleteSpinner>(R.id.signup_identity_form_optin_email_autocomplete)
     private val button by bindView<LoadingButton>(R.id.signup_identity_form_next_button)
+    private val termsOfService by bindView<TextView>(R.id.signup_identity_form_part_terms_of_service)
 
     private val formValidator = FormValidator()
 
@@ -57,12 +59,17 @@ class SignUpIdentityFormPartFragment : Fragment() {
 
         formValidator.setFormRootView(view as ViewGroup)
 
+        val termsOfServiceSpannable = Html.fromHtml(resources.getString(R.string.signup_form_terms_of_service)) as Spannable
+        for (urlSpan in termsOfServiceSpannable.getSpans(0, termsOfServiceSpannable.length, URLSpan::class.java)) {
+            termsOfServiceSpannable.setSpan(ItmLinkSpan(), termsOfServiceSpannable.getSpanStart(urlSpan), termsOfServiceSpannable.getSpanEnd(urlSpan), 0)
+        }
+        termsOfService.movementMethod = LinkMovementMethod.getInstance()
+        termsOfService.text = termsOfServiceSpannable
 
         val genderAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.genders)
         genderSpinner.setAdapter(genderAdapter)
         genderSpinner.setOnItemClickListener { _, _, position, _ -> viewModel.form.gender = genderAdapter.getItem(position) }
         viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
-
 
         val optinSmsAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.optinValues)
         optinSmsAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)

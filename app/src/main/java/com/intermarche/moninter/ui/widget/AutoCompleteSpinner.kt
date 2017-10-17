@@ -29,7 +29,7 @@ class AutoCompleteSpinner(context: Context, attrs: AttributeSet? = null) : AppCo
                 return (0 until adapter.count).find { adapter.getItem(it).toString() == text?.toString() } != null
             }
         }
-        setCompoundArrow()
+        showCompoundArrow()
     }
 
     override fun onFinishInflate() {
@@ -81,7 +81,7 @@ class AutoCompleteSpinner(context: Context, attrs: AttributeSet? = null) : AppCo
         clickListener = listener
     }
 
-    private fun setCompoundArrow() {
+    private fun showCompoundArrow() {
         val arrowDrawable = resources.getDrawable(R.drawable.ic_keyboard_arrow_down, null)
         val arrowSize = context.convertDpToPixel(resources.getDimension(R.dimen.spinner_arrow_size)).toInt()
         arrowDrawable.setBounds(0, 0, arrowSize, arrowSize)

@@ -2,12 +2,13 @@ package com.intermarche.moninter.network.product
 
 import io.reactivex.Single
 import retrofit2.http.GET
+import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface ProductApi {
 
-    @GET("/api/v1/products")
-    fun search(@Query("pdv") posId: String,
+    @GET("rechercheproduits/v1/pdvs/{storeId}/products/byKeyword")
+    fun search(@Path("storeId") posId: String,
                @Query("keyword") query: String,
                @Query("page") page: Int,
                @Query("size") size: Int?,

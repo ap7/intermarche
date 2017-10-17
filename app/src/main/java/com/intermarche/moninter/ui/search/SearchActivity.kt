@@ -160,6 +160,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
                 }
 
         disposables += viewModel.observeErrors().subscribe { error ->
+            searchProgressBar.visibility = View.INVISIBLE
             val message = when (error) {
                 is NetworkUnavailableException, is ServiceUnavailableException -> R.string.search_error_service_unavailable
                 is BusinessException -> R.string.search_error_business

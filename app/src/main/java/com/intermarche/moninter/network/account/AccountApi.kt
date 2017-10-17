@@ -10,16 +10,16 @@ import retrofit2.http.Path
 
 interface AccountApi {
 
-    @POST("api/moncompte/validation")
+    @POST("gestiondecompte/api/moncompte/validation")
     fun validateFields(@Body fields: AccountJson): Completable
 
-    @POST("api/moncompte")
+    @POST("gestiondecompte/api/moncompte")
     fun createAccount(@Body account: AccountJson): Completable
 
-    @GET("api/moncompte/{accountId}")
+    @GET("gestiondecompte/api/moncompte/{accountId}")
     fun getAccount(@Path("accountId") accountId: String): Single<AccountJson>
 
-    @PUT("api/moncompte/{accountId}")
+    @PUT("gestiondecompte/api/moncompte/{accountId}")
     fun updateAccount(@Path("accountId") accountId: String, @Body account: AccountJson): Completable
 }
 

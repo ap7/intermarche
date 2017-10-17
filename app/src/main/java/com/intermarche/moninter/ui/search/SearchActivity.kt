@@ -10,6 +10,7 @@ import android.support.v7.widget.Toolbar
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.network.BusinessException
 import com.intermarche.moninter.network.NetworkUnavailableException
 import com.intermarche.moninter.network.ServiceUnavailableException
@@ -24,7 +25,6 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import me.zhanghai.android.materialprogressbar.MaterialProgressBar
 import javax.inject.Inject
@@ -54,18 +54,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
     private val adapter by lazy(NONE) { SearchAdapter(this).apply { setOnItemClickListener(this@SearchActivity) } }
 
     override fun onQuantityItemPicked(quantityItem: QuantityContent.Item, position: Int) {
-
-        recyclerView.findViewHolderForAdapterPosition(position).itemView.apply {
-            val model = this.tag as Model
-            val cartItem = viewModel.updateShoppingCart(model.product.ean13, quantityItem.units)
-            updateProductCell(this as ProductCellLayout, position, model, cartItem?.quantity ?: 0)
-        }
+        val model = recyclerView.findViewHolderForAdapterPosition(position).itemView.tag as Model
+        viewModel.updateShoppingCart(model.product.ean13, quantityItem.units)
     }
 
-
     override fun onShoppingCartClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model) {
-        val item = viewModel.addToShoppingCart(model.product)
-        updateProductCell(view, position, model, item.quantity)
+        viewModel.addToShoppingCart(model.product)
     }
 
     override fun onShoppingCartQuantityClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model) {
@@ -140,7 +134,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
                 }
 
         disposables += viewModel.observeSearchResults()
-                .observeOn(AndroidSchedulers.mainThread())
+                .observeOn(ItmSchedulers.mainThread())
                 .subscribe { results ->
                     snackbars.forEach { it.dismiss() }
                     searchListResultHeader.bind(results.size)
@@ -153,8 +147,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
                     adapter.setData(results)
                     if (results.isEmpty()) {
                         recyclerView.emptyView = emptyView.apply { setText(R.string.search_zero_results) }
-                    } else {
-                        recyclerView.scrollToPosition(0)
                     }
                     searchProgressBar.visibility = View.INVISIBLE
                 }
@@ -172,7 +164,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
             }
         }
 
-        disposables += viewModel.observeShoppingCart().subscribe { (price, count) ->
+        disposables += viewModel.observeShoppingCart().observeOn(ItmSchedulers.mainThread()).subscribe { (price, count, items) ->
             shoppingCartView.text = getString(R.string.shopping_cart_price_format, price, count)
         }
     }

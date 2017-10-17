@@ -10,7 +10,7 @@ import com.intermarche.moninter.data.store.LatLonBounds
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.data.store.StoreRepository
 import com.intermarche.moninter.data.store.StoreRepository.Query
-import com.intermarche.moninter.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE

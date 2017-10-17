@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.search
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.data.Product
-import com.intermarche.moninter.data.Product.MeasureUnitCalculated
-import com.intermarche.moninter.data.Product.ProductType.PU
-import com.intermarche.moninter.data.Product.ProductType.PVI
+import com.intermarche.moninter.domain.Product
+import com.intermarche.moninter.domain.Product.MeasureUnitCalculated
+import com.intermarche.moninter.domain.Product.ProductType.PU
+import com.intermarche.moninter.domain.Product.ProductType.PVI
 import org.junit.Test
 import java.util.Locale
 

@@ -4,8 +4,9 @@ import android.graphics.Typeface
 import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
-import com.intermarche.moninter.data.ShoppingCart
-import com.intermarche.moninter.data.IntermarcheLocalPreferences
+import com.intermarche.moninter.data.LocalPreferences
+import com.intermarche.moninter.domain.ShoppingCart
+import com.intermarche.moninter.domain.asObservable
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Maybe
 import io.reactivex.Observable
@@ -14,12 +15,12 @@ import java.util.Locale
 
 class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val locale: Locale,
-                    private val userPreferences: IntermarcheLocalPreferences) {
+                    private val userPreferences: LocalPreferences) {
 
     private val currency = Currency.getInstance("EUR")
 
     fun observeShoppingCart(): Observable<Pair<String, Int>> {
-        return shoppingCart.observe().map { (price, count, _) -> Pair(PriceFormatter.format(locale, currency, price), count) }
+        return shoppingCart.asObservable().map { (price, count, _) -> Pair(PriceFormatter.format(locale, currency, price), count) }
     }
 
     fun observeStoreSaved(): Maybe<CharSequence> {

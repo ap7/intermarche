@@ -1,25 +1,34 @@
 package com.intermarche.moninter
 
 import android.app.Application
+import android.arch.persistence.room.Room
 import android.content.Context
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.gson.Gson
 import com.intermarche.moninter.core.cart.ShoppingCartViewModel
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
-import com.intermarche.moninter.data.ConcurrentShoppingCart
 import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.LocalPreferences
+import com.intermarche.moninter.data.MonInterDatabase
+import com.intermarche.moninter.data.MonInterSQliteOpenHelper
 import com.intermarche.moninter.data.NetworkProductRepository
 import com.intermarche.moninter.data.OnlinePreferences
 import com.intermarche.moninter.data.PreferencesStorage
 import com.intermarche.moninter.data.ProductRepository
-import com.intermarche.moninter.data.ShoppingCart
+import com.intermarche.moninter.data.ReactivePersistedShoppingCartEventRepository
 import com.intermarche.moninter.data.UserProfile
 import com.intermarche.moninter.data.account.Account.Country
 import com.intermarche.moninter.data.account.Account.Gender
+import com.intermarche.moninter.data.remote.cart.NetworkShoppingCartSyncer
+import com.intermarche.moninter.data.remote.cart.ShoppingCartApi
+import com.intermarche.moninter.domain.MemoryShoppingCart
+import com.intermarche.moninter.domain.ShoppingCart
+import com.intermarche.moninter.domain.ShoppingCartEventRepository
+import com.intermarche.moninter.domain.ShoppingCartSyncer
+import com.intermarche.moninter.domain.SyncedShoppingCart
 import com.intermarche.moninter.network.AndroidNetworkInfoService
 import com.intermarche.moninter.network.NetworkInfoService
 import com.intermarche.moninter.network.account.AccountApi
@@ -29,6 +38,7 @@ import com.intermarche.moninter.network.account.NetworkAccountService
 import com.intermarche.moninter.network.account.SignInApi
 import com.intermarche.moninter.network.account.SignInService
 import com.intermarche.moninter.network.product.ProductApi
+import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
@@ -38,7 +48,9 @@ import com.intermarche.moninter.ui.store.StoreDetailViewModel
 import dagger.Module
 import dagger.Provides
 import java.util.Locale
+import java.util.concurrent.Executors
 import javax.inject.Singleton
+
 
 @Module
 class AppModule(private val application: Application) {
@@ -56,7 +68,6 @@ class AppModule(private val application: Application) {
     fun provideGson(): Gson = Gson()
 
     @Provides
-    @Singleton
     fun provideLocale(): Locale = Locale.getDefault()
 
     @Provides
@@ -77,7 +88,33 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideShoppingCart(): ShoppingCart = ConcurrentShoppingCart
+    fun provideShoppingCart(syncer: ShoppingCartSyncer): ShoppingCart {
+        return SyncedShoppingCart(MemoryShoppingCart(listOf()), syncer)
+    }
+
+    @Provides
+    @Singleton
+    fun provideDatabase(application: Application): MonInterDatabase {
+        System.loadLibrary("sqliteX")
+        return Room.databaseBuilder(application,
+                                    MonInterDatabase::class.java, "MonInterDatabase")
+                .openHelperFactory { configuration ->
+                    MonInterSQliteOpenHelper(configuration.context, configuration.name, configuration.callback)
+                }
+                .build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideShoppingCartEventRepository(db: MonInterDatabase): ShoppingCartEventRepository {
+        return ReactivePersistedShoppingCartEventRepository(db.shoppingCartEventDao())
+    }
+
+    @Provides
+    @Singleton
+    fun provideShoppingCartSyncer(shoppingCartApi: ShoppingCartApi, eventRepository: ShoppingCartEventRepository): ShoppingCartSyncer {
+        return NetworkShoppingCartSyncer(shoppingCartApi, eventRepository, Executors.newSingleThreadExecutor())
+    }
 
     @Provides
     @Singleton
@@ -99,7 +136,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideLocalUserPreferences(preferencesStorage: PreferencesStorage, gson: Gson): LocalPreferences {
+    fun provideLocalPreferences(preferencesStorage: PreferencesStorage, gson: Gson): LocalPreferences {
         return IntermarcheLocalPreferences(preferencesStorage, gson)
     }
 
@@ -144,6 +181,11 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideShoppingCartViewModel(shoppingCart: ShoppingCart): ShoppingCartViewModel {
         return ShoppingCartViewModel(shoppingCart)
+    }
+
+    @Provides
+    fun provideHomeViewModel(shoppingCart: ShoppingCart, locale: Locale, localPreferences: LocalPreferences): HomeViewModel {
+        return HomeViewModel(shoppingCart, locale, localPreferences)
     }
 
     @Provides

@@ -14,7 +14,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.Product
+import com.intermarche.moninter.domain.Product
 import com.intermarche.moninter.ui.search.QuantityContent.Item
 import com.intermarche.moninter.ui.search.QuantityRecyclerViewAdapter.OnQuantityPickerListener
 import com.intermarche.moninter.utils.FontProvider
@@ -117,7 +117,7 @@ class SearchQuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         view.findViewById<RecyclerView>(R.id.search_quantity_picker_recylcerview)?.apply {
             val context = this.context
             recyclerView = this
-            val footerQuantityString = product.stock?.let {  resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, it, it) }
+            val footerQuantityString = product.stock?.let { resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, it, it) }
             val items = QuantityContent.getItems(product, footerQuantityString)
             this@SearchQuantityPickerDialog.adapter.setData(items)
 

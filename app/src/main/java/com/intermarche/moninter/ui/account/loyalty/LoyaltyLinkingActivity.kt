@@ -13,7 +13,7 @@ import android.widget.EditText
 import android.widget.ScrollView
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.account.Field.FirstNameField
 import com.intermarche.moninter.ui.account.Field.LastNameField

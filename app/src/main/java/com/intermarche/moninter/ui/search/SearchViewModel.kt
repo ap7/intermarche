@@ -6,14 +6,15 @@ import android.text.SpannableStringBuilder
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
 import com.intermarche.moninter.data.LocalPreferences
-import com.intermarche.moninter.data.Product
 import com.intermarche.moninter.data.ProductRepository
 import com.intermarche.moninter.data.ProductRepository.Query
 import com.intermarche.moninter.data.ProductRepository.SortOrder
-import com.intermarche.moninter.data.ShoppingCart
+import com.intermarche.moninter.domain.Product
+import com.intermarche.moninter.domain.ShoppingCart
+import com.intermarche.moninter.domain.asObservable
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.network.NetworkInfoService
-import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.utils.PriceFormatter
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
@@ -21,6 +22,8 @@ import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.functions.BiFunction
 import io.reactivex.functions.Function4
+import io.reactivex.rxkotlin.Observables
+import timber.log.Timber
 import java.text.DecimalFormatSymbols
 import java.util.Currency
 import java.util.Locale
@@ -63,26 +66,33 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
                             }
 
                 }
+                .doOnNext { Timber.i("TOTOTOTOT New search products -> $it") }
                 .flatMap { products ->
-                    Observable.fromIterable(products)
-                            .map { product ->
-                                val item = shoppingCart.get(product.ean13)
-                                val quantity = item?.quantity ?: 0
-                                val description = SpannableStringBuilder(if (product.brand != null) "${product.brand} - ${product.label}" else product.label).apply {
-                                    setSpan(StyleSpan(Typeface.BOLD), 0, if (product.brand != null) product.brand.length + 2 else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
-                                }
-                                val priceString = PriceFormatter.format(locale, currency, product.price)
-                                val originPrice = product.priceOrigin?.let {
-                                    PriceFormatter.format(locale, currency, it) as CharSequence
-                                }
-                                val floatIndex = priceString.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
-                                val price = SpannableStringBuilder(priceString).apply {
-                                    setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
-                                }
-                                val unitMeasurePrice = "${PriceFormatter.format(locale, product.measureUnitCalculated.price)} ${product.measureUnitCalculated.label}"
-                                ProductCellLayout.Model(product, quantity, description, price, originPrice, unitMeasurePrice)
+                    val shoppingCartObservable = shoppingCart.asObservable().map { it.third.associateBy { it.product.ean13 } }
+                            .doOnNext { Timber.i("TOTOTOTOT New ShoppingCart -> ${it.values}") }
+                    Observables
+                            .combineLatest(shoppingCartObservable, Observable.just(products))
+                            .flatMap { (shoppingCart, products) ->
+                                Observable.fromIterable(products).map { product ->
+
+                                    val item = shoppingCart[product.ean13]
+                                    val quantity = item?.quantity ?: 0
+                                    val description = SpannableStringBuilder(if (product.brand != null) "${product.brand} - ${product.label}" else product.label).apply {
+                                        setSpan(StyleSpan(Typeface.BOLD), 0, product.brand?.let { it.length + 2 } ?: 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+                                    }
+                                    val priceString = PriceFormatter.format(locale, currency, product.price)
+                                    val originPrice = product.priceOrigin?.let {
+                                        PriceFormatter.format(locale, currency, it) as CharSequence
+                                    }
+                                    val floatIndex = priceString.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
+                                    val price = SpannableStringBuilder(priceString).apply {
+                                        setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+                                    }
+                                    val unitMeasurePrice = "${PriceFormatter.format(locale, product.measureUnitCalculated.price)} ${product.measureUnitCalculated.label}"
+                                    ProductCellLayout.Model(product, quantity, description, price, originPrice, unitMeasurePrice)
+                                }.toList().toObservable()
                             }
-                            .toList().toObservable()
+
                 }
     }
 
@@ -110,12 +120,11 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
         return shoppingCart.update(ean13, newQuantity)
     }
 
-    fun observeShoppingCart(): Observable<Pair<String, Int>> {
-        return shoppingCart.observe().map { (price, count, _) -> Pair(PriceFormatter.format(locale, currency, price), count) }
+    fun observeShoppingCart(): Observable<Triple<String, Int, Collection<ShoppingCart.Item>>> {
+        return shoppingCart.asObservable().doOnNext { Timber.i("TOTOTOTOT New ShoppingCart 2 -> ${it.third}") }.map { (price, count, items) -> Triple(PriceFormatter.format(locale, currency, price), count, items) }
     }
 
     fun observeErrors(): Observable<Throwable> {
         return errorsRelay
     }
-
 }

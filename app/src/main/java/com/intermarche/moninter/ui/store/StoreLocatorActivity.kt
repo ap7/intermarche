@@ -36,11 +36,11 @@ import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.NetworkStoreRepository
 import com.intermarche.moninter.data.store.Store
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.network.BusinessException
 import com.intermarche.moninter.network.HttpApiFactory
 import com.intermarche.moninter.network.NetworkUnavailableException
 import com.intermarche.moninter.network.ServiceUnavailableException
-import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.store.SearchLayoutManager.OnQueryListener
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery

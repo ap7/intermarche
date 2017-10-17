@@ -1,6 +1,7 @@
 package com.intermarche.moninter
 
 import android.app.Application
+import com.intermarche.moninter.network.NetworkModule
 
 open class BaseApplication : Application() {
 
@@ -20,6 +21,7 @@ open class BaseApplication : Application() {
 
     protected fun addModules(builder: DaggerAppComponent.Builder): DaggerAppComponent.Builder {
         return builder.appModule(AppModule(this))
+                .networkModule(NetworkModule())
     }
 
 }

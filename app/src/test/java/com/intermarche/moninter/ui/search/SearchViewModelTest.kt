@@ -1,27 +1,27 @@
 package com.intermarche.moninter.ui.search
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.MemoryShoppingCart
+import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.PreferencesStorage
-import com.intermarche.moninter.data.Product
-import com.intermarche.moninter.data.Product.MeasureUnitCalculated
-import com.intermarche.moninter.data.Product.ProductType
-import com.intermarche.moninter.data.Product.ProductType.PU
 import com.intermarche.moninter.data.ProductRepository
 import com.intermarche.moninter.data.ProductRepository.Query
 import com.intermarche.moninter.data.ProductRepository.SortOrder.CAP_DESC
 import com.intermarche.moninter.data.ProductRepository.SortOrder.DEFAULT
 import com.intermarche.moninter.data.ProductRepository.SortOrder.PRICE_ASC
-import com.intermarche.moninter.data.ShoppingCart
-import com.intermarche.moninter.data.IntermarcheLocalPreferences
+import com.intermarche.moninter.data.remote.product.ProductJson
 import com.intermarche.moninter.data.store.LatLon
 import com.intermarche.moninter.data.store.Store
 import com.intermarche.moninter.data.store.Store.Address
+import com.intermarche.moninter.domain.MemoryShoppingCart
+import com.intermarche.moninter.domain.Product
+import com.intermarche.moninter.domain.Product.MeasureUnitCalculated
+import com.intermarche.moninter.domain.Product.ProductType
+import com.intermarche.moninter.domain.Product.ProductType.PU
+import com.intermarche.moninter.domain.ShoppingCart
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.network.NetworkInfoService
 import com.intermarche.moninter.network.NetworkUnavailableException
-import com.intermarche.moninter.network.product.ProductJson
-import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
 import io.reactivex.Single
@@ -44,7 +44,9 @@ import io.reactivex.schedulers.Schedulers as RxScheduler
 @RunWith(RobolectricTestRunner::class)
 class SearchViewModelTest {
 
-    @Rule @JvmField val mockitoRule = MockitoJUnit.rule()
+    @Rule
+    @JvmField
+    val mockitoRule = MockitoJUnit.rule()
 
     @Mock lateinit var networkInfoService: NetworkInfoService
     @Mock lateinit var productRepository: ProductRepository
@@ -77,7 +79,7 @@ class SearchViewModelTest {
                            io = RxScheduler.trampoline())
 
         MockitoAnnotations.initMocks(SearchViewModelTest::class.java)
-        shoppingCart = MemoryShoppingCart()
+        shoppingCart = MemoryShoppingCart(listOf())
         searchViewModel = SearchViewModel(networkInfoService,
                                           productRepository,
                                           shoppingCart,
@@ -245,7 +247,7 @@ class SearchViewModelTest {
 
     @Test
     fun should_observe_shopping_cart_change_when_add_product() {
-        val observer = TestObserver<Pair<String, Int>>()
+        val observer = TestObserver<Triple<String, Int, Collection<ShoppingCart.Item>>>()
         searchViewModel.observeShoppingCart().subscribe(observer)
         shoppingCart.add(product)
         shoppingCart.add(product)
@@ -256,17 +258,17 @@ class SearchViewModelTest {
         }
         observer.assertValueAt(2) { (formattedPrice, count) ->
             formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), 2 * product.price)
-                    && count == 2
+                    && count == 1
         }
     }
 
 
     @Test
     fun should_observe_shopping_cart_change_when_remove_product() {
-        val observer = TestObserver<Pair<String, Int>>()
+        val observer = TestObserver<Triple<String, Int, Collection<ShoppingCart.Item>>>()
         searchViewModel.observeShoppingCart().subscribe(observer)
         shoppingCart.add(product)
-        shoppingCart.remove(product.ean13)
+        shoppingCart.update(product.ean13, 0)
         observer.assertValueCount(3)
         observer.assertValueAt(1) { (formattedPrice, count) ->
             formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), product.price)

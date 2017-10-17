@@ -1,13 +1,13 @@
 package com.intermarche.moninter.ui.home
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.MemoryShoppingCart
-import com.intermarche.moninter.data.PreferencesStorage
-import com.intermarche.moninter.data.Product
-import com.intermarche.moninter.data.Product.MeasureUnitCalculated
-import com.intermarche.moninter.data.Product.ProductType.PU
-import com.intermarche.moninter.data.ShoppingCart
 import com.intermarche.moninter.data.IntermarcheLocalPreferences
+import com.intermarche.moninter.data.PreferencesStorage
+import com.intermarche.moninter.domain.MemoryShoppingCart
+import com.intermarche.moninter.domain.Product
+import com.intermarche.moninter.domain.Product.MeasureUnitCalculated
+import com.intermarche.moninter.domain.Product.ProductType.PU
+import com.intermarche.moninter.domain.ShoppingCart
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.observers.TestObserver
 import org.junit.Before
@@ -47,7 +47,7 @@ class HomeViewModelTest {
 
     @Before
     fun before() {
-        shoppingCart = MemoryShoppingCart()
+        shoppingCart = MemoryShoppingCart(listOf())
         userPreferences = IntermarcheLocalPreferences(sharedPreferencesStorage, Gson())
         viewModel = HomeViewModel(shoppingCart, locale, userPreferences)
     }
@@ -65,7 +65,7 @@ class HomeViewModelTest {
         }
         observer.assertValueAt(2) { (formattedPrice, count) ->
             formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), 2 * product.price)
-                    && count == 2
+                    && count == 1
         }
     }
 
@@ -75,7 +75,7 @@ class HomeViewModelTest {
         val observer = TestObserver<Pair<String, Int>>()
         viewModel.observeShoppingCart().subscribe(observer)
         shoppingCart.add(product)
-        shoppingCart.remove(product.ean13)
+        shoppingCart.update(product.ean13, 0)
         observer.assertValueCount(3)
         observer.assertValueAt(1) { (formattedPrice, count) ->
             formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), product.price)

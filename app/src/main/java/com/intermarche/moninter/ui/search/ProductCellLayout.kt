@@ -15,12 +15,12 @@ import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.Product
-import com.intermarche.moninter.data.Product.ProductType.PPV
-import com.intermarche.moninter.data.Product.ProductType.PU
-import com.intermarche.moninter.data.Product.ProductType.PUP
-import com.intermarche.moninter.data.Product.ProductType.PUV
-import com.intermarche.moninter.data.Product.ProductType.PVI
+import com.intermarche.moninter.domain.Product
+import com.intermarche.moninter.domain.Product.ProductType.PPV
+import com.intermarche.moninter.domain.Product.ProductType.PU
+import com.intermarche.moninter.domain.Product.ProductType.PUP
+import com.intermarche.moninter.domain.Product.ProductType.PUV
+import com.intermarche.moninter.domain.Product.ProductType.PVI
 import com.intermarche.moninter.glide.GrayscaleTransformation
 import com.intermarche.moninter.utils.CapacityFormatter
 import com.intermarche.moninter.utils.CharSequenceParcelConverter
@@ -137,7 +137,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             volumePriceTextView.text = unitMeasurePrice
             if (product.type != PU && product.volume != null && product.volume != 0) {
                 volumeTextView.text = CapacityFormatter.formatCapacity(Locale.getDefault(),
-                                                                       product.volume,
+                                                                       product.volume!!,
                                                                        1000,
                                                                        if (product.type == PUV) "ml" else "g",
                                                                        if (product.type == PUV) "l" else "kg")

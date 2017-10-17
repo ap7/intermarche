@@ -1,19 +1,12 @@
-package com.intermarche.moninter.data
+package com.intermarche.moninter.domain
 
-import com.intermarche.moninter.data.Product.Info
-import com.intermarche.moninter.data.Product.Label
-import com.intermarche.moninter.data.Product.MeasureUnitCalculated
-import com.intermarche.moninter.data.Product.ProductType
-import com.intermarche.moninter.data.Product.ProductType.PPV
-import com.intermarche.moninter.data.Product.ProductType.PU
-import com.intermarche.moninter.data.Product.ProductType.PUP
-import com.intermarche.moninter.data.Product.ProductType.PUV
-import com.intermarche.moninter.data.Product.ProductType.PVI
-import com.intermarche.moninter.network.product.ProductJson
+import com.intermarche.moninter.domain.Product.ProductType.PPV
+import com.intermarche.moninter.domain.Product.ProductType.PU
+import com.intermarche.moninter.domain.Product.ProductType.PUP
+import com.intermarche.moninter.domain.Product.ProductType.PUV
+import com.intermarche.moninter.domain.Product.ProductType.PVI
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
-import java.text.SimpleDateFormat
-import java.util.Locale
 
 @Parcel(Parcel.Serialization.BEAN)
 data class Product @ParcelConstructor constructor(
@@ -34,7 +27,8 @@ data class Product @ParcelConstructor constructor(
         val labels: List<Label>? = null,
         val infos: List<Info>? = null,
         val countdownDiscount: Long? = null,
-        val imageUrl: String?) {
+        val imageUrl: String?,
+        val privateData: String? = null) {
 
     @Parcel(Parcel.Serialization.BEAN)
     data class Label @ParcelConstructor constructor(val id: String,
@@ -90,48 +84,4 @@ data class Product @ParcelConstructor constructor(
             val code: String,
             val label: String
     )
-}
-
-fun ProductJson.toProduct(): Product {
-    val type = ProductType.valueOf(type.code)
-    val roundedMeasureUnitPrice: Double
-    roundedMeasureUnitPrice = when (type) {
-        PU -> Math.round(100.0 * price) / 100.0
-        PVI, PUP, PUV, PPV -> Math.round(100.0 * (price * if (unitRatio == 0) 1000 else unitRatio) / weightVolume!!) / 100.0
-    }
-    val dateFormat = SimpleDateFormat("YYYY-MM-dd", Locale.FRENCH)
-    return Product(ean13 = ean13,
-                   brand = brand,
-                   label = label,
-                   conditioning = packaging,
-                   volume = weightVolume,
-                   price = price,
-                   priceOrigin = priceOrigin,
-                   minQuantity = if (minAmount == 0) pviIncrement else minAmount,
-                   maxQuantity = maxAmount,
-                   quantityInterval = pviIncrement,
-                   stock = stock,
-                   type = type,
-                   measureUnit = measureUnit ?: when (type) {
-                       PU -> null
-                       PVI, PUP, PPV -> "g"
-                       PUV -> "ml"
-                   },
-                   measureUnitCalculated = MeasureUnitCalculated(unitSalesPriceType.value, if (unitRatio == 0) 1000 else unitRatio, roundedMeasureUnitPrice),
-                   labels = labels?.map { it.toLabel() },
-                   infos = infos?.map { it.toInfo() },
-                   countdownDiscount = if (promotionEndDate != null) dateFormat.parse(promotionEndDate).time else null,
-                   imageUrl = imageUrl
-    )
-}
-
-fun ProductJson.Label.toLabel(): Label {
-    return Label(id = id,
-                 label = label)
-}
-
-fun ProductJson.Info.toInfo(): Info {
-    return Info(id = id,
-                picture = picture)
-
 }

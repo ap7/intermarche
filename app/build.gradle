@@ -82,6 +82,13 @@ android {
     lintOptions {
         abortOnError false
     }
+
+    sourceSets {
+        latest.java.srcDirs += "src/debug/java"
+        latest.res.srcDirs += "src/debug/res"
+        delivery.java.srcDirs += "src/debug/java"
+        delivery.res.srcDirs += "src/debug/res"
+    }
 }
 
 configurations.all rootProject.ext.get("forceVersions")

@@ -159,5 +159,4 @@ class AppModule(private val application: Application) {
                                          genders = genders,
                                          countries = countries)
     }
-
 }

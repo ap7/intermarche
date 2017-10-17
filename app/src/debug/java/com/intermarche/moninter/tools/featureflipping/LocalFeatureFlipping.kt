@@ -1,0 +1,23 @@
+package com.intermarche.moninter.tools.featureflipping
+
+import android.app.Application
+import android.content.Context
+import android.content.SharedPreferences
+
+object LocalFeatureFlipping : FeatureFlipping {
+
+    private lateinit var sharedPreferences: SharedPreferences
+
+    fun init(application: Application) {
+        sharedPreferences = application.getSharedPreferences(FEATURE_FLIPPING_KEY, Context.MODE_PRIVATE)
+    }
+
+    override fun updateFeature(feature: Feature) = saveFeatureInSharedPref(feature)
+
+    override fun isFeatureActivated(feature: FeatureEnum): Boolean = sharedPreferences.getBoolean(feature.name, false)
+
+    private fun saveFeatureInSharedPref(feature: Feature) = sharedPreferences.edit().putBoolean(feature.feature.name, feature.isActivated).apply()
+
+}
+
+private const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"

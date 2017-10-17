@@ -9,7 +9,7 @@ import timber.log.Timber
 import timber.log.Timber.DebugTree
 import kotlin.LazyThreadSafetyMode.NONE
 
-class MonInterApplication : BaseApplication() {
+class MonInterApplication : BuildTypeApplication() {
 
     val injector by lazy(NONE) { DaggerComponentInjector(this) }
 
@@ -20,6 +20,5 @@ class MonInterApplication : BaseApplication() {
                     Crashlytics.Builder().core(CrashlyticsCore.Builder().disabled(BuildConfig.DEBUG).build()).build())
         AndroidThreeTen.init(this)
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
-
     }
 }

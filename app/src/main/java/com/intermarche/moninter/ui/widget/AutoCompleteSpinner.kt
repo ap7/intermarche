@@ -83,7 +83,7 @@ class AutoCompleteSpinner(context: Context, attrs: AttributeSet? = null) : AppCo
 
     private fun showCompoundArrow() {
         val arrowDrawable = resources.getDrawable(R.drawable.ic_keyboard_arrow_down, null)
-        val arrowSize = context.convertDpToPixel(resources.getDimension(R.dimen.spinner_arrow_size)).toInt()
+        val arrowSize = context.convertDpToPixel(resources.getDimension(R.dimen.spinner_arrow_size).toInt())
         arrowDrawable.setBounds(0, 0, arrowSize, arrowSize)
         arrowDrawable.tint(context.getColorCompat(R.color.text_light))
         setCompoundDrawables(null, null, arrowDrawable, null)

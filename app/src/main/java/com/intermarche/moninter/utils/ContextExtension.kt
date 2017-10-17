@@ -54,12 +54,12 @@ fun Activity.goTo(intent: Intent) {
 val Activity.injector
     get() = (application as MonInterApplication).injector
 
-fun Context.convertDpToPixel(dp: Float): Float {
+fun Context.convertDpToPixel(dp: Int): Int {
     val metrics = this.resources.displayMetrics
-    return dp * (metrics.densityDpi.toFloat() / DisplayMetrics.DENSITY_DEFAULT)
+    return dp * metrics.densityDpi / DisplayMetrics.DENSITY_DEFAULT
 }
 
-fun Context.convertPixelToDp(px: Float) : Float {
+fun Context.convertPixelToDp(px: Int) : Int {
     val metrics = this.resources.displayMetrics
-    return px / (metrics.densityDpi / DisplayMetrics.DENSITY_DEFAULT)
+    return px / metrics.densityDpi / DisplayMetrics.DENSITY_DEFAULT
 }

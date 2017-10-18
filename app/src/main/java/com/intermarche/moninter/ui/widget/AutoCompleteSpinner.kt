@@ -8,7 +8,11 @@ import android.util.AttributeSet
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import android.widget.AutoCompleteTextView
+import com.intermarche.moninter.R
+import com.intermarche.moninter.utils.convertDpToPixel
+import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.hideKeyboard
+import com.intermarche.moninter.utils.tint
 
 
 class AutoCompleteSpinner(context: Context, attrs: AttributeSet? = null) : AppCompatAutoCompleteTextView(context, attrs) {
@@ -25,6 +29,7 @@ class AutoCompleteSpinner(context: Context, attrs: AttributeSet? = null) : AppCo
                 return (0 until adapter.count).find { adapter.getItem(it).toString() == text?.toString() } != null
             }
         }
+        showCompoundArrow()
     }
 
     override fun onFinishInflate() {
@@ -74,5 +79,13 @@ class AutoCompleteSpinner(context: Context, attrs: AttributeSet? = null) : AppCo
 
     override fun setOnClickListener(listener: OnClickListener?) {
         clickListener = listener
+    }
+
+    private fun showCompoundArrow() {
+        val arrowDrawable = resources.getDrawable(R.drawable.ic_keyboard_arrow_down, null)
+        val arrowSize = context.convertDpToPixel(resources.getDimension(R.dimen.spinner_arrow_size).toInt())
+        arrowDrawable.setBounds(0, 0, arrowSize, arrowSize)
+        arrowDrawable.tint(context.getColorCompat(R.color.text_light))
+        setCompoundDrawables(null, null, arrowDrawable, null)
     }
 }

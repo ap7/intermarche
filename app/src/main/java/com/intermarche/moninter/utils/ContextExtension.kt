@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
+import android.util.DisplayMetrics
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,6 +15,7 @@ import android.view.inputmethod.InputMethodManager
 import com.intermarche.moninter.MonInterApplication
 import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.ui.RouterActivity
+
 
 inline fun <reified T> Context.intentFor() = Intent(this, T::class.java)
 inline fun <reified T : Activity> Context.startActivity() = startActivity(intentFor<T>())
@@ -51,3 +53,13 @@ fun Activity.goTo(intent: Intent) {
 
 val Activity.injector
     get() = (application as MonInterApplication).injector
+
+fun Context.convertDpToPixel(dp: Int): Int {
+    val metrics = this.resources.displayMetrics
+    return dp * metrics.densityDpi / DisplayMetrics.DENSITY_DEFAULT
+}
+
+fun Context.convertPixelToDp(px: Int) : Int {
+    val metrics = this.resources.displayMetrics
+    return px / metrics.densityDpi / DisplayMetrics.DENSITY_DEFAULT
+}

@@ -164,7 +164,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
             }
         }
 
-        disposables += viewModel.observeShoppingCart().observeOn(ItmSchedulers.mainThread()).subscribe { (price, count, items) ->
+        disposables += viewModel.observeShoppingCart().observeOn(ItmSchedulers.mainThread()).subscribe { (price, count) ->
             shoppingCartView.text = getString(R.string.shopping_cart_price_format, price, count)
         }
     }

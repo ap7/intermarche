@@ -43,7 +43,7 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
 
         return shoppingCartApi.synchronize(ShoppingCartSynchronizeRequest(items.toJson(), events.map { it.toJson() }))
                 .map { response ->
-                    SynchronizedItems.FullFilledSynchronizedItems(
+                    SynchronizedItems.FilledSynchronizedItems(
                             LocalDateTime.parse(response.lastSynchronizedDate),
                             response.products.map { Item.create(it.toProduct(), it.quantity) }
                     )
@@ -60,7 +60,7 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
     sealed class SynchronizedItems {
         object Empty : SynchronizedItems()
 
-        data class FullFilledSynchronizedItems(
+        data class FilledSynchronizedItems(
                 val lastSynchronizedDateTime: LocalDateTime,
                 val items: Collection<ShoppingCart.Item>) : SynchronizedItems()
     }

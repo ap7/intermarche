@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.remote.cart
 
 import com.intermarche.moninter.data.remote.cart.NetworkShoppingCartSyncer.SynchronizedItems.Empty
-import com.intermarche.moninter.data.remote.cart.NetworkShoppingCartSyncer.SynchronizedItems.FullFilledSynchronizedItems
+import com.intermarche.moninter.data.remote.cart.NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.data.remote.product.toProduct
 import com.intermarche.moninter.domain.Product
 import com.intermarche.moninter.domain.ShoppingCart
@@ -19,7 +19,7 @@ fun Event.toJson() = ShoppingCartSynchronizeRequest.EventJson(
 // Cart Items
 fun NetworkShoppingCartSyncer.SynchronizedItems.toJson() = when (this) {
     is Empty -> null
-    is FullFilledSynchronizedItems -> {
+    is FilledSynchronizedItems -> {
         ShoppingCartSynchronizeRequest.ShoppingCartJson(
                 lastSynchronizedDate = lastSynchronizedDateTime.toJson(),
                 products = items.map { it.toJson() }

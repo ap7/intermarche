@@ -66,10 +66,10 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
                             }
 
                 }
-                .doOnNext { Timber.i("TOTOTOTOT New search products -> $it") }
+                .doOnNext { Timber.i("New search products -> $it") }
                 .flatMap { products ->
                     val shoppingCartObservable = shoppingCart.asObservable().map { it.third.associateBy { it.product.ean13 } }
-                            .doOnNext { Timber.i("TOTOTOTOT New ShoppingCart -> ${it.values}") }
+                            .doOnNext { Timber.i("New ShoppingCart -> ${it.values}") }
                     Observables
                             .combineLatest(shoppingCartObservable, Observable.just(products))
                             .flatMap { (shoppingCart, products) ->

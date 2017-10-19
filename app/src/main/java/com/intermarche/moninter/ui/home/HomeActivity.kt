@@ -11,6 +11,7 @@ import com.intermarche.moninter.data.ConcurrentShoppingCart
 import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.cart.ShoppingCartActivity
 import com.intermarche.moninter.ui.search.SearchActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.bindView
@@ -26,7 +27,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, 0) {
         fun createIntent(source: Activity) = source.intentFor<HomeActivity>()
     }
 
-    private val shoppingCartView by bindView<TextView>(R.id.home_toolbar_shopping_cart)
+    private val shoppingCartView by lazy { findViewById<TextView>(R.id.home_toolbar_shopping_cart).also { it.setOnClickListener { goTo(ShoppingCartActivity.createIntent(this)) } } }
     private val storeSelectedView by bindView<TextView>(R.id.home_store_selected)
     private val storeSelectorButton by bindView<TextView>(R.id.home_store_selector_button)
     private val viewModel by lazy(NONE) { HomeViewModel(ConcurrentShoppingCart, Locale.getDefault(), IntermarcheLocalPreferences(AndroidSharedPreferencesStorage(this), Gson())) }

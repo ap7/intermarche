@@ -5,6 +5,7 @@ import android.content.Context
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.gson.Gson
+import com.intermarche.moninter.core.cart.ShoppingCartViewModel
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.ConcurrentShoppingCart
 import com.intermarche.moninter.data.IntermarcheLocalPreferences
@@ -138,6 +139,11 @@ class AppModule(private val application: Application) {
                                localPreferences: LocalPreferences,
                                locale: Locale): SearchViewModel {
         return SearchViewModel(networkInfoService, productRepository, shoppingCart, localPreferences, locale)
+    }
+
+    @Provides
+    fun provideShoppingCartViewModel(shoppingCart: ShoppingCart): ShoppingCartViewModel {
+        return ShoppingCartViewModel(shoppingCart)
     }
 
     @Provides

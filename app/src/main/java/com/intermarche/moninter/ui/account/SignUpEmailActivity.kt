@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.account
 import android.content.Context
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
-import android.support.v7.widget.Toolbar
 import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
@@ -38,8 +37,6 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
         fun createIntent(source: Context) = source.intentFor<SignUpEmailActivity>()
     }
 
-    private val toolbar by bindView<Toolbar>(R.id.signup_email_toolbar)
-
     private val storeChange by bindView<TextView>(R.id.signup_email_selectedstore_change)
     private val storeName by bindView<TextView>(R.id.signup_email_selectedstore_name)
     private val storeAddress by bindView<TextView>(R.id.signup_email_selectedstore_address)
@@ -61,7 +58,6 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
         viewModel.shouldResetSignUpFlow = false
         super.onCreate(savedInstanceState)
 
-        setSupportActionBar(toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
 
         val formContainer = findViewById<ViewGroup>(R.id.signup_form_container)

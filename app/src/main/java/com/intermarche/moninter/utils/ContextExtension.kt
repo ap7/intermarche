@@ -12,6 +12,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
+import android.widget.Toast
 import com.intermarche.moninter.MonInterApplication
 import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.ui.RouterActivity
@@ -63,3 +64,8 @@ fun Context.convertPixelToDp(px: Int) : Int {
     val metrics = this.resources.displayMetrics
     return px / metrics.densityDpi / DisplayMetrics.DENSITY_DEFAULT
 }
+
+fun Activity.rootView() = findViewById<View>(android.R.id.content)
+
+fun Context.toast(message: String, duration: Int = Toast.LENGTH_LONG) = Toast.makeText(this, message, duration).show()
+

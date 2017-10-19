@@ -90,6 +90,11 @@
         <item name="android:fontFamily">@font/intermarche_regular</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.Title.H3.Bold">
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/intermarche_bold</item>
+    </style>
+
     <style name="AppTheme.TextAppearance.Title.H4">
         <item name="android:textSize">13sp</item>
         <item name="android:fontFamily">@font/opensans_bold</item>
@@ -226,5 +231,13 @@
         <item name="android:paddingBottom">15dp</item>
         <item name="android:paddingStart">20dp</item>
         <item name="android:paddingEnd">20dp</item>
+    </style>
+
+    <style name="toolbar" parent="Widget.AppCompat.Toolbar">
+        <item name="android:textColor">@color/text_black</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="titleTextAppearance">@style/AppTheme.TextAppearance.Title.H3.Bold</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
     </style>
 </resources>

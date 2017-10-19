@@ -6,10 +6,12 @@ import android.os.Bundle
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.UserSession
+import com.intermarche.moninter.ui.account.AccountActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltySetupActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
+import com.intermarche.moninter.ui.account.signin.LoginActivity
 import com.intermarche.moninter.ui.account.signin.SignInActivity
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -24,7 +26,9 @@ class RouterActivity : BaseActivity() {
         private val securedActivities = setOf(
                 LoyaltyStoreActivity::class.java.name,
                 LoyaltyActivity::class.java.name,
-                LoyaltyLinkingActivity::class.java.name)
+                LoyaltyLinkingActivity::class.java.name,
+                AccountActivity::class.java.name)
+
 
         fun goTo(source: Activity, intent: Intent) {
             source.startActivity(source.intentFor<RouterActivity>().apply {
@@ -59,8 +63,11 @@ class RouterActivity : BaseActivity() {
                     startActivity(LoyaltySetupActivity.createIntent(this))
                     finish()
                 }
+                AccountActivity::class.java.name -> {
+                    val toolbarTitleResource = R.string.account_title
+                    LoginActivity.start(this, toolbarTitleResource, 4, SIGNIN_REQUEST_CODE)
+                }
             }
-
         } else {
             startActivity(targetActivity)
             finish()

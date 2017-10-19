@@ -16,7 +16,7 @@ import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint
 
 
-abstract class NavigableActivity(private val layoutId: Int, private val navItemPosition: Int) : BaseActivity(R.layout.navigable_activity), OnTabSelectedListener {
+abstract class NavigableActivity(private val layoutId: Int, protected var navItemPosition: Int) : BaseActivity(R.layout.navigable_activity), OnTabSelectedListener {
 
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
     internal val snackbars = arrayListOf<Snackbar>()

@@ -203,7 +203,7 @@
     <string name="loyalty_tos_msg">En cliquant sur ce bouton, j\'accepte les CGU et je crée ma carte</string>
     <string name="loyalty_tos_title">Acceptez les CGU en bas</string>
     <string name="favourite_title">Habituels</string>
-    <string name="account_title">Compte</string>
+    <string name="account_title">Mon compte</string>
     <string name="signup_success_cta">Commencer mes courses</string>
     <string name="signup_identity_pro_field_company_name">Nom de la société</string>
     <string name="signup_identity_pro_field_gender">Civilité</string>
@@ -254,4 +254,11 @@
     <string name="shopping_cart_empty_message">Et si vous commenciez par faire un tour du côté de vos produits habituels\u00a0?</string>
     <string name="shopping_cart_empty_action_label">Mes produits habituels</string>
 
+    <string name="account_login_title">Déjà enregistré ?</string>
+    <string name="account_login_description">Et quia Mesopotamiae tractus omnes crebro inquietari sueti praetenturis</string>
+    <string name="account_login_connect">Me connecter</string>
+
+    <string name="account_register_title">Nouveau client ?</string>
+    <string name="account_register_description">Enregistrez-vous pour bénéficier de tous les avantages Intermarché. C\'est rapide et gratuit.</string>
+    <string name="account_register_connect">Créer mon compte</string>
 </resources>

@@ -97,6 +97,8 @@
                   android:theme="@style/AppTheme.Modal"
                   android:label="@string/shopping_cart_title"/>
 
+        <activity android:name=".ui.account.signin.LoginActivity"/>
+
         <meta-data
             android:name="io.fabric.ApiKey"
             android:value="43af9f7a640c2f8d96fb453a234a4476c696494f"/>

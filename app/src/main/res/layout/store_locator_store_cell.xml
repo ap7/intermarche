@@ -120,7 +120,6 @@
         android:textSize="10sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/store_cell_name_guideline"
-        app:layout_constraintTop_toTopOf="@id/store_cell_name_guideline"
         tools:text="Choisir"
         />
 
@@ -129,7 +128,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        app:layout_constraintEnd_toEndOf="@+id/store_cell_choose"
         app:layout_constraintGuide_end="57dp"
         tools:layout_editor_absoluteX="295dp"
         tools:layout_editor_absoluteY="0dp"/>

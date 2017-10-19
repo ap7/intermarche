@@ -6,15 +6,15 @@ import android.support.v7.app.AlertDialog
 import android.widget.ArrayAdapter
 import android.widget.ScrollView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.account.Field.AddressField
 import com.intermarche.moninter.ui.account.Field.BuildingField
+import com.intermarche.moninter.ui.account.Field.CityField
 import com.intermarche.moninter.ui.account.Field.CompanyNameField
 import com.intermarche.moninter.ui.account.Field.EmailField
 import com.intermarche.moninter.ui.account.Field.FirstNameField
 import com.intermarche.moninter.ui.account.Field.LastNameField
-import com.intermarche.moninter.ui.account.Field.CityField
 import com.intermarche.moninter.ui.account.Field.PhoneField
 import com.intermarche.moninter.ui.account.Field.PostCodeField
 import com.intermarche.moninter.ui.account.Field.SirenField

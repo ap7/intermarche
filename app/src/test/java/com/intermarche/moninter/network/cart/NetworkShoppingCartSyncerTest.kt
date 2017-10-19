@@ -1,0 +1,160 @@
+package com.intermarche.moninter.network.cart
+
+import com.intermarche.moninter.data.remote.cart.MemoryShoppingCartEventRepository
+import com.intermarche.moninter.data.remote.cart.NetworkShoppingCartSyncer
+import com.intermarche.moninter.data.remote.cart.ShoppingCartApi
+import com.intermarche.moninter.data.remote.cart.ShoppingCartSynchronizeRequest
+import com.intermarche.moninter.data.remote.cart.ShoppingCartSynchronizeResponse
+import com.intermarche.moninter.data.remote.cart.ShoppingCartSynchronizeResponse.ShoppingCartJson
+import com.intermarche.moninter.data.remote.cart.toJson
+import com.intermarche.moninter.domain.ShoppingCart.Item
+import com.intermarche.moninter.domain.ShoppingCartEventRepository.Event
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.utils.CurrentThreadExecutor
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.given
+import io.reactivex.Single
+import io.reactivex.observers.TestObserver
+import io.reactivex.schedulers.Schedulers
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnitRunner
+import org.threeten.bp.LocalDateTime
+
+@RunWith(MockitoJUnitRunner::class)
+class NetworkShoppingCartSyncerTest {
+
+    @Mock lateinit var api: ShoppingCartApi
+
+    lateinit var syncer: NetworkShoppingCartSyncer
+
+    @Before
+    fun setUp() {
+        ItmSchedulers.init(Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline())
+        syncer = NetworkShoppingCartSyncer(api, MemoryShoppingCartEventRepository(), CurrentThreadExecutor())
+    }
+
+    @Test
+    fun init() {
+        // Given
+        val synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        given(api.synchronize(any())).willAnswer {
+            Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> {
+                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
+            }
+        }
+
+        //When
+        val observer = TestObserver<Collection<Item>>()
+        syncer.observeSynchronizedItems().subscribe(observer)
+
+        // Then
+        observer.assertNotComplete()
+        observer.assertNoErrors()
+        observer.assertValueCount(1)
+    }
+
+    @Test
+    fun sendNewEvent_shouldUpdateCart() {
+        // Given
+        val synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        given(api.synchronize(any())).willAnswer {
+            Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> {
+                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
+            }
+        }
+
+        val observer = TestObserver<Collection<Item>>()
+        syncer.observeSynchronizedItems().subscribe(observer)
+        // When
+        syncer.newEvent(event1)
+        // Then
+//        observer.assertValue(synchronizedItems.items)
+        observer.assertNotComplete()
+        observer.assertNoErrors()
+        observer.assertValueCount(2)
+    }
+
+    @Test
+    fun sendNewEvent_shoudldDoNothingWhenFailure() {
+        // Given
+        val synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        given(api.synchronize(any())).willAnswer {
+            Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> { it.onError(Exception()) }
+        }
+
+        val observer = TestObserver<Collection<Item>>()
+        syncer.observeSynchronizedItems().subscribe(observer)
+        // When
+        syncer.newEvent(event1)
+        // Then
+        observer.assertNotComplete()
+        observer.assertNoErrors()
+        observer.assertNoValues()
+    }
+
+    @Test
+    fun sendNewEvent_shouldUpdateCartAfterFailure() {
+        // Given
+        val synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+
+        given(api.synchronize(ShoppingCartSynchronizeRequest(null, listOf(event1).map { it.toJson() }))).willAnswer {
+            Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> { it.onError(Exception()) }
+        }
+
+        given(api.synchronize(ShoppingCartSynchronizeRequest(null, listOf<Event>().map { it.toJson() }))).willAnswer {
+            Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> { it.onError(Exception()) }
+        }
+
+        given(api.synchronize(ShoppingCartSynchronizeRequest(null, listOf(event1, event2).map { it.toJson() }))).willAnswer {
+            Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> {
+                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
+            }
+        }
+
+        val observer = TestObserver<Collection<Item>>()
+        syncer.observeSynchronizedItems().subscribe(observer)
+        // When
+        syncer.newEvent(event1)
+        syncer.newEvent(event2)
+        // Then
+        observer.assertValue(synchronizedItems.items)
+        observer.assertValueCount(1)
+        observer.assertNotComplete()
+        observer.assertNoErrors()
+    }
+
+
+    @Test
+    fun should_retain_last_synchronized_items_when_new_subscriber() {
+        // Given
+        val synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+
+        given(api.synchronize(any())).willAnswer {
+            Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> {
+                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
+            }
+        }
+
+        val observer1 = TestObserver<Collection<Item>>()
+        syncer.observeSynchronizedItems().subscribe(observer1)
+        syncer.newEvent(event1)
+        syncer.newEvent(event2)
+
+        val observer2 = TestObserver<Collection<Item>>()
+        syncer.observeSynchronizedItems().subscribe(observer2)
+
+        syncer.newEvent(event1)
+
+        observer2.assertValueCount(2)
+    }
+
+    companion object {
+        val event1 = Event("id1", "privateData1", 1)
+        val event2 = Event("id2", "privateData2", 2)
+    }
+}
+
+

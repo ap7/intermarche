@@ -31,6 +31,7 @@
       "priceNoVat": 6.00,
       "price": 7.43,
       "stock": 500,
+      "privateData": "{\"productId\":\"1822\"}",
       "image": "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg"
     },
     {

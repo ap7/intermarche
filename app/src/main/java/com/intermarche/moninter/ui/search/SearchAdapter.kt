@@ -77,6 +77,8 @@ class SearchAdapter(private val context: Context) : RecyclerView.Adapter<Product
         notifyDataSetChanged()
     }
 
+    fun reset() = setData(listOf())
+
     fun onSaveInstanceState(): Parcelable = Parcels.wrap(models)
     fun onRestoreInstanceState(state: Parcelable) = setData(Parcels.unwrap(state))
 

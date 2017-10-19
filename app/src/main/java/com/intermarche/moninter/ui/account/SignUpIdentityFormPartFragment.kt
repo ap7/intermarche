@@ -14,13 +14,19 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.ItmLinkSpan
-import com.intermarche.moninter.ui.account.Field.*
+import com.intermarche.moninter.ui.account.Field.FirstNameField
+import com.intermarche.moninter.ui.account.Field.LastNameField
+import com.intermarche.moninter.ui.account.Field.PhoneField
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.set
+import com.intermarche.moninter.utils.text
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
@@ -117,8 +123,8 @@ class SignUpIdentityFormPartFragment : Fragment() {
             viewModel.createAccount()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
-                    .doOnSubscribe {button.startAnimation()}
-                    .doFinally {button.revertAnimation()}
+                    .doOnSubscribe { button.startAnimation() }
+                    .doFinally { button.revertAnimation() }
                     .subscribe(
                             {
                                 activity.injector.releaseSignUpComponent()

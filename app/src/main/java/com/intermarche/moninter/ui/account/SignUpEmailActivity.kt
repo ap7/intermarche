@@ -11,7 +11,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.store.Store
-import com.intermarche.moninter.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.account.Field.EmailField
 import com.intermarche.moninter.ui.account.Field.PasswordField

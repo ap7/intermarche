@@ -8,6 +8,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyPendingActivity
 import com.intermarche.moninter.ui.account.signin.SignInComponent
 import com.intermarche.moninter.ui.cart.ShoppingCartActivity
+import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.home.SplashScreenActivity
 import com.intermarche.moninter.ui.search.SearchActivity
 import com.intermarche.moninter.ui.store.StoreDetailActivity
@@ -30,4 +31,5 @@ interface AppComponent {
     fun inject(activity: LoyaltyActivity)
     fun inject(activity: LoyaltyPendingActivity)
     fun inject(activity: ShoppingCartActivity)
+    fun inject(activity: HomeActivity)
 }

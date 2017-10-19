@@ -7,8 +7,8 @@ import android.support.v7.app.AlertDialog
 import android.widget.TextView
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.network.UnauthorizedException
-import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.account.SignUpEmailActivity
 import com.intermarche.moninter.ui.showAlertDialog

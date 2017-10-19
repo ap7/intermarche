@@ -1,6 +1,8 @@
 package com.intermarche.moninter.data
 
 import com.intermarche.moninter.data.ProductRepository.Query
+import com.intermarche.moninter.data.remote.product.toProduct
+import com.intermarche.moninter.domain.Product
 import com.intermarche.moninter.network.product.ProductApi
 import io.reactivex.Single
 

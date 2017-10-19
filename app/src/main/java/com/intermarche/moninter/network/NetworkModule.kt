@@ -4,6 +4,7 @@ import android.app.Application
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.data.OnlinePreferences
+import com.intermarche.moninter.data.remote.cart.ShoppingCartApi
 import com.intermarche.moninter.network.account.AccountApi
 import com.intermarche.moninter.network.account.SignInApi
 import com.intermarche.moninter.network.product.ProductApi
@@ -100,6 +101,14 @@ class NetworkModule {
         return buildRetrofit(okHttpClient = okHttpClient,
                              baseUrl = BuildConfig.STORE_API_BASE_URL,
                              gsonConverterFactory = gsonConverterFactory).create(StoreApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideShoppingCartApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory): ShoppingCartApi {
+        return buildRetrofit(okHttpClient = okHttpClient,
+                             baseUrl = BuildConfig.SHOPPING_CART_API_BASE_URL,
+                             gsonConverterFactory = gsonConverterFactory).create(ShoppingCartApi::class.java)
     }
 
 }

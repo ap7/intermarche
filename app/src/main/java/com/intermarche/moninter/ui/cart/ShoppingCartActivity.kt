@@ -5,6 +5,7 @@ import android.os.Bundle
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.cart.ShoppingCartViewModel
+import com.intermarche.moninter.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.utils.goTo
@@ -16,6 +17,10 @@ import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity) {
+
+    companion object {
+        fun createIntent(source: Activity) = source.intentFor<ShoppingCartActivity>()
+    }
 
     @Inject lateinit var viewModel: ShoppingCartViewModel
 
@@ -37,16 +42,12 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity) {
     override fun onResume() {
         super.onResume()
         disposables += viewModel.observeShoppingCart()
-                .observeOn(AndroidSchedulers.mainThread())
+                .observeOn(ItmSchedulers.mainThread())
                 .subscribe { (_, _, items) -> view.setData(items.map { UiCartItem() }) }
     }
 
     override fun onPause() {
         disposables.clear()
         super.onPause()
-    }
-
-    companion object {
-        fun createIntent(source: Activity) = source.intentFor<ShoppingCartActivity>()
     }
 }

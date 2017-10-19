@@ -93,6 +93,10 @@
 
         <activity android:name=".ui.welcome.WelcomeActivity"/>
 
+        <activity android:name=".ui.cart.ShoppingCartActivity"
+                  android:theme="@style/AppTheme.Modal"
+                  android:label="@string/shopping_cart_title"/>
+
         <meta-data
             android:name="io.fabric.ApiKey"
             android:value="43af9f7a640c2f8d96fb453a234a4476c696494f"/>

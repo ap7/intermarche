@@ -11,7 +11,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltySetupActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
-import com.intermarche.moninter.ui.account.signin.LoginActivity
+import com.intermarche.moninter.ui.account.signin.AccountAuthenticationActivity
 import com.intermarche.moninter.ui.account.signin.SignInActivity
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -22,7 +22,7 @@ class RouterActivity : BaseActivity() {
 
     companion object {
 
-        private val SIGNIN_REQUEST_CODE = 1000
+        val SIGNIN_REQUEST_CODE = 1000
         private val securedActivities = setOf(
                 LoyaltyStoreActivity::class.java.name,
                 LoyaltyActivity::class.java.name,
@@ -65,7 +65,8 @@ class RouterActivity : BaseActivity() {
                 }
                 AccountActivity::class.java.name -> {
                     val toolbarTitleResource = R.string.account_title
-                    LoginActivity.start(this, toolbarTitleResource, 4, SIGNIN_REQUEST_CODE)
+                    startActivity(AccountAuthenticationActivity.createIntent(this, toolbarTitleResource))
+                    finish()
                 }
             }
         } else {

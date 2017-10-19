@@ -7,8 +7,8 @@
     android:orientation="vertical"
     android:layout_weight="1"
     android:gravity="center_vertical"
-    android:background="@color/light_grey"
-    tools:showIn="@layout/login_activity">
+    android:background="@color/off_white"
+    tools:showIn="@layout/account_authentication">
 
     <TextView
         android:id="@+id/welcome_store_title"
@@ -23,7 +23,7 @@
         android:id="@+id/welcome_store_description"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingTop="8dp"
+        android:paddingTop="@dimen/value_8dp"
         android:paddingLeft="@dimen/form_horizontal_margin"
         android:paddingRight="@dimen/form_horizontal_margin"
         android:text="@string/welcome_start_shopping_description"/>
@@ -33,7 +33,7 @@
         style="@style/progressButtonStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/value_8dp"
         android:layout_marginLeft="@dimen/form_horizontal_margin"
         android:layout_marginRight="@dimen/form_horizontal_margin"
         android:text="@string/welcome_start_shopping_cta"

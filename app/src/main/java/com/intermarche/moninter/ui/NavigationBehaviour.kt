@@ -1,13 +1,11 @@
 package com.intermarche.moninter.ui
 
 import android.app.Activity
-import com.intermarche.moninter.data.IntermarcheUserProfile
-import com.intermarche.moninter.data.UserProfile
 import com.intermarche.moninter.ui.account.AccountActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyPendingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltySetupActivity
-import com.intermarche.moninter.ui.account.signin.LoginActivity
+import com.intermarche.moninter.ui.account.signin.AccountAuthenticationActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.search.SearchActivity
@@ -24,7 +22,7 @@ object NavigationBehaviour {
                     && source !is LoyaltySetupActivity
                     && source !is LoyaltyPendingActivity) source.goTo(LoyaltyActivity.createIntent(source))
             4 -> if (source !is AccountActivity
-                         && source !is LoginActivity) source.goTo(AccountActivity.createIntent(source))
+                         && source !is AccountAuthenticationActivity) source.goTo(AccountActivity.createIntent(source))
         }
     }
 

@@ -15,14 +15,21 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     override fun setContentView(layoutResID: Int) {
         super.setContentView(layoutResID)
-        findViewById<Toolbar>(R.id.toolbar)?.let {
-            toolbar = it
-            setSupportActionBar(it)
-        }
+        initToolbar()
     }
 
     override fun setTitle(titleId: Int) {
         super.setTitle(titleId)
-        supportActionBar?.setTitle(titleId)
+        supportActionBar?.let {
+            it.setTitle(titleId)
+            it.setDisplayShowTitleEnabled(true)
+        }
+    }
+
+    fun initToolbar() {
+        findViewById<Toolbar>(R.id.toolbar)?.let {
+            toolbar = it
+            setSupportActionBar(it)
+        }
     }
 }

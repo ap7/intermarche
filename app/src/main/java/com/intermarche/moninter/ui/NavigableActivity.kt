@@ -26,6 +26,7 @@ abstract class NavigableActivity(private val layoutId: Int, protected var navIte
         if (layoutId > 0) inflate(layoutId, findViewById(R.id.nav_bar_view_container), true)
         findViewById<DrawerLayout>(R.id.navigable_drawer_layout)
                 .setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+        initToolbar()
     }
 
     override fun startActivity(intent: Intent) {

@@ -234,4 +234,16 @@
         <item name="android:paddingStart">@dimen/value_8dp</item>
         <item name="android:paddingEnd">@dimen/value_8dp</item>
     </style>
+
+    <style name="separatorHorizontal">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">@color/grey_border</item>
+    </style>
+
+    <style name="separatorVertical">
+        <item name="android:layout_width">1dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@color/grey_border</item>
+    </style>
 </resources>

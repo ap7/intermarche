@@ -227,4 +227,11 @@
         <item name="android:paddingStart">20dp</item>
         <item name="android:paddingEnd">20dp</item>
     </style>
+
+    <style name="toolbar" parent="Widget.AppCompat.Toolbar">
+        <item name="android:gravity">center_vertical</item>
+        <item name="titleTextAppearance">@style/AppTheme.TextAppearance.Title.H3</item>
+        <item name="android:paddingStart">@dimen/value_8dp</item>
+        <item name="android:paddingEnd">@dimen/value_8dp</item>
+    </style>
 </resources>

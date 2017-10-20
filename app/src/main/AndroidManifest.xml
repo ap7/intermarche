@@ -20,7 +20,8 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
-        <activity android:name=".ui.account.AccountActivity"/>
+        <activity android:name=".ui.account.AccountActivity"
+                  android:label="@string/account_title"/>
 
         <activity android:name=".ui.account.loyalty.LoyaltyActivity"/>
 
@@ -94,8 +95,8 @@
         <activity android:name=".ui.welcome.WelcomeActivity"/>
 
         <activity android:name=".ui.cart.ShoppingCartActivity"
-                  android:theme="@style/AppTheme.Modal"
-                  android:label="@string/shopping_cart_title"/>
+                  android:label="@string/shopping_cart_title"
+                  android:theme="@style/AppTheme.Modal"/>
 
         <activity android:name=".ui.account.signin.AccountAuthenticationActivity"/>
 

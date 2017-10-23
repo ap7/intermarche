@@ -22,7 +22,6 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import io.reactivex.disposables.CompositeDisposable
-import java.util.Currency
 import java.util.Locale
 import javax.inject.Inject
 

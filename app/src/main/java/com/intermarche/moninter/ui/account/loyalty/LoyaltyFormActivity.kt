@@ -70,17 +70,14 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_form_activity) 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
         super.onCreate(savedInstanceState)
-        setSupportActionBar(findViewById(R.id.loyalty_toolbar))
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
         formValidator.setFormRootView(scrollView)
-
         initFormFields()
     }
 
     private fun initFormFields() {
         if (viewModel.flowType == FlowType.CREATION) {
             setTitle(R.string.loyalty_form_title)
-
+            button.setText(R.string.loyalty_form_create_cta)
             val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
                 viewModel.form.birthDate = DateFormatter.format(LocalDate.of(year, monthOfYear + 1, dayOfMonth),
                                                                 Locale.getDefault())
@@ -100,6 +97,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_form_activity) 
             }
         } else {
             setTitle(R.string.loyalty_linking_title)
+            button.setText(R.string.loyalty_form_link_cta)
             birthDate.editText?.apply {
                 isEnabled = false
                 isFocusable = false

@@ -19,5 +19,6 @@ abstract class LoyaltyFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
         } catch (e: UninitializedPropertyAccessException) {
             throw DaggerInjectionException("You must make injection before calling super.onCreate()").initCause(e)
         }
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
 }

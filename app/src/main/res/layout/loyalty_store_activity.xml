@@ -1,18 +1,12 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     tools:context=".ui.account.loyalty.LoyaltyStoreActivity">
 
-    <android.support.v7.widget.Toolbar
-        android:id="@+id/loyalty_toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        app:title="@string/loyalty_store_title"
-        app:titleTextAppearance="@style/AppTheme.TextAppearance.Title.H3"/>
+    <include layout="@layout/toolbar"/>
 
     <ScrollView
         android:layout_width="match_parent"

@@ -58,10 +58,6 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         viewModel.flowType = CREATION
         super.onCreate(savedInstanceState)
 
-
-        setSupportActionBar(findViewById(R.id.loyalty_toolbar))
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-
         storeChange.apply {
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
             setOnClickListener { StoreLocatorActivity.startForResult(this@LoyaltyStoreActivity, 1, StoreType.LOYALTY) }

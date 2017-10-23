@@ -19,7 +19,9 @@
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
     <string name="loyalty_barcode_rationale_msg">L\'application a besoin d\'accéder à la caméra</string>
     <string name="loyalty_cta_create_card">Créer ma carte</string>
-    <string name="loyalty_form_cta">Créer carte</string>
+    <string name="loyalty_form_create_cta">Créer carte</string>
+    <string name="loyalty_form_error_card_format">Le numéro de carte fidélité doit faire 19 chiffres</string>
+    <string name="loyalty_form_link_cta">Associer carte</string>
     <string name="loyalty_form_error_dialog_unkown_msg">La création de carte a échoué</string>
     <string name="loyalty_form_error_dialog_unkown_title">Une erreur est survenue</string>
     <string name="loyalty_form_field_address">Adresse</string>

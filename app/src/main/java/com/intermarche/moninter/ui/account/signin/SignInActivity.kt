@@ -4,6 +4,7 @@ import android.app.Activity
 import android.os.Bundle
 import android.support.design.widget.TextInputLayout
 import android.support.v7.app.AlertDialog
+import android.view.MenuItem
 import android.widget.TextView
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
@@ -55,13 +56,10 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.signInComponent().inject(this)
-        setSupportActionBar(findViewById(R.id.signin_toolbar))
 
-        supportActionBar?.apply {
-            setTitle(intent.getIntExtra(EXTRA_TITLE_RESOURCE, R.string.signin_default_title))
-            setDisplayShowTitleEnabled(true)
-            setDisplayHomeAsUpEnabled(true)
-        }
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        setTitle(intent.getIntExtra(EXTRA_TITLE_RESOURCE, R.string.signin_default_title))
+
         descriptionTextView.setText(intent.getIntExtra(EXTRA_DESC_RESOURCE, R.string.signin_default_desc))
 
         signInNextButton.setOnClickListener { attemptSignIn() }
@@ -109,6 +107,11 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
                                }
                            })
 
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) onBackPressed()
+        return true
     }
 
     override fun onPause() {

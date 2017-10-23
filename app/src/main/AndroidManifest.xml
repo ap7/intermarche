@@ -23,35 +23,44 @@
         <activity android:name=".ui.account.AccountActivity"
                   android:label="@string/account_title"/>
 
-        <activity android:name=".ui.account.loyalty.LoyaltyActivity"/>
+        <activity android:name=".ui.account.loyalty.LoyaltyActivity"
+                  android:label="@string/loyalty_title"/>
 
         <activity android:name=".ui.account.loyalty.LoyaltyBarCodeScannerActivity"
+                  android:label="@string/scan_loyalty_card_title"
                   android:parentActivityName=".ui.account.loyalty.LoyaltyLinkingActivity"/>
 
         <activity android:name=".ui.account.loyalty.LoyaltyFormActivity"
+                  android:label="@string/loyalty_form_title"
                   android:launchMode="singleTop"/>
 
         <activity android:name=".ui.account.loyalty.LoyaltyLinkingActivity"
+                  android:label="@string/associate_loyalty_card_title"
                   android:launchMode="singleTop"
                   android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
 
         <activity android:name=".ui.account.loyalty.LoyaltyPendingActivity"
+                  android:label="@string/loyalty_title"
                   android:launchMode="singleTop"
                   android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
 
         <activity android:name=".ui.account.loyalty.LoyaltySetupActivity"
+                  android:label="@string/loyalty_title"
                   android:launchMode="singleTop"
                   android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
 
         <activity android:name=".ui.account.loyalty.LoyaltyStoreActivity"
+                  android:label="@string/loyalty_store_title"
                   android:launchMode="singleTop"
                   android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
 
         <activity android:name=".ui.account.loyalty.LoyaltySuccessActivity"
+                  android:label="@string/loyalty_success_title"
                   android:launchMode="singleTop"
                   android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
 
         <activity android:name=".ui.account.loyalty.LoyaltyTosActivity"
+                  android:label="@string/loyalty_tos_title"
                   android:launchMode="singleTop"
                   android:parentActivityName=".ui.account.loyalty.LoyaltyFormActivity"/>
 

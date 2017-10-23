@@ -87,7 +87,7 @@ sealed class Field<T> {
     object FirstNameField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (!Pattern.matches("^[a-zA-Z0-9àâéèêôùûçÀÂÉÈÔÙÛÇ -]{1,16}\$", it)) {
+                if (!Pattern.matches("^[a-zA-Z0-9àâéèêôùûçÀÂÉÈÔÙÛÇ' -]{1,16}\$", it)) {
                     Either(false, R.string.signup_error_firstname)
                 } else {
                     Either(true, 0)
@@ -99,7 +99,7 @@ sealed class Field<T> {
     object LastNameField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (!Pattern.matches("^[a-zA-Z0-9àâéèêôùûçÀÂÉÈÔÙÛÇ -]{1,32}\$", it)) {
+                if (!Pattern.matches("^[a-zA-Z0-9àâéèêôùûçÀÂÉÈÔÙÛÇ' -]{1,32}\$", it)) {
                     Either(false, R.string.signup_error_lastname)
                 } else {
                     Either(true, 0)
@@ -174,6 +174,18 @@ sealed class Field<T> {
             return validateRequired(value, required) {
                 if (it.length > 38) {
                     Either(false, R.string.signup_error_locality)
+                } else {
+                    Either(true, 0)
+                }
+            }
+        }
+    }
+
+    object LoyaltyCardField : Field<String>() {
+        override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
+            return validateRequired(value, required) {
+                if (!Pattern.matches("\\d{19}", it)) {
+                    Either(false, R.string.loyalty_form_error_card_format)
                 } else {
                     Either(true, 0)
                 }

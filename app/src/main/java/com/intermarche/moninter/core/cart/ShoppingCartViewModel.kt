@@ -6,4 +6,8 @@ import com.intermarche.moninter.domain.asObservable
 class ShoppingCartViewModel(private val shoppingCart: ShoppingCart) {
 
     fun observeShoppingCart() = shoppingCart.asObservable()
+
+    fun updateShoppingCart(ean13: String, quantity: Int) {
+        shoppingCart.update(ean13, quantity)
+    }
 }

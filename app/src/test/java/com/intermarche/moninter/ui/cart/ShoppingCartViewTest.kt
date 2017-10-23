@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart
 
+import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.then
@@ -40,7 +41,7 @@ class ShoppingCartViewTest {
     @Test
     fun should_display_filled_view() {
         // When
-        cartView.setData(listOf(UiCartItem()))
+        cartView.setData(listOf(mock()))
 
         // Then
         then(filledView).should(once()).show()

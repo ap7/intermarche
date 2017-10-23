@@ -60,12 +60,12 @@ fun Context.convertDpToPixel(dp: Int): Int {
     return dp * metrics.densityDpi / DisplayMetrics.DENSITY_DEFAULT
 }
 
-fun Context.convertPixelToDp(px: Int) : Int {
+fun Context.convertPixelToDp(px: Int): Int {
     val metrics = this.resources.displayMetrics
     return px / metrics.densityDpi / DisplayMetrics.DENSITY_DEFAULT
 }
 
-fun Activity.rootView() = findViewById<View>(android.R.id.content)
+fun Activity.rootView() = findViewById<View>(android.R.id.content) as View
 
 fun Context.toast(message: String, duration: Int = Toast.LENGTH_LONG) = Toast.makeText(this, message, duration).show()
 

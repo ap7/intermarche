@@ -4,4 +4,8 @@
             android:color="@color/text_black"/>
     <solid android:color="@color/white"/>
     <corners android:radius="4dp"/>
+    <padding android:bottom="1dp"
+             android:top="1dp"
+             android:left="@dimen/value_8dp"
+             android:right="@dimen/value_8dp"/>
 </shape>

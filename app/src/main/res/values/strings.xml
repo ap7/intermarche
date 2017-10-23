@@ -266,6 +266,7 @@
 
     <!-- Shopping Cart -->
     <string name="shopping_cart_title">Panier</string>
+    <string name="shopping_cart_menu_empty">Vider le Panier</string>
     <string name="shopping_cart_empty_title">Votre panier est vide</string>
     <string name="shopping_cart_empty_message">Et si vous commenciez par faire un tour du côté de vos produits habituels\u00a0?</string>
     <string name="shopping_cart_empty_action_label">Mes produits habituels</string>

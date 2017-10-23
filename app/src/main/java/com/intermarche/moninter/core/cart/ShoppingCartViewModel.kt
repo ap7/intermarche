@@ -10,4 +10,8 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart) {
     fun updateShoppingCart(ean13: String, quantity: Int) {
         shoppingCart.update(ean13, quantity)
     }
+
+    fun emptyShoppingCart() {
+        shoppingCart.clear()
+    }
 }

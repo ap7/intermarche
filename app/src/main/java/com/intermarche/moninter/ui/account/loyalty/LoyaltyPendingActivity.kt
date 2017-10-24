@@ -23,9 +23,6 @@ class LoyaltyPendingActivity : NavigableActivity(R.layout.loyalty_pending_activi
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        setSupportActionBar(findViewById(R.id.loyalty_toolbar))
-        supportActionBar?.setDisplayShowTitleEnabled(true)
         msg.text = getString(R.string.loyalty_pending_msg, userProfile.getAccount()?.email)
-
     }
 }

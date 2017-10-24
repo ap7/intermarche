@@ -20,8 +20,6 @@ class LoyaltySetupActivity : NavigableActivity(R.layout.loyalty_setup_activity, 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setSupportActionBar(findViewById(R.id.loyalty_toolbar))
-        supportActionBar?.setDisplayShowTitleEnabled(true)
 
         associateButton.setOnClickListener {
             goTo(intentFor<LoyaltyLinkingActivity>())

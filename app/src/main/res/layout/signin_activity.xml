@@ -8,11 +8,7 @@
     android:orientation="vertical"
     tools:context=".ui.account.signin.SignInActivity">
 
-    <android.support.v7.widget.Toolbar
-        android:id="@+id/signin_toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        app:titleTextAppearance="@style/AppTheme.TextAppearance.Title.H3"/>
+    <include layout="@layout/toolbar"/>
 
     <ScrollView
         android:layout_width="match_parent"

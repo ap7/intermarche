@@ -17,6 +17,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.account.Field.FirstNameField
 import com.intermarche.moninter.ui.account.Field.LastNameField
+import com.intermarche.moninter.ui.account.Field.LoyaltyCardField
 import com.intermarche.moninter.ui.account.FormTextInputLayout
 import com.intermarche.moninter.ui.account.FormValidator
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType.LINKING
@@ -49,7 +50,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_firstname)
     private val birthDate by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_birthdate)
     private val button by bindView<LoadingButton>(R.id.loyalty_associate_card_button)
-    private val fidNumberText by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_card_number)
+    private val fidNumberInput by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_card_number)
     private val formValidator = FormValidator()
 
     private val compositeDisposable = CompositeDisposable()
@@ -64,8 +65,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
         viewModel.shouldResetLoyaltyFlow = false
         viewModel.flowType = LINKING
         super.onCreate(savedInstanceState)
-        setSupportActionBar(findViewById(R.id.loyalty_toolbar))
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
         initFormFields()
         button.setOnClickListener { attemptIdentification() }
     }
@@ -103,6 +103,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                                                             Locale.getDefault())
             birthDate.text = viewModel.form.birthDate
         }
+
         birthDate.editText?.apply {
             keyListener = null
             setOnClickListener { view ->
@@ -131,8 +132,12 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
             textChangeListener = viewModel.form::firstName::set
         }
 
-        fidNumberText.editText?.let {
-            it.setOnTouchListener(getDrawableRightOnTouchListener(it, { startBarcodeScanner() }))
+        fidNumberInput.apply {
+            validator = LoyaltyCardField::validate
+            editText?.let {
+                it.setOnTouchListener(getDrawableRightOnTouchListener(it, { startBarcodeScanner() }))
+            }
+            textChangeListener = viewModel.form::loyaltyCardNumber::set
         }
 
         formValidator.getNextEmptyField()?.requestFocus()
@@ -178,11 +183,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == BARCODE_REQUEST_CODE && resultCode == RESULT_OK) {
-            val cardNumber = data?.extras?.getString(LoyaltyBarCodeScannerActivity.EXTRA_BARCODE)
-            viewModel.form.loyaltyCardNumber = cardNumber
-            fidNumberText.apply {
-                text = cardNumber
-            }
+            fidNumberInput.text = data?.extras?.getString(LoyaltyBarCodeScannerActivity.EXTRA_BARCODE)
         }
     }
 

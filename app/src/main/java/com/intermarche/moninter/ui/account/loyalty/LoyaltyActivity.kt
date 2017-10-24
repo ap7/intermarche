@@ -21,8 +21,6 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, 3) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        setSupportActionBar(findViewById(R.id.loyalty_toolbar))
-        supportActionBar?.setDisplayShowTitleEnabled(true)
         if (!userProfile.hasLoyaltyCard()) {
             if (!userProfile.isLoyaltyPending()) {
                 goTo(LoyaltySetupActivity.createIntent(this))

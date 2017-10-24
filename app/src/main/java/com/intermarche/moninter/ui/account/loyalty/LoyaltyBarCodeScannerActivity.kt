@@ -40,9 +40,6 @@ class LoyaltyBarCodeScannerActivity : LoyaltyFlowActivity(R.layout.loyalty_assoc
         injector.signUpComponent().inject(this)
         super.onCreate(savedInstanceState)
 
-        setSupportActionBar(findViewById(R.id.loyalty_toolbar))
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-
         camera.holder.addCallback(object : SurfaceHolder.Callback {
 
             override fun surfaceDestroyed(holder: SurfaceHolder) {

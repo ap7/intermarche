@@ -14,7 +14,7 @@ class FilledCartView(private val view: RecyclerView, modifyItemQuantity: (UiCart
         val itemViewCallbacks = object : CartItemView.Callbacks {
             override fun onQuantityClick(item: UiCartItem) = modifyItemQuantity(item)
         }
-        ArrayAdapter(SimpleDelegate<UiCartItem>(
+        ArrayAdapter(SimpleDelegate(
                 R.layout.shopping_cart_list_item,
                 { view -> CartItemView(view, itemViewCallbacks) }
         )).also { view.adapter = it }

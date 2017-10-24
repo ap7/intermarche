@@ -19,8 +19,7 @@ class UiCartItem(val item: Item,
                  currency: Currency) {
 
     val description = with(item.product) {
-        android.text.SpannableStringBuilder(
-                if (brand != null) "${brand} - ${label}" else label).apply {
+        SpannableStringBuilder(brand?.let { "$it - $label" } ?: label).apply {
             setSpan(StyleSpan(Typeface.BOLD), 0, brand?.let { it.length + 2 } ?: 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
         }
     }

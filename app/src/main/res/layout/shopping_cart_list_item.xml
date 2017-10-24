@@ -112,7 +112,7 @@
         android:focusable="true"
         android:foreground="?attr/selectableItemBackground"
         android:gravity="center"
-        android:paddingEnd="4dp"
+        android:paddingEnd="@dimen/value_4dp"
         android:paddingStart="0dp"
         android:drawableEnd="@drawable/ic_up_down"
         app:layout_constraintBottom_toBottomOf="parent"

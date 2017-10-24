@@ -1,8 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TextView style="@style/AppTheme.TextAppearance.Title.H3"
-          xmlns:android="http://schemas.android.com/apk/res/android"
-          android:layout_width="match_parent"
-          android:layout_height="wrap_content"
-          android:paddingLeft="?attr/dialogPreferredPadding"
-          android:paddingRight="?attr/dialogPreferredPadding"
-          android:paddingTop="?attr/dialogPreferredPadding"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="vertical"
+              android:paddingLeft="?attr/dialogPreferredPadding"
+              android:paddingRight="?attr/dialogPreferredPadding"
+              android:paddingTop="?attr/dialogPreferredPadding">
+
+    <ViewStub android:id="@+id/icon_stub"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:inflatedId="@+id/icon"
+              android:layout="@layout/alertdialog_title_icon"/>
+
+    <ViewStub android:id="@+id/text_stub"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:inflatedId="@+id/text"
+              android:layout="@layout/alertdialog_title_text"/>
+</LinearLayout>

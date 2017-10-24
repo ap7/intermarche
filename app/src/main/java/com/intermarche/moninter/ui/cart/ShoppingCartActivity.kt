@@ -104,7 +104,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun showConfirmDialog() {
         dialog = showAlertDialog {
-            setIcon(R.drawable.ic_delete)
+            setIcon(R.drawable.img_delete)
             setTitle(R.string.shopping_cart_dialog_empty_title)
             setMessage(R.string.shopping_cart_dialog_empty_message)
             setPositiveButton(R.string.shopping_cart_dialog_empty_action_delete) { dialog, _ ->

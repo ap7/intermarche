@@ -7,6 +7,7 @@ import android.text.Editable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewStub
 import android.widget.ImageView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.RequestBuilder
@@ -22,6 +23,9 @@ fun View.hideKeyboard() {
 
 fun View.removeOnClickListener() = setOnClickListener(null)
 
+inline fun <reified T : View> View.inflateStub(resId: Int) = findViewById<ViewStub>(resId).inflate() as T
+
+// TextView
 var TextInputLayout.text: String?
     get() = editText?.text?.toString()
     set(value) {
@@ -32,7 +36,6 @@ fun Editable.set(text: CharSequence) {
     clear()
     insert(0, text)
 }
-
 
 inline fun TypedArray.use(f: TypedArray.() -> Unit) {
     try {
@@ -60,3 +63,4 @@ fun ImageView.loadUrl(url: String, configure: ((RequestBuilder<Drawable>) -> Uni
 fun ImageView.cancelUrlLoading() {
     Glide.with(this).clear(this)
 }
+

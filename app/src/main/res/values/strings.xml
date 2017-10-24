@@ -1,5 +1,9 @@
 <resources>
 
+    <!-- General -->
+    <string name="cancel">Annuler</string>
+
+
     <string name="account_item_info_subtitle">Vos identifiants et vos adresses</string>
     <string name="account_item_info_title">Mes infos</string>
     <string name="account_item_help_subtitle">Vos questions et vos remarques</string>
@@ -270,7 +274,13 @@
     <string name="shopping_cart_empty_title">Votre panier est vide</string>
     <string name="shopping_cart_empty_message">Et si vous commenciez par faire un tour du côté de vos produits habituels\u00a0?</string>
     <string name="shopping_cart_empty_action_label">Mes produits habituels</string>
+    <string name="shopping_cart_dialog_empty_title">@string/shopping_cart_menu_empty</string>
+    <string name="shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de votre Panier\u00a0?</string>
+    <string name="shopping_cart_dialog_empty_action_delete">Supprimer</string>
+    <string name="shopping_cart_dialog_empty_action_cancel">@string/cancel</string>
 
+
+    <!-- Account -->
     <string name="account_login_title">Déjà enregistré ?</string>
     <string name="account_login_description">Connectez-vous à votre compte pour accéder à l’ensemble des fonctionnalités de votre application.</string>
     <string name="account_login_connect">Je me connecte</string>

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.cart
 
 import android.app.Activity
 import android.os.Bundle
+import android.support.v7.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
 import com.intermarche.moninter.BaseActivity
@@ -17,12 +18,12 @@ import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.search.QuantityContent
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import io.reactivex.disposables.CompositeDisposable
-import java.util.Currency
 import java.util.Locale
 import javax.inject.Inject
 
@@ -44,6 +45,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                              onStateChange = { invalidateOptionsMenu() })
         }
     }
+    private var dialog: AlertDialog? = null
 
     private val disposables = CompositeDisposable()
 
@@ -68,6 +70,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     override fun onPause() {
+        dialog?.dismiss()
         disposables.clear()
         super.onPause()
     }
@@ -89,12 +92,28 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     override fun onOptionsItemSelected(item: MenuItem) = when (item.itemId) {
         R.id.empty_cart -> {
-            viewModel.emptyShoppingCart()
+            showConfirmDialog()
             true
         }
         else -> super.onOptionsItemSelected(item)
     }
 
+    /* ******************* */
+    /*        Dialog       */
+    /* ******************* */
+
+    private fun showConfirmDialog() {
+        dialog = showAlertDialog {
+            setIcon(R.drawable.img_delete)
+            setTitle(R.string.shopping_cart_dialog_empty_title)
+            setMessage(R.string.shopping_cart_dialog_empty_message)
+            setPositiveButton(R.string.shopping_cart_dialog_empty_action_delete) { dialog, _ ->
+                viewModel.emptyShoppingCart()
+                dialog.dismiss()
+            }
+            setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+        }
+    }
 
     /* ******************* */
     /*   Quantity Picker   */

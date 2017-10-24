@@ -3,22 +3,32 @@ package com.intermarche.moninter.ui
 import android.content.Context
 import android.content.DialogInterface
 import android.support.v7.app.AlertDialog
+import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.inflate
+import com.intermarche.moninter.utils.inflateStub
 
 
 class AlertDialogHelper(private val context: Context) {
 
     private val builder = AlertDialog.Builder(context)
+    private var icon: Int? = null
+    private var title: CharSequence? = null
+
+    fun setIcon(icon: Int): AlertDialogHelper {
+        this.icon = icon
+        return this
+    }
 
     fun setTitle(resId: Int): AlertDialogHelper {
-        builder.setCustomTitle(inflateTitle().apply { setText(resId) })
+        title = context.getString(resId)
         return this
     }
 
     fun setTitle(title: CharSequence): AlertDialogHelper {
-        builder.setCustomTitle(inflateTitle().apply { text = title })
+        this.title = title
         return this
     }
 
@@ -54,10 +64,21 @@ class AlertDialogHelper(private val context: Context) {
     }
 
 
-    fun create() = builder.create()
-    fun show() = builder.show()
+    fun create(): AlertDialog = builder.apply {
+        if (icon != null || title != null) {
+            configureTitle()
+        }
+    }.create()
 
-    private fun inflateTitle() = context.inflate(R.layout.alertdialog_title) as TextView
+    fun show() = create().apply { show() }
+
+    private fun configureTitle() = inflateTitle().apply {
+        title?.let { inflateStub<TextView>(R.id.text_stub).text = it }
+        icon?.let { inflateStub<ImageView>(R.id.icon_stub).setImageResource(it) }
+        builder.setCustomTitle(this)
+    }
+
+    private fun inflateTitle() = context.inflate(R.layout.alertdialog_title) as ViewGroup
     private fun inflateBody() = context.inflate(R.layout.alertdialog_message) as TextView
 }
 

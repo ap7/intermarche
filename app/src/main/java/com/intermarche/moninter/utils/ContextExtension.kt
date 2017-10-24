@@ -2,6 +2,7 @@ package com.intermarche.moninter.utils
 
 import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
@@ -23,6 +24,20 @@ inline fun <reified T : Activity> Context.startActivity() = startActivity(intent
 
 inline fun <reified T : View?> Activity.bindView(viewId: Int): Lazy<T> = lazy(LazyThreadSafetyMode.NONE) { findViewById<View>(viewId) as T }
 inline fun <reified T : View?> Fragment.bindView(viewId: Int): Lazy<T> = lazy(LazyThreadSafetyMode.NONE) { view?.findViewById<View>(viewId) as T }
+
+val Context.activityContext: Activity?
+    get() = findActivityContext()
+
+private fun Context.findActivityContext(): Activity? {
+    var context = this
+    while (true) {
+        when (context) {
+            is Activity -> return context
+            is ContextWrapper -> context = context.baseContext
+            else -> return null
+        }
+    }
+}
 
 fun Context.inflate(resource: Int, parent: ViewGroup? = null, attachToRoot: Boolean = false) = LayoutInflater.from(this).inflate(resource, parent, attachToRoot)
 

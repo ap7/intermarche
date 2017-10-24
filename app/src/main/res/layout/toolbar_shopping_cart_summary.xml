@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary android:id="@id/toolbar_shopping_cart_summary"
+                                                                     xmlns:android="http://schemas.android.com/apk/res/android"
+                                                                     xmlns:tools="http://schemas.android.com/tools"
+                                                                     android:layout_width="wrap_content"
+                                                                     android:layout_height="40dp"
+                                                                     android:layout_gravity="center"
+                                                                     android:padding="8dp"
+                                                                     android:textSize="16sp"
+                                                                     tools:text="167,99 €"/>

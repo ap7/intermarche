@@ -2,13 +2,17 @@ package com.intermarche.moninter.ui.cart
 
 import android.app.Activity
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.cart.ShoppingCartViewModel
+import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.Product
 import com.intermarche.moninter.domain.ShoppingCart.Item
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ui.cart.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.search.QuantityContent
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -25,7 +29,6 @@ import javax.inject.Inject
 class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDialogInteractionListener {
 
     companion object {
-        val currency = Currency.getInstance("EUR") as Currency
         fun createIntent(source: Activity) = source.intentFor<ShoppingCartActivity>()
     }
 
@@ -37,13 +40,18 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
             ShoppingCartView(FilledCartView(it.findViewById(R.id.filled_view),
                                             { showQuantityPicker(it.item) }),
                              EmptyCartView(it,
-                                           { goTo(FavouriteActivity.createIntent(this)) }))
+                                           { goTo(FavouriteActivity.createIntent(this)) }),
+                             onStateChange = { invalidateOptionsMenu() })
         }
     }
 
     private val disposables = CompositeDisposable()
 
-    /* Life cycle */
+
+    /* ***************** */
+    /*     Life cycle    */
+    /* ***************** */
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -64,7 +72,34 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         super.onPause()
     }
 
-    /* Quantity Picker */
+
+    /* ******************* */
+    /*        Menu         */
+    /* ******************* */
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.shopping_cart_screen, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        menu.findItem(R.id.empty_cart)?.isEnabled = view.state == FILLED
+        return super.onPrepareOptionsMenu(menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem) = when (item.itemId) {
+        R.id.empty_cart -> {
+            viewModel.emptyShoppingCart()
+            true
+        }
+        else -> super.onOptionsItemSelected(item)
+    }
+
+
+    /* ******************* */
+    /*   Quantity Picker   */
+    /* ******************* */
+
     private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantity)
 
     override fun onQuantityItemPicked(quantityItem: QuantityContent.Item, product: Product) {

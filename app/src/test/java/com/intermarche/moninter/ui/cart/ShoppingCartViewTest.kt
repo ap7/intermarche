@@ -23,7 +23,7 @@ class ShoppingCartViewTest {
 
     @Before
     fun before() {
-        cartView = ShoppingCartView(filledView, emptyView)
+        cartView = ShoppingCartView(filledView, emptyView, {})
     }
 
     @Test

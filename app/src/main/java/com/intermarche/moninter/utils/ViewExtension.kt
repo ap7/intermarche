@@ -1,18 +1,26 @@
 package com.intermarche.moninter.utils
 
 import android.content.res.TypedArray
+import android.graphics.drawable.Drawable
 import android.support.design.widget.TextInputLayout
 import android.text.Editable
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import com.bumptech.glide.Glide
+import com.bumptech.glide.RequestBuilder
 import kotlin.LazyThreadSafetyMode.NONE
 
 inline fun <reified T> View.findById(resId: Int): T = findViewById<View>(resId) as T
 inline fun <reified T : View?> View.bindView(viewId: Int): Lazy<T> = lazy(NONE) { findViewById<View>(viewId) as T }
 
+// View
 fun View.hideKeyboard() {
     context.inputMethodManager.hideSoftInputFromWindow(windowToken, 0)
 }
+
+fun View.removeOnClickListener() = setOnClickListener(null)
 
 var TextInputLayout.text: String?
     get() = editText?.text?.toString()
@@ -34,6 +42,21 @@ inline fun TypedArray.use(f: TypedArray.() -> Unit) {
     }
 }
 
+// ViewGroup
 inline fun ViewGroup.forEachChild(f: (View) -> Unit) {
     (0 until childCount).forEach { f(getChildAt(it)) }
+}
+
+fun ViewGroup.inflate(layoutId: Int): View = LayoutInflater.from(context).inflate(layoutId, this, false)
+
+fun ViewGroup.addView(layoutId: Int) = inflate(layoutId).also { this.addView(it) }
+
+
+// ImageView
+fun ImageView.loadUrl(url: String, configure: ((RequestBuilder<Drawable>) -> Unit)? = null) {
+    Glide.with(this).load(url).also { configure?.invoke(it) }.into(this)
+}
+
+fun ImageView.cancelUrlLoading() {
+    Glide.with(this).clear(this)
 }

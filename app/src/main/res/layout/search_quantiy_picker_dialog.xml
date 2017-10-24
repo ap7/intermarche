@@ -6,7 +6,7 @@
               android:layout_width="match_parent"
               android:layout_height="match_parent"
               android:orientation="vertical"
-              tools:context="com.intermarche.moninter.ui.search.SearchQuantityPickerDialog">
+              tools:context="com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog">
 
     <include layout="@layout/search_quantity_picker_header"/>
 

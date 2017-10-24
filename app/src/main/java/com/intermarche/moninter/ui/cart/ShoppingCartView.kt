@@ -1,26 +1,20 @@
 package com.intermarche.moninter.ui.cart
 
-import android.app.Activity
-import com.intermarche.moninter.utils.intentFor
-
 class ShoppingCartView(private val filledView: FilledCartView,
                        private val emptyView: EmptyCartView) {
 
     fun setData(items: Collection<UiCartItem>) {
-        updateViews(items.isEmpty())
+        updateViews(items)
     }
 
-    private fun updateViews(cartIsEmpty: Boolean) {
-        if (cartIsEmpty) {
+    private fun updateViews(items: Collection<UiCartItem>) {
+        if (items.isEmpty()) {
             emptyView.show()
             filledView.hide()
         } else {
             emptyView.hide()
             filledView.show()
         }
-    }
-
-    companion object {
-        fun createIntent(source: Activity) = source.intentFor<ShoppingCartActivity>()
+        filledView.setData(items)
     }
 }

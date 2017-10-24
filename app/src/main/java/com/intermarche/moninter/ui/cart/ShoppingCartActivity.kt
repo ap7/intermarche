@@ -5,33 +5,45 @@ import android.os.Bundle
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.cart.ShoppingCartViewModel
+import com.intermarche.moninter.domain.Product
+import com.intermarche.moninter.domain.ShoppingCart.Item
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
+import com.intermarche.moninter.ui.search.QuantityContent
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import io.reactivex.disposables.CompositeDisposable
+import java.util.Currency
+import java.util.Locale
 import javax.inject.Inject
 
-class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity) {
+class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDialogInteractionListener {
 
     companion object {
+        val currency = Currency.getInstance("EUR") as Currency
         fun createIntent(source: Activity) = source.intentFor<ShoppingCartActivity>()
     }
 
     @Inject lateinit var viewModel: ShoppingCartViewModel
+    @Inject lateinit var locale: Locale
 
     private val view by lazy {
         rootView().let {
-            ShoppingCartView(FilledCartView(it.findViewById(R.id.filled_view)),
-                             EmptyCartView(it, { goTo(FavouriteActivity.createIntent(this)) }))
+            ShoppingCartView(FilledCartView(it.findViewById(R.id.filled_view),
+                                            { showQuantityPicker(it.item) }),
+                             EmptyCartView(it,
+                                           { goTo(FavouriteActivity.createIntent(this)) }))
         }
     }
 
     private val disposables = CompositeDisposable()
 
+    /* Life cycle */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -42,11 +54,20 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity) {
         super.onResume()
         disposables += viewModel.observeShoppingCart()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (_, _, items) -> view.setData(items.map { UiCartItem() }) }
+                .subscribe { (_, _, items) ->
+                    view.setData(items.map { UiCartItem(it, locale, currency) })
+                }
     }
 
     override fun onPause() {
         disposables.clear()
         super.onPause()
+    }
+
+    /* Quantity Picker */
+    private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantity)
+
+    override fun onQuantityItemPicked(quantityItem: QuantityContent.Item, product: Product) {
+        viewModel.updateShoppingCart(product.ean13, quantityItem.units)
     }
 }

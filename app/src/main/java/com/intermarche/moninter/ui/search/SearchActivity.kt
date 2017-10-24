@@ -10,16 +10,17 @@ import android.support.v7.widget.Toolbar
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.network.BusinessException
 import com.intermarche.moninter.network.NetworkUnavailableException
 import com.intermarche.moninter.network.ServiceUnavailableException
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.search.ProductCellLayout.Model
 import com.intermarche.moninter.ui.search.SearchAdapter.OnItemClickListener
 import com.intermarche.moninter.ui.search.SearchListHeaderLayout.OnSortOrderClickListener
-import com.intermarche.moninter.ui.search.SearchQuantityPickerDialog.OnDialogInteractionListener
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
@@ -53,9 +54,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
     private val searchListResultHeader by bindView<SearchListHeaderLayout>(R.id.search_result_list_header)
     private val adapter by lazy(NONE) { SearchAdapter(this).apply { setOnItemClickListener(this@SearchActivity) } }
 
-    override fun onQuantityItemPicked(quantityItem: QuantityContent.Item, position: Int) {
-        val model = recyclerView.findViewHolderForAdapterPosition(position).itemView.tag as Model
-        viewModel.updateShoppingCart(model.product.ean13, quantityItem.units)
+    override fun onQuantityItemPicked(quantityItem: QuantityContent.Item, product: Product) {
+        viewModel.updateShoppingCart(product.ean13, quantityItem.units)
     }
 
     override fun onShoppingCartClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model) {
@@ -63,7 +63,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
     }
 
     override fun onShoppingCartQuantityClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model) {
-        SearchQuantityPickerDialog.show(this, position, model.product, viewModel.getShoppingCartItem(model.product.ean13)?.units)
+        QuantityPickerDialog.show(this, model.product, viewModel.getShoppingCartItem(model.product.ean13)?.units)
     }
 
     override fun onQuickViewOpen(position: Int) {

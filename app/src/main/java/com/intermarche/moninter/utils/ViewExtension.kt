@@ -1,5 +1,7 @@
 package com.intermarche.moninter.utils
 
+import android.R.anim
+import android.content.Context
 import android.content.res.TypedArray
 import android.graphics.drawable.Drawable
 import android.support.design.widget.TextInputLayout
@@ -8,6 +10,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewStub
+import android.view.animation.Animation
+import android.view.animation.Animation.AnimationListener
+import android.view.animation.AnimationUtils
 import android.widget.ImageView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.RequestBuilder
@@ -64,3 +69,17 @@ fun ImageView.cancelUrlLoading() {
     Glide.with(this).clear(this)
 }
 
+fun View.fadeIn(context: Context) {
+    startAnimation(AnimationUtils.loadAnimation(context, anim.fade_in).apply {
+        fillAfter = true
+        setAnimationListener(object : AnimationListener {
+
+            override fun onAnimationStart(p0: Animation?) {
+                visibility = View.VISIBLE
+            }
+
+            override fun onAnimationRepeat(p0: Animation?) {}
+            override fun onAnimationEnd(p0: Animation?) {}
+        })
+    })
+}

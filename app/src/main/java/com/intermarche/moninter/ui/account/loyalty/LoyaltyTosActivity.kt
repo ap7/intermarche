@@ -20,6 +20,7 @@ import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.fadeIn
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -58,16 +59,14 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity) {
 
         webView.loadUrl(BuildConfig.TOS_BASE_URL)
 
-        val fadeInAnimation = getFadeInAnimation()
-
         scrollView.setOnScrollChangeListener { v: NestedScrollView, _: Int, scrollY: Int, _: Int, _: Int ->
 
             val view = v.getChildAt(v.childCount - 1) as View
             val diff = view.bottom - (v.height + scrollY)
 
             if (diff == 0 && button.visibility != View.VISIBLE) {
-                button.startAnimation(fadeInAnimation)
-                msg.startAnimation(fadeInAnimation)
+                button.fadeIn(this)
+                msg.fadeIn(this)
             }
         }
 
@@ -95,22 +94,6 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity) {
                                 }
                             }
                     )
-        }
-    }
-
-    private fun getFadeInAnimation(): Animation? {
-        return AnimationUtils.loadAnimation(this, anim.fade_in).apply {
-            fillAfter = true
-            setAnimationListener(object : AnimationListener {
-
-                override fun onAnimationStart(p0: Animation?) {
-                    button.visibility = View.VISIBLE
-                    msg.visibility = View.VISIBLE
-                }
-
-                override fun onAnimationRepeat(p0: Animation?) {}
-                override fun onAnimationEnd(p0: Animation?) {}
-            })
         }
     }
 

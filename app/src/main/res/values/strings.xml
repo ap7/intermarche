@@ -289,4 +289,19 @@
     <string name="account_register_title">Nouveau client ?</string>
     <string name="account_register_description">Enregistrez-vous pour bénéficier de tous les avantages Intermarché. C\'est rapide et gratuit.</string>
     <string name="account_register_connect">Créer mon compte</string>
+
+    <string name="account_profile_title">Mon profil</string>
+    <string name="account_profile_lastname">Nom</string>
+    <string name="account_profile_firstname">Prénom</string>
+    <string name="account_profile_gender">Civilité</string>
+    <string name="account_profile_birthdate">Date de naissance</string>
+    <string name="account_profile_cta">Enregister les modifications</string>
+    <string name="account_profile_loyalty_warning_dialog_title">Association de carte</string>
+    <string name="account_profile_loyalty_warning_dialog_msg">Votre carte de fidélité est rattachée à vos nom, prénom et date de naissance.
+        Si vous les modifiez, elle ne sera plus associée à votre compte et vous ne pourrez plus profiter de ses avantages en ligne.</string>
+    <string name="account_profile_loyalty_warning_dialog_confirm">Confirmer</string>
+    <string name="account_profile_loyalty_warning_dialog_cancel">@string/cancel</string>
+    <string name="account_profile_error_dialog_unkown_title">Une erreur est survenue</string>
+    <string name="account_profile_error_dialog_unkown_msg">La mise à jour de votre profil a échoué</string>
+    <string name="account_profile_update_success">Votre modification a bien été prise en compte</string>
 </resources>

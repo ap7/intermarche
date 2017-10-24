@@ -70,16 +70,18 @@ fun ImageView.cancelUrlLoading() {
 }
 
 fun View.fadeIn(context: Context) {
-    startAnimation(AnimationUtils.loadAnimation(context, anim.fade_in).apply {
-        fillAfter = true
-        setAnimationListener(object : AnimationListener {
+    if (visibility != View.VISIBLE) {
+        startAnimation(AnimationUtils.loadAnimation(context, anim.fade_in).apply {
+            fillAfter = true
+            setAnimationListener(object : AnimationListener {
 
-            override fun onAnimationStart(p0: Animation?) {
-                visibility = View.VISIBLE
-            }
+                override fun onAnimationStart(p0: Animation?) {
+                    visibility = View.VISIBLE
+                }
 
-            override fun onAnimationRepeat(p0: Animation?) {}
-            override fun onAnimationEnd(p0: Animation?) {}
+                override fun onAnimationRepeat(p0: Animation?) {}
+                override fun onAnimationEnd(p0: Animation?) {}
+            })
         })
-    })
+    }
 }

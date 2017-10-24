@@ -44,7 +44,8 @@
     <android.support.constraint.ConstraintLayout
         android:id="@+id/account_item_info"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/value_72dp">
+        android:layout_height="@dimen/value_72dp"
+        android:background="?android:attr/selectableItemBackground">
 
         <ImageView
             android:id="@+id/account_item_info_icon"
@@ -84,7 +85,8 @@
     <android.support.constraint.ConstraintLayout
         android:id="@+id/account_item_orders"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/value_72dp">
+        android:layout_height="@dimen/value_72dp"
+        android:background="?android:attr/selectableItemBackground">
 
         <ImageView
             android:id="@+id/account_item_orders_icon"
@@ -124,7 +126,8 @@
     <android.support.constraint.ConstraintLayout
         android:id="@+id/account_item_param"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/value_72dp">
+        android:layout_height="@dimen/value_72dp"
+        android:background="?android:attr/selectableItemBackground">
 
         <ImageView
             android:id="@+id/account_item_param_icon"
@@ -164,7 +167,8 @@
     <android.support.constraint.ConstraintLayout
         android:id="@+id/account_item_help"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/value_72dp">
+        android:layout_height="@dimen/value_72dp"
+        android:background="?android:attr/selectableItemBackground">
 
         <ImageView
             android:id="@+id/account_item_help_icon"
@@ -200,6 +204,4 @@
             app:layout_constraintTop_toBottomOf="@id/account_item_help_title"/>
 
     </android.support.constraint.ConstraintLayout>
-
-
 </LinearLayout>

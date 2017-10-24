@@ -1,0 +1,183 @@
+package com.intermarche.moninter.ui.account
+
+import android.R.layout
+import android.app.Activity
+import android.app.DatePickerDialog
+import android.app.DatePickerDialog.OnDateSetListener
+import android.os.Bundle
+import android.support.v7.app.AlertDialog
+import android.widget.ArrayAdapter
+import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.Field.FirstNameField
+import com.intermarche.moninter.ui.account.Field.LastNameField
+import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
+import com.intermarche.moninter.ui.widget.LoadingButton
+import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.fadeIn
+import com.intermarche.moninter.utils.hideKeyboard
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.set
+import com.intermarche.moninter.utils.text
+import com.intermarche.moninter.utils.toast
+import io.reactivex.disposables.CompositeDisposable
+import org.threeten.bp.LocalDate
+import timber.log.Timber
+import java.util.Locale
+import javax.inject.Inject
+
+
+class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activity, 4) {
+
+    companion object {
+        fun createIntent(source: Activity) = source.intentFor<AccountProfileActivity>()
+    }
+
+    private val genderSpinner by bindView<AutoCompleteSpinner>(R.id.account_profil_gender_autocomplete)
+    private val firstNameView by bindView<FormTextInputLayout>(R.id.account_profil_textinput_firstname)
+    private val lastNameView by bindView<FormTextInputLayout>(R.id.account_profil_textinput_lastname)
+    private val birthDateView by bindView<FormTextInputLayout>(R.id.account_profil_textinput_birthdate)
+    private val submitButton by bindView<LoadingButton>(R.id.account_profil_save)
+
+    @Inject lateinit var viewModel: AccountProfileViewModel
+    private val formValidator = FormValidator()
+    private val compositeDisposable = CompositeDisposable()
+    private var alertDialog: AlertDialog? = null
+
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        injector.signUpComponent().inject(this)
+
+        supportActionBar?.let {
+            it.setDisplayHomeAsUpEnabled(true)
+        }
+
+        formValidator.setFormRootView(findViewById(R.id.account_profil_container))
+
+        initViews()
+    }
+
+    override fun onBackPressed() {
+        finish()
+    }
+
+    override fun onStop() {
+        compositeDisposable.dispose()
+        super.onStop()
+    }
+
+    private fun initViews() {
+        val genderAdapter = ArrayAdapter(this, layout.simple_spinner_item, viewModel.genders)
+        genderSpinner.setAdapter(genderAdapter)
+        genderSpinner.setOnItemClickListener { _, _, position, _ ->
+            viewModel.form.gender = genderAdapter.getItem(position)
+        }
+        genderSpinner.setOnFocusChangeListener { _, hasFocus -> if (hasFocus) submitButton.fadeIn(this) }
+        viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
+
+        firstNameView.apply {
+            validator = FirstNameField::validate
+            text = viewModel.form.firstName
+            textChangeListener = viewModel.form::firstName::set
+            editText?.setOnFocusChangeListener { _, hasFocus ->
+                if (hasFocus) {
+                    submitButton.fadeIn(context)
+                }
+            }
+        }
+
+        lastNameView.apply {
+            validator = LastNameField::validate
+            text = viewModel.form.lastName
+            textChangeListener = viewModel.form::lastName::set
+            editText?.setOnFocusChangeListener { _, hasFocus ->
+                if (hasFocus) {
+                    submitButton.fadeIn(context)
+                }
+            }
+        }
+
+        val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
+            formatBirthDate(year, monthOfYear, dayOfMonth)
+            birthDateView.text = viewModel.form.birthDate
+        }
+        birthDateView.text = viewModel.form.birthDate
+        birthDateView.editText?.apply {
+            keyListener = null
+            setOnClickListener { view ->
+                post { hideKeyboard(view) }
+                post { showBirthDatePicker(listener) }
+            }
+            setOnFocusChangeListener { view, hasFocus ->
+                if (hasFocus) {
+                    view.performClick()
+                    submitButton.fadeIn(context)
+                }
+            }
+        }
+
+        submitButton.setOnClickListener({ submitForm() })
+    }
+
+    private fun formatBirthDate(year: Int, monthOfYear: Int, dayOfMonth: Int) {
+        viewModel.form.birthDate = viewModel.form.birthDate ?: DateFormatter.format(LocalDate.of(year, monthOfYear + 1, dayOfMonth),
+                                                                                    Locale.getDefault())
+    }
+
+    private fun showBirthDatePicker(listener: OnDateSetListener) {
+        val birthDate = viewModel.form.birthDate.let { DateFormatter.parse(viewModel.form.birthDate!!, Locale.getDefault()) }
+
+        DatePickerDialog(this,
+                         listener,
+                         birthDate.year,
+                         birthDate.monthValue.minus(1),
+                         birthDate.dayOfMonth).apply {
+            show()
+        }
+    }
+
+    private fun submitForm() {
+        if (formValidator.validateForm()) {
+            if (viewModel.userProfile.hasLoyaltyCard() || viewModel.userProfile.isLoyaltyPending()) {
+                alertDialog = showAlertDialog {
+                    setTitle(R.string.account_profile_loyalty_warning_dialog_title)
+                    setIcon(R.drawable.img_warning)
+                    setMessage(R.string.account_profile_loyalty_warning_dialog_msg)
+                    setPositiveButton(R.string.account_profile_loyalty_warning_dialog_cancel) { dialog, _ -> dialog.dismiss() }
+                    setNegativeButton(R.string.account_profile_loyalty_warning_dialog_confirm) { _, _ -> updateUserAccount() }
+                }
+            } else {
+                updateUserAccount()
+            }
+        }
+    }
+
+    private fun updateUserAccount() {
+        compositeDisposable += viewModel.updateAccount()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe { submitButton.startAnimation() }
+                .doFinally { submitButton.revertAnimation() }
+                .subscribe(
+                        {
+                            toast(getString(R.string.account_profile_update_success))
+                            finish()
+                        },
+                        { t ->
+                            Timber.e(t)
+                            alertDialog = showAlertDialog {
+                                setTitle(string.account_profile_error_dialog_unkown_title)
+                                setMessage(string.account_profile_error_dialog_unkown_msg)
+                                setPositiveButton(android.R.string.ok) { dialog, _ -> dialog.dismiss() }
+                            }
+                        }
+                )
+    }
+}

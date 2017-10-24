@@ -21,6 +21,7 @@ import com.intermarche.moninter.ui.search.SearchAdapter.OnItemClickListener
 import com.intermarche.moninter.ui.search.SearchListHeaderLayout.OnSortOrderClickListener
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
+import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
@@ -48,7 +49,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
     private lateinit var sortOrderDrawerManager: SortOrderDrawerManager
     private val searchView by bindView<SearchView>(R.id.search_toolbar_searchview)
     private val searchProgressBar by bindView<MaterialProgressBar>(R.id.product_search_progressbar2)
-    private val shoppingCartView by bindView<TextView>(R.id.search_toolbar_shopping_cart)
+    private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val emptyView by bindView<TextView>(R.id.search_emptyview)
     private val recyclerView by bindView<EmptyRecyclerView>(R.id.search_recyclerview)
     private val searchListResultHeader by bindView<SearchListHeaderLayout>(R.id.search_result_list_header)
@@ -165,7 +166,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
         }
 
         disposables += viewModel.observeShoppingCart().observeOn(ItmSchedulers.mainThread()).subscribe { (price, count) ->
-            shoppingCartView.text = getString(R.string.shopping_cart_price_format, price, count)
+            shoppingCartView.update(price, count)
         }
     }
 

@@ -7,6 +7,7 @@ import android.view.MenuItem
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.cart.ShoppingCartViewModel
+import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.Product
 import com.intermarche.moninter.domain.ShoppingCart.Item
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -28,7 +29,6 @@ import javax.inject.Inject
 class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDialogInteractionListener {
 
     companion object {
-        private val currency = Currency.getInstance("EUR") as Currency
         fun createIntent(source: Activity) = source.intentFor<ShoppingCartActivity>()
     }
 
@@ -47,12 +47,35 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private val disposables = CompositeDisposable()
 
-    /* Life cycle */
+
+    /* ***************** */
+    /*     Life cycle    */
+    /* ***************** */
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         toolbar?.setNavigationOnClickListener { finish() }
     }
+
+    override fun onResume() {
+        super.onResume()
+        disposables += viewModel.observeShoppingCart()
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { (_, _, items) ->
+                    view.setData(items.map { UiCartItem(it, locale, currency) })
+                }
+    }
+
+    override fun onPause() {
+        disposables.clear()
+        super.onPause()
+    }
+
+
+    /* ******************* */
+    /*        Menu         */
+    /* ******************* */
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.shopping_cart_screen, menu)
@@ -72,21 +95,11 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         else -> super.onOptionsItemSelected(item)
     }
 
-    override fun onResume() {
-        super.onResume()
-        disposables += viewModel.observeShoppingCart()
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (_, _, items) ->
-                    view.setData(items.map { UiCartItem(it, locale, currency) })
-                }
-    }
 
-    override fun onPause() {
-        disposables.clear()
-        super.onPause()
-    }
+    /* ******************* */
+    /*   Quantity Picker   */
+    /* ******************* */
 
-    /* Quantity Picker */
     private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantity)
 
     override fun onQuantityItemPicked(quantityItem: QuantityContent.Item, product: Product) {

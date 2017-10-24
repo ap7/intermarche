@@ -5,6 +5,7 @@ import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
+import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.LocalPreferences
 import com.intermarche.moninter.data.ProductRepository
 import com.intermarche.moninter.data.ProductRepository.Query
@@ -34,7 +35,6 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
                       private val localPreferences: LocalPreferences,
                       private val locale: Locale) {
 
-    private val currency = Currency.getInstance("EUR")
     private val queryRelay = PublishRelay.create<String>()
     private val paginationRelay = PublishRelay.create<Int>()
     private val sortOrderRelay = PublishRelay.create<SortOrder>()

@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.account
 
 import android.app.Activity
 import android.os.Bundle
-import android.support.constraint.ConstraintLayout
+import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.UserProfile
@@ -22,7 +22,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, 4) {
     @Inject lateinit var userProfile: UserProfile
 
     private val nameView by bindView<TextView>(R.id.account_user_name)
-    private val profileView by bindView<ConstraintLayout>(R.id.account_item_info)
+    private val profileView by bindView<View>(R.id.account_item_info)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

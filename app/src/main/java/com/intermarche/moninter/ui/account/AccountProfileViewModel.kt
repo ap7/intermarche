@@ -24,19 +24,20 @@ class AccountProfileViewModel(private val accountService: AccountService,
     }
 
     fun updateAccount(): Completable {
-        val account = AccountRequestBuilder.createAccount {
+        AccountRequestBuilder.createAccount {
             gender = form.gender
             firstName = form.firstName
             lastName = form.lastName
             birthDate = form.birthDate
+        }.let {
+            return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, it)
         }
-        return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, account)
     }
 
-    class AccountProfileFormModel {
-        var gender: Gender? = null
-        var firstName: String? = null
-        var lastName: String? = null
-        var birthDate: String? = null
-    }
+    data class AccountProfileFormModel (
+        var gender: Gender? = null,
+        var firstName: String? = null,
+        var lastName: String? = null,
+        var birthDate: String? = null)
+
 }

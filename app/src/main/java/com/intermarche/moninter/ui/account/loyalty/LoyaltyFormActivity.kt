@@ -31,7 +31,6 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.toEpochMilli
-import org.threeten.bp.LocalDate
 import java.util.Locale
 import javax.inject.Inject
 
@@ -79,8 +78,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_form_activity) 
             setTitle(R.string.loyalty_form_title)
             button.setText(R.string.loyalty_form_create_cta)
             val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
-                viewModel.form.birthDate = DateFormatter.format(LocalDate.of(year, monthOfYear + 1, dayOfMonth),
-                                                                Locale.getDefault())
+                viewModel.form.birthDate = DateFormatter.format(year, monthOfYear, dayOfMonth, Locale.getDefault())
                 birthDate.text = viewModel.form.birthDate
             }
             birthDate.editText?.apply {

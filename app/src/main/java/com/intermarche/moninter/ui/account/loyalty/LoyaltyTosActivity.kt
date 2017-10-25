@@ -1,14 +1,10 @@
 package com.intermarche.moninter.ui.account.loyalty
 
-import android.R.anim
 import android.content.Context
 import android.os.Bundle
 import android.support.v4.widget.NestedScrollView
 import android.support.v7.app.AlertDialog
 import android.view.View
-import android.view.animation.Animation
-import android.view.animation.Animation.AnimationListener
-import android.view.animation.AnimationUtils
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -65,8 +61,8 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity) {
             val diff = view.bottom - (v.height + scrollY)
 
             if (diff == 0 && button.visibility != View.VISIBLE) {
-                button.fadeIn(this)
-                msg.fadeIn(this)
+                button.fadeIn()
+                msg.fadeIn()
             }
         }
 

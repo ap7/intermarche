@@ -69,7 +69,7 @@ fun ImageView.cancelUrlLoading() {
     Glide.with(this).clear(this)
 }
 
-fun View.fadeIn(context: Context) {
+fun View.fadeIn() {
     if (visibility != View.VISIBLE) {
         startAnimation(AnimationUtils.loadAnimation(context, anim.fade_in).apply {
             fillAfter = true

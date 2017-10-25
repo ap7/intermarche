@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.account
 
-import android.R.layout
 import android.app.Activity
 import android.app.DatePickerDialog
 import android.app.DatePickerDialog.OnDateSetListener
@@ -9,6 +8,7 @@ import android.support.v7.app.AlertDialog
 import android.widget.ArrayAdapter
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.data.account.Account.Gender
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
@@ -27,7 +27,6 @@ import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.toast
 import io.reactivex.disposables.CompositeDisposable
-import org.threeten.bp.LocalDate
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
@@ -46,6 +45,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
     private val submitButton by bindView<LoadingButton>(R.id.account_profil_save)
 
     @Inject lateinit var viewModel: AccountProfileViewModel
+    @Inject lateinit var locale: Locale
     private val formValidator = FormValidator()
     private val compositeDisposable = CompositeDisposable()
     private var alertDialog: AlertDialog? = null
@@ -74,12 +74,13 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
     }
 
     private fun initViews() {
-        val genderAdapter = ArrayAdapter(this, layout.simple_spinner_item, viewModel.genders)
-        genderSpinner.setAdapter(genderAdapter)
-        genderSpinner.setOnItemClickListener { _, _, position, _ ->
-            viewModel.form.gender = genderAdapter.getItem(position)
+        genderSpinner.apply {
+            setAdapter(ArrayAdapter(context, android.R.layout.simple_spinner_item, viewModel.genders))
+            setOnItemClickListener { _, _, position, _ ->
+                viewModel.form.gender = adapter.getItem(position) as Gender
+            }
+            setOnFocusChangeListener { _, hasFocus -> if (hasFocus) submitButton.fadeIn() }
         }
-        genderSpinner.setOnFocusChangeListener { _, hasFocus -> if (hasFocus) submitButton.fadeIn(this) }
         viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
 
         firstNameView.apply {
@@ -88,7 +89,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
             textChangeListener = viewModel.form::firstName::set
             editText?.setOnFocusChangeListener { _, hasFocus ->
                 if (hasFocus) {
-                    submitButton.fadeIn(context)
+                    submitButton.fadeIn()
                 }
             }
         }
@@ -99,7 +100,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
             textChangeListener = viewModel.form::lastName::set
             editText?.setOnFocusChangeListener { _, hasFocus ->
                 if (hasFocus) {
-                    submitButton.fadeIn(context)
+                    submitButton.fadeIn()
                 }
             }
         }
@@ -118,29 +119,27 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
             setOnFocusChangeListener { view, hasFocus ->
                 if (hasFocus) {
                     view.performClick()
-                    submitButton.fadeIn(context)
+                    submitButton.fadeIn()
                 }
             }
         }
 
-        submitButton.setOnClickListener({ submitForm() })
+        submitButton.setOnClickListener { submitForm() }
     }
 
     private fun formatBirthDate(year: Int, monthOfYear: Int, dayOfMonth: Int) {
-        viewModel.form.birthDate = viewModel.form.birthDate ?: DateFormatter.format(LocalDate.of(year, monthOfYear + 1, dayOfMonth),
-                                                                                    Locale.getDefault())
+        viewModel.form.birthDate = viewModel.form.birthDate ?: DateFormatter.format(year, monthOfYear, dayOfMonth, locale)
     }
 
     private fun showBirthDatePicker(listener: OnDateSetListener) {
-        val birthDate = viewModel.form.birthDate.let { DateFormatter.parse(viewModel.form.birthDate!!, Locale.getDefault()) }
+        val birthDate = viewModel.form.birthDate.let { DateFormatter.parse(viewModel.form.birthDate!!, locale) }
 
         DatePickerDialog(this,
                          listener,
                          birthDate.year,
                          birthDate.monthValue.minus(1),
-                         birthDate.dayOfMonth).apply {
-            show()
-        }
+                         birthDate.dayOfMonth)
+                .show()
     }
 
     private fun submitForm() {

@@ -56,12 +56,13 @@ class SignUpModule {
         return LoyaltyViewModel(accountService, userProfile, form, barCodeEmitter, countries, genders, optinValues, true)
     }
 
+    @Provides
+    fun provideAccountProfileFormModel() = AccountProfileFormModel()
+
     @SignUpScope
     @Provides
     fun provideAccountProfileViewModel(accountService: AccountService,
                                        userProfile: UserProfile,
-                                       genders: List<Gender>): AccountProfileViewModel {
-        val form = AccountProfileFormModel()
-        return AccountProfileViewModel(accountService, userProfile, form, genders)
-    }
+                                       genders: List<Gender>,
+                                       accountProfileFormModel: AccountProfileFormModel): AccountProfileViewModel = AccountProfileViewModel(accountService, userProfile, accountProfileFormModel, genders)
 }

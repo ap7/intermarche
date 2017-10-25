@@ -32,7 +32,6 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.toEpochMilli
 import io.reactivex.disposables.CompositeDisposable
-import org.threeten.bp.LocalDate
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
@@ -45,6 +44,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     }
 
     @Inject override lateinit var viewModel: LoyaltyViewModel
+    @Inject lateinit var locale: Locale
     private val scrollView by bindView<ScrollView>(R.id.loyalty_association_form_scrollview)
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_lastname)
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_firstname)
@@ -99,8 +99,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
         formValidator.setFormRootView(scrollView)
 
         val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
-            viewModel.form.birthDate = DateFormatter.format(LocalDate.of(year, monthOfYear + 1, dayOfMonth),
-                                                            Locale.getDefault())
+            viewModel.form.birthDate = DateFormatter.format(year, monthOfYear, dayOfMonth, locale)
             birthDate.text = viewModel.form.birthDate
         }
 
@@ -161,7 +160,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
     private fun showBirthDatePicker(listener: OnDateSetListener) {
         val legalSubscriptionBirthDate = viewModel.legalSubscriptionBirthDate
-        val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(viewModel.form.birthDate!!, Locale.getDefault()) }
+        val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(viewModel.form.birthDate!!, locale) }
 
         (birthDate ?: legalSubscriptionBirthDate).let { date ->
             DatePickerDialog(this,

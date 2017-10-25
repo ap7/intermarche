@@ -29,7 +29,8 @@ class CapacityFormatterTest {
                               quantityInterval = 200,
                               measureUnit = "g",
                               measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 7.98),
-                              volume = 500)
+                              volume = 500,
+                              stockFlag = false)
 
 
         val capacity = CapacityFormatter.formatCapacity(locale,
@@ -59,7 +60,8 @@ class CapacityFormatterTest {
                                                                             ratio = 1000,
                                                                             price = 57.15),
                               type = PUP,
-                              imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
+                              imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                              stockFlag = false)
 
 
         val capacity = CapacityFormatter.formatCapacity(locale,
@@ -89,7 +91,8 @@ class CapacityFormatterTest {
                                                                             ratio = 1000,
                                                                             price = 57.15),
                               type = PUV,
-                              imageUrl = "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/515941752A9833F9FE6C31C3EA5C27B1.jpg")
+                              imageUrl = "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/515941752A9833F9FE6C31C3EA5C27B1.jpg",
+                              stockFlag = false)
 
 
         val capacity = CapacityFormatter.formatCapacity(locale,

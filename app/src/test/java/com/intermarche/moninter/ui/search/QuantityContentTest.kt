@@ -30,7 +30,8 @@ class QuantityContentTest {
                                                                               ratio = 1000,
                                                                               price = 57.15),
                                 type = PU,
-                                imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
+                                imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                                stockFlag = false)
         val list = QuantityContent.getItems(productPu, null)
         Truth.assertThat(list.size).isEqualTo(100)
         Truth.assertThat(list[0].units).isEqualTo(0)
@@ -58,7 +59,8 @@ class QuantityContentTest {
                                                                               ratio = 1000,
                                                                               price = 57.15),
                                 type = PU,
-                                imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
+                                imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                                stockFlag = false)
         val list = QuantityContent.getItems(productPu, null)
         Truth.assertThat(list.size).isEqualTo(100)
         Truth.assertThat(list[0].units).isEqualTo(0)
@@ -86,7 +88,8 @@ class QuantityContentTest {
                                                                                ratio = 1000,
                                                                                price = 57.15),
                                  type = PVI,
-                                 imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
+                                 imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                                 stockFlag = false)
         val list = QuantityContent.getItems(productPvi, null, locale)
         Truth.assertThat(list.size).isEqualTo(10)
         Truth.assertThat(list[0].label).isEqualTo("0")
@@ -116,7 +119,8 @@ class QuantityContentTest {
                                                                                ratio = 1000,
                                                                                price = 57.15),
                                  type = PVI,
-                                 imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
+                                 imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                                 stockFlag = false)
         val footerMsg = "Plus que ${productPvi.stock} restants"
         val list = QuantityContent.getItems(productPvi, footerMsg, locale)
         Truth.assertThat(list.size).isEqualTo(14)
@@ -143,7 +147,8 @@ class QuantityContentTest {
                                                                                ratio = 1000,
                                                                                price = 57.15),
                                  type = PVI,
-                                 imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
+                                 imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                                 stockFlag = false)
         val footerMsg = "Plus que ${productPvi.stock} restants"
         val list = QuantityContent.getItems(productPvi, footerMsg, locale)
         Truth.assertThat(list.size).isEqualTo(10)

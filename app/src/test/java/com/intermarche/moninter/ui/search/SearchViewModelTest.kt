@@ -68,7 +68,8 @@ class SearchViewModelTest {
                                                                                 ratio = 1000,
                                                                                 price = 57.15),
                                   type = PU,
-                                  imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
+                                  imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                                  stockFlag = false)
 
     private lateinit var searchViewModel: SearchViewModel
     private lateinit var shoppingCart: ShoppingCart
@@ -179,7 +180,8 @@ class SearchViewModelTest {
                                                  stock = 500,
                                                  quantityInterval = 1,
                                                  type = ProductType.PU,
-                                                 imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")))
+                                                 imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                                                 stockFlag = false)))
             }
         }
 
@@ -322,6 +324,7 @@ class SearchViewModelTest {
         return Product("${int}", "Brand" + "${random.nextInt(100)}",
                        "Label" + "${random.nextInt(100)}", "Conditionning" + "${random.nextInt(100)}",
                        null, random.nextDouble(), null, 1, 99, 1, null, PU, "Kg",
-                       Product.MeasureUnitCalculated("Kg", 1, random.nextDouble()), null, null, null, "")
+                       Product.MeasureUnitCalculated("Kg", 1, random.nextDouble()), null, null, null, "",
+                       stockFlag = false)
     }
 }

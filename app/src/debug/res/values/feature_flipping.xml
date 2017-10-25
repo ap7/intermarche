@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="feature_flipping_cart">Panier synchronisé</string>
+    <string name="feature_flipping_mock_product_availability">Mock la disponibilité des produits</string>
 </resources>

@@ -14,7 +14,7 @@ object LocalFeatureFlipping : FeatureFlipping {
 
     override fun updateFeature(feature: Feature) = saveFeatureInSharedPref(feature)
 
-    override fun isFeatureActivated(feature: FeatureEnum): Boolean = sharedPreferences.getBoolean(feature.name, false)
+    override fun isFeatureActivated(feature: FeatureEnum): Boolean = sharedPreferences.getBoolean(feature.name, feature.isActivatedByDefault)
 
     private fun saveFeatureInSharedPref(feature: Feature) = sharedPreferences.edit().putBoolean(feature.feature.name, feature.isActivated).apply()
 

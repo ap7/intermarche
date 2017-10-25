@@ -274,6 +274,7 @@
     <string name="shopping_cart_empty_title">Votre panier est vide</string>
     <string name="shopping_cart_empty_message">Et si vous commenciez par faire un tour du côté de vos produits habituels\u00a0?</string>
     <string name="shopping_cart_empty_action_label">Mes produits habituels</string>
+    <string name="shopping_cart_list_header_unavailable">"Produits indisponibles (%d)</string>
     <string name="shopping_cart_dialog_empty_title">@string/shopping_cart_menu_empty</string>
     <string name="shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de votre Panier\u00a0?</string>
     <string name="shopping_cart_dialog_empty_action_delete">Supprimer</string>

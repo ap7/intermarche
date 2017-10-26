@@ -53,7 +53,8 @@ class ProductJsonTest {
                                                                       price = 57.15),
                         type = PUP,
                         imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                        privateData = "private data")
+                        privateData = "private data",
+                        stockFlag = false)
         )
     }
 }

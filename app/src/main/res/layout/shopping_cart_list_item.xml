@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@android:color/white"
+    android:background="@color/white"
     android:minHeight="@dimen/product_cell_min_height"
     android:paddingTop="@dimen/value_8dp"
     android:paddingBottom="@dimen/value_8dp"

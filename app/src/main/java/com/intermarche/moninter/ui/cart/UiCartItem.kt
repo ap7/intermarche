@@ -5,9 +5,12 @@ import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.Product.ProductType.PU
 import com.intermarche.moninter.domain.Product.ProductType.PUV
 import com.intermarche.moninter.domain.ShoppingCart.Item
+import com.intermarche.moninter.domain.isAvailable
+import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.CapacityFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import java.text.DecimalFormatSymbols
@@ -16,7 +19,10 @@ import java.util.Locale
 
 class UiCartItem(val item: Item,
                  locale: Locale,
-                 currency: Currency) {
+                 currency: Currency,
+                 val isAvailable: Boolean = item.product.isAvailable) : MixedDelegate.Item {
+
+    override val viewType = R.id.type_shopping_cart_item
 
     val description = with(item.product) {
         SpannableStringBuilder(brand?.let { "$it - $label" } ?: label).apply {

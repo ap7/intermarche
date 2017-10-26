@@ -30,7 +30,8 @@ class ProductTest {
                                                                             ratio = 1000,
                                                                             price = 57.15),
                               type = PU,
-                              imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
+                              imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                              stockFlag = false)
         Truth.assertThat(product.computePrice(quantity = 3)).isEqualTo(22.29)
     }
 
@@ -50,7 +51,8 @@ class ProductTest {
                               quantityInterval = 200,
                               measureUnit = "g",
                               measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 7.98),
-                              volume = null)
+                              volume = null,
+                              stockFlag = false)
 
         Truth.assertThat(product.computePrice(quantity = 700)).isEqualTo(5.59)
     }
@@ -71,7 +73,8 @@ class ProductTest {
                               quantityInterval = 200,
                               measureUnit = "g",
                               measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 7.98),
-                              volume = null)
+                              volume = null,
+                              stockFlag = false)
 
         product.computePrice(600)
     }
@@ -92,7 +95,8 @@ class ProductTest {
                               quantityInterval = 200,
                               measureUnit = "g",
                               measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 7.98),
-                              volume = null)
+                              volume = null,
+                              stockFlag = false)
 
         Truth.assertThat(product.computePrice(quantity = 0)).isEqualTo(0.0)
     }

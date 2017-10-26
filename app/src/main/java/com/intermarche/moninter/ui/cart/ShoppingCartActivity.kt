@@ -13,6 +13,8 @@ import com.intermarche.moninter.domain.Product
 import com.intermarche.moninter.domain.ShoppingCart.Item
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MOCK_PRODUCT_AVAILABILITY
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.cart.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.search.QuantityContent
@@ -24,6 +26,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import io.reactivex.disposables.CompositeDisposable
+import java.util.Currency
 import java.util.Locale
 import javax.inject.Inject
 
@@ -49,6 +52,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private val disposables = CompositeDisposable()
 
+    private val shouldMockUnavailableProducts = LocalFeatureFlipping.isFeatureActivated(MOCK_PRODUCT_AVAILABILITY)
+
 
     /* ***************** */
     /*     Life cycle    */
@@ -65,9 +70,12 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         disposables += viewModel.observeShoppingCart()
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { (_, _, items) ->
-                    view.setData(items.map { UiCartItem(it, locale, currency) })
+                    view.setData(items.let {
+                        if (shouldMockUnavailableProducts) it.toMockedUiItems(locale, currency) else it.toUiItems(locale, currency)
+                    })
                 }
     }
+
 
     override fun onPause() {
         dialog?.dismiss()
@@ -124,4 +132,10 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     override fun onQuantityItemPicked(quantityItem: QuantityContent.Item, product: Product) {
         viewModel.updateShoppingCart(product.ean13, quantityItem.units)
     }
+}
+
+
+private fun Collection<Item>.toUiItems(locale: Locale, currency: Currency) = map { UiCartItem(it, locale, currency) }
+private fun Collection<Item>.toMockedUiItems(locale: Locale, currency: Currency) = mapIndexed { index, item ->
+    UiCartItem(item, locale, currency, index !in (0..1))
 }

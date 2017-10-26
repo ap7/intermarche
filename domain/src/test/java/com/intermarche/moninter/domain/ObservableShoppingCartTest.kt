@@ -26,7 +26,8 @@ class ObservableShoppingCartTest {
                                     measureUnit = "g",
                                     measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 57.15),
                                     type = PU,
-                                    imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg")
+                                    imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                                    stockFlag = false)
 
     @Before
     fun before() {

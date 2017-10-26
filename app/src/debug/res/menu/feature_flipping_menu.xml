@@ -5,5 +5,9 @@
             android:id="@+id/feature_cart"
             android:checkable="true"
             android:title="@string/feature_flipping_cart"/>
+        <item
+            android:id="@+id/feature_mock_product_availability"
+            android:checkable="true"
+            android:title="@string/feature_flipping_mock_product_availability"/>
     </group>
 </menu>

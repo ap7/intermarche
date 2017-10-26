@@ -28,7 +28,8 @@ data class Product @ParcelConstructor constructor(
         val infos: List<Info>? = null,
         val countdownDiscount: Long? = null,
         val imageUrl: String?,
-        val privateData: String? = null) {
+        val privateData: String? = null,
+        val stockFlag: Boolean) {
 
     @Parcel(Parcel.Serialization.BEAN)
     data class Label @ParcelConstructor constructor(val id: String,

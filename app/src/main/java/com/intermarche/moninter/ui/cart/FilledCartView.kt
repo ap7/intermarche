@@ -4,9 +4,13 @@ import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.view.View
+import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
-import com.intermarche.moninter.ui.shared.widget.SimpleDelegate
+import com.intermarche.moninter.ui.shared.widget.Binder
+import com.intermarche.moninter.ui.shared.widget.MixedDelegate
+import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
+import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 
 class FilledCartView(private val view: RecyclerView, modifyItemQuantity: (UiCartItem) -> Unit) {
 
@@ -14,9 +18,15 @@ class FilledCartView(private val view: RecyclerView, modifyItemQuantity: (UiCart
         val itemViewCallbacks = object : CartItemView.Callbacks {
             override fun onQuantityClick(item: UiCartItem) = modifyItemQuantity(item)
         }
-        ArrayAdapter(SimpleDelegate(
-                R.layout.shopping_cart_list_item,
-                { view -> CartItemView(view, itemViewCallbacks) }
+        ArrayAdapter<Item>(MixedDelegate(
+                Binder<Item, UiCartItem>(R.id.type_shopping_cart_item,
+                                         R.layout.shopping_cart_list_item,
+                                         { view -> CartItemView(view, itemViewCallbacks) }
+                ),
+                Binder<Item, Header>(R.id.type_shopping_cart_header,
+                                     R.layout.shopping_cart_list_header,
+                                     { view -> HeaderView(view) }
+                )
         )).also { view.adapter = it }
     }
 
@@ -36,6 +46,30 @@ class FilledCartView(private val view: RecyclerView, modifyItemQuantity: (UiCart
     }
 
     fun setData(items: Collection<UiCartItem>) {
-        adapter.setItems(items.toList())
+        items.partition { it.isAvailable }.apply {
+            first.toMutableList<Item>().apply {
+                add(Header(computeUnavailableHeaderLabel(second.size)))
+                addAll(second)
+                adapter.setItems(this)
+            }
+        }
+    }
+
+
+    /* ***************** */
+    /*       Header      */
+    /* ***************** */
+
+    private fun computeUnavailableHeaderLabel(count: Int) = view.context.getString(R.string.shopping_cart_list_header_unavailable, count)
+
+    data class Header(val text: CharSequence) : Item {
+        override val viewType = R.id.type_shopping_cart_header
+    }
+
+    class HeaderView(override val view: View) : ViewHolderDelegate<Header> {
+        private val textView = view as TextView
+        override fun bindItem(item: Header, withPosition: Int) {
+            textView.text = item.text
+        }
     }
 }

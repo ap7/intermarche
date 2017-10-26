@@ -38,7 +38,8 @@ data class ProductJson(
         @SerializedName("PRIXTTC_ORIGINE") val priceOrigin: Double? = null,
         @SerializedName("labels") val labels: List<Label>? = null,
         @SerializedName("infos") val infos: List<Info>? = null,
-        @SerializedName("privateData") val privateData: String? = null) {
+        @SerializedName("privateData") val privateData: String? = null,
+        @SerializedName("flagStock") val stockFlag: Boolean? = null) {
 
     data class ProductTypeJson(val code: String, val value: String)
     data class UnitSalesPriceTypeJson(val code: String? = null, val value: String)
@@ -79,7 +80,8 @@ fun ProductJson.toProduct(): Product {
                                                    infos = infos?.map { it.toInfo() },
                                                    countdownDiscount = if (promotionEndDate != null) dateFormat.parse(promotionEndDate).time else null,
                                                    imageUrl = imageUrl,
-                                                   privateData = privateData
+                                                   privateData = privateData,
+                                                   stockFlag = stockFlag ?: false
     )
 }
 

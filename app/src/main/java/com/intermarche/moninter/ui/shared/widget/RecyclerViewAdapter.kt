@@ -4,6 +4,7 @@ import android.support.v7.widget.RecyclerView
 import android.util.SparseArray
 import android.view.View
 import android.view.ViewGroup
+import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.utils.inflate
 
 abstract class RecyclerViewAdapter<T : Any>(private val delegate: AdapterDelegate<T>) : RecyclerView.Adapter<ViewHolder<T>>() {
@@ -81,12 +82,14 @@ class MixedDelegate<in D : Item>(vararg binderList: Binder<D, *>)
 
     override fun createViewHolderDelegate(parent: ViewGroup, viewType: Int) = bindersByViewType[viewType].createViewHolder(parent)
 
-    override fun getItemViewType(item: D) = item.getViewType()
+    override fun getItemViewType(item: D) = item.viewType
+
+    interface Item {
+        val viewType: Int
+    }
 }
 
-interface Item {
-    fun getViewType(): Int
-}
+data class ListItem<out T>(override val viewType: Int, val data: T) : MixedDelegate.Item
 
 class Binder<D : Any, T : D>(val viewType: Int, private val viewResId: Int, private val createViewHolder: (View) -> ViewHolderDelegate<T>) {
     fun createViewHolder(parent: ViewGroup) = createViewHolder(parent.inflate(viewResId)) as ViewHolderDelegate<D>

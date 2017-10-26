@@ -106,7 +106,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         }
 
         val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
-            formatBirthDate(year, monthOfYear, dayOfMonth)
+            viewModel.form.birthDate = DateFormatter.format(year, monthOfYear, dayOfMonth, locale)
             birthDateView.text = viewModel.form.birthDate
         }
         birthDateView.text = viewModel.form.birthDate
@@ -125,10 +125,6 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         }
 
         submitButton.setOnClickListener { submitForm() }
-    }
-
-    private fun formatBirthDate(year: Int, monthOfYear: Int, dayOfMonth: Int) {
-        viewModel.form.birthDate = viewModel.form.birthDate ?: DateFormatter.format(year, monthOfYear, dayOfMonth, locale)
     }
 
     private fun showBirthDatePicker(listener: OnDateSetListener) {

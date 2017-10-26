@@ -77,52 +77,54 @@
 
     </LinearLayout>
 
-    <!--<LinearLayout-->
-        <!--android:id="@+id/account_info_item_address"-->
-        <!--android:layout_width="match_parent"-->
-        <!--android:layout_height="@dimen/value_72dp"-->
-        <!--android:orientation="horizontal"-->
-        <!--android:gravity="center_vertical"-->
-        <!--android:background="?android:attr/selectableItemBackground">-->
+    <LinearLayout
+        android:id="@+id/account_info_item_address"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/value_72dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="?android:attr/selectableItemBackground"
+        android:visibility="gone">
 
-        <!--<ImageView-->
-            <!--android:id="@+id/account_info_item_address_icon"-->
-            <!--android:layout_width="@dimen/value_56dp"-->
-            <!--android:layout_height="wrap_content"-->
-            <!--android:contentDescription="@null"-->
-            <!--app:srcCompat="@drawable/ic_position"/>-->
+        <ImageView
+            android:id="@+id/account_info_item_address_icon"
+            android:layout_width="@dimen/value_56dp"
+            android:layout_height="wrap_content"
+            android:contentDescription="@null"
+            app:srcCompat="@drawable/ic_position"/>
 
-        <!--<TextView-->
-            <!--android:id="@+id/account_info_item_address_title"-->
-            <!--android:layout_width="wrap_content"-->
-            <!--android:layout_height="wrap_content"-->
-            <!--android:ellipsize="end"-->
-            <!--android:text="@string/account_info_item_address"-->
-            <!--android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"/>-->
+        <TextView
+            android:id="@+id/account_info_item_address_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:text="@string/account_info_item_address"
+            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"/>
 
-    <!--</LinearLayout>-->
+    </LinearLayout>
 
-    <!--<LinearLayout-->
-        <!--android:id="@+id/account_info_item_credentials"-->
-        <!--android:layout_width="match_parent"-->
-        <!--android:layout_height="@dimen/value_72dp"-->
-        <!--android:orientation="horizontal"-->
-        <!--android:gravity="center_vertical"-->
-        <!--android:background="?android:attr/selectableItemBackground">-->
+    <LinearLayout
+        android:id="@+id/account_info_item_credentials"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/value_72dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="?android:attr/selectableItemBackground"
+        android:visibility="gone">
 
-        <!--<ImageView-->
-            <!--android:id="@+id/account_info_item_credentials_icon"-->
-            <!--android:layout_width="@dimen/value_56dp"-->
-            <!--android:layout_height="wrap_content"-->
-            <!--android:contentDescription="@null"-->
-            <!--app:srcCompat="@drawable/ic_modify"/>-->
+        <ImageView
+            android:id="@+id/account_info_item_credentials_icon"
+            android:layout_width="@dimen/value_56dp"
+            android:layout_height="wrap_content"
+            android:contentDescription="@null"
+            app:srcCompat="@drawable/ic_modify"/>
 
-        <!--<TextView-->
-            <!--android:id="@+id/account_info_item_credentials_title"-->
-            <!--android:layout_width="wrap_content"-->
-            <!--android:layout_height="wrap_content"-->
-            <!--android:ellipsize="end"-->
-            <!--android:text="@string/account_info_item_change_credentials"-->
-            <!--android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"/>-->
-    <!--</LinearLayout>-->
+        <TextView
+            android:id="@+id/account_info_item_credentials_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:text="@string/account_info_item_change_credentials"
+            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"/>
+    </LinearLayout>
 </LinearLayout>

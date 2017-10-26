@@ -306,7 +306,7 @@
     <string name="account_profile_update_success">Votre modification a bien été prise en compte</string>
 
     <string name="account_info_title">Mes infos</string>
-    <string name="account_info_description">Un déménagement, un changement d\'email ? Assurez-vous que tout est toujours bien à jour.</string>
+    <string name="account_info_description">Un déménagement, un changement d\'email\u00a0? Assurez-vous que tout est toujours bien à jour.</string>
     <string name="account_info_item_profile">Mon profil</string>
     <string name="account_info_item_address">Mes adresses</string>
     <string name="account_info_item_change_credentials">Changer mes identifiants</string>

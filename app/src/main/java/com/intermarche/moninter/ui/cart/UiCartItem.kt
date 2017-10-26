@@ -17,35 +17,35 @@ import java.text.DecimalFormatSymbols
 import java.util.Currency
 import java.util.Locale
 
-class UiCartItem(val item: Item,
+class UiCartItem(val cartItem: Item,
                  locale: Locale,
                  currency: Currency,
-                 val isAvailable: Boolean = item.product.isAvailable) : MixedDelegate.Item {
+                 val isAvailable: Boolean = cartItem.product.isAvailable) : MixedDelegate.Item {
 
     override val viewType = R.id.type_shopping_cart_item
 
-    val description = with(item.product) {
+    val description = with(cartItem.product) {
         SpannableStringBuilder(brand?.let { "$it - $label" } ?: label).apply {
             setSpan(StyleSpan(Typeface.BOLD), 0, brand?.let { it.length + 2 } ?: 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
         }
     }
 
-    val conditioning = item.product.conditioning
+    val conditioning = cartItem.product.conditioning
 
-    val imageUrl = item.product.imageUrl
+    val imageUrl = cartItem.product.imageUrl
 
-    val quantity = item.quantity
+    val quantity = cartItem.quantity
 
-    val productPrice = item.product.measureUnitCalculated.let { "${PriceFormatter.format(locale, it.price)} ${it.label}" }
+    val productPrice = cartItem.product.measureUnitCalculated.let { "${PriceFormatter.format(locale, it.price)} ${it.label}" }
 
-    val totalPrice = PriceFormatter.format(locale, currency, item.price).let {
+    val totalPrice = PriceFormatter.format(locale, currency, cartItem.price).let {
         val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
         SpannableStringBuilder(it).apply {
             setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
         }
     }
 
-    val volume: String? = with(item.product) {
+    val volume: String? = with(cartItem.product) {
         if (type != PU && volume != null && volume != 0) {
             CapacityFormatter.formatCapacity(locale,
                                              volume!!,

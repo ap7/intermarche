@@ -6,17 +6,22 @@ import android.support.v7.widget.RecyclerView
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.ShoppingCart
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 
-class FilledCartView(private val view: RecyclerView, modifyItemQuantity: (UiCartItem) -> Unit) {
+class FilledCartView(private val view: RecyclerView,
+                     modifyItemQuantity: (ShoppingCart.Item) -> Unit,
+                     deleteItem: (ShoppingCart.Item) -> Unit) {
 
     private val adapter by lazy {
         val itemViewCallbacks = object : CartItemView.Callbacks {
-            override fun onQuantityClick(item: UiCartItem) = modifyItemQuantity(item)
+            override fun onQuantityClick(item: ShoppingCart.Item) = modifyItemQuantity(item)
+            override fun onDeleteClick(item: ShoppingCart.Item) = deleteItem(item)
+
         }
         ArrayAdapter<Item>(MixedDelegate(
                 Binder<Item, UiCartItem>(R.id.type_shopping_cart_item,

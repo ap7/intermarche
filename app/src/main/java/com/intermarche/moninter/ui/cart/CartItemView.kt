@@ -4,6 +4,7 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.ShoppingCart.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.utils.ImageOption.DISABLED
 import com.intermarche.moninter.utils.cancelUrlLoading
@@ -22,6 +23,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
     private val availableView = view.findViewById<View>(R.id.cart_item_available)
     private val unavailableView = view.findViewById<View>(R.id.cart_item_unavailable)
     private val bottomSpacerView = view.findViewById<View>(R.id.bottom)
+    private val deleteView = view.findViewById<View>(R.id.cart_item_unavailable_delete)
 
     override fun bindItem(item: UiCartItem, withPosition: Int) {
         item.apply {
@@ -45,12 +47,13 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                 totalPriceView.text = totalPrice
                 quantityView.apply {
                     text = quantity.toString()
-                    setOnClickListener { callbacks.onQuantityClick(item) }
+                    setOnClickListener { callbacks.onQuantityClick(cartItem) }
                 }
             } else {
                 availableView.visibility = View.INVISIBLE
                 bottomSpacerView.visibility = View.VISIBLE
                 unavailableView.visibility = View.VISIBLE
+                deleteView.setOnClickListener { callbacks.onDeleteClick(cartItem) }
             }
         }
     }
@@ -58,9 +61,11 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
     override fun unbindItem() {
         imageView.cancelUrlLoading()
         quantityView.removeOnClickListener()
+        deleteView.removeOnClickListener()
     }
 
     interface Callbacks {
-        fun onQuantityClick(item: UiCartItem)
+        fun onQuantityClick(item: Item)
+        fun onDeleteClick(item: Item)
     }
 }

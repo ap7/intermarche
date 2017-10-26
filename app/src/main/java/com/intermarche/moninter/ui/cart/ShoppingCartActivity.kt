@@ -42,7 +42,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     private val view by lazy {
         rootView().let {
             ShoppingCartView(FilledCartView(it.findViewById(R.id.filled_view),
-                                            { showQuantityPicker(it.item) }),
+                                            { showQuantityPicker(it) },
+                                            { viewModel.updateShoppingCart(it.product.ean13, 0) }),
                              EmptyCartView(it,
                                            { goTo(FavouriteActivity.createIntent(this)) }),
                              onStateChange = { invalidateOptionsMenu() })

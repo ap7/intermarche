@@ -53,8 +53,12 @@ class FilledCartView(private val view: RecyclerView,
     fun setData(items: Collection<UiCartItem>) {
         items.partition { it.isAvailable }.apply {
             first.toMutableList<Item>().apply {
-                add(Header(computeUnavailableHeaderLabel(second.size)))
-                addAll(second)
+                with(second.size) {
+                    if (this > 0) {
+                        add(Header(computeUnavailableHeaderLabel(this)))
+                        addAll(second)
+                    }
+                }
                 adapter.setItems(this)
             }
         }

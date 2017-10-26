@@ -68,7 +68,23 @@ class ArrayAdapter<D : Any>(delegate: AdapterDelegate<D>,
         }
     }
 
+    fun getItems() = itemList.toList()
+
+    fun removeItemAt(position: Int) {
+        itemList.removeAt(position)
+        notifyItemRemoved(position)
+    }
+
+    fun addItemAt(item: D, position: Int) {
+        itemList.add(position, item)
+        notifyItemInserted(position)
+    }
+
     fun removeItems(itemList: List<D>) = this.itemList.removeAll(itemList, { notifyItemRemoved(it) })
+}
+
+fun <D : Any> ArrayAdapter<D>.removeItem(item: D) {
+    removeItemAt(getItems().indexOf(item))
 }
 
 class SimpleDelegate<in D : Any>(private val viewResId: Int, private val createViewHolder: (View) -> ViewHolderDelegate<D>)

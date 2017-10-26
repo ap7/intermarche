@@ -6,12 +6,16 @@ import android.support.v7.widget.RecyclerView
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.Product
 import com.intermarche.moninter.domain.ShoppingCart
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.utils.UndoableCommand
+import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.show
 
 class FilledCartView(private val view: RecyclerView,
                      modifyItemQuantity: (ShoppingCart.Item) -> Unit,
@@ -43,11 +47,11 @@ class FilledCartView(private val view: RecyclerView,
     }
 
     fun hide() {
-        view.visibility = View.INVISIBLE
+        view.hide(animated = true)
     }
 
     fun show() {
-        view.visibility = View.VISIBLE
+        view.show(animated = true)
     }
 
     fun setData(items: Collection<UiCartItem>) {
@@ -63,6 +67,8 @@ class FilledCartView(private val view: RecyclerView,
             }
         }
     }
+
+    fun removeItem(product: Product): UndoableCommand<Boolean> = RemoveOperation(adapter, product)
 
 
     /* ***************** */
@@ -80,5 +86,25 @@ class FilledCartView(private val view: RecyclerView,
         override fun bindItem(item: Header, withPosition: Int) {
             textView.text = item.text
         }
+    }
+}
+
+private class RemoveOperation(private val adapter: ArrayAdapter<Item>, private val product: Product) : UndoableCommand<Boolean> {
+    private var removedItem: Pair<Item, Int>? = null
+
+    override fun run(): Boolean {
+        val items = adapter.getItems()
+        val index = items.indexOfFirst { it is UiCartItem && it.cartItem.product == product }
+        if (index >= 0) {
+            val item = items[index]
+            adapter.removeItemAt(index)
+            removedItem = Pair(item, index)
+            return true
+        }
+        return false
+    }
+
+    override fun undo() {
+        removedItem?.let { adapter.addItemAt(it.first, it.second) }
     }
 }

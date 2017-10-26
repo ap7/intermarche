@@ -57,8 +57,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
     private val searchListResultHeader by bindView<SearchListHeaderLayout>(R.id.search_result_list_header)
     private val adapter by lazy(NONE) { SearchAdapter(this).apply { setOnItemClickListener(this@SearchActivity) } }
 
-    override fun onQuantityItemPicked(quantityItem: QuantityContent.Item, product: Product) {
-        viewModel.updateShoppingCart(product.ean13, quantityItem.units)
+    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
+        viewModel.updateShoppingCart(product.ean13, newQuantity)
     }
 
     override fun onShoppingCartClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model) {

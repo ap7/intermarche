@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.search
+package com.intermarche.moninter.ui.shared.dialog
 
 import android.content.Context
 import android.graphics.Typeface
@@ -9,7 +9,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.search.QuantityContent.Item
+import com.intermarche.moninter.ui.shared.dialog.QuantityContent.Item
 import com.intermarche.moninter.utils.FontProvider
 import com.intermarche.moninter.utils.FontProvider.FontType
 import com.intermarche.moninter.utils.getColorCompat

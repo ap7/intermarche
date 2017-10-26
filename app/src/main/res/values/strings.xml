@@ -284,6 +284,8 @@
     <string name="shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de votre Panier\u00a0?</string>
     <string name="shopping_cart_dialog_empty_action_delete">@string/delete</string>
     <string name="shopping_cart_dialog_empty_action_cancel">@string/cancel</string>
+    <string name="shopping_cart_cancel_deletion_message">Le produit a été supprimé de votre Panier</string>
+    <string name="shopping_cart_cancel_deletion_action">@string/cancel</string>
 
 
     <!-- Account -->

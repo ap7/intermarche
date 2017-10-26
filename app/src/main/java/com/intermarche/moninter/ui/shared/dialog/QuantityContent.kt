@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.search
+package com.intermarche.moninter.ui.shared.dialog
 
 
 import com.intermarche.moninter.domain.Product

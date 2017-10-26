@@ -2,6 +2,8 @@ package com.intermarche.moninter.ui.cart
 
 import android.view.View
 import com.intermarche.moninter.R
+import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.show
 
 class EmptyCartView(view: View, onFavouriteProductsAction: () -> Unit) {
 
@@ -12,10 +14,10 @@ class EmptyCartView(view: View, onFavouriteProductsAction: () -> Unit) {
     }
 
     fun hide() {
-        view.visibility = View.INVISIBLE
+        view.hide(animated = true)
     }
 
     fun show() {
-        view.visibility = View.VISIBLE
+        view.show(animated = true)
     }
 }

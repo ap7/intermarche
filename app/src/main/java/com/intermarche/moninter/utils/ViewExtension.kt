@@ -16,6 +16,8 @@ import android.view.animation.AnimationUtils
 import android.widget.ImageView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.RequestBuilder
+import com.bumptech.glide.request.RequestOptions
+import com.intermarche.moninter.glide.GrayscaleTransformation
 import kotlin.LazyThreadSafetyMode.NONE
 
 inline fun <reified T> View.findById(resId: Int): T = findViewById<View>(resId) as T
@@ -29,6 +31,23 @@ fun View.hideKeyboard() {
 fun View.removeOnClickListener() = setOnClickListener(null)
 
 inline fun <reified T : View> View.inflateStub(resId: Int) = findViewById<ViewStub>(resId).inflate() as T
+
+fun View.fadeIn() {
+    if (visibility != View.VISIBLE) {
+        startAnimation(AnimationUtils.loadAnimation(context, anim.fade_in).apply {
+            fillAfter = true
+            setAnimationListener(object : AnimationListener {
+
+                override fun onAnimationStart(p0: Animation?) {
+                    visibility = View.VISIBLE
+                }
+
+                override fun onAnimationRepeat(p0: Animation?) {}
+                override fun onAnimationEnd(p0: Animation?) {}
+            })
+        })
+    }
+}
 
 // TextView
 var TextInputLayout.text: String?
@@ -61,27 +80,21 @@ fun ViewGroup.addView(layoutId: Int) = inflate(layoutId).also { this.addView(it)
 
 
 // ImageView
-fun ImageView.loadUrl(url: String, configure: ((RequestBuilder<Drawable>) -> Unit)? = null) {
+private fun ImageView.loadUrl(url: String?, configure: ((RequestBuilder<Drawable>) -> Unit)? = null) {
     Glide.with(this).load(url).also { configure?.invoke(it) }.into(this)
+}
+
+fun ImageView.loadUrl(url: String?, vararg options: ImageOption) {
+    loadUrl(url, { requestBuilder -> options.forEach { it.action(requestBuilder, context) } })
+}
+
+enum class ImageOption(val action: (RequestBuilder<Drawable>, Context) -> Unit) {
+    DISABLED({ requestBuilder, context -> requestBuilder.apply(RequestOptions().transform(GrayscaleTransformation(context))) })
 }
 
 fun ImageView.cancelUrlLoading() {
     Glide.with(this).clear(this)
 }
 
-fun View.fadeIn() {
-    if (visibility != View.VISIBLE) {
-        startAnimation(AnimationUtils.loadAnimation(context, anim.fade_in).apply {
-            fillAfter = true
-            setAnimationListener(object : AnimationListener {
 
-                override fun onAnimationStart(p0: Animation?) {
-                    visibility = View.VISIBLE
-                }
 
-                override fun onAnimationRepeat(p0: Animation?) {}
-                override fun onAnimationEnd(p0: Animation?) {}
-            })
-        })
-    }
-}

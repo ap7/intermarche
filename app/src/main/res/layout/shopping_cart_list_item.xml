@@ -6,32 +6,55 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/white"
-    android:minHeight="@dimen/product_cell_min_height"
+    android:paddingBottom="@dimen/value_4dp"
+    android:paddingStart="@dimen/value_8dp"
     android:paddingTop="@dimen/value_8dp"
-    android:paddingBottom="@dimen/value_8dp"
-    android:paddingStart="@dimen/value_8dp">
+    tools:context=".ui.cart.ShoppingCartActivity">
+
+    <!-- Groups -->
+    <android.support.constraint.Group android:id="@+id/cart_item_available"
+                                      android:layout_width="wrap_content"
+                                      android:layout_height="wrap_content"
+                                      app:constraint_referenced_ids="cart_item_total_price, cart_item_product_price, cart_item_quantity"/>
+
+    <android.support.constraint.Group android:id="@+id/cart_item_unavailable"
+                                      android:layout_width="wrap_content"
+                                      android:layout_height="wrap_content"
+                                      app:constraint_referenced_ids="cart_item_unavailable_message, cart_item_unavailable_delete, cart_item_unavailable_replace"/>
 
     <!-- Guide Lines -->
     <android.support.constraint.Guideline
         android:id="@+id/guideline_vertical_image_end"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintGuide_begin="@dimen/value_96dp"
-        android:orientation="vertical"/>
+        android:orientation="vertical"
+        app:layout_constraintGuide_begin="@dimen/value_96dp"/>
 
     <android.support.constraint.Guideline
         android:id="@+id/guideline_vertical_description_start"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintGuide_begin="@dimen/value_104dp"
-        android:orientation="vertical"/>
+        android:orientation="vertical"
+        app:layout_constraintGuide_begin="@dimen/value_104dp"/>
 
     <android.support.constraint.Guideline
         android:id="@+id/guideline_vertical_description_end"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintGuide_end="@dimen/value_48dp"
-        android:orientation="vertical"/>
+        android:orientation="vertical"
+        app:layout_constraintGuide_end="@dimen/value_48dp"/>
+
+    <android.support.constraint.Guideline
+        android:id="@+id/guideline_bottom"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_begin="115dp"/>
+
+    <android.support.v4.widget.Space android:id="@+id/bottom"
+                                     android:layout_width="match_parent"
+                                     android:layout_height="31dp"
+                                     app:layout_constraintTop_toBottomOf="@id/guideline_bottom"/>
 
     <!-- Image -->
     <ImageView
@@ -39,10 +62,10 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:contentDescription="@null"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="@id/guideline_bottom"
         app:layout_constraintEnd_toStartOf="@+id/guideline_vertical_image_end"
-        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         tools:background="@android:color/black"/>
 
     <TextView
@@ -51,28 +74,28 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/volume_textview_shape"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="@id/guideline_bottom"
         app:layout_constraintEnd_toEndOf="@+id/guideline_vertical_image_end"
         tools:text="6x50cl"/>
 
     <!-- Description -->
     <TextView
         android:id="@+id/cart_item_description"
-        style="@style/AppTheme.TextAppearence.ProductCell.Description"
+        style="@style/AppTheme.TextAppearence.Cart.Item.Description"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintStart_toEndOf="@+id/guideline_vertical_description_start"
         app:layout_constraintEnd_toStartOf="@+id/guideline_vertical_description_end"
+        app:layout_constraintStart_toEndOf="@+id/guideline_vertical_description_start"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette"/>
 
     <TextView
         android:id="@+id/cart_item_conditioning"
-        style="@style/AppTheme.TextAppearence.ProductCell.Conditioning"
+        style="@style/AppTheme.TextAppearence.Cart.Item.Conditioning"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintStart_toEndOf="@+id/guideline_vertical_description_start"
         app:layout_constraintEnd_toEndOf="@+id/guideline_vertical_description_end"
+        app:layout_constraintStart_toEndOf="@+id/guideline_vertical_description_start"
         app:layout_constraintTop_toBottomOf="@+id/cart_item_description"
         tools:text="La barquette de 100g"/>
 
@@ -96,12 +119,11 @@
         android:layout_marginEnd="@dimen/value_8dp"
         android:layout_marginStart="@dimen/value_8dp"
         android:gravity="end"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="@id/guideline_bottom"
         app:layout_constraintEnd_toEndOf="@+id/guideline_vertical_description_end"
         tools:text="36,00 €/Kg"/>
 
     <!-- Quantity -->
-
     <TextView
         android:id="@+id/cart_item_quantity"
         style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
@@ -109,14 +131,45 @@
         android:layout_height="@dimen/value_48dp"
         android:background="@drawable/cart_textview_shape"
         android:clickable="true"
+        android:drawableEnd="@drawable/ic_up_down"
         android:focusable="true"
         android:foreground="?attr/selectableItemBackground"
         android:gravity="center"
         android:paddingEnd="@dimen/value_4dp"
         android:paddingStart="0dp"
-        android:drawableEnd="@drawable/ic_up_down"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="@id/guideline_bottom"
         app:layout_constraintEnd_toEndOf="parent"
         tools:text="10"/>
+
+    <!-- Unavailable Product -->
+    <TextView
+        android:id="@+id/cart_item_unavailable_message"
+        style="@style/AppTheme.TextAppearence.Cart.Item.Unavailable"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/value_4dp"
+        android:layout_marginTop="@dimen/value_4dp"
+        android:drawablePadding="@dimen/value_4dp"
+        android:drawableStart="@drawable/ic_warning"
+        android:text="@string/shopping_cart_list_unavailable_message"
+        app:layout_constraintLeft_toRightOf="@id/guideline_vertical_description_start"
+        app:layout_constraintTop_toBottomOf="@id/cart_item_conditioning"/>
+
+    <Button
+        android:id="@+id/cart_item_unavailable_delete"
+        style="@style/AppTheme.Button.Secondary.Small"
+        android:layout_width="104dp"
+        android:text="@string/shopping_cart_list_unavailable_delete"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toRightOf="@id/guideline_vertical_description_start"/>
+
+    <Button
+        android:id="@+id/cart_item_unavailable_replace"
+        style="@style/AppTheme.Button.Primary.Small"
+        android:layout_width="104dp"
+        android:layout_marginLeft="@dimen/value_16dp"
+        android:text="@string/shopping_cart_list_unavailable_replace"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toRightOf="@id/cart_item_unavailable_delete"/>
 
 </android.support.constraint.ConstraintLayout>

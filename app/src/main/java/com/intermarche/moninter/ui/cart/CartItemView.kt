@@ -5,6 +5,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.utils.ImageOption.DISABLED
 import com.intermarche.moninter.utils.cancelUrlLoading
 import com.intermarche.moninter.utils.loadUrl
 import com.intermarche.moninter.utils.removeOnClickListener
@@ -18,22 +19,39 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
     private val productPriceView = view.findViewById<TextView>(R.id.cart_item_product_price)
     private val totalPriceView = view.findViewById<TextView>(R.id.cart_item_total_price)
     private val quantityView = view.findViewById<TextView>(R.id.cart_item_quantity)
+    private val availableView = view.findViewById<View>(R.id.cart_item_available)
+    private val unavailableView = view.findViewById<View>(R.id.cart_item_unavailable)
+    private val bottomSpacerView = view.findViewById<View>(R.id.bottom)
 
     override fun bindItem(item: UiCartItem, withPosition: Int) {
         item.apply {
-            descriptionView.text = description
+            descriptionView.apply {
+                text = description
+                isEnabled = isAvailable
+            }
             conditioningView.text = conditioning
             volumeView.apply {
                 text = volume
                 visibility = if (volume == null) View.INVISIBLE else View.VISIBLE
             }
-            productPriceView.text = productPrice
-            totalPriceView.text = totalPrice
-            quantityView.apply {
-                text = quantity.toString()
-                setOnClickListener { callbacks.onQuantityClick(item) }
+            imageView.apply { imageUrl.let { if (isAvailable) loadUrl(it) else loadUrl(it, DISABLED) } }
+
+            if (isAvailable) {
+                availableView.visibility = View.VISIBLE
+                bottomSpacerView.visibility = View.GONE
+                unavailableView.visibility = View.INVISIBLE
+
+                productPriceView.text = productPrice
+                totalPriceView.text = totalPrice
+                quantityView.apply {
+                    text = quantity.toString()
+                    setOnClickListener { callbacks.onQuantityClick(item) }
+                }
+            } else {
+                availableView.visibility = View.INVISIBLE
+                bottomSpacerView.visibility = View.VISIBLE
+                unavailableView.visibility = View.VISIBLE
             }
-            imageUrl?.let { imageView.loadUrl(it) }
         }
     }
 

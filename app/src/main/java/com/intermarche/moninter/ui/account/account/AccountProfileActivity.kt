@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account
+package com.intermarche.moninter.ui.account.account
 
 import android.app.Activity
 import android.app.DatePickerDialog
@@ -15,6 +15,8 @@ import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.Field.FirstNameField
 import com.intermarche.moninter.ui.account.Field.LastNameField
+import com.intermarche.moninter.ui.account.FormTextInputLayout
+import com.intermarche.moninter.ui.account.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.ui.widget.LoadingButton

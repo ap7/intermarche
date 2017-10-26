@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account
+package com.intermarche.moninter.ui.account.account
 
 import android.app.Activity
 import android.os.Bundle

@@ -34,9 +34,9 @@ class ViewHolder<in T : Any>(private val viewHolderDelegate: ViewHolderDelegate<
 }
 
 interface ViewHolderDelegate<in T : Any> {
-    abstract val view: View
+    val view: View
 
-    abstract fun bindItem(item: T)
+    fun bindItem(item: T)
 
     fun unbindItem() {}
 }

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account
+package com.intermarche.moninter.ui.account.account
 
 import android.app.Activity
 import android.content.Intent
@@ -24,6 +24,7 @@ class AccountInfoActivity : NavigableActivity(layout.account_info_activity, 4) {
 
         findViewById<View>(id.account_info_item_profile).setOnClickListener { goTo(AccountProfileActivity.createIntent(this),
                                                                                    AccountProfileActivity.PROFILE_REQUEST_CODE) }
+        findViewById<View>(id.account_info_item_addresses).setOnClickListener { goTo(AccountAddressesActivity.createIntent(this)) }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.account
 
+import com.intermarche.moninter.ui.account.account.AccountAddressesActivity
+import com.intermarche.moninter.ui.account.account.AccountProfileActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFormActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
@@ -27,6 +29,7 @@ interface SignUpComponent {
     fun inject(activity: LoyaltyBarCodeScannerActivity)
 
     fun inject(activity: AccountProfileActivity)
+    fun inject(activity: AccountAddressesActivity)
 
     @Subcomponent.Builder
     interface Builder {

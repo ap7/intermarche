@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/account_no_address"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="@dimen/value_40dp">
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/img_address"
+        android:paddingBottom="@dimen/value_24dp"
+        android:contentDescription="@null"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="@style/AppTheme.TextAppearance.Title.H4"
+        android:paddingBottom="@dimen/value_16dp"
+        android:text="@string/account_addresses_no_delivery_address_title"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/value_24dp"
+        android:text="@string/account_addresses_no_delivery_address_desc"/>
+
+    <TextView
+        android:id="@+id/account_no_address_add"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="@style/AppTheme.TextAppearance.Link"
+        android:text="@string/account_addresses_no_delivery_add_address"/>
+
+</LinearLayout>

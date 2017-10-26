@@ -2,8 +2,8 @@ package com.intermarche.moninter
 
 import com.intermarche.moninter.network.NetworkModule
 import com.intermarche.moninter.ui.RouterActivity
-import com.intermarche.moninter.ui.account.AccountActivity
-import com.intermarche.moninter.ui.account.AccountInfoActivity
+import com.intermarche.moninter.ui.account.account.AccountActivity
+import com.intermarche.moninter.ui.account.account.AccountInfoActivity
 import com.intermarche.moninter.ui.account.SignUpComponent
 import com.intermarche.moninter.ui.account.loyalty.BarcodeScannerModule
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity

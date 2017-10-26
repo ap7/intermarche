@@ -8,6 +8,7 @@ import com.intermarche.moninter.data.UserProfile
 import com.intermarche.moninter.data.account.Account.Country
 import com.intermarche.moninter.data.account.Account.Gender
 import com.intermarche.moninter.network.account.AccountService
+import com.intermarche.moninter.ui.account.AccountProfileViewModel.AccountProfileFormModel
 import com.intermarche.moninter.ui.account.SignUpViewModel.SignUpFormModel
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyFormModel
@@ -54,4 +55,10 @@ class SignUpModule {
         val form = LoyaltyFormModel(defaultCountry = countries.find { it.code == "FRA" })
         return LoyaltyViewModel(accountService, userProfile, form, barCodeEmitter, countries, genders, optinValues, true)
     }
+
+    @SignUpScope
+    @Provides
+    fun provideAccountProfileViewModel(accountService: AccountService,
+                                       userProfile: UserProfile,
+                                       genders: List<Gender>): AccountProfileViewModel = AccountProfileViewModel(accountService, userProfile, AccountProfileFormModel(), genders)
 }

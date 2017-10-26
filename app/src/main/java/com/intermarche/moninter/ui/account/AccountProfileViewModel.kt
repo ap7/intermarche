@@ -1,0 +1,43 @@
+package com.intermarche.moninter.ui.account
+
+import com.intermarche.moninter.data.UserProfile
+import com.intermarche.moninter.data.account.Account.Gender
+import com.intermarche.moninter.data.account.AccountRequestBuilder
+import com.intermarche.moninter.network.account.AccountService
+import io.reactivex.Completable
+
+
+class AccountProfileViewModel(private val accountService: AccountService,
+                              val userProfile: UserProfile,
+                              val form: AccountProfileFormModel,
+                              val genders: List<Gender>) {
+
+    init {
+        userProfile.getAccount()?.let { account ->
+            form.apply {
+                gender = account.gender
+                lastName = account.lastName
+                firstName = account.firstName
+                birthDate = account.birthDate
+            }
+        }
+    }
+
+    fun updateAccount(): Completable {
+        AccountRequestBuilder.createAccount {
+            gender = form.gender
+            firstName = form.firstName
+            lastName = form.lastName
+            birthDate = form.birthDate
+        }.let {
+            return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, it)
+        }
+    }
+
+    data class AccountProfileFormModel (
+        var gender: Gender? = null,
+        var firstName: String? = null,
+        var lastName: String? = null,
+        var birthDate: String? = null)
+
+}

@@ -2,6 +2,8 @@ package com.intermarche.moninter.ui
 
 import android.app.Activity
 import com.intermarche.moninter.ui.account.AccountActivity
+import com.intermarche.moninter.ui.account.AccountInfoActivity
+import com.intermarche.moninter.ui.account.AccountProfileActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyPendingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltySetupActivity
@@ -22,7 +24,9 @@ object NavigationBehaviour {
                     && source !is LoyaltySetupActivity
                     && source !is LoyaltyPendingActivity) source.goTo(LoyaltyActivity.createIntent(source))
             4 -> if (source !is AccountActivity
-                         && source !is AccountAuthenticationActivity) source.goTo(AccountActivity.createIntent(source))
+                    && source !is AccountProfileActivity
+                    && source !is AccountInfoActivity
+                    && source !is AccountAuthenticationActivity) source.goTo(AccountActivity.createIntent(source))
         }
     }
 

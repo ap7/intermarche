@@ -23,6 +23,15 @@
         <activity android:name=".ui.account.AccountActivity"
                   android:label="@string/account_title"/>
 
+        <activity android:name=".ui.account.AccountInfoActivity"
+                  android:label="@string/account_info_title"
+                  android:parentActivityName=".ui.account.AccountActivity"/>
+
+        <activity android:name=".ui.account.AccountProfileActivity"
+                  android:label="@string/account_profile_title"
+                  android:windowSoftInputMode="adjustPan"
+                  android:parentActivityName=".ui.account.AccountInfoActivity"/>
+
         <activity android:name=".ui.account.loyalty.LoyaltyActivity"
                   android:label="@string/loyalty_title"/>
 

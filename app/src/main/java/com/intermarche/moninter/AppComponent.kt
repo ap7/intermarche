@@ -3,6 +3,7 @@ package com.intermarche.moninter
 import com.intermarche.moninter.network.NetworkModule
 import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.account.AccountActivity
+import com.intermarche.moninter.ui.account.AccountInfoActivity
 import com.intermarche.moninter.ui.account.SignUpComponent
 import com.intermarche.moninter.ui.account.loyalty.BarcodeScannerModule
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -32,6 +33,7 @@ interface AppComponent {
     fun inject(activity: LoyaltyActivity)
     fun inject(activity: LoyaltyPendingActivity)
     fun inject(activity: AccountActivity)
+    fun inject(activity: AccountInfoActivity)
     fun inject(activity: ShoppingCartActivity)
     fun inject(activity: HomeActivity)
 }

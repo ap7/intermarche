@@ -7,6 +7,7 @@ import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.UserSession
 import com.intermarche.moninter.ui.account.AccountActivity
+import com.intermarche.moninter.ui.account.AccountProfileActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltySetupActivity
@@ -27,7 +28,8 @@ class RouterActivity : BaseActivity() {
                 LoyaltyStoreActivity::class.java.name,
                 LoyaltyActivity::class.java.name,
                 LoyaltyLinkingActivity::class.java.name,
-                AccountActivity::class.java.name)
+                AccountActivity::class.java.name,
+                AccountProfileActivity::class.java.name)
 
 
         fun goTo(source: Activity, intent: Intent) {
@@ -64,6 +66,11 @@ class RouterActivity : BaseActivity() {
                     finish()
                 }
                 AccountActivity::class.java.name -> {
+                    val toolbarTitleResource = R.string.account_title
+                    startActivity(AccountAuthenticationActivity.createIntent(this, toolbarTitleResource))
+                    finish()
+                }
+                AccountProfileActivity::class.java.name -> {
                     val toolbarTitleResource = R.string.account_title
                     startActivity(AccountAuthenticationActivity.createIntent(this, toolbarTitleResource))
                     finish()

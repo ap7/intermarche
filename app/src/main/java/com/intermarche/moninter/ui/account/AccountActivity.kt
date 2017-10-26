@@ -31,7 +31,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, 4) {
         nameView.text = userProfile.getAccount()?.let {
             "${it.firstName} ${it.lastName}"
         }
-        profileView.setOnClickListener { goTo(AccountProfileActivity.createIntent(this)) }
+        profileView.setOnClickListener { goTo(AccountInfoActivity.createIntent(this)) }
 
     }
 }

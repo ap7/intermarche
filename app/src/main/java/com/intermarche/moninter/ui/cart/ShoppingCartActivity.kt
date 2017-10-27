@@ -136,13 +136,13 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         val updateCart = { viewModel.updateShoppingCart(product.ean13, newQuantity) }
         if (oldQuantity != 0 && newQuantity == 0) {
-            // Le produit va être supprimé du panier
+            // Product will be removed
             val remove = view.removeItem(product)
             if (remove.run()) {
                 showSnackbar(R.string.shopping_cart_cancel_deletion_message) {
-                    // On remet le produit dans la liste
+                    // Product is put back to the list view
                     it.setAction(R.string.shopping_cart_cancel_deletion_action, { remove.undo() })
-                    // On supprime le produit du panier
+                    // Product is removed from cart
                     it.onDismissed { updateCart() }
                 }
             }

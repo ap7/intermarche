@@ -18,6 +18,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
+import java.util.Locale
 
 @RunWith(MockitoJUnitRunner::class)
 class NetworkAccountServiceTest {
@@ -35,7 +36,7 @@ class NetworkAccountServiceTest {
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
         onLinePreferences = IntermarcheOnlinePreferences(prefsStorage, Gson())
         accountApi = httpApiFactory.createHttpAPi<AccountApi>()
-        accountService = NetworkAccountService(accountApi, onLinePreferences, listOf(), listOf(), Gson())
+        accountService = NetworkAccountService(accountApi, onLinePreferences, listOf(), listOf(), Gson(), Locale.FRANCE)
     }
 
     @Test

@@ -28,7 +28,7 @@ android {
         versionName generateVersionName()
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
-        def base_url = "\"http://api-qa-red.mousquetaires.com/\""
+        def base_url = "\"http://api-int-red.mousquetaires.com/\""
         buildConfigField "String", "ACCOUNT_API_BASE_URL", base_url
         buildConfigField "String", "PRODUCT_API_BASE_URL", base_url
         buildConfigField "String", "STORE_API_BASE_URL", base_url

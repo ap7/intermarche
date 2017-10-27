@@ -28,7 +28,8 @@ class NetworkAccountService(private val accountApi: AccountApi,
                             private val onlinePreferences: OnlinePreferences,
                             private val genders: List<Gender>,
                             private val countries: List<Country>,
-                            private val gson: Gson) : AccountService {
+                            private val gson: Gson,
+                            private val locale: Locale) : AccountService {
 
     override fun identifyCard(accountId: String, account: AccountRequest): Completable {
         return Completable.create { emitter ->
@@ -90,7 +91,8 @@ class NetworkAccountService(private val accountApi: AccountApi,
                         postCode = postCode,
                         city = city,
                         country = country?.code,
-                        addressValidationDate = DateFormatter.format(LocalDate.now(), Locale.getDefault()),
+                        addressValidationDate = DateFormatter.format(LocalDate.now(), locale),
+                        emailValidationDate = DateFormatter.format(LocalDate.now(), locale),
                         addressValidationStatus = 1,
                         loyaltyCardNumber = loyaltyCardNumber,
                         loyaltyStoreId = loyaltyStoreId,

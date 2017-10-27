@@ -23,7 +23,8 @@ class AccountJson(@SerializedName("email") val email: String?,
                   @SerializedName("numfid") val loyaltyCardNumber: String?,
                   @SerializedName("veutCarteDemat") val isCreatingLoyaltyCard: Boolean?,
                   @SerializedName("statutAdrOrda") private val addressValidationStatus: Int?,
-                  @SerializedName("dateAdrOrda") private val addressValidationDate: String?) {
+                  @SerializedName("dateAdrOrda") private val addressValidationDate: String?,
+                  @SerializedName("dateEmailOrda") private val emailValidationDate: String?) {
 
 
     class OptinJson(@SerializedName("nom") val name: String,

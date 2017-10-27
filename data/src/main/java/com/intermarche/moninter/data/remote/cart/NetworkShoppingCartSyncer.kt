@@ -11,6 +11,7 @@ import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.LocalDateTime
+import org.threeten.bp.ZonedDateTime
 import java.util.concurrent.Executor
 
 class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
@@ -44,7 +45,7 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
         return shoppingCartApi.synchronize(ShoppingCartSynchronizeRequest(items.toJson(), events.map { it.toJson() }))
                 .map { response ->
                     SynchronizedItems.FilledSynchronizedItems(
-                            LocalDateTime.parse(response.lastSynchronizedDate),
+                            ZonedDateTime.parse(response.lastSynchronizedDate).toLocalDateTime(),
                             response.products.map { Item.create(it.toProduct(), it.quantity) }
                     )
                 }

@@ -75,11 +75,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
         recyclerView.postDelayed({ recyclerView.scrollToPosition(position) }, 10)
     }
 
-    private fun updateProductCell(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model, newQuantity: Int) {
-        adapter.setItemAt(position, model.copy(quantity = newQuantity))
-        view.quantity = newQuantity
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -152,18 +147,21 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
                     searchProgressBar.visibility = View.INVISIBLE
                 }
 
-        disposables += viewModel.observeErrors().subscribe { error ->
-            searchProgressBar.visibility = View.INVISIBLE
-            val message = when (error) {
-                is NetworkUnavailableException, is ServiceUnavailableException -> R.string.search_error_service_unavailable
-                is BusinessException -> R.string.search_error_business
-                else -> R.string.search_error_unexpected
-            }
-            displaySnackbar(message, R.string.search_snackbar_cta_retry) { snackbar ->
-                snackbar.dismiss()
-                viewModel.retrySearch()
-            }
-        }
+        disposables += viewModel.observeErrors()
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { error ->
+                    searchProgressBar.visibility = View.INVISIBLE
+                    val message = when (error) {
+                        is NetworkUnavailableException, is ServiceUnavailableException -> R.string.search_error_service_unavailable
+                        is BusinessException -> R.string.search_error_business
+                        else -> R.string.search_error_unexpected
+                    }
+                    displaySnackbar(message, R.string.search_snackbar_cta_retry) { snackbar ->
+                        snackbar.dismiss()
+                        viewModel.retrySearch()
+                        searchProgressBar.visibility = View.VISIBLE
+                    }
+                }
 
         disposables += viewModel.observeShoppingCart().observeOn(ItmSchedulers.mainThread()).subscribe { (price, count) ->
             shoppingCartView.update(price, count)

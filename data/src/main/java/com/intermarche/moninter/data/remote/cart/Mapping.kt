@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.Product
 import com.intermarche.moninter.domain.ShoppingCart
 import com.intermarche.moninter.domain.ShoppingCartEventRepository.Event
 import org.threeten.bp.LocalDateTime
+import org.threeten.bp.ZoneId
 import org.threeten.bp.format.DateTimeFormatter
 
 // Event
@@ -40,5 +41,5 @@ fun Product.toJson() = ShoppingCartSynchronizeRequest.ShoppingCartJson.ItemJson.
         privateData
 )
 
-fun LocalDateTime.toJson() = format(DateTimeFormatter.ISO_DATE_TIME)
+fun LocalDateTime.toJson() = atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)!!
 

@@ -18,11 +18,8 @@ class AccountAddressesActivity : NavigableActivity(layout.account_addresses_acti
     }
 
     @Inject lateinit var accountAddressesViewModel: AccountAddressesViewModel
-    private val addresses by lazy {
-        rootView().let {
-            AccountAddressesView(findViewById(id.account_addresses_list))
-        }
-    }
+    private val addresses by lazy {AccountAddressesView(rootView().findViewById(id.account_addresses_list))}
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,9 +32,9 @@ class AccountAddressesActivity : NavigableActivity(layout.account_addresses_acti
 
     override fun onResume() {
         super.onResume()
-        accountAddressesViewModel.userProfile.getAccount()?.let {
+        accountAddressesViewModel.userProfile.getAccount()?.address?.let {
             addresses.setData(listOf(UiAddressHeaderItem(getString(R.string.account_addresses_billing_address)),
-                                     UiAddressItem(it.address!!, it.postCode!!, it.city!!, it.country!!.label),
+                                     UiAddressItem(it),
                                      UiAddressHeaderItem(getString(R.string.account_addresses_delivery_addresses)),
                                      UiNoAddressItem()))
         }

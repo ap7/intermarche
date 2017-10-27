@@ -43,12 +43,14 @@ class LoyaltyViewModel(private val accountService: AccountService,
                 firstName = account.firstName
                 birthDate = account.birthDate
                 gender = account.gender
-                address = account.address
-                building = account.building
-                sublocality = account.sublocality
-                postCode = account.postCode
-                city = account.city
-                country = account.country
+                account.address?.let {
+                    address = it.address
+                    building = it.building
+                    sublocality = it.sublocality
+                    postCode = it.zipCode
+                    city = it.city
+                    country = it.country
+                }
                 email = account.email
                 phone = account.cellPhone ?: account.phone
             }

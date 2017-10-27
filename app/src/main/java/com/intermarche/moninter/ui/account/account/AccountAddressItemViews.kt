@@ -13,10 +13,10 @@ class AccountAddressItemView(override val view: View) : ViewHolderDelegate<UiAdd
     private val countryView = view.findViewById<TextView>(R.id.account_address_country)
 
     override fun bindItem(item: UiAddressItem, withPosition: Int) {
-        item.apply {
+        item.address.apply {
             addressView.text = address
             zipCityView.text = "$zipCode $city"
-            countryView.text = country
+            countryView.text = country.label
         }
     }
 }

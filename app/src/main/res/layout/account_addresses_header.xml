@@ -1,22 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:orientation="vertical">
-
-    <View style="@style/separatorHorizontal"/>
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/address_top_bottom_separator">
 
     <TextView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/account_address_header_title"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:padding="@dimen/value_16dp"
-    style="@style/AppTheme.TextAppearance.Title.H4"
-    android:background="@color/off_white"
-    tools:text="Adresse de livraison"/>
+        android:id="@+id/account_address_header_title"
+        style="@style/AppTheme.TextAppearance.Title.H4"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/value_16dp"
+        tools:text="Adresse de livraison"/>
 
-    <View style="@style/separatorHorizontal"/>
 </LinearLayout>

@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.account.SignUpEmailActivity
@@ -45,7 +44,7 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authent
             setTitle(intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title))
         }
 
-        loginButton.setOnClickListener({ SignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, string.signin_default_title), string.signin_default_desc, RouterActivity.SIGNIN_REQUEST_CODE) })
+        loginButton.setOnClickListener({ SignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, RouterActivity.SIGNIN_REQUEST_CODE) })
         registerButton.setOnClickListener({ goTo(SignUpEmailActivity.createIntent(this)) })
     }
 }

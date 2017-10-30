@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.search
 
 import android.app.Activity
 import android.os.Bundle
+import android.support.v7.util.DiffUtil
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.SearchView
@@ -17,6 +18,8 @@ import com.intermarche.moninter.network.NetworkUnavailableException
 import com.intermarche.moninter.network.ServiceUnavailableException
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.search.ProductCellLayout.Model
+import com.intermarche.moninter.ui.search.SearchAdapter.DiffUtilCallback
 import com.intermarche.moninter.ui.search.SearchAdapter.OnItemClickListener
 import com.intermarche.moninter.ui.search.SearchListHeaderLayout.OnSortOrderClickListener
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -37,7 +40,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
 
     companion object {
         private const val STATE_RECYCLERVIEW = "STATE_RECYCLERVIEW"
-        private const val STATE_ADAPTER = "STATE_ADAPTER"
 
         fun createIntent(source: Activity) = source.intentFor<SearchActivity>()
     }
@@ -130,8 +132,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
                 }
 
         disposables += viewModel.observeSearchResults()
+                .scan(Pair<List<Model>, DiffUtil.DiffResult?>(listOf(), null)) { (oldModels, _), newModels ->
+                    newModels to DiffUtil.calculateDiff(DiffUtilCallback(oldModels, newModels), false)
+                }
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { results ->
+                .subscribe { (results, diff) ->
                     snackbars.forEach { it.dismiss() }
                     searchListResultHeader.bind(results.size)
 
@@ -140,7 +145,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
                             sortOrderDrawerManager.openDrawer()
                         }
                     }
-                    adapter.setData(results)
+                    adapter.updateData(results, diff)
                     if (results.isEmpty()) {
                         recyclerView.emptyView = emptyView.apply { setText(R.string.search_zero_results) }
                     }
@@ -176,12 +181,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putParcelable(STATE_RECYCLERVIEW, recyclerView.layoutManager.onSaveInstanceState())
-        outState.putParcelable(STATE_ADAPTER, adapter.onSaveInstanceState())
     }
 
     override fun onRestoreInstanceState(savedInstanceState: Bundle) {
         super.onRestoreInstanceState(savedInstanceState)
-        adapter.onRestoreInstanceState(savedInstanceState.getParcelable(STATE_ADAPTER))
         recyclerView.layoutManager.onRestoreInstanceState(savedInstanceState.getParcelable(STATE_RECYCLERVIEW))
     }
 }

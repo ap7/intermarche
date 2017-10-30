@@ -17,12 +17,14 @@ import java.text.DecimalFormatSymbols
 import java.util.Currency
 import java.util.Locale
 
-class UiCartItem(val cartItem: Item,
-                 locale: Locale,
-                 currency: Currency,
-                 val isAvailable: Boolean = cartItem.product.isAvailable) : MixedDelegate.Item {
+data class UiCartItem(val cartItem: Item,
+                      private val locale: Locale,
+                      private val currency: Currency,
+                      val isAvailable: Boolean = cartItem.product.isAvailable) : MixedDelegate.Item {
 
     override val viewType = R.id.type_shopping_cart_item
+
+    val id = cartItem.product.ean13
 
     val description = with(cartItem.product) {
         SpannableStringBuilder(brand?.let { "$it - $label" } ?: label).apply {

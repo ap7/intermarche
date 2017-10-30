@@ -23,7 +23,6 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.onDismissed
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.showSnackbar
 import io.reactivex.disposables.CompositeDisposable
@@ -134,22 +133,14 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantity)
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
-        val updateCart = { viewModel.updateShoppingCart(product.ean13, newQuantity) }
+        viewModel.updateShoppingCart(product.ean13, newQuantity)
         if (oldQuantity != 0 && newQuantity == 0) {
-            // Product will be removed
-            val remove = view.removeItem(product)
-            if (remove.run()) {
-                showSnackbar(R.string.shopping_cart_cancel_deletion_message) {
-                    // Product is put back to the list view
-                    it.setAction(R.string.shopping_cart_cancel_deletion_action, { remove.undo() })
-                    // Product is removed from cart
-                    it.onDismissed { updateCart() }
-                }
+            showSnackbar(R.string.shopping_cart_cancel_deletion_message) {
+                it.setAction(R.string.shopping_cart_cancel_deletion_action, { viewModel.addToShoppingCart(product, oldQuantity) })
             }
-        } else {
-            updateCart()
         }
     }
+
 }
 
 

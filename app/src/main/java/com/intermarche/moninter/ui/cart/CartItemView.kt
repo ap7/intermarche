@@ -25,7 +25,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
     private val bottomSpacerView = view.findViewById<View>(R.id.bottom)
     private val deleteView = view.findViewById<View>(R.id.cart_item_unavailable_delete)
 
-    override fun bindItem(item: UiCartItem, withPosition: Int) {
+    override fun bindItem(item: UiCartItem) {
         item.apply {
             descriptionView.apply {
                 text = description

@@ -36,9 +36,9 @@ inline fun <reified T : View> View.inflateStub(resId: Int) = findViewById<ViewSt
 
 fun View.fadeIn(duration: AnimationDuration = MEDIUM) {
     if (visibility != View.VISIBLE) {
-        animate().alpha(0f)
+        alpha = 0.0f
         visibility = View.VISIBLE
-        animate().alpha(1f)
+        animate().alpha(1.0f)
                 .setDuration(duration.duration)
                 .setListener(null)
     }
@@ -46,7 +46,7 @@ fun View.fadeIn(duration: AnimationDuration = MEDIUM) {
 
 fun View.fadeOut(duration: AnimationDuration = MEDIUM, gone: Boolean = false) {
     if (visibility == View.VISIBLE) {
-        animate().alpha(0f)
+        animate().alpha(0.0f)
                 .setDuration(duration.duration)
                 .setListener(object : AnimatorListenerAdapter() {
                     override fun onAnimationEnd(animation: Animator) {
@@ -62,6 +62,7 @@ fun View.show(animated: Boolean = false) {
     } else {
         visibility = View.VISIBLE
     }
+    alpha = 1.0f
 }
 
 fun View.hide(animated: Boolean = false) {

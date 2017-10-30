@@ -7,17 +7,16 @@ import com.intermarche.moninter.utils.show
 
 class EmptyCartView(view: View, onFavouriteProductsAction: () -> Unit) {
 
-    private val view = view.findViewById<View>(R.id.empty_view)
-
-    init {
-        view.findViewById<View>(R.id.empty_action).setOnClickListener { onFavouriteProductsAction() }
-    }
+    private val actionView = view.findViewById<View>(R.id.empty_action).apply { setOnClickListener { onFavouriteProductsAction() } }
+    private val views = ids.map { view.findViewById<View>(it) }
 
     fun hide() {
-        view.hide(animated = true)
+        views.forEach { it.hide(animated = true) }
     }
 
     fun show() {
-        view.show(animated = true)
+        views.forEach { it.show(animated = true) }
     }
 }
+
+private val ids = arrayOf(R.id.empty_image, R.id.empty_title, R.id.empty_message, R.id.empty_message, R.id.empty_action)

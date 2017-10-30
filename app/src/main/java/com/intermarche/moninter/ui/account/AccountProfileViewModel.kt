@@ -5,6 +5,7 @@ import com.intermarche.moninter.data.account.Account.Gender
 import com.intermarche.moninter.data.account.AccountRequestBuilder
 import com.intermarche.moninter.network.account.AccountService
 import io.reactivex.Completable
+import org.threeten.bp.LocalDate
 
 
 class AccountProfileViewModel(private val accountService: AccountService,
@@ -22,6 +23,8 @@ class AccountProfileViewModel(private val accountService: AccountService,
             }
         }
     }
+
+    val legalSubscriptionBirthDate: LocalDate = LocalDate.now().minusYears(18)
 
     fun updateAccount(): Completable {
         AccountRequestBuilder.createAccount {

@@ -39,6 +39,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         fun createIntent(source: Activity) = source.intentFor<AccountProfileActivity>()
     }
 
+    private val genderSpinnerInputLayout by bindView<FormTextInputLayout>(R.id.account_profil_textinput_gender)
     private val genderSpinner by bindView<AutoCompleteSpinner>(R.id.account_profil_gender_autocomplete)
     private val firstNameView by bindView<FormTextInputLayout>(R.id.account_profil_textinput_firstname)
     private val lastNameView by bindView<FormTextInputLayout>(R.id.account_profil_textinput_lastname)
@@ -75,6 +76,8 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
     }
 
     private fun initViews() {
+        disableHintAnimation()
+
         genderSpinner.apply {
             setAdapter(ArrayAdapter(context, android.R.layout.simple_spinner_item, viewModel.genders))
             setOnItemClickListener { _, _, position, _ ->
@@ -116,11 +119,8 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
             setOnClickListener { view ->
                 post { hideKeyboard(view) }
                 post {
-                    showBirthDatePicker(listener, if (viewModel.form.birthDate != null) {
-                                                      DateFormatter.parse(viewModel.form.birthDate!!, locale)
-                                                  } else {
-                                                      LocalDate.now().minusYears(18)
-                                                  })
+                    val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(viewModel.form.birthDate!!, locale) }
+                    (birthDate ?: viewModel.legalSubscriptionBirthDate).let { date -> showBirthDatePicker(listener, date) }
                 }
             }
             setOnFocusChangeListener { view, hasFocus ->
@@ -130,7 +130,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
                 }
             }
         }
-
+        enableHintAnimation()
         submitButton.setOnClickListener { submitForm() }
     }
 
@@ -180,5 +180,19 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
                             }
                         }
                 )
+    }
+
+    private fun disableHintAnimation() {
+        genderSpinnerInputLayout.isHintAnimationEnabled = false
+        firstNameView.isHintAnimationEnabled = false
+        lastNameView.isHintAnimationEnabled = false
+        birthDateView.isHintAnimationEnabled = false
+    }
+
+    private fun enableHintAnimation() {
+        genderSpinnerInputLayout.isHintAnimationEnabled = true
+        firstNameView.isHintAnimationEnabled = true
+        lastNameView.isHintAnimationEnabled = true
+        birthDateView.isHintAnimationEnabled = true
     }
 }

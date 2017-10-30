@@ -5,6 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:minHeight="@dimen/product_cell_min_height"
     android:background="@color/white"
     android:paddingBottom="@dimen/value_4dp"
     android:paddingStart="@dimen/value_8dp"
@@ -49,7 +50,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:orientation="horizontal"
-        app:layout_constraintGuide_begin="115dp"/>
+        app:layout_constraintGuide_begin="107dp"/>
 
     <android.support.v4.widget.Space android:id="@+id/bottom"
                                      android:layout_width="match_parent"

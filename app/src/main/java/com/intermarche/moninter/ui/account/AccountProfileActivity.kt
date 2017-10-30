@@ -27,6 +27,7 @@ import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.toast
 import io.reactivex.disposables.CompositeDisposable
+import org.threeten.bp.LocalDate
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
@@ -114,7 +115,13 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
             keyListener = null
             setOnClickListener { view ->
                 post { hideKeyboard(view) }
-                post { showBirthDatePicker(listener) }
+                post {
+                    showBirthDatePicker(listener, if (viewModel.form.birthDate != null) {
+                                                      DateFormatter.parse(viewModel.form.birthDate!!, locale)
+                                                  } else {
+                                                      LocalDate.now().minusYears(18)
+                                                  })
+                }
             }
             setOnFocusChangeListener { view, hasFocus ->
                 if (hasFocus) {
@@ -127,8 +134,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         submitButton.setOnClickListener { submitForm() }
     }
 
-    private fun showBirthDatePicker(listener: OnDateSetListener) {
-        val birthDate = viewModel.form.birthDate.let { DateFormatter.parse(viewModel.form.birthDate!!, locale) }
+    private fun showBirthDatePicker(listener: OnDateSetListener, birthDate: LocalDate) {
 
         DatePickerDialog(this,
                          listener,

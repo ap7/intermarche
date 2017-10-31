@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.account.loyalty
 import android.app.Activity
 import android.os.Bundle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.UserProfile
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector

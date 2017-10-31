@@ -3,7 +3,7 @@ package com.intermarche.moninter.network.cart
 import com.intermarche.moninter.data.remote.cart.ShoppingCartApi
 import com.intermarche.moninter.data.remote.cart.ShoppingCartSynchronizeRequest
 import com.intermarche.moninter.data.remote.cart.ShoppingCartSynchronizeResponse
-import com.intermarche.moninter.network.HttpApiFactory
+import com.intermarche.moninter.data.remote.HttpApiFactory
 import com.intermarche.moninter.network.ProductApiTest
 import com.intermarche.moninter.utils.MockServer
 import io.reactivex.observers.TestObserver

@@ -17,7 +17,7 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import com.intermarche.moninter.MonInterApplication
 import com.intermarche.moninter.R
-import com.intermarche.moninter.network.NetworkInfo
+import com.intermarche.moninter.data.remote.NetworkInfo
 import com.intermarche.moninter.ui.RouterActivity
 
 

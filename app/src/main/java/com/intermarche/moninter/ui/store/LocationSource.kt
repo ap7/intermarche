@@ -4,7 +4,7 @@ import android.Manifest.permission
 import android.content.Context
 import android.provider.Settings
 import android.provider.Settings.SettingNotFoundException
-import com.intermarche.moninter.data.store.LatLon
+import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.utils.isPermissionGranted
 import io.reactivex.Maybe
 

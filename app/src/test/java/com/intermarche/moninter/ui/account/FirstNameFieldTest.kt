@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.account
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.account.Field.FirstNameField
-import com.intermarche.moninter.ui.account.Field.LastNameField
+import com.intermarche.moninter.ui.Field.FirstNameField
+import com.intermarche.moninter.ui.Field.LastNameField
 import com.intermarche.moninter.utils.Either
 import org.junit.Test
 import org.junit.runner.RunWith

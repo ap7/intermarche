@@ -8,8 +8,8 @@ import android.widget.LinearLayout
 import android.widget.LinearLayout.LayoutParams
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.store.Store
-import com.intermarche.moninter.data.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint
@@ -83,19 +83,19 @@ class StoreDetailLayoutManager(private val rootView: View) {
                     val d = context.resources.displayMetrics.density
                     val padding = (dpValue * d).toInt()
 
-                    if (it.eCommerceServices != null && it.eCommerceServices.isNotEmpty()) {
+                    if (it.eCommerceServices != null && it.eCommerceServices!!.isNotEmpty()) {
                         val accessModesLayout = LinearLayout(this.context)
                         setExpandableHeaderParam(accessModesLayout, padding)
                         setEcommerceServices(this, accessModesLayout, store)
                     }
 
-                    if (it.openingDays != null && it.openingDays.isNotEmpty()) {
+                    if (it.openingDays != null && it.openingDays!!.isNotEmpty()) {
                         val openingDaysLayout = LinearLayout(this.context)
                         setExpandableHeaderParam(openingDaysLayout, padding)
                         setOpeningDays(this, openingDaysLayout, store)
                     }
 
-                    if (it.services != null && it.services.isNotEmpty()) {
+                    if (it.services != null && it.services!!.isNotEmpty()) {
                         val servicesLayout = LinearLayout(this.context)
                         setExpandableHeaderParam(servicesLayout, padding)
                         setServices(this, servicesLayout, store)

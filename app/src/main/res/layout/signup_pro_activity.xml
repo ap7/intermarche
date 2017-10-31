@@ -9,7 +9,7 @@
     android:focusable="true"
     android:focusableInTouchMode="true"
     android:orientation="vertical"
-    tools:context="com.intermarche.moninter.ui.account.SignUpProActivity">
+    tools:context=".ui.account.signup.SignUpProActivity">
 
     <android.support.v7.widget.Toolbar
         android:id="@+id/signup_pro_toolbar"
@@ -39,7 +39,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <com.intermarche.moninter.ui.account.FormTextInputLayout
+            <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_gender"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -58,9 +58,9 @@
                     android:layout_height="wrap_content"
                     />
 
-            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
-            <com.intermarche.moninter.ui.account.FormTextInputLayout
+            <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_firstname"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -79,9 +79,9 @@
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
                     />
-            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
-            <com.intermarche.moninter.ui.account.FormTextInputLayout
+            <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_lastname"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -101,10 +101,10 @@
                     android:maxLines="1"
                     />
 
-            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
 
-            <com.intermarche.moninter.ui.account.FormTextInputLayout
+            <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_email"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -124,9 +124,9 @@
                     android:maxLines="1"
                     />
 
-            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
-            <com.intermarche.moninter.ui.account.FormTextInputLayout
+            <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_company_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -146,9 +146,9 @@
                     android:maxLines="1"
                     />
 
-            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
-            <com.intermarche.moninter.ui.account.FormTextInputLayout
+            <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_siren"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -168,9 +168,9 @@
                     android:maxLines="1"
                     />
 
-            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
-            <com.intermarche.moninter.ui.account.FormTextInputLayout
+            <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_address"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -190,9 +190,9 @@
                     android:maxLines="1"
                     />
 
-            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
-            <com.intermarche.moninter.ui.account.FormTextInputLayout
+            <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_sublocality"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -211,9 +211,9 @@
                     android:maxLines="1"
                     />
 
-            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
-            <com.intermarche.moninter.ui.account.FormTextInputLayout
+            <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_building"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -232,9 +232,9 @@
                     android:maxLines="1"
                     />
 
-            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
-            <com.intermarche.moninter.ui.account.FormTextInputLayout
+            <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_postcode"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -254,9 +254,9 @@
                     android:maxLines="1"
                     />
 
-            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
-            <com.intermarche.moninter.ui.account.FormTextInputLayout
+            <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_locality"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -276,9 +276,9 @@
                     android:maxLines="1"
                     />
 
-            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
-            <com.intermarche.moninter.ui.account.FormTextInputLayout
+            <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_country"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -297,9 +297,9 @@
                     android:layout_height="wrap_content"
                     />
 
-            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
-            <com.intermarche.moninter.ui.account.FormTextInputLayout
+            <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_phone"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -319,7 +319,7 @@
                     android:maxLines="1"
                     />
 
-            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
             <TextView
                 style="@style/AppTheme.TextAppearance.Title.H4"
@@ -352,7 +352,7 @@
                 android:paddingTop="@dimen/form_field_vertical_margin"
                 android:text="@string/signup_pro_optin_email"/>
 
-            <com.intermarche.moninter.ui.account.FormTextInputLayout
+            <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_optin_email"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -372,7 +372,7 @@
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"/>
 
-            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
             <TextView
                 style="@style/AppTheme.TextAppearance"
@@ -384,7 +384,7 @@
                 android:paddingTop="@dimen/form_field_vertical_margin"
                 android:text="@string/signup_pro_optin_sms"/>
 
-            <com.intermarche.moninter.ui.account.FormTextInputLayout
+            <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_optin_sms"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -404,7 +404,7 @@
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"/>
 
-            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
             <TextView
                 style="@style/AppTheme.TextAppearance"
@@ -417,7 +417,7 @@
                 android:text="@string/signup_pro_optin_mail"/>
 
 
-            <com.intermarche.moninter.ui.account.FormTextInputLayout
+            <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_optin_mail"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -437,7 +437,7 @@
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"/>
 
-            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
             <TextView
                 style="@style/AppTheme.TextAppearance"
@@ -449,7 +449,7 @@
                 android:paddingTop="@dimen/form_field_vertical_margin"
                 android:text="@string/signup_pro_optin_share_details"/>
 
-            <com.intermarche.moninter.ui.account.FormTextInputLayout
+            <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_optin_share_details"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -470,7 +470,7 @@
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"/>
 
-            </com.intermarche.moninter.ui.account.FormTextInputLayout>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
             <com.intermarche.moninter.ui.widget.LoadingButton
                 android:id="@+id/signup_pro_next_button"

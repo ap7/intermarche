@@ -8,7 +8,6 @@ import android.view.Menu
 import android.view.MenuItem
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.cart.ShoppingCartViewModel
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.Product
 import com.intermarche.moninter.domain.ShoppingCart.Item

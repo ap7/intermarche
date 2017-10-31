@@ -1,7 +1,7 @@
 package com.intermarche.moninter
 
-import com.intermarche.moninter.ui.account.SignUpComponent
-import com.intermarche.moninter.ui.account.SignUpModule
+import com.intermarche.moninter.ui.account.signup.SignUpComponent
+import com.intermarche.moninter.ui.account.signup.SignUpModule
 import com.intermarche.moninter.ui.account.signin.SignInComponent
 import com.intermarche.moninter.ui.account.signin.SignInModule
 

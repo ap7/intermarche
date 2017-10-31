@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.home
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.IntermarcheLocalPreferences
-import com.intermarche.moninter.data.PreferencesStorage
+import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.MemoryShoppingCart
 import com.intermarche.moninter.domain.Product
 import com.intermarche.moninter.domain.Product.MeasureUnitCalculated

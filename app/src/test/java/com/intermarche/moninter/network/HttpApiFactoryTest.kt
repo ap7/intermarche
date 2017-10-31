@@ -1,6 +1,11 @@
 package com.intermarche.moninter.network
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.data.remote.BadRequestException
+import com.intermarche.moninter.data.remote.BusinessException
+import com.intermarche.moninter.data.remote.HttpApiFactory
+import com.intermarche.moninter.data.remote.NetworkUnavailableException
+import com.intermarche.moninter.data.remote.UnexpectedHttpException
 import com.intermarche.moninter.utils.MockServer
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver

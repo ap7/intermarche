@@ -4,9 +4,8 @@ import com.google.common.truth.Expect
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.data.account.Account.Country
-import com.intermarche.moninter.ui.account.Field.PasswordField
-import com.intermarche.moninter.ui.account.Field.PhoneField
+import com.intermarche.moninter.domain.Account.Country
+import com.intermarche.moninter.ui.Field.PhoneField
 import com.intermarche.moninter.utils.Either
 import org.junit.Rule
 import org.junit.Test

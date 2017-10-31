@@ -1,16 +1,16 @@
 package com.intermarche.moninter.data
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.data.store.LatLon
-import com.intermarche.moninter.data.store.Store
-import com.intermarche.moninter.data.store.Store.AccessMode
-import com.intermarche.moninter.data.store.Store.Address
-import com.intermarche.moninter.data.store.Store.Contact
-import com.intermarche.moninter.data.store.Store.ECommerceService
-import com.intermarche.moninter.data.store.Store.Service
-import com.intermarche.moninter.data.store.toStore
-import com.intermarche.moninter.network.store.StoreJson
-import com.intermarche.moninter.network.store.StoreJson.OpeningDay
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.Store.Address
+import com.intermarche.moninter.domain.store.Store.Contact
+import com.intermarche.moninter.domain.store.Store.ECommerceService
+import com.intermarche.moninter.domain.store.Store.Service
+import com.intermarche.moninter.data.remote.store.StoreJson
+import com.intermarche.moninter.data.remote.store.StoreJson.OpeningDayJson
+import com.intermarche.moninter.data.remote.store.StoreJson.TimeSlotJson
 import org.junit.Test
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -25,26 +25,26 @@ class StoreTest {
         val storeJson = StoreJson(pos = "50302",
                                   tradeNameLabel = "INTERMARCHE",
                                   modelLabel = "CONTACT",
-                                  address = StoreJson.Address(address = "AVENUE DE LORRAINE",
-                                                              additionalAddress = "LE REPEROUX",
-                                                              postCode = "87290",
-                                                              latitude = 46.13396,
-                                                              longitude = 1.27541,
-                                                              townLabel = "CHATEAUPONSAC",
-                                                              region = null),
-                                  services = listOf(StoreJson.Service("bou", "Boucherie"),
-                                                    StoreJson.Service("ess24", "Station service 24/24"),
-                                                    StoreJson.Service("D", "Drive"),
-                                                    StoreJson.Service("D24", "Drive 24")),
-                                  contact = StoreJson.Contact(tel = "0555765758",
-                                                              mail = "PDV50302@MOUSQUETAIRES.COM",
-                                                              fax = "0555765900",
-                                                              mobile = null),
+                                  address = StoreJson.AddressJson(address = "AVENUE DE LORRAINE",
+                                                                  additionalAddress = "LE REPEROUX",
+                                                                  postCode = "87290",
+                                                                  latitude = 46.13396,
+                                                                  longitude = 1.27541,
+                                                                  townLabel = "CHATEAUPONSAC",
+                                                                  region = null),
+                                  services = listOf(StoreJson.ServiceJson("bou", "Boucherie"),
+                                                    StoreJson.ServiceJson("ess24", "Station service 24/24"),
+                                                    StoreJson.ServiceJson("D", "Drive"),
+                                                    StoreJson.ServiceJson("D24", "Drive 24")),
+                                  contact = StoreJson.ContactJson(tel = "0555765758",
+                                                                  mail = "PDV50302@MOUSQUETAIRES.COM",
+                                                                  fax = "0555765900",
+                                                                  mobile = null),
                                   distance = 22834,
                                   eCommerceServices = listOf("D", "D24"),
-                                  openingDays = listOf(OpeningDay("monday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("tuesday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("wednesday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))))
+                                  openingDays = listOf(OpeningDayJson("monday", mutableListOf(TimeSlotJson("09:00", "20:00"))),
+                                                       OpeningDayJson("tuesday", mutableListOf(TimeSlotJson("09:00", "20:00"))),
+                                                       OpeningDayJson("wednesday", mutableListOf(TimeSlotJson("09:00", "20:00"))))
 
 
         )
@@ -86,30 +86,30 @@ class StoreTest {
         val storeJson = StoreJson(pos = "50302",
                                   tradeNameLabel = "INTERMARCHE",
                                   modelLabel = "CONTACT",
-                                  address = StoreJson.Address(address = "AVENUE DE LORRAINE",
-                                                              additionalAddress = "LE REPEROUX",
-                                                              postCode = "87290",
-                                                              latitude = 46.13396,
-                                                              longitude = 1.27541,
-                                                              townLabel = "CHATEAUPONSAC",
-                                                              region = null),
-                                  services = listOf(StoreJson.Service("bou", "Boucherie"),
-                                                    StoreJson.Service("ess24", "Station service 24/24"),
-                                                    StoreJson.Service("D", "Drive"),
-                                                    StoreJson.Service("D24", "Drive 24")),
-                                  contact = StoreJson.Contact(tel = "0555765758",
-                                                              mail = "PDV50302@MOUSQUETAIRES.COM",
-                                                              fax = "0555765900",
-                                                              mobile = null),
+                                  address = StoreJson.AddressJson(address = "AVENUE DE LORRAINE",
+                                                                  additionalAddress = "LE REPEROUX",
+                                                                  postCode = "87290",
+                                                                  latitude = 46.13396,
+                                                                  longitude = 1.27541,
+                                                                  townLabel = "CHATEAUPONSAC",
+                                                                  region = null),
+                                  services = listOf(StoreJson.ServiceJson("bou", "Boucherie"),
+                                                    StoreJson.ServiceJson("ess24", "Station service 24/24"),
+                                                    StoreJson.ServiceJson("D", "Drive"),
+                                                    StoreJson.ServiceJson("D24", "Drive 24")),
+                                  contact = StoreJson.ContactJson(tel = "0555765758",
+                                                                  mail = "PDV50302@MOUSQUETAIRES.COM",
+                                                                  fax = "0555765900",
+                                                                  mobile = null),
                                   distance = 22834,
                                   eCommerceServices = listOf("D", "D24"),
-                                  openingDays = listOf(OpeningDay("monday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"), StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("tuesday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"), StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("wednesday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("thursday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"), StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("friday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"), StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("saturday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"), StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("sunday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))))
+                                  openingDays = listOf(OpeningDayJson("monday", mutableListOf(TimeSlotJson("08:00", "12:45"), TimeSlotJson("14:00", "19:45"))),
+                                                       OpeningDayJson("tuesday", mutableListOf(TimeSlotJson("08:00", "12:45"), TimeSlotJson("14:00", "19:45"))),
+                                                       OpeningDayJson("wednesday", mutableListOf(TimeSlotJson("09:00", "20:00"))),
+                                                       OpeningDayJson("thursday", mutableListOf(TimeSlotJson("08:00", "12:45"), TimeSlotJson("14:00", "19:45"))),
+                                                       OpeningDayJson("friday", mutableListOf(TimeSlotJson("08:00", "12:45"), TimeSlotJson("14:00", "19:45"))),
+                                                       OpeningDayJson("saturday", mutableListOf(TimeSlotJson("08:00", "12:45"), TimeSlotJson("14:00", "19:45"))),
+                                                       OpeningDayJson("sunday", mutableListOf(TimeSlotJson("08:00", "12:45"))))
 
 
         )
@@ -131,35 +131,35 @@ class StoreTest {
         val storeJson = StoreJson(pos = "50302",
                                   tradeNameLabel = "INTERMARCHE",
                                   modelLabel = "CONTACT",
-                                  address = StoreJson.Address(address = "AVENUE DE LORRAINE",
-                                                              additionalAddress = "LE REPEROUX",
-                                                              postCode = "87290",
-                                                              latitude = 46.13396,
-                                                              longitude = 1.27541,
-                                                              townLabel = "CHATEAUPONSAC",
-                                                              region = null),
-                                  services = listOf(StoreJson.Service("bou", "Boucherie"),
-                                                    StoreJson.Service("ess24", "Station service 24/24"),
-                                                    StoreJson.Service("D", "Drive"),
-                                                    StoreJson.Service("D24", "Drive 24")),
-                                  contact = StoreJson.Contact(tel = "0555765758",
-                                                              mail = "PDV50302@MOUSQUETAIRES.COM",
-                                                              fax = "0555765900",
-                                                              mobile = null),
+                                  address = StoreJson.AddressJson(address = "AVENUE DE LORRAINE",
+                                                                  additionalAddress = "LE REPEROUX",
+                                                                  postCode = "87290",
+                                                                  latitude = 46.13396,
+                                                                  longitude = 1.27541,
+                                                                  townLabel = "CHATEAUPONSAC",
+                                                                  region = null),
+                                  services = listOf(StoreJson.ServiceJson("bou", "Boucherie"),
+                                                    StoreJson.ServiceJson("ess24", "Station service 24/24"),
+                                                    StoreJson.ServiceJson("D", "Drive"),
+                                                    StoreJson.ServiceJson("D24", "Drive 24")),
+                                  contact = StoreJson.ContactJson(tel = "0555765758",
+                                                                  mail = "PDV50302@MOUSQUETAIRES.COM",
+                                                                  fax = "0555765900",
+                                                                  mobile = null),
                                   distance = 22834,
                                   eCommerceServices = listOf("D", "D24"),
-                                  openingDays = listOf(OpeningDay("monday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))),
-                                                       OpeningDay("monday", mutableListOf(StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("tuesday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))),
-                                                       OpeningDay("tuesday", mutableListOf(StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("wednesday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("thursday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))),
-                                                       OpeningDay("thursday", mutableListOf(StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("friday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))),
-                                                       OpeningDay("friday", mutableListOf(StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("saturday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))),
-                                                       OpeningDay("saturday", mutableListOf(StoreJson.TimeSlot("14:00", "19:45"))),
-                                                       OpeningDay("sunday", mutableListOf(StoreJson.TimeSlot("08:00", "12:45"))))
+                                  openingDays = listOf(OpeningDayJson("monday", mutableListOf(TimeSlotJson("08:00", "12:45"))),
+                                                       OpeningDayJson("monday", mutableListOf(TimeSlotJson("14:00", "19:45"))),
+                                                       OpeningDayJson("tuesday", mutableListOf(TimeSlotJson("08:00", "12:45"))),
+                                                       OpeningDayJson("tuesday", mutableListOf(TimeSlotJson("14:00", "19:45"))),
+                                                       OpeningDayJson("wednesday", mutableListOf(TimeSlotJson("09:00", "20:00"))),
+                                                       OpeningDayJson("thursday", mutableListOf(TimeSlotJson("08:00", "12:45"))),
+                                                       OpeningDayJson("thursday", mutableListOf(TimeSlotJson("14:00", "19:45"))),
+                                                       OpeningDayJson("friday", mutableListOf(TimeSlotJson("08:00", "12:45"))),
+                                                       OpeningDayJson("friday", mutableListOf(TimeSlotJson("14:00", "19:45"))),
+                                                       OpeningDayJson("saturday", mutableListOf(TimeSlotJson("08:00", "12:45"))),
+                                                       OpeningDayJson("saturday", mutableListOf(TimeSlotJson("14:00", "19:45"))),
+                                                       OpeningDayJson("sunday", mutableListOf(TimeSlotJson("08:00", "12:45"))))
 
 
         )
@@ -181,26 +181,26 @@ class StoreTest {
         val storeJson = StoreJson(pos = "50302",
                                   tradeNameLabel = "INTERMARCHE",
                                   modelLabel = "CONTACT",
-                                  address = StoreJson.Address(address = "AVENUE DE LORRAINE",
-                                                              additionalAddress = "LE REPEROUX",
-                                                              postCode = "87290",
-                                                              latitude = 46.13396,
-                                                              longitude = 1.27541,
-                                                              townLabel = "CHATEAUPONSAC",
-                                                              region = null),
-                                  services = listOf(StoreJson.Service("bou", "Boucherie"),
-                                                    StoreJson.Service("ess24", "Station service 24/24"),
-                                                    StoreJson.Service("D", "Drive"),
-                                                    StoreJson.Service("D24", "Drive 24")),
-                                  contact = StoreJson.Contact(tel = "0555765758",
-                                                              mail = "PDV50302@MOUSQUETAIRES.COM",
-                                                              fax = "0555765900",
-                                                              mobile = null),
+                                  address = StoreJson.AddressJson(address = "AVENUE DE LORRAINE",
+                                                                  additionalAddress = "LE REPEROUX",
+                                                                  postCode = "87290",
+                                                                  latitude = 46.13396,
+                                                                  longitude = 1.27541,
+                                                                  townLabel = "CHATEAUPONSAC",
+                                                                  region = null),
+                                  services = listOf(StoreJson.ServiceJson("bou", "Boucherie"),
+                                                    StoreJson.ServiceJson("ess24", "Station service 24/24"),
+                                                    StoreJson.ServiceJson("D", "Drive"),
+                                                    StoreJson.ServiceJson("D24", "Drive 24")),
+                                  contact = StoreJson.ContactJson(tel = "0555765758",
+                                                                  mail = "PDV50302@MOUSQUETAIRES.COM",
+                                                                  fax = "0555765900",
+                                                                  mobile = null),
                                   distance = 22834,
                                   eCommerceServices = listOf("D", "D24"),
-                                  openingDays = listOf(OpeningDay("monday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("tuesday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("wednesday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))))
+                                  openingDays = listOf(OpeningDayJson("monday", mutableListOf(TimeSlotJson("09:00", "20:00"))),
+                                                       OpeningDayJson("tuesday", mutableListOf(TimeSlotJson("09:00", "20:00"))),
+                                                       OpeningDayJson("wednesday", mutableListOf(TimeSlotJson("09:00", "20:00"))))
 
 
         )
@@ -217,27 +217,27 @@ class StoreTest {
         val storeJson = StoreJson(pos = "50302",
                                   tradeNameLabel = "INTERMARCHE",
                                   modelLabel = "CONTACT",
-                                  address = StoreJson.Address(address = "AVENUE DE LORRAINE",
-                                                              additionalAddress = "LE REPEROUX",
-                                                              postCode = "87290",
-                                                              latitude = 46.13396,
-                                                              longitude = 1.27541,
-                                                              townLabel = "CHATEAUPONSAC",
-                                                              region = null),
-                                  services = listOf(StoreJson.Service("bou", "Boucherie"),
-                                                    StoreJson.Service("ess24", "Station service 24/24"),
-                                                    StoreJson.Service("D", "Drive"),
-                                                    StoreJson.Service("D24", "Drive 24")),
-                                  contact = StoreJson.Contact(tel = "0555765758",
-                                                              mail = "PDV50302@MOUSQUETAIRES.COM",
-                                                              fax = "0555765900",
-                                                              mobile = null),
+                                  address = StoreJson.AddressJson(address = "AVENUE DE LORRAINE",
+                                                                  additionalAddress = "LE REPEROUX",
+                                                                  postCode = "87290",
+                                                                  latitude = 46.13396,
+                                                                  longitude = 1.27541,
+                                                                  townLabel = "CHATEAUPONSAC",
+                                                                  region = null),
+                                  services = listOf(StoreJson.ServiceJson("bou", "Boucherie"),
+                                                    StoreJson.ServiceJson("ess24", "Station service 24/24"),
+                                                    StoreJson.ServiceJson("D", "Drive"),
+                                                    StoreJson.ServiceJson("D24", "Drive 24")),
+                                  contact = StoreJson.ContactJson(tel = "0555765758",
+                                                                  mail = "PDV50302@MOUSQUETAIRES.COM",
+                                                                  fax = "0555765900",
+                                                                  mobile = null),
                                   distance = 22834,
                                   eCommerceServices = listOf("D", "D24"),
-                                  openingDays = listOf(OpeningDay("monday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("tuesday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("wednesday", mutableListOf(StoreJson.TimeSlot("09:00", "20:00"))),
-                                                       OpeningDay("thursday", mutableListOf()))
+                                  openingDays = listOf(OpeningDayJson("monday", mutableListOf(TimeSlotJson("09:00", "20:00"))),
+                                                       OpeningDayJson("tuesday", mutableListOf(TimeSlotJson("09:00", "20:00"))),
+                                                       OpeningDayJson("wednesday", mutableListOf(TimeSlotJson("09:00", "20:00"))),
+                                                       OpeningDayJson("thursday", mutableListOf()))
 
 
         )

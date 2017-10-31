@@ -1,7 +1,6 @@
 package com.intermarche.moninter
 
 import android.app.Application
-import com.intermarche.moninter.network.NetworkModule
 
 open class BaseApplication : Application() {
 

@@ -18,7 +18,7 @@
         android:paddingStart="@dimen/form_horizontal_margin"
 		android:focusableInTouchMode="true">
 
-        <com.intermarche.moninter.ui.account.FormTextInputLayout
+        <com.intermarche.moninter.ui.FormTextInputLayout
             android:id="@+id/signup_identity_form_pro_textinput_company_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -34,9 +34,9 @@
                 android:inputType="text"
                 />
 
-        </com.intermarche.moninter.ui.account.FormTextInputLayout>
+        </com.intermarche.moninter.ui.FormTextInputLayout>
 
-        <com.intermarche.moninter.ui.account.FormTextInputLayout
+        <com.intermarche.moninter.ui.FormTextInputLayout
             android:id="@+id/signup_identity_form_pro_textinput_gender"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -51,9 +51,9 @@
                 android:layout_height="wrap_content"
                 android:hint="@string/signup_identity_pro_field_gender"/>
 
-        </com.intermarche.moninter.ui.account.FormTextInputLayout>
+        </com.intermarche.moninter.ui.FormTextInputLayout>
 
-        <com.intermarche.moninter.ui.account.FormTextInputLayout
+        <com.intermarche.moninter.ui.FormTextInputLayout
             android:id="@+id/signup_identity_form_pro_textinput_lastname"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -69,9 +69,9 @@
                 android:inputType="textPersonName"
                 />
 
-        </com.intermarche.moninter.ui.account.FormTextInputLayout>
+        </com.intermarche.moninter.ui.FormTextInputLayout>
 
-        <com.intermarche.moninter.ui.account.FormTextInputLayout
+        <com.intermarche.moninter.ui.FormTextInputLayout
             android:id="@+id/signup_identity_form_pro_textinput_firstname"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -89,7 +89,7 @@
                 android:inputType="textPersonName"
                 />
 
-        </com.intermarche.moninter.ui.account.FormTextInputLayout>
+        </com.intermarche.moninter.ui.FormTextInputLayout>
 
 
         <Button

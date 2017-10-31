@@ -6,16 +6,16 @@ import android.text.SpannableStringBuilder
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.data.LocalPreferences
-import com.intermarche.moninter.data.ProductRepository
-import com.intermarche.moninter.data.ProductRepository.Query
-import com.intermarche.moninter.data.ProductRepository.SortOrder
+import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.ProductRepository
+import com.intermarche.moninter.domain.ProductRepository.Query
+import com.intermarche.moninter.domain.ProductRepository.SortOrder
 import com.intermarche.moninter.domain.Product
 import com.intermarche.moninter.domain.ShoppingCart
 import com.intermarche.moninter.domain.asObservable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.network.NetworkInfo
-import com.intermarche.moninter.network.NetworkInfoService
+import com.intermarche.moninter.data.remote.NetworkInfo
+import com.intermarche.moninter.data.remote.NetworkInfoService
 import com.intermarche.moninter.utils.PriceFormatter
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
@@ -26,7 +26,6 @@ import io.reactivex.functions.Function4
 import io.reactivex.rxkotlin.Observables
 import timber.log.Timber
 import java.text.DecimalFormatSymbols
-import java.util.Currency
 import java.util.Locale
 
 class SearchViewModel(private val networkInfoService: NetworkInfoService,

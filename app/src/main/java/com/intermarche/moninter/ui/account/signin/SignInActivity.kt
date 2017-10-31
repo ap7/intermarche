@@ -9,9 +9,9 @@ import android.widget.TextView
 import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.network.UnauthorizedException
+import com.intermarche.moninter.data.remote.UnauthorizedException
 import com.intermarche.moninter.rx.plusAssign
-import com.intermarche.moninter.ui.account.SignUpEmailActivity
+import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView

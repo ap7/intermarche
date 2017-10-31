@@ -1,10 +1,11 @@
 package com.intermarche.moninter.network
 
+import com.intermarche.moninter.data.remote.HttpApiFactory
 import com.intermarche.moninter.data.remote.product.ProductJson
 import com.intermarche.moninter.data.remote.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.data.remote.product.ProductJson.UnitSalesPriceTypeJson
-import com.intermarche.moninter.network.product.ProductApi
-import com.intermarche.moninter.network.product.ProductsSearchResponse
+import com.intermarche.moninter.data.remote.product.ProductApi
+import com.intermarche.moninter.data.remote.product.ProductsSearchResponse
 import com.intermarche.moninter.utils.MockServer
 import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse

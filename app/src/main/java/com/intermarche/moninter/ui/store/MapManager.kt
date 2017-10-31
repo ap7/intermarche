@@ -8,8 +8,8 @@ import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.maps.android.clustering.algo.NonHierarchicalDistanceBasedAlgorithm
 import com.google.maps.android.clustering.algo.PreCachingAlgorithmDecorator
-import com.intermarche.moninter.data.store.LatLon
-import com.intermarche.moninter.data.store.LatLonBounds
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.LatLonBounds
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Single

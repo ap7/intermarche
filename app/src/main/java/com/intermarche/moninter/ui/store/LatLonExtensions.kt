@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.store
 import android.location.Location
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.LatLngBounds
-import com.intermarche.moninter.data.store.LatLon
-import com.intermarche.moninter.data.store.LatLonBounds
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.LatLonBounds
 
 fun LatLon.distance(other: LatLon): Int {
     return FloatArray(3).apply {

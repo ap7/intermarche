@@ -12,7 +12,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.color
-import com.intermarche.moninter.data.store.Store
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.rx.plusAssign
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.store.StoreLocatorActivity

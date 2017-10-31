@@ -1,9 +1,9 @@
 package com.intermarche.moninter.ui.store
 
-import com.intermarche.moninter.data.UserProfile
-import com.intermarche.moninter.data.store.LatLon
-import com.intermarche.moninter.data.store.LatLonBounds
-import com.intermarche.moninter.data.store.StoreRepository
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.LatLonBounds
+import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given

@@ -6,22 +6,22 @@ import android.content.Context
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.gson.Gson
-import com.intermarche.moninter.core.cart.ShoppingCartViewModel
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.IntermarcheUserProfile
-import com.intermarche.moninter.data.LocalPreferences
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.data.MonInterDatabase
 import com.intermarche.moninter.data.MonInterSQliteOpenHelper
 import com.intermarche.moninter.data.NetworkProductRepository
-import com.intermarche.moninter.data.OnlinePreferences
-import com.intermarche.moninter.data.PreferencesStorage
-import com.intermarche.moninter.data.ProductRepository
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.ProductRepository
 import com.intermarche.moninter.data.ReactivePersistedShoppingCartEventRepository
-import com.intermarche.moninter.data.UserProfile
-import com.intermarche.moninter.data.account.Account.Country
-import com.intermarche.moninter.data.account.Account.Gender
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.Account.Country
+import com.intermarche.moninter.domain.Account.Gender
 import com.intermarche.moninter.data.remote.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.remote.cart.ShoppingCartApi
 import com.intermarche.moninter.domain.MemoryShoppingCart
@@ -29,15 +29,15 @@ import com.intermarche.moninter.domain.ShoppingCart
 import com.intermarche.moninter.domain.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.ShoppingCartSyncer
 import com.intermarche.moninter.domain.SyncedShoppingCart
-import com.intermarche.moninter.network.AndroidNetworkInfoService
-import com.intermarche.moninter.network.NetworkInfoService
-import com.intermarche.moninter.network.account.AccountApi
-import com.intermarche.moninter.network.account.AccountService
-import com.intermarche.moninter.network.account.DirectAccessSignInService
-import com.intermarche.moninter.network.account.NetworkAccountService
-import com.intermarche.moninter.network.account.SignInApi
-import com.intermarche.moninter.network.account.SignInService
-import com.intermarche.moninter.network.product.ProductApi
+import com.intermarche.moninter.data.remote.AndroidNetworkInfoService
+import com.intermarche.moninter.data.remote.NetworkInfoService
+import com.intermarche.moninter.data.remote.account.AccountApi
+import com.intermarche.moninter.data.remote.account.AccountService
+import com.intermarche.moninter.data.remote.account.DirectAccessSignInService
+import com.intermarche.moninter.data.remote.account.NetworkAccountService
+import com.intermarche.moninter.data.remote.account.SignInApi
+import com.intermarche.moninter.data.remote.account.SignInService
+import com.intermarche.moninter.data.remote.product.ProductApi
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
@@ -201,10 +201,10 @@ class AppModule(private val application: Application) {
                              genders: List<Gender>,
                              countries: List<Country>): SignInService {
         return DirectAccessSignInService(signInApi = signInApi,
-                                         accountApi = accountApi,
-                                         onlinePreferences = onlinePreferences,
-                                         gson = gson,
-                                         genders = genders,
-                                         countries = countries)
+                                                                                      accountApi = accountApi,
+                                                                                      onlinePreferences = onlinePreferences,
+                                                                                      gson = gson,
+                                                                                      genders = genders,
+                                                                                      countries = countries)
     }
 }

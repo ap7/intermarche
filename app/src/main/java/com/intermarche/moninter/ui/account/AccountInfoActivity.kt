@@ -9,6 +9,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.R.layout
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 

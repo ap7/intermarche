@@ -119,7 +119,13 @@ class SignUpIdentityFormPartFragment : Fragment() {
     }
 
     private fun attemptSubmit() {
-        if (formValidator.validateForm()) {
+        if (!formValidator.validateForm()) {
+            alertDialog = activity.showAlertDialog {
+                setTitle(R.string.signup_form_alert_title)
+                setMessage(R.string.signup_form_alert_body)
+                setPositiveButton(android.R.string.ok) { dialog, _ -> dialog.dismiss() }
+            }
+        } else {
             viewModel.createAccount()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())

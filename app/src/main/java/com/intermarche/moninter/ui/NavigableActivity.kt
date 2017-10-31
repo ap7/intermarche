@@ -19,7 +19,6 @@ import com.intermarche.moninter.utils.tint
 abstract class NavigableActivity(private val layoutId: Int, protected var navItemPosition: Int) : BaseActivity(R.layout.navigable_activity), OnTabSelectedListener {
 
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
-    internal val snackbars = arrayListOf<Snackbar>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -88,18 +87,5 @@ abstract class NavigableActivity(private val layoutId: Int, protected var navIte
     override fun onPause() {
         super.onPause()
         bottomNavigationTab.clearOnTabSelectedListeners()
-    }
-
-    fun displaySnackbar(messageResId: Int, actionResId: Int, action: (Snackbar) -> Unit) {
-        snackbars += Snackbar.make(findViewById(R.id.nav_bar_view_container), messageResId, Snackbar.LENGTH_INDEFINITE).apply {
-            setAction(actionResId) { action(this) }
-            setActionTextColor(getColorCompat(R.color.white))
-        }.apply { show() }
-    }
-
-    fun displaySnackbar(messageResId: Int, duration: Int = Snackbar.LENGTH_INDEFINITE) {
-        snackbars += Snackbar.make(findViewById(R.id.nav_bar_view_container), messageResId, duration).apply {
-            setActionTextColor(getColorCompat(R.color.white))
-        }.apply { show() }
     }
 }

@@ -2,11 +2,9 @@ package com.intermarche.moninter.utils
 
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
-import android.app.Activity
 import android.content.Context
 import android.content.res.TypedArray
 import android.graphics.drawable.Drawable
-import android.support.design.widget.Snackbar
 import android.support.design.widget.TextInputLayout
 import android.text.Editable
 import android.view.LayoutInflater
@@ -19,7 +17,6 @@ import com.bumptech.glide.RequestBuilder
 import com.bumptech.glide.request.RequestOptions
 import com.intermarche.moninter.glide.GrayscaleTransformation
 import com.intermarche.moninter.utils.AnimationDuration.MEDIUM
-import kotlin.LazyThreadSafetyMode.NONE
 
 
 inline fun <reified T> View.findById(resId: Int): T = findViewById<View>(resId) as T
@@ -131,24 +128,6 @@ enum class ImageOption(val action: (RequestBuilder<Drawable>, Context) -> Unit) 
 fun ImageView.cancelUrlLoading() {
     Glide.with(this).clear(this)
 }
-
-// Snackbar
-fun Activity.showSnackbar(text: String,
-                          view: View = rootView,
-                          duration: Int = Snackbar.LENGTH_LONG,
-                          configure: ((Snackbar) -> Unit)? = null) = Snackbar.make(view, text, duration).also { configure?.invoke(it) }.show()
-
-fun Activity.showSnackbar(text: Int,
-                          view: View = rootView,
-                          duration: Int = Snackbar.LENGTH_LONG,
-                          configure: ((Snackbar) -> Unit)? = null) = showSnackbar(view.context.getString(text), view, duration, configure)
-
-fun Snackbar.onDismissed(evenForAction: Boolean = false, action: (Snackbar) -> Unit) = addCallback(object : Snackbar.Callback() {
-    override fun onDismissed(snackbar: Snackbar, event: Int) {
-        super.onDismissed(snackbar, event)
-        if (evenForAction || event != DISMISS_EVENT_ACTION) action(snackbar)
-    }
-})
 
 
 

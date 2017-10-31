@@ -189,6 +189,8 @@
     <string name="signup_identity_pro_field_lastname">Nom du contact</string>
     <string name="signup_optin_spinner_hint">Sélectionner</string>
     <string name="signup_part_pro_title">Mon identité</string>
+    <string name="signup_form_alert_title">Il manque quelques informations</string>
+    <string name="signup_form_alert_body">Veuillez renseigner les champs obligatoires ou corriger les champs en erreur</string>
     <string name="signup_pro_cta">Créer mon compte</string>
     <string name="signup_pro_field_address">Adresse</string>
     <string name="signup_pro_field_building">Bât, résidence, immeuble</string>

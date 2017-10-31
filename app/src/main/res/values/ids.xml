@@ -2,4 +2,10 @@
 <resources>
     <item name="toolbar" type="id"/>
     <item name="toolbar_shopping_cart_summary" type="id"/>
+    
+    <item name="bottom_bar_store" type="id"/>
+    <item name="bottom_bar_shelves" type="id"/>
+    <item name="bottom_bar_favourites" type="id"/>
+    <item name="bottom_bar_loyalty" type="id"/>
+    <item name="bottom_bar_account" type="id"/>
 </resources>

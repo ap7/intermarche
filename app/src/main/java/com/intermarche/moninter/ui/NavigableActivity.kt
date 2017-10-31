@@ -60,11 +60,11 @@ abstract class NavigableActivity(private val layoutId: Int, protected var navIte
             addOnTabSelectedListener(this@NavigableActivity)
             removeAllTabs()
             rotationX = 180f
-            addTab(newTab().setCustomView(createNavBarItem(R.string.nav_bar_store, R.drawable.ic_store)), navItemPosition == 0)
-            addTab(newTab().setCustomView(createNavBarItem(R.string.nav_bar_shelves, R.drawable.ic_shelves)), navItemPosition == 1)
-            addTab(newTab().setCustomView(createNavBarItem(R.string.nav_bar_my_products, R.drawable.ic_my_products)), navItemPosition == 2)
-            addTab(newTab().setCustomView(createNavBarItem(R.string.nav_bar_loyalty, R.drawable.ic_loyalty)), navItemPosition == 3)
-            addTab(newTab().setCustomView(createNavBarItem(R.string.nav_bar_account, R.drawable.ic_account)), navItemPosition == 4)
+            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_store, R.string.nav_bar_store, R.drawable.ic_store)), navItemPosition == 0)
+            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_shelves, R.string.nav_bar_shelves, R.drawable.ic_shelves)), navItemPosition == 1)
+            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_favourites, R.string.nav_bar_my_products, R.drawable.ic_my_products)), navItemPosition == 2)
+            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_loyalty, R.string.nav_bar_loyalty, R.drawable.ic_loyalty)), navItemPosition == 3)
+            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_account, R.string.nav_bar_account, R.drawable.ic_account)), navItemPosition == 4)
         }
 
         (bottomNavigationTab.getTabAt(navItemPosition)?.customView as TextView).apply {
@@ -73,8 +73,9 @@ abstract class NavigableActivity(private val layoutId: Int, protected var navIte
         }
     }
 
-    private fun createNavBarItem(textResId: Int, imgResId: Int): TextView {
+    private fun createNavBarItem(viewId:Int, textResId: Int, imgResId: Int): TextView {
         return (inflate(R.layout.nav_bar_item) as TextView).apply {
+            id = viewId
             setText(textResId)
             setCompoundDrawablesRelativeWithIntrinsicBounds(0, imgResId, 0, 0)
         }

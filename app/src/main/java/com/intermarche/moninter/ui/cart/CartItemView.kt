@@ -8,8 +8,11 @@ import com.intermarche.moninter.domain.ShoppingCart.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.utils.ImageOption.DISABLED
 import com.intermarche.moninter.utils.cancelUrlLoading
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.loadUrl
 import com.intermarche.moninter.utils.removeOnClickListener
+import com.intermarche.moninter.utils.show
 
 class CartItemView(override val view: View, private val callbacks: Callbacks) : ViewHolderDelegate<UiCartItem> {
 
@@ -34,14 +37,14 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
             conditioningView.text = conditioning
             volumeView.apply {
                 text = volume
-                visibility = if (volume == null) View.INVISIBLE else View.VISIBLE
+                if (volume == null) hide() else show()
             }
             imageView.apply { imageUrl.let { if (isAvailable) loadUrl(it) else loadUrl(it, DISABLED) } }
 
             if (isAvailable) {
-                availableView.visibility = View.VISIBLE
-                bottomSpacerView.visibility = View.GONE
-                unavailableView.visibility = View.INVISIBLE
+                availableView.show()
+                bottomSpacerView.go()
+                unavailableView.hide()
 
                 productPriceView.text = productPrice
                 totalPriceView.text = totalPrice
@@ -50,9 +53,9 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                     setOnClickListener { callbacks.onQuantityClick(cartItem) }
                 }
             } else {
-                availableView.visibility = View.INVISIBLE
-                bottomSpacerView.visibility = View.VISIBLE
-                unavailableView.visibility = View.VISIBLE
+                availableView.hide()
+                bottomSpacerView.show()
+                unavailableView.show()
                 deleteView.setOnClickListener { callbacks.onDeleteClick(cartItem) }
             }
         }

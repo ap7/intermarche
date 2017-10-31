@@ -14,6 +14,7 @@
         <item name="android:windowBackground">@color/white</item>
         <item name="android:panelBackground">@color/white</item>
         <item name="android:homeAsUpIndicator">@drawable/ic_arrow_back</item>
+        <item name="colorButtonNormal">@color/light_grey</item>
     </style>
 
     <style name="AppTheme.Splash" parent="@style/Theme.AppCompat.Light.DarkActionBar">
@@ -205,7 +206,28 @@
         <item name="android:colorButtonNormal">?attr/colorAccent</item>
         <item name="android:textColor">@color/white</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:minHeight">48dp</item>
+        <item name="android:minHeight">@dimen/min_touch</item>
+        <item name="android:minWidth">@dimen/min_touch</item>
+        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:gravity">center_vertical|center_horizontal</item>
+    </style>
+
+    <style name="AppTheme.Button.Small" parent="AppTheme.Button">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="AppTheme.Button.Primary.Small" parent="AppTheme.Button.Small">
+        <item name="android:background">@drawable/bg_button_primary_small</item>
+        <item name="android:textColor">?android:attr/textColorPrimaryInverse</item>
+    </style>
+
+    <style name="AppTheme.Button.Secondary.Small" parent="AppTheme.Button.Small">
+        <item name="android:background">@drawable/bg_button_secondary_small</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
     </style>
 
     <style name="progressButtonStyle" parent="Widget.AppCompat.Button">
@@ -237,5 +259,21 @@
         <item name="android:layout_width">1dp</item>
         <item name="android:layout_height">match_parent</item>
         <item name="android:background">@color/grey_border</item>
+    </style>
+
+
+    <style name="AppTheme.TextAppearence.Cart.Item.Description"
+           parent="AppTheme.TextAppearence.ProductCell.Description">
+        <item name="android:textColor">@color/text_regular</item>
+    </style>
+
+    <style name="AppTheme.TextAppearence.Cart.Item.Conditioning"
+           parent="AppTheme.TextAppearence.ProductCell.Conditioning"/>
+
+    <style name="AppTheme.TextAppearence.Cart.Item.Unavailable" parent="AppTheme">
+        <item name="android:textColor">@color/intermarche_basket_red</item>
+        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
     </style>
 </resources>

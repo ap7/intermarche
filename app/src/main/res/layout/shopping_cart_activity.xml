@@ -14,18 +14,13 @@
         android:id="@+id/filled_view"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:visibility="invisible"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:layout_constraintBottom_toBottomOf="parent"/>
 
     <!-- EMPTY VIEW -->
-    <android.support.constraint.Group
-        android:id="@+id/empty_view"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:constraint_referenced_ids="empty_image, empty_title, empty_message, empty_action"/>
-
     <ImageView android:id="@+id/empty_image"
                android:layout_width="match_parent"
                android:layout_height="wrap_content"
@@ -34,6 +29,7 @@
                android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
                android:contentDescription="@null"
                android:src="@drawable/ic_cart_empty"
+               android:visibility="invisible"
                app:layout_constraintBottom_toTopOf="@+id/empty_title"
                app:layout_constraintTop_toBottomOf="@id/toolbar"
                app:layout_constraintVertical_chainStyle="packed"/>
@@ -45,6 +41,7 @@
               android:layout_marginEnd="@dimen/shopping_cart_empty_margin_horizontal"
               android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
               android:text="@string/shopping_cart_empty_title"
+              android:visibility="invisible"
               android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
               app:layout_constraintBottom_toTopOf="@+id/empty_message"
               app:layout_constraintTop_toBottomOf="@+id/empty_image"
@@ -56,6 +53,7 @@
               android:layout_marginEnd="@dimen/shopping_cart_empty_margin_horizontal"
               android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
               android:text="@string/shopping_cart_empty_message"
+              android:visibility="invisible"
               app:layout_constraintBottom_toTopOf="@+id/empty_action"
               app:layout_constraintTop_toBottomOf="@+id/empty_title"
               app:layout_constraintVertical_chainStyle="packed"/>
@@ -68,6 +66,7 @@
             android:layout_marginEnd="@dimen/shopping_cart_empty_margin_horizontal"
             android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
             android:text="@string/shopping_cart_empty_action_label"
+            android:visibility="invisible"
             android:theme="@style/AppTheme.Button"
             app:layout_constraintBottom_toBottomOf="parent"/>
 </android.support.constraint.ConstraintLayout>

@@ -12,8 +12,6 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.Space
 import android.widget.TextView
-import com.bumptech.glide.Glide
-import com.bumptech.glide.request.RequestOptions
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.Product
 import com.intermarche.moninter.domain.Product.ProductType.PPV
@@ -21,12 +19,14 @@ import com.intermarche.moninter.domain.Product.ProductType.PU
 import com.intermarche.moninter.domain.Product.ProductType.PUP
 import com.intermarche.moninter.domain.Product.ProductType.PUV
 import com.intermarche.moninter.domain.Product.ProductType.PVI
-import com.intermarche.moninter.glide.GrayscaleTransformation
+import com.intermarche.moninter.domain.isAvailable
 import com.intermarche.moninter.utils.CapacityFormatter
 import com.intermarche.moninter.utils.CharSequenceParcelConverter
+import com.intermarche.moninter.utils.ImageOption.DISABLED
 import com.intermarche.moninter.utils.QuantityFormatter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.loadUrl
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
 import org.parceler.ParcelPropertyConverter
@@ -155,13 +155,9 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             }
             this@ProductCellLayout.isExpanded = isExpanded
             this@ProductCellLayout.quantity = quantity
-            val isProductAvailable = product.stock?.let { it > 0 } ?: true
+            val isProductAvailable = product.isAvailable
             setProductAvailable(this, isProductAvailable)
-            Glide.with(this@ProductCellLayout).load(product.imageUrl).apply {
-                if (!isProductAvailable)
-                    apply(RequestOptions().transform(GrayscaleTransformation(this@ProductCellLayout.context)))
-            }.into(imageView)
-
+            imageView.apply { product.imageUrl.let { if (isProductAvailable) loadUrl(it) else loadUrl(it, DISABLED) } }
             closeQuickView.setOnClickListener {
                 listener?.onQuickViewClose(this)
             }

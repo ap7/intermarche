@@ -17,7 +17,6 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MOCK_PRODUCT_A
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.cart.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
-import com.intermarche.moninter.ui.search.QuantityContent
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.showAlertDialog
@@ -25,6 +24,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
+import com.intermarche.moninter.utils.showSnackbar
 import io.reactivex.disposables.CompositeDisposable
 import java.util.Currency
 import java.util.Locale
@@ -40,9 +40,10 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     @Inject lateinit var locale: Locale
 
     private val view by lazy {
-        rootView().let {
+        rootView.let {
             ShoppingCartView(FilledCartView(it.findViewById(R.id.filled_view),
-                                            { showQuantityPicker(it.item) }),
+                                            { showQuantityPicker(it) },
+                                            { viewModel.updateShoppingCart(it.product.ean13, 0) }),
                              EmptyCartView(it,
                                            { goTo(FavouriteActivity.createIntent(this)) }),
                              onStateChange = { invalidateOptionsMenu() })
@@ -106,6 +107,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         else -> super.onOptionsItemSelected(item)
     }
 
+
     /* ******************* */
     /*        Dialog       */
     /* ******************* */
@@ -123,15 +125,22 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         }
     }
 
+
     /* ******************* */
     /*   Quantity Picker   */
     /* ******************* */
 
     private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantity)
 
-    override fun onQuantityItemPicked(quantityItem: QuantityContent.Item, product: Product) {
-        viewModel.updateShoppingCart(product.ean13, quantityItem.units)
+    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
+        viewModel.updateShoppingCart(product.ean13, newQuantity)
+        if (oldQuantity != 0 && newQuantity == 0) {
+            showSnackbar(R.string.shopping_cart_cancel_deletion_message) {
+                it.setAction(R.string.shopping_cart_cancel_deletion_action, { viewModel.addToShoppingCart(product, oldQuantity) })
+            }
+        }
     }
+
 }
 
 

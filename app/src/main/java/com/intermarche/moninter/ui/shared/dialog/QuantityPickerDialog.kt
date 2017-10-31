@@ -15,11 +15,9 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.Product
-import com.intermarche.moninter.ui.search.QuantityContent
-import com.intermarche.moninter.ui.search.QuantityContent.Item
-import com.intermarche.moninter.ui.search.QuantityRecyclerViewAdapter
-import com.intermarche.moninter.ui.search.QuantityRecyclerViewAdapter.OnQuantityPickerListener
 import com.intermarche.moninter.ui.search.SmoothScrollLinearLayoutManager
+import com.intermarche.moninter.ui.shared.dialog.QuantityContent.Item
+import com.intermarche.moninter.ui.shared.dialog.QuantityRecyclerViewAdapter.OnQuantityPickerListener
 import com.intermarche.moninter.utils.FontProvider
 import com.intermarche.moninter.utils.FontProvider.FontType
 import com.intermarche.moninter.utils.inflate
@@ -30,7 +28,7 @@ import kotlin.LazyThreadSafetyMode.NONE
 class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
 
     interface OnDialogInteractionListener {
-        fun onQuantityItemPicked(quantityItem: Item, product: Product)
+        fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int)
     }
 
     private lateinit var product: Product
@@ -131,7 +129,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     }
 
     override fun onQuantityItemPicked(item: Item) {
-        listener?.onQuantityItemPicked(item, product)
+        listener?.onQuantityItemPicked(product, item.units, itemSelected)
         dismiss()
     }
 

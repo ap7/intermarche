@@ -2,6 +2,8 @@
 
     <!-- General -->
     <string name="cancel">Annuler</string>
+    <string name="delete">Supprimer</string>
+    <string name="replace">Remplacer</string>
 
 
     <string name="account_item_info_subtitle">Vos identifiants et vos adresses</string>
@@ -275,10 +277,15 @@
     <string name="shopping_cart_empty_message">Et si vous commenciez par faire un tour du côté de vos produits habituels\u00a0?</string>
     <string name="shopping_cart_empty_action_label">Mes produits habituels</string>
     <string name="shopping_cart_list_header_unavailable">Produits indisponibles (%d)</string>
+    <string name="shopping_cart_list_unavailable_message">Ce produit n\'est plus disponible</string>
+    <string name="shopping_cart_list_unavailable_delete">@string/delete</string>
+    <string name="shopping_cart_list_unavailable_replace">@string/replace</string>
     <string name="shopping_cart_dialog_empty_title">@string/shopping_cart_menu_empty</string>
     <string name="shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de votre Panier\u00a0?</string>
-    <string name="shopping_cart_dialog_empty_action_delete">Supprimer</string>
+    <string name="shopping_cart_dialog_empty_action_delete">@string/delete</string>
     <string name="shopping_cart_dialog_empty_action_cancel">@string/cancel</string>
+    <string name="shopping_cart_cancel_deletion_message">Le produit a été supprimé de votre Panier</string>
+    <string name="shopping_cart_cancel_deletion_action">@string/cancel</string>
 
 
     <!-- Account -->

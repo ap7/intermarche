@@ -188,7 +188,13 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
     override fun onResume() {
         super.onResume()
         button.setOnClickListener {
-            if (formValidator.validateForm()) {
+            if (!formValidator.validateForm()) {
+                alertDialog = showAlertDialog {
+                    setTitle(R.string.signup_form_alert_title)
+                    setMessage(R.string.signup_form_alert_body)
+                    setPositiveButton(android.R.string.ok) { dialog, _ -> dialog.dismiss() }
+                }
+            } else {
                 disposable += viewModel.createAccount()
                         .subscribeOn(ItmSchedulers.io())
                         .observeOn(ItmSchedulers.mainThread())

@@ -6,6 +6,7 @@ import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
+import android.support.design.widget.Snackbar
 import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
 import android.util.DisplayMetrics
@@ -15,6 +16,7 @@ import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import com.intermarche.moninter.MonInterApplication
+import com.intermarche.moninter.R
 import com.intermarche.moninter.network.NetworkInfo
 import com.intermarche.moninter.ui.RouterActivity
 
@@ -86,5 +88,16 @@ fun Context.convertPixelToDp(px: Int): Int {
 
 val Activity.rootView
     get() = findViewById<View>(android.R.id.content) as View
+
+fun Activity.displaySnackbar(messageResId: Int, actionResId: Int, duration: Int, action: (Snackbar) -> Unit): Snackbar {
+    return Snackbar.make(rootView, messageResId, duration).apply {
+        setAction(actionResId) { action(this) }
+        setActionTextColor(getColorCompat(R.color.white))
+    }.apply { show() }
+}
+
+fun Activity.displaySnackbar(messageResId: Int, duration: Int): Snackbar {
+    return Snackbar.make(rootView, messageResId, duration).apply { show() }
+}
 
 fun Context.toast(message: String, duration: Int = Toast.LENGTH_LONG) = Toast.makeText(this, message, duration).show()

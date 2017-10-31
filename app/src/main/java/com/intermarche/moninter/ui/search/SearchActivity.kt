@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.search
 
 import android.app.Activity
 import android.os.Bundle
+import android.support.design.widget.Snackbar
 import android.support.v7.util.DiffUtil
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
@@ -27,6 +28,7 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogIn
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
@@ -56,6 +58,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
     private val recyclerView by bindView<EmptyRecyclerView>(R.id.search_recyclerview)
     private val searchListResultHeader by bindView<SearchListHeaderLayout>(R.id.search_result_list_header)
     private val adapter by unsafeLazy { SearchAdapter(this).apply { setOnItemClickListener(this@SearchActivity) } }
+
+    private val snackbars = arrayListOf<Snackbar>()
+
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         viewModel.updateShoppingCart(product.ean13, newQuantity)
@@ -126,7 +131,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
         disposables += viewModel.observeNetworkInfo()
                 .filter { !it.isConnected }
                 .subscribe {
-                    displaySnackbar(R.string.search_snackbar_no_network, R.string.search_snackbar_cta_ok) { snackbar ->
+                    snackbars += displaySnackbar(R.string.search_snackbar_no_network, R.string.search_snackbar_cta_ok, Snackbar.LENGTH_INDEFINITE) { snackbar ->
                         snackbar.dismiss()
                     }
                 }
@@ -161,7 +166,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
                         is BusinessException -> R.string.search_error_business
                         else -> R.string.search_error_unexpected
                     }
-                    displaySnackbar(message, R.string.search_snackbar_cta_retry) { snackbar ->
+                    displaySnackbar(message, R.string.search_snackbar_cta_retry, Snackbar.LENGTH_INDEFINITE) { snackbar ->
                         snackbar.dismiss()
                         viewModel.retrySearch()
                         searchProgressBar.visibility = View.VISIBLE

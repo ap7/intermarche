@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.cart
 
 import android.app.Activity
 import android.os.Bundle
+import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
@@ -20,11 +21,11 @@ import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
-import com.intermarche.moninter.utils.showSnackbar
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import java.util.Currency
@@ -136,8 +137,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         viewModel.updateShoppingCart(product.ean13, newQuantity)
         if (oldQuantity != 0 && newQuantity == 0) {
-            showSnackbar(R.string.shopping_cart_cancel_deletion_message) {
-                it.setAction(R.string.shopping_cart_cancel_deletion_action, { viewModel.addToShoppingCart(product, oldQuantity) })
+            displaySnackbar(R.string.shopping_cart_cancel_deletion_message, R.string.shopping_cart_cancel_deletion_action, Snackbar.LENGTH_LONG) {
+                viewModel.addToShoppingCart(product, oldQuantity)
             }
         }
     }

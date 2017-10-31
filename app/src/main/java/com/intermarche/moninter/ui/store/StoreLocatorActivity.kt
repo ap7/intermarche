@@ -49,6 +49,7 @@ import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -297,9 +298,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 is BusinessException -> R.string.search_error_business
                 else -> R.string.search_error_unexpected
             }
-            displaySnackbar(message, R.string.search_snackbar_cta_ok) { snackbar ->
-                snackbar.dismiss()
-            }
+            displaySnackbar(message, R.string.search_snackbar_cta_ok, Snackbar.LENGTH_INDEFINITE) { snackbar -> snackbar.dismiss() }
         }
 
         compositeDisposable += storeMapManager.observeStoreSelection().subscribe {
@@ -374,12 +373,5 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
          * An unresolvable error has occurred and a connection to Google APIs could not be established.
          * Display an error message, or handle the failure silently
          **/
-    }
-
-    fun displaySnackbar(messageResId: Int, actionResId: Int, action: (Snackbar) -> Unit) {
-        snackbars += Snackbar.make(findViewById(android.R.id.content), messageResId, Snackbar.LENGTH_INDEFINITE).apply {
-            setAction(actionResId) { action(this) }
-            setActionTextColor(getColorCompat(R.color.white))
-        }.apply { show() }
     }
 }

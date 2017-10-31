@@ -72,7 +72,7 @@
     <string name="loyalty_store_title">Votre magasin fidélité</string>
     <string name="loyalty_success_button">Voir la carte</string>
     <string name="loyalty_success_creation_msg">Votre carte a bien été créée avec le numéro suivant : %1$s. Retrouvez la dans la rubrique "Ma Fidélité".
-        Vous allez également recevoir un email à l'adresse %2$s contenant votre numéro de carte. Veillez à conserver précieusement ce numéro.</string>
+        Vous allez également recevoir un email à l\'adresse %2$s contenant votre numéro de carte. Veillez à conserver précieusement ce numéro.</string>
     <string name="loyalty_success_creation_title">Votre carte a été bien créée</string>
     <string name="loyalty_success_linking_msg">Votre carte n° %s a bien été associée. Retrouvez dès à présent votre solde et vos avantages dans la rubrique "Ma Fidélité"</string>
     <string name="loyalty_success_linking_title">Votre carte a été bien associée</string>

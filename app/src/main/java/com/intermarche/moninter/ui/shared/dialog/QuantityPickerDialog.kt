@@ -21,8 +21,8 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityRecyclerViewAdapter.OnQ
 import com.intermarche.moninter.utils.FontProvider
 import com.intermarche.moninter.utils.FontProvider.FontType
 import com.intermarche.moninter.utils.inflate
+import com.intermarche.moninter.utils.unsafeLazy
 import org.parceler.Parcels
-import kotlin.LazyThreadSafetyMode.NONE
 
 
 class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
@@ -35,7 +35,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     private var position: Int = -1
     private var itemSelected: Int = 0
 
-    private val adapter by lazy(NONE) { QuantityRecyclerViewAdapter(activity, itemSelected).apply { setOnQuantityPickListener(this@QuantityPickerDialog) } }
+    private val adapter by unsafeLazy { QuantityRecyclerViewAdapter(activity, itemSelected).apply { setOnQuantityPickListener(this@QuantityPickerDialog) } }
 
     private var listener: OnDialogInteractionListener? = null
     private lateinit var recyclerView: RecyclerView

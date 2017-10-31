@@ -18,12 +18,13 @@ import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.utils.UndoableCommand
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.unsafeLazy
 
 class FilledCartView(private val view: RecyclerView,
                      modifyItemQuantity: (ShoppingCart.Item) -> Unit,
                      deleteItem: (ShoppingCart.Item) -> Unit) {
 
-    private val adapter by lazy {
+    private val adapter by unsafeLazy {
         val itemViewCallbacks = object : CartItemView.Callbacks {
             override fun onQuantityClick(item: ShoppingCart.Item) = modifyItemQuantity(item)
             override fun onDeleteClick(item: ShoppingCart.Item) = deleteItem(item)

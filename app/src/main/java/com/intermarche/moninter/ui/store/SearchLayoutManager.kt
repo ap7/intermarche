@@ -12,13 +12,14 @@ import android.view.View.OnFocusChangeListener
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.inputMethodManager
+import com.intermarche.moninter.utils.unsafeLazy
 import kotlin.LazyThreadSafetyMode.NONE
 
 class SearchLayoutManager(private val rootView: View) {
 
     private val searchView = rootView.findById<SearchView>(R.id.store_locator_toolbar_searchview)
 
-    private val suggestionsAdapter: SimpleCursorAdapter by lazy(NONE) {
+    private val suggestionsAdapter: SimpleCursorAdapter by unsafeLazy {
         val from = arrayOf("text")
         val to = intArrayOf(android.R.id.text1)
         SimpleCursorAdapter(rootView.context, layout.simple_spinner_dropdown_item, null, from, to, CursorAdapter.FLAG_REGISTER_CONTENT_OBSERVER)

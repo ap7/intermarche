@@ -22,8 +22,8 @@ import com.intermarche.moninter.ui.RouterActivity
 inline fun <reified T> Context.intentFor() = Intent(this, T::class.java)
 inline fun <reified T : Activity> Context.startActivity() = startActivity(intentFor<T>())
 
-inline fun <reified T : View?> Activity.bindView(viewId: Int): Lazy<T> = lazy(LazyThreadSafetyMode.NONE) { findViewById<View>(viewId) as T }
-inline fun <reified T : View?> Fragment.bindView(viewId: Int): Lazy<T> = lazy(LazyThreadSafetyMode.NONE) { view?.findViewById<View>(viewId) as T }
+inline fun <reified T : View?> Activity.bindView(viewId: Int): Lazy<T> = unsafeLazy { findViewById<View>(viewId) as T }
+inline fun <reified T : View?> Fragment.bindView(viewId: Int): Lazy<T> = unsafeLazy { view?.findViewById<View>(viewId) as T }
 
 val Context.activityContext: Activity?
     get() = findActivityContext()
@@ -88,4 +88,3 @@ val Activity.rootView
     get() = findViewById<View>(android.R.id.content) as View
 
 fun Context.toast(message: String, duration: Int = Toast.LENGTH_LONG) = Toast.makeText(this, message, duration).show()
-

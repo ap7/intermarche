@@ -228,5 +228,16 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                                                     @ParcelPropertyConverter(CharSequenceParcelConverter::class)
                                                     val priceOrigin: CharSequence?,
                                                     @ParcelPropertyConverter(CharSequenceParcelConverter::class)
-                                                    val unitMeasurePrice: CharSequence)
+                                                    val unitMeasurePrice: CharSequence) {
+
+        override fun equals(other: Any?): Boolean {
+            if (other == null || other !is Model) return false
+            return other.product == product && other.quantity == quantity
+        }
+
+        override fun hashCode(): Int {
+            return product.hashCode() + quantity.hashCode()
+        }
+
+    }
 }

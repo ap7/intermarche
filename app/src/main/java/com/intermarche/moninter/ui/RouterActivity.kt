@@ -16,8 +16,8 @@ import com.intermarche.moninter.ui.account.signin.AccountAuthenticationActivity
 import com.intermarche.moninter.ui.account.signin.SignInActivity
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.unsafeLazy
 import javax.inject.Inject
-import kotlin.LazyThreadSafetyMode.NONE
 
 class RouterActivity : BaseActivity() {
 
@@ -45,7 +45,7 @@ class RouterActivity : BaseActivity() {
 
     @Inject lateinit var userSession: UserSession
 
-    private val targetActivity by lazy(NONE) { intent!!.getParcelableExtra<Intent>(EXTRA_INTENT) }
+    private val targetActivity by unsafeLazy { intent!!.getParcelableExtra<Intent>(EXTRA_INTENT) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)

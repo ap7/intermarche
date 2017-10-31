@@ -30,10 +30,10 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import me.zhanghai.android.materialprogressbar.MaterialProgressBar
 import javax.inject.Inject
-import kotlin.LazyThreadSafetyMode.NONE
 
 
 class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemClickListener, OnDialogInteractionListener {
@@ -55,7 +55,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
     private val emptyView by bindView<TextView>(R.id.search_emptyview)
     private val recyclerView by bindView<EmptyRecyclerView>(R.id.search_recyclerview)
     private val searchListResultHeader by bindView<SearchListHeaderLayout>(R.id.search_result_list_header)
-    private val adapter by lazy(NONE) { SearchAdapter(this).apply { setOnItemClickListener(this@SearchActivity) } }
+    private val adapter by unsafeLazy { SearchAdapter(this).apply { setOnItemClickListener(this@SearchActivity) } }
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         viewModel.updateShoppingCart(product.ean13, newQuantity)

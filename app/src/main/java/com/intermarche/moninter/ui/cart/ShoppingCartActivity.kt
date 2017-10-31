@@ -25,6 +25,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.showSnackbar
+import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import java.util.Currency
 import java.util.Locale
@@ -39,7 +40,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     @Inject lateinit var viewModel: ShoppingCartViewModel
     @Inject lateinit var locale: Locale
 
-    private val view by lazy {
+    private val view by unsafeLazy {
         rootView.let {
             ShoppingCartView(FilledCartView(it.findViewById(R.id.filled_view),
                                             { showQuantityPicker(it) },

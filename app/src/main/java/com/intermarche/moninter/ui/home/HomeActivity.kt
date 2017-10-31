@@ -15,6 +15,7 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
@@ -24,7 +25,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, 0) {
         fun createIntent(source: Activity) = source.intentFor<HomeActivity>()
     }
 
-    private val shoppingCartView by lazy { findViewById<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary) }
+    private val shoppingCartView by unsafeLazy { findViewById<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary) }
     private val storeSelectedView by bindView<TextView>(R.id.home_store_selected)
     private val storeSelectorButton by bindView<TextView>(R.id.home_store_selector_button)
 

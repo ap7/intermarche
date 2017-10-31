@@ -54,12 +54,12 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.tint
+import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
 import timber.log.Timber
 import java.util.Locale
-import kotlin.LazyThreadSafetyMode.NONE
 
 
 class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnConnectionFailedListener {
@@ -88,7 +88,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     private lateinit var storeMapManager: StoreMapManager
     private lateinit var filterDrawerManager: FilterDrawerManager
 
-    private val viewModel by lazy(NONE) {
+    private val viewModel by unsafeLazy {
         StoreLocatorViewModel(
                 locationSource = AndroidLocationSource(this,
                                                        AndroidLocationProvider(LocationServices.getFusedLocationProviderClient(this))),

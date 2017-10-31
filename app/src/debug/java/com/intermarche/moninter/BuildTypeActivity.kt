@@ -14,11 +14,12 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.Companion
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.utils.inflate
+import com.intermarche.moninter.utils.unsafeLazy
 
 
 abstract class BuildTypeActivity : AppCompatActivity() {
 
-    private val debugNavigationView by lazy(LazyThreadSafetyMode.NONE) { findViewById<NavigationView>(R.id.debug_drawer_navigation) }
+    private val debugNavigationView by unsafeLazy { findViewById<NavigationView>(R.id.debug_drawer_navigation) }
 
     override fun setContentView(view: View?) {
         super.setContentView(view)

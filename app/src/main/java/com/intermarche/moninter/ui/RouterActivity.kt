@@ -34,14 +34,18 @@ class RouterActivity : BaseActivity() {
 
         fun goTo(source: Activity, intent: Intent) {
             source.startActivity(source.intentFor<RouterActivity>().apply {
-                putExtra("intent", intent)
+                putExtra(EXTRA_INTENT, intent)
             })
+        }
+
+        fun goTo(source: Activity, intent: Intent, requestCode: Int) {
+            source.startActivityForResult(intent, requestCode)
         }
     }
 
     @Inject lateinit var userSession: UserSession
 
-    private val targetActivity by lazy(NONE) { intent!!.getParcelableExtra<Intent>("intent") }
+    private val targetActivity by lazy(NONE) { intent!!.getParcelableExtra<Intent>(EXTRA_INTENT) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
@@ -90,3 +94,5 @@ class RouterActivity : BaseActivity() {
         finish()
     }
 }
+
+private const val EXTRA_INTENT = "intent"

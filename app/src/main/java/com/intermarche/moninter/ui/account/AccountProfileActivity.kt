@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account
 import android.app.Activity
 import android.app.DatePickerDialog
 import android.app.DatePickerDialog.OnDateSetListener
+import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.widget.ArrayAdapter
@@ -37,6 +38,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<AccountProfileActivity>()
+        const val PROFILE_REQUEST_CODE = 1
     }
 
     private val genderSpinnerInputLayout by bindView<FormTextInputLayout>(R.id.account_profil_textinput_gender)
@@ -168,7 +170,8 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
                 .doFinally { submitButton.revertAnimation() }
                 .subscribe(
                         {
-                            toast(getString(R.string.account_profile_update_success))
+                            //toast(getString(R.string.account_profile_update_success))
+                            setResult(Activity.RESULT_OK, intent)
                             finish()
                         },
                         { t ->

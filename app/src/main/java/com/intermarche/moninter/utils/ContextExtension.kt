@@ -67,6 +67,10 @@ fun Activity.goTo(intent: Intent) {
     RouterActivity.goTo(this, intent)
 }
 
+fun Activity.goTo(intent: Intent, requestCode: Int) {
+    RouterActivity.goTo(this, intent, requestCode)
+}
+
 val Activity.injector
     get() = (application as MonInterApplication).injector
 

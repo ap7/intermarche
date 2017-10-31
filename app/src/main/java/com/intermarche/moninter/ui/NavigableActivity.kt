@@ -95,4 +95,10 @@ abstract class NavigableActivity(private val layoutId: Int, protected var navIte
             setActionTextColor(getColorCompat(R.color.white))
         }.apply { show() }
     }
+
+    fun displaySnackbar(messageResId: Int, duration: Int = Snackbar.LENGTH_INDEFINITE) {
+        snackbars += Snackbar.make(findViewById(R.id.nav_bar_view_container), messageResId, duration).apply {
+            setActionTextColor(getColorCompat(R.color.white))
+        }.apply { show() }
+    }
 }

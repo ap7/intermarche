@@ -8,11 +8,12 @@ import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
+import com.intermarche.moninter.utils.unsafeLazy
 
 
-class AccountAddressesView(private val view: RecyclerView) {
+class AccountAddressesViewManager(private val view: RecyclerView) {
 
-    private val adapter by lazy {
+    private val adapter by unsafeLazy {
 
         ArrayAdapter(MixedDelegate(
                 Binder<Item, UiAddressItem>(R.id.type_addresses_item,

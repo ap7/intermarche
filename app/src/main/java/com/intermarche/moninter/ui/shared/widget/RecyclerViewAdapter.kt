@@ -55,12 +55,12 @@ class ArrayAdapter<D : Any>(delegate: AdapterDelegate<D>,
 
     override fun getItem(position: Int) = itemList[position]
 
-    fun setItems(itemList: List<D>, notifyChanges: Boolean = true) {
+    fun setItems(itemList: Collection<D>, notifyChanges: Boolean = true) {
         this.itemList = itemList.toMutableList()
         if (notifyChanges) notifyDataSetChanged()
     }
 
-    fun addItems(itemList: List<D>, notifyChanges: Boolean = true) {
+    fun addItems(itemList: Collection<D>, notifyChanges: Boolean = true) {
         val currentItemCount = itemCount
         if (currentItemCount == 0) {
             setItems(itemList)

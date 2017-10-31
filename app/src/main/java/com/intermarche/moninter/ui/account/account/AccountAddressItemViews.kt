@@ -12,7 +12,7 @@ class AccountAddressItemView(override val view: View) : ViewHolderDelegate<UiAdd
     private val zipCityView = view.findViewById<TextView>(R.id.account_address_zip_city)
     private val countryView = view.findViewById<TextView>(R.id.account_address_country)
 
-    override fun bindItem(item: UiAddressItem, withPosition: Int) {
+    override fun bindItem(item: UiAddressItem) {
         item.address.apply {
             addressView.text = address
             zipCityView.text = "$zipCode $city"
@@ -25,13 +25,13 @@ class AccountAddressHeaderView(override val view: View) : ViewHolderDelegate<UiA
 
     private val titleView = view.findViewById<TextView>(R.id.account_address_header_title)
 
-    override fun bindItem(item: UiAddressHeaderItem, withPosition: Int) {
+    override fun bindItem(item: UiAddressHeaderItem) {
         titleView.text = item.title
     }
 }
 
 class AccountNoAddressItemView(override val view: View) : ViewHolderDelegate<UiNoAddressItem> {
-    override fun bindItem(item: UiNoAddressItem, withPosition: Int) {
-        
+    override fun bindItem(item: UiNoAddressItem) {
+
     }
 }

@@ -8,7 +8,7 @@ import com.intermarche.moninter.R.layout
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.rootView
+import com.intermarche.moninter.utils.unsafeLazy
 import javax.inject.Inject
 
 class AccountAddressesActivity : NavigableActivity(layout.account_addresses_activity, 4) {
@@ -18,7 +18,7 @@ class AccountAddressesActivity : NavigableActivity(layout.account_addresses_acti
     }
 
     @Inject lateinit var accountAddressesViewModel: AccountAddressesViewModel
-    private val addresses by lazy {AccountAddressesView(rootView().findViewById(id.account_addresses_list))}
+    private val addresses by unsafeLazy { AccountAddressesViewManager(findViewById(id.account_addresses_list)) }
 
 
     override fun onCreate(savedInstanceState: Bundle?) {

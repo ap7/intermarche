@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account
 import android.app.Activity
 import android.app.DatePickerDialog
 import android.app.DatePickerDialog.OnDateSetListener
+import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.widget.ArrayAdapter
@@ -27,6 +28,7 @@ import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.toast
 import io.reactivex.disposables.CompositeDisposable
+import org.threeten.bp.LocalDate
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
@@ -36,8 +38,10 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<AccountProfileActivity>()
+        const val PROFILE_REQUEST_CODE = 1
     }
 
+    private val genderSpinnerInputLayout by bindView<FormTextInputLayout>(R.id.account_profil_textinput_gender)
     private val genderSpinner by bindView<AutoCompleteSpinner>(R.id.account_profil_gender_autocomplete)
     private val firstNameView by bindView<FormTextInputLayout>(R.id.account_profil_textinput_firstname)
     private val lastNameView by bindView<FormTextInputLayout>(R.id.account_profil_textinput_lastname)
@@ -74,6 +78,8 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
     }
 
     private fun initViews() {
+        disableHintAnimation()
+
         genderSpinner.apply {
             setAdapter(ArrayAdapter(context, android.R.layout.simple_spinner_item, viewModel.genders))
             setOnItemClickListener { _, _, position, _ ->
@@ -114,7 +120,10 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
             keyListener = null
             setOnClickListener { view ->
                 post { hideKeyboard(view) }
-                post { showBirthDatePicker(listener) }
+                post {
+                    val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(viewModel.form.birthDate!!, locale) }
+                    (birthDate ?: viewModel.legalSubscriptionBirthDate).let { date -> showBirthDatePicker(listener, date) }
+                }
             }
             setOnFocusChangeListener { view, hasFocus ->
                 if (hasFocus) {
@@ -123,12 +132,11 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
                 }
             }
         }
-
+        enableHintAnimation()
         submitButton.setOnClickListener { submitForm() }
     }
 
-    private fun showBirthDatePicker(listener: OnDateSetListener) {
-        val birthDate = viewModel.form.birthDate.let { DateFormatter.parse(viewModel.form.birthDate!!, locale) }
+    private fun showBirthDatePicker(listener: OnDateSetListener, birthDate: LocalDate) {
 
         DatePickerDialog(this,
                          listener,
@@ -162,7 +170,8 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
                 .doFinally { submitButton.revertAnimation() }
                 .subscribe(
                         {
-                            toast(getString(R.string.account_profile_update_success))
+                            //toast(getString(R.string.account_profile_update_success))
+                            setResult(Activity.RESULT_OK, intent)
                             finish()
                         },
                         { t ->
@@ -174,5 +183,19 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
                             }
                         }
                 )
+    }
+
+    private fun disableHintAnimation() {
+        genderSpinnerInputLayout.isHintAnimationEnabled = false
+        firstNameView.isHintAnimationEnabled = false
+        lastNameView.isHintAnimationEnabled = false
+        birthDateView.isHintAnimationEnabled = false
+    }
+
+    private fun enableHintAnimation() {
+        genderSpinnerInputLayout.isHintAnimationEnabled = true
+        firstNameView.isHintAnimationEnabled = true
+        lastNameView.isHintAnimationEnabled = true
+        birthDateView.isHintAnimationEnabled = true
     }
 }

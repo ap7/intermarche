@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account
+package com.intermarche.moninter.ui.account.account
 
 import com.intermarche.moninter.data.UserProfile
 import com.intermarche.moninter.data.account.Account.Gender

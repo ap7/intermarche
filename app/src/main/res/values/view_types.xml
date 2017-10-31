@@ -2,4 +2,9 @@
 <resources>
     <item name="type_shopping_cart_item" type="id"/>
     <item name="type_shopping_cart_header" type="id"/>
+
+    <item name="type_addresses_header" type="id"/>
+    <item name="type_addresses_item" type="id"/>
+    <item name="type_addresses_empty" type="id"/>
+
 </resources>

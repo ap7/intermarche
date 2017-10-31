@@ -319,4 +319,12 @@
     <string name="account_info_item_profile">Mon profil</string>
     <string name="account_info_item_address">Mes adresses</string>
     <string name="account_info_item_change_credentials">Changer mes identifiants</string>
+
+    <string name="account_info_addresses_title">Mes adresses</string>
+    <string name="account_addresses_no_delivery_address_title">Vous n\'avez pas encore d\'adresse de livraison</string>
+    <string name="account_addresses_no_delivery_address_desc">Allez plus vite dès votre première commande en enregistrant votre adresse.</string>
+    <string name="account_addresses_no_delivery_add_address">Ajouter une adresse de livraison</string>
+    <string name="account_addresses_billing_address">Adresse de facturation</string>
+    <string name="account_addresses_delivery_addresses">Adresses de livraison</string>
+
 </resources>

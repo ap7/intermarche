@@ -8,8 +8,10 @@ import com.intermarche.moninter.data.UserProfile
 import com.intermarche.moninter.data.account.Account.Country
 import com.intermarche.moninter.data.account.Account.Gender
 import com.intermarche.moninter.network.account.AccountService
-import com.intermarche.moninter.ui.account.AccountProfileViewModel.AccountProfileFormModel
+import com.intermarche.moninter.ui.account.account.AccountProfileViewModel.AccountProfileFormModel
 import com.intermarche.moninter.ui.account.SignUpViewModel.SignUpFormModel
+import com.intermarche.moninter.ui.account.account.AccountAddressesViewModel
+import com.intermarche.moninter.ui.account.account.AccountProfileViewModel
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyFormModel
 import dagger.Module
@@ -61,4 +63,8 @@ class SignUpModule {
     fun provideAccountProfileViewModel(accountService: AccountService,
                                        userProfile: UserProfile,
                                        genders: List<Gender>): AccountProfileViewModel = AccountProfileViewModel(accountService, userProfile, AccountProfileFormModel(), genders)
+
+    @SignUpScope
+    @Provides
+    fun provideAccountAddressesViewModel(userProfile: UserProfile) : AccountAddressesViewModel = AccountAddressesViewModel(userProfile)
 }

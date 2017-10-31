@@ -20,17 +20,21 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
-        <activity android:name=".ui.account.AccountActivity"
+        <activity android:name=".ui.account.account.AccountActivity"
                   android:label="@string/account_title"/>
 
-        <activity android:name=".ui.account.AccountInfoActivity"
+        <activity android:name=".ui.account.account.AccountInfoActivity"
                   android:label="@string/account_info_title"
-                  android:parentActivityName=".ui.account.AccountActivity"/>
+                  android:parentActivityName=".ui.account.account.AccountActivity"/>
 
-        <activity android:name=".ui.account.AccountProfileActivity"
+        <activity android:name=".ui.account.account.AccountProfileActivity"
                   android:label="@string/account_profile_title"
                   android:windowSoftInputMode="adjustPan"
-                  android:parentActivityName=".ui.account.AccountInfoActivity"/>
+                  android:parentActivityName=".ui.account.account.AccountInfoActivity"/>
+
+        <activity android:name=".ui.account.account.AccountAddressesActivity"
+                  android:label="@string/account_info_addresses_title"
+                  android:parentActivityName=".ui.account.account.AccountInfoActivity"/>
 
         <activity android:name=".ui.account.loyalty.LoyaltyActivity"
                   android:label="@string/loyalty_title"/>
@@ -116,7 +120,7 @@
                   android:label="@string/shopping_cart_title"
                   android:theme="@style/AppTheme.Modal"/>
 
-        <activity android:name=".ui.account.signin.AccountAuthenticationActivity"/>
+        <activity android:name=".ui.account.account.AccountAuthenticationActivity"/>
 
         <meta-data
             android:name="io.fabric.ApiKey"

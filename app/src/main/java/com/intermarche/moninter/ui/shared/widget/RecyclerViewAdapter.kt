@@ -34,9 +34,9 @@ class ViewHolder<in T : Any>(private val viewHolderDelegate: ViewHolderDelegate<
 }
 
 interface ViewHolderDelegate<in T : Any> {
-    abstract val view: View
+    val view: View
 
-    abstract fun bindItem(item: T)
+    fun bindItem(item: T)
 
     fun unbindItem() {}
 }
@@ -55,12 +55,12 @@ class ArrayAdapter<D : Any>(delegate: AdapterDelegate<D>,
 
     override fun getItem(position: Int) = itemList[position]
 
-    fun setItems(itemList: List<D>, notifyChanges: Boolean = true) {
+    fun setItems(itemList: Collection<D>, notifyChanges: Boolean = true) {
         this.itemList = itemList.toMutableList()
         if (notifyChanges) notifyDataSetChanged()
     }
 
-    fun addItems(itemList: List<D>, notifyChanges: Boolean = true) {
+    fun addItems(itemList: Collection<D>, notifyChanges: Boolean = true) {
         val currentItemCount = itemCount
         if (currentItemCount == 0) {
             setItems(itemList)

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.signin
+package com.intermarche.moninter.ui.account.account
 
 import android.app.Activity
 import android.content.Intent
@@ -6,8 +6,8 @@ import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.RouterActivity
-import com.intermarche.moninter.ui.account.AccountActivity
 import com.intermarche.moninter.ui.account.SignUpEmailActivity
+import com.intermarche.moninter.ui.account.signin.SignInActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
@@ -44,7 +44,7 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authent
             setTitle(intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title))
         }
 
-        loginButton.setOnClickListener({SignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, RouterActivity.SIGNIN_REQUEST_CODE) })
+        loginButton.setOnClickListener({ SignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, RouterActivity.SIGNIN_REQUEST_CODE) })
         registerButton.setOnClickListener({ goTo(SignUpEmailActivity.createIntent(this)) })
     }
 }

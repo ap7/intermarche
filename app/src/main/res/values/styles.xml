@@ -17,7 +17,7 @@
         <item name="colorButtonNormal">@color/light_grey</item>
     </style>
 
-    <style name="AppTheme.Splash" parent="@style/Theme.AppCompat.Light.DarkActionBar">
+    <style name="AppTheme.Splash" parent="Theme.AppCompat.Light.DarkActionBar">
         <item name="android:windowBackground">@drawable/splash_background</item>
     </style>
 

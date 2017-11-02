@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.shared.dialog
 
 
-import com.intermarche.moninter.domain.Product
-import com.intermarche.moninter.domain.Product.ProductType.PVI
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.utils.QuantityFormatter
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor

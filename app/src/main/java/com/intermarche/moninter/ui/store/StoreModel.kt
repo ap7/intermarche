@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.store
 
-import com.intermarche.moninter.domain.Product
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.utils.CharSequenceParcelConverter
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor

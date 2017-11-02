@@ -1,14 +1,14 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import com.google.android.gms.vision.barcode.Barcode
-import com.intermarche.moninter.data.UserProfile
-import com.intermarche.moninter.data.account.Account.Country
-import com.intermarche.moninter.data.account.Account.Gender
-import com.intermarche.moninter.data.account.AccountRequestBuilder
-import com.intermarche.moninter.data.store.Store
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.data.remote.account.AccountRequestBuilder
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.network.account.AccountService
-import com.intermarche.moninter.ui.account.Field.PhoneField
+import com.intermarche.moninter.data.remote.account.AccountService
+import com.intermarche.moninter.ui.Field.PhoneField
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyFormModel.OptinValue
 import io.reactivex.Completable

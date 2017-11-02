@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.store
 
-import com.intermarche.moninter.data.UserProfile
-import com.intermarche.moninter.data.store.LatLon
-import com.intermarche.moninter.data.store.Store
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY

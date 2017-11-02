@@ -48,7 +48,7 @@
                     android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
                     />
 
-                <com.intermarche.moninter.ui.account.FormTextInputLayout
+                <com.intermarche.moninter.ui.FormTextInputLayout
                     android:id="@+id/signin_textinput_email"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -63,9 +63,9 @@
                         android:hint="@string/signin_prompt_email"
                         android:inputType="textEmailAddress"/>
 
-                </com.intermarche.moninter.ui.account.FormTextInputLayout>
+                </com.intermarche.moninter.ui.FormTextInputLayout>
 
-                <com.intermarche.moninter.ui.account.FormTextInputLayout
+                <com.intermarche.moninter.ui.FormTextInputLayout
                     android:id="@+id/signin_textinput_password"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -83,7 +83,7 @@
                         android:imeOptions="actionGo"
                         android:inputType="textPassword"/>
 
-                </com.intermarche.moninter.ui.account.FormTextInputLayout>
+                </com.intermarche.moninter.ui.FormTextInputLayout>
 
                 <com.intermarche.moninter.ui.widget.LoadingButton
                     android:id="@+id/welcome_signin_button"

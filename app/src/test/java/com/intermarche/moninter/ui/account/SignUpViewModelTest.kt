@@ -1,12 +1,16 @@
 package com.intermarche.moninter.ui.account
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.IntermarcheLocalPreferences
-import com.intermarche.moninter.data.PreferencesStorage
-import com.intermarche.moninter.network.account.AccountService
-import com.intermarche.moninter.network.account.NetworkAccountService.FieldError
-import com.intermarche.moninter.network.account.NetworkAccountService.FieldValidationException
-import com.intermarche.moninter.ui.account.SignUpViewModel.SignUpFormModel
+import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
+import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.data.remote.account.AccountService
+import com.intermarche.moninter.data.remote.account.NetworkAccountService.FieldError
+import com.intermarche.moninter.data.remote.account.NetworkAccountService.FieldValidationException
+import com.intermarche.moninter.ui.account.signup.EmailAlreadyExistException
+import com.intermarche.moninter.ui.account.signup.InactiveAccountException
+import com.intermarche.moninter.ui.account.signup.SignUpViewModel
+import com.intermarche.moninter.ui.account.signup.SignUpViewModel.SignUpFormModel
+import com.intermarche.moninter.ui.account.signup.UnexpectedAccountException
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock

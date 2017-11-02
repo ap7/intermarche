@@ -1,14 +1,14 @@
 package com.intermarche.moninter.ui
 
 import android.app.Activity
-import com.intermarche.moninter.ui.account.account.AccountActivity
-import com.intermarche.moninter.ui.account.account.AccountAddressesActivity
-import com.intermarche.moninter.ui.account.account.AccountInfoActivity
-import com.intermarche.moninter.ui.account.account.AccountProfileActivity
+import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.management.AccountAddressesActivity
+import com.intermarche.moninter.ui.account.management.AccountInfoActivity
+import com.intermarche.moninter.ui.account.management.AccountProfileActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyPendingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltySetupActivity
-import com.intermarche.moninter.ui.account.account.AccountAuthenticationActivity
+import com.intermarche.moninter.ui.account.management.AccountAuthenticationActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.search.SearchActivity

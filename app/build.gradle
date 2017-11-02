@@ -106,6 +106,9 @@ dependencies {
     compile(project(":data")) {
         exclude group: "org.threeten", module: 'threetenbp'
     }
+    compile(project(":commons")) {
+        exclude group: "org.threeten", module: 'threetenbp'
+    }
 
     compile "com.android.support:support-core-utils:$appcompat_version"
     compile "com.android.support:appcompat-v7:$appcompat_version"

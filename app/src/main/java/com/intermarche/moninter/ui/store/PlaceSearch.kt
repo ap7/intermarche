@@ -7,8 +7,8 @@ import com.google.android.gms.location.places.AutocompletePrediction
 import com.google.android.gms.location.places.AutocompletePredictionBuffer
 import com.google.android.gms.location.places.GeoDataApi
 import com.google.android.gms.location.places.PlaceBuffer
-import com.intermarche.moninter.data.store.LatLon
-import com.intermarche.moninter.data.store.LatLonBounds
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.LatLonBounds
 import io.reactivex.Maybe
 import io.reactivex.Single
 

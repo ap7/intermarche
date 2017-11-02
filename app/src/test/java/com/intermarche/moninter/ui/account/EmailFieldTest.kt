@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.account
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.ui.account.Field.EmailField
+import com.intermarche.moninter.ui.Field.EmailField
 import com.intermarche.moninter.utils.Either
 import org.junit.Test
 import org.junit.runner.RunWith

@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.store
 
-import com.intermarche.moninter.data.store.Store
+import com.intermarche.moninter.domain.store.Store
 import java.util.TreeMap
 
 

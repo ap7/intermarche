@@ -4,7 +4,7 @@ import android.app.Activity
 import android.os.Bundle
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.UserProfile
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector

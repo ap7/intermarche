@@ -1,6 +1,8 @@
 package com.intermarche.moninter.domain
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import org.junit.Test

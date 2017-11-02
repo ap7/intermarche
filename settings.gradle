@@ -1,1 +1,1 @@
-include ':app', ':domain', ':data', ':sqlite-android-3200100'
+include ':app', ':domain', ':data', ':sqlite-android-3200100', ':commons'

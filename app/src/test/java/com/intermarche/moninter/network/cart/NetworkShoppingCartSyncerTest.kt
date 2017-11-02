@@ -7,8 +7,8 @@ import com.intermarche.moninter.data.remote.cart.ShoppingCartSynchronizeRequest
 import com.intermarche.moninter.data.remote.cart.ShoppingCartSynchronizeResponse
 import com.intermarche.moninter.data.remote.cart.ShoppingCartSynchronizeResponse.ShoppingCartJson
 import com.intermarche.moninter.data.remote.cart.toJson
-import com.intermarche.moninter.domain.ShoppingCart.Item
-import com.intermarche.moninter.domain.ShoppingCartEventRepository.Event
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.CurrentThreadExecutor
 import com.intermarche.moninter.utils.any

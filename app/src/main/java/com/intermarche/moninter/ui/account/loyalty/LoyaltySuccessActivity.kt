@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.OnlinePreferences
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo

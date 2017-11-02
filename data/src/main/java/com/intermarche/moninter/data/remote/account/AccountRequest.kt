@@ -1,0 +1,111 @@
+package com.intermarche.moninter.data.remote.account
+
+import com.intermarche.moninter.domain.account.Account.Corporation
+import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.Account.Optins
+
+class AccountRequest(val isPro: Boolean,
+                     val email: String?,
+                     val password: String?,
+                     val gender: Gender?,
+                     val firstName: String?,
+                     val lastName: String?,
+                     val birthDate: String?,
+                     val phone: String?,
+                     val cellPhone: String?,
+                     val address: String?,
+                     val building: String?,
+                     val sublocality: String?,
+                     val postCode: String?,
+                     val city: String?,
+                     val country: Country?,
+                     val optins: Optins?,
+                     val corporation: Corporation?,
+                     val storeId: String?,
+                     val loyaltyCardNumber: String?,
+                     val loyaltyStoreId: String?,
+                     val isCreatingLoyaltyCard: Boolean?)
+
+class AccountRequestBuilder private constructor() {
+
+    class OptinBuilder {
+        var email: Boolean = false
+        var mail: Boolean = false
+        var sms: Boolean = false
+        var shareDetails: Boolean = false
+    }
+
+    class CorporationBuilder {
+        lateinit var companyName: String
+        lateinit var siren: String
+    }
+
+    companion object {
+        fun createAccount(f: AccountRequestBuilder.() -> Unit): AccountRequest {
+            val accountCreationBuilder = AccountRequestBuilder()
+            accountCreationBuilder.f()
+            return AccountRequest(isPro = accountCreationBuilder.isPro,
+                                  email = accountCreationBuilder.email,
+                                  password = accountCreationBuilder.password,
+                                  firstName = accountCreationBuilder.firstName,
+                                  lastName = accountCreationBuilder.lastName,
+                                  birthDate = accountCreationBuilder.birthDate,
+                                  gender = accountCreationBuilder.gender,
+                                  phone = accountCreationBuilder.phone,
+                                  cellPhone = accountCreationBuilder.cellPhone,
+                                  address = accountCreationBuilder.address,
+                                  building = accountCreationBuilder.building,
+                                  sublocality = accountCreationBuilder.sublocality,
+                                  city = accountCreationBuilder.city,
+                                  postCode = accountCreationBuilder.postCode,
+                                  country = accountCreationBuilder.country,
+                                  corporation = accountCreationBuilder.corporation,
+                                  optins = accountCreationBuilder.optins,
+                                  storeId = accountCreationBuilder.storeId,
+                                  loyaltyCardNumber = accountCreationBuilder.loyaltyCardNumber,
+                                  loyaltyStoreId = accountCreationBuilder.loyaltyStoreId,
+                                  isCreatingLoyaltyCard = accountCreationBuilder.isCreatingLoyaltyCard)
+        }
+    }
+
+    var storeId: String? = null
+    var loyaltyStoreId: String? = null
+    var loyaltyCardNumber: String? = null
+    var isCreatingLoyaltyCard: Boolean? = null
+    var isPro: Boolean = false
+    var firstName: String? = null
+    var lastName: String? = null
+    var birthDate: String? = null
+    var email: String? = null
+    var password: String? = null
+    var phone: String? = null
+    var cellPhone: String? = null
+    var gender: Gender? = null
+    var address: String? = null
+    var sublocality: String? = null
+    var building: String? = null
+    var postCode: String? = null
+    var city: String? = null
+    var country: Country? = null
+
+    private var optins: Optins? = null
+    private var corporation: Corporation? = null
+
+    fun optins(f: OptinBuilder.() -> Unit) {
+        val optinsBuilder = OptinBuilder()
+        optinsBuilder.f()
+        optins = Optins(email = optinsBuilder.email,
+                        mail = optinsBuilder.mail,
+                        sms = optinsBuilder.sms,
+                        shareDetails = optinsBuilder.shareDetails)
+
+    }
+
+    fun corporation(f: CorporationBuilder.() -> Unit) {
+        val corporationBuilder = CorporationBuilder()
+        corporationBuilder.f()
+        corporation = Corporation(companyName = corporationBuilder.companyName, siren = corporationBuilder.siren)
+    }
+
+}

@@ -11,11 +11,11 @@ import android.os.Bundle
 import android.support.v4.content.ContextCompat
 import android.support.v7.widget.Toolbar
 import android.widget.Toast
-import com.intermarche.moninter.BaseActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.store.Store
-import com.intermarche.moninter.data.store.Store.Address
-import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.Address
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.store.StoreDetailLayoutManager.OnCtaClickListener
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.utils.injector

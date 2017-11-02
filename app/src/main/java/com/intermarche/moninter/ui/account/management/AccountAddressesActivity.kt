@@ -1,0 +1,44 @@
+package com.intermarche.moninter.ui.account.management
+
+import android.app.Activity
+import android.os.Bundle
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.unsafeLazy
+import javax.inject.Inject
+
+class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_activity, 4) {
+
+    companion object {
+        fun createIntent(source: Activity) = source.intentFor<AccountAddressesActivity>()
+    }
+
+    @Inject lateinit var accountAddressesViewModel: AccountAddressesViewModel
+    private val addresses by unsafeLazy { AccountAddressesViewManager(findViewById(R.id.account_addresses_list)) }
+
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        injector.signUpComponent().inject(this)
+
+        supportActionBar?.let {
+            it.setDisplayHomeAsUpEnabled(true)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        accountAddressesViewModel.userProfile.getAccount()?.address?.let {
+            addresses.setData(listOf(UiAddressHeaderItem(getString(R.string.account_addresses_billing_address)),
+                                     UiAddressItem(it),
+                                     UiAddressHeaderItem(getString(R.string.account_addresses_delivery_addresses)),
+                                     UiNoAddressItem()))
+        }
+    }
+
+    override fun onBackPressed() {
+        finish()
+    }
+}

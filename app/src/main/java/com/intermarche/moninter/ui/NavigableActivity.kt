@@ -2,13 +2,11 @@ package com.intermarche.moninter.ui
 
 import android.content.Intent
 import android.os.Bundle
-import android.support.design.widget.Snackbar
 import android.support.design.widget.TabLayout
 import android.support.design.widget.TabLayout.OnTabSelectedListener
 import android.support.design.widget.TabLayout.Tab
 import android.support.v4.widget.DrawerLayout
 import android.widget.TextView
-import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat

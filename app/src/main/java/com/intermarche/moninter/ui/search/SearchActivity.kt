@@ -12,12 +12,12 @@ import android.support.v7.widget.Toolbar
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.Product
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.data.remote.BusinessException
 import com.intermarche.moninter.data.remote.NetworkUnavailableException
 import com.intermarche.moninter.data.remote.ServiceUnavailableException
-import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.search.ProductCellLayout.Model
 import com.intermarche.moninter.ui.search.SearchAdapter.DiffUtilCallback

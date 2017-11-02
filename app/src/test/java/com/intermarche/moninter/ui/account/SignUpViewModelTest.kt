@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.account
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.IntermarcheLocalPreferences
+import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.data.remote.account.AccountService
 import com.intermarche.moninter.data.remote.account.NetworkAccountService.FieldError
@@ -40,11 +40,11 @@ class SignUpViewModelTest {
     @Before
     fun before() {
         viewModel = SignUpViewModel(mockedAccountService,
-                                                                       IntermarcheLocalPreferences(prefsStorage, Gson()),
-                                                                       SignUpFormModel(null),
-                                                                       listOf(),
-                                                                       listOf(),
-                                                                       listOf(), true)
+                                    IntermarcheLocalPreferences(prefsStorage, Gson()),
+                                    SignUpFormModel(null),
+                                    listOf(),
+                                    listOf(),
+                                    listOf(), true)
     }
 
     @Test

@@ -4,7 +4,7 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.utils.ImageOption.DISABLED
 import com.intermarche.moninter.utils.cancelUrlLoading

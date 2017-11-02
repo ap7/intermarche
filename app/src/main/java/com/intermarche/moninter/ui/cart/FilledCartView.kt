@@ -7,8 +7,8 @@ import android.support.v7.widget.RecyclerView
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.Product
-import com.intermarche.moninter.domain.ShoppingCart
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.cart.FilledCartView.Header
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder

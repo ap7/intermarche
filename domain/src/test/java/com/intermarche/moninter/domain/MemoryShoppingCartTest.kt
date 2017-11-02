@@ -2,9 +2,12 @@ package com.intermarche.moninter.domain
 
 import com.google.common.truth.Expect
 import com.google.common.truth.Truth
-import com.intermarche.moninter.domain.Product.MeasureUnitCalculated
-import com.intermarche.moninter.domain.Product.ProductType.PU
-import com.intermarche.moninter.domain.Product.ProductType.PVI
+import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
+import com.intermarche.moninter.domain.product.Product.ProductType.PU
+import com.intermarche.moninter.domain.product.Product.ProductType.PVI
+import com.intermarche.moninter.domain.cart.MemoryShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Product
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -17,38 +20,38 @@ class MemoryShoppingCartTest {
 
     private lateinit var shoppingCart: ShoppingCart
     private val puProduct = Product(ean13 = "3571492480009",
-                                    volume = 130,
-                                    brand = "labeyrie",
-                                    label = "Saumon fumé BIO",
-                                    conditioning = "La barquette de 4 tranches ",
-                                    price = 7.43,
-                                    priceOrigin = null,
-                                    minQuantity = 1,
-                                    maxQuantity = 99,
-                                    stock = 500,
-                                    quantityInterval = 1,
-                                    measureUnit = "g",
-                                    measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 57.15),
-                                    type = PU,
-                                    imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                                    stockFlag = false)
+                                                                            volume = 130,
+                                                                            brand = "labeyrie",
+                                                                            label = "Saumon fumé BIO",
+                                                                            conditioning = "La barquette de 4 tranches ",
+                                                                            price = 7.43,
+                                                                            priceOrigin = null,
+                                                                            minQuantity = 1,
+                                                                            maxQuantity = 99,
+                                                                            stock = 500,
+                                                                            quantityInterval = 1,
+                                                                            measureUnit = "g",
+                                                                            measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 57.15),
+                                                                            type = PU,
+                                                                            imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                                                                            stockFlag = false)
 
     private val pviProduct = Product(ean13 = "3571492480010",
-                                     priceOrigin = null,
-                                     price = 3.99,
-                                     brand = null,
-                                     type = PVI,
-                                     stock = 50000,
-                                     conditioning = "La portion à la demande à partir de 500g",
-                                     imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480010.jpg",
-                                     label = "Pomme tentation",
-                                     maxQuantity = 5000,
-                                     minQuantity = 500,
-                                     quantityInterval = 200,
-                                     measureUnit = "g",
-                                     measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 7.98),
-                                     volume = null,
-                                     stockFlag = false)
+                                                                             priceOrigin = null,
+                                                                             price = 3.99,
+                                                                             brand = null,
+                                                                             type = PVI,
+                                                                             stock = 50000,
+                                                                             conditioning = "La portion à la demande à partir de 500g",
+                                                                             imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480010.jpg",
+                                                                             label = "Pomme tentation",
+                                                                             maxQuantity = 5000,
+                                                                             minQuantity = 500,
+                                                                             quantityInterval = 200,
+                                                                             measureUnit = "g",
+                                                                             measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 7.98),
+                                                                             volume = null,
+                                                                             stockFlag = false)
 
     @Before
     fun before() {

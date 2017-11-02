@@ -1,10 +1,10 @@
 package com.intermarche.moninter.data.remote.cart
 
-import com.intermarche.moninter.domain.ShoppingCart
-import com.intermarche.moninter.domain.ShoppingCart.Item
-import com.intermarche.moninter.domain.ShoppingCartEventRepository
-import com.intermarche.moninter.domain.ShoppingCartEventRepository.Event
-import com.intermarche.moninter.domain.ShoppingCartSyncer
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
+import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables

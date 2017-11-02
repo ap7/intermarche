@@ -6,10 +6,10 @@ import android.text.SpannableStringBuilder
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.Product.ProductType.PU
-import com.intermarche.moninter.domain.Product.ProductType.PUV
-import com.intermarche.moninter.domain.ShoppingCart.Item
-import com.intermarche.moninter.domain.isAvailable
+import com.intermarche.moninter.domain.product.Product.ProductType.PU
+import com.intermarche.moninter.domain.product.Product.ProductType.PUV
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.CapacityFormatter
 import com.intermarche.moninter.utils.PriceFormatter

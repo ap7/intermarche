@@ -1,0 +1,19 @@
+package com.intermarche.moninter.di
+
+import com.intermarche.moninter.ui.account.signin.SignInActivity
+import com.intermarche.moninter.ui.welcome.WelcomeActivity
+import dagger.Subcomponent
+
+@SignInScope
+@Subcomponent(modules = arrayOf(SignInModule::class))
+interface SignInComponent {
+
+    fun inject(activity: SignInActivity)
+    fun inject(activity: WelcomeActivity)
+
+    @dagger.Subcomponent.Builder
+    interface Builder {
+        fun signInModule(module: SignInModule): Builder
+        fun build(): SignInComponent
+    }
+}

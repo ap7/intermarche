@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.account.signup
 
 import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.Account.Country
-import com.intermarche.moninter.domain.Account.Gender
+import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.data.remote.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.data.remote.account.AccountService

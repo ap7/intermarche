@@ -4,7 +4,7 @@ import com.google.common.truth.Expect
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.domain.Account.Country
+import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.ui.Field.PhoneField
 import com.intermarche.moninter.utils.Either
 import org.junit.Rule

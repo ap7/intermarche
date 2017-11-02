@@ -7,7 +7,7 @@ import android.view.ViewGroup
 import android.widget.BaseAdapter
 import android.widget.CheckedTextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.ProductRepository.SortOrder
+import com.intermarche.moninter.domain.product.ProductRepository.SortOrder
 import com.intermarche.moninter.utils.inflate
 
 class SortOrderAdapter(val context: Context) : BaseAdapter() {

@@ -26,12 +26,12 @@ import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListe
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.places.Places
 import com.google.gson.Gson
-import com.intermarche.moninter.BaseActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.AndroidSharedPreferencesStorage
-import com.intermarche.moninter.data.IntermarcheLocalPreferences
-import com.intermarche.moninter.data.IntermarcheOnlinePreferences
+import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
+import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
+import com.intermarche.moninter.data.remote.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.data.remote.store.NetworkStoreRepository
@@ -41,7 +41,7 @@ import com.intermarche.moninter.data.remote.BusinessException
 import com.intermarche.moninter.data.remote.HttpApiFactory
 import com.intermarche.moninter.data.remote.NetworkUnavailableException
 import com.intermarche.moninter.data.remote.ServiceUnavailableException
-import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.store.SearchLayoutManager.OnQueryListener
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.store.StoreCellLayout.Model
@@ -101,7 +101,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                                 Geocoder(this, Locale.getDefault())),
                 storeRepository = NetworkStoreRepository(HttpApiFactory(BuildConfig.STORE_API_BASE_URL).createHttpAPi()),
                 userProfile = IntermarcheUserProfile(IntermarcheLocalPreferences(AndroidSharedPreferencesStorage(this), Gson()),
-                                                                                   IntermarcheOnlinePreferences(AndroidSharedPreferencesStorage(this), Gson())),
+                                                     IntermarcheOnlinePreferences(AndroidSharedPreferencesStorage(this), Gson())),
                 locale = Locale.getDefault()
         )
     }

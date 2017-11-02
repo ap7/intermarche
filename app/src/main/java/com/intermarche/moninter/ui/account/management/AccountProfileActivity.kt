@@ -8,9 +8,9 @@ import android.support.v7.app.AlertDialog
 import android.widget.ArrayAdapter
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.domain.Account.Gender
+import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.Field.FirstNameField
 import com.intermarche.moninter.ui.Field.LastNameField

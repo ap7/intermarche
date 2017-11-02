@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data
 
-import com.intermarche.moninter.domain.Account
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile

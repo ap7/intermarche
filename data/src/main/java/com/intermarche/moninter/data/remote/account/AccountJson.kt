@@ -1,13 +1,13 @@
 package com.intermarche.moninter.data.remote.account
 
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.domain.Account
-import com.intermarche.moninter.domain.Account.Address
-import com.intermarche.moninter.domain.Account.Corporation
-import com.intermarche.moninter.domain.Account.Country
-import com.intermarche.moninter.domain.Account.Gender
-import com.intermarche.moninter.domain.Account.LoyaltyCard
-import com.intermarche.moninter.domain.Account.Optins
+import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.Account.Address
+import com.intermarche.moninter.domain.account.Account.Corporation
+import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.Account.LoyaltyCard
+import com.intermarche.moninter.domain.account.Account.Optins
 
 class AccountJson(@SerializedName("email") val email: String?,
                   @SerializedName("mdp") val password: String?,

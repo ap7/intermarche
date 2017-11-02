@@ -6,13 +6,13 @@ import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
-import com.intermarche.moninter.BaseActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.domain.Product
-import com.intermarche.moninter.domain.ShoppingCart.Item
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MOCK_PRODUCT_AVAILABILITY
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.cart.ShoppingCartView.State.FILLED

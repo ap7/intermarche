@@ -1,0 +1,27 @@
+package com.intermarche.moninter.data.local
+
+import android.content.Context
+import android.content.SharedPreferences
+import com.intermarche.moninter.domain.PreferencesStorage
+
+
+class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {
+
+    private val sharedPref: SharedPreferences = context.getSharedPreferences("intermarche_preferences", Context.MODE_PRIVATE)
+
+    override fun get(key: String): String? {
+        return sharedPref.getString(key, null)
+    }
+
+    override fun save(key: String, value: String) {
+        sharedPref.edit().putString(key, value).apply()
+    }
+
+    override fun contains(key: String): Boolean {
+        return sharedPref.contains(key)
+    }
+
+    override fun remove(key: String) {
+        sharedPref.edit().remove(key).apply()
+    }
+}

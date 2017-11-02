@@ -6,8 +6,8 @@ import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.ShoppingCart
-import com.intermarche.moninter.domain.asObservable
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Maybe
 import io.reactivex.Observable

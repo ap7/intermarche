@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain
 
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.Store
 

@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.home
 
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
-import com.intermarche.moninter.UserSession
+import com.intermarche.moninter.core.UserSession
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.goTo

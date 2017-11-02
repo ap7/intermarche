@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.Account.Country
-import com.intermarche.moninter.domain.Account.Gender
+import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.data.remote.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers

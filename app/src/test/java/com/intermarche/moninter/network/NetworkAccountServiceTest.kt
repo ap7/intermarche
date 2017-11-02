@@ -1,7 +1,7 @@
 package com.intermarche.moninter.network
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.IntermarcheOnlinePreferences
+import com.intermarche.moninter.data.remote.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.remote.HttpApiFactory
 import com.intermarche.moninter.data.remote.UnexpectedException
 import com.intermarche.moninter.domain.OnlinePreferences

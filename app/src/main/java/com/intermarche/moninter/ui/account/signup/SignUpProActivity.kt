@@ -7,7 +7,7 @@ import android.widget.ArrayAdapter
 import android.widget.ScrollView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.rx.plusAssign
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.Field.AddressField
 import com.intermarche.moninter.ui.Field.BuildingField
 import com.intermarche.moninter.ui.Field.CityField

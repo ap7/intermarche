@@ -3,9 +3,8 @@ package com.intermarche.moninter.ui
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import com.intermarche.moninter.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.UserSession
+import com.intermarche.moninter.core.UserSession
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountProfileActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity

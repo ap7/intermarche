@@ -3,8 +3,8 @@ package com.intermarche.moninter.data.remote.account
 import android.util.Base64
 import com.google.gson.Gson
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.Account.Country
-import com.intermarche.moninter.domain.Account.Gender
+import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.data.remote.UnauthorizedException
 import com.intermarche.moninter.data.remote.UnexpectedException

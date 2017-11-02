@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.account.management
 
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.Account.Gender
+import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.data.remote.account.AccountRequestBuilder
 import com.intermarche.moninter.data.remote.account.AccountService
 import io.reactivex.Completable

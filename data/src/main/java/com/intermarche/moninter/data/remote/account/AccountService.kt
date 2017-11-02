@@ -3,8 +3,8 @@ package com.intermarche.moninter.data.remote.account
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.Account.Country
-import com.intermarche.moninter.domain.Account.Gender
+import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.data.remote.BadRequestException
 import com.intermarche.moninter.data.remote.UnexpectedException
 import com.intermarche.moninter.data.remote.account.AccountJson.CorporationJson

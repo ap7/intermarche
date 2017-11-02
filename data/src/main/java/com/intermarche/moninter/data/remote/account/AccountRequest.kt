@@ -1,9 +1,9 @@
 package com.intermarche.moninter.data.remote.account
 
-import com.intermarche.moninter.domain.Account.Corporation
-import com.intermarche.moninter.domain.Account.Country
-import com.intermarche.moninter.domain.Account.Gender
-import com.intermarche.moninter.domain.Account.Optins
+import com.intermarche.moninter.domain.account.Account.Corporation
+import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.Account.Optins
 
 class AccountRequest(val isPro: Boolean,
                      val email: String?,

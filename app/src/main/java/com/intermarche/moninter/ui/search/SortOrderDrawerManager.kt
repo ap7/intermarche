@@ -5,7 +5,7 @@ import android.view.Gravity
 import android.widget.ListView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
-import com.intermarche.moninter.domain.ProductRepository.SortOrder
+import com.intermarche.moninter.domain.product.ProductRepository.SortOrder
 import com.intermarche.moninter.utils.inflate
 
 class SortOrderDrawerManager(private val sortDrawer: DrawerLayout) {

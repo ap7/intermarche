@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.cart
 
-import com.intermarche.moninter.domain.Product
-import com.intermarche.moninter.domain.ShoppingCart
-import com.intermarche.moninter.domain.asObservable
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.asObservable
 
 class ShoppingCartViewModel(private val shoppingCart: ShoppingCart) {
 

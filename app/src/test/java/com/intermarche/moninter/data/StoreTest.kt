@@ -1,6 +1,10 @@
 package com.intermarche.moninter.data
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.data.remote.store.StoreJson
+import com.intermarche.moninter.data.remote.store.StoreJson.OpeningDayJson
+import com.intermarche.moninter.data.remote.store.StoreJson.TimeSlotJson
+import com.intermarche.moninter.data.remote.store.toStore
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -8,9 +12,6 @@ import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.Store.Service
-import com.intermarche.moninter.data.remote.store.StoreJson
-import com.intermarche.moninter.data.remote.store.StoreJson.OpeningDayJson
-import com.intermarche.moninter.data.remote.store.StoreJson.TimeSlotJson
 import org.junit.Test
 import java.text.SimpleDateFormat
 import java.util.Calendar

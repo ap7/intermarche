@@ -5,7 +5,7 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.auth.AuthProfile
-import com.intermarche.moninter.data.remote.account.AccountService
+import com.intermarche.moninter.data.network.account.AccountService
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyFormModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given

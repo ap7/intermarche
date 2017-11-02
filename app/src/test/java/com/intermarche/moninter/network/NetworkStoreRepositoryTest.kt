@@ -1,9 +1,9 @@
 package com.intermarche.moninter.network
 
-import com.intermarche.moninter.data.remote.HttpApiFactory
+import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
-import com.intermarche.moninter.data.remote.store.NetworkStoreRepository
+import com.intermarche.moninter.data.network.store.NetworkStoreRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository.Query
 import com.intermarche.moninter.utils.MockServer

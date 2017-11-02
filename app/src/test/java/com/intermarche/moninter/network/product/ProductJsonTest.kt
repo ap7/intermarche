@@ -1,10 +1,10 @@
 package com.intermarche.moninter.network.product
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.data.remote.product.ProductJson
-import com.intermarche.moninter.data.remote.product.ProductJson.ProductTypeJson
-import com.intermarche.moninter.data.remote.product.ProductJson.UnitSalesPriceTypeJson
-import com.intermarche.moninter.data.remote.product.toProduct
+import com.intermarche.moninter.data.network.product.ProductJson
+import com.intermarche.moninter.data.network.product.ProductJson.ProductTypeJson
+import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceTypeJson
+import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PUP

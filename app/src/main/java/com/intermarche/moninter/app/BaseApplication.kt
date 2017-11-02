@@ -4,7 +4,6 @@ import android.app.Application
 import com.intermarche.moninter.di.AppComponent
 import com.intermarche.moninter.di.AppModule
 import com.intermarche.moninter.di.DaggerAppComponent
-import com.intermarche.moninter.di.DaggerAppComponent.Builder
 import com.intermarche.moninter.di.NetworkModule
 
 open class BaseApplication : Application() {
@@ -23,7 +22,7 @@ open class BaseApplication : Application() {
     }
 
 
-    protected fun addModules(builder: Builder): Builder {
+    protected fun addModules(builder: DaggerAppComponent.Builder): DaggerAppComponent.Builder {
         return builder.appModule(AppModule(this))
                 .networkModule(NetworkModule())
     }

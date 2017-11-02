@@ -1,16 +1,16 @@
 package com.intermarche.moninter.network
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.remote.IntermarcheOnlinePreferences
-import com.intermarche.moninter.data.remote.HttpApiFactory
-import com.intermarche.moninter.data.remote.UnexpectedException
+import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
+import com.intermarche.moninter.data.network.HttpApiFactory
+import com.intermarche.moninter.data.network.UnexpectedException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
-import com.intermarche.moninter.data.remote.account.AccountRequestBuilder
-import com.intermarche.moninter.data.remote.account.AccountApi
-import com.intermarche.moninter.data.remote.account.AccountService
-import com.intermarche.moninter.data.remote.account.NetworkAccountService
-import com.intermarche.moninter.data.remote.account.NetworkAccountService.FieldValidationException
+import com.intermarche.moninter.data.network.account.AccountRequestBuilder
+import com.intermarche.moninter.data.network.account.AccountApi
+import com.intermarche.moninter.data.network.account.AccountService
+import com.intermarche.moninter.data.network.account.NetworkAccountService
+import com.intermarche.moninter.data.network.account.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.utils.MockServer
 import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse

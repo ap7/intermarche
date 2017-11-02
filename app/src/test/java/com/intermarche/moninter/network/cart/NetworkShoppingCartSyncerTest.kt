@@ -1,12 +1,12 @@
 package com.intermarche.moninter.network.cart
 
-import com.intermarche.moninter.data.remote.cart.MemoryShoppingCartEventRepository
-import com.intermarche.moninter.data.remote.cart.NetworkShoppingCartSyncer
-import com.intermarche.moninter.data.remote.cart.ShoppingCartApi
-import com.intermarche.moninter.data.remote.cart.ShoppingCartSynchronizeRequest
-import com.intermarche.moninter.data.remote.cart.ShoppingCartSynchronizeResponse
-import com.intermarche.moninter.data.remote.cart.ShoppingCartSynchronizeResponse.ShoppingCartJson
-import com.intermarche.moninter.data.remote.cart.toJson
+import com.intermarche.moninter.data.network.cart.MemoryShoppingCartEventRepository
+import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
+import com.intermarche.moninter.data.network.cart.ShoppingCartApi
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRequest
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponse
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponse.ShoppingCartJson
+import com.intermarche.moninter.data.network.cart.toJson
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
 import com.intermarche.moninter.ext.rx.ItmSchedulers

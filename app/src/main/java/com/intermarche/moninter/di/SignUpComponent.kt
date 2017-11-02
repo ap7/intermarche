@@ -38,7 +38,7 @@ interface SignUpComponent {
 
     @Subcomponent.Builder
     interface Builder {
-        fun signUpModule(module: SignUpModule): Builder
+        fun signUpModule(module: SignUpModule): SignUpComponent.Builder
         fun build(): SignUpComponent
     }
 }

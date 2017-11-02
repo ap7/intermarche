@@ -1,9 +1,9 @@
 package com.intermarche.moninter.network.cart
 
-import com.intermarche.moninter.data.remote.cart.ShoppingCartSynchronizeRequest
-import com.intermarche.moninter.data.remote.cart.ShoppingCartSynchronizeRequest.ShoppingCartJson.ItemJson
-import com.intermarche.moninter.data.remote.cart.ShoppingCartSynchronizeResponse
-import com.intermarche.moninter.data.remote.product.ProductJson
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRequest
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRequest.ShoppingCartJson.ItemJson
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponse
+import com.intermarche.moninter.data.network.product.ProductJson
 
 class Data {
 

@@ -1,10 +1,10 @@
 package com.intermarche.moninter.data
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.data.remote.store.StoreJson
-import com.intermarche.moninter.data.remote.store.StoreJson.OpeningDayJson
-import com.intermarche.moninter.data.remote.store.StoreJson.TimeSlotJson
-import com.intermarche.moninter.data.remote.store.toStore
+import com.intermarche.moninter.data.network.store.StoreJson
+import com.intermarche.moninter.data.network.store.StoreJson.OpeningDayJson
+import com.intermarche.moninter.data.network.store.StoreJson.TimeSlotJson
+import com.intermarche.moninter.data.network.store.toStore
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode

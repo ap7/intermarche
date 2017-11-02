@@ -1,0 +1,72 @@
+package com.intermarche.moninter.data.network
+
+import com.google.gson.Gson
+import io.reactivex.Completable
+import io.reactivex.Flowable
+import io.reactivex.Maybe
+import io.reactivex.Single
+import retrofit2.Call
+import retrofit2.CallAdapter
+import retrofit2.HttpException
+import retrofit2.Retrofit
+import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
+import java.lang.reflect.Type
+import java.net.SocketTimeoutException
+
+class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val original: RxJava2CallAdapterFactory) : CallAdapter.Factory() {
+
+
+    companion object {
+        fun create(): CallAdapter.Factory {
+            return RxJava2ErrorHandlingCallAdapterFactory(RxJava2CallAdapterFactory.create())
+        }
+
+        fun createAsync(): CallAdapter.Factory {
+            return RxJava2ErrorHandlingCallAdapterFactory(RxJava2CallAdapterFactory.createAsync())
+        }
+    }
+
+    override fun get(returnType: Type?, annotations: Array<out Annotation>?, retrofit: Retrofit): CallAdapter<*, *>? {
+        val wrappedCallAdapter = original.get(returnType, annotations, retrofit) as CallAdapter<out Any, Any>?
+        return wrappedCallAdapter?.let { RxCallAdapterWrapper(it) }
+    }
+
+    class RxCallAdapterWrapper<R>(private val wrapped: CallAdapter<R, Any>) : CallAdapter<R, Any?> {
+        override fun adapt(call: Call<R>?): Any {
+            val result = wrapped.adapt(call)
+            return when (result) {
+                is Flowable<*> -> result.onErrorResumeNext { t: Throwable -> Flowable.error(handleError(t)) }
+                is Single<*> -> result.onErrorResumeNext { t: Throwable -> Single.error(handleError(t)) }
+                is Maybe<*> -> result.onErrorResumeNext { t: Throwable -> Maybe.error(handleError(t)) }
+                is Completable -> result.onErrorResumeNext { t: Throwable -> Completable.error(handleError(t)) }
+                else -> throw IllegalStateException("RxJavaCallAdapter should always return an RxJava2 type ")
+            }
+        }
+
+        fun handleError(t: Throwable): Throwable {
+            return when (t) {
+                is SocketTimeoutException -> NetworkUnavailableException(t)
+                is HttpException -> when (t.code()) {
+                    500 -> {
+                        try {
+                            val error = Gson().fromJson(t.response().errorBody()!!.charStream(), HttpError::class.java)
+                            BusinessException(error.response.errorMessage)
+                        } catch (e: Exception) {
+                            UnexpectedHttpException(t)
+                        }
+                    }
+                    400 -> BadRequestException(t.response().errorBody()!!)
+                    401 -> UnauthorizedException(t.response().errorBody()!!)
+                    404 -> ServiceUnavailableException(t)
+                    else -> UnexpectedHttpException(t)
+                }
+                else -> UnexpectedException(t)
+            }
+        }
+
+        override fun responseType(): Type {
+            return wrapped.responseType()
+        }
+
+    }
+}

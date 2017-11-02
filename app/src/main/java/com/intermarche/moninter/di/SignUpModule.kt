@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
-import com.intermarche.moninter.data.remote.account.AccountService
+import com.intermarche.moninter.data.network.account.AccountService
 import com.intermarche.moninter.ui.account.management.AccountProfileViewModel.AccountProfileFormModel
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.SignUpFormModel
 import com.intermarche.moninter.ui.account.management.AccountAddressesViewModel

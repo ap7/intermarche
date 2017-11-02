@@ -2,25 +2,25 @@ package com.intermarche.moninter.ui.search
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
+import com.intermarche.moninter.data.network.NetworkInfo
+import com.intermarche.moninter.data.network.NetworkInfoService
+import com.intermarche.moninter.data.network.NetworkUnavailableException
+import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.cart.MemoryShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
+import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.ProductRepository
 import com.intermarche.moninter.domain.product.ProductRepository.Query
 import com.intermarche.moninter.domain.product.ProductRepository.SortOrder.CAP_DESC
 import com.intermarche.moninter.domain.product.ProductRepository.SortOrder.DEFAULT
 import com.intermarche.moninter.domain.product.ProductRepository.SortOrder.PRICE_ASC
-import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
-import com.intermarche.moninter.domain.cart.MemoryShoppingCart
-import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
-import com.intermarche.moninter.domain.product.Product.ProductType.PU
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.data.network.NetworkInfo
-import com.intermarche.moninter.data.network.NetworkInfoService
-import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
 import io.reactivex.Single
@@ -52,23 +52,23 @@ class SearchViewModelTest {
     @Mock lateinit var prefsStorage: PreferencesStorage
 
     private val product = Product(ean13 = "3571492480009",
-                                                                          volume = 130,
-                                                                          brand = "labeyrie",
-                                                                          label = "Saumon fumé BIO",
-                                                                          conditioning = "La barquette de 4 tranches ",
-                                                                          priceOrigin = null,
-                                                                          price = 7.43,
-                                                                          minQuantity = 1,
-                                                                          maxQuantity = 99,
-                                                                          stock = 500,
-                                                                          quantityInterval = 1,
-                                                                          measureUnit = "g",
-                                                                          measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo",
-                                                                                                                        ratio = 1000,
-                                                                                                                        price = 57.15),
-                                                                          type = PU,
-                                                                          imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                                                                          stockFlag = false)
+                                  volume = 130,
+                                  brand = "labeyrie",
+                                  label = "Saumon fumé BIO",
+                                  conditioning = "La barquette de 4 tranches ",
+                                  priceOrigin = null,
+                                  price = 7.43,
+                                  minQuantity = 1,
+                                  maxQuantity = 99,
+                                  stock = 500,
+                                  quantityInterval = 1,
+                                  measureUnit = "g",
+                                  measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo",
+                                                                                ratio = 1000,
+                                                                                price = 57.15),
+                                  type = PU,
+                                  imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                                  stockFlag = false)
 
     private lateinit var searchViewModel: SearchViewModel
     private lateinit var shoppingCart: ShoppingCart
@@ -98,7 +98,7 @@ class SearchViewModelTest {
             Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(arrayListOf()) }
         }
         val observer = TestObserver<List<ProductCellLayout.Model>>()
-        searchViewModel.observeSearchResults(ItmSchedulers.trampoline()).subscribe(observer)
+        searchViewModel.observeSearchResults().subscribe(observer)
         searchViewModel.setSearchQuery("query")
         searchViewModel.setSearchQuery("query")
 
@@ -114,7 +114,7 @@ class SearchViewModelTest {
         }
 
         val observer = TestObserver<List<ProductCellLayout.Model>>()
-        searchViewModel.observeSearchResults(ItmSchedulers.trampoline()).subscribe(observer)
+        searchViewModel.observeSearchResults().subscribe(observer)
         searchViewModel.setSearchQuery("query")
 
         observer.assertValueCount(1)
@@ -138,7 +138,7 @@ class SearchViewModelTest {
             Single.create<List<Product>> { emitter -> emitter.onSuccess(capDescList3) }
         }
         val observer = TestObserver<List<ProductCellLayout.Model>>()
-        searchViewModel.observeSearchResults(ItmSchedulers.trampoline()).subscribe(observer)
+        searchViewModel.observeSearchResults().subscribe(observer)
         searchViewModel.setSearchQuery("query")
         searchViewModel.setSortOrder(PRICE_ASC)
         searchViewModel.setSortOrder(CAP_DESC)
@@ -289,6 +289,21 @@ class SearchViewModelTest {
     @Test
     fun should_emit_network_available_when_connected() {
         testNetworkInfoService(true)
+    }
+
+    @Test
+    fun should_emit_last_results_whenever_an_observer_subscribes() {
+        // Given
+        given(productRepository.searchProduct(any())).will {
+            Single.create<List<Product>> { emitter -> emitter.onSuccess(listOf()) }
+        }
+        searchViewModel.setSearchQuery("Any Query")
+        val observer = TestObserver<Triple<String, Int, Collection<ShoppingCart.Item>>>()
+        // When
+        searchViewModel.observeShoppingCart().subscribe(observer)
+        // Then
+        observer.assertValueCount(1)
+        observer.assertNotComplete()
     }
 
     private fun testNetworkInfoService(isConnected: Boolean) {

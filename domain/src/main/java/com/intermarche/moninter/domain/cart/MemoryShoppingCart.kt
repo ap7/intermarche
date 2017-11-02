@@ -103,7 +103,7 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
     }
 
     override fun getItems(): Collection<Item> {
-        return Collections.unmodifiableCollection(items.values)
+        return items.values.toList()
     }
 
     override fun clear() {

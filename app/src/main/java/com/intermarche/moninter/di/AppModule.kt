@@ -6,40 +6,40 @@ import android.content.Context
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.gson.Gson
-import com.intermarche.moninter.R.array
+import com.intermarche.moninter.R
 import com.intermarche.moninter.core.UserSession
-import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
+import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
-import com.intermarche.moninter.data.remote.IntermarcheOnlinePreferences
-import com.intermarche.moninter.data.IntermarcheUserProfile
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.MonInterSQliteOpenHelper
-import com.intermarche.moninter.data.remote.NetworkProductRepository
+import com.intermarche.moninter.data.local.ReactivePersistedShoppingCartEventRepository
+import com.intermarche.moninter.data.network.AndroidNetworkInfoService
+import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
+import com.intermarche.moninter.data.network.NetworkInfoService
+import com.intermarche.moninter.data.network.NetworkProductRepository
+import com.intermarche.moninter.data.network.account.AccountApi
+import com.intermarche.moninter.data.network.account.AccountService
+import com.intermarche.moninter.data.network.account.DirectAccessSignInService
+import com.intermarche.moninter.data.network.account.NetworkAccountService
+import com.intermarche.moninter.data.network.account.SignInApi
+import com.intermarche.moninter.data.network.account.SignInService
+import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
+import com.intermarche.moninter.data.network.cart.ShoppingCartApi
+import com.intermarche.moninter.data.network.product.ProductApi
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
-import com.intermarche.moninter.domain.product.ProductRepository
-import com.intermarche.moninter.data.local.ReactivePersistedShoppingCartEventRepository
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
-import com.intermarche.moninter.data.remote.cart.NetworkShoppingCartSyncer
-import com.intermarche.moninter.data.remote.cart.ShoppingCartApi
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.SyncedShoppingCart
-import com.intermarche.moninter.data.remote.AndroidNetworkInfoService
-import com.intermarche.moninter.data.remote.NetworkInfoService
-import com.intermarche.moninter.data.remote.account.AccountApi
-import com.intermarche.moninter.data.remote.account.AccountService
-import com.intermarche.moninter.data.remote.account.DirectAccessSignInService
-import com.intermarche.moninter.data.remote.account.NetworkAccountService
-import com.intermarche.moninter.data.remote.account.SignInApi
-import com.intermarche.moninter.data.remote.account.SignInService
-import com.intermarche.moninter.data.remote.product.ProductApi
+import com.intermarche.moninter.domain.product.ProductRepository
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
@@ -74,14 +74,14 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideFormCountries(context: Context): List<Country> {
-        return context.resources.getStringArray(array.country_code)
-                .zip(context.resources.getStringArray(array.countries)) { code, label -> Country(code, label) }
+        return context.resources.getStringArray(R.array.country_code)
+                .zip(context.resources.getStringArray(R.array.countries)) { code, label -> Country(code, label) }
     }
 
     @Provides
     fun provideFormGenders(context: Context): List<Gender> {
-        return context.resources.getIntArray(array.genders_code)
-                .zip(context.resources.getStringArray(array.genders_label)) { code, label -> Gender(code, label) }
+        return context.resources.getIntArray(R.array.genders_code)
+                .zip(context.resources.getStringArray(R.array.genders_label)) { code, label -> Gender(code, label) }
     }
 
     @Provides
@@ -203,10 +203,10 @@ class AppModule(private val application: Application) {
                              genders: List<Gender>,
                              countries: List<Country>): SignInService {
         return DirectAccessSignInService(signInApi = signInApi,
-                                                                                      accountApi = accountApi,
-                                                                                      onlinePreferences = onlinePreferences,
-                                                                                      gson = gson,
-                                                                                      genders = genders,
-                                                                                      countries = countries)
+                                         accountApi = accountApi,
+                                         onlinePreferences = onlinePreferences,
+                                         gson = gson,
+                                         genders = genders,
+                                         countries = countries)
     }
 }

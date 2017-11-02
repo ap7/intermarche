@@ -4,4 +4,3 @@ interface UserProfile : OnlinePreferences, LocalPreferences {
     fun hasLoyaltyCard(): Boolean
     fun isLoyaltyPending(): Boolean
 }
-

@@ -14,8 +14,8 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.data.remote.NetworkInfo
-import com.intermarche.moninter.data.remote.NetworkInfoService
+import com.intermarche.moninter.data.network.NetworkInfo
+import com.intermarche.moninter.data.network.NetworkInfoService
 import com.intermarche.moninter.utils.PriceFormatter
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable

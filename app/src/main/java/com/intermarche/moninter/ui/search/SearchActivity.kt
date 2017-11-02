@@ -14,9 +14,9 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.data.remote.BusinessException
-import com.intermarche.moninter.data.remote.NetworkUnavailableException
-import com.intermarche.moninter.data.remote.ServiceUnavailableException
+import com.intermarche.moninter.data.network.BusinessException
+import com.intermarche.moninter.data.network.NetworkUnavailableException
+import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.search.ProductCellLayout.Model

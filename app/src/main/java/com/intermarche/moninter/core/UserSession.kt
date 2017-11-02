@@ -1,7 +1,7 @@
 package com.intermarche.moninter.core
 
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.data.remote.account.SignInService
+import com.intermarche.moninter.data.network.account.SignInService
 import io.reactivex.Completable
 
 class UserSession(private val signInService: SignInService,

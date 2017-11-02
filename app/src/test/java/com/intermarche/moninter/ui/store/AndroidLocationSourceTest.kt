@@ -7,7 +7,7 @@ import android.location.Location
 import android.os.Build.VERSION_CODES
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.data.remote.NetworkInfoService
+import com.intermarche.moninter.data.network.NetworkInfoService
 import com.intermarche.moninter.utils.given
 import io.reactivex.Maybe
 import io.reactivex.observers.TestObserver

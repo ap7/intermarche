@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.product.ProductRepository.Query
 import com.intermarche.moninter.domain.product.ProductRepository.SortOrder.CAP_DESC
 import com.intermarche.moninter.domain.product.ProductRepository.SortOrder.DEFAULT
 import com.intermarche.moninter.domain.product.ProductRepository.SortOrder.PRICE_ASC
-import com.intermarche.moninter.data.remote.product.ProductJson
+import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
@@ -18,9 +18,9 @@ import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.data.remote.NetworkInfo
-import com.intermarche.moninter.data.remote.NetworkInfoService
-import com.intermarche.moninter.data.remote.NetworkUnavailableException
+import com.intermarche.moninter.data.network.NetworkInfo
+import com.intermarche.moninter.data.network.NetworkInfoService
+import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
 import io.reactivex.Single

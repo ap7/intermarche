@@ -17,15 +17,15 @@ class AccountAddressesViewManager(private val view: RecyclerView) {
 
         ArrayAdapter(MixedDelegate(
                 Binder<Item, UiAddressItem>(R.id.type_addresses_item,
-                                                                                           R.layout.account_address_item,
-                                                                                           { view -> AccountAddressItemView(view) }
+                                            R.layout.account_address_item,
+                                            { view -> AccountAddressItemView(view) }
                 ),
                 Binder<Item, UiAddressHeaderItem>(R.id.type_addresses_header,
-                                                                                                 R.layout.account_addresses_header,
-                                                                                                 { view -> AccountAddressHeaderView(view) }),
+                                                  R.layout.account_addresses_header,
+                                                  { view -> AccountAddressHeaderView(view) }),
                 Binder<Item, UiNoAddressItem>(R.id.type_addresses_empty,
-                                                                                             R.layout.account_no_address_item,
-                                                                                             { view -> AccountNoAddressItemView(view) })
+                                              R.layout.account_no_address_item,
+                                              { view -> AccountNoAddressItemView(view) })
         )).also { view.adapter = it }
     }
 

@@ -1,0 +1,81 @@
+package com.intermarche.moninter.network.cart
+
+import com.intermarche.moninter.utils.MockServer
+import com.intermarche.moninter.data.network.HttpApiFactory
+import com.intermarche.moninter.data.network.cart.ShoppingCartApi
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRequest
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponse
+import com.intermarche.moninter.network.ProductApiTest
+import io.reactivex.observers.TestObserver
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.RecordedRequest
+import okio.Buffer
+import org.junit.After
+import org.junit.Before
+import org.junit.Test
+import org.skyscreamer.jsonassert.JSONAssert
+
+class ShoppingCartApiTest {
+
+    private lateinit var data: Data
+    private lateinit var mockServer: MockServer
+    private lateinit var httpApiFactory: HttpApiFactory
+    private lateinit var api: ShoppingCartApi
+
+    @Before
+    fun before() {
+        data = Data()
+        mockServer = MockServer().apply { start() }
+        httpApiFactory = HttpApiFactory(mockServer.baseUrl)
+        api = httpApiFactory.createHttpAPi<ShoppingCartApi>()
+    }
+
+    @After
+    fun after() {
+        mockServer.stop()
+        httpApiFactory.clearCache()
+    }
+
+    @Test
+    fun should_parse_synchronize_response() {
+        // Given
+        mockServer.setDispatcher { request -> dispatchSynchronize(request, "shopping_cart_synchronize_response.json") }
+        val observer = TestObserver<ShoppingCartSynchronizeResponse.ShoppingCartJson>()
+        // When
+        api.synchronize(ShoppingCartSynchronizeRequest(shoppingCart = null, events = listOf())).subscribe(observer)
+        // Then
+        observer.assertValueCount(1)
+        observer.assertValue { response -> response == data.json.responseCart1 }
+        observer.assertComplete()
+    }
+
+    @Test
+    fun should_serialize_synchronize_request_to_json() {
+        // Given
+        var request: RecordedRequest? = null
+        mockServer.setDispatcher { r ->
+            request = r
+            dispatchSynchronize(r, "shopping_cart_synchronize_response.json")
+        }
+        val observer = TestObserver<ShoppingCartSynchronizeResponse.ShoppingCartJson>()
+        // When
+        api.synchronize(ShoppingCartSynchronizeRequest(
+                shoppingCart = data.json.requestShoppingCart1,
+                events = listOf(data.json.event1, data.json.event2, data.json.event3, data.json.event4))).subscribe(observer)
+        // Then
+        val requestBody = request?.body?.readUtf8()
+        JSONAssert.assertEquals(readStringContentFile("shopping_cart_synchronize_request.json"), requestBody, true)
+    }
+
+    private fun dispatchSynchronize(request: RecordedRequest, fileName: String) = when {
+        request.path.startsWith("/panier/v1/paniers/synchronize") -> {
+            ProductApiTest::class.java.classLoader.getResourceAsStream(fileName).use { stream ->
+                MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
+            }
+        }
+        else -> MockResponse().setResponseCode(404)
+    }
+
+    private fun readStringContentFile(fileName: String) = ProductApiTest::class.java.classLoader.getResource(fileName).readText()
+
+}

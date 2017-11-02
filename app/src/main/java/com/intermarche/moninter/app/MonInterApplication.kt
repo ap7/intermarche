@@ -3,7 +3,6 @@ package com.intermarche.moninter.app
 import com.crashlytics.android.Crashlytics
 import com.crashlytics.android.core.CrashlyticsCore
 import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.BuildTypeApplication
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.unsafeLazy

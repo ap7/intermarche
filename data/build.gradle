@@ -54,6 +54,10 @@ dependencies {
 
     compile "com.jakewharton.timber:timber:$timber_version"
 
+    testCompile "com.google.truth:truth:$truth_version"
+    testCompile "com.squareup.okhttp3:mockwebserver:$okhttp_version"
+    testCompile "org.skyscreamer:jsonassert:$json_assert_version"
+
     testImplementation 'junit:junit:4.12'
     testImplementation "org.robolectric:robolectric:$robolectric_version"
     testImplementation "android.arch.core:core-testing:$room_version"

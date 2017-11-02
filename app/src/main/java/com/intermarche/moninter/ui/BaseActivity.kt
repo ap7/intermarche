@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui
 
 import android.os.Bundle
 import android.support.v7.widget.Toolbar
-import com.intermarche.moninter.BuildTypeActivity
 import com.intermarche.moninter.R.id
 
 

@@ -9,7 +9,7 @@ import android.widget.TextView
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.data.remote.UnauthorizedException
+import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
 import com.intermarche.moninter.ui.showAlertDialog

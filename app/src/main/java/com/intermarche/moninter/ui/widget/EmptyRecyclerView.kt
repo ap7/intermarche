@@ -33,6 +33,10 @@ class EmptyRecyclerView(context: Context, attrs: AttributeSet? = null) : Recycle
         override fun onItemRangeRemoved(positionStart: Int, itemCount: Int) {
             updateEmptyView()
         }
+
+        override fun onItemRangeChanged(positionStart: Int, itemCount: Int, payload: Any?) {
+            updateEmptyView()
+        }
     }
 
     override fun setAdapter(adapter: Adapter<*>?) {

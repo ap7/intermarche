@@ -103,6 +103,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
                 searchProgressBar.visibility = View.VISIBLE
                 currentFocus?.windowToken?.let { inputMethodManager.hideSoftInputFromWindow(it, 0) }
                 searchView.clearFocus()
+                clearRecyclerView()
                 viewModel.setSearchQuery(text)
                 return true
             }
@@ -115,10 +116,16 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
         sortOrderDrawerManager = SortOrderDrawerManager(findViewById((R.id.navigable_drawer_layout))).apply {
             onSortChangedListener = {
                 searchProgressBar.visibility = View.VISIBLE
+                clearRecyclerView()
                 viewModel.setSortOrder(it)
             }
         }
 
+    }
+
+    private fun clearRecyclerView() {
+        emptyView.text = ""
+        adapter.clear()
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -137,8 +144,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1), OnItemCli
                 }
 
         disposables += viewModel.observeSearchResults()
-                .scan(Pair<List<Model>, DiffUtil.DiffResult?>(listOf(), null)) { (oldModels, _), newModels ->
-                    newModels to DiffUtil.calculateDiff(DiffUtilCallback(oldModels, newModels), false)
+                .map {
+                    Pair<List<Model>, DiffUtil.DiffResult?>(it, DiffUtil.calculateDiff(DiffUtilCallback(adapter.getItems(), it)))
                 }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { (results, diff) ->

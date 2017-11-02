@@ -50,6 +50,8 @@ class SearchAdapter(private val context: Context) : RecyclerView.Adapter<Product
         }
     }
 
+    fun getItems() = models.toList()
+
     override fun getItemCount(): Int = models.size
 
     override fun onCreateViewHolder(parent: ViewGroup?, viewType: Int): ProductCellViewHolder {

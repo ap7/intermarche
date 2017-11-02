@@ -10,10 +10,7 @@ class Data {
     val domain by lazy { Domain() }
     val json by lazy { Json() }
 
-    class Domain {
-
-
-    }
+    class Domain
 
     class Json {
 

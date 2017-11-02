@@ -1,4 +1,4 @@
-package com.intermarche.moninter.utils
+package com.intermarche.moninter.network
 
 import java.util.concurrent.Executor
 

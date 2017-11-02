@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account
+package com.intermarche.moninter.ui.account.signup
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
@@ -6,11 +6,7 @@ import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.data.network.account.AccountService
 import com.intermarche.moninter.data.network.account.NetworkAccountService.FieldError
 import com.intermarche.moninter.data.network.account.NetworkAccountService.FieldValidationException
-import com.intermarche.moninter.ui.account.signup.EmailAlreadyExistException
-import com.intermarche.moninter.ui.account.signup.InactiveAccountException
-import com.intermarche.moninter.ui.account.signup.SignUpViewModel
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.SignUpFormModel
-import com.intermarche.moninter.ui.account.signup.UnexpectedAccountException
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock

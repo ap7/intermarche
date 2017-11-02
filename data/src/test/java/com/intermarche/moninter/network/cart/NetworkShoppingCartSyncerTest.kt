@@ -10,7 +10,7 @@ import com.intermarche.moninter.data.network.cart.toJson
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.utils.CurrentThreadExecutor
+import com.intermarche.moninter.network.CurrentThreadExecutor
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import io.reactivex.Single

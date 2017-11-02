@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account
+package com.intermarche.moninter.ui
 
 import com.google.common.truth.Expect
 import com.google.common.truth.Truth

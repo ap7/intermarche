@@ -6,9 +6,10 @@ import android.text.SpannableStringBuilder
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.getQuantityLabel
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.CapacityFormatter
@@ -36,7 +37,7 @@ data class UiCartItem(val cartItem: Item,
 
     val imageUrl = cartItem.product.imageUrl
 
-    val quantity = cartItem.quantity
+    val quantity = cartItem.getQuantityLabel(locale)
 
     val productPrice = cartItem.product.measureUnitCalculated.let { "${PriceFormatter.format(locale, it.price)} ${it.label}" }
 

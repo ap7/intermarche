@@ -14,16 +14,12 @@ import android.widget.Space
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.Product.ProductType.PPV
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
-import com.intermarche.moninter.domain.product.Product.ProductType.PUP
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
-import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.utils.CapacityFormatter
 import com.intermarche.moninter.utils.CharSequenceParcelConverter
 import com.intermarche.moninter.utils.ImageOption.DISABLED
-import com.intermarche.moninter.utils.QuantityFormatter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.loadUrl
@@ -57,16 +53,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
     var quantity: Int by Delegates.observable(0) { _, old, new ->
         (tag as Model).apply {
-            when (product.type) {
-                PVI ->
-                    quantityTextView.text = QuantityFormatter.formatQuantity(Locale.getDefault(),
-                                                                             new,
-                                                                             product.minQuantity,
-                                                                             product.measureUnitCalculated.ratio,
-                                                                             product.measureUnit)
-
-                PPV, PUV, PUP, PU -> quantityTextView.text = "$new"
-            }
+            quantityTextView.text = quantityLabel
         }
         when {
             new > old && old == 0 -> {
@@ -217,6 +204,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     @Parcel(Parcel.Serialization.BEAN)
     data class Model @ParcelConstructor constructor(val product: Product,
                                                     val quantity: Int,
+                                                    val quantityLabel: String,
                                                     @ParcelPropertyConverter(CharSequenceParcelConverter::class)
                                                     val description: CharSequence,
                                                     @ParcelPropertyConverter(CharSequenceParcelConverter::class)

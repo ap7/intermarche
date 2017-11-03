@@ -1,0 +1,22 @@
+package com.intermarche.moninter.core
+
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.Product.ProductType.PPV
+import com.intermarche.moninter.domain.product.Product.ProductType.PU
+import com.intermarche.moninter.domain.product.Product.ProductType.PUP
+import com.intermarche.moninter.domain.product.Product.ProductType.PUV
+import com.intermarche.moninter.domain.product.Product.ProductType.PVI
+import com.intermarche.moninter.utils.QuantityFormatter
+import java.util.Locale
+
+fun ShoppingCart.Item.getQuantityLabel(locale: Locale = Locale.getDefault()): String = computeQuantityLabel(product, quantity, locale)
+
+fun computeQuantityLabel(product: Product, quantity: Int, locale: Locale = Locale.getDefault()): String = when (product.type) {
+    PVI -> QuantityFormatter.formatQuantity(locale,
+                                            quantity,
+                                            product.minQuantity,
+                                            product.measureUnitCalculated.ratio,
+                                            product.measureUnit)
+    PPV, PUV, PUP, PU -> quantity.toString()
+}

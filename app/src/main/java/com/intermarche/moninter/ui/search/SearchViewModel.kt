@@ -6,16 +6,17 @@ import android.text.SpannableStringBuilder
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.core.getQuantityLabel
+import com.intermarche.moninter.data.network.NetworkInfo
+import com.intermarche.moninter.data.network.NetworkInfoService
 import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.asObservable
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductRepository
 import com.intermarche.moninter.domain.product.ProductRepository.Query
 import com.intermarche.moninter.domain.product.ProductRepository.SortOrder
-import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.data.network.NetworkInfo
-import com.intermarche.moninter.data.network.NetworkInfoService
 import com.intermarche.moninter.utils.PriceFormatter
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
@@ -76,6 +77,7 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
 
                                     val item = shoppingCart[product.ean13]
                                     val quantity = item?.quantity ?: 0
+                                    val quantityLabel = item?.getQuantityLabel(locale) ?: ""
                                     val description = SpannableStringBuilder(if (product.brand != null) "${product.brand} - ${product.label}" else product.label).apply {
                                         setSpan(StyleSpan(Typeface.BOLD), 0, product.brand?.let { it.length + 2 } ?: 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
                                     }
@@ -88,7 +90,7 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
                                         setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
                                     }
                                     val unitMeasurePrice = "${PriceFormatter.format(locale, product.measureUnitCalculated.price)} ${product.measureUnitCalculated.label}"
-                                    ProductCellLayout.Model(product, quantity, description, price, originPrice, unitMeasurePrice)
+                                    ProductCellLayout.Model(product, quantity, quantityLabel, description, price, originPrice, unitMeasurePrice)
                                 }.toList().toObservable()
                             }
 

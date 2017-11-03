@@ -3,18 +3,18 @@ package com.intermarche.moninter.di
 import android.content.Context
 import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.network.account.AccountService
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
-import com.intermarche.moninter.data.network.account.AccountService
-import com.intermarche.moninter.ui.account.management.AccountProfileViewModel.AccountProfileFormModel
-import com.intermarche.moninter.ui.account.signup.SignUpViewModel.SignUpFormModel
-import com.intermarche.moninter.ui.account.management.AccountAddressesViewModel
-import com.intermarche.moninter.ui.account.management.AccountProfileViewModel
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyFormModel
+import com.intermarche.moninter.ui.account.management.AccountAddressesViewModel
+import com.intermarche.moninter.ui.account.management.AccountProfileViewModel
+import com.intermarche.moninter.ui.account.management.AccountProfileViewModel.AccountProfileFormModel
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel
+import com.intermarche.moninter.ui.account.signup.SignUpViewModel.SignUpFormModel
 import dagger.Module
 import dagger.Provides
 import io.reactivex.subjects.PublishSubject
@@ -43,7 +43,7 @@ class SignUpModule {
                                countries: List<Country>,
                                genders: List<Gender>,
                                optinValues: List<SignUpFormModel.OptinValue>): SignUpViewModel {
-        val form = SignUpFormModel(defaultCountry = countries.find { it.code == "FRA" })
+        val form = SignUpFormModel(defaultCountry = countries.find { it.code == Country.FRANCE })
         return SignUpViewModel(accountService, userPreferences, form, countries, genders, optinValues, true)
     }
 
@@ -55,7 +55,7 @@ class SignUpModule {
                                 countries: List<Country>,
                                 genders: List<Gender>,
                                 optinValues: List<LoyaltyFormModel.OptinValue>): LoyaltyViewModel {
-        val form = LoyaltyFormModel(defaultCountry = countries.find { it.code == "FRA" })
+        val form = LoyaltyFormModel(defaultCountry = countries.find { it.code == Country.FRANCE })
         return LoyaltyViewModel(accountService, userProfile, form, barCodeEmitter, countries, genders, optinValues, true)
     }
 
@@ -67,5 +67,5 @@ class SignUpModule {
 
     @SignUpScope
     @Provides
-    fun provideAccountAddressesViewModel(userProfile: UserProfile) : AccountAddressesViewModel = AccountAddressesViewModel(userProfile)
+    fun provideAccountAddressesViewModel(userProfile: UserProfile): AccountAddressesViewModel = AccountAddressesViewModel(userProfile)
 }

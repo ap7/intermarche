@@ -67,6 +67,7 @@
 
     <style name="AppTheme.TextAppearance.EditText">
         <item name="android:textColor">@color/text_strong</item>
+        <item name="android:importantForAutofill">noExcludeDescendants</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Title" parent="@style/TextAppearance.AppCompat">

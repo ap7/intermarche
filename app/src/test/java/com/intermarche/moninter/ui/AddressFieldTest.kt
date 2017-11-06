@@ -1,0 +1,31 @@
+package com.intermarche.moninter.ui
+
+import com.google.common.truth.Truth
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.Field.AddressField
+import com.intermarche.moninter.utils.Either
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+@RunWith(RobolectricTestRunner::class)
+class AddressFieldTest {
+
+    @Test
+    fun should_address_be_valid() {
+        Truth.assertThat(AddressField.validate("àdRe33e", true))
+                .isEqualTo(Either(true, 0))
+    }
+
+    @Test
+    fun should_long_address_be_invalid() {
+        Truth.assertThat(AddressField.validate("1".repeat(39), true))
+                .isEqualTo(Either(false, R.string.signup_error_address))
+    }
+
+    @Test
+    fun should_exotic_address_be_invalid() {
+        Truth.assertThat(AddressField.validate("#", true))
+                .isEqualTo(Either(false, R.string.signup_error_address))
+    }
+}

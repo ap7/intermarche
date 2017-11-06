@@ -156,7 +156,7 @@
     <string name="signup_email_error_dialog_inactive_account_title">Cette adresse email est déjà associée à un compte en cours de création.</string>
     <string name="signup_email_error_dialog_unkown_title">Une erreur est survenue</string>
     <string name="signup_email_title">Mon compte</string>
-    <string name="signup_error_address">L\'adresse doit faire moins de 38 caractères</string>
+    <string name="signup_error_address">L\'adresse doit contenir 38 caractères alphanumériques maximum</string>
     <string name="signup_error_building">Ce champ doit contenir 38 caractères maximum</string>
     <string name="signup_error_company_name">Le nom de la société doit faire moins de 32 caractères</string>
     <string name="signup_error_email_too_long">L\'email doit faire moins de 65 caractères</string>
@@ -166,13 +166,13 @@
     <string name="signup_error_invalid_password">Le mot de passe ne doit contenir que des chiffres et des lettres</string>
     <string name="signup_error_invalid_phone">Le numéro de téléphone doit être au format 0x xx xx xx xx</string>
     <string name="signup_error_lastname">Le nom doit faire 32 caractères alphanumériques maximum</string>
-    <string name="signup_error_locality">La ville doit contenir 38 caractères maximum</string>
+    <string name="signup_error_locality">La ville doit contenir 38 caractères alphanumériques maximum</string>
     <string name="signup_error_password_too_long">Le mot de passe doit faire au maximum 64 caractères</string>
     <string name="signup_error_password_too_short">Le mot de passe doit faire au moins 8 caractères</string>
     <string name="signup_error_postcode_french">Le code postal ne peut contenir que 5 chiffres</string>
     <string name="signup_error_postcode_international">Le code postal ne peut contenir que 10 caractères</string>
     <string name="signup_error_siren">Le numero de siren doit contenir entre 9 et 35 chiffres</string>
-    <string name="signup_error_sublocality">Ce champ doit contenir 38 caractères maximum</string>
+    <string name="signup_error_sublocality">Ce champ doit contenir 38 caractères alphanumériques maximum</string>
     <string name="signup_form_terms_of_service">En créant mon compte, je confirme avoir plus de 18 ans et j\'accepte &lt;a
         href="https://www.intermarche.com/home/conditions-generales.html">les conditions générales d\'utilisation&lt;/a> du service.</string>
     <string name="signup_identity_form_part_title">PARTICULIER</string>

@@ -1,0 +1,31 @@
+package com.intermarche.moninter.ui
+
+import com.google.common.truth.Truth
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.Field.CityField
+import com.intermarche.moninter.utils.Either
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+@RunWith(RobolectricTestRunner::class)
+class CityFieldTest {
+
+    @Test
+    fun should_city_be_valid() {
+        Truth.assertThat(CityField.validate("viL3", true))
+                .isEqualTo(Either(true, 0))
+    }
+
+    @Test
+    fun should_long_city_be_invalid() {
+        Truth.assertThat(CityField.validate("1".repeat(39), true))
+                .isEqualTo(Either(false, R.string.signup_error_locality))
+    }
+
+    @Test
+    fun should_exotic_city_be_invalid() {
+        Truth.assertThat(CityField.validate("#", true))
+                .isEqualTo(Either(false, R.string.signup_error_locality))
+    }
+}

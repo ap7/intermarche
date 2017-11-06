@@ -64,8 +64,10 @@ sealed class Field<T> {
     class PhoneField(private val country: Country?, private val mustBeMobile: Boolean) : Field<String>() {
 
         private fun validatePhone(phone: String): Boolean {
-            if (country?.code != Country.FRANCE) return true
             val formattedPhone = phone.replace(" ", "")
+            if (country?.code != Country.FRANCE) {
+                return Pattern.matches("^[0-9]{1,15}\$", formattedPhone)
+            }
             return Pattern.matches("^(0([1-7]|9))[0-9]{8}\$", formattedPhone)
                     && if (mustBeMobile) formattedPhone[1] in arrayOf('6', '7') else true
         }

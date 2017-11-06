@@ -16,7 +16,6 @@ import com.intermarche.moninter.ui.Field.EmailField
 import com.intermarche.moninter.ui.Field.FirstNameField
 import com.intermarche.moninter.ui.Field.LastNameField
 import com.intermarche.moninter.ui.Field.PhoneField
-import com.intermarche.moninter.ui.Field.PostCodeField
 import com.intermarche.moninter.ui.Field.SublocalityField
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
@@ -24,6 +23,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.configureForPostalCode
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
@@ -143,7 +143,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_form_activity) 
         countrySpinner.setOnItemClickListener { _, _, position, _ ->
             val country = countriesAdapter.getItem(position)
             viewModel.form.country = country
-            postCodeInput.validator = PostCodeField(country)::validate
+            postCodeInput.configureForPostalCode(country)
             phoneInput.validator = PhoneField(country, viewModel.form.optinSms?.value ?: false)::validate
             formValidator.validateFields(false, postCodeInput, phoneInput)
         }

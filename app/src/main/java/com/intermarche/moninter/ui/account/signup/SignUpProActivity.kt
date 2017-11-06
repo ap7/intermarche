@@ -16,7 +16,6 @@ import com.intermarche.moninter.ui.Field.EmailField
 import com.intermarche.moninter.ui.Field.FirstNameField
 import com.intermarche.moninter.ui.Field.LastNameField
 import com.intermarche.moninter.ui.Field.PhoneField
-import com.intermarche.moninter.ui.Field.PostCodeField
 import com.intermarche.moninter.ui.Field.SirenField
 import com.intermarche.moninter.ui.Field.SublocalityField
 import com.intermarche.moninter.ui.FormTextInputLayout
@@ -25,6 +24,7 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.configureForPostalCode
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -114,7 +114,7 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
         countrySpinner.setOnItemClickListener { _, _, position, _ ->
             val country = countriesAdapter.getItem(position)
             viewModel.form.country = country
-            postCodeInput.validator = PostCodeField(country)::validate
+            postCodeInput.configureForPostalCode(country)
             phoneInput.validator = PhoneField(country, viewModel.form.optinSms?.value ?: false)::validate
             formValidator.validateFields(false, postCodeInput, phoneInput)
         }

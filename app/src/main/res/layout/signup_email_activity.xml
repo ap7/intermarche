@@ -168,7 +168,7 @@
                     android:layout_height="wrap_content"
                     android:hint="@string/signup_prompt_password"
                     android:imeActionLabel="@string/signup_action_next_ime"
-                    android:imeOptions="actionNext"
+                    android:imeOptions="actionGo"
                     android:inputType="textPassword"/>
 
             </com.intermarche.moninter.ui.FormTextInputLayout>

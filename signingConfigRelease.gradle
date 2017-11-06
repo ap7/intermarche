@@ -1,7 +1,7 @@
 android {
     signingConfigs {
         release {
-            storeFile file(System.getenv("RED_KEYSTORE_PATH"))
+            storeFile file(String.valueOf(System.getenv("RED_KEYSTORE_PATH")))
             storePassword System.getenv("RED_KEYSTORE_PASSWORD")
             keyAlias System.getenv("RED_KEY_ALIAS")
             keyPassword System.getenv("RED_KEY_PASSWORD")

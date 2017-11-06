@@ -136,7 +136,7 @@ sealed class Field<T> {
     object AddressField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (it.length > 38) {
+                if (!Pattern.matches("^[a-zA-Z0-9àâéèêôùûçÀÂÉÈÔÙÛÇ' -]{1,38}\$", it)) {
                     Either(false, R.string.signup_error_address)
                 } else {
                     Either.OK
@@ -160,7 +160,7 @@ sealed class Field<T> {
     object SublocalityField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (it.length > 38) {
+                if (!Pattern.matches("^[a-zA-Z0-9àâéèêôùûçÀÂÉÈÔÙÛÇ' -]{1,38}\$", it)) {
                     Either(false, R.string.signup_error_sublocality)
                 } else {
                     Either.OK
@@ -172,7 +172,7 @@ sealed class Field<T> {
     object CityField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (it.length > 38) {
+                if (!Pattern.matches("^[a-zA-Z0-9àâéèêôùûçÀÂÉÈÔÙÛÇ' -]{1,38}\$", it)) {
                     Either(false, R.string.signup_error_locality)
                 } else {
                     Either.OK

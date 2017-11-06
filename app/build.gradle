@@ -160,6 +160,7 @@ dependencies {
     testCompile("org.threeten:threetenbp:$threetenbp_version") {
         exclude group: 'com.jakewharton.threetenabp', module: 'threetenabp'
     }
+    testCompile project(path: ":commons", configuration: "testOutput")
 }
 
 def shouldApplyReleaseConfig = project.gradle.startParameter.taskNames.any {

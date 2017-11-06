@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.store
+package com.intermarche.moninter.network.store
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.store.StoreJson

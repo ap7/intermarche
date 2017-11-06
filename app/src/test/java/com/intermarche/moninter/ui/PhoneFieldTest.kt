@@ -51,4 +51,17 @@ class PhoneFieldTest {
                 .that(phoneField.validate("0023456789", true)).isEqualTo(Either(false, string.signup_error_invalid_phone))
     }
 
+    @Test
+    fun should_be_valid_foreign() {
+        val phoneField = PhoneField(Country("USA", ""), false)
+        Truth.assertThat(phoneField.validate("0012345551234", true)).isEqualTo(Either(true, 0))
+    }
+
+    @Test
+    fun should_be_too_long_even_for_foreign() {
+        val phoneField = PhoneField(Country("USA", ""), false)
+        expect.withFailureMessage("Phone number should not contain more than 15 numbers")
+                .that(phoneField.validate("00234567891919911818", true)).isEqualTo(Either(false, string.signup_error_invalid_phone))
+    }
+
 }

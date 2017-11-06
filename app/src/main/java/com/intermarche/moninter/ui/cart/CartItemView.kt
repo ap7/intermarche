@@ -49,7 +49,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                 productPriceView.text = productPrice
                 totalPriceView.text = totalPrice
                 quantityView.apply {
-                    text = quantity.toString()
+                    text = quantity
                     setOnClickListener { callbacks.onQuantityClick(cartItem) }
                 }
             } else {

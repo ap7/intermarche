@@ -39,6 +39,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.SyncedShoppingCart
 import com.intermarche.moninter.domain.product.ProductRepository
+import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.search.SearchViewModel
@@ -188,6 +189,11 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideHomeViewModel(shoppingCart: ShoppingCart, locale: Locale, localPreferences: LocalPreferences): HomeViewModel {
         return HomeViewModel(shoppingCart, locale, localPreferences)
+    }
+
+    @Provides
+    fun provideAccountViewModel(userSession: UserSession, userProfile: UserProfile, shoppingCart: ShoppingCart): AccountViewModel {
+        return AccountViewModel(userSession, userProfile, shoppingCart)
     }
 
     @Provides

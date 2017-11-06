@@ -22,8 +22,11 @@ class AccountInfoActivity : NavigableActivity(layout.account_info_activity, 4) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        findViewById<View>(id.account_info_item_profile).setOnClickListener { goTo(AccountProfileActivity.createIntent(this),
-                                                                                   AccountProfileActivity.PROFILE_REQUEST_CODE) }
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        findViewById<View>(id.account_info_item_profile).setOnClickListener {
+            goTo(AccountProfileActivity.createIntent(this),
+                 AccountProfileActivity.PROFILE_REQUEST_CODE)
+        }
         findViewById<View>(id.account_info_item_addresses).setOnClickListener { goTo(AccountAddressesActivity.createIntent(this)) }
     }
 

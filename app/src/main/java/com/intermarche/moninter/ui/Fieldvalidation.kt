@@ -15,23 +15,23 @@ sealed class Field<T> {
             is String? -> {
                 val isEmpty = value?.isBlank() ?: false
 
-                if (!required && isEmpty) Either(true, 0)
+                if (!required && isEmpty) Either.OK
                 return if (isEmpty) {
-                    if (required) Either(false, R.string.signup_error_field_required) else Either(true, 0)
+                    if (required) Either(false, R.string.signup_error_field_required) else Either.OK
                 } else {
                     f(value!!)
                 }
             }
             else -> {
                 value?.let { f(it) } ?:
-                        if (required) Either(false, R.string.signup_error_field_required) else Either(true, 0)
+                        if (required) Either(false, R.string.signup_error_field_required) else Either.OK
             }
         }
     }
 
     object RequiredField : Field<Any>() {
         override fun validate(value: Any?, required: Boolean): Either<Boolean, Int> {
-            return validateRequired(value, required) { Either(true, 0) }
+            return validateRequired(value, required) { Either.OK }
         }
 
     }
@@ -42,7 +42,7 @@ sealed class Field<T> {
                 when {
                     it.length > 64 -> Either(false, R.string.signup_error_email_too_long)
                     !Patterns.EMAIL_ADDRESS.matcher(it).matches() -> Either(false, R.string.signup_error_invalid_email)
-                    else -> Either(true, 0)
+                    else -> Either.OK
                 }
             }
         }
@@ -55,7 +55,7 @@ sealed class Field<T> {
                     it.length < 8 -> Either(false, R.string.signup_error_password_too_short)
                     it.length > 64 -> Either(false, R.string.signup_error_password_too_long)
                     !Pattern.matches("^[a-zA-Z0-9]*\$", it) -> Either(false, R.string.signup_error_invalid_password)
-                    else -> Either(true, 0)
+                    else -> Either.OK
                 }
             }
         }
@@ -64,21 +64,21 @@ sealed class Field<T> {
     class PhoneField(private val country: Country?, private val mustBeMobile: Boolean) : Field<String>() {
 
         private fun validatePhone(phone: String): Boolean {
-            if (country?.code != "FRA") return true
+            if (country?.code != Country.FRANCE) return true
             val formattedPhone = phone.replace(" ", "")
             return Pattern.matches("^(0([1-7]|9))[0-9]{8}\$", formattedPhone)
                     && if (mustBeMobile) formattedPhone[1] in arrayOf('6', '7') else true
         }
 
         fun isMobilePhone(phone: String): Boolean {
-            return country?.code == "FRA" && (phone[1] == '6' || phone[1] == '7')
+            return country?.code == Country.FRANCE && (phone[1] == '6' || phone[1] == '7')
         }
 
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return PasswordField.validateRequired(value, required) {
                 when {
                     !validatePhone(it) -> Either(false, R.string.signup_error_invalid_phone)
-                    else -> Either(true, 0)
+                    else -> Either.OK
                 }
             }
         }
@@ -90,7 +90,7 @@ sealed class Field<T> {
                 if (!Pattern.matches("^[a-zA-Z0-9àâéèêôùûçÀÂÉÈÔÙÛÇ' -]{1,16}\$", it)) {
                     Either(false, R.string.signup_error_firstname)
                 } else {
-                    Either(true, 0)
+                    Either.OK
                 }
             }
         }
@@ -102,7 +102,7 @@ sealed class Field<T> {
                 if (!Pattern.matches("^[a-zA-Z0-9àâéèêôùûçÀÂÉÈÔÙÛÇ' -]{1,32}\$", it)) {
                     Either(false, R.string.signup_error_lastname)
                 } else {
-                    Either(true, 0)
+                    Either.OK
                 }
             }
         }
@@ -115,7 +115,7 @@ sealed class Field<T> {
                 if (it.length > 32) {
                     Either(false, R.string.signup_error_company_name)
                 } else {
-                    Either(true, 0)
+                    Either.OK
                 }
             }
         }
@@ -125,7 +125,7 @@ sealed class Field<T> {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
                 if (Pattern.matches("\\d{9,35}", it)) {
-                    Either(true, 0)
+                    Either.OK
                 } else {
                     Either(false, R.string.signup_error_siren)
                 }
@@ -139,7 +139,7 @@ sealed class Field<T> {
                 if (it.length > 38) {
                     Either(false, R.string.signup_error_address)
                 } else {
-                    Either(true, 0)
+                    Either.OK
                 }
             }
         }
@@ -151,7 +151,7 @@ sealed class Field<T> {
                 if (it.length > 38) {
                     Either(false, R.string.signup_error_building)
                 } else {
-                    Either(true, 0)
+                    Either.OK
                 }
             }
         }
@@ -163,7 +163,7 @@ sealed class Field<T> {
                 if (it.length > 38) {
                     Either(false, R.string.signup_error_sublocality)
                 } else {
-                    Either(true, 0)
+                    Either.OK
                 }
             }
         }
@@ -175,7 +175,7 @@ sealed class Field<T> {
                 if (it.length > 38) {
                     Either(false, R.string.signup_error_locality)
                 } else {
-                    Either(true, 0)
+                    Either.OK
                 }
             }
         }
@@ -187,7 +187,7 @@ sealed class Field<T> {
                 if (!Pattern.matches("\\d{19}", it)) {
                     Either(false, R.string.loyalty_form_error_card_format)
                 } else {
-                    Either(true, 0)
+                    Either.OK
                 }
             }
         }
@@ -196,13 +196,15 @@ sealed class Field<T> {
     class PostCodeField(private val country: Country) : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (country.code != "FRA") Either(true, 0)
-                else if (!Pattern.matches("\\d{5}", it)) {
-                    Either(false, R.string.signup_error_postcode)
+                if (country.code == Country.FRANCE && !Pattern.matches("\\d{5}", it)) {
+                    Either(false, R.string.signup_error_postcode_french)
+                } else if (!Pattern.matches("\\p{Alnum}{1,10}", it)) {
+                    Either(false, R.string.signup_error_postcode_international)
                 } else {
-                    Either(true, 0)
+                    Either.OK
                 }
             }
         }
     }
 }
+

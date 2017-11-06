@@ -14,13 +14,14 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ui.ItmLinkSpan
 import com.intermarche.moninter.ui.Field.FirstNameField
 import com.intermarche.moninter.ui.Field.LastNameField
 import com.intermarche.moninter.ui.Field.PhoneField
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.ItmLinkSpan
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -93,7 +94,7 @@ class SignUpIdentityFormPartFragment : Fragment() {
 
 
         phoneInput.apply {
-            validator = PhoneField(viewModel.countries.find { it.code == "FRA" }!!, false)::validate
+            validator = PhoneField(viewModel.countries.find { it.code == Account.Country.FRANCE }!!, false)::validate
             text = viewModel.form.phone
             textChangeListener = viewModel.form::phone::set
         }

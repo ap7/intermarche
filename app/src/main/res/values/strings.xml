@@ -169,7 +169,8 @@
     <string name="signup_error_locality">La ville doit contenir 38 caractères maximum</string>
     <string name="signup_error_password_too_long">Le mot de passe doit faire au maximum 64 caractères</string>
     <string name="signup_error_password_too_short">Le mot de passe doit faire au moins 8 caractères</string>
-    <string name="signup_error_postcode">Le code postal ne peut contenir que 5 chiffres</string>
+    <string name="signup_error_postcode_french">Le code postal ne peut contenir que 5 chiffres</string>
+    <string name="signup_error_postcode_international">Le code postal ne peut contenir que 10 caractères</string>
     <string name="signup_error_siren">Le numero de siren doit contenir entre 9 et 35 chiffres</string>
     <string name="signup_error_sublocality">Ce champ doit contenir 38 caractères maximum</string>
     <string name="signup_form_terms_of_service">En créant mon compte, je confirme avoir plus de 18 ans et j\'accepte &lt;a

@@ -19,7 +19,7 @@
     <string name="account_menu_terms_of_service">CGU</string>
     <string name="account_menu_legal_notice">Mentions légales</string>
     <string name="account_menu_signout">Déconnexion</string>
-    <string name="account_signout_msg">Souhaitez-vous vous déconnecter de l\'application Mon Inter ?</string>
+    <string name="account_signout_msg">Souhaitez-vous vous déconnecter de l\'application Mon Inter\u00a0?</string>
     <string name="account_signout_title">Confirmer la déconnexion</string>
     <string name="account_signout_warning_dialog_confirm">@string/confirm</string>
     <string name="account_signout_warning_dialog_cancel">@string/cancel</string>

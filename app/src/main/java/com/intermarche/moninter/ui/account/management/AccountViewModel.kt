@@ -15,7 +15,7 @@ class AccountViewModel(private val userSession: UserSession,
         userSession.signOut()
     }
 
-    fun getAccount(): Account {
-        return userProfile.getAccount()!!
+    fun getAccount(): Account? {
+        return userProfile.getAccount()
     }
 }

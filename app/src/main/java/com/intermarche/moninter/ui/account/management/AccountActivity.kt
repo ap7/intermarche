@@ -8,7 +8,9 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
@@ -35,9 +37,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, 4) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
 
-        nameView.text = viewModel.getAccount().let {
-            "${it.firstName} ${it.lastName}"
-        }
+        nameView.text = viewModel.getAccount()?.fullName
         profileView.setOnClickListener { goTo(AccountInfoActivity.createIntent(this)) }
     }
 
@@ -48,23 +48,23 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, 4) {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.account_menu_signout -> {
-                alertDialog = showAlertDialog {
-                    setTitle(R.string.account_signout_title)
-                    setMessage(R.string.account_signout_msg)
-                    setPositiveButton(R.string.confirm) { dialog, _ ->
-                        dialog.dismiss()
-                        viewModel.signOut()
-                        goTo(AccountActivity.createIntent(this@AccountActivity))
-                        finish()
-                    }
-                    setNegativeButton(R.string.cancel) { dialog, _ ->
-                        dialog.dismiss()
-                    }
-                }
-            }
+            R.id.account_menu_signout -> showLogoutDialog()
         }
         return super.onOptionsItemSelected(item)
+    }
+
+    private fun showLogoutDialog() {
+        alertDialog = showAlertDialog {
+            setTitle(string.account_signout_title)
+            setMessage(string.account_signout_msg)
+            setPositiveButton(string.confirm) { dialog, _ ->
+                viewModel.signOut()
+                goTo(createIntent(this@AccountActivity))
+                finish()
+                dialog.dismiss()
+            }
+            setNegativeButton(string.cancel) { dialog, _ -> dialog.dismiss() }
+        }
     }
 
     override fun onPause() {

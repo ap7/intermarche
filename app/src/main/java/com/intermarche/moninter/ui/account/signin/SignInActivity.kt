@@ -72,9 +72,7 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
         signInNextButton.setOnClickListener { attemptSignIn() }
         createSignUpCta.setOnClickListener { goTo(SignUpEmailActivity.createIntent(this)) }
 
-        emailInputLayout.apply {
-            validator = Field.EmailField::validate
-        }
+        emailInputLayout.validator = Field.EmailField::validate
 
         passwordInputLayout.apply {
             validator = Field.PasswordField::validate

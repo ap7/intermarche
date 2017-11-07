@@ -114,7 +114,7 @@ sealed class Field<T> {
     object CompanyNameField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (it.length > 32) {
+                if (!Pattern.matches("^[a-zA-Z0-9àâéèêôùûçÀÂÉÈÔÙÛÇ' -]{1,32}\$", it)) {
                     Either(false, R.string.signup_error_company_name)
                 } else {
                     Either.OK

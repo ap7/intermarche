@@ -43,7 +43,7 @@ class SignUpModule {
                                countries: List<Country>,
                                genders: List<Gender>,
                                optinValues: List<SignUpFormModel.OptinValue>): SignUpViewModel {
-        val form = SignUpFormModel(defaultCountry = countries.find { it.code == Country.FRANCE })
+        val form = SignUpFormModel(defaultCountry = countries.find { it.code == Country.FRANCE_CODE })
         return SignUpViewModel(accountService, userPreferences, form, countries, genders, optinValues, true)
     }
 
@@ -55,7 +55,7 @@ class SignUpModule {
                                 countries: List<Country>,
                                 genders: List<Gender>,
                                 optinValues: List<LoyaltyFormModel.OptinValue>): LoyaltyViewModel {
-        val form = LoyaltyFormModel(defaultCountry = countries.find { it.code == Country.FRANCE })
+        val form = LoyaltyFormModel(defaultCountry = countries.find { it.code == Country.FRANCE_CODE })
         return LoyaltyViewModel(accountService, userProfile, form, barCodeEmitter, countries, genders, optinValues, true)
     }
 

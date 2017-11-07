@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui
 import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.utils.forEachChild
-import com.intermarche.moninter.utils.text
 
 class FormValidator {
 
@@ -29,19 +28,11 @@ class FormValidator {
     }
 
     fun validateFields(checkIfEmpty: Boolean, vararg views: FormTextInputLayout) {
-        views.forEach { validateField(it, checkIfEmpty) }
+        views.forEach { it.validate(checkIfEmpty) }
     }
 
     fun validateField(view: FormTextInputLayout, checkIfEmpty: Boolean = true): Boolean {
-        val isEmpty = view.isEmpty()
-        view.error = null
-        return if (!isEmpty || isEmpty && checkIfEmpty) {
-            val result = view.validator.invoke(view.text!!, view.isRequired)
-            if (!result.value) {
-                view.error = view.context.getString(result.message)
-            }
-            result.value
-        } else true
+        return (!checkIfEmpty && view.isEmpty()) || view.validate()
     }
 
     private fun lookupAndFillFields(view: ViewGroup) {

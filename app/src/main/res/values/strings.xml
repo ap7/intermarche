@@ -179,6 +179,7 @@
     <string name="signup_error_invalid_phone">Le numéro de téléphone doit être au format 0x xx xx xx xx</string>
     <string name="signup_error_lastname">Le nom doit faire 32 caractères alphanumériques maximum</string>
     <string name="signup_error_locality">La ville doit contenir 38 caractères alphanumériques maximum</string>
+    <string name="signup_error_optin_sms">Entrez un numéro de téléphone mobile valide</string>
     <string name="signup_error_password_too_long">Le mot de passe doit faire au maximum 64 caractères</string>
     <string name="signup_error_password_too_short">Le mot de passe doit faire au moins 8 caractères</string>
     <string name="signup_error_postcode_french">Le code postal ne peut contenir que 5 chiffres</string>

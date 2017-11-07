@@ -14,11 +14,12 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.Field.FirstNameField
 import com.intermarche.moninter.ui.Field.LastNameField
 import com.intermarche.moninter.ui.Field.PhoneField
+import com.intermarche.moninter.ui.Field.SmsOptinField
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.ItmLinkSpan
@@ -41,6 +42,7 @@ class SignUpIdentityFormPartFragment : Fragment() {
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_textinput_lastname)
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_textinput_firstname)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_textinput_phone)
+    private val optinSmsInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_part_textinput_optin_sms)
     private val optinSms by bindView<AutoCompleteSpinner>(R.id.signup_identity_form_optin_sms_autocomplete)
     private val optinEmail by bindView<AutoCompleteSpinner>(R.id.signup_identity_form_optin_email_autocomplete)
     private val button by bindView<LoadingButton>(R.id.signup_identity_form_next_button)
@@ -81,9 +83,13 @@ class SignUpIdentityFormPartFragment : Fragment() {
         viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
 
         val optinSmsAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.optinValues)
+        optinSmsInput.validator = SmsOptinField(viewModel.countries.france, viewModel.optinValues.find { it.value }!!.label, { phoneInput.text })::validate
         optinSmsAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         optinSms.setAdapter(optinSmsAdapter)
-        optinSms.setOnItemClickListener { _, _, position, _ -> viewModel.form.optinSms = optinSmsAdapter.getItem(position) }
+        optinSms.setOnItemClickListener { _, _, position, _ ->
+            viewModel.form.optinSms = optinSmsAdapter.getItem(position)
+            optinSmsInput.validate()
+        }
         viewModel.form.optinSms?.let { optinSms.text.set(it.toString()) }
 
         val optinEmailAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.optinValues)
@@ -92,11 +98,13 @@ class SignUpIdentityFormPartFragment : Fragment() {
         optinEmail.setOnItemClickListener { _, _, position, _ -> viewModel.form.optinEmail = optinEmailAdapter.getItem(position) }
         viewModel.form.optinEmail?.let { optinEmail.text.set(it.toString()) }
 
-
         phoneInput.apply {
-            validator = PhoneField(viewModel.countries.find { it.code == Account.Country.FRANCE }!!, false)::validate
+            validator = PhoneField(viewModel.countries.france, false)::validate
             text = viewModel.form.phone
-            textChangeListener = viewModel.form::phone::set
+            textChangeListener = {
+                viewModel.form.phone = it
+                optinSmsInput.validate()
+            }
         }
         lastNameInput.apply {
             validator = LastNameField::validate

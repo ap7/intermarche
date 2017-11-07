@@ -16,6 +16,7 @@
         >
 
         <LinearLayout
+            android:id="@+id/signin_form_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/form_horizontal_margin"
@@ -52,6 +53,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="32dp"
+                app:isRequired="true"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
 
                 <android.support.design.widget.TextInputEditText
@@ -69,6 +71,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
+                app:isRequired="true"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:passwordToggleEnabled="true">
 

@@ -2,15 +2,18 @@ package com.intermarche.moninter.ui.account.signin
 
 import android.app.Activity
 import android.os.Bundle
-import android.support.design.widget.TextInputLayout
 import android.support.v7.app.AlertDialog
 import android.view.MenuItem
+import android.widget.LinearLayout
 import android.widget.TextView
-import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.data.network.UnauthorizedException
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.Field
+import com.intermarche.moninter.ui.FormTextInputLayout
+import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -45,13 +48,15 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
     private var alertDialog: AlertDialog? = null
 
     @Inject lateinit var viewModel: SignInViewModel
+    private val formValidator = FormValidator()
 
     private val signInNextButton by bindView<LoadingButton>(R.id.signin_next_button)
     private val createSignUpCta by bindView<TextView>(R.id.signin_signup_cta)
 
+    private val formContainer by bindView<LinearLayout>(R.id.signin_form_container)
     private val descriptionTextView by bindView<TextView>(R.id.signin_description)
-    private val emailInputLayout by bindView<TextInputLayout>(R.id.signin_textinput_email)
-    private val passwordInputLayout by bindView<TextInputLayout>(R.id.signin_textinput_password)
+    private val emailInputLayout by bindView<FormTextInputLayout>(R.id.signin_textinput_email)
+    private val passwordInputLayout by bindView<FormTextInputLayout>(R.id.signin_textinput_password)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -62,14 +67,21 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
 
         descriptionTextView.setText(intent.getIntExtra(EXTRA_DESC_RESOURCE, R.string.signin_default_desc))
 
+        formValidator.setFormRootView(formContainer)
+
         signInNextButton.setOnClickListener { attemptSignIn() }
         createSignUpCta.setOnClickListener { goTo(SignUpEmailActivity.createIntent(this)) }
 
-        passwordInputLayout.editText!!.setOnEditorActionListener(TextView.OnEditorActionListener { view, _, _ ->
-            hideKeyboard(view)
-            attemptSignIn()
-            return@OnEditorActionListener true
-        })
+        emailInputLayout.validator = Field.EmailField::validate
+
+        passwordInputLayout.apply {
+            validator = Field.PasswordField::validate
+            editText!!.setOnEditorActionListener(TextView.OnEditorActionListener { view, _, _ ->
+                hideKeyboard(view)
+                attemptSignIn()
+                return@OnEditorActionListener true
+            })
+        }
     }
 
     override fun onResume() {

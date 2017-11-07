@@ -60,11 +60,9 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
         viewModel.shouldResetSignUpFlow = false
         super.onCreate(savedInstanceState)
 
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        toolbar?.setNavigationOnClickListener {
-            // Check if this is root activity if we come from WelcomeActivity to avoid quitting app
-            if (!isTaskRoot) finish() else goTo(HomeActivity.createIntent(this))
-        }
+        // Check if this is root activity to display or not back in toolbar
+        supportActionBar?.setDisplayHomeAsUpEnabled(!isTaskRoot)
+        toolbar?.setNavigationOnClickListener { finish() }
 
         val formContainer = findViewById<ViewGroup>(R.id.signup_form_container)
         formContainer.setOnFocusChangeListener { v, hasFocus -> if (hasFocus) hideKeyboard(v) }

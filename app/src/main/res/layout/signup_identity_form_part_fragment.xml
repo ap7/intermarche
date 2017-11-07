@@ -52,6 +52,7 @@
                 android:layout_height="wrap_content"
                 android:hint="@string/signup_identity_part_field_firstname"
                 android:inputType="textPersonName"
+                android:imeOptions="actionNext"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
                 />
@@ -73,6 +74,7 @@
                 android:layout_height="wrap_content"
                 android:hint="@string/signup_identity_part_field_lastname"
                 android:inputType="textPersonName"
+                android:imeOptions="actionNext"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
                 />
@@ -95,6 +97,7 @@
                 android:layout_height="wrap_content"
                 android:hint="@string/signup_identity_part_field_phone"
                 android:inputType="phone"
+                android:imeOptions="actionNext"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
                 />

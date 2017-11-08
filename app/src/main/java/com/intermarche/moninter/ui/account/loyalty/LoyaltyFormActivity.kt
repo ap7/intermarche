@@ -9,6 +9,7 @@ import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.ScrollView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.Field
 import com.intermarche.moninter.ui.Field.AddressField
 import com.intermarche.moninter.ui.Field.BuildingField
 import com.intermarche.moninter.ui.Field.CityField
@@ -16,14 +17,15 @@ import com.intermarche.moninter.ui.Field.EmailField
 import com.intermarche.moninter.ui.Field.FirstNameField
 import com.intermarche.moninter.ui.Field.LastNameField
 import com.intermarche.moninter.ui.Field.PhoneField
+import com.intermarche.moninter.ui.Field.SmsOptinField
 import com.intermarche.moninter.ui.Field.SublocalityField
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
@@ -57,6 +59,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_form_activity) 
     private val countrySpinner by bindView<AutoCompleteSpinner>(R.id.loyalty_creation_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.loyalty_creation_form_textinput_phone)
 
+    private val optinSmsInput by bindView<FormTextInputLayout>(R.id.loyalty_creation_textinput_optin_sms)
     private val optinSms by bindView<AutoCompleteSpinner>(R.id.loyalty_creation_optin_sms_autocomplete)
     private val optinEmail by bindView<AutoCompleteSpinner>(R.id.loyalty_creation_optin_email_autocomplete)
     private val optinMail by bindView<AutoCompleteSpinner>(R.id.loyalty_creation_optin_mail_autocomplete)
@@ -112,13 +115,12 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_form_activity) 
         genderSpinner.setOnItemClickListener { _, _, position, _ -> viewModel.form.gender = genderAdapter.getItem(position) }
         viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
 
+        optinSmsInput.validator = SmsOptinField(viewModel.optinValues.find { it.value }!!.label, { viewModel.form.country }, { viewModel.form.phone })::validate
         val optinSmsAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.optinValues)
         optinSms.setAdapter(optinSmsAdapter)
         optinSms.setOnItemClickListener { _, _, position, _ ->
-            val optinSms = optinSmsAdapter.getItem(position)
-            viewModel.form.optinSms = optinSms
-            viewModel.form.country?.let { country -> phoneInput.validator = PhoneField(country, optinSms.value)::validate }
-            formValidator.validateFields(false, phoneInput)
+            viewModel.form.optinSms = optinSmsAdapter.getItem(position)
+            optinSmsInput.validate()
         }
         viewModel.form.optinSms?.let { optinSms.text.set(it.toString()) }
 
@@ -144,8 +146,8 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_form_activity) 
             val country = countriesAdapter.getItem(position)
             viewModel.form.country = country
             postCodeInput.configureForPostalCode(country)
-            phoneInput.validator = PhoneField(country, viewModel.form.optinSms?.value ?: false)::validate
-            formValidator.validateFields(false, postCodeInput, phoneInput)
+            optinSmsInput.validate()
+            postCodeInput.validate()
         }
         viewModel.form.country?.let { countrySpinner.text.set(it.toString()) }
 
@@ -170,8 +172,11 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_form_activity) 
 
         phoneInput.apply {
             text = viewModel.form.phone
-            textChangeListener = viewModel.form::phone::set
-
+            textChangeListener = {
+                viewModel.form.phone = it
+                optinSmsInput.validate()
+            }
+            validator = { value, required -> PhoneField(false, { viewModel.form.country }).validate(value, required) }
         }
         addressInput.apply {
             text = viewModel.form.address
@@ -192,6 +197,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_form_activity) 
         postCodeInput.apply {
             text = viewModel.form.postCode
             textChangeListener = viewModel.form::postCode::set
+            validator = { value, required -> Field.PostCodeField({ viewModel.form.country }).validate(value, required) }
         }
 
         cityInput.apply {

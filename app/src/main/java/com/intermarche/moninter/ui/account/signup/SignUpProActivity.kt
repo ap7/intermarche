@@ -8,6 +8,7 @@ import android.widget.ScrollView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.Field
 import com.intermarche.moninter.ui.Field.AddressField
 import com.intermarche.moninter.ui.Field.BuildingField
 import com.intermarche.moninter.ui.Field.CityField
@@ -17,14 +18,15 @@ import com.intermarche.moninter.ui.Field.FirstNameField
 import com.intermarche.moninter.ui.Field.LastNameField
 import com.intermarche.moninter.ui.Field.PhoneField
 import com.intermarche.moninter.ui.Field.SirenField
+import com.intermarche.moninter.ui.Field.SmsOptinField
 import com.intermarche.moninter.ui.Field.SublocalityField
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -54,6 +56,7 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
     private val countrySpinner by bindView<AutoCompleteSpinner>(R.id.signup_pro_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_phone)
 
+    private val optinSmsInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_optin_sms)
     private val optinSms by bindView<AutoCompleteSpinner>(R.id.signup_pro_optin_sms_autocomplete)
     private val optinEmail by bindView<AutoCompleteSpinner>(R.id.signup_pro_optin_email_autocomplete)
     private val optinMail by bindView<AutoCompleteSpinner>(R.id.signup_pro_optin_mail_autocomplete)
@@ -83,13 +86,12 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
         genderSpinner.setOnItemClickListener { _, _, position, _ -> viewModel.form.gender = genderAdapter.getItem(position) }
         viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
 
+        optinSmsInput.validator = SmsOptinField(viewModel.optinValues.find { it.value }!!.label, { viewModel.form.country }, { viewModel.form.phone })::validate
         val optinSmsAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.optinValues)
         optinSms.setAdapter(optinSmsAdapter)
         optinSms.setOnItemClickListener { _, _, position, _ ->
-            val optinSms = optinSmsAdapter.getItem(position)
-            viewModel.form.optinSms = optinSms
-            viewModel.form.country?.let { country -> phoneInput.validator = PhoneField(country, optinSms.value)::validate }
-            formValidator.validateFields(false, phoneInput)
+            viewModel.form.optinSms = optinSmsAdapter.getItem(position)
+            optinSmsInput.validate()
         }
         viewModel.form.optinSms?.let { optinSms.text.set(it.toString()) }
 
@@ -115,8 +117,8 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
             val country = countriesAdapter.getItem(position)
             viewModel.form.country = country
             postCodeInput.configureForPostalCode(country)
-            phoneInput.validator = PhoneField(country, viewModel.form.optinSms?.value ?: false)::validate
-            formValidator.validateFields(false, postCodeInput, phoneInput)
+            optinSmsInput.validate()
+            postCodeInput.validate()
         }
         viewModel.form.country?.let { countrySpinner.text.set(it.toString()) }
 
@@ -147,8 +149,11 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
 
         phoneInput.apply {
             text = viewModel.form.phone
-            textChangeListener = viewModel.form::phone::set
-
+            textChangeListener = {
+                viewModel.form.phone = it
+                optinSmsInput.validate()
+            }
+            validator = { value, required -> PhoneField(false, { viewModel.form.country }).validate(value, required) }
         }
 
         sirenInput.apply {
@@ -175,6 +180,7 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
         postCodeInput.apply {
             text = viewModel.form.postCode
             textChangeListener = viewModel.form::postCode::set
+            validator = { value, required -> Field.PostCodeField({ viewModel.form.country }).validate(value, required) }
         }
 
         cityInput.apply {

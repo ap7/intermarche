@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.domain.RxBus
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
 import io.reactivex.Single
@@ -79,7 +80,7 @@ class SearchViewModelTest {
                            io = RxScheduler.trampoline())
 
         MockitoAnnotations.initMocks(SearchViewModelTest::class.java)
-        shoppingCart = MemoryShoppingCart(listOf())
+        shoppingCart = MemoryShoppingCart(listOf(), RxBus())
         searchViewModel = SearchViewModel(networkInfoService,
                                           productRepository,
                                           shoppingCart,

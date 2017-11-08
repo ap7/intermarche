@@ -30,6 +30,7 @@ import com.intermarche.moninter.data.network.product.ProductApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.RxBus
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
@@ -74,6 +75,10 @@ class AppModule(private val application: Application) {
     fun provideLocale(): Locale = Locale.getDefault()
 
     @Provides
+    @Singleton
+    fun provideEventBus(): RxBus = RxBus()
+
+    @Provides
     fun provideFormCountries(context: Context): List<Country> {
         return context.resources.getStringArray(R.array.country_code)
                 .zip(context.resources.getStringArray(R.array.countries)) { code, label -> Country(code, label) }
@@ -91,8 +96,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideShoppingCart(syncer: ShoppingCartSyncer): ShoppingCart {
-        return SyncedShoppingCart(MemoryShoppingCart(listOf()), syncer)
+    fun provideShoppingCart(syncer: ShoppingCartSyncer, eventBus: RxBus): ShoppingCart {
+        return SyncedShoppingCart(MemoryShoppingCart(listOf(), eventBus), syncer, eventBus)
     }
 
     @Provides
@@ -192,8 +197,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideAccountViewModel(userSession: UserSession, userProfile: UserProfile, shoppingCart: ShoppingCart): AccountViewModel {
-        return AccountViewModel(userSession, userProfile, shoppingCart)
+    fun provideAccountViewModel(userSession: UserSession, userProfile: UserProfile, eventBus: RxBus): AccountViewModel {
+        return AccountViewModel(userSession, userProfile, eventBus)
     }
 
     @Provides

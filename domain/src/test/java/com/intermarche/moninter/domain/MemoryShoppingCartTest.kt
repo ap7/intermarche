@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain
 
 import com.google.common.truth.Expect
 import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.BusEvent.SignoutEvent
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
@@ -19,6 +20,7 @@ class MemoryShoppingCartTest {
     val expect = Expect.create()
 
     private lateinit var shoppingCart: ShoppingCart
+    private lateinit var eventBus: RxBus
     private val puProduct = Product(ean13 = "3571492480009",
                                     volume = 130,
                                     brand = "labeyrie",
@@ -55,7 +57,8 @@ class MemoryShoppingCartTest {
 
     @Before
     fun before() {
-        shoppingCart = MemoryShoppingCart(listOf())
+        eventBus = RxBus()
+        shoppingCart = MemoryShoppingCart(listOf(), eventBus)
     }
 
     @Test
@@ -93,6 +96,18 @@ class MemoryShoppingCartTest {
                                                       product = puProduct,
                                                       price = 2 * puProduct.price,
                                                       units = 2))
+    }
+
+    @Test
+    fun should_clear_cart_when_signout_event_received() {
+        (1..3).forEach { shoppingCart.add(puProduct) }
+
+        eventBus.publish(SignoutEvent())
+
+        expect.that(shoppingCart).isEmpty()
+        expect.that(shoppingCart.totalPrice).isEqualTo(0.0)
+        expect.that(shoppingCart.countTotal).isEqualTo(0)
+
     }
 
     @Test

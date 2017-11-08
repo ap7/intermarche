@@ -1,11 +1,16 @@
 package com.intermarche.moninter.data.network.cart
 
+import com.intermarche.moninter.domain.BusEvent
+import com.intermarche.moninter.domain.BusEvent.SigninEvent
+import com.intermarche.moninter.domain.BusEvent.SignoutEvent
+import com.intermarche.moninter.domain.BusEvent.StartupEvent
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
@@ -18,18 +23,23 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
                                 private val eventRepository: ShoppingCartEventRepository,
                                 private val executor: Executor) : ShoppingCartSyncer {
 
-    private val synchronizedItemsSubject = BehaviorSubject.createDefault<SynchronizedItems>(SynchronizedItems.Empty)
+    private val startupEvent: BusEvent = StartupEvent()
 
+    private val triggerSyncRelay = PublishRelay.create<Any>()
+
+    private val synchronizedItemsSubject = BehaviorSubject.createDefault<SynchronizedItems>(SynchronizedItems.Empty)
 
     private val synchronizedItems: Observable<Collection<Item>> = Observables
             .combineLatest(
+                    triggerSyncRelay.startWith(startupEvent),
                     synchronizedItemsSubject.startWith(SynchronizedItems.Empty),
                     eventRepository.observePendingEvents())
             .observeOn(ItmSchedulers.io())
-            .distinctUntilChanged { (oldItems, oldEvents), (newItems, newEvents) ->
-                oldItems == newItems && newEvents.isEmpty() || oldEvents.isEmpty() && newEvents.isEmpty()
+            .distinctUntilChanged { (oldLifecycleEvent, oldItems, oldEvents), (newLifecycleEvent, newItems, newEvents) ->
+                (oldItems == newItems && newEvents.isEmpty() || oldEvents.isEmpty() && newEvents.isEmpty())
+                        && (oldLifecycleEvent == newLifecycleEvent || newLifecycleEvent == startupEvent)
             }
-            .concatMap { (items, events) -> synchronize(items, events) }
+            .concatMap { (lifecycleEvent, items, events) -> synchronize(items, events, lifecycleEvent) }
             .replay(1)
             .refCount()
 
@@ -39,8 +49,13 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
         executor.execute { eventRepository.newEvent(event) }
     }
 
+    override fun newLifecycleEvent(event: Any) {
+        triggerSyncRelay.accept(event)
+    }
+
     private fun synchronize(items: SynchronizedItems,
-                            events: Collection<Event>): Observable<Collection<Item>> {
+                            events: Collection<Event>,
+                            lifecycleEvent: Any): Observable<Collection<Item>> {
 
         return shoppingCartApi.synchronize(ShoppingCartSynchronizeRequest(items.toJson(), events.map { it.toJson() }))
                 .map { response ->
@@ -52,6 +67,17 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
                 .doOnSuccess {
                     eventRepository.deleteEvents(events)
                     synchronizedItemsSubject.onNext(it)
+                }
+                .doFinally {
+                    when (lifecycleEvent) {
+                        is SignoutEvent -> {
+                            eventRepository.deleteEvents(events)
+                            triggerSyncRelay.accept(startupEvent)
+                        }
+                        is SigninEvent -> {
+                            triggerSyncRelay.accept(startupEvent)
+                        }
+                    }
                 }
                 .map { it.items }
                 .toObservable()

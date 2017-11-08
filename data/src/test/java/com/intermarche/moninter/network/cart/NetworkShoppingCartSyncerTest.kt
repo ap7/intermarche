@@ -7,6 +7,8 @@ import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRequest
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponse
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponse.ShoppingCartJson
 import com.intermarche.moninter.data.network.cart.toJson
+import com.intermarche.moninter.domain.BusEvent.SigninEvent
+import com.intermarche.moninter.domain.BusEvent.SignoutEvent
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -71,7 +73,6 @@ class NetworkShoppingCartSyncerTest {
         // When
         syncer.newEvent(event1)
         // Then
-//        observer.assertValue(synchronizedItems.items)
         observer.assertNotComplete()
         observer.assertNoErrors()
         observer.assertValueCount(2)
@@ -149,6 +150,46 @@ class NetworkShoppingCartSyncerTest {
         syncer.newEvent(event1)
 
         observer2.assertValueCount(2)
+    }
+
+    @Test
+    fun signoutEvent_shouldTriggerSynchronization() {
+        // Given
+        val synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+
+        given(api.synchronize(any())).willAnswer {
+            Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> {
+                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
+            }
+        }
+
+        val observer = TestObserver<Collection<Item>>()
+        syncer.observeSynchronizedItems().subscribe(observer)
+        syncer.newLifecycleEvent(SignoutEvent())
+
+        observer.assertValueCount(2)
+        observer.assertNotComplete()
+
+    }
+
+    @Test
+    fun signinEvent_shouldTriggerSynchronization() {
+        // Given
+        val synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+
+        given(api.synchronize(any())).willAnswer {
+            Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> {
+                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
+            }
+        }
+
+        val observer = TestObserver<Collection<Item>>()
+        syncer.observeSynchronizedItems().subscribe(observer)
+        syncer.newLifecycleEvent(SigninEvent())
+
+        observer.assertValueCount(2)
+        observer.assertNotComplete()
+
     }
 
     companion object {

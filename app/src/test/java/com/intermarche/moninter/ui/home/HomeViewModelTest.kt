@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.home
 import com.google.gson.Gson
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.RxBus
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
@@ -48,7 +49,7 @@ class HomeViewModelTest {
 
     @Before
     fun before() {
-        shoppingCart = MemoryShoppingCart(listOf())
+        shoppingCart = MemoryShoppingCart(listOf(), RxBus())
         userPreferences = IntermarcheLocalPreferences(sharedPreferencesStorage, Gson())
         viewModel = HomeViewModel(shoppingCart, locale, userPreferences)
     }

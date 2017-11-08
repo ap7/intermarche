@@ -1,17 +1,29 @@
 package com.intermarche.moninter.domain.cart
 
-import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.BusEvent.SigninEvent
+import com.intermarche.moninter.domain.BusEvent.SignoutEvent
+import com.intermarche.moninter.domain.RxBus
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCart.OnShoppingCartChangeListener
+import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
+import com.intermarche.moninter.domain.product.Product
 
 class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
-                         private val syncer: ShoppingCartSyncer) : ShoppingCart by shoppingCart, OnShoppingCartChangeListener {
+                         private val syncer: ShoppingCartSyncer,
+                         eventBus: RxBus) : ShoppingCart by shoppingCart, OnShoppingCartChangeListener {
 
     init {
         shoppingCart.addListener(this)
         syncer.observeSynchronizedItems().subscribe(this::setItems)
-    }
 
+        eventBus.observe(SigninEvent::class.java).subscribe {
+            syncer.newLifecycleEvent(it)
+        }
+
+        eventBus.observe(SignoutEvent::class.java).subscribe {
+            syncer.newLifecycleEvent(it)
+        }
+    }
 
     override fun onProductAdded(product: Product) {
         syncEvent(product, 1)
@@ -32,7 +44,7 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
     private fun syncEvent(item: Item, quantity: Int) = syncEvent(item.product, quantity)
 
     private fun syncEvent(product: Product, quantity: Int) {
-        syncer.newEvent(ShoppingCartEventRepository.Event(product.ean13, product.privateData, quantity))
+        syncer.newEvent(Event(product.ean13, product.privateData, quantity))
     }
 }
 

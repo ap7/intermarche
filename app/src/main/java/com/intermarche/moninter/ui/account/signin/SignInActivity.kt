@@ -102,6 +102,7 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
                 .doOnSubscribe { signInNextButton.startAnimation() }
                 .doFinally { signInNextButton.revertAnimation() }
                 .subscribe({
+                               viewModel.publishSignInEvent()
                                setResult(RESULT_OK)
                                finish()
                            },

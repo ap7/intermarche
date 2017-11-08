@@ -7,4 +7,5 @@ import io.reactivex.Observable
 interface ShoppingCartSyncer {
     fun observeSynchronizedItems(): Observable<Collection<Item>>
     fun newEvent(event: Event)
+    fun newLifecycleEvent(event: Any)
 }

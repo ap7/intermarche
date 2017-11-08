@@ -2,7 +2,6 @@ package com.intermarche.moninter.domain
 
 import com.google.common.truth.Expect
 import com.google.common.truth.Truth
-import com.intermarche.moninter.domain.BusEvent.SignoutEvent
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
@@ -102,7 +101,7 @@ class MemoryShoppingCartTest {
     fun should_clear_cart_when_signout_event_received() {
         (1..3).forEach { shoppingCart.add(puProduct) }
 
-        eventBus.publish(SignoutEvent())
+        eventBus.publish(SignOutEvent())
 
         expect.that(shoppingCart).isEmpty()
         expect.that(shoppingCart.totalPrice).isEqualTo(0.0)

@@ -1,7 +1,5 @@
 package com.intermarche.moninter.domain
 
-import com.intermarche.moninter.domain.BusEvent.SigninEvent
-import com.intermarche.moninter.domain.BusEvent.SignoutEvent
 import io.reactivex.observers.TestObserver
 import org.junit.Before
 import org.junit.Test
@@ -17,27 +15,27 @@ class RxBusTest {
 
     @Test
     fun shouldObserveSigninEvent() {
-        val observer = TestObserver<SigninEvent>()
-        val signinEvent = SigninEvent()
-        eventBus.observe(SigninEvent::class.java).subscribe(observer)
+        val observer = TestObserver<SignInEvent>()
+        val signInEvent = SignInEvent()
+        eventBus.observe<SignInEvent>().subscribe(observer)
 
-        eventBus.publish(signinEvent)
+        eventBus.publish(signInEvent)
 
         observer.assertValueCount(1)
-        observer.assertValue(signinEvent)
+        observer.assertValue(signInEvent)
         observer.assertNotComplete()
     }
 
     @Test
     fun shouldObserveSignoutEvent() {
-        val observer = TestObserver<SignoutEvent>()
-        val signoutEvent = SignoutEvent()
-        eventBus.observe(SignoutEvent::class.java).subscribe(observer)
+        val observer = TestObserver<SignOutEvent>()
+        val signOutEvent = SignOutEvent()
+        eventBus.observe<SignOutEvent>().subscribe(observer)
 
-        eventBus.publish(signoutEvent)
+        eventBus.publish(signOutEvent)
 
         observer.assertValueCount(1)
-        observer.assertValue(signoutEvent)
+        observer.assertValue(signOutEvent)
         observer.assertNotComplete()
     }
 

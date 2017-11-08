@@ -6,6 +6,11 @@ import io.reactivex.Observable
 
 interface ShoppingCartSyncer {
     fun observeSynchronizedItems(): Observable<Collection<Item>>
-    fun newEvent(event: Event)
-    fun newLifecycleEvent(event: Any)
+    fun newEvent(event: SyncerEvent)
+
+    sealed class SyncerEvent {
+        class TriggerSyncEvent(val flush: Boolean) : SyncerEvent()
+        class ShoppingCartEvent(val shoppingCartEvent: Event) : SyncerEvent()
+    }
+
 }

@@ -1,9 +1,10 @@
 package com.intermarche.moninter.domain.cart
 
-import com.intermarche.moninter.domain.BusEvent.SignoutEvent
 import com.intermarche.moninter.domain.RxBus
+import com.intermarche.moninter.domain.SignOutEvent
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCart.OnShoppingCartChangeListener
+import com.intermarche.moninter.domain.observe
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PPV
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
@@ -21,7 +22,7 @@ class MemoryShoppingCart(items: Collection<Item>, eventBus: RxBus) : ShoppingCar
 
     init {
         setItems(items)
-        eventBus.observe(SignoutEvent::class.java).subscribe {
+        eventBus.observe<SignOutEvent>().subscribe {
             clear(false)
         }
     }

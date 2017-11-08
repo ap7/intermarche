@@ -1,16 +1,14 @@
 package com.intermarche.moninter.data.network.cart
 
-import com.intermarche.moninter.domain.BusEvent
-import com.intermarche.moninter.domain.BusEvent.SigninEvent
-import com.intermarche.moninter.domain.BusEvent.SignoutEvent
-import com.intermarche.moninter.domain.BusEvent.StartupEvent
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SyncerEvent
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SyncerEvent.ShoppingCartEvent
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SyncerEvent.TriggerSyncEvent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
@@ -23,39 +21,36 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
                                 private val eventRepository: ShoppingCartEventRepository,
                                 private val executor: Executor) : ShoppingCartSyncer {
 
-    private val startupEvent: BusEvent = StartupEvent()
-
-    private val triggerSyncRelay = PublishRelay.create<Any>()
+    private val triggerSyncSubject = PublishSubject.create<Any>()
 
     private val synchronizedItemsSubject = BehaviorSubject.createDefault<SynchronizedItems>(SynchronizedItems.Empty)
 
     private val synchronizedItems: Observable<Collection<Item>> = Observables
             .combineLatest(
-                    triggerSyncRelay.startWith(startupEvent),
+                    triggerSyncSubject.startWith(IdleEvent()),
                     synchronizedItemsSubject.startWith(SynchronizedItems.Empty),
                     eventRepository.observePendingEvents())
             .observeOn(ItmSchedulers.io())
-            .distinctUntilChanged { (oldLifecycleEvent, oldItems, oldEvents), (newLifecycleEvent, newItems, newEvents) ->
+            .distinctUntilChanged { (oldTriggerEvent, oldItems, oldEvents), (newTriggerEvent, newItems, newEvents) ->
                 (oldItems == newItems && newEvents.isEmpty() || oldEvents.isEmpty() && newEvents.isEmpty())
-                        && (oldLifecycleEvent == newLifecycleEvent || newLifecycleEvent == startupEvent)
+                        && (oldTriggerEvent == newTriggerEvent || newTriggerEvent is IdleEvent)
             }
-            .concatMap { (lifecycleEvent, items, events) -> synchronize(items, events, lifecycleEvent) }
+            .concatMap { (triggerEvent, items, events) -> synchronize(items, events, triggerEvent) }
             .replay(1)
             .refCount()
 
     override fun observeSynchronizedItems(): Observable<Collection<Item>> = synchronizedItems
 
-    override fun newEvent(event: Event) {
-        executor.execute { eventRepository.newEvent(event) }
-    }
-
-    override fun newLifecycleEvent(event: Any) {
-        triggerSyncRelay.accept(event)
+    override fun newEvent(event: SyncerEvent) {
+        when (event) {
+            is TriggerSyncEvent -> triggerSyncSubject.onNext(event)
+            is ShoppingCartEvent -> executor.execute { eventRepository.newEvent(event.shoppingCartEvent) }
+        }
     }
 
     private fun synchronize(items: SynchronizedItems,
                             events: Collection<Event>,
-                            lifecycleEvent: Any): Observable<Collection<Item>> {
+                            triggerSyncEvent: Any): Observable<Collection<Item>> {
 
         return shoppingCartApi.synchronize(ShoppingCartSynchronizeRequest(items.toJson(), events.map { it.toJson() }))
                 .map { response ->
@@ -69,15 +64,10 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
                     synchronizedItemsSubject.onNext(it)
                 }
                 .doFinally {
-                    when (lifecycleEvent) {
-                        is SignoutEvent -> {
-                            eventRepository.deleteEvents(events)
-                            triggerSyncRelay.accept(startupEvent)
-                        }
-                        is SigninEvent -> {
-                            triggerSyncRelay.accept(startupEvent)
-                        }
+                    if (triggerSyncEvent is TriggerSyncEvent && triggerSyncEvent.flush) {
+                        eventRepository.deleteEvents(events)
                     }
+                    triggerSyncSubject.onNext(IdleEvent())
                 }
                 .map { it.items }
                 .toObservable()
@@ -92,6 +82,7 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
                 val items: Collection<ShoppingCart.Item>) : SynchronizedItems()
     }
 
+    private class IdleEvent
 }
 
 class MemoryShoppingCartEventRepository : ShoppingCartEventRepository {

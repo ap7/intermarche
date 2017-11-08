@@ -12,12 +12,13 @@ class RxBus {
     }
 
     fun <T> observe(eventType: Class<T>): Observable<T> = publisher.ofType(eventType)
+    fun observe(): Observable<BusEvent> = publisher
 
 }
 
-sealed class BusEvent {
-    class SigninEvent : BusEvent()
-    class SignoutEvent : BusEvent()
-    class StartupEvent : BusEvent()
-}
+interface BusEvent
 
+class SignInEvent : BusEvent
+class SignOutEvent : BusEvent
+
+inline fun <reified T : BusEvent> RxBus.observe() = observe(T::class.java)

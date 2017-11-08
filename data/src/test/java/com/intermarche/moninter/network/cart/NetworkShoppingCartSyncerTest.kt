@@ -7,10 +7,10 @@ import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRequest
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponse
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponse.ShoppingCartJson
 import com.intermarche.moninter.data.network.cart.toJson
-import com.intermarche.moninter.domain.BusEvent.SigninEvent
-import com.intermarche.moninter.domain.BusEvent.SignoutEvent
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SyncerEvent.ShoppingCartEvent
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SyncerEvent.TriggerSyncEvent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.network.CurrentThreadExecutor
 import com.intermarche.moninter.utils.any
@@ -71,7 +71,7 @@ class NetworkShoppingCartSyncerTest {
         val observer = TestObserver<Collection<Item>>()
         syncer.observeSynchronizedItems().subscribe(observer)
         // When
-        syncer.newEvent(event1)
+        syncer.newEvent(ShoppingCartEvent(event1))
         // Then
         observer.assertNotComplete()
         observer.assertNoErrors()
@@ -89,7 +89,7 @@ class NetworkShoppingCartSyncerTest {
         val observer = TestObserver<Collection<Item>>()
         syncer.observeSynchronizedItems().subscribe(observer)
         // When
-        syncer.newEvent(event1)
+        syncer.newEvent(ShoppingCartEvent(event1))
         // Then
         observer.assertNotComplete()
         observer.assertNoErrors()
@@ -118,8 +118,8 @@ class NetworkShoppingCartSyncerTest {
         val observer = TestObserver<Collection<Item>>()
         syncer.observeSynchronizedItems().subscribe(observer)
         // When
-        syncer.newEvent(event1)
-        syncer.newEvent(event2)
+        syncer.newEvent(ShoppingCartEvent(event1))
+        syncer.newEvent(ShoppingCartEvent(event2))
         // Then
         observer.assertValue(synchronizedItems.items)
         observer.assertValueCount(1)
@@ -141,13 +141,13 @@ class NetworkShoppingCartSyncerTest {
 
         val observer1 = TestObserver<Collection<Item>>()
         syncer.observeSynchronizedItems().subscribe(observer1)
-        syncer.newEvent(event1)
-        syncer.newEvent(event2)
+        syncer.newEvent(ShoppingCartEvent(event1))
+        syncer.newEvent(ShoppingCartEvent(event2))
 
         val observer2 = TestObserver<Collection<Item>>()
         syncer.observeSynchronizedItems().subscribe(observer2)
 
-        syncer.newEvent(event1)
+        syncer.newEvent(ShoppingCartEvent(event1))
 
         observer2.assertValueCount(2)
     }
@@ -165,10 +165,11 @@ class NetworkShoppingCartSyncerTest {
 
         val observer = TestObserver<Collection<Item>>()
         syncer.observeSynchronizedItems().subscribe(observer)
-        syncer.newLifecycleEvent(SignoutEvent())
+        syncer.newEvent(TriggerSyncEvent(true))
 
         observer.assertValueCount(2)
         observer.assertNotComplete()
+        observer.assertNoErrors()
 
     }
 
@@ -185,11 +186,11 @@ class NetworkShoppingCartSyncerTest {
 
         val observer = TestObserver<Collection<Item>>()
         syncer.observeSynchronizedItems().subscribe(observer)
-        syncer.newLifecycleEvent(SigninEvent())
+        syncer.newEvent(TriggerSyncEvent(false))
 
         observer.assertValueCount(2)
         observer.assertNotComplete()
-
+        observer.assertNoErrors()
     }
 
     companion object {

@@ -159,7 +159,7 @@
     <string name="signup_account_creation_header">Pour créer votre compte, choisissez vos informations de connexion</string>
     <string name="signup_action_later">Plus tard</string>
     <string name="signup_action_next">Suivant</string>
-    <string name="signup_action_next_ime">Suivant</string>
+    <string name="signup_action_next_ime">OK</string>
     <string name="signup_email_error_dialog_already_exist_action">Se connecter</string>
     <string name="signup_email_error_dialog_already_exist_message">Saisissez une autre adresse ou connectez vous avec une autre adresse</string>
     <string name="signup_email_error_dialog_already_exist_title">Cette adresse email est déjà associée à un compte.</string>

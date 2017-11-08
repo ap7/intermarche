@@ -76,6 +76,7 @@
                     android:layout_height="wrap_content"
                     android:hint="@string/signup_pro_field_firstname"
                     android:inputType="textPersonName"
+                    android:imeOptions="actionNext"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
                     />
@@ -96,6 +97,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/signup_pro_field_lastname"
+                    android:imeOptions="actionNext"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -119,6 +121,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/signup_pro_field_email"
+                    android:imeOptions="actionNext"
                     android:inputType="textEmailAddress"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -141,6 +144,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/signup_pro_field_company_name"
+                    android:imeOptions="actionNext"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -155,6 +159,7 @@
                 android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
+                android:imeOptions="actionNext"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true">
 
@@ -164,6 +169,7 @@
                     android:layout_height="wrap_content"
                     android:hint="@string/signup_pro_field_siren"
                     android:inputType="number"
+                    android:imeOptions="actionNext"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
                     />
@@ -186,6 +192,7 @@
                     android:layout_height="wrap_content"
                     android:hint="@string/signup_pro_field_address"
                     android:inputType="textPostalAddress"
+                    android:imeOptions="actionNext"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
                     />
@@ -208,6 +215,7 @@
                     android:hint="@string/signup_pro_field_sublocality"
                     android:inputType="textPostalAddress"
                     android:lineSpacingMultiplier="1.31"
+                    android:imeOptions="actionNext"
                     android:maxLines="1"
                     />
 
@@ -229,6 +237,7 @@
                     android:hint="@string/signup_pro_field_building"
                     android:inputType="textPostalAddress"
                     android:lineSpacingMultiplier="1.31"
+                    android:imeOptions="actionNext"
                     android:maxLines="1"
                     />
 
@@ -251,6 +260,7 @@
                     android:hint="@string/signup_pro_field_postcode"
                     android:inputType="number"
                     android:lineSpacingMultiplier="1.31"
+                    android:imeOptions="actionNext"
                     android:maxLines="1"
                     />
 
@@ -273,6 +283,7 @@
                     android:hint="@string/signup_pro_field_locality"
                     android:inputType="textPostalAddress"
                     android:lineSpacingMultiplier="1.31"
+                    android:imeOptions="actionNext"
                     android:maxLines="1"
                     />
 
@@ -315,6 +326,7 @@
                     android:layout_height="wrap_content"
                     android:hint="@string/signup_pro_field_phone"
                     android:inputType="phone"
+                    android:imeOptions="actionNext"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
                     />

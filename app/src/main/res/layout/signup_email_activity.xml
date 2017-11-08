@@ -145,6 +145,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/signup_prompt_email"
+                    android:imeOptions="actionNext"
                     android:inputType="textEmailAddress"/>
 
             </com.intermarche.moninter.ui.FormTextInputLayout>

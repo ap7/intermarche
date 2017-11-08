@@ -12,6 +12,7 @@ class FormValidator {
         var fieldInError: View? = null
         fields.forEach { view ->
             if (!validateField(view) && fieldInError == null) {
+                if (view.hasFocus()) view.clearFocus()
                 fieldInError = view
             }
         }

@@ -28,7 +28,7 @@ class Account(val isPro: Boolean,
     data class Country(val code: String, val label: String) {
 
         companion object {
-            val FRANCE = "FRA"
+            val FRANCE_CODE = "FRA"
         }
 
         override fun toString() = label

@@ -14,8 +14,7 @@ import com.intermarche.moninter.utils.use
 
 class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextInputLayout(context, attrs) {
 
-    var isRequired: Boolean = false
-        private set
+    private var isRequired: Boolean = false
 
     private var addStarSuffix: Boolean = false
 
@@ -26,6 +25,13 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextI
         context.obtainStyledAttributes(attrs, R.styleable.FormTextInputLayout, 0, 0).use {
             isRequired = getBoolean(R.styleable.FormTextInputLayout_isRequired, false)
             addStarSuffix = isRequired && getBoolean(R.styleable.FormTextInputLayout_star_suffix, isRequired)
+        }
+    }
+
+    fun validate(checkIfEmpty: Boolean = true): Boolean {
+        return (!checkIfEmpty && isEmpty()) || validator.invoke(text!!, isRequired).let { result ->
+            error = if (result.value == true) null else context.getString(result.message)
+            result.value
         }
     }
 
@@ -51,5 +57,4 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextI
     fun isEmpty(): Boolean {
         return text!!.isBlank()
     }
-
 }

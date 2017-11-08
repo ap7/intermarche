@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui
 import android.util.Patterns
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.utils.Either
 import java.util.regex.Pattern
 
@@ -65,15 +66,11 @@ sealed class Field<T> {
 
         private fun validatePhone(phone: String): Boolean {
             val formattedPhone = phone.replace(" ", "")
-            if (country?.code != Country.FRANCE) {
+            if (country?.code != Country.FRANCE_CODE) {
                 return Pattern.matches("^[0-9]{1,15}\$", formattedPhone)
             }
             return Pattern.matches("^(0([1-7]|9))[0-9]{8}\$", formattedPhone)
                     && if (mustBeMobile) formattedPhone[1] in arrayOf('6', '7') else true
-        }
-
-        fun isMobilePhone(phone: String): Boolean {
-            return country?.code == Country.FRANCE && (phone[1] == '6' || phone[1] == '7')
         }
 
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
@@ -198,12 +195,24 @@ sealed class Field<T> {
     class PostCodeField(private val country: Country) : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (country.code == Country.FRANCE && !Pattern.matches("\\d{5}", it)) {
+                if (country.code == Country.FRANCE_CODE && !Pattern.matches("\\d{5}", it)) {
                     Either(false, R.string.signup_error_postcode_french)
                 } else if (!Pattern.matches("\\p{Alnum}{1,10}", it)) {
                     Either(false, R.string.signup_error_postcode_international)
                 } else {
                     Either.OK
+                }
+            }
+        }
+    }
+
+    class SmsOptinField(private val country: Country?, private val validatingValue: String, private val getPhone: (() -> String?)) : Field<String>() {
+        override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
+            return validateRequired(value, required) {
+                if (it != validatingValue || getPhone()?.isMobilePhone(country) == true) {
+                    Either.OK
+                } else {
+                    Either(false, R.string.signup_error_optin_sms)
                 }
             }
         }

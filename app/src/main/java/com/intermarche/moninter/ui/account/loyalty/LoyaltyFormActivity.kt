@@ -23,7 +23,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.configureForPostalCode
+import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector

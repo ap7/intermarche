@@ -1,13 +1,13 @@
 package com.intermarche.moninter.ui.account.signup
 
+import com.intermarche.moninter.data.network.account.AccountRequestBuilder
+import com.intermarche.moninter.data.network.account.AccountService
+import com.intermarche.moninter.data.network.account.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
-import com.intermarche.moninter.data.network.account.AccountRequestBuilder
+import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.data.network.account.AccountService
-import com.intermarche.moninter.data.network.account.NetworkAccountService.FieldValidationException
-import com.intermarche.moninter.ui.Field.PhoneField
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.SignUpFormModel.OptinValue
 import io.reactivex.Completable
 import io.reactivex.Single
@@ -58,7 +58,7 @@ class SignUpViewModel(private val accountService: AccountService,
             country = form.country
 
             form.phone?.let {
-                if (PhoneField(form.country, false).isMobilePhone(it)) {
+                if (it.isMobilePhone(form.country)) {
                     cellPhone = it
                 } else {
                     phone = it

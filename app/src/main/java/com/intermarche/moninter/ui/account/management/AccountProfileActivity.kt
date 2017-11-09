@@ -59,9 +59,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         super.onCreate(savedInstanceState)
         injector.signUpComponent().inject(this)
 
-        supportActionBar?.let {
-            it.setDisplayHomeAsUpEnabled(true)
-        }
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         formValidator.setFormRootView(findViewById(R.id.account_profil_container))
 

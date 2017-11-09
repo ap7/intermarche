@@ -7,23 +7,7 @@
     android:orientation="vertical"
     tools:context=".ui.account.signup.SignUpEmailActivity">
 
-    <android.support.v7.widget.Toolbar
-        android:id="@+id/toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:elevation="1dp"
-        android:paddingBottom="20dp"
-        android:paddingEnd="@dimen/form_horizontal_margin"
-        android:paddingStart="@dimen/form_horizontal_margin"
-        android:paddingTop="20dp">
-
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.H1"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/signup_email_title"/>
-
-    </android.support.v7.widget.Toolbar>
+    <include layout="@layout/toolbar"/>
 
     <ScrollView
         android:layout_width="match_parent"
@@ -38,7 +22,6 @@
             android:focusableInTouchMode="true"
             android:orientation="vertical">
 
-
             <TextView
                 android:id="@+id/signup_selectedstore_title"
                 style="@style/AppTheme.TextAppearance.Title.H5"
@@ -49,8 +32,7 @@
                 android:paddingLeft="@dimen/form_horizontal_margin"
                 android:paddingRight="@dimen/form_horizontal_margin"
                 android:paddingTop="3dp"
-                android:text="@string/signup_selectedstore_title"
-                />
+                android:text="@string/signup_selectedstore_title"/>
 
             <RelativeLayout
                 android:layout_width="match_parent"

@@ -12,8 +12,7 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        >
+        android:layout_height="match_parent">
 
         <LinearLayout
             android:id="@+id/signin_form_container"
@@ -28,16 +27,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/form_horizontal_margin"
                 android:contentDescription="@null"
-                android:src="@drawable/img_signin"
-                />
+                android:src="@drawable/img_signin"/>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:text="@string/signin_desc_title"
-                android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
-                />
+                android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"/>
 
             <TextView
                 android:id="@+id/signin_description"
@@ -45,8 +42,7 @@
                 android:layout_height="wrap_content"
                 android:lineSpacingMultiplier="1.31"
                 android:paddingTop="8dp"
-                android:text="@string/signin_default_desc"
-                />
+                android:text="@string/signin_default_desc"/>
 
             <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/signin_textinput_email"
@@ -104,8 +100,7 @@
                 android:layout_marginBottom="25dp"
                 android:layout_marginTop="25dp"
                 android:gravity="center_horizontal"
-                android:orientation="horizontal"
-                >
+                android:orientation="horizontal">
 
                 <TextView android:layout_width="wrap_content"
                           android:layout_height="wrap_content"
@@ -121,8 +116,7 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:text="@string/signin_cta_signup"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Link"
-                    />
+                    android:textAppearance="@style/AppTheme.TextAppearance.Link"/>
 
             </LinearLayout>
         </LinearLayout>

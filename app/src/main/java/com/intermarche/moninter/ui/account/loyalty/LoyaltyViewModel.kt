@@ -124,6 +124,10 @@ class LoyaltyViewModel(private val accountService: AccountService,
         return userProfile.isLoyaltyPending()
     }
 
+    fun isAccountMinimal() : Boolean {
+        return userProfile.getAccount()!!.address == null
+    }
+
     class LoyaltyFormModel(private val defaultCountry: Country?) {
         var loyaltyStoreId: String? = null
         var gender: Gender? = null

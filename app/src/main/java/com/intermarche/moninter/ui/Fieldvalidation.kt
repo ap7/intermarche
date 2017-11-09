@@ -147,7 +147,7 @@ sealed class Field<T> {
     object BuildingField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (it.length > 38) {
+                if (!Pattern.matches("^[a-zA-Z0-9àâéèêôùûçÀÂÉÈÔÙÛÇ' -]{1,38}\$", it)) {
                     Either(false, R.string.signup_error_building)
                 } else {
                     Either.OK

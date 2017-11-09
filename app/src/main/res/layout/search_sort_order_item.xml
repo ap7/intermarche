@@ -5,5 +5,4 @@
                  android:checkMark="?android:attr/listChoiceIndicatorSingle"
                  android:gravity="center_vertical"
                  android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
-                 android:paddingStart="?android:attr/listPreferredItemPaddingStart"
-                 android:textAppearance="@style/AppTheme.TextAppearance"/>
+                 android:paddingStart="?android:attr/listPreferredItemPaddingStart"/>

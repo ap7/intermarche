@@ -16,7 +16,7 @@
         android:background="@drawable/search_quantity_cell_drawable"
         android:gravity="center"
         android:minWidth="40dp"
-        android:textColor="@color/text_grey"
+        android:textColor="@color/text_normal"
         android:textSize="13sp"
         tools:text="2"/>
 </LinearLayout>

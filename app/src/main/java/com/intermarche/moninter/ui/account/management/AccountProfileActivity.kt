@@ -187,7 +187,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
                             alertDialog = showAlertDialog {
                                 setTitle(string.account_profile_error_dialog_unkown_title)
                                 setMessage(string.account_profile_error_dialog_unkown_msg)
-                                setPositiveButton(android.R.string.ok) { dialog, _ -> dialog.dismiss() }
+                                setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
                             }
                         }
                 )

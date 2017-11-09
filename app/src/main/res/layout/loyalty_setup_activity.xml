@@ -51,7 +51,6 @@
                 android:layout_marginBottom="19dp"
                 android:layout_marginTop="74dp"
                 android:text="@string/loyalty_setup_linking_cta"
-                android:theme="@style/AppTheme.Button"
                 />
 
             <LinearLayout

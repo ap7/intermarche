@@ -6,6 +6,8 @@
     <string name="replace">Remplacer</string>
     <string name="confirm">Confirmer</string>
     <string name="modify">Modifier</string>
+    <string name="search">Chercher</string>
+    <string name="ok">OK</string>
 
 
     <string name="account_item_info_subtitle">Vos identifiants et vos adresses</string>
@@ -73,10 +75,10 @@
     <string name="loyalty_linking_content_title">Saisissez les informations telles qu\'enregistrées initialement.</string>
     <string name="loyalty_linking_title">Associer ma carte</string>
     <string name="loyalty_no_card_question">Pas encore de carte ?</string>
-    <string name="loyalty_pending_msg">Vous recevrez un email de confirmation à l’adresse %s dès qu’elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement !</string>
+    <string name="loyalty_pending_msg">Vous recevrez un email de confirmation à l’adresse %s dès qu’elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
     <string name="loyalty_pending_title">Votre carte est en cours de création.</string>
     <string name="loyalty_setup_linking_cta">Associer une carte</string>
-    <string name="loyalty_setup_text">Associez-la à votre compte en quelques étapes ! Munissez-vous de votre numéro fidélité (présent sur votre carte ou dans vos emails fidélité). Pour le reste, on s’occupe de tout.</string>
+    <string name="loyalty_setup_text">Associez-la à votre compte en quelques étapes\u00a0! Munissez-vous de votre numéro fidélité (présent sur votre carte ou dans vos emails fidélité). Pour le reste, on s’occupe de tout.</string>
     <string name="loyalty_setup_title">Associez ou créer votre carte</string>
     <string name="loyalty_signin_desc">Vous devez être identifié pour associer ou créer une carte de fidélité</string>
     <string name="loyalty_store_button">Suivant</string>
@@ -86,7 +88,7 @@
     <string name="loyalty_store_text">Choisissez votre magasin fidélité, dans lequel vous pourrez utiliser votre solde d\'euros disponibles sur votre carte Intermarché.</string>
     <string name="loyalty_store_title">Votre magasin fidélité</string>
     <string name="loyalty_success_button">Voir la carte</string>
-    <string name="loyalty_success_creation_msg">Votre carte a bien été créée avec le numéro suivant : %1$s. Retrouvez la dans la rubrique "Ma Fidélité".
+    <string name="loyalty_success_creation_msg">Votre carte a bien été créée avec le numéro suivant\u00a0: %1$s. Retrouvez la dans la rubrique "Ma Fidélité".
         Vous allez également recevoir un email à l\'adresse %2$s contenant votre numéro de carte. Veillez à conserver précieusement ce numéro.</string>
     <string name="loyalty_success_creation_title">Votre carte a été bien créée</string>
     <string name="loyalty_success_linking_msg">Votre carte n° %s a bien été associée. Retrouvez dès à présent votre solde et vos avantages dans la rubrique "Ma Fidélité"</string>
@@ -128,7 +130,7 @@
     <string name="search_product_unavailable_flash">Victime de son succès</string>
     <string name="search_product_volume">%1$d%2$s</string>
     <string name="search_query_hint">Rechercher un article</string>
-    <string name="search_snackbar_cta_ok">OK</string>
+    <string name="search_snackbar_cta_ok">@string/ok</string>
     <string name="search_snackbar_cta_retry">réessayer</string>
     <string name="search_snackbar_no_network">Oups! Il semblerait que vous soyez coupé du monde :/</string>
     <string name="search_sort_default">Défaut</string>
@@ -160,7 +162,7 @@
     <string name="signup_account_creation_header">Pour créer votre compte, choisissez vos informations de connexion</string>
     <string name="signup_action_later">Plus tard</string>
     <string name="signup_action_next">Suivant</string>
-    <string name="signup_action_next_ime">OK</string>
+    <string name="signup_action_next_ime">@string/ok</string>
     <string name="signup_email_error_dialog_already_exist_action">Se connecter</string>
     <string name="signup_email_error_dialog_already_exist_message">Saisissez une autre adresse ou connectez vous avec une autre adresse</string>
     <string name="signup_email_error_dialog_already_exist_title">Cette adresse email est déjà associée à un compte.</string>
@@ -236,7 +238,7 @@
     <string name="signup_success_cta">Commencer mes courses</string>
     <string name="signup_success_footer">Une fois votre compte activé vous pourrez associer ou créer une  carte de fidélité</string>
     <string name="signup_success_header">Votre compte est en cours de création, il ne vous reste plus qu\'à l\'activer.</string>
-    <string name="signup_success_title">Merci !</string>
+    <string name="signup_success_title">Merci\u00a0!</string>
 
     <string name="store_detail_access_mode_title">Mode d\'accès</string>
     <string name="store_detail_cta_call_label">Appeler</string>
@@ -320,7 +322,7 @@
     <string name="account_profile_firstname">Prénom</string>
     <string name="account_profile_gender">Civilité</string>
     <string name="account_profile_birthdate">Date de naissance</string>
-    <string name="account_profile_cta">Enregister les modifications</string>
+    <string name="account_profile_cta">Enregistrer les modifications</string>
     <string name="account_profile_loyalty_warning_dialog_title">Association de carte</string>
     <string name="account_profile_loyalty_warning_dialog_msg">Votre carte de fidélité est rattachée à vos nom, prénom et date de naissance.
         Si vous les modifiez, elle ne sera plus associée à votre compte et vous ne pourrez plus profiter de ses avantages en ligne.</string>

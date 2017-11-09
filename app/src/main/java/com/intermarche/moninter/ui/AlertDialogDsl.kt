@@ -63,6 +63,11 @@ class AlertDialogHelper(private val context: Context) {
         return this
     }
 
+    fun setCancelable(isCancelable: Boolean): AlertDialogHelper {
+        builder.setCancelable(isCancelable)
+        return this
+    }
+
 
     fun create(): AlertDialog = builder.apply {
         if (icon != null || title != null) {

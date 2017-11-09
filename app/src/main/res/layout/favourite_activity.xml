@@ -27,8 +27,7 @@
               android:text="@string/favourite_title"
               android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
               app:layout_constraintBottom_toBottomOf="parent"
-              app:layout_constraintTop_toTopOf="parent"
-        />
+              app:layout_constraintTop_toTopOf="parent"/>
 
 
 </android.support.constraint.ConstraintLayout>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="intermarche_red">#EF1033</color>
+    <color name="intermarche_black">#1D1D1B</color>
+
+    <color name="grey_border">#D8D8D8</color>
+    <color name="light_grey">#F0EFEF</color>
+    <color name="off_white">#F7F7F7</color>
+    <color name="white">#ffffff</color>
+
+    <color name="red_promo">#D0021B</color>
+    <color name="yellow_promo">#fff371</color>
+    <color name="orange_flash_sell">#f48a3a</color>
+    <color name="green_preorder">#81b606</color>
+    <color name="purple_promo">#7a0d9b</color>
+    <color name="blue_new_top">#473ce7</color>
+
+    <color name="text_strong">#000000</color>
+    <color name="text_normal">#4B4B4B</color>
+    <color name="text_light">#9f9f9f</color>
+
+
+
+</resources>

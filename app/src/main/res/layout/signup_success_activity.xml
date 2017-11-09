@@ -76,6 +76,5 @@
         android:layout_marginBottom="@dimen/form_horizontal_margin"
         android:layout_marginEnd="@dimen/form_horizontal_margin"
         android:layout_marginStart="@dimen/form_horizontal_margin"
-        android:text="@string/signup_success_cta"
-        android:theme="@style/AppTheme.Button"/>
+        android:text="@string/signup_success_cta"/>
 </LinearLayout>

@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.widget
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.drawable.Drawable
+import android.support.v7.widget.AppCompatButton
 import android.util.AttributeSet
-import android.widget.Button
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.widget.LoadingButton.State.IDLE
 import com.intermarche.moninter.ui.widget.LoadingButton.State.PROGRESS
@@ -12,7 +12,19 @@ import com.intermarche.moninter.ui.widget.LoadingButton.State.STOPPED
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.use
 
-class LoadingButton(context: Context, attrs: AttributeSet? = null) : Button(context, attrs) {
+class LoadingButton : AppCompatButton {
+
+    constructor(context: Context) : super(context) {
+        init(context, null, 0)
+    }
+
+    constructor(context: Context, attrs: AttributeSet) : super(context, attrs, R.attr.progressButtonStyle) {
+        init(context, attrs, R.attr.progressButtonStyle)
+    }
+
+    constructor(context: Context, attrs: AttributeSet, defStyleAttr: Int) : super(context, attrs, defStyleAttr) {
+        init(context, attrs, defStyleAttr)
+    }
 
     private enum class State {
         PROGRESS, IDLE, STOPPED
@@ -23,11 +35,13 @@ class LoadingButton(context: Context, attrs: AttributeSet? = null) : Button(cont
 
     private val params = Params()
 
-    init {
-        context.obtainStyledAttributes(attrs, R.styleable.LoadingButton).use {
-            params.spinningBarWidth = getDimension(R.styleable.LoadingButton_itm_spinner_width, 10f)
-            params.spinningBarColor = getColor(R.styleable.LoadingButton_itm_spinner_color, context.getColorCompat(R.color.white))
-            params.paddingProgress = getDimension(R.styleable.LoadingButton_itm_spinner_padding, 0f)
+    private fun init(context: Context, attrs: AttributeSet?, defStyleAttr: Int) {
+        attrs?.let {
+            context.obtainStyledAttributes(attrs, R.styleable.LoadingButton, defStyleAttr, 0).use {
+                params.spinningBarWidth = getDimension(R.styleable.LoadingButton_itm_spinner_width, 10f)
+                params.spinningBarColor = getColor(R.styleable.LoadingButton_itm_spinner_color, context.getColorCompat(R.color.white))
+                params.paddingProgress = getDimension(R.styleable.LoadingButton_itm_spinner_padding, 0f)
+            }
         }
         params.text = this.text.toString()
         params.drawables = this.compoundDrawablesRelative

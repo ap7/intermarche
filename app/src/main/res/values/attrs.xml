@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <attr name="progressButtonStyle" format="reference"/>
+
     <declare-styleable name="FormTextInputLayout">
         <attr name="isRequired" format="boolean"/>
         <attr name="star_suffix" format="boolean"/>

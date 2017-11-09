@@ -30,12 +30,10 @@
 
     <com.intermarche.moninter.ui.widget.LoadingButton
         android:id="@+id/welcome_store_button"
-        style="@style/progressButtonStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/value_8dp"
         android:layout_marginLeft="@dimen/form_horizontal_margin"
         android:layout_marginRight="@dimen/form_horizontal_margin"
-        android:text="@string/welcome_start_shopping_cta"
-        android:theme="@style/AppTheme.Button"/>
+        android:text="@string/welcome_start_shopping_cta"/>
 </LinearLayout>

@@ -22,6 +22,12 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextI
     var textChangeListener: ((String) -> Unit)? = null
 
     init {
+        context.obtainStyledAttributes(attrs, R.styleable.TextInputLayout, 0, 0).use {
+            val errorTextAppearance = getResourceId(R.styleable.TextInputLayout_errorTextAppearance, 0)
+            if (errorTextAppearance == 0) {
+                setErrorTextAppearance(R.style.AppTheme_TextAppearance_Error)
+            }
+        }
         context.obtainStyledAttributes(attrs, R.styleable.FormTextInputLayout, 0, 0).use {
             isRequired = getBoolean(R.styleable.FormTextInputLayout_isRequired, false)
             addStarSuffix = isRequired && getBoolean(R.styleable.FormTextInputLayout_star_suffix, isRequired)
@@ -50,8 +56,9 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextI
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
             }
-
         })
+        // Workaround for hints that don't have correct font when edit text mode is password
+        editText?.let { setTypeface(it.typeface) }
     }
 
     fun isEmpty(): Boolean {

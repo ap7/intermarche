@@ -67,6 +67,5 @@
             android:layout_marginStart="@dimen/shopping_cart_empty_margin_horizontal"
             android:text="@string/shopping_cart_empty_action_label"
             android:visibility="invisible"
-            android:theme="@style/AppTheme.Button"
             app:layout_constraintBottom_toBottomOf="parent"/>
 </android.support.constraint.ConstraintLayout>

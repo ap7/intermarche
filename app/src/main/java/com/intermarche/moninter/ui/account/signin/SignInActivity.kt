@@ -111,7 +111,7 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
                                        alertDialog = showAlertDialog {
                                            setTitle(R.string.signin_email_error_dialog_bad_credentials_title)
                                            setMessage(R.string.signin_email_error_dialog_bad_credentials_msg)
-                                           setPositiveButton(android.R.string.ok) { dialog, _ -> dialog.dismiss() }
+                                           setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
                                        }
                                    }
                                    else -> {
@@ -119,7 +119,7 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
                                            setTitle(R.string.signin_email_error_dialog_unknown_title)
                                            setMessage(R.string.signin_email_error_dialog_unknown_msg)
                                            t.message?.let { Timber.e(t) }
-                                           setPositiveButton(android.R.string.ok) { dialog, _ -> dialog.dismiss() }
+                                           setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
                                        }
                                    }
                                }

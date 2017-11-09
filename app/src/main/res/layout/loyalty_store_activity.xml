@@ -192,7 +192,6 @@
                 android:layout_marginStart="@dimen/form_horizontal_margin"
                 android:layout_marginTop="47dp"
                 android:text="@string/loyalty_store_button"
-                android:theme="@style/AppTheme.Button"
                 />
         </LinearLayout>
     </ScrollView>

@@ -4,8 +4,7 @@
               android:layout_height="wrap_content"
               android:orientation="vertical"
               android:paddingLeft="?attr/dialogPreferredPadding"
-              android:paddingRight="?attr/dialogPreferredPadding"
-              android:paddingTop="?attr/dialogPreferredPadding">
+              android:paddingRight="?attr/dialogPreferredPadding">
 
     <ViewStub android:id="@+id/icon_stub"
               android:layout_width="match_parent"

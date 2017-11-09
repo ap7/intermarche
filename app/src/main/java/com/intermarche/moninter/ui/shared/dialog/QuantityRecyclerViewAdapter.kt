@@ -43,7 +43,7 @@ class QuantityRecyclerViewAdapter(private val context: Context, private val item
 
                     if (itemSelected != position) {
                         itemView.isSelected = false
-                        setTextColor(context.getColorCompat(R.color.text_grey))
+                        setTextColor(context.getColorCompat(R.color.text_normal))
                         typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.NORMAL) ?: typeface
                     } else {
                         itemView.isSelected = true

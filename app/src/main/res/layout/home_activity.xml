@@ -25,7 +25,8 @@
                 android:layout_gravity="center"
                 android:background="?attr/actionBarItemBackground"
                 android:padding="8dp"
-                android:src="@drawable/ic_search"/>
+                android:src="@drawable/ic_search"
+                android:contentDescription="@string/search"/>
 
             <include layout="@layout/toolbar_shopping_cart_summary"/>
         </LinearLayout>
@@ -38,6 +39,7 @@
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
         android:clickable="true"
+        android:focusable="true"
         android:padding="8dp"
         android:textSize="16sp"
         android:visibility="visible"

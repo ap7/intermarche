@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Typeface
 import android.net.ConnectivityManager
 import android.support.design.widget.Snackbar
 import android.support.v4.app.Fragment
@@ -15,8 +16,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
-import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.data.network.NetworkInfo
 import com.intermarche.moninter.ui.RouterActivity
 
@@ -90,14 +91,14 @@ val Activity.rootView
     get() = findViewById<View>(android.R.id.content) as View
 
 fun Activity.displaySnackbar(messageResId: Int, actionResId: Int, duration: Int, action: (Snackbar) -> Unit): Snackbar {
-    return Snackbar.make(rootView, messageResId, duration).apply {
+    return Snackbar.make(rootView, getString(messageResId).withFont(this, FontProvider.FontType.OPENSANS), duration).apply {
         setAction(actionResId) { action(this) }
         setActionTextColor(getColorCompat(R.color.white))
     }.apply { show() }
 }
 
 fun Activity.displaySnackbar(messageResId: Int, duration: Int): Snackbar {
-    return Snackbar.make(rootView, messageResId, duration).apply { show() }
+    return Snackbar.make(rootView, getString(messageResId).withFont(this, FontProvider.FontType.OPENSANS), duration).apply { show() }
 }
 
 fun Context.toast(message: String, duration: Int = Toast.LENGTH_LONG) = Toast.makeText(this, message, duration).show()

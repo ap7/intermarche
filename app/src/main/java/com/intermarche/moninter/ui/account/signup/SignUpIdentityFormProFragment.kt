@@ -94,7 +94,7 @@ class SignUpIdentityFormProFragment : Fragment() {
             alertDialog = activity.showAlertDialog {
                 setTitle(R.string.signup_form_alert_title)
                 setMessage(R.string.signup_form_alert_body)
-                setPositiveButton(android.R.string.ok) { dialog, _ -> dialog.dismiss() }
+                setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
             }
         } else {
             activity.goTo(SignUpProActivity.createIntent(activity))

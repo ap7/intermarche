@@ -63,22 +63,17 @@ sealed class Field<T> {
     }
 
     class PhoneField(private val mustBeMobile: Boolean, private val getCountry: (() -> Country?)) : Field<String>() {
-
-        private fun validatePhone(phone: String): Boolean {
-            val formattedPhone = phone.replace(" ", "")
-            if (getCountry()?.code != Country.FRANCE_CODE) {
-                return Pattern.matches("^[0-9]{1,15}\$", formattedPhone)
-            }
-            return Pattern.matches("^(0([1-7]|9))[0-9]{8}\$", formattedPhone)
-                    && if (mustBeMobile) formattedPhone[1] in arrayOf('6', '7') else true
-        }
-
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
-            return PasswordField.validateRequired(value, required) {
-                when {
-                    !validatePhone(it) -> Either(false, R.string.signup_error_invalid_phone)
-                    else -> Either.OK
+            return validateRequired(value, required) {
+                val formattedPhone = it.replace(" ", "")
+                if (getCountry()?.code == Country.FRANCE_CODE) {
+                    if (!Pattern.matches("^(0([1-7]|9))[0-9]{8}\$", formattedPhone) || if (mustBeMobile) formattedPhone[1] !in arrayOf('6', '7') else false) {
+                        return Either(false, R.string.signup_error_invalid_phone_france)
+                    }
+                } else if (!Pattern.matches("^[0-9]{1,15}\$", formattedPhone)) {
+                    return Either(false, R.string.signup_error_invalid_phone_international)
                 }
+                return Either.OK
             }
         }
     }

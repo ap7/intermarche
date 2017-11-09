@@ -39,7 +39,11 @@ data class UiCartItem(val cartItem: Item,
 
     val quantity = cartItem.getQuantityLabel(locale)
 
-    val productPrice = cartItem.product.measureUnitCalculated.let { "${PriceFormatter.format(locale, it.price)} ${it.label}" }
+    val productPrice: String = if (cartItem.product.type == PUV) {
+        PriceFormatter.format(locale, currency, cartItem.product.price)
+    } else {
+        cartItem.product.measureUnitCalculated.let { "${PriceFormatter.format(locale, it.price)} ${it.label}" }
+    }
 
     val totalPrice = PriceFormatter.format(locale, currency, cartItem.price).let {
         val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)

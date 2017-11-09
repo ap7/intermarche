@@ -11,11 +11,11 @@ import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.Field.FirstNameField
 import com.intermarche.moninter.ui.Field.LastNameField
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -90,22 +90,18 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         firstNameView.apply {
             validator = FirstNameField::validate
             text = viewModel.form.firstName
-            textChangeListener = viewModel.form::firstName::set
-            editText?.setOnFocusChangeListener { _, hasFocus ->
-                if (hasFocus) {
-                    submitButton.fadeIn()
-                }
+            textChangeListener = { text ->
+                viewModel.form.firstName = text
+                submitButton.fadeIn()
             }
         }
 
         lastNameView.apply {
             validator = LastNameField::validate
             text = viewModel.form.lastName
-            textChangeListener = viewModel.form::lastName::set
-            editText?.setOnFocusChangeListener { _, hasFocus ->
-                if (hasFocus) {
-                    submitButton.fadeIn()
-                }
+            textChangeListener = { text ->
+                viewModel.form.lastName = text
+                submitButton.fadeIn()
             }
         }
 

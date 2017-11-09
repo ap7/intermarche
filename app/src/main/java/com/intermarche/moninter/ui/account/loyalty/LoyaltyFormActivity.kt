@@ -149,7 +149,10 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_form_activity) 
             optinSmsInput.validate()
             postCodeInput.validate()
         }
-        viewModel.form.country?.let { countrySpinner.text.set(it.toString()) }
+        viewModel.form.country?.let {
+            countrySpinner.text.set(it.toString())
+            postCodeInput.configureForPostalCode(it)
+        }
 
 
         lastNameInput.apply {

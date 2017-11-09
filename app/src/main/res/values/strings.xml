@@ -169,7 +169,7 @@
     <string name="signup_email_error_dialog_unkown_title">Une erreur est survenue</string>
     <string name="signup_email_title">Mon compte</string>
     <string name="signup_error_address">L\'adresse doit contenir 38 caractères alphanumériques maximum</string>
-    <string name="signup_error_building">Ce champ doit contenir 38 caractères maximum</string>
+    <string name="signup_error_building">Ce champ doit contenir 38 caractères alphanumériques maximum</string>
     <string name="signup_error_company_name">Le nom de la société doit faire 32 caractères alphanumériques maximum</string>
     <string name="signup_error_email_too_long">L\'email doit faire moins de 65 caractères</string>
     <string name="signup_error_field_required">Ce champ est obligatoire</string>

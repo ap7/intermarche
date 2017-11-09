@@ -176,7 +176,8 @@
     <string name="signup_error_firstname">Le prénom doit faire 16 caractères alphanumériques maximum</string>
     <string name="signup_error_invalid_email">L\'email est invalide</string>
     <string name="signup_error_invalid_password">Le mot de passe ne doit contenir que des chiffres et des lettres</string>
-    <string name="signup_error_invalid_phone">Le numéro de téléphone doit être au format 0x xx xx xx xx</string>
+    <string name="signup_error_invalid_phone_france">Le numéro de téléphone doit être au format 0x xx xx xx xx</string>
+    <string name="signup_error_invalid_phone_international">Le numéro de téléphone doit contenir 15 caractères alphanumériques maximum</string>
     <string name="signup_error_lastname">Le nom doit faire 32 caractères alphanumériques maximum</string>
     <string name="signup_error_locality">La ville doit contenir 38 caractères alphanumériques maximum</string>
     <string name="signup_error_optin_sms">Entrez un numéro de téléphone mobile valide</string>

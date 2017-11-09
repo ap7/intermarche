@@ -39,16 +39,16 @@ class PhoneFieldTest {
         expect.withFailureMessage("'0712345689' is valid")
                 .that(phoneField.validate("0712345689", true)).isEqualTo(Either(true, 0))
         expect.withFailureMessage("'0112345789' is not mobile")
-                .that(phoneField.validate("0112345789", true)).isEqualTo(Either(false, R.string.signup_error_invalid_phone))
+                .that(phoneField.validate("0112345789", true)).isEqualTo(Either(false, R.string.signup_error_invalid_phone_france))
     }
 
     @Test
     fun should_not_start_with_08_or_00() {
         val phoneField = PhoneField(false, { Country("FRA", "") })
         expect.withFailureMessage("Phone number should not start with 08")
-                .that(phoneField.validate("0823456789", true)).isEqualTo(Either(false, string.signup_error_invalid_phone))
+                .that(phoneField.validate("0823456789", true)).isEqualTo(Either(false, string.signup_error_invalid_phone_france))
         expect.withFailureMessage("Phone number should not start with 00")
-                .that(phoneField.validate("0023456789", true)).isEqualTo(Either(false, string.signup_error_invalid_phone))
+                .that(phoneField.validate("0023456789", true)).isEqualTo(Either(false, string.signup_error_invalid_phone_france))
     }
 
     @Test
@@ -61,7 +61,7 @@ class PhoneFieldTest {
     fun should_be_too_long_even_for_foreign() {
         val phoneField = PhoneField(false, { Country("USA", "") })
         expect.withFailureMessage("Phone number should not contain more than 15 numbers")
-                .that(phoneField.validate("00234567891919911818", true)).isEqualTo(Either(false, string.signup_error_invalid_phone))
+                .that(phoneField.validate("00234567891919911818", true)).isEqualTo(Either(false, string.signup_error_invalid_phone_international))
     }
 
 }

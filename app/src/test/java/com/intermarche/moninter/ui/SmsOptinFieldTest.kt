@@ -14,25 +14,25 @@ class SmsOptinFieldTest {
 
     @Test
     fun should_sms_optin_for_unchecked_be_valid() {
-        Truth.assertThat(SmsOptinField(FRANCE, "Oui", { "0101010101" }).validate("Non", true))
+        Truth.assertThat(SmsOptinField("Oui", { FRANCE }, { "0101010101" }).validate("Non", true))
                 .isEqualTo(Either(true, 0))
     }
 
     @Test
     fun should_sms_optin_for_international_be_invalid() {
-        Truth.assertThat(SmsOptinField(ANY_COUNTRY, "Oui", { "0606060606" }).validate("Oui", true))
+        Truth.assertThat(SmsOptinField("Oui", { ANY_COUNTRY }, { "0606060606" }).validate("Oui", true))
                 .isEqualTo(Either(false, R.string.signup_error_optin_sms))
     }
 
     @Test
     fun should_sms_optin_for_french_mobile_be_valid() {
-        Truth.assertThat(SmsOptinField(FRANCE, "Oui", { "0606060606" }).validate("Oui", true))
+        Truth.assertThat(SmsOptinField("Oui", { FRANCE }, { "0606060606" }).validate("Oui", true))
                 .isEqualTo(Either(true, 0))
     }
 
     @Test
     fun should_sms_optin_for_french_not_mobile_be_invalid() {
-        Truth.assertThat(SmsOptinField(FRANCE, "Oui", { "0101010101" }).validate("Oui", true))
+        Truth.assertThat(SmsOptinField("Oui", { FRANCE }, { "0101010101" }).validate("Oui", true))
                 .isEqualTo(Either(false, R.string.signup_error_optin_sms))
     }
 }

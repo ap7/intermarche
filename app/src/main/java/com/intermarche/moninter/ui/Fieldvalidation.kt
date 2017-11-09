@@ -62,11 +62,11 @@ sealed class Field<T> {
         }
     }
 
-    class PhoneField(private val country: Country?, private val mustBeMobile: Boolean) : Field<String>() {
+    class PhoneField(private val mustBeMobile: Boolean, private val getCountry: (() -> Country?)) : Field<String>() {
 
         private fun validatePhone(phone: String): Boolean {
             val formattedPhone = phone.replace(" ", "")
-            if (country?.code != Country.FRANCE_CODE) {
+            if (getCountry()?.code != Country.FRANCE_CODE) {
                 return Pattern.matches("^[0-9]{1,15}\$", formattedPhone)
             }
             return Pattern.matches("^(0([1-7]|9))[0-9]{8}\$", formattedPhone)
@@ -192,10 +192,10 @@ sealed class Field<T> {
         }
     }
 
-    class PostCodeField(private val country: Country) : Field<String>() {
+    class PostCodeField(private val getCountry: () -> Country?) : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (country.code == Country.FRANCE_CODE && !Pattern.matches("\\d{5}", it)) {
+                if (getCountry()?.code == Country.FRANCE_CODE && !Pattern.matches("\\d{5}", it)) {
                     Either(false, R.string.signup_error_postcode_french)
                 } else if (!Pattern.matches("\\p{Alnum}{1,10}", it)) {
                     Either(false, R.string.signup_error_postcode_international)
@@ -206,10 +206,10 @@ sealed class Field<T> {
         }
     }
 
-    class SmsOptinField(private val country: Country?, private val validatingValue: String, private val getPhone: (() -> String?)) : Field<String>() {
+    class SmsOptinField(private val validatingValue: String, private val getCountry: (() -> Country?), private val getPhone: (() -> String?)) : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (it != validatingValue || getPhone()?.isMobilePhone(country) == true) {
+                if (it != validatingValue || getPhone()?.isMobilePhone(getCountry()) == true) {
                     Either.OK
                 } else {
                     Either(false, R.string.signup_error_optin_sms)

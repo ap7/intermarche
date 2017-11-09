@@ -21,19 +21,19 @@ class PhoneFieldTest {
 
     @Test
     fun should_be_valid_with_spaces() {
-        val phoneField = PhoneField(Country("FRA", ""), false)
+        val phoneField = PhoneField(false, { Country("FRA", "") })
         Truth.assertThat(phoneField.validate("01 23 45 67 89     ", true)).isEqualTo(Either(true, 0))
     }
 
     @Test
     fun should_be_valid_without_spaces() {
-        val phoneField = PhoneField(Country("FRA", ""), false)
+        val phoneField = PhoneField(false, { Country("FRA", "") })
         Truth.assertThat(phoneField.validate("0123456789", true)).isEqualTo(Either(true, 0))
     }
 
     @Test
     fun should_be_valid_only_if_mobile() {
-        val phoneField = PhoneField(Country("FRA", ""), true)
+        val phoneField = PhoneField(true, { Country("FRA", "") })
         expect.withFailureMessage("'0612345789' is valid")
                 .that(phoneField.validate("0612345789", true)).isEqualTo(Either(true, 0))
         expect.withFailureMessage("'0712345689' is valid")
@@ -44,7 +44,7 @@ class PhoneFieldTest {
 
     @Test
     fun should_not_start_with_08_or_00() {
-        val phoneField = PhoneField(Country("FRA", ""), false)
+        val phoneField = PhoneField(false, { Country("FRA", "") })
         expect.withFailureMessage("Phone number should not start with 08")
                 .that(phoneField.validate("0823456789", true)).isEqualTo(Either(false, string.signup_error_invalid_phone))
         expect.withFailureMessage("Phone number should not start with 00")
@@ -53,13 +53,13 @@ class PhoneFieldTest {
 
     @Test
     fun should_be_valid_foreign() {
-        val phoneField = PhoneField(Country("USA", ""), false)
+        val phoneField = PhoneField(true, { Country("USA", "") })
         Truth.assertThat(phoneField.validate("0012345551234", true)).isEqualTo(Either(true, 0))
     }
 
     @Test
     fun should_be_too_long_even_for_foreign() {
-        val phoneField = PhoneField(Country("USA", ""), false)
+        val phoneField = PhoneField(false, { Country("USA", "") })
         expect.withFailureMessage("Phone number should not contain more than 15 numbers")
                 .that(phoneField.validate("00234567891919911818", true)).isEqualTo(Either(false, string.signup_error_invalid_phone))
     }

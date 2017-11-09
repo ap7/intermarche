@@ -82,8 +82,8 @@ class SignUpIdentityFormPartFragment : Fragment() {
         genderSpinner.setOnItemClickListener { _, _, position, _ -> viewModel.form.gender = genderAdapter.getItem(position) }
         viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
 
+        optinSmsInput.validator = SmsOptinField(viewModel.optinValues.find { it.value }!!.label, { viewModel.countries.france }, { viewModel.form.phone })::validate
         val optinSmsAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.optinValues)
-        optinSmsInput.validator = SmsOptinField(viewModel.countries.france, viewModel.optinValues.find { it.value }!!.label, { phoneInput.text })::validate
         optinSmsAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         optinSms.setAdapter(optinSmsAdapter)
         optinSms.setOnItemClickListener { _, _, position, _ ->
@@ -99,7 +99,7 @@ class SignUpIdentityFormPartFragment : Fragment() {
         viewModel.form.optinEmail?.let { optinEmail.text.set(it.toString()) }
 
         phoneInput.apply {
-            validator = PhoneField(viewModel.countries.france, false)::validate
+            validator = { value, required -> PhoneField(false, { viewModel.countries.france }).validate(value, required) }
             text = viewModel.form.phone
             textChangeListener = {
                 viewModel.form.phone = it

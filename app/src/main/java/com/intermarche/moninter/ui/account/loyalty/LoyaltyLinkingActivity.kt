@@ -79,7 +79,12 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                     .doFinally { button.post { button.revertAnimation() } }
                     .subscribe(
                             {
-                                goTo(LoyaltyFormActivity.createIntent(this))
+                                if (viewModel.isAccountMinimal()) {
+                                    goTo(LoyaltyFormActivity.createIntent(this))
+                                }
+                                else {
+                                    goTo(LoyaltyTosActivity.createIntent(this))
+                                }
                             },
                             { t ->
                                 Timber.e(t)

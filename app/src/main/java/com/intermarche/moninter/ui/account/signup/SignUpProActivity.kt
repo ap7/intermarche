@@ -120,7 +120,10 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
             optinSmsInput.validate()
             postCodeInput.validate()
         }
-        viewModel.form.country?.let { countrySpinner.text.set(it.toString()) }
+        viewModel.form.country?.let {
+            countrySpinner.text.set(it.toString())
+            postCodeInput.configureForPostalCode(it)
+        }
 
 
         lastNameInput.apply {

@@ -69,14 +69,14 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         initViews()
     }
 
-
-    override fun onBackPressed() {
-        finish()
-    }
-
     override fun onStop() {
         compositeDisposable.dispose()
         super.onStop()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        injector.releaseSignUpComponent()
     }
 
     private fun initViews() {

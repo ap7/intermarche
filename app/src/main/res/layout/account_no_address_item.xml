@@ -33,6 +33,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         style="@style/AppTheme.TextAppearance.Link"
-        android:text="@string/account_addresses_no_delivery_add_address"/>
+        android:text="@string/account_addresses_no_delivery_add_address"
+        android:visibility="invisible"/>
 
 </LinearLayout>

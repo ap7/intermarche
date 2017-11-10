@@ -12,14 +12,13 @@ import android.support.v7.widget.Toolbar
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.ServiceUnavailableException
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.search.ProductCellLayout.Model
 import com.intermarche.moninter.ui.search.SearchAdapter.DiffUtilCallback
 import com.intermarche.moninter.ui.search.SearchAdapter.OnItemClickListener
 import com.intermarche.moninter.ui.search.SearchListHeaderLayout.OnSortOrderClickListener
@@ -35,6 +34,7 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import me.zhanghai.android.materialprogressbar.MaterialProgressBar
+import timber.log.Timber
 import javax.inject.Inject
 
 
@@ -144,9 +144,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1, true), OnI
                 }
 
         disposables += viewModel.observeSearchResults()
-                .scan(Pair<List<Model>, DiffUtil.DiffResult?>(listOf(), null)) { (oldModels, _), newModels ->
-                    newModels to DiffUtil.calculateDiff(DiffUtilCallback(oldModels, newModels), false)
-                }
+                .map { it to DiffUtil.calculateDiff(DiffUtilCallback(adapter.getItems(), it)) }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { (results, diff) ->
                     snackbars.forEach { it.dismiss() }

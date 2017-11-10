@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.account.signup
 
+import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.text.Spannable
@@ -17,6 +19,7 @@ import com.intermarche.moninter.ui.Field.EmailField
 import com.intermarche.moninter.ui.Field.PasswordField
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.account.signin.SignInActivity
 import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -37,6 +40,7 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<SignUpEmailActivity>()
+        private const val LOGIN_REQUEST_CODE = 1001
     }
 
     private val storeChange by bindView<TextView>(R.id.signup_email_selectedstore_change)
@@ -133,7 +137,10 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
                                         alertDialog = showAlertDialog {
                                             setTitle(R.string.signup_email_error_dialog_already_exist_title)
                                             setMessage(R.string.signup_email_error_dialog_already_exist_message)
-                                            setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ -> dialog.dismiss() }
+                                            setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ ->
+                                                dialog.dismiss()
+                                                goTo(SignInActivity.createIntent(this@SignUpEmailActivity), LOGIN_REQUEST_CODE)
+                                            }
                                         }
                                     }
                                     is InactiveAccountException -> {
@@ -153,6 +160,14 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
                                 }
                             }
                     )
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode == LOGIN_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+            injector.releaseSignUpComponent()
+            goTo(HomeActivity.createIntent(this@SignUpEmailActivity))
+            finish()
         }
     }
 

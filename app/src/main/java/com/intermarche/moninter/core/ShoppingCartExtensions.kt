@@ -13,10 +13,10 @@ import java.util.Locale
 fun ShoppingCart.Item.getQuantityLabel(locale: Locale = Locale.getDefault()): String = computeQuantityLabel(product, quantity, locale)
 
 fun computeQuantityLabel(product: Product, quantity: Int, locale: Locale = Locale.getDefault()): String = when (product.type) {
-    PVI -> QuantityFormatter.formatQuantity(locale,
-                                            quantity,
-                                            product.minQuantity,
-                                            product.measureUnitCalculated.ratio,
-                                            product.measureUnit)
+    PVI -> QuantityFormatter.format(locale,
+                                    quantity,
+                                    product.minQuantity,
+                                    product.measureUnitCalculated.ratio,
+                                    product.measureUnit)
     PPV, PUV, PUP, PU -> quantity.toString()
 }

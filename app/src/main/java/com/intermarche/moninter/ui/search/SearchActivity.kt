@@ -144,8 +144,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, 1, true), OnI
                 }
 
         disposables += viewModel.observeSearchResults()
-                .map {
-                    Pair<List<Model>, DiffUtil.DiffResult?>(it, DiffUtil.calculateDiff(DiffUtilCallback(adapter.getItems(), it)))
+                .scan(Pair<List<Model>, DiffUtil.DiffResult?>(listOf(), null)) { (oldModels, _), newModels ->
+                    newModels to DiffUtil.calculateDiff(DiffUtilCallback(oldModels, newModels), false)
                 }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { (results, diff) ->

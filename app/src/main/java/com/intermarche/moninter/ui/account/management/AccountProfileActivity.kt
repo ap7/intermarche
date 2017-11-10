@@ -26,6 +26,7 @@ import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.set
+import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.text
 import io.reactivex.disposables.CompositeDisposable
 import org.threeten.bp.LocalDate
@@ -39,6 +40,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
     companion object {
         fun createIntent(source: Activity) = source.intentFor<AccountProfileActivity>()
         const val PROFILE_REQUEST_CODE = 1
+        private const val STATE_SHOULD_SHOW_SUBMIT_BUTTON = "SHOULD_SHOW_SUBMIT_BUTTON"
     }
 
     private val genderSpinnerInputLayout by bindView<FormTextInputLayout>(R.id.account_profil_textinput_gender)
@@ -54,6 +56,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
     private val compositeDisposable = CompositeDisposable()
     private var alertDialog: AlertDialog? = null
 
+    private var shouldShowSubmitButton = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -65,6 +68,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
 
         initViews()
     }
+
 
     override fun onBackPressed() {
         finish()
@@ -83,7 +87,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
             setOnItemClickListener { _, _, position, _ ->
                 viewModel.form.gender = adapter.getItem(position) as Gender
             }
-            setOnFocusChangeListener { _, hasFocus -> if (hasFocus) submitButton.fadeIn() }
+            setOnFocusChangeListener { _, hasFocus -> if (hasFocus) showSubmitButton() }
         }
         viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
 
@@ -92,7 +96,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
             text = viewModel.form.firstName
             textChangeListener = { text ->
                 viewModel.form.firstName = text
-                submitButton.fadeIn()
+                showSubmitButton()
             }
         }
 
@@ -101,7 +105,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
             text = viewModel.form.lastName
             textChangeListener = { text ->
                 viewModel.form.lastName = text
-                submitButton.fadeIn()
+                showSubmitButton()
             }
         }
 
@@ -122,12 +126,22 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
             setOnFocusChangeListener { view, hasFocus ->
                 if (hasFocus) {
                     view.performClick()
-                    submitButton.fadeIn()
+                    showSubmitButton()
                 }
             }
         }
         enableHintAnimation()
         submitButton.setOnClickListener { submitForm() }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (shouldShowSubmitButton) submitButton.show(false)
+    }
+
+    private fun showSubmitButton() {
+        shouldShowSubmitButton = true
+        submitButton.fadeIn()
     }
 
     private fun showBirthDatePicker(listener: OnDateSetListener, birthDate: LocalDate) {
@@ -191,5 +205,15 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         firstNameView.isHintAnimationEnabled = true
         lastNameView.isHintAnimationEnabled = true
         birthDateView.isHintAnimationEnabled = true
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_SHOULD_SHOW_SUBMIT_BUTTON, shouldShowSubmitButton)
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(savedInstanceState)
+        shouldShowSubmitButton = savedInstanceState.getBoolean(STATE_SHOULD_SHOW_SUBMIT_BUTTON, false)
     }
 }

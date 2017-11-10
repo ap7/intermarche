@@ -14,7 +14,9 @@ import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint
 
 
-abstract class NavigableActivity(private val layoutId: Int, protected var navItemPosition: Int) : BaseActivity(R.layout.navigable_activity), OnTabSelectedListener {
+abstract class NavigableActivity(private val layoutId: Int,
+                                 protected var navItemPosition: Int,
+                                 private val isRootActivity: Boolean = false) : BaseActivity(R.layout.navigable_activity), OnTabSelectedListener {
 
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
 
@@ -70,7 +72,7 @@ abstract class NavigableActivity(private val layoutId: Int, protected var navIte
         }
     }
 
-    private fun createNavBarItem(viewId:Int, textResId: Int, imgResId: Int): TextView {
+    private fun createNavBarItem(viewId: Int, textResId: Int, imgResId: Int): TextView {
         return (inflate(R.layout.nav_bar_item) as TextView).apply {
             id = viewId
             setText(textResId)
@@ -79,7 +81,11 @@ abstract class NavigableActivity(private val layoutId: Int, protected var navIte
     }
 
     override fun onBackPressed() {
-        NavigationBehaviour.onBackPressed(this)
+        if (isRootActivity) {
+            NavigationBehaviour.onBackPressed(this)
+        } else {
+            super.onBackPressed()
+        }
     }
 
     override fun onPause() {

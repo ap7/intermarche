@@ -6,7 +6,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.utils.intentFor
 
-class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, 2) {
+class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, 2, true) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<FavouriteActivity>()

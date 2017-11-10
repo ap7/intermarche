@@ -10,7 +10,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, 3) {
+class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, 3, true) {
 
     @Inject lateinit var userProfile: UserProfile
 

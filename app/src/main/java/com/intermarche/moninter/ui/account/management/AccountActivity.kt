@@ -19,7 +19,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class AccountActivity : NavigableActivity(R.layout.account_activity, 4) {
+class AccountActivity : NavigableActivity(R.layout.account_activity, 4, true) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<AccountActivity>()

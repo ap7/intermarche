@@ -37,8 +37,4 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
                                      UiNoAddressItem()))
         }
     }
-
-    override fun onBackPressed() {
-        finish()
-    }
 }

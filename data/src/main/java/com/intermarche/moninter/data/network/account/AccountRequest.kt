@@ -25,6 +25,7 @@ class AccountRequest(val isPro: Boolean,
                      val storeId: String?,
                      val loyaltyCardNumber: String?,
                      val loyaltyStoreId: String?,
+                     val loyaltyCardStatus: Int?,
                      val isCreatingLoyaltyCard: Boolean?)
 
 class AccountRequestBuilder private constructor() {
@@ -65,6 +66,7 @@ class AccountRequestBuilder private constructor() {
                                   storeId = accountCreationBuilder.storeId,
                                   loyaltyCardNumber = accountCreationBuilder.loyaltyCardNumber,
                                   loyaltyStoreId = accountCreationBuilder.loyaltyStoreId,
+                                  loyaltyCardStatus = accountCreationBuilder.loyaltyCardStatus,
                                   isCreatingLoyaltyCard = accountCreationBuilder.isCreatingLoyaltyCard)
         }
     }
@@ -72,6 +74,7 @@ class AccountRequestBuilder private constructor() {
     var storeId: String? = null
     var loyaltyStoreId: String? = null
     var loyaltyCardNumber: String? = null
+    var loyaltyCardStatus: Int? = null
     var isCreatingLoyaltyCard: Boolean? = null
     var isPro: Boolean = false
     var firstName: String? = null

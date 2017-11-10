@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.signin
 
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.view.MenuItem
@@ -33,12 +34,17 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
         const val EXTRA_TITLE_RESOURCE = "EXTRA_TITLE_RESOURCE"
         const val EXTRA_DESC_RESOURCE = "EXTRA_DESC_RESOURCE"
 
-        fun start(source: Activity, titleId: Int, descId: Int, requestCode: Int) {
-            val intent = source.intentFor<SignInActivity>().apply {
+        fun createIntent(source: Activity, titleId: Int = R.string.signin_default_title, descId: Int = R.string.signin_default_desc): Intent {
+            return source.intentFor<SignInActivity>().apply {
                 putExtra(EXTRA_TITLE_RESOURCE, titleId)
                 putExtra(EXTRA_DESC_RESOURCE, descId)
             }
 
+        }
+
+        //FIXME Remove this
+        fun start(source: Activity, titleId: Int, descId: Int, requestCode: Int) {
+            val intent = createIntent(source, titleId, descId)
             source.startActivityForResult(intent, requestCode)
         }
     }

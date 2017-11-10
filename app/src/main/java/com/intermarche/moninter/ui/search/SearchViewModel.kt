@@ -63,9 +63,9 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
 
                 }
                 .doOnNext { Timber.i("New search products -> $it") }
-                .flatMap { products ->
+                .switchMap { products ->
                     val shoppingCartObservable = shoppingCart.asObservable().map { it.third.associateBy { it.product.ean13 } }
-                            .doOnNext { Timber.i("New ShoppingCart -> ${it.values}") }
+                            .doOnNext { Timber.i("New ShoppingCart ") }
                     Observables
                             .combineLatest(shoppingCartObservable, Observable.just(products))
                             .flatMap { (shoppingCart, products) ->
@@ -118,7 +118,7 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
     }
 
     fun observeShoppingCart(): Observable<Triple<String, Int, Collection<ShoppingCart.Item>>> {
-        return shoppingCart.asObservable().doOnNext { Timber.i("TOTOTOTOT New ShoppingCart 2 -> ${it.third}") }.map { (price, count, items) -> Triple(PriceFormatter.format(locale, currency, price), count, items) }
+        return shoppingCart.asObservable().doOnNext { Timber.i("TOTOTOTOT New ShoppingCart 2") }.map { (price, count, items) -> Triple(PriceFormatter.format(locale, currency, price), count, items) }
     }
 
     fun observeErrors(): Observable<Throwable> {

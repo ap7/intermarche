@@ -5,6 +5,7 @@
     <string name="delete">Supprimer</string>
     <string name="replace">Remplacer</string>
     <string name="confirm">Confirmer</string>
+    <string name="modify">Modifier</string>
 
 
     <string name="account_item_info_subtitle">Vos identifiants et vos adresses</string>

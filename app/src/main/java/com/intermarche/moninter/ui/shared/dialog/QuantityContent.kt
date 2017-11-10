@@ -31,10 +31,10 @@ object QuantityContent {
         return (product.minQuantity..max step product.quantityInterval).mapIndexedTo(items) { i, quantity ->
             when (product.type) {
                 PVI ->
-                    Item(i + 1, QuantityFormatter.formatQuantity(locale, quantity,
-                                                                 product.quantityInterval,
-                                                                 product.measureUnitCalculated.ratio,
-                                                                 product.measureUnit))
+                    Item(i + 1, QuantityFormatter.format(locale, quantity,
+                                                         product.quantityInterval,
+                                                         product.measureUnitCalculated.ratio,
+                                                         product.measureUnit))
                 else ->
                     Item(i + 1, "$quantity")
             }

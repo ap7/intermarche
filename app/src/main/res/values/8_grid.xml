@@ -8,6 +8,7 @@
     <dimen name="value_32dp">32dp</dimen>
     <dimen name="value_40dp">40dp</dimen>
     <dimen name="value_48dp">48dp</dimen>
+    <dimen name="value_52dp">52dp</dimen>
     <dimen name="value_56dp">56dp</dimen>
     <dimen name="value_64dp">64dp</dimen>
     <dimen name="value_72dp">72dp</dimen>

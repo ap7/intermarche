@@ -83,8 +83,7 @@
             android:layout_marginTop="@dimen/form_field_vertical_margin"
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-            app:isRequired="true">
+            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
 
             <android.support.design.widget.TextInputEditText
                 style="@style/AppTheme.TextAppearance.EditText"

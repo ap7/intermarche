@@ -95,6 +95,7 @@ class NetworkAccountService(private val accountApi: AccountApi,
                         loyaltyCardNumber = loyaltyCardNumber,
                         loyaltyStoreId = loyaltyStoreId,
                         isCreatingLoyaltyCard = isCreatingLoyaltyCard,
+                        loyaltyCardStatus = loyaltyCardStatus,
                         optins = optins?.run {
                             listOf(OptinJson("email", email),
                                    OptinJson("mobile", sms),

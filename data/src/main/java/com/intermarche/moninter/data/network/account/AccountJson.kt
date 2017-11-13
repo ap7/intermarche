@@ -49,8 +49,7 @@ fun AccountJson.toAccount(genders: List<Gender>, countries: List<Country>): Acco
             Corporation(companyName = it.companyName, siren = it.siren) else null
     }
     val birthDate = birthDate
-    val fromStatusCode = AccountLoyaltyCardStatusEnum.fromStatusCode(loyaltyCardStatus)
-    val isLoyaltyPending = AccountLoyaltyCardStatusEnum.ON_GOING == fromStatusCode || AccountLoyaltyCardStatusEnum.ASKED == fromStatusCode
+    val isLoyaltyPending = loyaltyCardStatus in arrayOf(STATUS_CARD_ON_GOING, STATUS_CARD_ASKED)
 
     val address = if (address != null && postCode != null && city != null && countries.find { it.code == country } != null)
         Address(address, postCode, city, countries.find { it.code == country }!!, building, sublocality) else null
@@ -73,15 +72,8 @@ fun AccountJson.toAccount(genders: List<Gender>, countries: List<Country>): Acco
             loyaltyCard = if (loyaltyCardNumber == null) null else LoyaltyCard(cardNumber = loyaltyCardNumber, storeId = loyaltyStoreId!!))
 }
 
-enum class AccountLoyaltyCardStatusEnum(val statusCode: Int) {
-    NOT_ASKED(0),
-    ON_GOING(1),
-    OK(2),
-    ASKED(3),
-    FAILED(10);
+private const val STATUS_CARD_ON_GOING = 1
+private const val STATUS_CARD_OK = 2
+private const val STATUS_CARD_ASKED = 3
+private const val STATUS_CARD_FAILED = 10
 
-    companion object {
-        private val map = AccountLoyaltyCardStatusEnum.values().associateBy(AccountLoyaltyCardStatusEnum::statusCode)
-        fun fromStatusCode(statusCode: Int? = 0) = map[statusCode]
-    }
-}

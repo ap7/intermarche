@@ -28,6 +28,8 @@ class AccountInfoActivity : NavigableActivity(layout.account_info_activity, Type
                  AccountProfileActivity.PROFILE_REQUEST_CODE)
         }
         findViewById<View>(id.account_info_item_addresses).setOnClickListener { goTo(AccountAddressesActivity.createIntent(this)) }
+
+        findViewById<View>(id.account_info_item_credentials).setOnClickListener { goTo(AccountCredentialsActivity.createIntent(this)) }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

@@ -108,8 +108,7 @@
         android:layout_height="@dimen/value_72dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:background="?android:attr/selectableItemBackground"
-        android:visibility="gone">
+        android:background="?android:attr/selectableItemBackground">
 
         <ImageView
             android:id="@+id/account_info_item_credentials_icon"

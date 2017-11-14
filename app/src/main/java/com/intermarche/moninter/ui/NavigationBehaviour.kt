@@ -7,6 +7,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltySetupActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountAddressesActivity
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationActivity
+import com.intermarche.moninter.ui.account.management.AccountCredentialsActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.AccountProfileActivity
@@ -30,6 +31,7 @@ object NavigationBehaviour {
                     && source !is AccountInfoActivity
                     && source !is AccountAddressesActivity
                     && source !is AccountHelpActivity
+                    && source !is AccountCredentialsActivity
                     && source !is AccountAuthenticationActivity) source.goTo(AccountActivity.createIntent(source))
         }
     }

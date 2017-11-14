@@ -353,4 +353,20 @@
     <string name="account_help_call_back">Retour</string>
     <string name="account_help_call_phone_number">0810610630</string>
 
+    <string name="account_credentials_title">Changer mes identifiants</string>
+    <string name="account_credentials_modify_email">Modifier mon email</string>
+    <string name="account_credentials_modify_email_desc">Votre nouvel email ne sera pris en compte qu\'après vérification, à partir du lien envoyé sur la boîte email associée à votre adresse.</string>
+    <string name="account_credentials_send_link">Envoyer lien de vérification</string>
+    <string name="account_credentials_error_same_email">Email identique</string>
+    <string name="account_credentials_error_message">Une erreur est survenue</string>
+    <string name="account_credentials_error_retry">Réessayer</string>
+
+
+
+    <string name="account_credentials_success_title">Modification de votre email</string>
+    <string name="account_credentials_success_message_title">Les modifications effectuées ont bien été prises en compte pour tous les programmes et services d\'Intermarché.</string>
+    <string name="account_credentials_success_body"> Vous allez recevoir un email à l\'adresse %s, veuillez cliquer sur le lien contenu dans cet email pour finaliser la modification de votre email. \nCe lien n\'est valable que pour une durée de 7 jours. Passé ce délai, l'ancien email sera conservé.</string>
+    <string name="account_credentials_success_footer">Vous pouvez à tout moment vous reconnecter avec votre précédent email en cas de non réception de cet email.</string>
+    <string name="account_credentials_success_submit">Continuer</string>
+
 </resources>

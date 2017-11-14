@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Typeface
 import android.net.ConnectivityManager
 import android.support.design.widget.Snackbar
 import android.support.v4.app.Fragment
@@ -90,15 +89,26 @@ fun Context.convertPixelToDp(px: Int): Int {
 val Activity.rootView
     get() = findViewById<View>(android.R.id.content) as View
 
-fun Activity.displaySnackbar(messageResId: Int, actionResId: Int, duration: Int, action: (Snackbar) -> Unit): Snackbar {
-    return Snackbar.make(rootView, getString(messageResId).withFont(this, FontProvider.FontType.OPENSANS), duration).apply {
-        setAction(actionResId) { action(this) }
-        setActionTextColor(getColorCompat(R.color.white))
-    }.apply { show() }
+fun Activity.displaySnackbar(messageResId: Int,
+                             actionResId: Int,
+                             duration: Int = Snackbar.LENGTH_LONG,
+                             snackbarType: SnackbarType = SnackbarType.NORMAL,
+                             action: (Snackbar) -> Unit): Snackbar {
+    return Snackbar.make(rootView, getString(messageResId)
+            .withFont(this, FontProvider.FontType.OPENSANS), duration)
+            .apply {
+                setAction(actionResId) { action(this) }
+                setActionTextColor(getColorCompat(snackbarType.actionColorResId))
+            }.apply { show() }
 }
 
 fun Activity.displaySnackbar(messageResId: Int, duration: Int): Snackbar {
     return Snackbar.make(rootView, getString(messageResId).withFont(this, FontProvider.FontType.OPENSANS), duration).apply { show() }
+}
+
+enum class SnackbarType(val actionColorResId: Int) {
+    NORMAL(R.color.white),
+    ERROR(R.color.intermarche_red)
 }
 
 fun Context.toast(message: String, duration: Int = Toast.LENGTH_LONG) = Toast.makeText(this, message, duration).show()

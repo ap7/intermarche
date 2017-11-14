@@ -40,6 +40,13 @@
                   android:label="@string/account_help_title"
                   android:parentActivityName=".ui.account.management.AccountActivity"/>
 
+        <activity android:name=".ui.account.management.AccountCredentialsActivity"
+                  android:label="@string/account_credentials_title"
+                  android:parentActivityName=".ui.account.management.AccountInfoActivity"/>
+
+        <activity android:name=".ui.account.management.AccountCredentialsSuccessActivity"
+                  android:label="@string/account_credentials_success_title"/>
+
         <activity android:name=".ui.account.loyalty.LoyaltyActivity"
                   android:label="@string/loyalty_title"/>
 
@@ -95,7 +102,8 @@
                   android:launchMode="singleTop"
                   android:parentActivityName=".ui.account.signup.SignUpIdentityActivity"/>
 
-        <activity android:name=".ui.account.signup.SignUpSuccessActivity"/>
+        <activity android:name=".ui.account.signup.SignUpSuccessActivity"
+                  android:label="@string/signup_success_title"/>
 
         <activity android:name=".ui.favourite.FavouriteActivity"/>
 

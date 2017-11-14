@@ -10,7 +10,6 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.Field
 import com.intermarche.moninter.ui.FormTextInputLayout
@@ -23,6 +22,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.plusAssign
 import com.intermarche.moninter.utils.text
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
@@ -102,7 +102,6 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
                 .doOnSubscribe { signInNextButton.startAnimation() }
                 .doFinally { signInNextButton.revertAnimation() }
                 .subscribe({
-                               viewModel.publishSignInEvent()
                                setResult(RESULT_OK)
                                finish()
                            },

@@ -8,15 +8,18 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.fullName
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.plusAssign
+import com.intermarche.moninter.utils.safeSubscribe
+import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 class AccountActivity : NavigableActivity(R.layout.account_activity, 4, true) {
@@ -32,6 +35,8 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, 4, true) {
 
     private val nameView by bindView<TextView>(R.id.account_user_name)
     private val profileView by bindView<View>(R.id.account_item_info)
+
+    private val disposable = CompositeDisposable()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,21 +60,26 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, 4, true) {
 
     private fun showLogoutDialog() {
         alertDialog = showAlertDialog {
-            setTitle(string.account_signout_title)
-            setMessage(string.account_signout_msg)
-            setPositiveButton(string.confirm) { dialog, _ ->
-                viewModel.signOut()
-                goTo(createIntent(this@AccountActivity))
-                finish()
-                dialog.dismiss()
+            setTitle(R.string.account_signout_title)
+            setMessage(R.string.account_signout_msg)
+            setCancelable(false)
+            setPositiveButton(R.string.confirm) { dialog, _ ->
+                disposable += viewModel.signOut()
+                        .observeOn(ItmSchedulers.mainThread())
+                        .safeSubscribe {
+                            goTo(createIntent(this@AccountActivity))
+                            dialog.dismiss()
+                            finish()
+                        }
             }
-            setNegativeButton(string.cancel) { dialog, _ -> dialog.dismiss() }
+            setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
         }
     }
 
     override fun onPause() {
-        super.onPause()
         alertDialog?.dismiss()
+        disposable.clear()
+        super.onPause()
     }
 
 }

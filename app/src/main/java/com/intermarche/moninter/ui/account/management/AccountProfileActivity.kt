@@ -7,10 +7,8 @@ import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.widget.ArrayAdapter
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.Field.FirstNameField
 import com.intermarche.moninter.ui.Field.LastNameField
 import com.intermarche.moninter.ui.FormTextInputLayout
@@ -29,6 +27,7 @@ import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.text
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import org.threeten.bp.LocalDate
 import timber.log.Timber
 import java.util.Locale
@@ -178,15 +177,14 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
                 .doFinally { submitButton.revertAnimation() }
                 .subscribe(
                         {
-                            //toast(getString(R.string.account_profile_update_success))
                             setResult(Activity.RESULT_OK, intent)
                             finish()
                         },
                         { t ->
                             Timber.e(t)
                             alertDialog = showAlertDialog {
-                                setTitle(string.account_profile_error_dialog_unkown_title)
-                                setMessage(string.account_profile_error_dialog_unkown_msg)
+                                setTitle(R.string.account_profile_error_dialog_unkown_title)
+                                setMessage(R.string.account_profile_error_dialog_unkown_msg)
                                 setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
                             }
                         }

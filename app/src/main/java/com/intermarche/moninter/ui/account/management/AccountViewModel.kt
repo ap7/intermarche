@@ -1,18 +1,15 @@
 package com.intermarche.moninter.ui.account.management
 
-import com.intermarche.moninter.core.UserSession
-import com.intermarche.moninter.domain.RxBus
-import com.intermarche.moninter.domain.SignOutEvent
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
+import io.reactivex.Completable
 
 class AccountViewModel(private val userSession: UserSession,
-                       private val userProfile: UserProfile,
-                       private val eventBus: RxBus) {
+                       private val userProfile: UserProfile) {
 
-    fun signOut() {
-        eventBus.publish(SignOutEvent())
-        userSession.signOut()
+        fun signOut(): Completable {
+        return userSession.signOut()
     }
 
     fun getAccount(): Account? {

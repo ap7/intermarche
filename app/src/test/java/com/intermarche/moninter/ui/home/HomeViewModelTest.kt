@@ -3,12 +3,11 @@ package com.intermarche.moninter.ui.home
 import com.google.gson.Gson
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.domain.PreferencesStorage
-import com.intermarche.moninter.domain.RxBus
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.observers.TestObserver
 import org.junit.Before
@@ -29,27 +28,27 @@ class HomeViewModelTest {
     private val locale = Locale.FRANCE
 
     private val product = Product(ean13 = "3571492480009",
-                                                                          volume = 130,
-                                                                          brand = "labeyrie",
-                                                                          label = "Saumon fumé BIO",
-                                                                          conditioning = "La barquette de 4 tranches ",
-                                                                          priceOrigin = null,
-                                                                          price = 7.43,
-                                                                          minQuantity = 1,
-                                                                          maxQuantity = 99,
-                                                                          stock = 500,
-                                                                          quantityInterval = 1,
-                                                                          measureUnit = "g",
-                                                                          measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo",
-                                                                                                                        ratio = 1000,
-                                                                                                                        price = 57.15),
-                                                                          type = PU,
-                                                                          imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                                                                          stockFlag = false)
+                                  volume = 130,
+                                  brand = "labeyrie",
+                                  label = "Saumon fumé BIO",
+                                  conditioning = "La barquette de 4 tranches ",
+                                  priceOrigin = null,
+                                  price = 7.43,
+                                  minQuantity = 1,
+                                  maxQuantity = 99,
+                                  stock = 500,
+                                  quantityInterval = 1,
+                                  measureUnit = "g",
+                                  measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo",
+                                                                                ratio = 1000,
+                                                                                price = 57.15),
+                                  type = PU,
+                                  imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                                  stockFlag = false)
 
     @Before
     fun before() {
-        shoppingCart = MemoryShoppingCart(listOf(), RxBus())
+        shoppingCart = MemoryShoppingCart(listOf())
         userPreferences = IntermarcheLocalPreferences(sharedPreferencesStorage, Gson())
         viewModel = HomeViewModel(shoppingCart, locale, userPreferences)
     }

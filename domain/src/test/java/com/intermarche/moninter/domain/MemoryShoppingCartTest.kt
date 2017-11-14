@@ -57,7 +57,7 @@ class MemoryShoppingCartTest {
     @Before
     fun before() {
         eventBus = RxBus()
-        shoppingCart = MemoryShoppingCart(listOf(), eventBus)
+        shoppingCart = MemoryShoppingCart(listOf())
     }
 
     @Test

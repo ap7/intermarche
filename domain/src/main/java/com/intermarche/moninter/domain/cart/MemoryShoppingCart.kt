@@ -1,10 +1,7 @@
 package com.intermarche.moninter.domain.cart
 
-import com.intermarche.moninter.domain.RxBus
-import com.intermarche.moninter.domain.SignOutEvent
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCart.OnShoppingCartChangeListener
-import com.intermarche.moninter.domain.observe
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PPV
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
@@ -14,7 +11,7 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 
-class MemoryShoppingCart(items: Collection<Item>, eventBus: RxBus) : ShoppingCart {
+class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
 
     private val listeners = CopyOnWriteArrayList<OnShoppingCartChangeListener>()
 
@@ -22,9 +19,6 @@ class MemoryShoppingCart(items: Collection<Item>, eventBus: RxBus) : ShoppingCar
 
     init {
         setItems(items)
-        eventBus.observe<SignOutEvent>().subscribe {
-            clear(false)
-        }
     }
 
     override var totalPrice: Double = 0.0

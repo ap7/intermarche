@@ -1,29 +1,17 @@
 package com.intermarche.moninter.domain.cart
 
-import com.intermarche.moninter.domain.RxBus
-import com.intermarche.moninter.domain.SignInEvent
-import com.intermarche.moninter.domain.SignOutEvent
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCart.OnShoppingCartChangeListener
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SyncerEvent
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SyncerEvent.ShoppingCartEvent
 import com.intermarche.moninter.domain.product.Product
 
 class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
-                         private val syncer: ShoppingCartSyncer,
-                         eventBus: RxBus) : ShoppingCart by shoppingCart, OnShoppingCartChangeListener {
+                         private val syncer: ShoppingCartSyncer) : ShoppingCart by shoppingCart, OnShoppingCartChangeListener {
 
     init {
         shoppingCart.addListener(this)
-        syncer.observeSynchronizedItems().subscribe(this::setItems)
-
-        eventBus.observe().filter { it is SignInEvent || it is SignOutEvent }.subscribe {
-            when (it) {
-                is SignInEvent -> syncer.newEvent(SyncerEvent.TriggerSyncEvent(false))
-                is SignOutEvent -> syncer.newEvent(SyncerEvent.TriggerSyncEvent(true))
-            }
-        }
+        syncer.observeLastSynchronizedItems().subscribe(this::setItems)
     }
 
     override fun onProductAdded(product: Product) {

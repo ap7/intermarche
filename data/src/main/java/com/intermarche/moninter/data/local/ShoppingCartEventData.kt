@@ -26,6 +26,9 @@ abstract class ShoppingCartEventDao {
     @Delete
     abstract fun deleteEvents(events: List<ShoppingCartEventEntity>)
 
+    @Query("DELETE FROM shopping_cart_event")
+    abstract fun deleteEvents()
+
     @Insert
     abstract fun insertEvent(event: ShoppingCartEventEntity)
 

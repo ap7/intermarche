@@ -1,18 +1,11 @@
 package com.intermarche.moninter.ui.account.signin
 
-import com.intermarche.moninter.core.UserSession
-import com.intermarche.moninter.domain.RxBus
-import com.intermarche.moninter.domain.SignInEvent
+import com.intermarche.moninter.domain.UserSession
 import io.reactivex.Completable
 
-class SignInViewModel(private val userSession: UserSession,
-                      private val eventBus: RxBus) {
+class SignInViewModel(private val userSession: UserSession) {
 
     fun signIn(email: String, password: String): Completable {
         return userSession.signIn(email, password)
-    }
-
-    fun publishSignInEvent() {
-        eventBus.publish(SignInEvent())
     }
 }

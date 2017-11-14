@@ -16,6 +16,8 @@ interface OnlinePreferences {
     fun removeAccount()
     fun containsAccount(): Boolean
 
+    fun signOut()
+
     fun saveLoyaltyStore(store: Store)
     fun getLoyaltyStore(): Store?
     fun removeLoyaltyStore()

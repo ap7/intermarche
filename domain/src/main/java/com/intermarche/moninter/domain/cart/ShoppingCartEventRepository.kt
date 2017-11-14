@@ -11,6 +11,8 @@ interface ShoppingCartEventRepository {
 
     fun deleteEvents(events: Collection<Event>)
 
+    fun deleteEvents()
+
     data class Event(val productId: String,
                      val productPrivateData: String?,
                      val quantityDiff: Int,

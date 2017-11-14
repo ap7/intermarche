@@ -34,7 +34,7 @@ class ObservableShoppingCartTest {
 
     @Before
     fun before() {
-        shoppingCart = ObservableShoppingCart(MemoryShoppingCart(listOf(), RxBus()))
+        shoppingCart = ObservableShoppingCart(MemoryShoppingCart(listOf()))
     }
 
     @Test

@@ -345,4 +345,12 @@
     <string name="account_addresses_billing_address">Adresse de facturation</string>
     <string name="account_addresses_delivery_addresses">Adresses de livraison</string>
 
+    <string name="account_help_title">Aide et contact</string>
+    <string name="account_help_need_help">Besoin d\'aide ou de conseils ?</string>
+    <string name="account_help_contact_us">Écrivez-nous ou contactez-nous par téléphone (du lundi au samedi, de 8h à 21h).</string>
+    <string name="account_help_call">Appeler</string>
+    <string name="account_help_write">Écrire</string>
+    <string name="account_help_call_back">Retour</string>
+    <string name="account_help_call_phone_number">0810610630</string>
+
 </resources>

@@ -35,6 +35,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, 4, true) {
 
     private val nameView by bindView<TextView>(R.id.account_user_name)
     private val profileView by bindView<View>(R.id.account_item_info)
+    private val helpView by bindView<View>(R.id.account_item_help)
 
     private val disposable = CompositeDisposable()
 
@@ -44,6 +45,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, 4, true) {
 
         nameView.text = viewModel.getAccount()?.fullName
         profileView.setOnClickListener { goTo(AccountInfoActivity.createIntent(this)) }
+        helpView.setOnClickListener { goTo(AccountHelpActivity.createIntent(this)) }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

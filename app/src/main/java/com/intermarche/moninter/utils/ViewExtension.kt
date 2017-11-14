@@ -5,6 +5,7 @@ import android.animation.AnimatorListenerAdapter
 import android.content.Context
 import android.content.res.TypedArray
 import android.graphics.drawable.Drawable
+import android.support.constraint.Group
 import android.support.design.widget.TextInputLayout
 import android.text.Editable
 import android.view.LayoutInflater
@@ -128,6 +129,3 @@ enum class ImageOption(val action: (RequestBuilder<Drawable>, Context) -> Unit) 
 fun ImageView.cancelUrlLoading() {
     Glide.with(this).clear(this)
 }
-
-
-

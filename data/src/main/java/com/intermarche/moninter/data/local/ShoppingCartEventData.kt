@@ -40,6 +40,12 @@ abstract class ShoppingCartEventDao {
     }
 
     @Transaction
+    open fun deleteAllAndGet(): List<ShoppingCartEventEntity> {
+        deleteEvents()
+        return getEvents()
+    }
+
+    @Transaction
     open fun insertAndGet(event: ShoppingCartEventEntity): List<ShoppingCartEventEntity> {
         insertEvent(event)
         return getEvents()

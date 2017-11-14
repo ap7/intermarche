@@ -19,7 +19,6 @@ class MemoryShoppingCartTest {
     val expect = Expect.create()
 
     private lateinit var shoppingCart: ShoppingCart
-    private lateinit var eventBus: RxBus
     private val puProduct = Product(ean13 = "3571492480009",
                                     volume = 130,
                                     brand = "labeyrie",
@@ -56,7 +55,6 @@ class MemoryShoppingCartTest {
 
     @Before
     fun before() {
-        eventBus = RxBus()
         shoppingCart = MemoryShoppingCart(listOf())
     }
 
@@ -95,18 +93,6 @@ class MemoryShoppingCartTest {
                                                       product = puProduct,
                                                       price = 2 * puProduct.price,
                                                       units = 2))
-    }
-
-    @Test
-    fun should_clear_cart_when_signout_event_received() {
-        (1..3).forEach { shoppingCart.add(puProduct) }
-
-        eventBus.publish(SignOutEvent())
-
-        expect.that(shoppingCart).isEmpty()
-        expect.that(shoppingCart.totalPrice).isEqualTo(0.0)
-        expect.that(shoppingCart.countTotal).isEqualTo(0)
-
     }
 
     @Test

@@ -1,10 +1,6 @@
 apply plugin: 'java-library'
 apply plugin: 'kotlin'
 
-configurations {
-    testOutput.extendsFrom (testCompile)
-}
-
 dependencies {
     compile "com.jakewharton.threetenabp:threetenabp:$threetenabp_version"
     compile "com.jakewharton.timber:timber:$timber_version"
@@ -16,15 +12,3 @@ dependencies {
     testCompile "org.mockito:mockito-core:$mockito_version"
     testCompile "com.google.code.gson:gson:$gson_version"
 }
-
-task jarTest (type: Jar, dependsOn: testClasses) {
-    from sourceSets.test.output
-    classifier = 'test'
-}
-
-artifacts {
-    testOutput jarTest
-}
-
-sourceCompatibility = "1.7"
-targetCompatibility = "1.7"

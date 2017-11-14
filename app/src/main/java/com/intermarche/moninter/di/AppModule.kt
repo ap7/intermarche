@@ -30,7 +30,6 @@ import com.intermarche.moninter.data.network.product.ProductApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
-import com.intermarche.moninter.domain.RxBus
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
@@ -73,10 +72,6 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideLocale(): Locale = Locale.getDefault()
-
-    @Provides
-    @Singleton
-    fun provideEventBus(): RxBus = RxBus()
 
     @Provides
     fun provideFormCountries(context: Context): List<Country> {

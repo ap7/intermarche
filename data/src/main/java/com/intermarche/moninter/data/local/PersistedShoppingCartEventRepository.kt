@@ -9,11 +9,10 @@ import io.reactivex.subjects.PublishSubject
 
 class ReactivePersistedShoppingCartEventRepository(private val dao: ShoppingCartEventDao) : ShoppingCartEventRepository {
 
-
     private val eventsStream = PublishSubject.create<List<Event>>()
 
     override fun deleteEvents() {
-        dao.deleteEvents()
+        eventsStream.onNext(dao.deleteAllAndGet().map { it.toEvent() })
     }
 
     override fun deleteEvents(events: Collection<Event>) {

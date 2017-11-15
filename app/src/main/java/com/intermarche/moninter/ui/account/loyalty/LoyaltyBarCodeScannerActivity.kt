@@ -14,10 +14,10 @@ import android.view.SurfaceView
 import com.google.android.gms.vision.CameraSource
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.createAlertDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.plusAssign
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 

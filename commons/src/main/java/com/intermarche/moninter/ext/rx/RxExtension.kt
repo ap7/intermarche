@@ -1,4 +1,4 @@
-package com.intermarche.moninter.utils
+package com.intermarche.moninter.ext.rx
 
 import io.reactivex.Completable
 import io.reactivex.Observable

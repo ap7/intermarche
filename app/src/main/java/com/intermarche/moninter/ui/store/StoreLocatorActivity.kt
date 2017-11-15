@@ -40,6 +40,7 @@ import com.intermarche.moninter.data.network.store.NetworkStoreRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.createAlertDialog
 import com.intermarche.moninter.ui.store.SearchLayoutManager.OnQueryListener
@@ -54,7 +55,6 @@ import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.plusAssign
 import com.intermarche.moninter.utils.tint
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable

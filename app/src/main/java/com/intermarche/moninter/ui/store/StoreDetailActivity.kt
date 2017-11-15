@@ -11,15 +11,15 @@ import android.os.Bundle
 import android.support.v4.content.ContextCompat
 import android.support.v7.widget.Toolbar
 import android.widget.Toast
-import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
+import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.store.StoreDetailLayoutManager.OnCtaClickListener
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.plusAssign
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
 import java.util.Locale

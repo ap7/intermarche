@@ -13,6 +13,7 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.color
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
@@ -22,7 +23,6 @@ import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.plusAssign
 import com.intermarche.moninter.utils.tint
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject

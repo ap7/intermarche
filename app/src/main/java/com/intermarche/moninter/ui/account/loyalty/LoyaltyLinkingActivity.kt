@@ -14,6 +14,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.Field.FirstNameField
 import com.intermarche.moninter.ui.Field.LastNameField
 import com.intermarche.moninter.ui.Field.LoyaltyCardField
@@ -28,7 +29,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.plusAssign
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.toEpochMilli
 import io.reactivex.disposables.CompositeDisposable
@@ -81,8 +81,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                             {
                                 if (viewModel.isAccountMinimal()) {
                                     goTo(LoyaltyFormActivity.createIntent(this))
-                                }
-                                else {
+                                } else {
                                     goTo(LoyaltyTosActivity.createIntent(this))
                                 }
                             },

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.cart
 
+import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCart.OnShoppingCartChangeListener
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
@@ -7,10 +8,14 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SyncerEvent.Shopp
 import com.intermarche.moninter.domain.product.Product
 
 class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
+                         private val networkInfoStream: NetworkInfoStream,
                          private val syncer: ShoppingCartSyncer) : ShoppingCart by shoppingCart, OnShoppingCartChangeListener {
 
     init {
         shoppingCart.addListener(this)
+        networkInfoStream.observeNetworkInfo().filter { it.isConnected }.subscribe { networkInfo ->
+            //Trigger Sync
+        }
         syncer.observeLastSynchronizedItems().subscribe(this::setItems)
     }
 

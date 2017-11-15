@@ -2,10 +2,10 @@ package com.intermarche.moninter.ui.search
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
-import com.intermarche.moninter.data.network.NetworkInfo
-import com.intermarche.moninter.data.network.NetworkInfoService
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.product.ProductJson
+import com.intermarche.moninter.domain.NetworkInfo
+import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -23,6 +23,7 @@ import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
+import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import org.junit.Before
@@ -47,7 +48,7 @@ class SearchViewModelTest {
     @JvmField
     val mockitoRule = MockitoJUnit.rule()
 
-    @Mock lateinit var networkInfoService: NetworkInfoService
+    @Mock lateinit var networkInfoStream: NetworkInfoStream
     @Mock lateinit var productRepository: ProductRepository
     @Mock lateinit var prefsStorage: PreferencesStorage
 
@@ -80,7 +81,7 @@ class SearchViewModelTest {
 
         MockitoAnnotations.initMocks(SearchViewModelTest::class.java)
         shoppingCart = MemoryShoppingCart(listOf())
-        searchViewModel = SearchViewModel(networkInfoService,
+        searchViewModel = SearchViewModel(networkInfoStream,
                                           productRepository,
                                           shoppingCart,
                                           IntermarcheLocalPreferences(prefsStorage, Gson()),
@@ -282,14 +283,21 @@ class SearchViewModelTest {
     }
 
     @Test
-    fun should_emit_network_not_available_when_not_connected() {
-        testNetworkInfoService(false)
+    fun should_observe_network_even_when_stream_do_not_complete() {
+        given(networkInfoStream.observeNetworkInfo()).willReturn(
+                Observable.create<NetworkInfo> {
+                    it.onNext(NetworkInfo(false))
+                    it.onNext(NetworkInfo(true))
+                    //Do not complete on purpose
+                })
+
+        val testObserver = TestObserver<NetworkInfo>()
+        searchViewModel.observeNetworkInfo().subscribe(testObserver)
+
+        testObserver.assertValue { !it.isConnected }
+        testObserver.assertComplete()
     }
 
-    @Test
-    fun should_emit_network_available_when_connected() {
-        testNetworkInfoService(true)
-    }
 
     @Test
     fun should_emit_last_results_whenever_an_observer_subscribes() {
@@ -305,17 +313,6 @@ class SearchViewModelTest {
         observer.assertValueCount(1)
         observer.assertNotComplete()
     }
-
-    private fun testNetworkInfoService(isConnected: Boolean) {
-        given(networkInfoService.getNetworkInfo()).willReturn(NetworkInfo(isConnected))
-
-        val testObserver = TestObserver<NetworkInfo>()
-        searchViewModel.observeNetworkInfo().subscribe(testObserver)
-
-        testObserver.assertValue(NetworkInfo(isConnected))
-        testObserver.assertComplete()
-    }
-
 
     private fun mockedStore(id: String) = Store(id = id,
                                                 address = Address(address = null,

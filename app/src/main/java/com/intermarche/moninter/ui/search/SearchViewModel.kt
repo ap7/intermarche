@@ -7,8 +7,8 @@ import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.getQuantityLabel
-import com.intermarche.moninter.data.network.NetworkInfo
-import com.intermarche.moninter.data.network.NetworkInfoService
+import com.intermarche.moninter.domain.NetworkInfo
+import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.asObservable
@@ -29,7 +29,7 @@ import timber.log.Timber
 import java.text.DecimalFormatSymbols
 import java.util.Locale
 
-class SearchViewModel(private val networkInfoService: NetworkInfoService,
+class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       private val productRepository: ProductRepository,
                       private val shoppingCart: ShoppingCart,
                       private val localPreferences: LocalPreferences,
@@ -41,9 +41,7 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
     private val errorsRelay = PublishRelay.create<Throwable>()
     private val retryRelay = PublishRelay.create<Int>()
 
-    fun observeNetworkInfo(): Single<NetworkInfo> {
-        return Single.create<NetworkInfo> { emitter -> emitter.onSuccess(networkInfoService.getNetworkInfo()) }
-    }
+    fun observeNetworkInfo(): Single<NetworkInfo> = networkInfoStream.observeNetworkInfo().firstOrError()
 
     fun observeSearchResults(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<ProductCellLayout.Model>> {
         return Observables

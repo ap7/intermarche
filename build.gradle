@@ -30,6 +30,7 @@ ext.set("forceVersions", {
         force "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
         force "com.google.auto:auto-common:0.6"
         force "com.squareup:javapoet:1.8.0"
+        force "org.bouncycastle:bcprov-jdk15on:1.52" //Conflic with Robolectric
     }
 })
 
@@ -51,7 +52,7 @@ ext {
     play_services_version = "11.6.0"
     plexus_utils_version = "1.5.15"
     retrofit_version = "2.3.0"
-    robolectric_version = "3.4.2"
+    robolectric_version = "3.5.1"
     room_version = "1.0.0-beta2"
     rxandroid_version = "2.0.1"
     rxjava_version = "2.1.0"

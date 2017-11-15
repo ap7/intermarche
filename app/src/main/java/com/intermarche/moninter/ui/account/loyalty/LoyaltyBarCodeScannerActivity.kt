@@ -3,18 +3,19 @@ package com.intermarche.moninter.ui.account.loyalty
 import android.Manifest.permission
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
+import android.support.v7.app.AlertDialog
 import android.view.SurfaceHolder
 import android.view.SurfaceView
 import com.google.android.gms.vision.CameraSource
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.createAlertDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
@@ -90,17 +91,17 @@ class LoyaltyBarCodeScannerActivity : LoyaltyFlowActivity(R.layout.loyalty_assoc
     }
 
     private fun createRationaleDialog(): AlertDialog {
-        return AlertDialog.Builder(this)
-                .setMessage(R.string.loyalty_barcode_rationale_msg)
-                .setPositiveButton(android.R.string.ok) { _, _ ->
-                    ActivityCompat.requestPermissions(this, arrayOf(permission.CAMERA), CAMERA_PERMISSION_REQUEST_CODE)
-                }
-                .setNegativeButton(android.R.string.cancel) { dialog, _ ->
-                    dialog.dismiss()
-                    finish()
-                }
-                .setCancelable(false)
-                .create()
+        return createAlertDialog {
+            setMessage(R.string.loyalty_barcode_rationale_msg)
+            setPositiveButton(R.string.ok) { _, _ ->
+                ActivityCompat.requestPermissions(this@LoyaltyBarCodeScannerActivity, arrayOf(permission.CAMERA), CAMERA_PERMISSION_REQUEST_CODE)
+            }
+            setNegativeButton(R.string.cancel) { dialog, _ ->
+                dialog.dismiss()
+                finish()
+            }
+            setCancelable(false)
+        }
     }
 
     override fun onPause() {

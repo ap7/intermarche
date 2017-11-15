@@ -5,14 +5,14 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
-import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.FormTextInputLayout
-import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
 import com.intermarche.moninter.ui.account.signin.SignInViewModel
+import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
 import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -77,7 +77,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
                             showAlertDialog {
                                 setTitle(R.string.signin_email_error_dialog_bad_credentials_title)
                                 setMessage(R.string.signin_email_error_dialog_bad_credentials_msg)
-                                setPositiveButton(android.R.string.ok) { dialog, _ -> dialog.dismiss() }
+                                setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
                             }
                         }
                 )

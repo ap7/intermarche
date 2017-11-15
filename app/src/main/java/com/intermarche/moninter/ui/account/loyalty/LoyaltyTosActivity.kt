@@ -86,7 +86,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity) {
                                 alertDialog = showAlertDialog {
                                     setTitle(R.string.loyalty_form_error_dialog_unkown_title)
                                     setMessage(R.string.loyalty_form_error_dialog_unkown_msg)
-                                    setPositiveButton(android.R.string.ok) { dialog, _ -> dialog.dismiss() }
+                                    setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
                                 }
                             }
                     )

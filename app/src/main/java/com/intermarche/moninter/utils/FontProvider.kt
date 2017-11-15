@@ -11,19 +11,32 @@ object FontProvider {
         INTER, OPENSANS
     }
 
+    private var openSansNormal: Typeface? = null
+    private var openSansBold: Typeface? = null
+    private var interNormal: Typeface? = null
+    private var interBold: Typeface? = null
+
     fun getFont(context: Context, type: FontType, style: Int): Typeface? {
         return when (type) {
             OPENSANS -> when (style) {
-                Typeface.NORMAL -> Typeface.createFromAsset(context.assets, "fonts/open_sans/opensans_regular.ttf")
-                Typeface.BOLD -> Typeface.createFromAsset(context.assets, "fonts/open_sans/opensans_bold.ttf")
+                Typeface.NORMAL -> openSansNormal ?: Typeface.createFromAsset(context.assets, "fonts/open_sans/opensans_regular.ttf").also { openSansNormal = it }
+                Typeface.BOLD -> openSansBold ?: Typeface.createFromAsset(context.assets, "fonts/open_sans/opensans_bold.ttf").also { openSansBold = it }
                 else -> null
             }
             INTER -> when (style) {
-                Typeface.NORMAL -> Typeface.createFromAsset(context.assets, "fonts/intermarche/intermarche_regular.otf")
-                Typeface.BOLD -> Typeface.createFromAsset(context.assets, "fonts/intermarche/intermarche_bold.otf")
+                Typeface.NORMAL -> interNormal ?: Typeface.createFromAsset(context.assets, "fonts/intermarche/intermarche_regular.otf").also { interNormal = it }
+                Typeface.BOLD -> interBold ?: Typeface.createFromAsset(context.assets, "fonts/intermarche/intermarche_bold.otf").also { interBold = it }
                 else -> null
             }
         }
 
     }
+}
+
+fun String.withFont(context: Context, fontType: FontProvider.FontType): CharSequence {
+    return CustomTypefaceText(
+            CustomTypefaceSpan(
+                    FontProvider.getFont(context, fontType, Typeface.NORMAL)!!,
+                    FontProvider.getFont(context, fontType, Typeface.BOLD)!!),
+            this)
 }

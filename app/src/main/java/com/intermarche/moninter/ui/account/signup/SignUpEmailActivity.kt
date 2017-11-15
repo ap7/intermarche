@@ -154,7 +154,7 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
                                         alertDialog = showAlertDialog {
                                             setTitle(R.string.signup_email_error_dialog_unkown_title)
                                             t.message?.let { setMessage(it) }
-                                            setPositiveButton(android.R.string.ok) { dialog, _ -> dialog.dismiss() }
+                                            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
                                         }
                                     }
                                 }

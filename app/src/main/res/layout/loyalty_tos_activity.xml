@@ -37,14 +37,12 @@
 
             <com.intermarche.moninter.ui.widget.LoadingButton
                 android:id="@+id/loyalty_tos_accept_button"
-                style="@style/progressButtonStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginBottom="@dimen/form_horizontal_margin"
                 android:layout_marginTop="29dp"
                 android:text="@string/loyalty_tos_accept_button"
-                android:theme="@style/AppTheme.Button"
                 android:visibility="invisible"/>
 
         </LinearLayout>

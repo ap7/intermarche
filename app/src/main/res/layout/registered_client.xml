@@ -27,10 +27,8 @@
 
     <com.intermarche.moninter.ui.widget.LoadingButton
         android:id="@+id/login_button"
-        style="@style/progressButtonStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:text="@string/account_login_connect"
-        android:theme="@style/AppTheme.Button"/>
+        android:text="@string/account_login_connect"/>
 </LinearLayout>

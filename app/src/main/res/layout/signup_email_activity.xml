@@ -158,15 +158,13 @@
 
             <com.intermarche.moninter.ui.widget.LoadingButton
                 android:id="@+id/signup_email_next_button"
-                style="@style/progressButtonStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginEnd="@dimen/form_horizontal_margin"
                 android:layout_marginStart="@dimen/form_horizontal_margin"
                 android:layout_marginTop="74dp"
-                android:text="@string/signup_action_next"
-                android:theme="@style/AppTheme.Button"/>
+                android:text="@string/signup_action_next"/>
 
             <Button
                 android:id="@+id/signup_email_later_button"

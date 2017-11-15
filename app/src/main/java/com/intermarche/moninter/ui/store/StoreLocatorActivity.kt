@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.store
 
 import android.Manifest.permission
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager.PERMISSION_DENIED
 import android.content.pm.PackageManager.PERMISSION_GRANTED
@@ -14,6 +13,7 @@ import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat.requestPermissions
 import android.support.v4.app.ActivityCompat.shouldShowRequestPermissionRationale
 import android.support.v4.content.ContextCompat.checkSelfPermission
+import android.support.v7.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
 import android.view.MotionEvent
@@ -26,22 +26,23 @@ import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListe
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.places.Places
 import com.google.gson.Gson
-import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
-import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
-import com.intermarche.moninter.data.IntermarcheUserProfile
-import com.intermarche.moninter.domain.store.LatLon
-import com.intermarche.moninter.data.network.store.NetworkStoreRepository
-import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.HttpApiFactory
+import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.ServiceUnavailableException
+import com.intermarche.moninter.data.network.store.NetworkStoreRepository
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.createAlertDialog
 import com.intermarche.moninter.ui.store.SearchLayoutManager.OnQueryListener
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.store.StoreCellLayout.Model
@@ -357,15 +358,15 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     }
 
     private fun createRationaleDialog(): AlertDialog {
-        return AlertDialog.Builder(this)
-                .setMessage(R.string.store_locator_permission_rationale_msg)
-                .setPositiveButton(android.R.string.ok) { _, _ -> requestPermissions(this, arrayOf(permission.ACCESS_FINE_LOCATION), 1) }
-                .setNegativeButton(android.R.string.cancel) { dialog, _ ->
-                    dialog.dismiss()
-                    searchLayoutManager.requestFocus()
-                }
-                .setCancelable(false)
-                .create()
+        return createAlertDialog {
+            setMessage(R.string.store_locator_permission_rationale_msg)
+            setPositiveButton(R.string.ok) { _, _ -> requestPermissions(this@StoreLocatorActivity, arrayOf(permission.ACCESS_FINE_LOCATION), 1) }
+            setNegativeButton(R.string.cancel) { dialog, _ ->
+                dialog.dismiss()
+                searchLayoutManager.requestFocus()
+            }
+            setCancelable(false)
+        }
     }
 
     override fun onConnectionFailed(connectionResult: ConnectionResult) {

@@ -1,0 +1,345 @@
+<resources>
+    <!-- This file is intended to check fonts in debug mode -->
+
+    <string name="debug_dont_use">Cagnotte</string>
+    <!-- General -->
+    <string name="cancel">@string/debug_dont_use</string>
+    <string name="delete">@string/debug_dont_use</string>
+    <string name="replace">@string/debug_dont_use</string>
+    <string name="confirm">@string/debug_dont_use</string>
+    <string name="search">@string/debug_dont_use</string>
+    <string name="modify">@string/debug_dont_use</string>
+    <string name="ok">@string/debug_dont_use</string>
+
+
+    <string name="account_item_info_subtitle">@string/debug_dont_use</string>
+    <string name="account_item_info_title">@string/debug_dont_use</string>
+    <string name="account_item_help_subtitle">@string/debug_dont_use</string>
+    <string name="account_item_help_title">@string/debug_dont_use</string>
+    <string name="account_item_param_subtitle">@string/debug_dont_use</string>
+    <string name="account_item_param_title">@string/debug_dont_use</string>
+    <string name="account_item_orders_subtitle">@string/debug_dont_use</string>
+    <string name="account_item_orders_title">@string/debug_dont_use</string>
+    <string name="account_menu_general_sales_conditions">@string/debug_dont_use</string>
+    <string name="account_menu_terms_of_service">@string/debug_dont_use</string>
+    <string name="account_menu_legal_notice">@string/debug_dont_use</string>
+    <string name="account_menu_signout">@string/debug_dont_use</string>
+    <string name="account_signout_msg">@string/debug_dont_use</string>
+    <string name="account_signout_title">@string/debug_dont_use</string>
+    <string name="account_signout_warning_dialog_confirm">@string/debug_dont_use</string>
+    <string name="account_signout_warning_dialog_cancel">@string/debug_dont_use</string>
+
+    <string name="account_title">@string/debug_dont_use</string>
+    <string name="account_welcome_msg">@string/debug_dont_use</string>
+
+    <string name="associate_loyalty_card_title">@string/debug_dont_use</string>
+
+    <string name="favourite_title">@string/debug_dont_use</string>
+
+    <string name="home_action_search">@string/debug_dont_use</string>
+    <string name="home_change_store">@string/debug_dont_use</string>
+    <string name="home_pick_store">@string/debug_dont_use</string>
+    <string name="home_store_selected_not_found">@string/debug_dont_use</string>
+    <string name="loyalty_barcode_rationale_msg">@string/debug_dont_use</string>
+    <string name="loyalty_cta_create_card">@string/debug_dont_use</string>
+    <string name="loyalty_form_create_cta">@string/debug_dont_use</string>
+    <string name="loyalty_form_error_card_format">@string/debug_dont_use</string>
+    <string name="loyalty_form_link_cta">@string/debug_dont_use</string>
+    <string name="loyalty_form_error_dialog_unkown_msg">@string/debug_dont_use</string>
+    <string name="loyalty_form_error_dialog_unkown_title">@string/debug_dont_use</string>
+    <string name="loyalty_form_field_address">@string/debug_dont_use</string>
+    <string name="loyalty_form_field_birthdate">@string/debug_dont_use</string>
+    <string name="loyalty_form_field_building">@string/debug_dont_use</string>
+    <string name="loyalty_form_field_city">@string/debug_dont_use</string>
+    <string name="loyalty_form_field_country">@string/debug_dont_use</string>
+    <string name="loyalty_form_field_firstname">@string/debug_dont_use</string>
+    <string name="loyalty_form_field_gender">@string/debug_dont_use</string>
+    <string name="loyalty_form_field_lastname">@string/debug_dont_use</string>
+    <string name="loyalty_form_field_locality">@string/debug_dont_use</string>
+    <string name="loyalty_form_field_optin_email">@string/debug_dont_use</string>
+    <string name="loyalty_form_field_optin_sms">@string/debug_dont_use</string>
+    <string name="loyalty_form_field_phone">@string/debug_dont_use</string>
+    <string name="loyalty_form_field_postcode">@string/debug_dont_use</string>
+    <string name="loyalty_form_optin_body">@string/debug_dont_use</string>
+    <string name="loyalty_form_optin_email">@string/debug_dont_use</string>
+    <string name="loyalty_form_optin_mail">@string/debug_dont_use</string>
+    <string name="loyalty_form_optin_share_details">@string/debug_dont_use</string>
+    <string name="loyalty_form_optin_sms">@string/debug_dont_use</string>
+    <string name="loyalty_form_optin_spinner_hint">@string/debug_dont_use</string>
+    <string name="loyalty_form_optin_title">@string/debug_dont_use</string>
+    <string name="loyalty_form_prompt_email">@string/debug_dont_use</string>
+    <string name="loyalty_form_terms_of_service">@string/debug_dont_use</string>
+    <string name="loyalty_form_title">@string/debug_dont_use</string>
+    <string name="loyalty_linking_button">@string/debug_dont_use</string>
+    <string name="loyalty_linking_card_number">v</string>
+    <string name="loyalty_linking_content_msg">@string/debug_dont_use</string>
+    <string name="loyalty_linking_content_title">@string/debug_dont_use</string>
+    <string name="loyalty_linking_title">@string/debug_dont_use</string>
+    <string name="loyalty_no_card_question">@string/debug_dont_use</string>
+    <string name="loyalty_pending_msg">@string/debug_dont_use</string>
+    <string name="loyalty_pending_title">@string/debug_dont_use</string>
+    <string name="loyalty_setup_linking_cta">@string/debug_dont_use</string>
+    <string name="loyalty_setup_text">@string/debug_dont_use</string>
+    <string name="loyalty_setup_title">@string/debug_dont_use</string>
+    <string name="loyalty_signin_desc">@string/debug_dont_use</string>
+    <string name="loyalty_store_button">@string/debug_dont_use</string>
+    <string name="loyalty_store_selected_change">@string/debug_dont_use</string>
+    <string name="loyalty_store_selected_postcode_town">@string/debug_dont_use</string>
+    <string name="loyalty_store_selected_title">@string/debug_dont_use</string>
+    <string name="loyalty_store_text">@string/debug_dont_use</string>
+    <string name="loyalty_store_title">@string/debug_dont_use</string>
+    <string name="loyalty_success_button">@string/debug_dont_use</string>
+    <string name="loyalty_success_creation_msg">@string/debug_dont_use</string>
+    <string name="loyalty_success_creation_title">@string/debug_dont_use</string>
+    <string name="loyalty_success_linking_msg">@string/debug_dont_use</string>
+    <string name="loyalty_success_linking_title">@string/debug_dont_use</string>
+    <string name="loyalty_success_title">@string/debug_dont_use</string>
+    <string name="loyalty_title">@string/debug_dont_use</string>
+    <string name="loyalty_tos_accept_button">@string/debug_dont_use</string>
+    <string name="loyalty_tos_msg">@string/debug_dont_use</string>
+    <string name="loyalty_tos_title">@string/debug_dont_use</string>
+
+    <string name="menu_action_sopping_cart">@string/debug_dont_use</string>
+
+    <string name="nav_bar_account">@string/debug_dont_use</string>
+    <string name="nav_bar_loyalty">@string/debug_dont_use</string>
+    <string name="nav_bar_my_products">@string/debug_dont_use</string>
+    <string name="nav_bar_shelves">@string/debug_dont_use</string>
+    <string name="nav_bar_store">@string/debug_dont_use</string>
+
+    <plurals name="quantity_picker_insufficient_stock">
+        <item quantity="zero">@string/debug_dont_use</item>
+        <item quantity="one">Plus que %d disponible</item>
+        <item quantity="other">Plus que %d disponibles</item>
+    </plurals>
+    <string name="quantity_picker_title">@string/debug_dont_use</string>
+
+    <string name="scan_loyalty_card_title">@string/debug_dont_use</string>
+
+    <string name="search_error_business">@string/debug_dont_use</string>
+    <string name="search_error_service_unavailable">@string/debug_dont_use</string>
+    <string name="search_error_unexpected">@string/debug_dont_use</string>
+    <plurals name="search_header_results_nbr">
+        <item quantity="zero">%d résultat</item>
+        <item quantity="one">%d résultat</item>
+        <item quantity="other">%d résultats</item>
+    </plurals>
+    <string name="search_header_sort_order">@string/debug_dont_use</string>
+    <string name="search_product_see_details">@string/debug_dont_use</string>
+    <string name="search_product_unavailable">@string/debug_dont_use</string>
+    <string name="search_product_unavailable_flash">@string/debug_dont_use</string>
+    <string name="search_product_volume">@string/debug_dont_use</string>
+    <string name="search_query_hint">@string/debug_dont_use</string>
+    <string name="search_snackbar_cta_ok">@string/debug_dont_use</string>
+    <string name="search_snackbar_cta_retry">@string/debug_dont_use</string>
+    <string name="search_snackbar_no_network">@string/debug_dont_use</string>
+    <string name="search_sort_default">@string/debug_dont_use</string>
+    <string name="search_sort_price_asc">@string/debug_dont_use</string>
+    <string name="search_sort_price_cap_asc">@string/debug_dont_use</string>
+    <string name="search_sort_price_cap_desc">@string/debug_dont_use</string>
+    <string name="search_sort_price_desc">@string/debug_dont_use</string>
+    <string name="search_sort_title">@string/debug_dont_use</string>
+    <string name="search_zero_results">@string/debug_dont_use</string>
+
+    <string name="shopping_cart_price_format">@string/debug_dont_use</string>
+
+    <string name="signin_action_go_ime">@string/debug_dont_use</string>
+    <string name="signin_action_next">@string/debug_dont_use</string>
+    <string name="signin_action_next_ime">@string/debug_dont_use</string>
+    <string name="signin_cta_signup">@string/debug_dont_use</string>
+    <string name="signin_default_desc">@string/debug_dont_use</string>
+    <string name="signin_default_title">@string/debug_dont_use</string>
+    <string name="signin_desc_title">@string/debug_dont_use</string>
+    <string name="signin_email_error_dialog_bad_credentials_action">@string/debug_dont_use</string>
+    <string name="signin_email_error_dialog_bad_credentials_msg">@string/debug_dont_use</string>
+    <string name="signin_email_error_dialog_bad_credentials_title">@string/debug_dont_use</string>
+    <string name="signin_email_error_dialog_unknown_msg">@string/debug_dont_use</string>
+    <string name="signin_email_error_dialog_unknown_title">@string/debug_dont_use</string>
+    <string name="signin_new_client_question">@string/debug_dont_use</string>
+    <string name="signin_next_button">@string/debug_dont_use</string>
+    <string name="signin_prompt_email">@string/debug_dont_use</string>
+    <string name="signin_prompt_password">@string/debug_dont_use</string>
+    <string name="signup_account_creation_header">@string/debug_dont_use</string>
+    <string name="signup_action_later">@string/debug_dont_use</string>
+    <string name="signup_action_next">@string/debug_dont_use</string>
+    <string name="signup_action_next_ime">@string/debug_dont_use</string>
+    <string name="signup_email_error_dialog_already_exist_action">@string/debug_dont_use</string>
+    <string name="signup_email_error_dialog_already_exist_message">@string/debug_dont_use</string>
+    <string name="signup_email_error_dialog_already_exist_title">@string/debug_dont_use</string>
+    <string name="signup_email_error_dialog_inactive_account_action">@string/debug_dont_use</string>
+    <string name="signup_email_error_dialog_inactive_account_message">@string/debug_dont_use</string>
+    <string name="signup_email_error_dialog_inactive_account_title">@string/debug_dont_use</string>
+    <string name="signup_email_error_dialog_unkown_title">@string/debug_dont_use</string>
+    <string name="signup_email_title">@string/debug_dont_use</string>
+    <string name="signup_error_address">@string/debug_dont_use</string>
+    <string name="signup_error_building">@string/debug_dont_use</string>
+    <string name="signup_error_company_name">@string/debug_dont_use</string>
+    <string name="signup_error_email_too_long">@string/debug_dont_use</string>
+    <string name="signup_error_field_required">@string/debug_dont_use</string>
+    <string name="signup_error_firstname">@string/debug_dont_use</string>
+    <string name="signup_error_invalid_email">@string/debug_dont_use</string>
+    <string name="signup_error_invalid_password">@string/debug_dont_use</string>
+    <string name="signup_error_invalid_phone">@string/debug_dont_use</string>
+    <string name="signup_error_lastname">@string/debug_dont_use</string>
+    <string name="signup_error_locality">@string/debug_dont_use</string>
+    <string name="signup_error_optin_sms">@string/debug_dont_use</string>
+    <string name="signup_error_password_too_long">@string/debug_dont_use</string>
+    <string name="signup_error_password_too_short">@string/debug_dont_use</string>
+    <string name="signup_error_postcode_french">@string/debug_dont_use</string>
+    <string name="signup_error_postcode_international">@string/debug_dont_use</string>
+    <string name="signup_error_siren">@string/debug_dont_use</string>
+    <string name="signup_error_sublocality">@string/debug_dont_use</string>
+    <string name="signup_form_terms_of_service">@string/debug_dont_use</string>
+    <string name="signup_identity_form_part_title">@string/debug_dont_use</string>
+    <string name="signup_identity_form_pro_title">@string/debug_dont_use</string>
+    <string name="signup_identity_part_cta">@string/debug_dont_use</string>
+    <string name="signup_identity_part_field_firstname">@string/debug_dont_use</string>
+    <string name="signup_identity_part_field_gender">@string/debug_dont_use</string>
+    <string name="signup_identity_part_field_lastname">@string/debug_dont_use</string>
+    <string name="signup_identity_part_field_optin_email">@string/debug_dont_use</string>
+    <string name="signup_identity_part_field_optin_sms">@string/debug_dont_use</string>
+    <string name="signup_identity_part_field_phone">@string/debug_dont_use</string>
+    <string name="signup_identity_pro_field_company_name">@string/debug_dont_use</string>
+    <string name="signup_identity_pro_field_firstname">@string/debug_dont_use</string>
+    <string name="signup_identity_pro_field_gender">@string/debug_dont_use</string>
+    <string name="signup_identity_pro_field_lastname">@string/debug_dont_use</string>
+    <string name="signup_optin_spinner_hint">@string/debug_dont_use</string>
+    <string name="signup_part_pro_title">@string/debug_dont_use</string>
+    <string name="signup_form_alert_title">@string/debug_dont_use</string>
+    <string name="signup_form_alert_body">@string/debug_dont_use</string>
+    <string name="signup_pro_cta">@string/debug_dont_use</string>
+    <string name="signup_pro_field_address">@string/debug_dont_use</string>
+    <string name="signup_pro_field_building">@string/debug_dont_use</string>
+    <string name="signup_pro_field_company_name">@string/debug_dont_use</string>
+    <string name="signup_pro_field_country">@string/debug_dont_use</string>
+    <string name="signup_pro_field_email">@string/debug_dont_use</string>
+    <string name="signup_pro_field_firstname">@string/debug_dont_use</string>
+    <string name="signup_pro_field_gender">@string/debug_dont_use</string>
+    <string name="signup_pro_field_lastname">@string/debug_dont_use</string>
+    <string name="signup_pro_field_locality">@string/debug_dont_use</string>
+    <string name="signup_pro_field_phone">@string/debug_dont_use</string>
+    <string name="signup_pro_field_postcode">@string/debug_dont_use</string>
+    <string name="signup_pro_field_siren">@string/debug_dont_use</string>
+    <string name="signup_pro_field_sublocality">@string/debug_dont_use</string>
+    <string name="signup_pro_optin_body">@string/debug_dont_use</string>
+    <string name="signup_pro_optin_email">@string/debug_dont_use</string>
+    <string name="signup_pro_optin_mail">@string/debug_dont_use</string>
+    <string name="signup_pro_optin_share_details">@string/debug_dont_use</string>
+    <string name="signup_pro_optin_sms">@string/debug_dont_use</string>
+    <string name="signup_pro_optin_title">@string/debug_dont_use</string>
+    <string name="signup_pro_title">@string/debug_dont_use</string>
+    <string name="signup_prompt_email">@string/debug_dont_use</string>
+    <string name="signup_prompt_password">@string/debug_dont_use</string>
+    <string name="signup_selectedstore_change">@string/debug_dont_use</string>
+    <string name="signup_selectedstore_title">@string/debug_dont_use</string>
+    <string name="signup_success_body">@string/debug_dont_use</string>
+    <string name="signup_success_cta">@string/debug_dont_use</string>
+    <string name="signup_success_footer">@string/debug_dont_use</string>
+    <string name="signup_success_header">@string/debug_dont_use</string>
+    <string name="signup_success_title">@string/debug_dont_use</string>
+
+    <string name="store_detail_access_mode_title">@string/debug_dont_use</string>
+    <string name="store_detail_cta_call_label">@string/debug_dont_use</string>
+    <string name="store_detail_cta_choose_label">@string/debug_dont_use</string>
+    <string name="store_detail_cta_goto_label">@string/debug_dont_use</string>
+    <string name="store_detail_cta_goto_msg">@string/debug_dont_use</string>
+    <string name="store_detail_label">@string/debug_dont_use</string>
+    <string name="store_detail_opening_hours_title">@string/debug_dont_use</string>
+    <string name="store_detail_opening_hours_value">@string/debug_dont_use</string>
+    <string name="store_detail_services_title">@string/debug_dont_use</string>
+
+    <string name="store_locator_access_mode">@string/debug_dont_use</string>
+    <string name="store_locator_cell_choose_label">@string/debug_dont_use</string>
+    <string name="store_locator_cell_chosen_label">@string/debug_dont_use</string>
+    <string name="store_locator_cell_closed_msg">@string/debug_dont_use</string>
+    <string name="store_locator_cell_detail">@string/debug_dont_use</string>
+    <string name="store_locator_cell_open_till_msg">@string/debug_dont_use</string>
+    <string name="store_locator_delivery">@string/debug_dont_use</string>
+    <string name="store_locator_drive">@string/debug_dont_use</string>
+    <string name="store_locator_drive_24">@string/debug_dont_use</string>
+    <string name="store_locator_drive_pedestrian">@string/debug_dont_use</string>
+    <string name="store_locator_filter_label">@string/debug_dont_use</string>
+    <string name="store_locator_filters_header_reset">@string/debug_dont_use</string>
+    <string name="store_locator_filters_header_title">@string/debug_dont_use</string>
+    <plurals name="store_locator_filters_nb">
+        <item quantity="one">@string/debug_dont_use</item>
+        <item quantity="other">Filtrer(%d)</item>
+    </plurals>
+    <string name="store_locator_fuel">@string/debug_dont_use</string>
+    <plurals name="store_locator_list_header_nb_results">
+        <item quantity="zero">@string/debug_dont_use</item>
+        <item quantity="one">%d Magasin</item>
+        <item quantity="other">%d Magasins</item>
+    </plurals>
+    <string name="store_locator_menu_my_location">@string/debug_dont_use</string>
+    <string name="store_locator_permission_rationale_msg">@string/debug_dont_use</string>
+    <string name="store_locator_search_hint">@string/debug_dont_use</string>
+    <string name="store_locator_services">@string/debug_dont_use</string>
+    <string name="store_locator_store_update_toast">@string/debug_dont_use</string>
+
+    <string name="title_activity_signup">@string/debug_dont_use</string>
+
+    <string name="welcome_action_go_ime">@string/debug_dont_use</string>
+    <string name="welcome_signin_cta">@string/debug_dont_use</string>
+    <string name="welcome_signin_title">@string/debug_dont_use</string>
+    <string name="welcome_start_shopping_cta">@string/debug_dont_use</string>
+    <string name="welcome_start_shopping_description">@string/debug_dont_use</string>
+    <string name="welcome_start_shopping_title">@string/debug_dont_use</string>
+    <string name="welcome_title">@string/debug_dont_use</string>
+
+
+    <!-- Shopping Cart -->
+    <string name="shopping_cart_title">@string/debug_dont_use</string>
+    <string name="shopping_cart_menu_empty">@string/debug_dont_use</string>
+    <string name="shopping_cart_empty_title">@string/debug_dont_use</string>
+    <string name="shopping_cart_empty_message">@string/debug_dont_use</string>
+    <string name="shopping_cart_empty_action_label">@string/debug_dont_use</string>
+    <string name="shopping_cart_list_header_unavailable">@string/debug_dont_use</string>
+    <string name="shopping_cart_list_unavailable_message">@string/debug_dont_use</string>
+    <string name="shopping_cart_list_unavailable_delete">@string/delete</string>
+    <string name="shopping_cart_list_unavailable_replace">@string/replace</string>
+    <string name="shopping_cart_dialog_empty_title">@string/shopping_cart_menu_empty</string>
+    <string name="shopping_cart_dialog_empty_message">@string/debug_dont_use</string>
+    <string name="shopping_cart_dialog_empty_action_delete">@string/delete</string>
+    <string name="shopping_cart_dialog_empty_action_cancel">@string/cancel</string>
+    <string name="shopping_cart_cancel_deletion_message">@string/debug_dont_use</string>
+    <string name="shopping_cart_cancel_deletion_action">@string/cancel</string>
+
+
+    <!-- Account -->
+    <string name="account_login_title">@string/debug_dont_use</string>
+    <string name="account_login_description">@string/debug_dont_use</string>
+    <string name="account_login_connect">@string/debug_dont_use</string>
+
+    <string name="account_register_title">@string/debug_dont_use</string>
+    <string name="account_register_description">@string/debug_dont_use</string>
+    <string name="account_register_connect">@string/debug_dont_use</string>
+
+    <string name="account_profile_title">@string/debug_dont_use</string>
+    <string name="account_profile_lastname">@string/debug_dont_use</string>
+    <string name="account_profile_firstname">@string/debug_dont_use</string>
+    <string name="account_profile_gender">@string/debug_dont_use</string>
+    <string name="account_profile_birthdate">@string/debug_dont_use</string>
+    <string name="account_profile_cta">@string/debug_dont_use</string>
+    <string name="account_profile_loyalty_warning_dialog_title">@string/debug_dont_use</string>
+    <string name="account_profile_loyalty_warning_dialog_msg">@string/debug_dont_use</string>
+    <string name="account_profile_loyalty_warning_dialog_confirm">@string/confirm</string>
+    <string name="account_profile_loyalty_warning_dialog_cancel">@string/cancel</string>
+    <string name="account_profile_error_dialog_unkown_title">@string/debug_dont_use</string>
+    <string name="account_profile_error_dialog_unkown_msg">@string/debug_dont_use</string>
+    <string name="account_profile_update_success">@string/debug_dont_use</string>
+
+    <string name="account_info_title">@string/debug_dont_use</string>
+    <string name="account_info_description">@string/debug_dont_use</string>
+    <string name="account_info_item_profile">@string/debug_dont_use</string>
+    <string name="account_info_item_address">@string/debug_dont_use</string>
+    <string name="account_info_item_change_credentials">@string/debug_dont_use</string>
+
+    <string name="account_info_addresses_title">@string/debug_dont_use</string>
+    <string name="account_addresses_no_delivery_address_title">@string/debug_dont_use</string>
+    <string name="account_addresses_no_delivery_address_desc">@string/debug_dont_use</string>
+    <string name="account_addresses_no_delivery_add_address">@string/debug_dont_use</string>
+    <string name="account_addresses_billing_address">@string/debug_dont_use</string>
+    <string name="account_addresses_delivery_addresses">@string/debug_dont_use</string>
+
+</resources>

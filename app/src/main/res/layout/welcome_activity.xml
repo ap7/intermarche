@@ -80,7 +80,6 @@
                         android:layout_height="wrap_content"
                         android:hint="@string/signin_prompt_password"
                         android:imeActionLabel="@string/signin_action_next_ime"
-                        android:imeOptions="actionGo"
                         android:inputType="textPassword"/>
 
                 </com.intermarche.moninter.ui.FormTextInputLayout>
@@ -91,8 +90,6 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="@dimen/form_horizontal_margin"
-                    android:theme="@style/AppTheme.Button"
-                    style="@style/progressButtonStyle"
                     android:text="@string/welcome_signin_cta"
                     />
 
@@ -103,8 +100,7 @@
                           android:layout_marginTop="37dp"
                           android:background="@color/off_white"
                           android:orientation="vertical"
-                          android:padding="@dimen/form_horizontal_margin"
-                >
+                          android:padding="@dimen/form_horizontal_margin">
 
                 <TextView
                     android:layout_width="match_parent"
@@ -118,7 +114,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
                     android:text="@string/welcome_start_shopping_description"
-                    android:textAppearance="@style/AppTheme.TextAppearance"
                     />
 
                 <Button
@@ -127,7 +122,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="28dp"
                     android:text="@string/welcome_start_shopping_cta"
-                    android:theme="@style/AppTheme.Button"
                     />
 
             </LinearLayout>

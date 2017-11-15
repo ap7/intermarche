@@ -132,7 +132,6 @@
 
             <com.intermarche.moninter.ui.widget.LoadingButton
                 android:id="@+id/loyalty_associate_card_button"
-                style="@style/progressButtonStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="19dp"
@@ -140,7 +139,6 @@
                 android:layout_marginStart="@dimen/form_horizontal_margin"
                 android:layout_marginTop="47dp"
                 android:text="@string/loyalty_linking_button"
-                android:theme="@style/AppTheme.Button"
                 />
         </LinearLayout>
     </ScrollView>

@@ -38,7 +38,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:ellipsize="end"
-        android:fontFamily="sans-serif"
         android:paddingBottom="16dp"
         android:paddingTop="16dp"
         android:text="@string/store_detail_services_title"

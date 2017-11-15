@@ -118,7 +118,7 @@ class SearchViewModel(private val networkInfoService: NetworkInfoService,
     }
 
     fun observeShoppingCart(): Observable<Triple<String, Int, Collection<ShoppingCart.Item>>> {
-        return shoppingCart.asObservable().doOnNext { Timber.i("TOTOTOTOT New ShoppingCart 2") }.map { (price, count, items) -> Triple(PriceFormatter.format(locale, currency, price), count, items) }
+        return shoppingCart.asObservable().doOnNext { Timber.i("New ShoppingCart -> ${it.third}") }.map { (price, count, items) -> Triple(PriceFormatter.format(locale, currency, price), count, items) }
     }
 
     fun observeErrors(): Observable<Throwable> {

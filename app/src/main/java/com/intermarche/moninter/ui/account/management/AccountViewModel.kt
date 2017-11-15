@@ -1,18 +1,15 @@
 package com.intermarche.moninter.ui.account.management
 
-import com.intermarche.moninter.core.UserSession
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.cart.ShoppingCart
+import io.reactivex.Completable
 
 class AccountViewModel(private val userSession: UserSession,
-                       private val userProfile: UserProfile,
-                       private val shoppinCart: ShoppingCart) {
+                       private val userProfile: UserProfile) {
 
-
-    fun signOut() {
-        shoppinCart.clear()
-        userSession.signOut()
+    fun signOut(): Completable {
+        return userSession.signOut()
     }
 
     fun getAccount(): Account? {

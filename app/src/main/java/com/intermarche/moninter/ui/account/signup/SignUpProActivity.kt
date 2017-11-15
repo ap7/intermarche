@@ -7,7 +7,6 @@ import android.widget.ArrayAdapter
 import android.widget.ScrollView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.Field
 import com.intermarche.moninter.ui.Field.AddressField
 import com.intermarche.moninter.ui.Field.BuildingField
@@ -33,6 +32,7 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 
 class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {

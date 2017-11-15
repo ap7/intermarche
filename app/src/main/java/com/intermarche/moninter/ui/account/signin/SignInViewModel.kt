@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.account.signin
 
-import com.intermarche.moninter.core.UserSession
+import com.intermarche.moninter.domain.UserSession
 import io.reactivex.Completable
 
 class SignInViewModel(private val userSession: UserSession) {

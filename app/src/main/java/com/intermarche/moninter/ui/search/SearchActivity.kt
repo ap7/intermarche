@@ -17,7 +17,6 @@ import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.search.SearchAdapter.DiffUtilCallback
 import com.intermarche.moninter.ui.search.SearchAdapter.OnItemClickListener
@@ -33,8 +32,8 @@ import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import me.zhanghai.android.materialprogressbar.MaterialProgressBar
-import timber.log.Timber
 import javax.inject.Inject
 
 

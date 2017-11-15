@@ -1,9 +1,9 @@
 package com.intermarche.moninter.data.network
 
 import com.google.gson.Gson
-import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.Store
 
@@ -20,10 +20,10 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
     override fun getAuthProfile(): AuthProfile? {
         synchronized(this) {
             return try {
-                val storeJson = preferencesStorage.get(AUTH_PROFILE_KEY)
-                storeJson?.let { gson.fromJson(it, AuthProfile::class.java) }
+                val authProfile = preferencesStorage.get(AUTH_PROFILE_KEY)
+                authProfile?.let { gson.fromJson(it, AuthProfile::class.java) }
             } catch (e: Exception) {
-                removeLoyaltyStore()
+                signOut()
                 null
             }
         }
@@ -59,10 +59,16 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
                 val storeJson = preferencesStorage.get(USER_ACCOUNT_KEY)
                 storeJson?.let { gson.fromJson(it, Account::class.java) }
             } catch (e: Exception) {
-                removeLoyaltyStore()
+                signOut()
                 null
             }
         }
+    }
+
+    private fun signOut() {
+        removeAccount()
+        removeAuthProfile()
+        removeLoyaltyStore()
     }
 
     override fun removeAccount() {

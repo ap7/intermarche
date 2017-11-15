@@ -7,8 +7,8 @@ import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.gson.Gson
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.UserSession
 import com.intermarche.moninter.data.IntermarcheUserProfile
+import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.local.MonInterDatabase
@@ -31,12 +31,12 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.SyncedShoppingCart
 import com.intermarche.moninter.domain.product.ProductRepository
 import com.intermarche.moninter.ui.account.management.AccountViewModel
@@ -91,7 +91,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideShoppingCart(syncer: ShoppingCartSyncer): ShoppingCart {
+    fun provideShoppingCart(syncer: NetworkShoppingCartSyncer): ShoppingCart {
         return SyncedShoppingCart(MemoryShoppingCart(listOf()), syncer)
     }
 
@@ -115,7 +115,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideShoppingCartSyncer(shoppingCartApi: ShoppingCartApi, eventRepository: ShoppingCartEventRepository): ShoppingCartSyncer {
+    fun provideShoppingCartSyncer(shoppingCartApi: ShoppingCartApi, eventRepository: ShoppingCartEventRepository): NetworkShoppingCartSyncer {
         return NetworkShoppingCartSyncer(shoppingCartApi, eventRepository, Executors.newSingleThreadExecutor())
     }
 
@@ -192,13 +192,19 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideAccountViewModel(userSession: UserSession, userProfile: UserProfile, shoppingCart: ShoppingCart): AccountViewModel {
-        return AccountViewModel(userSession, userProfile, shoppingCart)
+    fun provideAccountViewModel(userSession: UserSession, userProfile: UserProfile): AccountViewModel {
+        return AccountViewModel(userSession, userProfile)
     }
 
     @Provides
-    fun provideUserSession(signInService: SignInService, onlinePreferences: OnlinePreferences): UserSession {
-        return UserSession(signInService, onlinePreferences)
+    fun provideUserSession(signInService: SignInService,
+                           onlinePreferences: OnlinePreferences,
+                           syncer: NetworkShoppingCartSyncer,
+                           shoppingCart: ShoppingCart): UserSession {
+        return ItmUserSession(signInService = signInService,
+                              onlinePreferences = onlinePreferences,
+                              syncer = syncer,
+                              shoppingCart = shoppingCart)
     }
 
     @Provides

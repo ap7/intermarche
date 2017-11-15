@@ -1,10 +1,10 @@
 apply plugin: 'java-library'
 apply plugin: 'kotlin'
 
-
 dependencies {
     compile "com.jakewharton.threetenabp:threetenabp:$threetenabp_version"
     compile "com.jakewharton.timber:timber:$timber_version"
+    compile "io.reactivex.rxjava2:rxjava:$rxjava_version"
     compile "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
 
     testCompile "com.google.truth:truth:$truth_version"

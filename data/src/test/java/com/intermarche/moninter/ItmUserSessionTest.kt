@@ -5,6 +5,8 @@ import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.network.account.SignInService
 import com.intermarche.moninter.data.network.cart.MemoryShoppingCartEventRepository
 import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
+import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer.SynchronizedItems
+import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponse
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponse.ShoppingCartJson
@@ -49,6 +51,7 @@ class ItmUserSessionTest {
     lateinit private var syncer: NetworkShoppingCartSyncer
     lateinit private var userSession: UserSession
     lateinit private var eventRepository: ShoppingCartEventRepository
+    lateinit private var synchronizedItems: SynchronizedItems
 
     @Rule
     @JvmField
@@ -107,24 +110,21 @@ class ItmUserSessionTest {
                                      onlinePreferences,
                                      syncer,
                                      shoppingCart)
+
+        synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        given(api.synchronize(any())).willAnswer {
+            Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> {
+                it.onSuccess(ShoppingCartJson((synchronizedItems as FilledSynchronizedItems).lastSynchronizedDateTime.toJson(), listOf()))
+            }
+        }
     }
 
-
     @Test
-    fun should_clear_events_and_local_data_when_sign_out() {
+    fun should_clear_shopping_cart_when_sign_out() {
         //given
         shoppingCart.add(puProduct)
         shoppingCart.add(pviProduct)
-        eventRepository.newEvent(event1)
-        eventRepository.newEvent(event2)
-        val synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
-        given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> {
-                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
-            }
-        }
 
-        onlinePreferences.isLoggedIn = true
         expect.that(shoppingCart).isNotEmpty()
 
         //when
@@ -135,24 +135,76 @@ class ItmUserSessionTest {
 
         //then
         expect.that(shoppingCart).isEmpty()
-        expect.that(userSession.isLoggedIn()).isFalse()
+    }
 
+    @Test
+    fun should_clear_account_when_sign_out() {
+        //given
+        onlinePreferences.hasAccount = true
+
+        //when
+        val observer = TestObserver<Unit>()
+        userSession.signOut().subscribe(observer)
+        observer.assertComplete()
+        observer.assertNoErrors()
+
+        //then
+        expect.that(onlinePreferences.containsAccount()).isFalse()
+        expect.that(userSession.isLoggedIn()).isFalse()
+    }
+
+    @Test
+    fun should_clear_auth_profile_when_sign_out() {
+        //given
+        onlinePreferences.hasAuthProfile = true
+
+        //when
+        val observer = TestObserver<Unit>()
+        userSession.signOut().subscribe(observer)
+        observer.assertComplete()
+        observer.assertNoErrors()
+
+        //then
+        expect.that(onlinePreferences.containsAuthProfile()).isFalse()
+    }
+
+    @Test
+    fun should_clear_loyalty_store_when_sign_out() {
+        //given
+        onlinePreferences.hasLoyaltyStore = true
+
+        //when
+        val observer = TestObserver<Unit>()
+        userSession.signOut().subscribe(observer)
+        observer.assertComplete()
+        observer.assertNoErrors()
+
+        //then
+        expect.that(onlinePreferences.containsLoyaltyStore()).isFalse()
+    }
+
+    @Test
+    fun should_clear_events_when_sign_out() {
+        //given
+        eventRepository.newEvent(event1)
+        eventRepository.newEvent(event2)
+
+        //when
+        val observer = TestObserver<Unit>()
+        userSession.signOut().subscribe(observer)
+        observer.assertComplete()
+        observer.assertNoErrors()
+
+        //then
         val eventRepoObserver = TestObserver<List<Event>>()
         eventRepository.observePendingEvents().subscribe(eventRepoObserver)
         eventRepoObserver.assertValue { event -> event.isEmpty() }
-
     }
 
     @Test
     fun should_trigger_sync_event_on_sign_in() {
 
-        val synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
-        given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> {
-                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
-            }
-        }
-
+        //given
         val observer = TestObserver<Collection<Item>>()
         syncer.observeLastSynchronizedItems().subscribe(observer)
         given(signInService.signIn(any(), any())).willReturn(Completable.complete())
@@ -163,13 +215,16 @@ class ItmUserSessionTest {
         observerSignIn.assertComplete()
         observerSignIn.assertNoErrors()
 
+        //then
         observer.assertValueCount(2)
         observer.assertNotComplete()
         observer.assertNoErrors()
     }
 
     class MemoryOnlinePreferences : OnlinePreferences {
-        var isLoggedIn: Boolean = false
+        var hasAccount: Boolean = false
+        var hasAuthProfile: Boolean = false
+        var hasLoyaltyStore: Boolean = false
 
         override fun saveAuthProfile(authProfile: AuthProfile) {
             TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
@@ -180,11 +235,11 @@ class ItmUserSessionTest {
         }
 
         override fun removeAuthProfile() {
-            TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+            hasAuthProfile = false
         }
 
         override fun containsAuthProfile(): Boolean {
-            return isLoggedIn
+            return hasAuthProfile
         }
 
         override fun saveAccount(account: Account) {
@@ -196,11 +251,11 @@ class ItmUserSessionTest {
         }
 
         override fun removeAccount() {
-            TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+            hasAccount = false
         }
 
         override fun containsAccount(): Boolean {
-            return isLoggedIn
+            return hasAccount
         }
 
         override fun saveLoyaltyStore(store: Store) {
@@ -212,11 +267,11 @@ class ItmUserSessionTest {
         }
 
         override fun removeLoyaltyStore() {
-            TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+            hasLoyaltyStore = false
         }
 
         override fun containsLoyaltyStore(): Boolean {
-            TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+            return hasLoyaltyStore
         }
 
     }

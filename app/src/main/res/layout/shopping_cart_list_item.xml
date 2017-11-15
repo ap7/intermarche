@@ -159,7 +159,7 @@
     <Button
         android:id="@+id/cart_item_unavailable_delete"
         style="@style/AppTheme.Button.Secondary.Small"
-        android:layout_width="104dp"
+        android:minWidth="110dp"
         android:text="@string/shopping_cart_list_unavailable_delete"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toRightOf="@id/guideline_vertical_description_start"/>
@@ -167,7 +167,7 @@
     <Button
         android:id="@+id/cart_item_unavailable_replace"
         style="@style/AppTheme.Button.Primary.Small"
-        android:layout_width="104dp"
+        android:minWidth="110dp"
         android:layout_marginLeft="@dimen/value_16dp"
         android:text="@string/shopping_cart_list_unavailable_replace"
         app:layout_constraintBottom_toBottomOf="parent"

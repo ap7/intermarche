@@ -25,7 +25,11 @@ class ItmUserSession(private val signInService: SignInService,
     override fun signOut(): Completable {
         return syncer.observeSynchronizedItems().firstOrError()
                 .doFinally {
-                    onlinePreferences.signOut()
+                    onlinePreferences.apply {
+                        removeAccount()
+                        removeAuthProfile()
+                        removeLoyaltyStore()
+                    }
                     shoppingCart.setItems(listOf())
                     syncer.flush()
                 }.toCompletable()

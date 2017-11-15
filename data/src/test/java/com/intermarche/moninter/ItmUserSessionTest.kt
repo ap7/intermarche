@@ -43,7 +43,7 @@ import org.threeten.bp.LocalDateTime
 class ItmUserSessionTest {
 
     @Mock lateinit private var signInService: SignInService
-    lateinit private var onlinePreferences: OnlinePreferences
+    lateinit private var onlinePreferences: MemoryOnlinePreferences
     lateinit private var shoppingCart: ShoppingCart
     @Mock lateinit var api: ShoppingCartApi
     lateinit private var syncer: NetworkShoppingCartSyncer
@@ -111,8 +111,8 @@ class ItmUserSessionTest {
 
 
     @Test
-    fun should_clear_event_and_local_data_when_sign_out() {
-
+    fun should_clear_events_and_local_data_when_sign_out() {
+        //given
         shoppingCart.add(puProduct)
         shoppingCart.add(pviProduct)
         eventRepository.newEvent(event1)
@@ -124,14 +124,16 @@ class ItmUserSessionTest {
             }
         }
 
-        expect.that(userSession.isLoggedIn()).isTrue()
+        onlinePreferences.isLoggedIn = true
         expect.that(shoppingCart).isNotEmpty()
 
+        //when
         val observer = TestObserver<Unit>()
         userSession.signOut().subscribe(observer)
         observer.assertComplete()
         observer.assertNoErrors()
 
+        //then
         expect.that(shoppingCart).isEmpty()
         expect.that(userSession.isLoggedIn()).isFalse()
 
@@ -142,7 +144,7 @@ class ItmUserSessionTest {
     }
 
     @Test
-    fun should_emit_event_on_sign_in() {
+    fun should_trigger_sync_event_on_sign_in() {
 
         val synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
         given(api.synchronize(any())).willAnswer {
@@ -167,7 +169,7 @@ class ItmUserSessionTest {
     }
 
     class MemoryOnlinePreferences : OnlinePreferences {
-        var isLoggedIn: Boolean = true
+        var isLoggedIn: Boolean = false
 
         override fun saveAuthProfile(authProfile: AuthProfile) {
             TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
@@ -199,10 +201,6 @@ class ItmUserSessionTest {
 
         override fun containsAccount(): Boolean {
             return isLoggedIn
-        }
-
-        override fun signOut() {
-            isLoggedIn = false
         }
 
         override fun saveLoyaltyStore(store: Store) {

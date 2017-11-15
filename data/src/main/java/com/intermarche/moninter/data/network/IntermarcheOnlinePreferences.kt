@@ -20,10 +20,10 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
     override fun getAuthProfile(): AuthProfile? {
         synchronized(this) {
             return try {
-                val storeJson = preferencesStorage.get(AUTH_PROFILE_KEY)
-                storeJson?.let { gson.fromJson(it, AuthProfile::class.java) }
+                val authProfile = preferencesStorage.get(AUTH_PROFILE_KEY)
+                authProfile?.let { gson.fromJson(it, AuthProfile::class.java) }
             } catch (e: Exception) {
-                removeLoyaltyStore()
+                signOut()
                 null
             }
         }
@@ -65,7 +65,7 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         }
     }
 
-    override fun signOut() {
+    private fun signOut() {
         removeAccount()
         removeAuthProfile()
         removeLoyaltyStore()

@@ -5,7 +5,6 @@ import android.animation.AnimatorListenerAdapter
 import android.content.Context
 import android.content.res.TypedArray
 import android.graphics.drawable.Drawable
-import android.support.constraint.Group
 import android.support.design.widget.TextInputLayout
 import android.text.Editable
 import android.view.LayoutInflater

@@ -31,7 +31,6 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
 
     @Inject lateinit var viewModel: AccountCredentialsViewModel
 
-    private val emailForm by bindView<ViewGroup>(R.id.account_credentials_email_form)
     private val changeEmailButton by bindView<LoadingButton>(R.id.account_credentials_email_submit)
     private val emailLayout by bindView<FormTextInputLayout>(R.id.account_credentials_email_input_layout)
     private val emailFormValidator = FormValidator()
@@ -45,7 +44,6 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
         super.onCreate(savedInstanceState)
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        initValidator()
         initViews()
     }
 
@@ -59,10 +57,6 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
         super.onStop()
     }
 
-    private fun initValidator() {
-        emailFormValidator.setFormRootView(emailForm)
-    }
-
     private fun initViews() {
         changeEmailButton.setOnClickListener { submitEmailChange() }
 
@@ -74,7 +68,7 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
     }
 
     private fun submitEmailChange() {
-        if (emailFormValidator.validateForm()) {
+        if (emailLayout.validate()) {
             if (emailLayout.text == viewModel.email) {
                 emailLayout.isErrorEnabled = true
                 emailLayout.error = getString(R.string.account_credentials_error_same_email)
@@ -92,6 +86,7 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
                                 {
                                     displaySnackbar(messageResId = R.string.account_credentials_error_message,
                                                     actionResId = R.string.account_credentials_error_retry,
+                                                    duration = Snackbar.LENGTH_LONG,
                                                     snackbarType = SnackbarType.ERROR,
                                                     action = { submitEmailChange() }
                                     )

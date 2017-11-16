@@ -91,15 +91,15 @@ val Activity.rootView
 
 fun Activity.displaySnackbar(messageResId: Int,
                              actionResId: Int,
-                             duration: Int = Snackbar.LENGTH_LONG,
+                             duration: Int,
                              snackbarType: SnackbarType = SnackbarType.NORMAL,
                              action: (Snackbar) -> Unit): Snackbar {
-    return Snackbar.make(rootView, getString(messageResId)
-            .withFont(this, FontProvider.FontType.OPENSANS), duration)
-            .apply {
-                setAction(actionResId) { action(this) }
-                setActionTextColor(getColorCompat(snackbarType.actionColorResId))
-            }.apply { show() }
+    return Snackbar.make(rootView, getString(messageResId).withFont(this, FontProvider.FontType.OPENSANS), duration)
+                   .apply {
+                       setAction(actionResId) { action(this) }
+                       setActionTextColor(getColorCompat(snackbarType.actionColorResId))
+                       show()
+                   }
 }
 
 fun Activity.displaySnackbar(messageResId: Int, duration: Int): Snackbar {

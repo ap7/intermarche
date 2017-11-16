@@ -3,7 +3,7 @@ package com.intermarche.moninter.di
 import android.app.Application
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.data.network.AuthorizationInterceptor
+import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.SignInApi
@@ -40,20 +40,20 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideAuthorizationInterceptor(onlinePreferences: OnlinePreferences): AuthorizationInterceptor {
-        return AuthorizationInterceptor(onlinePreferences, BuildConfig.VERSION_NAME)
+    fun provideItmInterceptor(onlinePreferences: OnlinePreferences): ItmInterceptor {
+        return ItmInterceptor(onlinePreferences, ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.VERSION_NAME))
     }
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(cache: Cache, authorizationInterceptor: AuthorizationInterceptor): OkHttpClient {
+    fun provideOkHttpClient(cache: Cache, itmInterceptor: ItmInterceptor): OkHttpClient {
         return Builder()
                 .connectTimeout(CONNECTION_TIMEOUT, SECONDS)
                 .readTimeout(READ_TIMEOUT, SECONDS)
                 .addInterceptor(HttpLoggingInterceptor().apply {
                     level = if (BuildConfig.DEBUG) BODY else NONE
                 })
-                .addInterceptor(authorizationInterceptor)
+                .addInterceptor(itmInterceptor)
                 .cache(cache)
                 .build()
     }

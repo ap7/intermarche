@@ -35,6 +35,7 @@ android {
         buildConfigField "String", "SIGNIN_API_BASE_URL", base_url
         buildConfigField "String", "TOS_BASE_URL", "\"http://www.coolhunting.com/tech/leblox-3d-app/\""
         buildConfigField "String", "SHOPPING_CART_API_BASE_URL", base_url
+        buildConfigField "String", "PLATFORM_ID", "\"red_app_android\""
 
         ext.betaDistributionGroupAliases = "RED"
 

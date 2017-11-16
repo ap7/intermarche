@@ -24,24 +24,10 @@ data class Product @ParcelConstructor constructor(
         val type: ProductType,
         val measureUnit: String?,
         val measureUnitCalculated: MeasureUnitCalculated,
-        val labels: List<Label>? = null,
-        val infos: List<Info>? = null,
         val countdownDiscount: Long? = null,
         val imageUrl: String?,
         val privateData: String? = null,
         val stockFlag: Boolean) {
-
-    @Parcel(Parcel.Serialization.BEAN)
-    data class Label @ParcelConstructor constructor(val id: String,
-                                                    val label: String)
-
-    @Parcel(Parcel.Serialization.BEAN)
-    data class Info @ParcelConstructor constructor(val id: String,
-                                                   val picture: String)
-
-    @Parcel(Parcel.Serialization.BEAN)
-    data class CountdownDiscount @ParcelConstructor constructor(val countdown: Int,
-                                                                val type: String)
 
     fun computePrice(quantity: Int): Double {
         if (quantity == 0) return 0.0
@@ -81,8 +67,6 @@ data class Product @ParcelConstructor constructor(
     )
 
     @Parcel(Parcel.Serialization.BEAN)
-    data class MeasureUnit @ParcelConstructor constructor(
-            val code: String,
-            val label: String
-    )
+    data class CountdownDiscount @ParcelConstructor constructor(val countdown: Int,
+                                                                val type: String)
 }

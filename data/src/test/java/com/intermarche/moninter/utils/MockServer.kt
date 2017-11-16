@@ -27,6 +27,10 @@ class MockServer {
         })
     }
 
+    fun takeRequest(): RecordedRequest {
+        return server.takeRequest()
+    }
+
     class DefaultTestDispatcher : Dispatcher() {
         override fun dispatch(request: RecordedRequest?): MockResponse {
             return MockResponse().setResponseCode(200)

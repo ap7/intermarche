@@ -34,6 +34,7 @@ import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import io.reactivex.schedulers.Schedulers
 import org.junit.Before
+import org.junit.Ignore
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -128,10 +129,7 @@ class ItmUserSessionTest {
         expect.that(shoppingCart).isNotEmpty()
 
         //when
-        val observer = TestObserver<Unit>()
-        userSession.signOut().subscribe(observer)
-        observer.assertComplete()
-        observer.assertNoErrors()
+        userSession.signOut().blockingGet()
 
         //then
         expect.that(shoppingCart).isEmpty()
@@ -196,9 +194,8 @@ class ItmUserSessionTest {
         observer.assertNoErrors()
 
         //then
-        val eventRepoObserver = TestObserver<List<Event>>()
-        eventRepository.observePendingEvents().subscribe(eventRepoObserver)
-        eventRepoObserver.assertValue { event -> event.isEmpty() }
+        val events = eventRepository.observePendingEvents().blockingFirst()
+        expect.that(events).isEmpty()
     }
 
     @Test
@@ -206,7 +203,7 @@ class ItmUserSessionTest {
 
         //given
         val observer = TestObserver<Collection<Item>>()
-        syncer.observeLastSynchronizedItems().subscribe(observer)
+        syncer.observeSynchronizedItems().subscribe(observer)
         given(signInService.signIn(any(), any())).willReturn(Completable.complete())
 
         //when
@@ -227,11 +224,11 @@ class ItmUserSessionTest {
         var hasLoyaltyStore: Boolean = false
 
         override fun saveAuthProfile(authProfile: AuthProfile) {
-            TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+            TODO("not implemented saveAuthProfile") //To change body of created functions use File | Settings | File Templates.
         }
 
         override fun getAuthProfile(): AuthProfile? {
-            TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+            TODO("not implemented getAuthProfile") //To change body of created functions use File | Settings | File Templates.
         }
 
         override fun removeAuthProfile() {
@@ -243,11 +240,11 @@ class ItmUserSessionTest {
         }
 
         override fun saveAccount(account: Account) {
-            TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+            TODO("not implemented saveAccount") //To change body of created functions use File | Settings | File Templates.
         }
 
         override fun getAccount(): Account? {
-            TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+            TODO("not implemented getAccount") //To change body of created functions use File | Settings | File Templates.
         }
 
         override fun removeAccount() {
@@ -259,11 +256,11 @@ class ItmUserSessionTest {
         }
 
         override fun saveLoyaltyStore(store: Store) {
-            TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+            TODO("not implemented saveLoyaltyStore") //To change body of created functions use File | Settings | File Templates.
         }
 
         override fun getLoyaltyStore(): Store? {
-            TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+            TODO("not implemented getLoyaltyStore") //To change body of created functions use File | Settings | File Templates.
         }
 
         override fun removeLoyaltyStore() {

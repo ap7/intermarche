@@ -4,18 +4,16 @@ import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCart.OnShoppingCartChangeListener
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SyncerEvent.ShoppingCartEvent
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.ShoppingCartEvent
 import com.intermarche.moninter.domain.product.Product
 
 class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
-                         private val networkInfoStream: NetworkInfoStream,
+                         networkInfoStream: NetworkInfoStream,
                          private val syncer: ShoppingCartSyncer) : ShoppingCart by shoppingCart, OnShoppingCartChangeListener {
 
     init {
         shoppingCart.addListener(this)
-        networkInfoStream.observeNetworkInfo().filter { it.isConnected }.subscribe { networkInfo ->
-            //Trigger Sync
-        }
+        networkInfoStream.observeNetworkInfo().filter { it.isConnected }.subscribe { syncer.sync() }
         syncer.observeLastSynchronizedItems().subscribe(this::setItems)
     }
 
@@ -28,17 +26,15 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
     }
 
     override fun onClear(items: Collection<Item>) {
-        items.forEach { syncEvent(it, 0 - it.units) }
+        items.forEach { syncEvent(it.product, 0 - it.units) }
     }
 
     override fun onReset(items: Collection<Item>) {
         //Do nothing since this is called right after sync
     }
 
-    private fun syncEvent(item: Item, quantity: Int) = syncEvent(item.product, quantity)
-
     private fun syncEvent(product: Product, quantity: Int) {
-        syncer.newEvent(ShoppingCartEvent(Event(product.ean13, product.privateData, quantity)))
+        syncer.newShoppingCartEvent(ShoppingCartEvent(Event(product.ean13, product.privateData, quantity)))
     }
 }
 

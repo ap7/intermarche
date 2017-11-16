@@ -5,9 +5,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SyncerEvent
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SyncerEvent.ShoppingCartEvent
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SyncerEvent.TriggerSyncEvent
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.ShoppingCartEvent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables
@@ -43,15 +41,16 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
         eventRepository.deleteEvents()
     }
 
+    override fun sync() {
+        triggerSyncSubject.onNext(TriggerSyncEvent)
+    }
+
+    override fun newShoppingCartEvent(event: ShoppingCartEvent) {
+        executor.execute { eventRepository.newEvent(event.shoppingCartEvent) }
+    }
+
     override fun observeSynchronizedItems(): Observable<Collection<Item>> = synchronizedItems
     override fun observeLastSynchronizedItems(): Observable<Collection<Item>> = lastSynchronizedItems
-
-    override fun newEvent(event: SyncerEvent) {
-        when (event) {
-            is TriggerSyncEvent -> triggerSyncSubject.onNext(event)
-            is ShoppingCartEvent -> executor.execute { eventRepository.newEvent(event.shoppingCartEvent) }
-        }
-    }
 
     private fun synchronize(items: SynchronizedItems,
                             events: Collection<Event>,
@@ -87,6 +86,8 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
     }
 
     private object IdleEvent
+    private object TriggerSyncEvent
+
 }
 
 class MemoryShoppingCartEventRepository : ShoppingCartEventRepository {

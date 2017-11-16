@@ -98,8 +98,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideShoppingCart(syncer: NetworkShoppingCartSyncer): ShoppingCart {
-        return SyncedShoppingCart(MemoryShoppingCart(listOf()), syncer)
+    fun provideShoppingCart(syncer: NetworkShoppingCartSyncer, networkInfoStream: NetworkInfoStream): ShoppingCart {
+        return SyncedShoppingCart(MemoryShoppingCart(listOf()), networkInfoStream, syncer)
     }
 
     @Provides

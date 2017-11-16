@@ -128,6 +128,3 @@ enum class ImageOption(val action: (RequestBuilder<Drawable>, Context) -> Unit) 
 fun ImageView.cancelUrlLoading() {
     Glide.with(this).clear(this)
 }
-
-
-

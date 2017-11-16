@@ -15,6 +15,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.store.StoreDetailLayoutManager.OnCtaClickListener
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
@@ -81,8 +82,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         storeDetailLayoutManager.apply {
             onCtaClickListener = object : OnCtaClickListener {
                 override fun onCallClick(tel: String) {
-                    val intent = Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", tel, null))
-                    startActivity(intent)
+                    startActivity(createDialerIntent(tel))
                 }
 
                 override fun onStoreChosen(store: Store) {

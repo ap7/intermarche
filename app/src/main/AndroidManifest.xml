@@ -36,6 +36,10 @@
                   android:label="@string/account_info_addresses_title"
                   android:parentActivityName=".ui.account.management.AccountInfoActivity"/>
 
+        <activity android:name=".ui.account.management.AccountHelpActivity"
+                  android:label="@string/account_help_title"
+                  android:parentActivityName=".ui.account.management.AccountActivity"/>
+
         <activity android:name=".ui.account.loyalty.LoyaltyActivity"
                   android:label="@string/loyalty_title"/>
 

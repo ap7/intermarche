@@ -309,11 +309,11 @@
 
 
     <!-- Account -->
-    <string name="account_login_title">Déjà enregistré ?</string>
+    <string name="account_login_title">Déjà enregistré\u00a0?</string>
     <string name="account_login_description">Connectez-vous à votre compte pour accéder à l’ensemble des fonctionnalités de votre application.</string>
     <string name="account_login_connect">Je me connecte</string>
 
-    <string name="account_register_title">Nouveau client ?</string>
+    <string name="account_register_title">Nouveau client\u00a0?</string>
     <string name="account_register_description">Enregistrez-vous pour bénéficier de tous les avantages Intermarché. C\'est rapide et gratuit.</string>
     <string name="account_register_connect">Créer mon compte</string>
 
@@ -344,5 +344,13 @@
     <string name="account_addresses_no_delivery_add_address">Ajouter une adresse de livraison</string>
     <string name="account_addresses_billing_address">Adresse de facturation</string>
     <string name="account_addresses_delivery_addresses">Adresses de livraison</string>
+
+    <string name="account_help_title">Aide et contact</string>
+    <string name="account_help_need_help">Besoin d\'aide ou de conseils\u00a0?</string>
+    <string name="account_help_contact_us">Écrivez-nous ou contactez-nous par téléphone (du lundi au samedi, de 8h à 21h).</string>
+    <string name="account_help_call">Appeler</string>
+    <string name="account_help_write">Écrire</string>
+    <string name="account_help_call_back">Retour</string>
+    <string name="account_help_call_phone_number">0810610630</string>
 
 </resources>

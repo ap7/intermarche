@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SyncerEvent.TriggerSyncEvent
 import io.reactivex.Completable
+import io.reactivex.rxkotlin.toSingle
 
 class ItmUserSession(private val signInService: SignInService,
                      private val onlinePreferences: OnlinePreferences,
@@ -23,7 +24,8 @@ class ItmUserSession(private val signInService: SignInService,
     }
 
     override fun signOut(): Completable {
-        return syncer.observeSynchronizedItems().firstOrError()
+        return syncer.observeSynchronizedItems()
+                .toSingle()
                 .doFinally {
                     onlinePreferences.apply {
                         removeAccount()

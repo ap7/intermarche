@@ -11,7 +11,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class LoyaltyPendingActivity : NavigableActivity(R.layout.loyalty_pending_activity, 3) {
+class LoyaltyPendingActivity : NavigableActivity(R.layout.loyalty_pending_activity, Type.LOYALTY) {
 
     @Inject lateinit var userProfile: UserProfile
     private val msg by bindView<TextView>(R.id.loyalty_pending_msg)

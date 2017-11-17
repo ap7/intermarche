@@ -13,7 +13,7 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 
-class AccountInfoActivity : NavigableActivity(layout.account_info_activity, 4) {
+class AccountInfoActivity : NavigableActivity(layout.account_info_activity, Type.ACCOUNT) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<AccountInfoActivity>()

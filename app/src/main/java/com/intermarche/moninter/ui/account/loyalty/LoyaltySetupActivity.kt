@@ -9,7 +9,7 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 
-class LoyaltySetupActivity : NavigableActivity(R.layout.loyalty_setup_activity, 3) {
+class LoyaltySetupActivity : NavigableActivity(R.layout.loyalty_setup_activity, Type.LOYALTY) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<LoyaltySetupActivity>()

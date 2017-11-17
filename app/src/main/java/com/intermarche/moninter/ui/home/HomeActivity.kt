@@ -19,7 +19,7 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
-class HomeActivity : NavigableActivity(R.layout.home_activity, 0, true) {
+class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<HomeActivity>()

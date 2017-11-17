@@ -9,7 +9,7 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.utils.intentFor
 
 
-class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, 4) {
+class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Type.ACCOUNT) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<AccountHelpActivity>()

@@ -3,14 +3,16 @@ package com.intermarche.moninter.ui.account.management
 import android.app.Activity
 import android.os.Bundle
 import android.support.design.widget.Snackbar
-import android.view.ViewGroup
+import android.support.design.widget.TextInputEditText
+import android.view.inputmethod.EditorInfo
+import android.widget.TextView.OnEditorActionListener
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.Field
 import com.intermarche.moninter.ui.FormTextInputLayout
-import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.bindView
@@ -23,7 +25,8 @@ import com.intermarche.moninter.utils.text
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
-class AccountCredentialsActivity : NavigableActivity(R.layout.account_credentials_activity, 4, true) {
+
+class AccountCredentialsActivity : NavigableActivity(R.layout.account_credentials_activity, Type.ACCOUNT, true) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<AccountCredentialsActivity>()
@@ -31,9 +34,15 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
 
     @Inject lateinit var viewModel: AccountCredentialsViewModel
 
-    private val changeEmailButton by bindView<LoadingButton>(R.id.account_credentials_email_submit)
+    private val modifyEmailButton by bindView<LoadingButton>(R.id.account_credentials_email_submit)
     private val emailLayout by bindView<FormTextInputLayout>(R.id.account_credentials_email_input_layout)
-    private val emailFormValidator = FormValidator()
+    private val emailInput by bindView<TextInputEditText>(R.id.account_credentials_email_input)
+
+    private val modifyPasswordButton by bindView<LoadingButton>(R.id.account_credentials_password_submit)
+    private val currentPasswordLayout by bindView<FormTextInputLayout>(R.id.account_credentials_current_password_input_layout)
+    private val newPasswordLayout by bindView<FormTextInputLayout>(R.id.account_credentials_new_password_input_layout)
+    private val newPasswordInput by bindView<TextInputEditText>(R.id.account_credentials_new_password_input)
+
 
     private val compositeDisposable = CompositeDisposable()
 
@@ -58,13 +67,40 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
     }
 
     private fun initViews() {
-        changeEmailButton.setOnClickListener { submitEmailChange() }
-
+        modifyEmailButton.setOnClickListener { submitEmailChange() }
         emailLayout.apply {
             text = viewModel.email
             validator = Field.EmailField::validate
             textChangeListener = { viewModel.newEmail = it }
         }
+        emailInput.setOnEditorActionListener(
+                OnEditorActionListener { _, actionId, _ ->
+                    if (actionId == EditorInfo.IME_ACTION_SEND) {
+                        submitEmailChange()
+                        return@OnEditorActionListener true
+                    }
+                    false
+                }
+        )
+
+        currentPasswordLayout.apply {
+            validator = Field.PasswordField::validate
+            textChangeListener = { viewModel.currentPassword = it }
+        }
+
+        newPasswordLayout.apply {
+            validator = Field.PasswordField::validate
+            textChangeListener = { viewModel.newPassword = it }
+        }
+        newPasswordInput.setOnEditorActionListener(
+                OnEditorActionListener { _, actionId, _ ->
+                    if (actionId == EditorInfo.IME_ACTION_SEND) {
+                        submitPasswordChange()
+                        return@OnEditorActionListener true
+                    }
+                    false
+                }
+        )
     }
 
     private fun submitEmailChange() {
@@ -77,10 +113,10 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
                         .subscribeOn(ItmSchedulers.io())
                         .observeOn(ItmSchedulers.mainThread())
                         .doOnSubscribe {
-                            changeEmailButton.startAnimation()
+                            modifyEmailButton.startAnimation()
                             hideKeyboard(emailLayout)
                         }
-                        .doFinally { changeEmailButton.revertAnimation() }
+                        .doFinally { modifyEmailButton.revertAnimation() }
                         .subscribe(
                                 { goTo(AccountCredentialsSuccessActivity.createIntent(this, viewModel.newEmail!!)) },
                                 {
@@ -94,5 +130,37 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
                         )
             }
         }
+    }
+
+    private fun submitPasswordChange() {
+        hideKeyboard(newPasswordLayout)
+        if (newPasswordLayout.validate()) {
+            compositeDisposable += viewModel.updatePassword()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .doOnSubscribe {
+                        modifyPasswordButton.startAnimation()
+                    }
+                    .doFinally { modifyPasswordButton.revertAnimation() }
+                    .subscribe(
+                            {
+                                clearPasswordInputs()
+                                displaySnackbar(messageResId = R.string.account_credentials_password_success,
+                                                duration = Snackbar.LENGTH_LONG
+                                )
+                            },
+                            {
+                                showAlertDialog {
+                                    setMessage(getString(R.string.account_credentials_password_fail))
+                                    setPositiveButton(getString(R.string.ok), { dialog, _ -> dialog.dismiss() })
+                                }
+                            }
+                    )
+        }
+    }
+
+    private fun clearPasswordInputs() {
+        newPasswordLayout.text = ""
+        currentPasswordLayout.text = ""
     }
 }

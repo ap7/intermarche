@@ -12,9 +12,16 @@ class AccountCredentialsViewModel(private val accountService: AccountService,
 
     var email = userProfile.getAccount()!!.email!!
     var newEmail: String? = null
+    var currentPassword: String? = null
+    var newPassword: String? = null
 
     fun updateEmail(): Completable {
         val account = AccountRequestBuilder.createAccount { email = newEmail }
+        return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, account)
+    }
+
+    fun updatePassword(): Completable {
+        val account = AccountRequestBuilder.createAccount { password = this@AccountCredentialsViewModel.newPassword }
         return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, account)
     }
 }

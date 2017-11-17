@@ -15,7 +15,7 @@ import com.intermarche.moninter.utils.tint
 
 
 abstract class NavigableActivity(private val layoutId: Int,
-                                 protected var navItemPosition: Int,
+                                 private var type: Type,
                                  private val isRootActivity: Boolean = false) : BaseActivity(R.layout.navigable_activity), OnTabSelectedListener {
 
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
@@ -59,14 +59,14 @@ abstract class NavigableActivity(private val layoutId: Int,
             addOnTabSelectedListener(this@NavigableActivity)
             removeAllTabs()
             rotationX = 180f
-            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_store, R.string.nav_bar_store, R.drawable.ic_store)), navItemPosition == 0)
-            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_shelves, R.string.nav_bar_shelves, R.drawable.ic_shelves)), navItemPosition == 1)
-            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_favourites, R.string.nav_bar_my_products, R.drawable.ic_my_products)), navItemPosition == 2)
-            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_loyalty, R.string.nav_bar_loyalty, R.drawable.ic_loyalty)), navItemPosition == 3)
-            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_account, R.string.nav_bar_account, R.drawable.ic_account)), navItemPosition == 4)
+            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_store, R.string.nav_bar_store, R.drawable.ic_store)), type == Type.STORE)
+            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_shelves, R.string.nav_bar_shelves, R.drawable.ic_shelves)), type == Type.SHELVES)
+            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_favourites, R.string.nav_bar_my_products, R.drawable.ic_my_products)), type == Type.FAVOURITES)
+            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_loyalty, R.string.nav_bar_loyalty, R.drawable.ic_loyalty)), type == Type.LOYALTY)
+            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_account, R.string.nav_bar_account, R.drawable.ic_account)), type == Type.ACCOUNT)
         }
 
-        (bottomNavigationTab.getTabAt(navItemPosition)?.customView as TextView).apply {
+        (bottomNavigationTab.getTabAt(type.index)?.customView as TextView).apply {
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
             setTextColor(getColorCompat(R.color.accent))
         }
@@ -91,5 +91,9 @@ abstract class NavigableActivity(private val layoutId: Int,
     override fun onPause() {
         super.onPause()
         bottomNavigationTab.clearOnTabSelectedListeners()
+    }
+
+    enum class Type(val index: Int) {
+        STORE(0), SHELVES(1), FAVOURITES(2), LOYALTY(3), ACCOUNT(4)
     }
 }

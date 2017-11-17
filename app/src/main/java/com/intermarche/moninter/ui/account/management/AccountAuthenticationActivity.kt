@@ -14,7 +14,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 
 
-class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authentication, 4) {
+class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authentication, Type.ACCOUNT) {
 
     companion object {
         fun start(source: Activity, titleId: Int, requestCode: Int) {

@@ -34,7 +34,7 @@ import java.util.Locale
 import javax.inject.Inject
 
 
-class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activity, 4) {
+class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activity, Type.ACCOUNT) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<AccountProfileActivity>()

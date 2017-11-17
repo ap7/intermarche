@@ -22,7 +22,7 @@ import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
-class AccountActivity : NavigableActivity(R.layout.account_activity, 4, true) {
+class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUNT, true) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<AccountActivity>()

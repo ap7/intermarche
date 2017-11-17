@@ -9,7 +9,7 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
 import javax.inject.Inject
 
-class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_activity, 4) {
+class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_activity, Type.ACCOUNT) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<AccountAddressesActivity>()

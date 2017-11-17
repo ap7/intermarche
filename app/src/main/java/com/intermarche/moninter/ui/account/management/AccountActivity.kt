@@ -67,6 +67,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
             setCancelable(false)
             setPositiveButton(R.string.confirm) { dialog, _ ->
                 disposable += viewModel.signOut()
+                        .subscribeOn(ItmSchedulers.io())
                         .observeOn(ItmSchedulers.mainThread())
                         .safeSubscribe {
                             goTo(createIntent(this@AccountActivity))

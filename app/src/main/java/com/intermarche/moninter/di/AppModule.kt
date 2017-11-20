@@ -7,6 +7,7 @@ import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.gson.Gson
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.AndroidNetworkInfoSource
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
@@ -14,9 +15,7 @@ import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.MonInterSQliteOpenHelper
 import com.intermarche.moninter.data.local.ReactivePersistedShoppingCartEventRepository
-import com.intermarche.moninter.data.network.AndroidNetworkInfoService
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
-import com.intermarche.moninter.data.network.NetworkInfoService
 import com.intermarche.moninter.data.network.NetworkProductRepository
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.AccountService
@@ -28,6 +27,8 @@ import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.product.ProductApi
 import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.NetworkInfoStream
+import com.intermarche.moninter.domain.NetworkInfoSource
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.UserProfile
@@ -48,6 +49,7 @@ import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.LocationProvider
 import com.intermarche.moninter.ui.store.LocationSource
 import com.intermarche.moninter.ui.store.StoreDetailViewModel
+import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
 import dagger.Provides
 import java.util.Locale
@@ -86,13 +88,18 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    @Singleton
-    fun provideNetworkInfo(context: Context): NetworkInfoService = AndroidNetworkInfoService(context)
+    fun provideNetworkInfoSource(context: Context): NetworkInfoSource {
+        return AndroidNetworkInfoSource(context.connectivityManager)
+    }
 
     @Provides
     @Singleton
-    fun provideShoppingCart(syncer: NetworkShoppingCartSyncer): ShoppingCart {
-        return SyncedShoppingCart(MemoryShoppingCart(listOf()), syncer)
+    fun provideNetworkInfo(source: NetworkInfoSource): NetworkInfoStream = NetworkInfoStream(source)
+
+    @Provides
+    @Singleton
+    fun provideShoppingCart(syncer: NetworkShoppingCartSyncer, networkInfoStream: NetworkInfoStream): ShoppingCart {
+        return SyncedShoppingCart(MemoryShoppingCart(listOf()), networkInfoStream, syncer)
     }
 
     @Provides
@@ -173,12 +180,12 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideSearchViewModel(networkInfoService: NetworkInfoService,
+    fun provideSearchViewModel(networkInfoStream: NetworkInfoStream,
                                productRepository: ProductRepository,
                                shoppingCart: ShoppingCart,
                                localPreferences: LocalPreferences,
                                locale: Locale): SearchViewModel {
-        return SearchViewModel(networkInfoService, productRepository, shoppingCart, localPreferences, locale)
+        return SearchViewModel(networkInfoStream, productRepository, shoppingCart, localPreferences, locale)
     }
 
     @Provides

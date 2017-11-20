@@ -7,7 +7,6 @@ import android.location.Location
 import android.os.Build.VERSION_CODES
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.data.network.NetworkInfoService
 import com.intermarche.moninter.utils.given
 import io.reactivex.Maybe
 import io.reactivex.observers.TestObserver
@@ -25,9 +24,10 @@ import org.robolectric.RobolectricTestRunner
 @RunWith(RobolectricTestRunner::class)
 class AndroidLocationSourceTest {
 
-    @Rule @JvmField val mockitoRule = MockitoJUnit.rule()
+    @Rule
+    @JvmField
+    val mockitoRule = MockitoJUnit.rule()
 
-    @Mock lateinit var networkInfoService: NetworkInfoService
     @Mock lateinit var mockedContext: Context
     @Mock lateinit var locationProvider: LocationProvider
     private lateinit var locationSource: AndroidLocationSource

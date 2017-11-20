@@ -47,6 +47,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                             { viewModel.updateShoppingCart(it.product.ean13, 0) }),
                              EmptyCartView(it,
                                            { goTo(FavouriteActivity.createIntent(this)) }),
+                             FooterCartView(it.findViewById(R.id.shopping_cart_footer_view),
+                                            {/*Call validation WS*/}),
                              onStateChange = { invalidateOptionsMenu() })
         }
     }
@@ -71,10 +73,12 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         super.onResume()
         disposables += viewModel.observeShoppingCart()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (_, _, items) ->
-                    view.setData(items.let {
-                        if (shouldMockUnavailableProducts) it.toMockedUiItems(locale, currency) else it.toUiItems(locale, currency)
-                    })
+                .subscribe { (price, count, items) ->
+                    view.setData(price,
+                                 resources.getQuantityString(R.plurals.shopping_cart_footer_nb_items, count, count),
+                                 items.let {
+                                     if (shouldMockUnavailableProducts) it.toMockedUiItems(locale, currency) else it.toUiItems(locale, currency)
+                                 })
                 }
     }
 

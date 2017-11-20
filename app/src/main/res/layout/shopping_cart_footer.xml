@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/accent"
+    android:padding="8dp"
+    tools:showIn="@layout/shopping_cart_activity">
+
+    <!-- Guidelines -->
+    <android.support.constraint.Guideline
+        android:id="@+id/footer_guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_end="97dp"/>
+
+
+    <ImageView
+        android:id="@+id/footer_icon"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/value_8dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_shopping_cart"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <TextView
+        android:id="@+id/footer_count_items"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/AppTheme.TextAppearance.White"
+        app:layout_constraintBottom_toTopOf="@+id/footer_price"
+        app:layout_constraintLeft_toLeftOf="@+id/footer_price"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="17 articles"/>
+
+    <TextView
+        android:id="@+id/footer_price"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/value_4dp"
+        android:textAppearance="@style/AppTheme.TextAppearance.Title.H3.White"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toRightOf="@+id/footer_icon"
+        app:layout_constraintTop_toBottomOf="@+id/footer_count_items"
+        tools:text="89,90 €"/>
+
+    <View style="@style/separatorVertical.white"
+          app:layout_constraintStart_toStartOf="@id/footer_guideline"/>
+
+    <com.intermarche.moninter.ui.widget.LoadingButton
+        android:id="@+id/footer_button"
+        style="@style/Widget.AppCompat.Button.Borderless"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/value_8dp"
+        android:drawableEnd="@drawable/ic_next"
+        android:gravity="start"
+        android:text="@string/shopping_cart_footer_validate_action"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/footer_guideline"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+</android.support.constraint.ConstraintLayout>

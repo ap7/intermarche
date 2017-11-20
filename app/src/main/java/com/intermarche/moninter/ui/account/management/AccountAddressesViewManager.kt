@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.management
 
+import android.support.constraint.Group
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.view.View
@@ -11,7 +12,7 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.utils.unsafeLazy
 
 
-class AccountAddressesViewManager(private val view: RecyclerView) {
+class AccountAddressesViewManager(private val view: RecyclerView, private val emptyView: Group) {
 
     private val adapter by unsafeLazy {
 
@@ -33,8 +34,14 @@ class AccountAddressesViewManager(private val view: RecyclerView) {
         view.layoutManager = LinearLayoutManager(view.context)
     }
 
-    fun show() {
+    fun showAddresses() {
         view.visibility = View.VISIBLE
+        emptyView.visibility = View.GONE
+    }
+
+    fun hideAddresses() {
+        view.visibility = View.GONE
+        emptyView.visibility = View.VISIBLE
     }
 
     fun setData(items: Collection<Item>) {

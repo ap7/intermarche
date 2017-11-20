@@ -11,6 +11,8 @@ import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyFormModel
 import com.intermarche.moninter.ui.account.management.AccountAddressesViewModel
+import com.intermarche.moninter.ui.account.management.AccountCompleteFormViewModel
+import com.intermarche.moninter.ui.account.management.AccountCompleteFormViewModel.CompleteFormModel
 import com.intermarche.moninter.ui.account.management.AccountCredentialsViewModel
 import com.intermarche.moninter.ui.account.management.AccountProfileViewModel
 import com.intermarche.moninter.ui.account.management.AccountProfileViewModel.AccountProfileFormModel
@@ -74,4 +76,23 @@ class SignUpModule {
     @Provides
     fun provideAccountCredientialsViewModel(accountService: AccountService,
                                            userProfile: UserProfile): AccountCredentialsViewModel = AccountCredentialsViewModel(accountService, userProfile)
+
+    @SignUpScope
+    @Provides
+    fun provideAccountCompleteFormOptins(context: Context): List<CompleteFormModel.OptinValue> {
+        return context.resources.getIntArray(R.array.optins_code)
+                .zip(context.resources.getStringArray(R.array.optins_label)) { code, label -> CompleteFormModel.OptinValue(code == 1, label) }
+    }
+
+    @SignUpScope
+    @Provides
+    fun provideAccountCompleteFormViewModel(accountService: AccountService,
+                                            userProfile: UserProfile,
+                                            barCodeEmitter: PublishSubject<Barcode>,
+                                            countries: List<Country>,
+                                            genders: List<Gender>,
+                                            optinValues: List<CompleteFormModel.OptinValue>): AccountCompleteFormViewModel {
+        val form = CompleteFormModel(defaultCountry = countries.find { it.code == Country.FRANCE_CODE })
+        return AccountCompleteFormViewModel(accountService, userProfile, form, barCodeEmitter, countries, genders, optinValues)
+    }
 }

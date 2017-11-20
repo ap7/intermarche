@@ -31,6 +31,32 @@
     <string name="account_title">Mon compte</string>
     <string name="account_welcome_msg">Bonjour et bienvenue</string>
 
+    <string name="complete_form_title">Mon compte</string>
+    <string name="complete_form_cta">Mettre à jour</string>
+    <string name="complete_form_field_address">Adresse</string>
+    <string name="complete_form_field_birthdate">Date de naissance</string>
+    <string name="complete_form_field_building">Bât, résidence, immeuble</string>
+    <string name="complete_form_field_city">Ville</string>
+    <string name="complete_form_field_country">Pays</string>
+    <string name="complete_form_field_firstname">Prénom</string>
+    <string name="complete_form_field_gender">Civilité</string>
+    <string name="complete_form_field_lastname">Nom</string>
+    <string name="complete_form_field_locality">Lieu-dit ou boîte postale</string>
+    <string name="complete_form_field_optin_email">Recevoir les promotions et news par email</string>
+    <string name="complete_form_field_optin_sms">Recevoir les promotions et news par SMS</string>
+    <string name="complete_form_field_phone">Téléphone (de préférence portable)</string>
+    <string name="complete_form_field_postcode">Code postal</string>
+    <string name="complete_form_optin_body">Recevoir les informations d’Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
+    <string name="complete_form_optin_email">Par email</string>
+    <string name="complete_form_optin_mail">Par courrier</string>
+    <string name="complete_form_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.</string>
+    <string name="complete_form_optin_sms">Par sms</string>
+    <string name="complete_form_optin_spinner_hint">Sélectionner</string>
+    <string name="complete_form_optin_title">Recevoir les promotions et actualités</string>
+    <string name="complete_form_prompt_email">Email</string>
+    <string name="complete_form_terms_of_service">En créant mon compte, je confirme avoir plus de 18 ans et j\'accepte <a
+        href="https://www.intermarche.com/home/conditions-generales.html">les conditions générales d\'utilisation</a> du service.</string>
+
     <string name="associate_loyalty_card_title">Associer ma carte</string>
 
     <string name="favourite_title">Habituels</string>
@@ -46,29 +72,6 @@
     <string name="loyalty_form_link_cta">Associer carte</string>
     <string name="loyalty_form_error_dialog_unkown_msg">La création de carte a échoué</string>
     <string name="loyalty_form_error_dialog_unkown_title">Une erreur est survenue</string>
-    <string name="loyalty_form_field_address">Adresse</string>
-    <string name="loyalty_form_field_birthdate">Date de naissance</string>
-    <string name="loyalty_form_field_building">Bât, résidence, immeuble</string>
-    <string name="loyalty_form_field_city">Ville</string>
-    <string name="loyalty_form_field_country">Pays</string>
-    <string name="loyalty_form_field_firstname">Prénom</string>
-    <string name="loyalty_form_field_gender">Civilité</string>
-    <string name="loyalty_form_field_lastname">Nom</string>
-    <string name="loyalty_form_field_locality">Lieu-dit ou boîte postale</string>
-    <string name="loyalty_form_field_optin_email">Recevoir les promotions et news par email</string>
-    <string name="loyalty_form_field_optin_sms">Recevoir les promotions et news par SMS</string>
-    <string name="loyalty_form_field_phone">Téléphone (de préférence portable)</string>
-    <string name="loyalty_form_field_postcode">Code postal</string>
-    <string name="loyalty_form_optin_body">Recevoir les informations d’Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
-    <string name="loyalty_form_optin_email">Par email</string>
-    <string name="loyalty_form_optin_mail">Par courrier</string>
-    <string name="loyalty_form_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.</string>
-    <string name="loyalty_form_optin_sms">Par sms</string>
-    <string name="loyalty_form_optin_spinner_hint">Sélectionner</string>
-    <string name="loyalty_form_optin_title">Recevoir les promotions et actualités</string>
-    <string name="loyalty_form_prompt_email">Email</string>
-    <string name="loyalty_form_terms_of_service">En créant mon compte, je confirme avoir plus de 18 ans et j\'accepte <a
-        href="https://www.intermarche.com/home/conditions-generales.html">les conditions générales d\'utilisation</a> du service.</string>
     <string name="loyalty_form_title">Nouvelle carte</string>
     <string name="loyalty_linking_button">@string/validate</string>
     <string name="loyalty_linking_card_number">Numéro de carte de fidélité</string>
@@ -350,6 +353,10 @@
     <string name="account_addresses_no_delivery_add_address">Ajouter une adresse de livraison</string>
     <string name="account_addresses_billing_address">Adresse de facturation</string>
     <string name="account_addresses_delivery_addresses">Adresses de livraison</string>
+
+    <string name="account_empty_address_title">Renseignez votre adresse\u00a0!</string>
+    <string name="account_empty_address_desc">Allez plus vite dès votre première commande en enregistrant votre adresse. Elle sera définiée comme adresse de livraison par défaut.</string>
+    <string name="account_empty_address_button">Compléter mon compte</string>
 
     <string name="account_help_title">Aide et contact</string>
     <string name="account_help_need_help">Besoin d\'aide ou de conseils\u00a0?</string>

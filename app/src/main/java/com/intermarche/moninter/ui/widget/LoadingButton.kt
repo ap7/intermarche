@@ -52,6 +52,13 @@ class LoadingButton : AppCompatButton {
         if (state == PROGRESS) drawIndeterminateProgress(canvas)
     }
 
+    override fun setText(text: CharSequence?, type: BufferType?) {
+        super.setText(text, type)
+        if (!text.isNullOrBlank()) {
+            params?.text =  text.toString()
+        }
+    }
+
     private fun drawIndeterminateProgress(canvas: Canvas) {
         if (spinnerDrawable == null || !spinnerDrawable!!.isRunning) {
             spinnerDrawable = LoadingSpinnerDrawable(this,

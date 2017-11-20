@@ -1,25 +1,17 @@
 package com.intermarche.moninter.ui.account.management
 
-import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.data.network.account.AccountRequestBuilder
 import com.intermarche.moninter.data.network.account.AccountService
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.isMobilePhone
-import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Completable
-import io.reactivex.Observable
-import io.reactivex.Scheduler
-import io.reactivex.Single
-import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.LocalDate
 
 
 class AccountCompleteFormViewModel(private val accountService: AccountService,
                                    private val userProfile: UserProfile,
                                    val form: CompleteFormModel,
-                                   val barcodeEmitter: PublishSubject<Barcode>,
                                    val countries: List<Account.Country>,
                                    val genders: List<Account.Gender>,
                                    val optinValues: List<CompleteFormModel.OptinValue>) {
@@ -46,18 +38,6 @@ class AccountCompleteFormViewModel(private val accountService: AccountService,
                 phone = account.cellPhone ?: account.phone
             }
         }
-
-    }
-
-    fun observeBarcode(scheduler: Scheduler = ItmSchedulers.io()): Observable<Barcode> {
-        return barcodeEmitter
-                .distinctUntilChanged()
-                .subscribeOn(scheduler)
-                .onErrorResumeNext(Observable.empty<Barcode>())
-    }
-
-    fun observePreferredStore(): Single<Store> {
-        return Single.create { emitter -> emitter.onSuccess(userProfile.getLoyaltyStore()!!) }
     }
 
     fun updateAccount(): Completable {
@@ -94,74 +74,5 @@ class AccountCompleteFormViewModel(private val accountService: AccountService,
             }
         }
         return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, account)
-    }
-
-    fun identifyCard(): Completable {
-        val account = AccountRequestBuilder.createAccount {
-            lastName = form.lastName
-            firstName = form.firstName
-            birthDate = form.birthDate
-            loyaltyCardNumber = form.loyaltyCardNumber
-        }
-        return accountService.identifyCard(userProfile.getAuthProfile()?.accountId!!, account)
-    }
-
-    fun userHasCardNumber(): Boolean {
-        return userProfile.hasLoyaltyCard()
-    }
-
-    fun isLoyaltyPending(): Boolean {
-        return userProfile.isLoyaltyPending()
-    }
-
-    fun isAccountMinimal(): Boolean {
-        return userProfile.getAccount()!!.address == null
-    }
-
-    class CompleteFormModel(private val defaultCountry: Account.Country?) {
-        var loyaltyStoreId: String? = null
-        var gender: Account.Gender? = null
-        var firstName: String? = null
-        var lastName: String? = null
-        var birthDate: String? = null
-        var email: String? = null
-        var password: String? = null
-        var address: String? = null
-        var sublocality: String? = null
-        var building: String? = null
-        var postCode: String? = null
-        var city: String? = null
-        var country: Account.Country? = defaultCountry
-            set(value) {
-                field = value ?: defaultCountry
-            }
-        var phone: String? = null
-        var optinEmail: OptinValue? = null
-        var optinSms: OptinValue? = null
-        var optinMail: OptinValue? = null
-        var optinShareDetails: OptinValue? = null
-        var loyaltyCardNumber: String? = null
-
-        data class OptinValue(val value: Boolean, val label: String) {
-            override fun toString() = label
-        }
-    }
-
-    fun getLoyaltyStore(): Store {
-        return if (userProfile.containsLoyaltyStore()) {
-            userProfile.getLoyaltyStore()!!
-        } else {
-            userProfile.saveLoyaltyStore(userProfile.getDriveStore()!!)
-            userProfile.getDriveStore()!!
-        }
-
-    }
-
-    fun getLoyaltyCardNumber(): String? {
-        return userProfile.getAccount()!!.loyaltyCard?.cardNumber
-    }
-
-    fun getUserEmail(): String {
-        return userProfile.getAccount()!!.email!!
     }
 }

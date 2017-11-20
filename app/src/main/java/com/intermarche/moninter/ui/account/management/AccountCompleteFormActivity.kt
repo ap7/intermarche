@@ -1,13 +1,15 @@
 package com.intermarche.moninter.ui.account.management
 
+import android.app.Activity
 import android.app.DatePickerDialog
 import android.content.Context
 import android.os.Bundle
-import android.view.MenuItem
+import android.support.design.widget.Snackbar
 import android.widget.ArrayAdapter
 import android.widget.ScrollView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.Field
 import com.intermarche.moninter.ui.FormTextInputLayout
@@ -16,14 +18,16 @@ import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.toEpochMilli
-import com.intermarche.moninter.utils.toast
+import io.reactivex.disposables.CompositeDisposable
 import java.util.Locale
 import javax.inject.Inject
 
@@ -60,11 +64,23 @@ class AccountCompleteFormActivity : BaseActivity(R.layout.complete_form_layout) 
 
     private val formValidator = FormValidator()
 
+    private val compositeDisposable = CompositeDisposable()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
         super.onCreate(savedInstanceState)
         formValidator.setFormRootView(scrollView)
         initFormFields()
+    }
+
+    override fun onStop() {
+        compositeDisposable.dispose()
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        button.dispose()
+        super.onDestroy()
     }
 
     private fun initFormFields() {
@@ -195,12 +211,23 @@ class AccountCompleteFormActivity : BaseActivity(R.layout.complete_form_layout) 
 
     private fun updateAccount() {
         if (formValidator.validateForm()) {
-            viewModel.updateAccount()
+            compositeDisposable += viewModel.updateAccount()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .doOnSubscribe { button.startAnimation() }
                     .doFinally { button.revertAnimation() }
-                    .subscribe({ finish() }, { toast("KO") })
+                    .subscribe({
+                                   injector.releaseSignUpComponent()
+                                   setResult(Activity.RESULT_OK)
+                                   finish()
+                               },
+                               {
+                                   displaySnackbar(R.string.complete_form_submit_error_message,
+                                                   R.string.complete_form_submit_error_retry,
+                                                   Snackbar.LENGTH_LONG,
+                                                   SnackbarType.ERROR,
+                                                   { updateAccount() })
+                               })
         }
     }
 
@@ -218,10 +245,5 @@ class AccountCompleteFormActivity : BaseActivity(R.layout.complete_form_layout) 
                 show()
             }
         }
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home) onBackPressed()
-        return super.onOptionsItemSelected(item)
     }
 }

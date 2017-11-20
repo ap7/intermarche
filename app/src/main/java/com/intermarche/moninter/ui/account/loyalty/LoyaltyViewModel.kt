@@ -10,7 +10,7 @@ import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType.CREATION
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyFormModel.OptinValue
+import com.intermarche.moninter.ui.account.management.CompleteFormModel
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Scheduler
@@ -20,11 +20,11 @@ import org.threeten.bp.LocalDate
 
 class LoyaltyViewModel(private val accountService: AccountService,
                        private val userProfile: UserProfile,
-                       val form: LoyaltyFormModel,
+                       val form: CompleteFormModel,
                        val barcodeEmitter: PublishSubject<Barcode>,
                        val countries: List<Country>,
                        val genders: List<Gender>,
-                       val optinValues: List<OptinValue>,
+                       val optinValues: List<CompleteFormModel.OptinValue>,
                        var shouldResetLoyaltyFlow: Boolean) {
 
     enum class FlowType {
@@ -124,37 +124,8 @@ class LoyaltyViewModel(private val accountService: AccountService,
         return userProfile.isLoyaltyPending()
     }
 
-    fun isAccountMinimal() : Boolean {
+    fun isAccountMinimal(): Boolean {
         return userProfile.getAccount()!!.address == null
-    }
-
-    class LoyaltyFormModel(private val defaultCountry: Country?) {
-        var loyaltyStoreId: String? = null
-        var gender: Gender? = null
-        var firstName: String? = null
-        var lastName: String? = null
-        var birthDate: String? = null
-        var email: String? = null
-        var password: String? = null
-        var address: String? = null
-        var sublocality: String? = null
-        var building: String? = null
-        var postCode: String? = null
-        var city: String? = null
-        var country: Country? = defaultCountry
-            set(value) {
-                field = value ?: defaultCountry
-            }
-        var phone: String? = null
-        var optinEmail: OptinValue? = null
-        var optinSms: OptinValue? = null
-        var optinMail: OptinValue? = null
-        var optinShareDetails: OptinValue? = null
-        var loyaltyCardNumber: String? = null
-
-        data class OptinValue(val value: Boolean, val label: String) {
-            override fun toString() = label
-        }
     }
 
     fun getLoyaltyStore(): Store {

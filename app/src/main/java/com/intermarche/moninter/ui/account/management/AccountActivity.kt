@@ -10,9 +10,6 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.fullName
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.ext.rx.safeSubscribe
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
@@ -66,14 +63,10 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
             setMessage(R.string.account_signout_msg)
             setCancelable(false)
             setPositiveButton(R.string.confirm) { dialog, _ ->
-                disposable += viewModel.signOut()
-                        .subscribeOn(ItmSchedulers.io())
-                        .observeOn(ItmSchedulers.mainThread())
-                        .safeSubscribe {
-                            goTo(createIntent(this@AccountActivity))
-                            dialog.dismiss()
-                            finish()
-                        }
+                viewModel.signOut()
+                goTo(createIntent(this@AccountActivity))
+                dialog.dismiss()
+                finish()
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
         }

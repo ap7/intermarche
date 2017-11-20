@@ -38,7 +38,7 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
     private val lastSynchronizedItems: Observable<Collection<Item>> = synchronizedItems.replay(1).refCount()
 
     internal fun flush() {
-        eventRepository.deleteEvents()
+        executor.execute { eventRepository.deleteEvents() }
     }
 
     override fun sync() {

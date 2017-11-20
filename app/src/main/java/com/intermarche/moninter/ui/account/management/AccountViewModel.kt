@@ -8,8 +8,8 @@ import io.reactivex.Completable
 class AccountViewModel(private val userSession: UserSession,
                        private val userProfile: UserProfile) {
 
-    fun signOut(): Completable {
-        return userSession.signOut()
+    fun signOut() {
+        userSession.signOut()
     }
 
     fun getAccount(): Account? {

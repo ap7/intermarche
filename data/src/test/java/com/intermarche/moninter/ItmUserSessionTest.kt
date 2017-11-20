@@ -129,7 +129,7 @@ class ItmUserSessionTest {
         expect.that(shoppingCart).isNotEmpty()
 
         //when
-        userSession.signOut().blockingGet()
+        userSession.signOut()
 
         //then
         expect.that(shoppingCart).isEmpty()
@@ -141,10 +141,7 @@ class ItmUserSessionTest {
         onlinePreferences.hasAccount = true
 
         //when
-        val observer = TestObserver<Unit>()
-        userSession.signOut().subscribe(observer)
-        observer.assertComplete()
-        observer.assertNoErrors()
+        userSession.signOut()
 
         //then
         expect.that(onlinePreferences.containsAccount()).isFalse()
@@ -157,10 +154,7 @@ class ItmUserSessionTest {
         onlinePreferences.hasAuthProfile = true
 
         //when
-        val observer = TestObserver<Unit>()
-        userSession.signOut().subscribe(observer)
-        observer.assertComplete()
-        observer.assertNoErrors()
+        userSession.signOut()
 
         //then
         expect.that(onlinePreferences.containsAuthProfile()).isFalse()
@@ -172,10 +166,7 @@ class ItmUserSessionTest {
         onlinePreferences.hasLoyaltyStore = true
 
         //when
-        val observer = TestObserver<Unit>()
-        userSession.signOut().subscribe(observer)
-        observer.assertComplete()
-        observer.assertNoErrors()
+        userSession.signOut()
 
         //then
         expect.that(onlinePreferences.containsLoyaltyStore()).isFalse()
@@ -188,10 +179,7 @@ class ItmUserSessionTest {
         eventRepository.newEvent(event2)
 
         //when
-        val observer = TestObserver<Unit>()
-        userSession.signOut().subscribe(observer)
-        observer.assertComplete()
-        observer.assertNoErrors()
+        userSession.signOut()
 
         //then
         val events = eventRepository.observePendingEvents().blockingFirst()

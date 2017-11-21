@@ -33,6 +33,8 @@ android {
 }
 
 dependencies {
+    implementation project(':commons')
+
     compile "com.jakewharton.rxrelay2:rxrelay:$rxrelay_version"
     compile "io.reactivex.rxjava2:rxjava:$rxjava_version"
     compile "io.reactivex.rxjava2:rxkotlin:$rxjava_version"

@@ -335,7 +335,7 @@ class SearchViewModelTest {
         return Product("${int}", "Brand" + "${random.nextInt(100)}",
                        "Label" + "${random.nextInt(100)}", "Conditionning" + "${random.nextInt(100)}",
                        null, random.nextDouble(), null, 1, 99, 1, null, PU, "Kg",
-                       MeasureUnitCalculated("Kg", 1, random.nextDouble()), null, null, null, "",
+                       MeasureUnitCalculated("Kg", 1, random.nextDouble()), null, null, null,
                        stockFlag = false)
     }
 }

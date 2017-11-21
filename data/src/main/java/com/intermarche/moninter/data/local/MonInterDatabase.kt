@@ -8,10 +8,12 @@ import org.threeten.bp.LocalDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
 @TypeConverters(Converters::class)
-@Database(entities = arrayOf(ShoppingCartEventEntity::class),
+@Database(entities = arrayOf(ShoppingCartEventEntity::class, ProductEntity::class, ShoppingCartItemEntity::class),
           version = 1)
 abstract class MonInterDatabase : RoomDatabase() {
     abstract fun shoppingCartEventDao(): ShoppingCartEventDao
+    abstract fun shoppingCartItemDao(): ShoppingCartItemDao
+    abstract fun productDao():ProductEntityDao
 }
 
 class Converters {

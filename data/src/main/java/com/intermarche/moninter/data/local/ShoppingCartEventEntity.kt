@@ -9,7 +9,7 @@ import android.arch.persistence.room.Query
 import android.arch.persistence.room.Transaction
 import org.threeten.bp.LocalDateTime
 
-@Entity(tableName = "shopping_cart_event",
+@Entity(tableName = "sce_shopping_cart_event",
         primaryKeys = arrayOf("product_id", "date"))
 data class ShoppingCartEventEntity(
         @ColumnInfo(name = "product_id") val productId: String,
@@ -20,18 +20,17 @@ data class ShoppingCartEventEntity(
 @Dao
 abstract class ShoppingCartEventDao {
 
-    @Query("SELECT * FROM shopping_cart_event")
+    @Query("SELECT * FROM sce_shopping_cart_event")
     abstract fun getEvents(): List<ShoppingCartEventEntity>
 
     @Delete
     abstract fun deleteEvents(events: List<ShoppingCartEventEntity>)
 
-    @Query("DELETE FROM shopping_cart_event")
+    @Query("DELETE FROM sce_shopping_cart_event")
     abstract fun deleteEvents()
 
     @Insert
     abstract fun insertEvent(event: ShoppingCartEventEntity)
-
 
     @Transaction
     open fun deleteAndGet(events: List<ShoppingCartEventEntity>): List<ShoppingCartEventEntity> {

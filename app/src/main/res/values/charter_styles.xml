@@ -106,6 +106,10 @@
         <item name="itm_spinner_width">2dp</item>
     </style>
 
+    <style name="AppTheme.Button.Loading.Borderless" parent="AppTheme.Button.Loading">
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+    </style>
+
     <style name="AppTheme.Button.Borderless">
         <item name="android:textColor">?attr/colorAccent</item>
         <item name="android:buttonStyle">?android:attr/borderlessButtonStyle</item>
@@ -129,6 +133,10 @@
         <item name="android:layout_width">1dp</item>
         <item name="android:layout_height">match_parent</item>
         <item name="android:background">@color/grey_border</item>
+    </style>
+
+    <style name="separatorVertical.white">
+        <item name="android:background">@color/white</item>
     </style>
 
 </resources>

@@ -8,6 +8,7 @@
     <string name="modify">Modifier</string>
     <string name="search">Chercher</string>
     <string name="ok">OK</string>
+    <string name="validate">Valider</string>
 
 
     <string name="account_item_info_subtitle">Vos identifiants et vos adresses</string>
@@ -69,7 +70,7 @@
     <string name="loyalty_form_terms_of_service">En créant mon compte, je confirme avoir plus de 18 ans et j\'accepte <a
         href="https://www.intermarche.com/home/conditions-generales.html">les conditions générales d\'utilisation</a> du service.</string>
     <string name="loyalty_form_title">Nouvelle carte</string>
-    <string name="loyalty_linking_button">Valider</string>
+    <string name="loyalty_linking_button">@string/validate</string>
     <string name="loyalty_linking_card_number">Numéro de carte de fidélité</string>
     <string name="loyalty_linking_content_msg">Vos nom, prénom et date de naissance seront uniquement modifiables dans le magasin qui vous a délivré votre carte.</string>
     <string name="loyalty_linking_content_title">Saisissez les informations telles qu\'enregistrées initialement.</string>
@@ -140,8 +141,6 @@
     <string name="search_sort_price_desc">Prix décroissant</string>
     <string name="search_sort_title">Trier par</string>
     <string name="search_zero_results">Aucun Résultat</string>
-
-    <string name="shopping_cart_price_format">%1$s (%2$d)</string>
 
     <string name="signin_action_go_ime">Se connecter</string>
     <string name="signin_action_next">Suivant</string>
@@ -306,6 +305,13 @@
     <string name="shopping_cart_dialog_empty_action_cancel">@string/cancel</string>
     <string name="shopping_cart_cancel_deletion_message">Le produit a été supprimé de votre Panier</string>
     <string name="shopping_cart_cancel_deletion_action">@string/cancel</string>
+    <string name="shopping_cart_footer_validate_action">@string/validate</string>
+    <plurals name="shopping_cart_footer_item_count">
+        <item quantity="one">%d article</item>
+        <item quantity="other">%d articles</item>
+    </plurals>
+
+    <string name="shopping_cart_price_format">%1$s (%2$d)</string>
 
 
     <!-- Account -->
@@ -360,6 +366,7 @@
     <string name="account_credentials_error_same_email">Email identique</string>
     <string name="account_credentials_error_message">Une erreur est survenue</string>
     <string name="account_credentials_error_retry">Réessayer</string>
+
 
     <string name="account_credentials_success_title">Modification de votre email</string>
     <string name="account_credentials_success_message_title">Les modifications effectuées ont bien été prises en compte pour tous les programmes et services d\'Intermarché.</string>

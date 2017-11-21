@@ -18,34 +18,40 @@ class ShoppingCartViewTest {
     private lateinit var filledView: FilledCartView
     @Mock
     private lateinit var emptyView: EmptyCartView
+    @Mock
+    private lateinit var footerView: FooterCartView
 
     private lateinit var cartView: ShoppingCartView
 
     @Before
     fun before() {
-        cartView = ShoppingCartView(filledView, emptyView, {})
+        cartView = ShoppingCartView(filledView, emptyView, footerView, {})
     }
 
     @Test
     fun should_display_empty_view() {
         // When
-        cartView.setData(listOf())
+        cartView.setData("0 €", "0", listOf())
 
         // Then
         then(emptyView).should(once()).show()
         then(emptyView).should(never()).hide()
         then(filledView).should(never()).show()
         then(filledView).should(once()).hide()
+        then(footerView).should(never()).show()
+        then(footerView).should(once()).hide()
     }
 
     @Test
     fun should_display_filled_view() {
         // When
-        cartView.setData(listOf(mock()))
+        cartView.setData("3,14 €", "1 article", listOf(mock()))
 
         // Then
         then(filledView).should(once()).show()
         then(filledView).should(never()).hide()
+        then(footerView).should(once()).show()
+        then(footerView).should(never()).hide()
         then(emptyView).should(never()).show()
         then(emptyView).should(once()).hide()
     }

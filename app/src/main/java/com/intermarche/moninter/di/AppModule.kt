@@ -196,8 +196,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideShoppingCartViewModel(shoppingCart: ShoppingCart, shoppingCartSyncer: NetworkShoppingCartSyncer): ShoppingCartViewModel {
-        return ShoppingCartViewModel(shoppingCart, shoppingCartSyncer)
+    fun provideShoppingCartViewModel(shoppingCart: ShoppingCart, shoppingCartSyncer: NetworkShoppingCartSyncer, locale: Locale): ShoppingCartViewModel {
+        return ShoppingCartViewModel(shoppingCart,locale, shoppingCartSyncer)
     }
 
     @Provides

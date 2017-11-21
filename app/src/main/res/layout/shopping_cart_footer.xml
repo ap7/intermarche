@@ -45,7 +45,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/value_4dp"
-        android:textAppearance="@style/AppTheme.TextAppearance.cart.price"
+        android:textAppearance="@style/AppTheme.TextAppearance.Cart.Price"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toRightOf="@+id/footer_icon"
         app:layout_constraintTop_toBottomOf="@+id/footer_count_items"

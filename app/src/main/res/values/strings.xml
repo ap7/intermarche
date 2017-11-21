@@ -306,8 +306,7 @@
     <string name="shopping_cart_cancel_deletion_message">Le produit a été supprimé de votre Panier</string>
     <string name="shopping_cart_cancel_deletion_action">@string/cancel</string>
     <string name="shopping_cart_footer_validate_action">@string/validate</string>
-    <plurals name="shopping_cart_footer_nb_items">
-        <item quantity="zero">%d article</item>
+    <plurals name="shopping_cart_footer_item_count">
         <item quantity="one">%d article</item>
         <item quantity="other">%d articles</item>
     </plurals>

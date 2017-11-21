@@ -75,7 +75,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { (price, count, items) ->
                     view.setData(price,
-                                 resources.getQuantityString(R.plurals.shopping_cart_footer_nb_items, count, count),
+                                 resources.getQuantityString(R.plurals.shopping_cart_footer_item_count, count, count),
                                  items.let {
                                      if (shouldMockUnavailableProducts) it.toMockedUiItems(locale, currency) else it.toUiItems(locale, currency)
                                  })

@@ -70,6 +70,7 @@
             android:visibility="invisible"
             app:layout_constraintBottom_toBottomOf="parent"/>
 
+    <!-- FOOTER VIEW-->
     <include android:id="@+id/shopping_cart_footer_view"
              layout="@layout/shopping_cart_footer"
              android:layout_width="0dp"

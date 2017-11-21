@@ -111,4 +111,9 @@
         <item name="android:scrollbars">horizontal</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.cart.price" parent="AppTheme.TextAppearance.Title.H3">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
 </resources>

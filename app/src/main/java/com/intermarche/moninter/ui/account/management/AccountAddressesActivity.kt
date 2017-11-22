@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.widget.Button
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -38,15 +39,7 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
 
     override fun onResume() {
         super.onResume()
-        if (accountAddressesViewModel.userProfile.getAccount()?.address != null) {
-            addresses.setData(listOf(UiAddressHeaderItem(getString(R.string.account_addresses_billing_address)),
-                                     UiAddressItem(accountAddressesViewModel.userProfile.getAccount()?.address!!),
-                                     UiAddressHeaderItem(getString(R.string.account_addresses_delivery_addresses)),
-                                     UiNoAddressItem()))
-            addresses.showAddresses()
-        } else {
-            addresses.hideAddresses()
-        }
+        addresses.setData(accountAddressesViewModel.userProfile.getAccount()?.address, emptyList<Account.Address>())
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

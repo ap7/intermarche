@@ -37,7 +37,7 @@
                   android:parentActivityName=".ui.account.management.AccountInfoActivity"/>
 
         <activity android:name=".ui.account.management.AccountCompleteFormActivity"
-                  android:label="@string/account_info_addresses_title"
+                  android:label="@string/complete_form_title"
                   android:parentActivityName=".ui.account.management.AccountAddressesActivity"/>
 
         <activity android:name=".ui.account.management.AccountHelpActivity"

@@ -12,6 +12,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.Field
+import com.intermarche.moninter.ui.Field.SmsOptinField
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.account.configureForPostalCode
@@ -28,6 +29,7 @@ import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.toEpochMilli
 import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
 
@@ -84,7 +86,6 @@ class AccountCompleteFormActivity : BaseActivity(R.layout.complete_form_layout) 
     }
 
     private fun initFormFields() {
-        setTitle(R.string.complete_form_title)
         val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
             viewModel.form.birthDate = DateFormatter.format(year, monthOfYear, dayOfMonth, Locale.getDefault())
             birthDate.text = viewModel.form.birthDate
@@ -109,7 +110,7 @@ class AccountCompleteFormActivity : BaseActivity(R.layout.complete_form_layout) 
         genderSpinner.setOnItemClickListener { _, _, position, _ -> viewModel.form.gender = genderAdapter.getItem(position) }
         viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
 
-        optinSmsInput.validator = Field.SmsOptinField(viewModel.optinValues.find { it.value }!!.label, { viewModel.form.country }, { viewModel.form.phone })::validate
+        optinSmsInput.validator = SmsOptinField(viewModel.optinValues.find { it.value }!!.label, { viewModel.form.country }, { viewModel.form.phone })::validate
         val optinSmsAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.optinValues)
         optinSms.setAdapter(optinSmsAdapter)
         optinSms.setOnItemClickListener { _, _, position, _ ->
@@ -205,8 +206,10 @@ class AccountCompleteFormActivity : BaseActivity(R.layout.complete_form_layout) 
 
         formValidator.getNextEmptyField()?.requestFocus()
 
-        button.setText(R.string.complete_form_cta)
-        button.setOnClickListener { updateAccount() }
+        button.apply {
+            setText(R.string.complete_form_cta)
+            setOnClickListener { updateAccount() }
+        }
     }
 
     private fun updateAccount() {
@@ -221,7 +224,8 @@ class AccountCompleteFormActivity : BaseActivity(R.layout.complete_form_layout) 
                                    setResult(Activity.RESULT_OK)
                                    finish()
                                },
-                               {
+                               { throwable ->
+                                   Timber.w(throwable)
                                    displaySnackbar(R.string.complete_form_submit_error_message,
                                                    R.string.complete_form_submit_error_retry,
                                                    Snackbar.LENGTH_LONG,

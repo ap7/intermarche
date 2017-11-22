@@ -360,7 +360,7 @@
     <string name="account_addresses_delivery_addresses">Adresses de livraison</string>
 
     <string name="account_empty_address_title">Renseignez votre adresse\u00a0!</string>
-    <string name="account_empty_address_desc">Allez plus vite dès votre première commande en enregistrant votre adresse. Elle sera définiée comme adresse de livraison par défaut.</string>
+    <string name="account_empty_address_desc">Allez plus vite dès votre première commande en enregistrant votre adresse. Elle sera définie comme adresse de livraison par défaut.</string>
     <string name="account_empty_address_button">Compléter mon compte</string>
 
     <string name="account_help_title">Aide et contact</string>

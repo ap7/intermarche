@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel
 import com.intermarche.moninter.ui.account.management.AccountAddressesViewModel
 import com.intermarche.moninter.ui.account.management.AccountCompleteFormViewModel
@@ -45,7 +46,7 @@ class SignUpModule {
                                countries: List<Country>,
                                genders: List<Gender>,
                                optinValues: List<SignUpFormModel.OptinValue>): SignUpViewModel {
-        val form = SignUpFormModel(defaultCountry = countries.find { it.code == Country.FRANCE_CODE })
+        val form = SignUpFormModel(defaultCountry = countries.france)
         return SignUpViewModel(accountService, userPreferences, form, countries, genders, optinValues, true)
     }
 
@@ -57,7 +58,7 @@ class SignUpModule {
                                 countries: List<Country>,
                                 genders: List<Gender>,
                                 optinValues: List<CompleteFormModel.OptinValue>): LoyaltyViewModel {
-        val form = CompleteFormModel(defaultCountry = countries.find { it.code == Country.FRANCE_CODE })
+        val form = CompleteFormModel(defaultCountry = countries.france)
         return LoyaltyViewModel(accountService, userProfile, form, barCodeEmitter, countries, genders, optinValues, true)
     }
 
@@ -83,7 +84,7 @@ class SignUpModule {
                                             countries: List<Country>,
                                             genders: List<Gender>,
                                             optinValues: List<CompleteFormModel.OptinValue>): AccountCompleteFormViewModel {
-        val form = CompleteFormModel(defaultCountry = countries.find { it.code == Country.FRANCE_CODE })
+        val form = CompleteFormModel(defaultCountry = countries.france)
         return AccountCompleteFormViewModel(accountService, userProfile, form, countries, genders, optinValues)
     }
 }

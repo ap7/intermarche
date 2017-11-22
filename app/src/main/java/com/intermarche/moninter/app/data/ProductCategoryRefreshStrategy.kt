@@ -12,6 +12,6 @@ class ProductCategoryRefreshStrategy(private val repository: ProductCategoryRepo
         localPreferences.observe()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.io())
-                .safeSubscribe({ storeId -> repository.refresh(storeId).safeSubscribe() })
+                .safeSubscribe({ store -> repository.refresh(store.id).safeSubscribe() })
     }
 }

@@ -1,0 +1,20 @@
+package com.intermarche.moninter.data.network.store
+
+import com.google.gson.annotations.SerializedName
+
+
+data class StoreDetailsJson(
+		@SerializedName("identifiantPdv") val id: String, //06583
+        @SerializedName("telephoneSociete")val tel : String, //0143965474
+		@SerializedName("fax") val fax: String, //01 43 96 54 83
+		@SerializedName("email") val email: String, //pdv06583@mousquetaires.com
+		@SerializedName("adresse1") val address1: String, //12 avenue Gambetta
+		@SerializedName("adresse2") val address2: String,
+		@SerializedName("commune") val city: String, //MAISONS ALFORT
+		@SerializedName("codePostal") val zipCode: String, //94700
+        @SerializedName("region") val region: String, //Paris
+        @SerializedName("latitude") val lat: Double, //48.81013
+        @SerializedName("longitude") val long: Double, //2.43621
+		@SerializedName("enseigne") val enseigne: String, //Intermarché Express
+		@SerializedName("vocation") val vocation: String //Express
+)

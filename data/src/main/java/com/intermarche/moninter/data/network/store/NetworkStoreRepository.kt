@@ -16,4 +16,7 @@ class NetworkStoreRepository(private val storeApi: StoreApi) : StoreRepository {
             response.body()?.let { it.results.map { it.toStore() } } ?: listOf()
         }
     }
+
+    override fun storeDetails(id: String): Single<Store> = storeApi.storeDetails(id).map { response -> response.toStore() }
+
 }

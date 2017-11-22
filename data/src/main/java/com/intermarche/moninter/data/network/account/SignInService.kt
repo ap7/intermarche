@@ -2,14 +2,21 @@ package com.intermarche.moninter.data.network.account
 
 import android.util.Base64
 import com.google.gson.Gson
+import com.intermarche.moninter.data.network.UnauthorizedException
+import com.intermarche.moninter.data.network.UnexpectedException
+import com.intermarche.moninter.data.network.store.StoreApi
+import com.intermarche.moninter.data.network.store.toStore
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.auth.AuthProfile
-import com.intermarche.moninter.data.network.UnauthorizedException
-import com.intermarche.moninter.data.network.UnexpectedException
+import com.intermarche.moninter.domain.store.Store
 import io.reactivex.Completable
+import io.reactivex.Single
 import io.reactivex.internal.operators.completable.CompletableError
+import io.reactivex.rxkotlin.Singles
 import timber.log.Timber
 import java.io.UnsupportedEncodingException
 import java.nio.charset.Charset
@@ -21,27 +28,57 @@ interface SignInService {
 
 class DirectAccessSignInService(private val signInApi: SignInApi,
                                 private val accountApi: AccountApi,
+                                private val storeApi: StoreApi,
                                 private val onlinePreferences: OnlinePreferences,
+                                private val userProfile: UserProfile,
                                 private val genders: List<Gender>,
                                 private val countries: List<Country>,
                                 private val gson: Gson) : SignInService {
 
     override fun signIn(email: String, password: String): Completable {
+
+        val signInSingle = createSingInSingle(email, password)
+        val existingAccountMaybe = createExistingAccountMaybe()
+
+        return Singles.zip(signInSingle, existingAccountMaybe)
+                      .flatMapCompletable { (onlineAccount, localStore) ->
+                          if (onlineAccount.storeId != localStore.id) {
+                              storeApi.storeDetails(onlineAccount.storeId!!)
+                                      .map { storeDetailsJson -> storeDetailsJson.toStore() }
+                                      .doOnSuccess { store -> userProfile.saveDriveStore(store) }
+                                      .toCompletable()
+                          } else {
+                              Completable.complete()
+                          }
+                      }
+                      .onErrorResumeNext { t -> CompletableError(t as? UnauthorizedException ?: UnexpectedException(t)) }
+    }
+
+    private fun createSingInSingle(email: String, password: String): Single<Account> {
         return signInApi.signIn(email = email,
                                 password = password,
                                 grantType = "password",
                                 clientId = "red-app",
                                 clientSecret = "11fc60d8-9570-4570-bdb5-5fb1ea0b7860")
-                .flatMapCompletable { token ->
-                    val tokenPayload = gson.fromJson(decode(token.accessToken), AuthTokenPayload::class.java)
-                    onlinePreferences.saveAuthProfile(AuthProfile(accessToken = token.accessToken, accountId = tokenPayload.accountId))
-                    accountApi.getAccount(accountId = tokenPayload.accountId)
-                            .doOnSuccess { accountJson -> onlinePreferences.saveAccount(accountJson.toAccount(genders, countries)) }
-                            .toCompletable()
+                .map { token -> token.accessToken to gson.fromJson(decode(token.accessToken), AuthTokenPayload::class.java).accountId }
+                .doOnSuccess { (accessToken, accountId) ->
+                    onlinePreferences.saveAuthProfile(AuthProfile(accessToken, accountId))
                 }
-                .onErrorResumeNext { t ->
-                    CompletableError(t as? UnauthorizedException ?: UnexpectedException(t))
+                .flatMap { (_, accountId) ->
+                    accountApi.getAccount(accountId)
+                            .map { accountJson -> accountJson.toAccount(genders, countries) }
+                            .doOnSuccess { account -> onlinePreferences.saveAccount(account) }
                 }
+    }
+
+    private fun createExistingAccountMaybe(): Single<Store> {
+        return Single.create<Store> { emitter ->
+            try {
+                emitter.onSuccess(userProfile.getDriveStore()!!)
+            } catch (e: Exception) {
+                emitter.onError(e)
+            }
+        }
     }
 
     @Throws(UnsupportedEncodingException::class)

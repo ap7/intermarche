@@ -16,4 +16,7 @@ interface StoreApi {
                @Path("nbMinResults") minResult: Int,
                @Query("locationLat") lat: Double,
                @Query("locationLong") long: Double): Single<Response<StoresSearchResponse>>
+
+    @GET("pdvs/v1/pdvs/{idStore}")
+    fun storeDetails(@Path("idStore") id: String): Single<StoreDetailsJson>
 }

@@ -27,6 +27,7 @@ import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.NetworkCheckoutRepository
 import com.intermarche.moninter.data.network.product.NetworkProductRepository
 import com.intermarche.moninter.data.network.product.ProductApi
+import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoSource
 import com.intermarche.moninter.domain.NetworkInfoStream
@@ -202,8 +203,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideAccountViewModel(userSession: UserSession, userProfile: UserProfile): AccountViewModel {
-        return AccountViewModel(userSession, userProfile)
+    fun provideAccountViewModel(userSession: UserSession, userProfile: UserProfile, localPreferences: LocalPreferences): AccountViewModel {
+        return AccountViewModel(userSession, userProfile, localPreferences)
     }
 
     @Provides
@@ -222,11 +223,15 @@ class AppModule(private val application: Application) {
                              gson: Gson,
                              signInApi: SignInApi,
                              accountApi: AccountApi,
+                             storeApi: StoreApi,
+                             userProfile: UserProfile,
                              genders: List<Gender>,
                              countries: List<Country>): SignInService {
         return DirectAccessSignInService(signInApi = signInApi,
                                          accountApi = accountApi,
+                                         storeApi = storeApi,
                                          onlinePreferences = onlinePreferences,
+                                         userProfile = userProfile,
                                          gson = gson,
                                          genders = genders,
                                          countries = countries)

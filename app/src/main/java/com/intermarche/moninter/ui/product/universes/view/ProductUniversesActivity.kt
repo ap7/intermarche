@@ -1,0 +1,64 @@
+package com.intermarche.moninter.ui.product.universes.view
+
+import android.app.Activity
+import android.os.Bundle
+import android.view.View
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
+import com.intermarche.moninter.ui.search.SearchActivity
+import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.rootView
+import io.reactivex.disposables.CompositeDisposable
+import javax.inject.Inject
+
+class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_activity, Type.SHELVES) {
+
+    companion object {
+        fun createIntent(source: Activity) = source.intentFor<ProductUniversesActivity>()
+    }
+
+    @Inject lateinit var viewModel: ProductUniversesViewModel
+    private lateinit var viewManager: ProductUniversesViewManager
+    private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
+
+    private val disposables = CompositeDisposable()
+
+
+    /* ***************** */
+    /*     Life cycle    */
+    /* ***************** */
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
+        findViewById<View>(R.id.home_toolbar_searchview).setOnClickListener {
+            goTo(SearchActivity.createIntent(this))
+        }
+        viewManager = ProductUniversesViewManager(rootView)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        disposables += viewModel.observeCategories()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { categories -> viewManager.setData(categories) }
+
+        disposables += viewModel.observeShoppingCart()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { (price, count) -> shoppingCartView.update(price, count) }
+    }
+
+    override fun onPause() {
+        disposables.clear()
+        super.onPause()
+    }
+}

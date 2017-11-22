@@ -9,6 +9,7 @@ import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.SignInApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.product.ProductApi
+import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.OnlinePreferences
 import dagger.Module
@@ -111,6 +112,14 @@ class NetworkModule {
         return buildRetrofit(okHttpClient = okHttpClient,
                              baseUrl = BuildConfig.SHOPPING_CART_API_BASE_URL,
                              gsonConverterFactory = gsonConverterFactory).create(ShoppingCartApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideProductCategoryApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory): ProductCategoryApi {
+        return buildRetrofit(okHttpClient = okHttpClient,
+                             baseUrl = BuildConfig.PRODUCT_CATEGORY_API_BASE_URL,
+                             gsonConverterFactory = gsonConverterFactory).create(ProductCategoryApi::class.java)
     }
 
 }

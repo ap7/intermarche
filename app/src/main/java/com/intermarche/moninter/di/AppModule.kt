@@ -1,21 +1,19 @@
 package com.intermarche.moninter.di
 
 import android.app.Application
-import android.arch.persistence.room.Room
 import android.content.Context
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.gson.Gson
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
+import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.local.MonInterDatabase
-import com.intermarche.moninter.data.local.MonInterSQliteOpenHelper
 import com.intermarche.moninter.data.local.PersistedShoppingCart
-import com.intermarche.moninter.data.local.ReactivePersistedShoppingCartEventRepository
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.network.NetworkProductRepository
 import com.intermarche.moninter.data.network.account.AccountApi
@@ -42,9 +40,11 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.SyncedShoppingCart
 import com.intermarche.moninter.domain.product.ProductRepository
+import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.home.HomeViewModel
+import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
@@ -107,24 +107,6 @@ class AppModule(private val application: Application) {
         val persistedShoppingCart = PersistedShoppingCart(memoryShoppingCart, db.productDao(), db.shoppingCartItemDao(), Executors.newSingleThreadExecutor())
         val syncedShoppingCart = SyncedShoppingCart(persistedShoppingCart, networkInfoStream, syncer)
         return ObservableShoppingCart(syncedShoppingCart)
-    }
-
-    @Provides
-    @Singleton
-    fun provideDatabase(application: Application): MonInterDatabase {
-        System.loadLibrary("sqliteX")
-        return Room.databaseBuilder(application,
-                                    MonInterDatabase::class.java, "MonInterDatabase")
-                .openHelperFactory { configuration ->
-                    MonInterSQliteOpenHelper(configuration.context, configuration.name, configuration.callback)
-                }
-                .build()
-    }
-
-    @Provides
-    @Singleton
-    fun provideShoppingCartEventRepository(db: MonInterDatabase): ShoppingCartEventRepository {
-        return ReactivePersistedShoppingCartEventRepository(db.shoppingCartEventDao())
     }
 
     @Provides
@@ -197,7 +179,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideShoppingCartViewModel(shoppingCart: ShoppingCart, shoppingCartSyncer: NetworkShoppingCartSyncer, locale: Locale): ShoppingCartViewModel {
-        return ShoppingCartViewModel(shoppingCart,locale, shoppingCartSyncer)
+        return ShoppingCartViewModel(shoppingCart, locale, shoppingCartSyncer)
     }
 
     @Provides
@@ -234,5 +216,19 @@ class AppModule(private val application: Application) {
                                          gson = gson,
                                          genders = genders,
                                          countries = countries)
+    }
+
+    @Provides
+    fun provideUniversesViewModel(productCategoryRepository: ProductCategoryRepository,
+                                  localPreferences: LocalPreferences,
+                                  shoppingCart: ShoppingCart,
+                                  locale: Locale): ProductUniversesViewModel {
+        return ProductUniversesViewModel(productCategoryRepository, localPreferences, shoppingCart, locale)
+    }
+
+    @Provides
+    fun provideProductCategoryRefreshStrategy(repository: ProductCategoryRepository,
+                                              localPreferences: LocalPreferences): ProductCategoryRefreshStrategy {
+        return ProductCategoryRefreshStrategy(repository, localPreferences)
     }
 }

@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ext.rx
 
 import io.reactivex.Scheduler
-import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers as RxSchedulers
 
 object ItmSchedulers {
@@ -14,7 +13,7 @@ object ItmSchedulers {
     fun init(computation: Scheduler = RxSchedulers.computation(),
              io: Scheduler = RxSchedulers.io(),
              trampoline: Scheduler = RxSchedulers.trampoline(),
-             mainThread: Scheduler = AndroidSchedulers.mainThread()) {
+             mainThread: Scheduler = RxSchedulers.trampoline()) {
 
         ItmSchedulers.io = io
         ItmSchedulers.computation = computation

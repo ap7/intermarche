@@ -14,7 +14,9 @@ import android.view.ViewStub
 import android.widget.ImageView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.RequestBuilder
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.bumptech.glide.request.RequestOptions
+import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.glide.GrayscaleTransformation
 import com.intermarche.moninter.utils.AnimationDuration.MEDIUM
 
@@ -122,7 +124,8 @@ fun ImageView.loadUrl(url: String?, vararg options: ImageOption) {
 }
 
 enum class ImageOption(val action: (RequestBuilder<Drawable>, Context) -> Unit) {
-    DISABLED({ requestBuilder, context -> requestBuilder.apply(RequestOptions().transform(GrayscaleTransformation(context))) })
+    DISABLED({ requestBuilder, context -> requestBuilder.apply(RequestOptions().transform(GrayscaleTransformation(context))) }),
+    ROUNDED_CORNERS({ requestBuilder, _ -> requestBuilder.apply(RequestOptions().transform(RoundedCorners(R.dimen.corner_radius))) })
 }
 
 fun ImageView.cancelUrlLoading() {

@@ -15,6 +15,7 @@ class SplashScreenActivity : AppCompatActivity() {
 
     @Inject lateinit var userSession: UserSession
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -27,3 +28,4 @@ class SplashScreenActivity : AppCompatActivity() {
         finish()
     }
 }
+

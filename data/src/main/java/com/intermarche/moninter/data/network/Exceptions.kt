@@ -28,3 +28,5 @@ class ServiceUnavailableException : Exception {
 class BadRequestException(val body: ResponseBody) : Exception()
 
 class UnauthorizedException(val body: ResponseBody) : Exception()
+
+class NotModifiedException() : Exception()

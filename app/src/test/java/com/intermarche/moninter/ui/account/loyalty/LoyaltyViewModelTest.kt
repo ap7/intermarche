@@ -1,12 +1,12 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import com.intermarche.moninter.data.IntermarcheUserProfile
+import com.intermarche.moninter.data.network.account.AccountService
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.auth.AuthProfile
-import com.intermarche.moninter.data.network.account.AccountService
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyFormModel
+import com.intermarche.moninter.ui.account.management.CompleteFormModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -41,7 +41,7 @@ class LoyaltyViewModelTest {
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
         viewModel = LoyaltyViewModel(mockedAccountService,
                                      userProfile,
-                                     form = LoyaltyFormModel(null),
+                                     form = CompleteFormModel(null),
                                      barcodeEmitter = PublishSubject.create(),
                                      countries = listOf(),
                                      genders = listOf(),

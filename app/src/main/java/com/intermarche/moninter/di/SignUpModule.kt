@@ -8,12 +8,14 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyFormModel
 import com.intermarche.moninter.ui.account.management.AccountAddressesViewModel
+import com.intermarche.moninter.ui.account.management.AccountCompleteFormViewModel
 import com.intermarche.moninter.ui.account.management.AccountCredentialsViewModel
 import com.intermarche.moninter.ui.account.management.AccountProfileViewModel
 import com.intermarche.moninter.ui.account.management.AccountProfileViewModel.AccountProfileFormModel
+import com.intermarche.moninter.ui.account.management.CompleteFormModel
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.SignUpFormModel
 import dagger.Module
@@ -32,9 +34,9 @@ class SignUpModule {
 
     @SignUpScope
     @Provides
-    fun provideLoyaltyCreationFormOptins(context: Context): List<LoyaltyFormModel.OptinValue> {
+    fun provideCompleteFormOptins(context: Context): List<CompleteFormModel.OptinValue> {
         return context.resources.getIntArray(R.array.optins_code)
-                .zip(context.resources.getStringArray(R.array.optins_label)) { code, label -> LoyaltyFormModel.OptinValue(code == 1, label) }
+                .zip(context.resources.getStringArray(R.array.optins_label)) { code, label -> CompleteFormModel.OptinValue(code == 1, label) }
     }
 
     @SignUpScope
@@ -44,7 +46,7 @@ class SignUpModule {
                                countries: List<Country>,
                                genders: List<Gender>,
                                optinValues: List<SignUpFormModel.OptinValue>): SignUpViewModel {
-        val form = SignUpFormModel(defaultCountry = countries.find { it.code == Country.FRANCE_CODE })
+        val form = SignUpFormModel(defaultCountry = countries.france)
         return SignUpViewModel(accountService, userPreferences, form, countries, genders, optinValues, true)
     }
 
@@ -55,8 +57,8 @@ class SignUpModule {
                                 barCodeEmitter: PublishSubject<Barcode>,
                                 countries: List<Country>,
                                 genders: List<Gender>,
-                                optinValues: List<LoyaltyFormModel.OptinValue>): LoyaltyViewModel {
-        val form = LoyaltyFormModel(defaultCountry = countries.find { it.code == Country.FRANCE_CODE })
+                                optinValues: List<CompleteFormModel.OptinValue>): LoyaltyViewModel {
+        val form = CompleteFormModel(defaultCountry = countries.france)
         return LoyaltyViewModel(accountService, userProfile, form, barCodeEmitter, countries, genders, optinValues, true)
     }
 
@@ -73,5 +75,16 @@ class SignUpModule {
     @SignUpScope
     @Provides
     fun provideAccountCredientialsViewModel(accountService: AccountService,
-                                           userProfile: UserProfile): AccountCredentialsViewModel = AccountCredentialsViewModel(accountService, userProfile)
+                                            userProfile: UserProfile): AccountCredentialsViewModel = AccountCredentialsViewModel(accountService, userProfile)
+
+    @SignUpScope
+    @Provides
+    fun provideAccountCompleteFormViewModel(accountService: AccountService,
+                                            userProfile: UserProfile,
+                                            countries: List<Country>,
+                                            genders: List<Gender>,
+                                            optinValues: List<CompleteFormModel.OptinValue>): AccountCompleteFormViewModel {
+        val form = CompleteFormModel(defaultCountry = countries.france)
+        return AccountCompleteFormViewModel(accountService, userProfile, form, countries, genders, optinValues)
+    }
 }

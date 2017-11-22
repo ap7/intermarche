@@ -37,7 +37,7 @@ import java.util.Locale
 import javax.inject.Inject
 
 
-class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_form_activity) {
+class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.complete_form_layout) {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<LoyaltyFormActivity>()
@@ -45,27 +45,27 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_form_activity) 
 
     @Inject override lateinit var viewModel: LoyaltyViewModel
 
-    private val scrollView by bindView<ScrollView>(R.id.loyalty_creation_form_scrollview)
-    private val genderSpinner by bindView<AutoCompleteSpinner>(R.id.loyalty_creation_form_gender_autocomplete)
-    private val lastNameInput by bindView<FormTextInputLayout>(R.id.loyalty_creation_form_textinput_lastname)
-    private val firstNameInput by bindView<FormTextInputLayout>(R.id.loyalty_creation_form_textinput_firstname)
-    private val emailInput by bindView<FormTextInputLayout>(R.id.loyalty_creation_form_textinput_email)
-    private val addressInput by bindView<FormTextInputLayout>(R.id.loyalty_creation_textinput_address)
-    private val birthDate by bindView<FormTextInputLayout>(R.id.loyalty_creation_form_textinput_birthdate)
-    private val buildingInput by bindView<FormTextInputLayout>(R.id.loyalty_creation_textinput_building)
-    private val sublocalityInput by bindView<FormTextInputLayout>(R.id.loyalty_creation_textinput_locality)
-    private val cityInput by bindView<FormTextInputLayout>(R.id.loyalty_creation_textinput_city)
-    private val postCodeInput by bindView<FormTextInputLayout>(R.id.loyalty_creation_textinput_postcode)
-    private val countrySpinner by bindView<AutoCompleteSpinner>(R.id.loyalty_creation_country_autocomplete)
-    private val phoneInput by bindView<FormTextInputLayout>(R.id.loyalty_creation_form_textinput_phone)
+    private val scrollView by bindView<ScrollView>(R.id.complete_form_scrollview)
+    private val genderSpinner by bindView<AutoCompleteSpinner>(R.id.complete_form_gender_autocomplete)
+    private val lastNameInput by bindView<FormTextInputLayout>(R.id.complete_form_textinput_lastname)
+    private val firstNameInput by bindView<FormTextInputLayout>(R.id.complete_form_textinput_firstname)
+    private val emailInput by bindView<FormTextInputLayout>(R.id.complete_form_textinput_email)
+    private val addressInput by bindView<FormTextInputLayout>(R.id.complete_form_textinput_address)
+    private val birthDate by bindView<FormTextInputLayout>(R.id.complete_form_textinput_birthdate)
+    private val buildingInput by bindView<FormTextInputLayout>(R.id.complete_form_textinput_building)
+    private val sublocalityInput by bindView<FormTextInputLayout>(R.id.complete_form_textinput_locality)
+    private val cityInput by bindView<FormTextInputLayout>(R.id.complete_form_textinput_city)
+    private val postCodeInput by bindView<FormTextInputLayout>(R.id.complete_form_textinput_postcode)
+    private val countrySpinner by bindView<AutoCompleteSpinner>(R.id.complete_form_country_autocomplete)
+    private val phoneInput by bindView<FormTextInputLayout>(R.id.complete_form_textinput_phone)
 
-    private val optinSmsInput by bindView<FormTextInputLayout>(R.id.loyalty_creation_textinput_optin_sms)
-    private val optinSms by bindView<AutoCompleteSpinner>(R.id.loyalty_creation_optin_sms_autocomplete)
-    private val optinEmail by bindView<AutoCompleteSpinner>(R.id.loyalty_creation_optin_email_autocomplete)
-    private val optinMail by bindView<AutoCompleteSpinner>(R.id.loyalty_creation_optin_mail_autocomplete)
-    private val optinShareDetails by bindView<AutoCompleteSpinner>(R.id.loyalty_creation_optin_share_details_autocomplete)
+    private val optinSmsInput by bindView<FormTextInputLayout>(R.id.complete_form_textinput_optin_sms)
+    private val optinSms by bindView<AutoCompleteSpinner>(R.id.complete_form_optin_sms_autocomplete)
+    private val optinEmail by bindView<AutoCompleteSpinner>(R.id.complete_form_optin_email_autocomplete)
+    private val optinMail by bindView<AutoCompleteSpinner>(R.id.complete_form_optin_mail_autocomplete)
+    private val optinShareDetails by bindView<AutoCompleteSpinner>(R.id.complete_form_optin_share_details_autocomplete)
 
-    private val button by bindView<Button>(R.id.loyalty_creation_form_next_button)
+    private val button by bindView<Button>(R.id.complete_form_next_button)
 
     private val formValidator = FormValidator()
 

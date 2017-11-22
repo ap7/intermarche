@@ -43,7 +43,6 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
     private val newPasswordLayout by bindView<FormTextInputLayout>(R.id.account_credentials_new_password_input_layout)
     private val newPasswordInput by bindView<TextInputEditText>(R.id.account_credentials_new_password_input)
 
-
     private val compositeDisposable = CompositeDisposable()
 
     private var snackbar: Snackbar? = null
@@ -88,6 +87,7 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
             textChangeListener = { viewModel.currentPassword = it }
         }
 
+        modifyPasswordButton.setOnClickListener { submitPasswordChange() }
         newPasswordLayout.apply {
             validator = Field.PasswordField::validate
             textChangeListener = { viewModel.newPassword = it }
@@ -161,6 +161,8 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
 
     private fun clearPasswordInputs() {
         newPasswordLayout.text = ""
+        newPasswordLayout.clearFocus()
         currentPasswordLayout.text = ""
+        currentPasswordLayout.clearFocus()
     }
 }

@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ObservableShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
@@ -69,7 +70,7 @@ class ObservableShoppingCartTest {
         shoppingCart.add(puProduct)
         shoppingCart.add(puProduct)
         shoppingCart.observe().subscribe(observer)
-        shoppingCart.update(puProduct.ean13, 1)
+        shoppingCart.addOrUpdate(puProduct, 1)
         observer.assertValueCount(2)
         observer.assertValueAt(1) { (price, count, items) ->
             price == shoppingCart.totalPrice

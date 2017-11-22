@@ -21,10 +21,6 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
     private val items = ConcurrentHashMap<String, Item>()
     private val lock = ReentrantReadWriteLock()
 
-    init {
-        setItems(items)
-    }
-
     override var totalPrice: Double = 0.0
         private set(value) {
             field = Math.round(value * 100.0) / 100.0
@@ -36,100 +32,52 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
     override var countTotal: Int = 0
         private set
 
-    override fun setItems(items: Collection<Item>) {
-        lock.write {
-            clear(false)
-            items.forEach { item -> (0 until item.units).forEach { add(item.product, false) } }
-            listeners.forEach { it.onReset(items) }
-        }
+    init {
+        setItems(items)
     }
 
     override fun get(ean13: String) = lock.read { items[ean13] }
 
     override fun contains(ean13: String) = lock.read { get(ean13) != null }
 
-    override fun add(product: Product): Item = add(product, true)
+    override fun addOrUpdate(product: Product, units: Int): Item {
+        require(units > 0) { "Units should be 1 or greater. If you want to remove a product use 'delete()'" }
 
-    private fun add(product: Product, notify: Boolean): Item {
-        return lock.write {
-            val item = items[product.ean13]?.let {
-                totalPrice -= it.price
-                val newQuantity = it.quantity + product.quantityInterval
-                val newPrice = product.computePrice(newQuantity)
-                it.copy(product = product, quantity = newQuantity, price = newPrice, units = it.units + 1)
-            } ?: ShoppingCart.Item(product,
-                                   product.minQuantity,
-                                   product.computePrice(product.minQuantity), 1)
+        val (oldItem, newItem) = lock.write {
+            val oldItem = removeProduct(product.ean13)
+            val newItem = addOrUpdateProduct(product, units)
+            oldItem to newItem
+        }
 
-            when (product.type) {
-                PU -> countTotal++
-                PPV, PVI, PUV, PUP -> if (!contains(product.ean13)) countTotal++
-            }
-            totalPrice += item.price
-            item.apply { items[product.ean13] = this }
-        }.apply {
-            if (notify) listeners.forEach { it.onProductAdded(product) }
+        if (oldItem == null) {
+            listeners.forEach { it.onProductAdded(product) }
+        } else {
+            listeners.forEach { it.onProductUpdated(product, oldItem.units, newItem.units) }
+        }
+
+        return newItem
+    }
+
+    override fun delete(product: Product) {
+        lock.write { removeProduct(product.ean13) }?.also { oldItem ->
+            listeners.forEach { it.onProductUpdated(product, oldItem.units, 0) }
         }
     }
 
-    override fun update(ean13: String, units: Int): Item? = update(ean13, units, true)
+    override fun getItems(): Collection<Item> = lock.read { items.values.toList() }
 
-    private fun update(ean13: String, units: Int, notify: Boolean): Item? {
-        return lock.write {
-            val oldItem = items[ean13]
-            val newItem = oldItem?.let {
-                val product = it.product
-                totalPrice -= it.price
-                when (product.type) {
-                    PU -> countTotal -= it.quantity
-                    PPV, PVI, PUV, PUP -> countTotal--
-                }
-
-                if (units == 0) {
-                    items.remove(ean13)
-                    null
-                } else {
-                    when (product.type) {
-                        PU -> countTotal += units
-                        PPV, PVI, PUV, PUP -> countTotal++
-                    }
-                    val newQuantity = product.minQuantity + product.quantityInterval * (units - 1)
-                    val newPrice = product.computePrice(newQuantity)
-                    val newItem = it.copy(quantity = newQuantity, price = newPrice, units = units)
-                    items[ean13] = newItem
-                    totalPrice += newItem.price
-                    newItem
-                }
-            }
-            oldItem to newItem
-        }.also { (oldItem, newItem) ->
-            if (notify) {
-                oldItem?.let {
-                    listeners.forEach { it.onProductUpdated(oldItem.product, oldItem.units, newItem?.units ?: 0) }
-                }
-            }
-        }.let { (_, newItem) -> newItem }
-    }
-
-    override fun getItems(): Collection<Item> {
-        return lock.read { items.values.toList() }
+    override fun setItems(items: Collection<Item>) {
+        lock.write {
+            reset()
+            items.forEach { item -> addOrUpdateProduct(item.product, item.units) }
+            listeners.forEach { it.onReset(items) }
+        }
     }
 
     override fun clear() {
-        clear(true)
+        val previousState = lock.write { reset() }
+        listeners.forEach { it.onClear(previousState) }
     }
-
-    private fun clear(notify: Boolean) {
-        val previousState = lock.write {
-            val previousState = getItems()
-            items.clear()
-            totalPrice = 0.0
-            countTotal = 0
-            previousState
-        }
-        if (notify) listeners.forEach { it.onClear(previousState) }
-    }
-
 
     override fun iterator(): Iterator<Item> = items.values.iterator()
 
@@ -140,5 +88,36 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
 
     override fun removeListener(listener: OnShoppingCartChangeListener) {
         listeners.remove(listener)
+    }
+
+    private fun removeProduct(ean13: String): Item? {
+        return items[ean13]?.also {
+            val oldProduct = it.product
+            totalPrice -= it.price
+            when (oldProduct.type) {
+                PU -> countTotal -= it.quantity
+                PPV, PVI, PUV, PUP -> countTotal--
+            }
+            items.remove(ean13)
+        }
+    }
+
+    private fun addOrUpdateProduct(product: Product, units: Int): Item {
+        val newItem = Item.create(product, units)
+        when (newItem.product.type) {
+            PU -> countTotal += newItem.units
+            PPV, PVI, PUV, PUP -> countTotal++
+        }
+        totalPrice += newItem.price
+        items[product.ean13] = newItem
+        return newItem
+    }
+
+    private fun reset(): Collection<Item> {
+        val oldItems = getItems()
+        items.clear()
+        totalPrice = 0.0
+        countTotal = 0
+        return oldItems
     }
 }

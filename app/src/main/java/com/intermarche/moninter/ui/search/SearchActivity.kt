@@ -62,11 +62,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
-        viewModel.updateShoppingCart(product.ean13, newQuantity)
+        viewModel.addOrUpdateShoppingCart(product, newQuantity)
     }
 
     override fun onShoppingCartClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model) {
-        viewModel.addToShoppingCart(model.product)
+        viewModel.addOrUpdateShoppingCart(model.product, 1)
     }
 
     override fun onShoppingCartQuantityClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model) {

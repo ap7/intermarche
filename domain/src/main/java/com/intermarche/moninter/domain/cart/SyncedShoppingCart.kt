@@ -11,6 +11,7 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
                          networkInfoStream: NetworkInfoStream,
                          private val syncer: ShoppingCartSyncer) : ShoppingCart by shoppingCart, OnShoppingCartChangeListener {
 
+
     init {
         shoppingCart.addListener(this)
         networkInfoStream.observeNetworkInfo().filter { it.isConnected }.subscribe { syncer.sync() }

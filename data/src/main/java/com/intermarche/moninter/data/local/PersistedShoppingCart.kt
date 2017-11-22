@@ -19,23 +19,23 @@ class PersistedShoppingCart(private val shoppingCart: ShoppingCart,
     }
 
     override fun onProductAdded(product: Product) {
-        executor.execute { insertOrUpdate(product) }
+        executor.execute {
+            val item = get(product.ean13)!!
+            productDao.insertOrUpdate(product.toProductEntity())
+            shoppingCartItemDao.insert(ShoppingCartItemEntity(item.product.ean13, item.units))
+        }
     }
 
     override fun onProductUpdated(product: Product, previousQuantity: Int, newQuantity: Int) {
         executor.execute {
             if (newQuantity == 0) {
+                productDao.insertOrUpdate(product.toProductEntity())
                 shoppingCartItemDao.delete(product.ean13)
             } else {
-                insertOrUpdate(product)
+                val item = get(product.ean13)!!
+                productDao.insertOrUpdate(product.toProductEntity())
+                shoppingCartItemDao.insert(ShoppingCartItemEntity(item.product.ean13, item.units))
             }
-        }
-    }
-
-    private fun insertOrUpdate(product: Product) {
-        get(product.ean13)!!.let { item ->
-            productDao.insertOrUpdate(item.product.toProductEntity())
-            shoppingCartItemDao.insert(ShoppingCartItemEntity(item.product.ean13, item.units))
         }
     }
 

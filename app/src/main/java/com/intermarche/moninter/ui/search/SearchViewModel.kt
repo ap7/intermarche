@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductRepository
@@ -103,16 +104,12 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
         sortOrderRelay.accept(sortOrder)
     }
 
-    fun addToShoppingCart(product: Product): ShoppingCart.Item {
-        return shoppingCart.add(product)
-    }
-
     fun getShoppingCartItem(ean13: String): ShoppingCart.Item? {
-        return shoppingCart.get(ean13)
+        return shoppingCart[ean13]
     }
 
-    fun updateShoppingCart(ean13: String, newQuantity: Int): ShoppingCart.Item? {
-        return shoppingCart.update(ean13, newQuantity)
+    fun addOrUpdateShoppingCart(product: Product, newQuantity: Int): ShoppingCart.Item? {
+        return shoppingCart.addOrUpdate(product, newQuantity)
     }
 
     fun observeShoppingCart(): Observable<Triple<String, Int, Collection<ShoppingCart.Item>>> {

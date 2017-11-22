@@ -10,6 +10,7 @@ import com.intermarche.moninter.data.local.ShoppingCartItemDao
 import com.intermarche.moninter.data.local.toPair
 import com.intermarche.moninter.data.local.toProduct
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
+import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
@@ -77,7 +78,7 @@ class PersistedShoppingCartTest {
     fun should_update_shopping_cart_item_when_update() {
         val product = newProduct(1)
         persistedCart.add(product)
-        persistedCart.update(product.ean13, 8)
+        persistedCart.addOrUpdate(product, 8)
 
         expect.that(productDao.getAll().size).isEqualTo(1)
         expect.that(cartItemDao.getAll().first().toPair()).isEqualTo(product to 8)
@@ -116,8 +117,9 @@ class PersistedShoppingCartTest {
 
     @Test
     fun should_delete_cart_item_when_update_to_zero() {
-        persistedCart.add(newProduct(1))
-        persistedCart.update("1", 0)
+        val product = newProduct(1)
+        persistedCart.add(product)
+        persistedCart.delete(product)
 
         Truth.assertThat(cartItemDao.getAll().isEmpty())
     }

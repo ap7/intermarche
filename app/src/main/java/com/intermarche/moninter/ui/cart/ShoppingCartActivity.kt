@@ -16,10 +16,14 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MOCK_PRODUCT_A
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartView.State.FILLED
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
+import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.widget.LoadingButton
+import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -27,6 +31,7 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
 import java.util.Currency
 import java.util.Locale
 import javax.inject.Inject
@@ -40,6 +45,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     @Inject lateinit var viewModel: ShoppingCartViewModel
     @Inject lateinit var locale: Locale
 
+    private val button by bindView<LoadingButton>(R.id.footer_button)
+
     private val view by unsafeLazy {
         rootView.let {
             ShoppingCartView(FilledCartView(it.findViewById(R.id.filled_view),
@@ -47,11 +54,35 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                             { viewModel.deleteFromShoppingCart(it.product) }),
                              EmptyCartView(it,
                                            { goTo(FavouriteActivity.createIntent(this)) }),
-                             FooterCartView(it.findViewById(R.id.shopping_cart_footer_view),
-                                            {/*Call validation WS*/}),
+                             FooterCartView(it.findViewById(R.id.shopping_cart_footer),
+                                            R.string.shopping_cart_footer_validate_action,
+                                            { validateCart() }),
                              onStateChange = { invalidateOptionsMenu() })
         }
     }
+
+    private fun validateCart() {
+        disposables += viewModel.observeDeliverySlots()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe { button.startAnimation() }
+                .doFinally { button.revertAnimation() }
+                .subscribe(
+                        {
+                            injector.checkoutComponent(it)
+                            goTo(DeliveryMethodsActivity.createIntent(this))
+                        },
+                        { e ->
+                            when (e) {
+                            //TODO Display alert
+                                is MinimumOrderAmountNotReachedException -> Timber.i("Minimum commande non atteint")
+                                else -> Timber.e(e)
+                            }
+
+                        }
+                )
+    }
+
     private var dialog: AlertDialog? = null
 
     private val disposables = CompositeDisposable()

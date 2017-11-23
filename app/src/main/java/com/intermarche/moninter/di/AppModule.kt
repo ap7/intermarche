@@ -15,7 +15,6 @@ import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.PersistedShoppingCart
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
-import com.intermarche.moninter.data.network.NetworkProductRepository
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.AccountService
 import com.intermarche.moninter.data.network.account.DirectAccessSignInService
@@ -24,6 +23,9 @@ import com.intermarche.moninter.data.network.account.SignInApi
 import com.intermarche.moninter.data.network.account.SignInService
 import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
+import com.intermarche.moninter.data.network.checkout.CheckoutApi
+import com.intermarche.moninter.data.network.checkout.NetworkCheckoutRepository
+import com.intermarche.moninter.data.network.product.NetworkProductRepository
 import com.intermarche.moninter.data.network.product.ProductApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoSource
@@ -39,6 +41,7 @@ import com.intermarche.moninter.domain.cart.ObservableShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.SyncedShoppingCart
+import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.product.ProductRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.ui.account.management.AccountViewModel
@@ -169,6 +172,11 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
+    fun provideCheckoutRepository(checkoutApi: CheckoutApi): CheckoutRepository {
+        return NetworkCheckoutRepository(checkoutApi)
+    }
+
+    @Provides
     fun provideSearchViewModel(networkInfoStream: NetworkInfoStream,
                                productRepository: ProductRepository,
                                shoppingCart: ShoppingCart,
@@ -178,8 +186,12 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideShoppingCartViewModel(shoppingCart: ShoppingCart, shoppingCartSyncer: NetworkShoppingCartSyncer, locale: Locale): ShoppingCartViewModel {
-        return ShoppingCartViewModel(shoppingCart, locale, shoppingCartSyncer)
+    fun provideShoppingCartViewModel(shoppingCart: ShoppingCart, shoppingCartSyncer: NetworkShoppingCartSyncer,checkoutRepository: CheckoutRepository,
+                                     localPreferences: LocalPreferences, locale: Locale): ShoppingCartViewModel {
+        return ShoppingCartViewModel(shoppingCart= shoppingCart, shoppingCartSyncer= shoppingCartSyncer,
+                                     checkoutRepository = checkoutRepository,
+                                     localPreferences = localPreferences,
+                                     locale = locale)
     }
 
     @Provides

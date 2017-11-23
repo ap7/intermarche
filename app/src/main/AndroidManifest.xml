@@ -29,8 +29,8 @@
 
         <activity android:name=".ui.account.management.AccountProfileActivity"
                   android:label="@string/account_profile_title"
-                  android:windowSoftInputMode="adjustPan"
-                  android:parentActivityName=".ui.account.management.AccountInfoActivity"/>
+                  android:parentActivityName=".ui.account.management.AccountInfoActivity"
+                  android:windowSoftInputMode="adjustPan"/>
 
         <activity android:name=".ui.account.management.AccountAddressesActivity"
                   android:label="@string/account_info_addresses_title"
@@ -109,6 +109,10 @@
 
         <activity android:name=".ui.account.signup.SignUpSuccessActivity"
                   android:label="@string/signup_success_title"/>
+
+        <activity android:name=".ui.checkout.DeliveryMethodsActivity"
+                  android:label="@string/checkout_delivery_methods_title"
+                  android:parentActivityName=".ui.cart.ShoppingCartActivity"/>
 
         <activity android:name=".ui.favourite.FavouriteActivity"/>
 

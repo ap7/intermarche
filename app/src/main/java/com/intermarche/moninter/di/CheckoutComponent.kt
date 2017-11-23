@@ -1,0 +1,30 @@
+package com.intermarche.moninter.di
+
+import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.ui.checkout.DeliveryDrive24Fragment
+import com.intermarche.moninter.ui.checkout.DeliveryDriveFragment
+import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
+import com.intermarche.moninter.ui.checkout.DeliveryPickupFragment
+import com.intermarche.moninter.ui.checkout.DeliveryShippingFragment
+import dagger.BindsInstance
+import dagger.Subcomponent
+
+@CheckoutScope
+@Subcomponent(modules = arrayOf(CheckoutModule::class))
+interface CheckoutComponent {
+
+    fun inject(activity: DeliveryMethodsActivity)
+
+    fun inject(fragment: DeliveryDriveFragment)
+    fun inject(fragment: DeliveryDrive24Fragment)
+    fun inject(fragment: DeliveryPickupFragment)
+    fun inject(fragment: DeliveryShippingFragment)
+
+    @dagger.Subcomponent.Builder
+    interface Builder {
+        @BindsInstance
+        fun checkoutMethods(checkoutMethods: CheckoutMethods): Builder
+        fun checkoutModule(module: CheckoutModule): Builder
+        fun build(): CheckoutComponent
+    }
+}

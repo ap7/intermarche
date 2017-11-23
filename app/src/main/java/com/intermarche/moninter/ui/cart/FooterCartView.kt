@@ -8,13 +8,18 @@ import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 
 class FooterCartView(private val view: ViewGroup,
-                     validateCart: () -> Unit) {
+                     actionNameResource: Int,
+                     actionCart: () -> Unit) {
 
     private val itemCountView = view.findViewById<TextView>(R.id.footer_count_items)
     private val priceView = view.findViewById<TextView>(R.id.footer_price)
 
     init {
-        view.findViewById<Button>(R.id.footer_button).setOnClickListener { validateCart() }
+        view.findViewById<Button>(R.id.footer_button).apply {
+            setOnClickListener { actionCart() }
+            setText(actionNameResource)
+        }
+
     }
 
     fun hide() {

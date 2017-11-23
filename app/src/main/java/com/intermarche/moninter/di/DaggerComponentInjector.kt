@@ -1,10 +1,12 @@
 package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
+import com.intermarche.moninter.domain.checkout.CheckoutMethods
 
 class DaggerComponentInjector(private val application: MonInterApplication) {
 
     private var signUpComponent: SignUpComponent? = null
+    private var checkoutComponent: CheckoutComponent? = null
 
     fun appComponent(): AppComponent = application.component
 
@@ -22,6 +24,18 @@ class DaggerComponentInjector(private val application: MonInterApplication) {
         return application.component.signInComponentBuilder()
                 .signInModule(SignInModule())
                 .build()
+    }
+
+    fun checkoutComponent(checkoutMethods: CheckoutMethods? = null): CheckoutComponent {
+        return checkoutComponent ?: application.component.checkoutComponentBuilder()
+                .checkoutModule(CheckoutModule())
+                .apply { checkoutMethods?.let { checkoutMethods(it) } }
+                .build().apply { checkoutComponent = this }
+    }
+
+
+    fun releaseCheckoutComponent() {
+        checkoutComponent = null
     }
 
 }

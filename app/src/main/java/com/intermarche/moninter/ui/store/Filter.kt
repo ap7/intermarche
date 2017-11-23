@@ -40,8 +40,8 @@ class StoreServiceFilter(private val algorithm: FilterAlgorithm<StoreCellLayout.
 
                         Store.AccessMode.DRIVE -> mask or StoreService.DRIVE.value
                         Store.AccessMode.DRIVE24 -> mask or StoreService.DRIVE24.value
-                        Store.AccessMode.DRIVE_PEDESTRIAN -> mask or StoreService.DRIVE_PEDESTRIAN.value
-                        Store.AccessMode.DELIVERY -> mask or StoreService.DELIVERY.value
+                        Store.AccessMode.PICKUP -> mask or StoreService.DRIVE_PEDESTRIAN.value
+                        Store.AccessMode.SHIPPING -> mask or StoreService.DELIVERY.value
                     }
                 }
                 store.services?.let {

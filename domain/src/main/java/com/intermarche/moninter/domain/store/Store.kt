@@ -47,8 +47,8 @@ data class Store @ParcelConstructor constructor(
     enum class AccessMode(val value: String, val label: String) {
         DRIVE("D", "Drive Auto"),
         DRIVE24("D24", "Drive 24"),
-        DRIVE_PEDESTRIAN("DP", "Retrait"),
-        DELIVERY("LAD", "Livraison");
+        PICKUP("DP", "Retrait"),
+        SHIPPING("LAD", "Livraison");
 
         companion object {
             private val map = AccessMode.values().associateBy(AccessMode::value)

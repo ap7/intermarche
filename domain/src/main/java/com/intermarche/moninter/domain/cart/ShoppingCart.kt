@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.cart
 
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.product.Product
 
 interface ShoppingCart : Iterable<Item> {
     val totalPrice: Double
@@ -14,9 +14,9 @@ interface ShoppingCart : Iterable<Item> {
 
     fun getItems(): Collection<Item>
 
-    fun add(product: Product): Item
+    fun addOrUpdate(product: Product, units: Int): Item
 
-    fun update(ean13: String, units: Int): Item?
+    fun delete(product: Product)
 
     operator fun get(ean13: String): Item?
 
@@ -48,4 +48,9 @@ interface ShoppingCart : Iterable<Item> {
         fun onReset(items: Collection<Item>)
     }
 
+}
+
+fun ShoppingCart.add(product: Product): Item {
+    val existingUnits = get(product.ean13)?.units ?: 0
+    return addOrUpdate(product, existingUnits + 1)
 }

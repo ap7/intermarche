@@ -4,6 +4,7 @@ import com.google.common.truth.Expect
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
@@ -86,7 +87,7 @@ class MemoryShoppingCartTest {
     fun should_update_item_when_decrease_product_quantity() {
         (1..3).forEach { shoppingCart.add(puProduct) }
 
-        val item = shoppingCart.update(puProduct.ean13, 2)
+        val item = shoppingCart.addOrUpdate(puProduct, 2)
 
         expect.that(shoppingCart).isNotEmpty()
         expect.that(item).isEqualTo(ShoppingCart.Item(quantity = 2,
@@ -98,15 +99,9 @@ class MemoryShoppingCartTest {
     @Test
     fun should_remove_item_from_cart_when_quantity_is_0() {
         shoppingCart.add(puProduct)
-        shoppingCart.update(puProduct.ean13, 0)
+        shoppingCart.delete(puProduct)
 
         expect.that(shoppingCart).isEmpty()
-    }
-
-    @Test
-    fun should_return_null_when_remove_item_that_does_not_exist() {
-        val item = shoppingCart.update("fake_ean13", 1)
-        Truth.assertThat(item).isNull()
     }
 
     @Test
@@ -122,7 +117,7 @@ class MemoryShoppingCartTest {
         val expectedTotalCount = 10
         (1..expectedTotalCount).forEach { shoppingCart.add(puProduct) }
 
-        shoppingCart.update(puProduct.ean13, expectedTotalCount - 1)
+        shoppingCart.addOrUpdate(puProduct, expectedTotalCount - 1)
         Truth.assertThat(shoppingCart.countTotal).isEqualTo(expectedTotalCount - 1)
     }
 
@@ -135,7 +130,7 @@ class MemoryShoppingCartTest {
     @Test
     fun should_decrease_total_count_when_remove_pup_product_that_does_not_exist_anymore() {
         shoppingCart.add(pviProduct)
-        shoppingCart.update(pviProduct.ean13, 0)
+        shoppingCart.delete(pviProduct)
 
         Truth.assertThat(shoppingCart.countTotal).isEqualTo(0)
     }
@@ -144,7 +139,7 @@ class MemoryShoppingCartTest {
     fun should_not_decrease_total_count_when_remove_pup_product_that_still_exists() {
         shoppingCart.add(pviProduct)
         shoppingCart.add(pviProduct)
-        shoppingCart.update(pviProduct.ean13, 1)
+        shoppingCart.addOrUpdate(pviProduct, 1)
 
         Truth.assertThat(shoppingCart.countTotal).isEqualTo(1)
     }
@@ -197,14 +192,14 @@ class MemoryShoppingCartTest {
     @Test
     fun should_update_price_when_remove_pu_product() {
         (1..10).forEach { shoppingCart.add(puProduct) }
-        shoppingCart.update(puProduct.ean13, 9)
+        shoppingCart.addOrUpdate(puProduct, 9)
         Truth.assertThat(shoppingCart.totalPrice).isEqualTo(66.87)
     }
 
     @Test
     fun should_update_price_when_remove_pup_product() {
         (1..10).forEach { shoppingCart.add(pviProduct) }
-        shoppingCart.update(pviProduct.ean13, 9)
+        shoppingCart.addOrUpdate(pviProduct, 9)
         Truth.assertThat(shoppingCart.totalPrice).isEqualTo(16.76)
     }
 
@@ -220,11 +215,16 @@ class MemoryShoppingCartTest {
         }
 
         (1..3).forEach {
-            shoppingCart.update(p1.ean13, 0)
-            shoppingCart.update(p2.ean13, 0)
-            shoppingCart.update(p3.ean13, 0)
+            shoppingCart.delete(p1)
+            shoppingCart.delete(p2)
+            shoppingCart.delete(p3)
         }
 
         Truth.assertThat(shoppingCart.totalPrice).isZero()
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun should_throw_illegal_argument_exception_when_update_with_0() {
+        shoppingCart.addOrUpdate(puProduct, 0)
     }
 }

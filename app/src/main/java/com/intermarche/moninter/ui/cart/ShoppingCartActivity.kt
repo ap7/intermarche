@@ -44,7 +44,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         rootView.let {
             ShoppingCartView(FilledCartView(it.findViewById(R.id.filled_view),
                                             { showQuantityPicker(it) },
-                                            { viewModel.updateShoppingCart(it.product.ean13, 0) }),
+                                            { viewModel.deleteFromShoppingCart(it.product) }),
                              EmptyCartView(it,
                                            { goTo(FavouriteActivity.createIntent(this)) }),
                              FooterCartView(it.findViewById(R.id.shopping_cart_footer_view),
@@ -123,7 +123,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
             setTitle(R.string.shopping_cart_dialog_empty_title)
             setMessage(R.string.shopping_cart_dialog_empty_message)
             setPositiveButton(R.string.shopping_cart_dialog_empty_action_delete) { dialog, _ ->
-                viewModel.emptyShoppingCart()
+                viewModel.clearShoppingCart()
                 dialog.dismiss()
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
@@ -138,10 +138,10 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.units)
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
-        viewModel.updateShoppingCart(product.ean13, newQuantity)
+        viewModel.addOrUpdateToShoppingCart(product, newQuantity)
         if (oldQuantity != 0 && newQuantity == 0) {
             displaySnackbar(R.string.shopping_cart_cancel_deletion_message, R.string.shopping_cart_cancel_deletion_action, Snackbar.LENGTH_LONG) {
-                viewModel.addToShoppingCart(product, oldQuantity)
+                viewModel.addOrUpdateToShoppingCart(product, oldQuantity)
             }
         }
     }

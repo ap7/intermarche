@@ -21,16 +21,15 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     fun observeShoppingCart(): Observable<Triple<String, Int, Collection<Item>>> = shoppingCart.asObservable()
             .map { (price, count, items) -> Triple(PriceFormatter.format(locale, currency, price), count, items) }
 
-    fun updateShoppingCart(ean13: String, quantity: Int) {
-        shoppingCart.update(ean13, quantity)
+    fun deleteFromShoppingCart(product: Product){
+        shoppingCart.delete(product)
     }
 
-    fun addToShoppingCart(product: Product, quantity: Int) {
-        shoppingCart.add(product)
-        if (quantity > 1) shoppingCart.update(product.ean13, quantity)
+    fun addOrUpdateToShoppingCart(product: Product, quantity: Int) {
+        shoppingCart.addOrUpdate(product, quantity)
     }
 
-    fun emptyShoppingCart() {
+    fun clearShoppingCart() {
         shoppingCart.clear()
     }
 }

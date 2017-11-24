@@ -21,9 +21,8 @@ import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
+import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -45,8 +44,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     @Inject lateinit var viewModel: ShoppingCartViewModel
     @Inject lateinit var locale: Locale
 
-    private val button by bindView<LoadingButton>(R.id.footer_button)
-
     private val view by unsafeLazy {
         rootView.let {
             ShoppingCartView(FilledCartView(it.findViewById(R.id.filled_view),
@@ -65,8 +62,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         disposables += viewModel.observeDeliverySlots()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { button.startAnimation() }
-                .doFinally { button.revertAnimation() }
+                .doOnSubscribe { view.startLoading() }
+                .doFinally { view.stopLoading() }
                 .subscribe(
                         {
                             injector.checkoutComponent(it)

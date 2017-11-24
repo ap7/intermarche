@@ -76,11 +76,11 @@
     <string name="delivery_drive24_fragment_subtitle">À toute heure</string>
     <string name="delivery_drive24_fragment_desc">Un accès sécurisé à nos consignes et des casiers toujours à la bonne température.</string>
     <string name="delivery_pickup_fragment_title">Retrait magasin</string>
-    <string name="delivery_pickup_fragment_subtitle">Lebon mix</string>
+    <string name="delivery_pickup_fragment_subtitle">Le bon mix</string>
     <string name="delivery_pickup_fragment_desc">Vos courses à l’accueil de votre magasin. Et la possibilité d’y faire un tour.</string>
     <string name="delivery_shipping_fragment_title">Livraison</string>
     <string name="delivery_shipping_fragment_subtitle">Le plus confort</string>
-    <string name="delivery_shipping_fragment_desc">Vous courses quand vous voulez, où vous voulez. Et même au 5ème étage</string>
+    <string name="delivery_shipping_fragment_desc">Vous courses quand vous voulez, où vous voulez. Et même au 5ème étage.</string>
 
 
     <string name="favourite_title">Habituels</string>

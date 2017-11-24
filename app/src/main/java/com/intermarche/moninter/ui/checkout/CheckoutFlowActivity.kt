@@ -6,8 +6,8 @@ import com.intermarche.moninter.di.DaggerInjectionException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.cart.FooterCartView
 import com.intermarche.moninter.ui.cart.ShoppingCartActivity
+import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.utils.goTo
 import io.reactivex.disposables.CompositeDisposable
 
@@ -22,7 +22,7 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         try {
-            if (viewModel.shouldResetLoyaltyFlow) {
+            if (viewModel.shouldResetCheckoutFlow) {
                 goTo(ShoppingCartActivity.createIntent(this))
                 finish()
             }
@@ -35,6 +35,7 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
     override fun onResume() {
         super.onResume()
         disposables += viewModel.observeShoppingCart()
+                .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { (price, count) ->
                     footerView.update(price,

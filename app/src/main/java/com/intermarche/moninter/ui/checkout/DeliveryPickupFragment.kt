@@ -38,8 +38,4 @@ class DeliveryPickupFragment : Fragment() {
                                    getString(R.string.delivery_pickup_fragment_subtitle))
         }
     }
-
-    override fun onPause() {
-        super.onPause()
-    }
 }

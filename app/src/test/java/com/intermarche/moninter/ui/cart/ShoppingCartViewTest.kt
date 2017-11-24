@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart
 
+import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once

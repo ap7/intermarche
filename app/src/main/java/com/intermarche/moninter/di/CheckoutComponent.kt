@@ -24,6 +24,7 @@ interface CheckoutComponent {
     interface Builder {
         @BindsInstance
         fun checkoutMethods(checkoutMethods: CheckoutMethods): Builder
+
         fun checkoutModule(module: CheckoutModule): Builder
         fun build(): CheckoutComponent
     }

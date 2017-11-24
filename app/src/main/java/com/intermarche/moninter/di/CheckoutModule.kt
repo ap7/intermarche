@@ -18,6 +18,6 @@ class CheckoutModule {
         return CheckoutViewModel(checkoutMethods = checkoutMethods,
                                  shoppingCart = shoppingCart,
                                  locale = locale,
-                                 shouldResetLoyaltyFlow = true)
+                                 shouldResetCheckoutFlow = true)
     }
 }

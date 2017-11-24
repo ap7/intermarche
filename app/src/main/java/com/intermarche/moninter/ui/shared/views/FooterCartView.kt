@@ -1,9 +1,9 @@
-package com.intermarche.moninter.ui.cart
+package com.intermarche.moninter.ui.shared.views
 
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 
@@ -14,12 +14,17 @@ class FooterCartView(private val view: ViewGroup,
     private val itemCountView = view.findViewById<TextView>(R.id.footer_count_items)
     private val priceView = view.findViewById<TextView>(R.id.footer_price)
 
-    init {
-        view.findViewById<Button>(R.id.footer_button).apply {
-            setOnClickListener { actionCart() }
-            setText(actionNameResource)
-        }
+    private val button = view.findViewById<LoadingButton>(R.id.footer_button).apply {
+        setOnClickListener { actionCart() }
+        setText(actionNameResource)
+    }
 
+    fun startLoading() {
+        button.startAnimation()
+    }
+
+    fun stopLoading() {
+        button.revertAnimation()
     }
 
     fun hide() {

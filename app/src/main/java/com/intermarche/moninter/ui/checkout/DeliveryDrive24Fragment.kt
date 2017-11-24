@@ -38,8 +38,4 @@ class DeliveryDrive24Fragment : Fragment() {
                                       getString(R.string.delivery_drive24_fragment_subtitle))
         }
     }
-
-    override fun onPause() {
-        super.onPause()
-    }
 }

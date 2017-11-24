@@ -38,8 +38,4 @@ class DeliveryShippingFragment : Fragment() {
                                    getString(R.string.delivery_shipping_fragment_subtitle))
         }
     }
-
-    override fun onPause() {
-        super.onPause()
-    }
 }

@@ -7,5 +7,5 @@ import retrofit2.http.Path
 interface CheckoutApi {
 
     @GET("creneaux/v1/pdvs/{storeId}/creneaux")
-    fun getDeliveryMethods(@Path("storeId") posId: String): Single<CheckoutResponse>
+    fun getDeliveryMethods(@Path("storeId") storeId: String): Single<CheckoutResponse>
 }

@@ -46,6 +46,7 @@
 
         <activity android:name=".ui.account.management.AccountCredentialsActivity"
                   android:label="@string/account_credentials_title"
+                  android:windowSoftInputMode="adjustPan"
                   android:parentActivityName=".ui.account.management.AccountInfoActivity"/>
 
         <activity android:name=".ui.account.management.AccountCredentialsSuccessActivity"

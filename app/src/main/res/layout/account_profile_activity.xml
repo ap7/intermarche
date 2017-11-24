@@ -1,113 +1,120 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
 
-    <LinearLayout
-        android:id="@+id/account_profil_container"
+    <include layout="@layout/toolbar"/>
+
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:focusableInTouchMode="true"
-        android:orientation="vertical">
+        android:layout_height="match_parent">
 
-        <include layout="@layout/toolbar"/>
-
-        <com.intermarche.moninter.ui.FormTextInputLayout
-            android:id="@+id/account_profil_textinput_gender"
+        <LinearLayout
+            android:id="@+id/account_profil_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/form_vertical_margin"
-            android:hint="@string/account_profile_gender"
-            android:paddingEnd="@dimen/form_horizontal_margin"
-            android:paddingStart="@dimen/form_horizontal_margin"
-            app:hintEnabled="true"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-            app:isRequired="true">
+            android:focusableInTouchMode="true"
+            android:orientation="vertical">
 
-            <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
-                android:id="@+id/account_profil_gender_autocomplete"
-                style="@style/AppTheme.TextAppearance.EditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
 
-        </com.intermarche.moninter.ui.FormTextInputLayout>
-
-        <com.intermarche.moninter.ui.FormTextInputLayout
-            android:id="@+id/account_profil_textinput_firstname"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/form_field_vertical_margin"
-            android:paddingEnd="@dimen/form_horizontal_margin"
-            android:paddingStart="@dimen/form_horizontal_margin"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-            app:isRequired="true">
-
-            <android.support.design.widget.TextInputEditText
-                style="@style/AppTheme.TextAppearance.EditText"
+            <com.intermarche.moninter.ui.FormTextInputLayout
+                android:id="@+id/account_profil_textinput_gender"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/account_profile_firstname"
-                android:inputType="textPersonName"
-                android:lineSpacingMultiplier="1.31"
-                android:maxLines="1"/>
-        </com.intermarche.moninter.ui.FormTextInputLayout>
+                android:layout_marginTop="@dimen/form_vertical_margin"
+                android:hint="@string/account_profile_gender"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintEnabled="true"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
 
-        <com.intermarche.moninter.ui.FormTextInputLayout
-            android:id="@+id/account_profil_textinput_lastname"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/form_field_vertical_margin"
-            android:paddingEnd="@dimen/form_horizontal_margin"
-            android:paddingStart="@dimen/form_horizontal_margin"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-            app:isRequired="true">
+                <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
+                    android:id="@+id/account_profil_gender_autocomplete"
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
 
-            <android.support.design.widget.TextInputEditText
-                style="@style/AppTheme.TextAppearance.EditText"
+            </com.intermarche.moninter.ui.FormTextInputLayout>
+
+            <com.intermarche.moninter.ui.FormTextInputLayout
+                android:id="@+id/account_profil_textinput_firstname"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/account_profile_lastname"
-                android:inputType="textPersonName"
-                android:lineSpacingMultiplier="1.31"
-                android:maxLines="1"/>
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
 
-        </com.intermarche.moninter.ui.FormTextInputLayout>
+                <android.support.design.widget.TextInputEditText
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/account_profile_firstname"
+                    android:inputType="textPersonName"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"/>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
 
-        <com.intermarche.moninter.ui.FormTextInputLayout
-            android:id="@+id/account_profil_textinput_birthdate"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/form_field_vertical_margin"
-            android:paddingEnd="@dimen/form_horizontal_margin"
-            android:paddingStart="@dimen/form_horizontal_margin"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
-
-            <android.support.design.widget.TextInputEditText
-                style="@style/AppTheme.TextAppearance.EditText"
+            <com.intermarche.moninter.ui.FormTextInputLayout
+                android:id="@+id/account_profil_textinput_lastname"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:clickable="true"
-                android:cursorVisible="false"
-                android:drawableEnd="@drawable/ic_calendar"
-                android:focusable="true"
-                android:hint="@string/account_profile_birthdate"
-                android:maxLines="1"/>
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                app:isRequired="true">
 
-        </com.intermarche.moninter.ui.FormTextInputLayout>
+                <android.support.design.widget.TextInputEditText
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/account_profile_lastname"
+                    android:inputType="textPersonName"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"/>
 
-        <com.intermarche.moninter.ui.widget.LoadingButton
-            android:id="@+id/account_profil_save"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/form_vertical_margin"
-            android:layout_marginBottom="@dimen/form_vertical_margin"
-            android:layout_marginStart="@dimen/form_horizontal_margin"
-            android:layout_marginEnd="@dimen/form_horizontal_margin"
-            android:text="@string/account_profile_cta"
-            android:visibility="gone"
-            tools:visibility="visible"/>
-    </LinearLayout>
-</ScrollView>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
+
+            <com.intermarche.moninter.ui.FormTextInputLayout
+                android:id="@+id/account_profil_textinput_birthdate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
+
+                <android.support.design.widget.TextInputEditText
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:cursorVisible="false"
+                    android:drawableEnd="@drawable/ic_calendar"
+                    android:focusable="true"
+                    android:hint="@string/account_profile_birthdate"
+                    android:maxLines="1"/>
+
+            </com.intermarche.moninter.ui.FormTextInputLayout>
+
+            <com.intermarche.moninter.ui.widget.LoadingButton
+                android:id="@+id/account_profil_save"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/form_vertical_margin"
+                android:layout_marginEnd="@dimen/form_horizontal_margin"
+                android:layout_marginStart="@dimen/form_horizontal_margin"
+                android:layout_marginTop="@dimen/form_vertical_margin"
+                android:text="@string/account_profile_cta"
+                android:visibility="gone"
+                tools:visibility="visible"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

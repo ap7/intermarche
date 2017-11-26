@@ -33,14 +33,6 @@
         </android.support.design.widget.TabLayout>
     </android.support.design.widget.AppBarLayout>
 
-    <!-- SINGLE TAB MODE VIEW -->
-    <FrameLayout
-        android:id="@+id/delivery_methods_single_mode_stub"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@+id/shopping_cart_footer"
-        app:layout_constraintTop_toBottomOf="@id/delivery_methods_appbar"/>
-
     <!-- ViewPager -->
     <android.support.v4.view.ViewPager
         android:id="@+id/delivery_methods_viewpager"

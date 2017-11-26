@@ -1,0 +1,207 @@
+package com.intermarche.moninter.ui.cart
+
+import com.google.gson.Gson
+import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
+import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.cart.MemoryShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.cart.add
+import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.domain.checkout.CheckoutRepository
+import com.intermarche.moninter.domain.checkout.DeliveryMethod
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
+import com.intermarche.moninter.domain.product.Product.ProductType.PU
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.Store.Address
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.given
+import io.reactivex.Single
+import io.reactivex.observers.TestObserver
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnitRunner
+import java.util.Locale
+
+@RunWith(MockitoJUnitRunner::class)
+class ShoppingCartViewModelTest {
+
+    private lateinit var shoppingCart: ShoppingCart
+    private lateinit var viewModel: ShoppingCartViewModel
+    private lateinit var localPreferences: IntermarcheLocalPreferences
+    private val locale = Locale.FRANCE
+    @Mock lateinit var sharedPreferencesStorage: PreferencesStorage
+    @Mock lateinit var checkoutRepository: CheckoutRepository
+    @Mock lateinit var shoppingCartSyncer: ShoppingCartSyncer
+
+    private fun checkoutMethods(deliveryMethod: Map<AccessMode, DeliveryMethod>) = CheckoutMethods(isDiscountActive = false,
+                                                                                                   isLoyaltyActive = false,
+                                                                                                   deliveryMethods = deliveryMethod)
+
+    private fun product(price: Double) = Product(ean13 = "3571492480009",
+                                                 volume = 130,
+                                                 brand = "labeyrie",
+                                                 label = "Saumon fumé BIO",
+                                                 conditioning = "La barquette de 4 tranches ",
+                                                 priceOrigin = null,
+                                                 price = price,
+                                                 minQuantity = 1,
+                                                 maxQuantity = 99,
+                                                 stock = 500,
+                                                 quantityInterval = 1,
+                                                 measureUnit = "g",
+                                                 measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo",
+                                                                                               ratio = 1000,
+                                                                                               price = 57.15),
+                                                 type = PU,
+                                                 imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                                                 stockFlag = false)
+
+    private val store = Store(id = "storeId",
+                              address = Address(address = null,
+                                                additionalAddress = null,
+                                                latLon = LatLon(0.0, 0.0),
+                                                postCode = null,
+                                                region = null,
+                                                townLabel = ""),
+                              contact = null,
+                              distance = 1234,
+                              eCommerceServices = null,
+                              modelLabel = "",
+                              openingDays = null,
+                              openTill = null,
+                              services = null,
+                              tradeNameLabel = "")
+
+    private fun deliveryMethod(minAmount: Double) = DeliveryMethod(serviceStatus = null,
+                                                                   volumeFees = 0.0,
+                                                                   locationFees = 0.0,
+                                                                   minAmount = minAmount,
+                                                                   firstDeliveryMsg = null,
+                                                                   smallCartThreshold = 0,
+                                                                   bigCartThreshold = 0,
+                                                                   smallCartNormalPricing = 0.0,
+                                                                   normalCartNormalPricing = 0.0,
+                                                                   bigCartNormalPricing = 0.0,
+                                                                   smallCartIncreasedPricing = 0.0,
+                                                                   normalCartIncreasedPricing = 0.0,
+                                                                   bigCartIncreasedPricing = 0.0,
+                                                                   smallCartPromoPricing = 0.0,
+                                                                   normalCartPromoPricing = 0.0,
+                                                                   bigCartPromoPricing = 0.0,
+                                                                   hasLocationExtraCost = false,
+                                                                   locationExtraCostAmount = 0.0,
+                                                                   floorType = 0,
+                                                                   hasVolumeExtraCost = false,
+                                                                   volumeExtraCostAmount = null,
+                                                                   daysList = listOf(),
+                                                                   paymentsList = listOf(),
+                                                                   hasMobileParking = false)
+
+    @Before
+    fun before() {
+        shoppingCart = MemoryShoppingCart(listOf())
+        localPreferences = IntermarcheLocalPreferences(sharedPreferencesStorage, Gson())
+        viewModel = ShoppingCartViewModel(shoppingCart = shoppingCart,
+                                          locale = locale,
+                                          localPreferences = localPreferences,
+                                          checkoutRepository = checkoutRepository,
+                                          shoppingCartSyncer = shoppingCartSyncer)
+    }
+
+    @Test
+    fun should_succeed_in_cart_validation() {
+        //given
+        val minDeliveryAmount = 40.0
+        val productPrice = 40.0
+        val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
+        given(sharedPreferencesStorage.get(any())).willReturn(Gson().toJson(store))
+        given(checkoutRepository.getDeliveryMethods(any())).will {
+            Single.create<CheckoutMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
+        }
+        shoppingCart.add(product(productPrice))
+        val observer = TestObserver<CheckoutMethods>()
+
+        //when
+        viewModel.observeDeliverySlots().subscribe(observer)
+
+        //then
+        observer.assertValueAt(0) {
+            it.deliveryMethods[AccessMode.DRIVE]!!.minAmount == checkoutMethods.deliveryMethods[AccessMode.DRIVE]!!.minAmount
+        }
+        observer.assertValueCount(1)
+        observer.assertNoErrors()
+        observer.assertComplete()
+    }
+
+
+    @Test
+    fun should_succeed_in_cart_validation_when_min_delivery_is_0() {
+        //given
+        val minDeliveryAmount = 0.0
+        val productPrice = 25.0
+        val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
+
+        given(sharedPreferencesStorage.get(any())).willReturn(Gson().toJson(store))
+        given(checkoutRepository.getDeliveryMethods(any())).will {
+            Single.create<CheckoutMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
+        }
+        shoppingCart.add(product(productPrice))
+        val observer = TestObserver<CheckoutMethods>()
+
+        //when
+        viewModel.observeDeliverySlots().subscribe(observer)
+
+        //then
+        observer.assertValueCount(1)
+        observer.assertNoErrors()
+        observer.assertComplete()
+    }
+
+    @Test
+    fun should_throw_minimum_amount_exception() {
+        //given
+        val minDeliveryAmount = 40.0
+        val productPrice = 39.9
+        val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
+        given(sharedPreferencesStorage.get(any())).willReturn(Gson().toJson(store))
+        given(checkoutRepository.getDeliveryMethods(any())).will {
+            Single.create<CheckoutMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
+        }
+        shoppingCart.add(product(productPrice))
+        val observer = TestObserver<CheckoutMethods>()
+
+        //when
+        viewModel.observeDeliverySlots().subscribe(observer)
+
+        //then
+        observer.assertError(MinimumOrderAmountNotReachedException::class.java)
+    }
+
+    @Test
+    fun should_throw_no_delivery_options_exception() {
+        //given
+        val productPrice = 25.0
+        val checkoutMethods = checkoutMethods(mutableMapOf())
+        given(sharedPreferencesStorage.get(any())).willReturn(Gson().toJson(store))
+        given(checkoutRepository.getDeliveryMethods(any())).will {
+            Single.create<CheckoutMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
+        }
+        shoppingCart.add(product(productPrice))
+        val observer = TestObserver<CheckoutMethods>()
+
+        //when
+        viewModel.observeDeliverySlots().subscribe(observer)
+
+        //then
+        observer.assertError(NoDeliveryOptionsException::class.java)
+    }
+
+}

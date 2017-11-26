@@ -1,13 +1,15 @@
 package com.intermarche.moninter.di
 
+import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.ui.RouterActivity
-import com.intermarche.moninter.ui.account.management.AccountActivity
-import com.intermarche.moninter.ui.account.management.AccountInfoActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyPendingActivity
+import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.management.AccountInfoActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartActivity
 import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.home.SplashScreenActivity
+import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.SearchActivity
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -15,7 +17,7 @@ import dagger.Component
 import javax.inject.Singleton
 
 @Singleton
-@Component(modules = arrayOf(AppModule::class, NetworkModule::class, BarcodeScannerModule::class))
+@Component(modules = arrayOf(AppModule::class, DataModule::class, NetworkModule::class, BarcodeScannerModule::class))
 interface AppComponent {
 
     fun signUpComponentBuilder(): SignUpComponent.Builder
@@ -32,4 +34,7 @@ interface AppComponent {
     fun inject(activity: AccountInfoActivity)
     fun inject(activity: ShoppingCartActivity)
     fun inject(activity: HomeActivity)
+    fun inject(activity: ProductUniversesActivity)
+
+    fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

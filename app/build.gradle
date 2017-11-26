@@ -28,6 +28,8 @@ android {
         versionName generateVersionName()
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
+
+        buildConfigField "String", "PLATFORM_ID", "\"red_app_android\""
         def base_url = "\"http://api-int-red.mousquetaires.com/\""
         buildConfigField "String", "ACCOUNT_API_BASE_URL", base_url
         buildConfigField "String", "PRODUCT_API_BASE_URL", base_url
@@ -35,7 +37,7 @@ android {
         buildConfigField "String", "SIGNIN_API_BASE_URL", base_url
         buildConfigField "String", "TOS_BASE_URL", "\"http://www.coolhunting.com/tech/leblox-3d-app/\""
         buildConfigField "String", "SHOPPING_CART_API_BASE_URL", base_url
-        buildConfigField "String", "PLATFORM_ID", "\"red_app_android\""
+        buildConfigField "String", "PRODUCT_CATEGORY_API_BASE_URL", base_url
 
         ext.betaDistributionGroupAliases = "RED"
 

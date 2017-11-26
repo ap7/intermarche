@@ -1,0 +1,66 @@
+package com.intermarche.moninter.data.network.product.category
+
+import com.intermarche.moninter.data.network.NotModifiedException
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
+import io.reactivex.Single
+import okhttp3.Headers
+import okhttp3.Protocol
+import okhttp3.Request
+import org.junit.Before
+import org.junit.Test
+import retrofit2.Response
+
+class NetworkProductCategoryRepositoryTest {
+    private lateinit var api: ProductCategoryApi
+    private lateinit var repository: NetworkProductCategoryRepository
+
+    @Before
+    fun before() {
+        api = mock()
+        repository = NetworkProductCategoryRepository(api)
+    }
+
+    @Test
+    fun should_get_categories() {
+        // Given
+        val response = Response.success<ProductCategoryResponseJson>(ProductCategoryResponseJson(listOf()),
+                                                                     Headers.Builder().add("etag", "").build())
+        given(api.categories(any(), any())).willReturn(Single.create<Response<ProductCategoryResponseJson>> { emitter -> emitter.onSuccess(response) })
+        // Then
+        repository.getCategories("", "")
+                .test()
+                .assertNoErrors()
+                .assertComplete()
+    }
+
+    @Test
+    fun should_error_when_get_categories_fails() {
+        // Given
+        given(api.categories(any(), any())).willReturn(Single.create<Response<ProductCategoryResponseJson>> { emitter -> emitter.onError(Exception()) })
+        // Then
+        repository.getCategories("", "")
+                .test()
+                .assertError { true }
+    }
+
+    @Test
+    fun should_not_modified_error_when_categories_fails_for_304() {
+        // Given
+        val response = Response.error<ProductCategoryResponseJson>(mock(),
+                                                                   okhttp3.Response.Builder()
+                                                                           .code(304)
+                                                                           .message("")
+                                                                           .protocol(Protocol.HTTP_1_0)
+                                                                           .request(Request.Builder()
+                                                                                            .url("http://ere/e")
+                                                                                            .build())
+                                                                           .build())
+        given(api.categories(any(), any())).willReturn(Single.create<Response<ProductCategoryResponseJson>> { emitter -> emitter.onSuccess(response) })
+        // Then
+        repository.getCategories("", "")
+                .test()
+                .assertError { it is NotModifiedException }
+    }
+}

@@ -1,0 +1,63 @@
+package com.intermarche.moninter.di
+
+import android.app.Application
+import android.arch.persistence.room.Room
+import com.intermarche.moninter.data.DataProductCategoryRepository
+import com.intermarche.moninter.data.local.MonInterDatabase
+import com.intermarche.moninter.data.local.MonInterSQliteOpenHelper
+import com.intermarche.moninter.data.local.ReactivePersistedShoppingCartEventRepository
+import com.intermarche.moninter.data.local.Transaction
+import com.intermarche.moninter.data.local.config.LocalConfigRepository
+import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
+import com.intermarche.moninter.data.network.product.category.NetworkProductCategoryRepository
+import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
+import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
+import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import dagger.Module
+import dagger.Provides
+import javax.inject.Singleton
+
+@Module
+class DataModule {
+
+    @Provides
+    @Singleton
+    fun provideDatabase(application: Application): MonInterDatabase {
+        System.loadLibrary("sqliteX")
+        return Room.databaseBuilder(application,
+                                    MonInterDatabase::class.java, "MonInterDatabase")
+                .openHelperFactory { configuration ->
+                    MonInterSQliteOpenHelper(configuration.context, configuration.name, configuration.callback)
+                }
+                // FIXME only for initial dev phase
+                .fallbackToDestructiveMigration()
+                .build()
+    }
+
+    @Provides
+    fun provideConfigRepository(db: MonInterDatabase): LocalConfigRepository {
+        return LocalConfigRepository(db.configDao())
+    }
+
+    @Provides
+    fun provideLocalProductCategoryRepository(db: MonInterDatabase, configRepository: LocalConfigRepository): LocalProductCategoryRepository {
+        return LocalProductCategoryRepository(Transaction(db), db.productCategoryDao(), configRepository)
+    }
+
+    @Provides
+    fun provideNetworkProductCategoryRepository(categoryApi: ProductCategoryApi): NetworkProductCategoryRepository {
+        return NetworkProductCategoryRepository(categoryApi)
+    }
+
+    @Provides
+    @Singleton
+    fun provideProductCategoryRepository(networkProductCategoryRepository: NetworkProductCategoryRepository, localProductCategoryRepository: LocalProductCategoryRepository): ProductCategoryRepository {
+        return DataProductCategoryRepository(networkProductCategoryRepository, localProductCategoryRepository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideShoppingCartEventRepository(db: MonInterDatabase): ShoppingCartEventRepository {
+        return ReactivePersistedShoppingCartEventRepository(db.shoppingCartEventDao())
+    }
+}

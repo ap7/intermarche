@@ -37,7 +37,7 @@ import me.zhanghai.android.materialprogressbar.MaterialProgressBar
 import javax.inject.Inject
 
 
-class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES, true), OnItemClickListener, OnDialogInteractionListener {
+class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES), OnItemClickListener, OnDialogInteractionListener {
 
     companion object {
         private const val STATE_RECYCLERVIEW = "STATE_RECYCLERVIEW"

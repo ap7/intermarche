@@ -3,13 +3,16 @@ package com.intermarche.moninter.app
 import com.crashlytics.android.Crashlytics
 import com.crashlytics.android.core.CrashlyticsCore
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
 import io.fabric.sdk.android.Fabric
+import io.reactivex.android.schedulers.AndroidSchedulers
 import timber.log.Timber
 import timber.log.Timber.DebugTree
+import javax.inject.Inject
 
 class MonInterApplication : BuildTypeApplication() {
 
@@ -20,7 +23,20 @@ class MonInterApplication : BuildTypeApplication() {
         Fabric.with(this,
                     Crashlytics.Builder().core(CrashlyticsCore.Builder().disabled(BuildConfig.DEBUG).build()).build())
         AndroidThreeTen.init(this)
-        ItmSchedulers.init()
+        ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
+        AppInitializer().init()
+    }
+
+    inner class AppInitializer() {
+        @Inject lateinit var productCategoryRefreshStrategy: ProductCategoryRefreshStrategy
+
+        init {
+            injector.appComponent().inject(this)
+        }
+
+        fun init() {
+            productCategoryRefreshStrategy.refreshProductCategories()
+        }
     }
 }

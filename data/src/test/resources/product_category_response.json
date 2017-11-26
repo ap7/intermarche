@@ -1,0 +1,24 @@
+{
+  "categories": [
+    {
+      "id_categorie": 1,
+      "image": "imageUrl1",
+      "libelle": "name1",
+      "nb_produits": 0,
+      "categories": [
+        {
+          "id_categorie": 2,
+          "image": "imageUrl2",
+          "libelle": "name2",
+          "nb_produits": 4
+        }
+      ]
+    },
+    {
+      "id_categorie": 2,
+      "image": "imageUrl2",
+      "libelle": "name2",
+      "nb_produits": 4
+    }
+  ]
+}

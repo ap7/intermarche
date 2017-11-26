@@ -76,6 +76,9 @@ fun Activity.goTo(intent: Intent, requestCode: Int) {
 val Activity.injector
     get() = (application as MonInterApplication).injector
 
+val Activity.monInterApplication
+    get() = (application as MonInterApplication)
+
 fun Context.convertDpToPixel(dp: Int): Int {
     val metrics = this.resources.displayMetrics
     return dp * metrics.densityDpi / DisplayMetrics.DENSITY_DEFAULT
@@ -95,11 +98,11 @@ fun Activity.displaySnackbar(messageResId: Int,
                              snackbarType: SnackbarType = SnackbarType.NORMAL,
                              action: (Snackbar) -> Unit): Snackbar {
     return Snackbar.make(rootView, getString(messageResId).withFont(this, FontProvider.FontType.OPENSANS), duration)
-                   .apply {
-                       setAction(actionResId) { action(this) }
-                       setActionTextColor(getColorCompat(snackbarType.actionColorResId))
-                       show()
-                   }
+            .apply {
+                setAction(actionResId) { action(this) }
+                setActionTextColor(getColorCompat(snackbarType.actionColorResId))
+                show()
+            }
 }
 
 fun Activity.displaySnackbar(messageResId: Int, duration: Int): Snackbar {

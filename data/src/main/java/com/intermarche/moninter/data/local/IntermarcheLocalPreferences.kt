@@ -4,6 +4,8 @@ import com.google.gson.Gson
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.store.Store
+import io.reactivex.Observable
+import io.reactivex.subjects.BehaviorSubject
 
 class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesStorage,
                                   private val gson: Gson) : LocalPreferences {
@@ -12,10 +14,18 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         private const val STORE_KEY = "selected_store"
     }
 
+    private val storeIdObservable = BehaviorSubject.create<String>()
+
+    override fun observe(): Observable<String> = storeIdObservable.startWith(Observable.create<String> { emitter ->
+        getDriveStore()?.id?.let(emitter::onNext)
+        emitter.onComplete()
+    })
+
     override fun saveDriveStore(store: Store) {
         synchronized(this) {
             preferencesStorage.save(STORE_KEY, gson.toJson(store))
         }
+        storeIdObservable.onNext(store.id)
     }
 
     override fun getDriveStore(): Store? {

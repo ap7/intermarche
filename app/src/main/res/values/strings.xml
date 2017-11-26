@@ -392,4 +392,8 @@
     <string name="account_credentials_password_current">Mot de passe actuel</string>
     <string name="account_credentials_password_new">Nouveau mot de passe</string>
 
+
+    <!--  Universes -->
+    <string name="universes_empty">Aucun Résultat</string>
+
 </resources>

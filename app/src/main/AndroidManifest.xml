@@ -46,8 +46,8 @@
 
         <activity android:name=".ui.account.management.AccountCredentialsActivity"
                   android:label="@string/account_credentials_title"
-                  android:windowSoftInputMode="adjustPan"
-                  android:parentActivityName=".ui.account.management.AccountInfoActivity"/>
+                  android:parentActivityName=".ui.account.management.AccountInfoActivity"
+                  android:windowSoftInputMode="adjustPan"/>
 
         <activity android:name=".ui.account.management.AccountCredentialsSuccessActivity"
                   android:label="@string/account_credentials_success_title"/>
@@ -145,6 +145,9 @@
         <activity android:name=".ui.account.management.AccountAuthenticationActivity"/>
 
         <activity android:name=".ui.product.universes.view.ProductUniversesActivity"/>
+
+        <activity android:name=".ui.product.shelves.view.ProductShelvesActivity"
+                  android:parentActivityName=".ui.product.universes.view.ProductUniversesActivity"/>
 
         <meta-data
             android:name="io.fabric.ApiKey"

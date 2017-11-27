@@ -47,6 +47,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.home.HomeViewModel
+import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
@@ -186,9 +187,9 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideShoppingCartViewModel(shoppingCart: ShoppingCart, shoppingCartSyncer: NetworkShoppingCartSyncer,checkoutRepository: CheckoutRepository,
+    fun provideShoppingCartViewModel(shoppingCart: ShoppingCart, shoppingCartSyncer: NetworkShoppingCartSyncer, checkoutRepository: CheckoutRepository,
                                      localPreferences: LocalPreferences, locale: Locale): ShoppingCartViewModel {
-        return ShoppingCartViewModel(shoppingCart= shoppingCart, shoppingCartSyncer= shoppingCartSyncer,
+        return ShoppingCartViewModel(shoppingCart = shoppingCart, shoppingCartSyncer = shoppingCartSyncer,
                                      checkoutRepository = checkoutRepository,
                                      localPreferences = localPreferences,
                                      locale = locale)
@@ -242,5 +243,12 @@ class AppModule(private val application: Application) {
     fun provideProductCategoryRefreshStrategy(repository: ProductCategoryRepository,
                                               localPreferences: LocalPreferences): ProductCategoryRefreshStrategy {
         return ProductCategoryRefreshStrategy(repository, localPreferences)
+    }
+
+    @Provides
+    fun provideProductShelvesViewModel(productCategoryRepository: ProductCategoryRepository,
+                                       shoppingCart: ShoppingCart,
+                                       locale: Locale): ProductShelvesViewModel {
+        return ProductShelvesViewModel(productCategoryRepository, shoppingCart, locale)
     }
 }

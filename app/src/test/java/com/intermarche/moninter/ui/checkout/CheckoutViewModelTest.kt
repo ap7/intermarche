@@ -1,0 +1,68 @@
+package com.intermarche.moninter.ui.checkout
+
+import com.intermarche.moninter.domain.cart.MemoryShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.add
+import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
+import com.intermarche.moninter.domain.product.Product.ProductType.PU
+import com.intermarche.moninter.utils.PriceFormatter
+import io.reactivex.observers.TestObserver
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnitRunner
+import java.util.Currency
+import java.util.Locale
+
+@RunWith(MockitoJUnitRunner::class)
+class CheckoutViewModelTest {
+
+    private lateinit var viewModel: CheckoutViewModel
+    @Mock private lateinit var checkoutMethod: CheckoutMethods
+    private lateinit var shoppingCart: ShoppingCart
+    private val locale = Locale.FRANCE
+    private val product = Product(ean13 = "3571492480009",
+                                  volume = 130,
+                                  brand = "labeyrie",
+                                  label = "Saumon fumé BIO",
+                                  conditioning = "La barquette de 4 tranches ",
+                                  priceOrigin = null,
+                                  price = 7.43,
+                                  minQuantity = 1,
+                                  maxQuantity = 99,
+                                  stock = 500,
+                                  quantityInterval = 1,
+                                  measureUnit = "g",
+                                  measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo",
+                                                                                ratio = 1000,
+                                                                                price = 57.15),
+                                  type = PU,
+                                  imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                                  stockFlag = false)
+
+    @Before
+    fun before() {
+        shoppingCart = MemoryShoppingCart(listOf())
+        viewModel = CheckoutViewModel(checkoutMethod, shoppingCart, Locale.FRANCE, true)
+    }
+
+
+    @Test
+    fun should_observe_shopping_cart_and_stop() {
+        shoppingCart.add(product)
+        shoppingCart.add(product)
+
+        val observer = TestObserver<Pair<String, Int>>()
+        viewModel.observeShoppingCart().subscribe(observer)
+
+        observer.assertValueCount(1)
+        observer.assertValueAt(0) { (formattedPrice, count) ->
+            formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), 2 * product.price)
+                    && count == 1
+        }
+        observer.assertComplete()
+    }
+}

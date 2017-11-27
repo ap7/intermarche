@@ -1,0 +1,226 @@
+{
+  "fidActive": true,
+  "codeReductionActif": true,
+  "drive24": {
+    "etatService": "Actif",
+    "fraisVolume": 0.0,
+    "fraisHabitation": 0.0,
+    "montantMinimumCommande": 40.0,
+    "messagePremiereLivraison": "",
+    "seuilPanierPetit": 80,
+    "seuilPanierGros": 120,
+    "tarificationNormalePanierPetit": 0.0,
+    "tarificationNormalePanierNormal": 0.0,
+    "tarificationNormalePanierGros": 0.0,
+    "tarificationMajoreePanierPetit": 0.0,
+    "tarificationMajoreePanierNormal": 0.0,
+    "tarificationMajoreePanierGros": 0.0,
+    "tarificationPromoPanierPetit": 0.0,
+    "tarificationPromoPanierNormal": 0.0,
+    "tarificationPromoPanierGros": 0.0,
+    "montantSurcoutHabitationActif": false,
+    "montantSurcoutHabitation": 0.0,
+    "typeEtage": 1,
+    "montantSurcoutVolumeActif": true,
+    "montantSurcoutVolume": 2.0,
+    "jours": [
+      {
+        "date": "2017-11-22",
+        "creneaux": [
+          {
+            "heureDebut": "08:30",
+            "heureFin": "10:30",
+            "idCreneau": 40010,
+            "frais": 0,
+            "typePeriode": "PeriodeNormale",
+            "statut": "Indisponible",
+            "fraisOfferts": true
+          },
+          {
+            "heureDebut": "10:30",
+            "heureFin": "12:30",
+            "idCreneau": 40011,
+            "frais": 0,
+            "typePeriode": "PeriodeNormale",
+            "statut": "Complet",
+            "fraisOfferts": true
+          },
+          {
+            "heureDebut": "12:30",
+            "heureFin": "14:30",
+            "idCreneau": 40012,
+            "frais": 0,
+            "typePeriode": "PeriodeNormale",
+            "statut": "Disponible",
+            "fraisOfferts": true
+          }
+        ]
+      },
+      {
+        "date": "2017-11-23",
+        "creneaux": [
+          {
+            "heureDebut": "08:30",
+            "heureFin": "10:30",
+            "idCreneau": 40056,
+            "frais": 0,
+            "typePeriode": "PeriodeNormale",
+            "statut": "Disponible",
+            "fraisOfferts": true
+          },
+          {
+            "heureDebut": "10:30",
+            "heureFin": "12:30",
+            "idCreneau": 40057,
+            "frais": 0,
+            "typePeriode": "PeriodeNormale",
+            "statut": "Disponible",
+            "fraisOfferts": true
+          },
+          {
+            "heureDebut": "12:30",
+            "heureFin": "14:30",
+            "idCreneau": 40058,
+            "frais": 0,
+            "typePeriode": "PeriodeNormale",
+            "statut": "Disponible",
+            "fraisOfferts": true
+          }
+        ]
+      }
+    ],
+    "paiementsDisponibles": [
+      {
+        "moyenDePaiement": "CB",
+        "typeDePaiement": "EnLigne",
+        "blocageMontantCommandeActif": false,
+        "montantMaxCommande": 9999.0,
+        "blocageMontantPremiereCommandeActif": false,
+        "montantMaxPremiereCommande": 9999.0,
+        "blocageMontantAlcoolActif": false,
+        "montantMaxAlcool": 9999.0,
+        "cartesDisponibles": [
+          "CB",
+          "VISA",
+          "EUROCARD_MASTERCARD"
+        ]
+      }
+    ],
+    "parkingMobileActif": false
+  },
+  "livraisonADomicile": {
+    "etatService": "Actif",
+    "fraisVolume": 0.0,
+    "fraisHabitation": 0.0,
+    "montantMinimumCommande": 60.0,
+    "messagePremiereLivraison": "",
+    "seuilPanierPetit": 80,
+    "seuilPanierGros": 180,
+    "tarificationNormalePanierPetit": 7.9,
+    "tarificationNormalePanierNormal": 5.9,
+    "tarificationNormalePanierGros": 0.0,
+    "tarificationMajoreePanierPetit": 14.9,
+    "tarificationMajoreePanierNormal": 7.9,
+    "tarificationMajoreePanierGros": 0.0,
+    "tarificationPromoPanierPetit": 7.9,
+    "tarificationPromoPanierNormal": 5.9,
+    "tarificationPromoPanierGros": 0.0,
+    "montantSurcoutHabitationActif": false,
+    "montantSurcoutHabitation": 0.0,
+    "typeEtage": 0,
+    "montantSurcoutVolumeActif": true,
+    "montantSurcoutVolume": 3.0,
+    "jours": [
+      {
+        "date": "2017-11-22",
+        "creneaux": [
+          {
+            "heureDebut": "09:30",
+            "heureFin": "11:30",
+            "idCreneau": 23008784,
+            "frais": 0,
+            "typePeriode": "PeriodeNormale",
+            "statut": "Indisponible",
+            "fraisOfferts": false
+          },
+          {
+            "heureDebut": "11:30",
+            "heureFin": "13:30",
+            "idCreneau": 23008251,
+            "frais": 0,
+            "typePeriode": "PeriodeNormale",
+            "statut": "Complet",
+            "fraisOfferts": false
+          },
+          {
+            "heureDebut": "13:30",
+            "heureFin": "15:30",
+            "idCreneau": 23008252,
+            "frais": 0,
+            "typePeriode": "PeriodeNormale",
+            "statut": "Complet",
+            "fraisOfferts": false
+          },
+          {
+            "heureDebut": "15:30",
+            "heureFin": "17:30",
+            "idCreneau": 23008253,
+            "frais": 0,
+            "typePeriode": "PeriodeNormale",
+            "statut": "Disponible",
+            "fraisOfferts": false
+          }
+        ]
+      },
+      {
+        "date": "2017-11-23",
+        "creneaux": [
+          {
+            "heureDebut": "09:30",
+            "heureFin": "11:30",
+            "idCreneau": 23024370,
+            "frais": 0,
+            "typePeriode": "PeriodeNormale",
+            "statut": "Disponible",
+            "fraisOfferts": false
+          },
+          {
+            "heureDebut": "11:30",
+            "heureFin": "13:30",
+            "idCreneau": 23023840,
+            "frais": 0,
+            "typePeriode": "PeriodeNormale",
+            "statut": "Disponible",
+            "fraisOfferts": false
+          },
+          {
+            "heureDebut": "13:30",
+            "heureFin": "15:30",
+            "idCreneau": 23023841,
+            "frais": 0,
+            "typePeriode": "PeriodeNormale",
+            "statut": "Disponible",
+            "fraisOfferts": false
+          }
+        ]
+      }
+    ],
+    "paiementsDisponibles": [
+      {
+        "moyenDePaiement": "CB",
+        "typeDePaiement": "EnLigne",
+        "blocageMontantCommandeActif": false,
+        "montantMaxCommande": 9999.0,
+        "blocageMontantPremiereCommandeActif": false,
+        "montantMaxPremiereCommande": 9999.0,
+        "blocageMontantAlcoolActif": false,
+        "montantMaxAlcool": 9999.0,
+        "cartesDisponibles": [
+          "CB",
+          "VISA",
+          "EUROCARD_MASTERCARD"
+        ]
+      }
+    ]
+  }
+}

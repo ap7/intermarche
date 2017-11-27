@@ -9,6 +9,8 @@ import com.intermarche.moninter.data.local.ReactivePersistedShoppingCartEventRep
 import com.intermarche.moninter.data.local.Transaction
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
 import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
+import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
+import com.intermarche.moninter.data.local.sqlite.toRoomMigration
 import com.intermarche.moninter.data.network.product.category.NetworkProductCategoryRepository
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
@@ -24,13 +26,9 @@ class DataModule {
     @Singleton
     fun provideDatabase(application: Application): MonInterDatabase {
         System.loadLibrary("sqliteX")
-        return Room.databaseBuilder(application,
-                                    MonInterDatabase::class.java, "MonInterDatabase")
-                .openHelperFactory { configuration ->
-                    MonInterSQliteOpenHelper(configuration.context, configuration.name, configuration.callback)
-                }
-                // FIXME only for initial dev phase
-                .fallbackToDestructiveMigration()
+        return Room.databaseBuilder(application, MonInterDatabase::class.java, "MonInterDatabase")
+                .openHelperFactory { MonInterSQliteOpenHelper(it.context, it.name, it.callback) }
+                .addMigrations(*provideSQLiteMigrations().map { it.toRoomMigration() }.toTypedArray())
                 .build()
     }
 

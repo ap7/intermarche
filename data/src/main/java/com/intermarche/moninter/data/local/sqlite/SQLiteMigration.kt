@@ -1,0 +1,19 @@
+package com.intermarche.moninter.data.local.sqlite
+
+import android.arch.persistence.db.SupportSQLiteDatabase
+import android.arch.persistence.room.migration.Migration
+
+abstract class SQLiteMigration(val startVersion: Int, val endVersion: Int) {
+    abstract fun migrate(): List<String>
+    override fun toString(): String = "MIGRATION_${startVersion}_$endVersion"
+}
+
+fun SQLiteMigration.toRoomMigration(): Migration {
+    return object : Migration(startVersion, endVersion) {
+        override fun migrate(database: SupportSQLiteDatabase) = migrate().forEach(database::execSQL)
+        override fun toString(): String = this@toRoomMigration.toString()
+    }
+}
+fun provideSQLiteMigrations(): Array<SQLiteMigration> {
+    return arrayOf(ItmMigration_1_2())
+}

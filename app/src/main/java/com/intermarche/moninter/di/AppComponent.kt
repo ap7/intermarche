@@ -22,6 +22,7 @@ interface AppComponent {
 
     fun signUpComponentBuilder(): SignUpComponent.Builder
     fun signInComponentBuilder(): SignInComponent.Builder
+    fun checkoutComponentBuilder(): CheckoutComponent.Builder
 
     fun inject(activity: SplashScreenActivity)
     fun inject(activity: RouterActivity)

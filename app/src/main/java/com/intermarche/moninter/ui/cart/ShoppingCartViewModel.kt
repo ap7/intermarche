@@ -1,16 +1,22 @@
 package com.intermarche.moninter.ui.cart
 
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.asObservable
+import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Observable
+import io.reactivex.Single
 import java.util.Locale
 
 class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
+                            private val checkoutRepository: CheckoutRepository,
+                            private val localPreferences: LocalPreferences,
                             private val locale: Locale,
                             shoppingCartSyncer: ShoppingCartSyncer) {
 
@@ -21,7 +27,7 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     fun observeShoppingCart(): Observable<Triple<String, Int, Collection<Item>>> = shoppingCart.asObservable()
             .map { (price, count, items) -> Triple(PriceFormatter.format(locale, currency, price), count, items) }
 
-    fun deleteFromShoppingCart(product: Product){
+    fun deleteFromShoppingCart(product: Product) {
         shoppingCart.delete(product)
     }
 
@@ -32,4 +38,17 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     fun clearShoppingCart() {
         shoppingCart.clear()
     }
+
+    fun observeDeliverySlots(): Single<CheckoutMethods> {
+        return checkoutRepository.getDeliveryMethods(localPreferences.getDriveStore()!!.id)
+                .map { validateCart(it) }
+    }
+
+    private fun validateCart(checkoutMethods: CheckoutMethods): CheckoutMethods {
+        val minAmount = checkoutMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount ?: throw NoDeliveryOptionsException()
+        return if (minAmount <= shoppingCart.totalPrice) checkoutMethods else throw MinimumOrderAmountNotReachedException(minAmount)
+    }
+
+    class MinimumOrderAmountNotReachedException(val minDeliveryAmount: Double) : Exception()
+    class NoDeliveryOptionsException : Exception()
 }

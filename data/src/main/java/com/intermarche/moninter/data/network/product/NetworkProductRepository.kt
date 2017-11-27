@@ -1,9 +1,6 @@
-package com.intermarche.moninter.data.network
+package com.intermarche.moninter.data.network.product
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.network.product.ProductApi
-import com.intermarche.moninter.data.network.product.ProductsSearchResponse
-import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductRepository
 import com.intermarche.moninter.domain.product.ProductRepository.Query

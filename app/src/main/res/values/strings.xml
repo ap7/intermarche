@@ -2,12 +2,13 @@
 
     <!-- General -->
     <string name="cancel">Annuler</string>
-    <string name="delete">Supprimer</string>
-    <string name="replace">Remplacer</string>
     <string name="confirm">Confirmer</string>
+    <string name="delete">Supprimer</string>
     <string name="modify">Modifier</string>
-    <string name="search">Chercher</string>
+    <string name="next">Suivant</string>
     <string name="ok">OK</string>
+    <string name="replace">Remplacer</string>
+    <string name="search">Chercher</string>
     <string name="validate">Valider</string>
     <string name="retry">Réessayer</string>
     <string name="error_ws">Une erreur est survenue</string>
@@ -64,6 +65,24 @@
 
     <string name="associate_loyalty_card_title">Associer ma carte</string>
 
+    <!-- Checkout -->
+    <string name="checkout_delivery_methods_title">Retrait &amp; créneau</string>
+    <string name="delivery_fragment_full_title">%1$s - %2$s</string>
+    <string name="delivery_cart_footer_next_action">@string/next</string>
+    <string name="delivery_drive_fragment_title">Drive</string>
+    <string name="delivery_drive_fragment_subtitle">Le plus rapide</string>
+    <string name="delivery_drive_fragment_desc">Vos courses chargées dans le coffre de votre véhicule en moins de 5 minutes.</string>
+    <string name="delivery_drive24_fragment_title">Consigne 24/24</string>
+    <string name="delivery_drive24_fragment_subtitle">À toute heure</string>
+    <string name="delivery_drive24_fragment_desc">Un accès sécurisé à nos consignes et des casiers toujours à la bonne température.</string>
+    <string name="delivery_pickup_fragment_title">Retrait magasin</string>
+    <string name="delivery_pickup_fragment_subtitle">Le bon mix</string>
+    <string name="delivery_pickup_fragment_desc">Vos courses à l’accueil de votre magasin. Et la possibilité d’y faire un tour.</string>
+    <string name="delivery_shipping_fragment_title">Livraison</string>
+    <string name="delivery_shipping_fragment_subtitle">Le plus confort</string>
+    <string name="delivery_shipping_fragment_desc">Vous courses quand vous voulez, où vous voulez. Et même au 5ème étage.</string>
+
+
     <string name="favourite_title">Habituels</string>
 
     <string name="home_action_search">Rechercher</string>
@@ -90,7 +109,7 @@
     <string name="loyalty_setup_text">Associez-la à votre compte en quelques étapes\u00a0! Munissez-vous de votre numéro fidélité (présent sur votre carte ou dans vos emails fidélité). Pour le reste, on s’occupe de tout.</string>
     <string name="loyalty_setup_title">Associez ou créer votre carte</string>
     <string name="loyalty_signin_desc">Vous devez être identifié pour associer ou créer une carte de fidélité</string>
-    <string name="loyalty_store_button">Suivant</string>
+    <string name="loyalty_store_button">@string/next</string>
     <string name="loyalty_store_selected_change">Changer</string>
     <string name="loyalty_store_selected_postcode_town">%1$s %2$s</string>
     <string name="loyalty_store_selected_title">MON MAGASIN FIDÉLITÉ</string>
@@ -151,8 +170,8 @@
     <string name="search_zero_results">Aucun Résultat</string>
 
     <string name="signin_action_go_ime">Se connecter</string>
-    <string name="signin_action_next">Suivant</string>
-    <string name="signin_action_next_ime">Suivant</string>
+    <string name="signin_action_next">@string/next</string>
+    <string name="signin_action_next_ime">@string/next</string>
     <string name="signin_cta_signup">Créer un compte</string>
     <string name="signin_default_desc">Vous devez être authentifié</string>
     <string name="signin_default_title">Authentification</string>
@@ -163,12 +182,12 @@
     <string name="signin_email_error_dialog_unknown_msg">L\'authentification a échoué, veuillez réessayer</string>
     <string name="signin_email_error_dialog_unknown_title">@string/error_ws</string>
     <string name="signin_new_client_question">Nouveau client ?</string>
-    <string name="signin_next_button">Suivant</string>
+    <string name="signin_next_button">@string/next</string>
     <string name="signin_prompt_email">Email</string>
     <string name="signin_prompt_password">Mot de passe</string>
     <string name="signup_account_creation_header">Pour créer votre compte, choisissez vos informations de connexion</string>
     <string name="signup_action_later">Plus tard</string>
-    <string name="signup_action_next">Suivant</string>
+    <string name="signup_action_next">@string/next</string>
     <string name="signup_action_next_ime">@string/ok</string>
     <string name="signup_email_error_dialog_already_exist_action">Se connecter</string>
     <string name="signup_email_error_dialog_already_exist_message">Saisissez une autre adresse ou connectez vous avec une autre adresse</string>

@@ -1,0 +1,32 @@
+package com.intermarche.moninter.ui.checkout
+
+import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.asObservable
+import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.utils.PriceFormatter
+import io.reactivex.Single
+import java.util.Locale
+
+class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
+                        private val shoppingCart: ShoppingCart,
+                        private val locale: Locale,
+                        var shouldResetCheckoutFlow: Boolean) {
+
+    val deliveryMethodsList: List<Int> = mutableListOf<Int>().apply {
+        checkoutMethods.deliveryMethods.apply {
+            if (containsKey(AccessMode.DRIVE)) add(R.string.delivery_drive_fragment_title)
+            if (containsKey(AccessMode.PICKUP)) add(R.string.delivery_pickup_fragment_title)
+            if (containsKey(AccessMode.DRIVE24)) add(R.string.delivery_drive24_fragment_title)
+            if (containsKey(AccessMode.SHIPPING)) add(R.string.delivery_shipping_fragment_title)
+        }
+    }.toList()
+
+    fun observeShoppingCart(): Single<Pair<String, Int>> = shoppingCart.asObservable().firstOrError()
+            .map { (price, count, _) -> Pair(PriceFormatter.format(locale, currency, price), count) }
+
+    fun isSingleMode(): Boolean = deliveryMethodsList.size == 1
+
+}

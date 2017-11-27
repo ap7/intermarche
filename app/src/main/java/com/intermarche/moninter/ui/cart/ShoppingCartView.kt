@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.cart
 
 import com.intermarche.moninter.ui.cart.ShoppingCartView.State.EMPTY
 import com.intermarche.moninter.ui.cart.ShoppingCartView.State.FILLED
+import com.intermarche.moninter.ui.shared.views.FooterCartView
 
 class ShoppingCartView(private val filledView: FilledCartView,
                        private val emptyView: EmptyCartView,
@@ -35,6 +36,14 @@ class ShoppingCartView(private val filledView: FilledCartView,
             state = newState
             onStateChange(state)
         }
+    }
+
+    fun startLoading() {
+        footerView.startLoading()
+    }
+
+    fun stopLoading() {
+        footerView.stopLoading()
     }
 
     enum class State { UNDEFINED, EMPTY, FILLED }

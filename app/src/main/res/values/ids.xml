@@ -8,4 +8,6 @@
     <item name="bottom_bar_favourites" type="id"/>
     <item name="bottom_bar_loyalty" type="id"/>
     <item name="bottom_bar_account" type="id"/>
+
+    <item name="shopping_cart_footer" type="id"/>
 </resources>

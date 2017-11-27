@@ -8,6 +8,7 @@ import com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFact
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.SignInApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
+import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.product.ProductApi
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.store.StoreApi
@@ -112,6 +113,14 @@ class NetworkModule {
         return buildRetrofit(okHttpClient = okHttpClient,
                              baseUrl = BuildConfig.SHOPPING_CART_API_BASE_URL,
                              gsonConverterFactory = gsonConverterFactory).create(ShoppingCartApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideCheckoutApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory): CheckoutApi {
+        return buildRetrofit(okHttpClient = okHttpClient,
+                             baseUrl = BuildConfig.CHECKOUT_API_BASE_URL,
+                             gsonConverterFactory = gsonConverterFactory).create(CheckoutApi::class.java)
     }
 
     @Provides

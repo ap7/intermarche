@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingEnd="@dimen/value_16dp"
+    android:paddingStart="@dimen/value_16dp"
+    tools:context=".ui.checkout.DeliveryMethodsActivity">
+
+    <ImageView
+        android:id="@+id/delivery_drive_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@null"
+        android:paddingEnd="@dimen/value_4dp"
+        android:paddingStart="@dimen/value_4dp"
+        android:textSize="14sp"
+        android:tint="@color/intermarche_black"
+        app:layout_constraintBottom_toTopOf="@+id/delivery_drive_desc_guideline"
+        app:layout_constraintEnd_toStartOf="@id/delivery_drive_vertical_guideline"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_drive"/>
+
+    <TextView
+        android:id="@+id/delivery_drive_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:text="@string/delivery_drive_fragment_subtitle"
+        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+        app:layout_constraintBottom_toTopOf="@+id/delivery_drive_detail"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/delivery_drive_vertical_guideline"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"/>
+
+    <TextView
+        android:id="@+id/delivery_drive_detail"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/delivery_drive_fragment_desc"
+        app:layout_constraintBottom_toTopOf="@+id/delivery_drive_desc_guideline"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/delivery_drive_vertical_guideline"
+        app:layout_constraintTop_toBottomOf="@+id/delivery_drive_title"/>
+
+    <!-- Guidelines -->
+    <android.support.constraint.Guideline
+        android:id="@+id/delivery_drive_desc_guideline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_begin="@dimen/value_96dp"/>
+
+    <android.support.constraint.Guideline
+
+        android:id="@+id/delivery_drive_vertical_guideline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_begin="@dimen/value_48dp"/>
+
+</android.support.constraint.ConstraintLayout>

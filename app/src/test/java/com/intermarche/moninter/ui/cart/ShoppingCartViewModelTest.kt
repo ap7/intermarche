@@ -100,7 +100,7 @@ class ShoppingCartViewModelTest {
                                                                    locationExtraCostAmount = 0.0,
                                                                    floorType = 0,
                                                                    hasVolumeExtraCost = false,
-                                                                   volumeExtraCostAmount = null,
+                                                                   volumeExtraCostAmount = 0.0,
                                                                    daysList = listOf(),
                                                                    paymentsList = listOf(),
                                                                    hasMobileParking = false)
@@ -183,6 +183,10 @@ class ShoppingCartViewModelTest {
 
         //then
         observer.assertError(MinimumOrderAmountNotReachedException::class.java)
+        observer.assertError {
+            it is MinimumOrderAmountNotReachedException
+                    && it.minDeliveryAmount == minDeliveryAmount
+        }
     }
 
     @Test

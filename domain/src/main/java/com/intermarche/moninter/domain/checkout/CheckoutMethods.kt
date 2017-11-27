@@ -2,7 +2,7 @@ package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.store.Store.AccessMode
 
-class CheckoutMethods(
+data class CheckoutMethods(
         val isLoyaltyActive: Boolean,
         val isDiscountActive: Boolean,
         val deliveryMethods: Map<AccessMode, DeliveryMethod>
@@ -29,7 +29,7 @@ data class DeliveryMethod(
         val locationExtraCostAmount: Double,
         val floorType: Int?,
         val hasVolumeExtraCost: Boolean,
-        val volumeExtraCostAmount: String?,
+        val volumeExtraCostAmount: Double,
         val daysList: List<Day>,
         val paymentsList: List<PaymentMethod>,
         val hasMobileParking: Boolean) {

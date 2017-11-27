@@ -37,24 +37,24 @@ class ProductJsonTest {
         val product = json.toProduct()
         Truth.assertThat(product).isEqualTo(
                 Product(ean13 = "3571492480009",
-                                                                volume = 130,
-                                                                brand = "labeyrie",
-                                                                label = "Saumon fumé BIO",
-                                                                conditioning = "La barquette de 4 tranches ",
-                                                                priceOrigin = null,
-                                                                price = 7.43,
-                                                                minQuantity = 1,
-                                                                maxQuantity = 99,
-                                                                stock = 500,
-                                                                quantityInterval = 1,
-                                                                measureUnit = "g",
-                                                                measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo",
-                                                                                                              ratio = 1000,
-                                                                                                              price = 57.15),
-                                                                type = PUP,
-                                                                imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                                                                privateData = "private data",
-                                                                stockFlag = false)
+                        volume = 130,
+                        brand = "labeyrie",
+                        label = "Saumon fumé BIO",
+                        conditioning = "La barquette de 4 tranches ",
+                        priceOrigin = null,
+                        price = 7.43,
+                        minQuantity = 1,
+                        maxQuantity = 99,
+                        stock = 500,
+                        quantityInterval = 1,
+                        measureUnit = "g",
+                        measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo",
+                                                                      ratio = 1000,
+                                                                      price = 57.15),
+                        type = PUP,
+                        imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                        privateData = "private data",
+                        stockFlag = false)
         )
     }
 }

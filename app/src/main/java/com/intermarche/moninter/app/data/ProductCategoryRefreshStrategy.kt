@@ -9,7 +9,7 @@ class ProductCategoryRefreshStrategy(private val repository: ProductCategoryRepo
                                      private val localPreferences: LocalPreferences) {
 
     fun refreshProductCategories() {
-        localPreferences.observe()
+        localPreferences.observeStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.io())
                 .safeSubscribe({ store -> repository.refresh(store.id).safeSubscribe() })

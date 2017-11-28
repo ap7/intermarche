@@ -38,7 +38,7 @@ class DirectAccessSignInService(private val signInApi: SignInApi,
     override fun signIn(email: String, password: String): Completable {
 
         val signInSingle = createSingInSingle(email, password)
-        val existingAccountMaybe = createExistingAccountMaybe()
+        val existingAccountMaybe = createLocalStoreSingle()
 
         return Singles.zip(signInSingle, existingAccountMaybe)
                       .flatMapCompletable { (onlineAccount, localStore) ->
@@ -71,7 +71,7 @@ class DirectAccessSignInService(private val signInApi: SignInApi,
                 }
     }
 
-    private fun createExistingAccountMaybe(): Single<Store> {
+    private fun createLocalStoreSingle(): Single<Store> {
         return Single.create<Store> { emitter ->
             try {
                 emitter.onSuccess(userProfile.getDriveStore()!!)

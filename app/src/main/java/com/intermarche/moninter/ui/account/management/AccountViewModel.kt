@@ -17,6 +17,6 @@ class AccountViewModel(private val userSession: UserSession,
 
     fun getAccount(): Account? = userProfile.getAccount()
 
-    fun observeStore(): Observable<Store> = localPreferences.observe()
+    fun observeStore(): Observable<Store> = localPreferences.observeStore()
 
 }

@@ -16,7 +16,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
 
     private val storeObservable = BehaviorSubject.create<Store>()
 
-    override fun observe(): Observable<Store> = storeObservable.startWith(Observable.create<Store> { emitter ->
+    override fun observeStore(): Observable<Store> = storeObservable.startWith(Observable.create<Store> { emitter ->
         getDriveStore()?.let(emitter::onNext)
         emitter.onComplete()
     })

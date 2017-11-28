@@ -8,5 +8,5 @@ interface LocalPreferences {
     fun getDriveStore(): Store?
     fun removeDriveStore()
     fun containsDriveStore(): Boolean
-    fun observe(): Observable<Store>
+    fun observeStore(): Observable<Store>
 }

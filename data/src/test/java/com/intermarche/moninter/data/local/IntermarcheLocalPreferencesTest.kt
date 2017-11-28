@@ -21,11 +21,11 @@ class IntermarcheLocalPreferencesTest {
         // When
         val preferences = IntermarcheLocalPreferences(storage, gson)
         // Then
-        preferences.observe()
+        preferences.observeStore()
                 .test()
                 .assertNotComplete()
                 .assertValueCount(1)
-                .assertValue("storeId")
+                .assertValue(store)
                 .assertNoErrors()
     }
 
@@ -36,11 +36,11 @@ class IntermarcheLocalPreferencesTest {
         val preferences = IntermarcheLocalPreferences(storage, Gson())
         preferences.saveDriveStore(store)
         // Then
-        preferences.observe()
+        preferences.observeStore()
                 .test()
                 .assertNotComplete()
                 .assertValueCount(1)
-                .assertValue("storeId")
+                .assertValue(store)
                 .assertNoErrors()
     }
 
@@ -49,13 +49,13 @@ class IntermarcheLocalPreferencesTest {
         // Given
         val storage = mock<PreferencesStorage>()
         val preferences = IntermarcheLocalPreferences(storage, Gson())
-        val testObserver = preferences.observe().test()
+        val testObserver = preferences.observeStore().test()
         // When
         preferences.saveDriveStore(store)
         // Then
         testObserver.assertNotComplete()
                 .assertValueCount(1)
-                .assertValue("storeId")
+                .assertValue(store)
                 .assertNoErrors()
     }
 
@@ -64,7 +64,7 @@ class IntermarcheLocalPreferencesTest {
         // Given
         val storage = mock<PreferencesStorage>()
         val preferences = IntermarcheLocalPreferences(storage, Gson())
-        val testObserver = preferences.observe().test()
+        val testObserver = preferences.observeStore().test()
         // Then
         testObserver.assertNotComplete()
                 .assertValueCount(0)

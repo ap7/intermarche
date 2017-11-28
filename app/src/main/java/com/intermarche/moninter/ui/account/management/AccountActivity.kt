@@ -34,10 +34,6 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
     private val disposable = CompositeDisposable()
 
-    //=================================
-    // Lifecycle
-    //=================================
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -66,10 +62,6 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         disposable.clear()
         super.onStop()
     }
-
-    //=================================
-    // Private methods
-    //=================================
 
     private fun initViews() {
         nameView.text = viewModel.getAccount()?.fullName

@@ -9,6 +9,7 @@ import com.intermarche.moninter.ui.account.management.AccountInfoActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartActivity
 import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.home.SplashScreenActivity
+import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.SearchActivity
 import com.intermarche.moninter.ui.store.StoreDetailActivity
@@ -36,6 +37,7 @@ interface AppComponent {
     fun inject(activity: ShoppingCartActivity)
     fun inject(activity: HomeActivity)
     fun inject(activity: ProductUniversesActivity)
+    fun inject(activity: ProductShelvesActivity)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

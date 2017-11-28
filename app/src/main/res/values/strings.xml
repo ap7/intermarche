@@ -144,9 +144,10 @@
 
     <string name="scan_loyalty_card_title">Scanner ma carte</string>
 
+    <string name="error_service_unavailable">Le serveur ne répond pas</string>
+    <string name="error_unexpected">Une erreur inattendue s\'est produite</string>
+
     <string name="search_error_business">Une erreur métier s\'est produite</string>
-    <string name="search_error_service_unavailable">Le serveur ne répond pas</string>
-    <string name="search_error_unexpected">Une erreur inattendue s\'est produite</string>
     <plurals name="search_header_results_nbr">
         <item quantity="zero">%d résultat</item>
         <item quantity="one">%d résultat</item>
@@ -333,6 +334,10 @@
     <string name="shopping_cart_cancel_deletion_message">Le produit a été supprimé de votre Panier</string>
     <string name="shopping_cart_cancel_deletion_action">@string/cancel</string>
     <string name="shopping_cart_footer_validate_action">@string/validate</string>
+    <string name="shopping_cart_validation_warning_dialog_title">Avertissement</string>
+    <string name="shopping_cart_validation_warning_dialog_msg">Attention, vous n\'avez pas atteint le minimum de commande de %s</string>
+    <string name="shopping_cart_no_options_warning_dialog_msg">Pas d\'options de livraison disponibles</string>
+    <string name="shopping_cart_validation_warning_dialog_ok">@string/ok</string>
     <plurals name="shopping_cart_footer_item_count">
         <item quantity="one">%d article</item>
         <item quantity="other">%d articles</item>

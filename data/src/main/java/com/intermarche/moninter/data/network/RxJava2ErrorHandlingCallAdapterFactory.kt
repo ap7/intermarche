@@ -12,6 +12,7 @@ import retrofit2.Retrofit
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import java.lang.reflect.Type
 import java.net.SocketTimeoutException
+import java.net.UnknownHostException
 
 class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val original: RxJava2CallAdapterFactory) : CallAdapter.Factory() {
 
@@ -43,25 +44,24 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
             }
         }
 
-        fun handleError(t: Throwable): Throwable {
-            return when (t) {
-                is SocketTimeoutException -> NetworkUnavailableException(t)
-                is HttpException -> when (t.code()) {
-                    500 -> {
-                        try {
-                            val error = Gson().fromJson(t.response().errorBody()!!.charStream(), HttpError::class.java)
-                            BusinessException(error.response.errorMessage)
-                        } catch (e: Exception) {
-                            UnexpectedHttpException(t)
-                        }
+        private fun handleError(t: Throwable): Throwable = when (t) {
+            is SocketTimeoutException -> NetworkUnavailableException(t)
+            is HttpException -> when (t.code()) {
+                500 -> {
+                    try {
+                        val error = Gson().fromJson(t.response().errorBody()!!.charStream(), HttpError::class.java)
+                        BusinessException(error.response.errorMessage)
+                    } catch (e: Exception) {
+                        UnexpectedHttpException(t)
                     }
-                    400 -> BadRequestException(t.response().errorBody()!!)
-                    401 -> UnauthorizedException(t.response().errorBody()!!)
-                    404 -> ServiceUnavailableException(t)
-                    else -> UnexpectedHttpException(t)
                 }
-                else -> UnexpectedException(t)
+                400 -> BadRequestException(t.response().errorBody()!!)
+                401 -> UnauthorizedException(t.response().errorBody()!!)
+                404 -> ServiceUnavailableException(t)
+                else -> UnexpectedHttpException(t)
             }
+            is UnknownHostException -> ServiceUnavailableException(t)
+            else -> UnexpectedException(t)
         }
 
         override fun responseType(): Type {

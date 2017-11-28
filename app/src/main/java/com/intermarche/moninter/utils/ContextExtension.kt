@@ -109,6 +109,9 @@ fun Activity.displaySnackbar(messageResId: Int, duration: Int): Snackbar {
     return Snackbar.make(rootView, getString(messageResId).withFont(this, FontProvider.FontType.OPENSANS), duration).apply { show() }
 }
 
+fun Activity.displaySnackbar(view: View, messageResId: Int, duration: Int): Snackbar =
+        Snackbar.make(view, getString(messageResId).withFont(this, FontProvider.FontType.OPENSANS), duration).apply { show() }
+
 enum class SnackbarType(val actionColorResId: Int) {
     NORMAL(R.color.white),
     ERROR(R.color.intermarche_red)

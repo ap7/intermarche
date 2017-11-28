@@ -11,15 +11,26 @@ import com.intermarche.moninter.data.local.product.category.ProductCategoryEntit
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
+
 @TypeConverters(Converters::class)
-@Database(entities = arrayOf(ShoppingCartEventEntity::class, ProductCategoryEntity::class, ConfigEntity::class, ProductEntity::class, ShoppingCartItemEntity::class),
-          version = 2)
-abstract class MonInterDatabase : RoomDatabase() {
-    abstract fun shoppingCartEventDao(): ShoppingCartEventDao
-    abstract fun productCategoryDao(): ProductCategoryDao
-    abstract fun configDao(): ConfigDao
-    abstract fun shoppingCartItemDao(): ShoppingCartItemDao
-    abstract fun productDao(): ProductEntityDao
+@Database(entities = arrayOf(ShoppingCartEventEntity::class,
+                             ProductCategoryEntity::class,
+                             ConfigEntity::class,
+                             ProductEntity::class,
+                             ShoppingCartItemEntity::class),
+          version = MonInterDatabase.VERSION)
+abstract class MonInterDatabase : RoomDatabase(), DaoProvider {
+    companion object {
+        const val VERSION = 2
+    }
+}
+
+interface DaoProvider {
+    fun shoppingCartEventDao(): ShoppingCartEventDao
+    fun productCategoryDao(): ProductCategoryDao
+    fun configDao(): ConfigDao
+    fun shoppingCartItemDao(): ShoppingCartItemDao
+    fun productDao(): ProductEntityDao
 }
 
 class Converters {

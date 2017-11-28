@@ -1,0 +1,80 @@
+package com.intermarche.moninter.ui.product.families.view
+
+import android.app.Activity
+import android.os.Bundle
+import android.view.MenuItem
+import android.view.View
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
+import com.intermarche.moninter.ui.search.SearchActivity
+import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.rootView
+import com.intermarche.moninter.utils.unsafeLazy
+import io.reactivex.disposables.CompositeDisposable
+import org.parceler.Parcels
+import javax.inject.Inject
+
+class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_activity, Type.SHELVES) {
+
+    companion object {
+        private val ARG_CATEGORY = "x-category"
+
+        fun createIntent(source: Activity, category: ProductCategory) = source.intentFor<ProductFamiliesActivity>().apply {
+            putExtra(ARG_CATEGORY, Parcels.wrap(category))
+        }
+    }
+
+    @Inject lateinit var viewModel: ProductFamiliesViewModel
+    private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager) }
+    private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
+
+    private val disposables = CompositeDisposable()
+    private lateinit var parentCategory: ProductCategory
+
+
+    /* ***************** */
+    /*     Life cycle    */
+    /* ***************** */
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
+        parentCategory = Parcels.unwrap(intent.extras.getParcelable(ProductFamiliesActivity.ARG_CATEGORY))
+        findViewById<View>(R.id.families_searchview).setOnClickListener {
+            goTo(SearchActivity.createIntent(this))
+        }
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        title = parentCategory.name
+    }
+
+    override fun onResume() {
+        super.onResume()
+        disposables += viewModel.observeFamilies(parentCategory)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { categories -> viewManager.setFamilies(categories) }
+
+        disposables += viewModel.observeShoppingCart()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos.priceLabel, shoppingCartInfos.itemCount) }
+    }
+
+    override fun onPause() {
+        disposables.clear()
+        super.onPause()
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) onBackPressed()
+        return true
+    }
+}

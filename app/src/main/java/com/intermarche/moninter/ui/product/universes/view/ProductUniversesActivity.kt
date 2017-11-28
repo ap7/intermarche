@@ -39,7 +39,7 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        findViewById<View>(R.id.home_toolbar_searchview).setOnClickListener {
+        findViewById<View>(R.id.universes_searchview).setOnClickListener {
             goTo(SearchActivity.createIntent(this))
         }
         viewManager = ProductUniversesViewManager(rootView,

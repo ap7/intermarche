@@ -13,6 +13,7 @@ import com.intermarche.moninter.ui.account.management.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.AccountProfileActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.HomeActivity
+import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.SearchActivity
@@ -25,7 +26,8 @@ object NavigationBehaviour {
             0 -> if (source !is HomeActivity) source.goTo(HomeActivity.createIntent(source))
             1 -> if (source !is ProductUniversesActivity
                     && source !is SearchActivity
-                    && source !is ProductShelvesActivity) source.goTo(ProductUniversesActivity.createIntent(source))
+                    && source !is ProductShelvesActivity
+                    && source !is ProductFamiliesActivity) source.goTo(ProductUniversesActivity.createIntent(source))
             2 -> if (source !is FavouriteActivity) source.goTo(FavouriteActivity.createIntent(source))
             3 -> if (source !is LoyaltyActivity
                     && source !is LoyaltySetupActivity

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.support.design.widget.CoordinatorLayout
 import android.support.design.widget.TabLayout
 import android.support.design.widget.TabLayout.OnTabSelectedListener
 import android.support.design.widget.TabLayout.Tab
@@ -19,6 +20,7 @@ abstract class NavigableActivity(private val layoutId: Int,
                                  private val isRootActivity: Boolean = false) : BaseActivity(R.layout.navigable_activity), OnTabSelectedListener {
 
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
+    protected val viewContainer by bindView<CoordinatorLayout>(R.id.nav_bar_view_container)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

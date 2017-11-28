@@ -17,7 +17,12 @@ class UnexpectedException : RuntimeException {
 
 class UnexpectedHttpException(val error: HttpException) : Exception(error)
 
-class BusinessException(message: String) : Exception(message)
+open class BusinessException : Exception {
+    constructor(t: Throwable) : super(t)
+    constructor(message: String) : super(message)
+    constructor(message: String, t: Throwable) : super(message, t)
+    constructor() : super()
+}
 
 class ServiceUnavailableException : Exception {
     constructor(t: Throwable) : super(t)

@@ -8,6 +8,9 @@ import android.view.Menu
 import android.view.MenuItem
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.data.network.BusinessException
+import com.intermarche.moninter.data.network.NetworkUnavailableException
+import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -30,7 +33,6 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
-import timber.log.Timber
 import java.util.Currency
 import java.util.Locale
 import javax.inject.Inject
@@ -56,28 +58,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                             { validateCart() }),
                              onStateChange = { invalidateOptionsMenu() })
         }
-    }
-
-    private fun validateCart() {
-        disposables += viewModel.observeDeliverySlots()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { view.startLoading() }
-                .doFinally { view.stopLoading() }
-                .subscribe(
-                        {
-                            injector.checkoutComponent(it)
-                            goTo(DeliveryMethodsActivity.createIntent(this))
-                        },
-                        { e ->
-                            when (e) {
-                            //TODO Display alert
-                                is MinimumOrderAmountNotReachedException -> Timber.i("Minimum commande non atteint")
-                                else -> Timber.e(e)
-                            }
-
-                        }
-                )
     }
 
     private var dialog: AlertDialog? = null
@@ -166,12 +146,65 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.units)
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
-        viewModel.addOrUpdateToShoppingCart(product, newQuantity)
         if (oldQuantity != 0 && newQuantity == 0) {
-            displaySnackbar(R.string.shopping_cart_cancel_deletion_message, R.string.shopping_cart_cancel_deletion_action, Snackbar.LENGTH_LONG) {
+            viewModel.deleteFromShoppingCart(product)
+            displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
+                            messageResId = R.string.shopping_cart_cancel_deletion_message,
+                            actionResId = R.string.shopping_cart_cancel_deletion_action,
+                            duration = Snackbar.LENGTH_LONG) {
                 viewModel.addOrUpdateToShoppingCart(product, oldQuantity)
             }
+        } else {
+            viewModel.addOrUpdateToShoppingCart(product, newQuantity)
+
         }
+    }
+
+    /* ******************* */
+    /*       Validate      */
+    /* ******************* */
+
+    private fun validateCart() {
+        disposables += viewModel.observeDeliverySlots()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe { view.startLoading() }
+                .doFinally { view.stopLoading() }
+                .subscribe(
+                        {
+                            injector.checkoutComponent(it)
+                            goTo(DeliveryMethodsActivity.createIntent(this))
+                        },
+                        { e ->
+                            when (e) {
+                                is BusinessException -> {
+                                    val message: String = when (e) {
+                                        is MinimumOrderAmountNotReachedException -> getString(R.string.shopping_cart_validation_warning_dialog_msg, e.message)
+                                        is ShoppingCartViewModel.NoDeliveryOptionsException -> getString(R.string.shopping_cart_no_options_warning_dialog_msg)
+                                        else -> getString(R.string.error_unexpected)
+                                    }
+                                    dialog = showAlertDialog {
+                                        setTitle(R.string.shopping_cart_validation_warning_dialog_title)
+                                        setIcon(R.drawable.img_warning)
+                                        setMessage(message)
+                                        setPositiveButton(R.string.shopping_cart_validation_warning_dialog_ok) { dialog, _ -> dialog.dismiss() }
+                                    }
+
+                                }
+                                else -> {
+                                    val message = when (e) {
+                                        is NetworkUnavailableException -> R.string.error_no_network
+                                        is ServiceUnavailableException -> R.string.error_service_unavailable
+                                        else -> R.string.error_unexpected
+                                    }
+                                    displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
+                                                    messageResId = message,
+                                                    duration = Snackbar.LENGTH_SHORT)
+                                }
+                            }
+
+                        }
+                )
     }
 
 }

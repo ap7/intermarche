@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.cart
 
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -46,9 +47,9 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
 
     private fun validateCart(checkoutMethods: CheckoutMethods): CheckoutMethods {
         val minAmount = checkoutMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount ?: throw NoDeliveryOptionsException()
-        return if (minAmount <= shoppingCart.totalPrice) checkoutMethods else throw MinimumOrderAmountNotReachedException(minAmount)
+        return if (minAmount <= shoppingCart.totalPrice) checkoutMethods else throw MinimumOrderAmountNotReachedException(PriceFormatter.format(locale, currency, minAmount))
     }
 
-    class MinimumOrderAmountNotReachedException(val minDeliveryAmount: Double) : Exception()
-    class NoDeliveryOptionsException : Exception()
+    class MinimumOrderAmountNotReachedException(minDeliveryAmount: String) : BusinessException(minDeliveryAmount)
+    class NoDeliveryOptionsException : BusinessException()
 }

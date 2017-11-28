@@ -112,7 +112,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES)
             }
 
         })
-        sortOrderDrawerManager = SortOrderDrawerManager(findViewById((R.id.navigable_drawer_layout))).apply {
+        sortOrderDrawerManager = SortOrderDrawerManager(findViewById(R.id.navigable_drawer_layout)).apply {
             onSortChangedListener = {
                 searchProgressBar.visibility = View.VISIBLE
                 clearRecyclerView()
@@ -137,7 +137,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES)
         disposables += viewModel.observeNetworkInfo()
                 .filter { !it.isConnected }
                 .subscribe {
-                    snackbars += displaySnackbar(R.string.search_snackbar_no_network, R.string.search_snackbar_cta_ok, Snackbar.LENGTH_INDEFINITE) { snackbar ->
+                    snackbars += displaySnackbar(view = viewContainer,
+                                                 messageResId = R.string.search_snackbar_no_network,
+                                                 actionResId = R.string.search_snackbar_cta_ok,
+                                                 duration = Snackbar.LENGTH_INDEFINITE) { snackbar ->
                         snackbar.dismiss()
                     }
                 }
@@ -166,11 +169,15 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES)
                 .subscribe { error ->
                     searchProgressBar.visibility = View.INVISIBLE
                     val message = when (error) {
-                        is NetworkUnavailableException, is ServiceUnavailableException -> R.string.search_error_service_unavailable
+                        is NetworkUnavailableException, is ServiceUnavailableException -> R.string.error_service_unavailable
                         is BusinessException -> R.string.search_error_business
-                        else -> R.string.search_error_unexpected
+                        else -> R.string.error_unexpected
                     }
-                    displaySnackbar(message, R.string.search_snackbar_cta_retry, Snackbar.LENGTH_INDEFINITE) { snackbar ->
+
+                    displaySnackbar(view = viewContainer,
+                                    messageResId = message,
+                                    actionResId = R.string.search_snackbar_cta_retry,
+                                    duration = Snackbar.LENGTH_INDEFINITE) { snackbar ->
                         snackbar.dismiss()
                         viewModel.retrySearch()
                         searchProgressBar.visibility = View.VISIBLE

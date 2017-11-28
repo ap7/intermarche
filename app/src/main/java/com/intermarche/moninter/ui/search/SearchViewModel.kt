@@ -7,11 +7,10 @@ import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.getQuantityLabel
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductRepository

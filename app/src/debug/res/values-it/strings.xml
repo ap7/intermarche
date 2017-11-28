@@ -117,8 +117,8 @@
     <string name="scan_loyalty_card_title">@string/debug_dont_use</string>
 
     <string name="search_error_business">@string/debug_dont_use</string>
-    <string name="search_error_service_unavailable">@string/debug_dont_use</string>
-    <string name="search_error_unexpected">@string/debug_dont_use</string>
+    <string name="error_service_unavailable">@string/debug_dont_use</string>
+    <string name="error_unexpected">@string/debug_dont_use</string>
     <plurals name="search_header_results_nbr">
         <item quantity="zero">%d résultat</item>
         <item quantity="one">%d résultat</item>

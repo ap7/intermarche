@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.cart
 
 import com.google.gson.Gson
+import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
@@ -19,6 +20,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
+import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import io.reactivex.Single
@@ -185,7 +187,7 @@ class ShoppingCartViewModelTest {
         observer.assertError(MinimumOrderAmountNotReachedException::class.java)
         observer.assertError {
             it is MinimumOrderAmountNotReachedException
-                    && it.minDeliveryAmount == minDeliveryAmount
+                    && it.message == PriceFormatter.format(locale, currency, minDeliveryAmount)
         }
     }
 

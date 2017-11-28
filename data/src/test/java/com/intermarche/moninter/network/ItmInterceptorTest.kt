@@ -6,8 +6,8 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.utils.MockServer
 import com.intermarche.moninter.utils.given
-import junit.framework.Assert.assertNull
 import junit.framework.TestCase.assertEquals
+import junit.framework.TestCase.assertNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.junit.After

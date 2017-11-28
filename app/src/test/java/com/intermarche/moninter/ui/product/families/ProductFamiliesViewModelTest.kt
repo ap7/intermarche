@@ -1,0 +1,82 @@
+package com.intermarche.moninter.ui.product.families
+
+import com.intermarche.moninter.domain.cart.MemoryShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.add
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.then
+import io.reactivex.subjects.PublishSubject
+import org.junit.Before
+import org.junit.Test
+import java.util.Locale
+
+class ProductFamiliesViewModelTest {
+
+    private lateinit var locale: Locale
+    private lateinit var shoppingCart: ShoppingCart
+    private lateinit var repository: ProductCategoryRepository
+    private lateinit var viewModel: ProductFamiliesViewModel
+
+    @Before
+    fun before() {
+        repository = mock()
+        locale = Locale.FRANCE
+        shoppingCart = MemoryShoppingCart(listOf())
+        viewModel = ProductFamiliesViewModel(repository, shoppingCart, locale)
+    }
+
+    @Test
+    fun should_observe_shopping_cart() {
+        // Given
+        val observer = viewModel.observeShoppingCart().test()
+        // When
+        shoppingCart.add(product)
+        // Then
+        observer.assertNotComplete()
+                .assertValueCount(2)
+                .assertNoErrors()
+    }
+
+    @Test
+    fun should_observe_shelves() {
+        // Given
+        val observable = PublishSubject.create<List<ProductCategory>>()
+        given(repository.observeCategories(any())).willReturn(observable)
+        val observer = viewModel.observeFamilies(category1).test()
+        // When
+        observable.onNext(listOf(category2))
+        // Then
+        observer.assertNoErrors()
+                .assertNotComplete()
+                .assertValueCount(1)
+        then(repository).should(never()).refresh(any())
+    }
+}
+
+private val product = Product(ean13 = "3571492480009",
+                              volume = 130,
+                              brand = "labeyrie",
+                              label = "Saumon fumé BIO",
+                              conditioning = "La barquette de 4 tranches ",
+                              priceOrigin = null,
+                              price = 7.43,
+                              minQuantity = 1,
+                              maxQuantity = 99,
+                              stock = 500,
+                              quantityInterval = 1,
+                              measureUnit = "g",
+                              measureUnitCalculated = Product.MeasureUnitCalculated(label = "€/Kilo",
+                                                                                    ratio = 1000,
+                                                                                    price = 57.15),
+                              type = Product.ProductType.PU,
+                              imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                              stockFlag = false)
+
+private val category2 = ProductCategory(2, "name", "url", 2, false)
+private val category1 = ProductCategory(1, "name", "url", 0, false)

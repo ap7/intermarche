@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                                             xmlns:app="http://schemas.android.com/apk/res-auto"
+                                             xmlns:tools="http://schemas.android.com/tools"
+                                             android:layout_width="match_parent"
+                                             android:layout_height="match_parent"
+                                             tools:context=".ui.product.families.view.ProductFamiliesActivity">
+    <!-- APP BAR -->
+    <android.support.design.widget.AppBarLayout
+        android:id="@+id/families_app_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Toolbar -->
+        <android.support.v7.widget.Toolbar
+            android:id="@id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:elevation="0dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical|right"
+                android:orientation="horizontal">
+
+                <!-- Search View -->
+                <ImageView
+                    android:id="@+id/families_searchview"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="center"
+                    android:background="?attr/actionBarItemBackground"
+                    android:contentDescription="@string/search"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_search"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintRight_toLeftOf="@id/toolbar_shopping_cart_summary"
+                    app:layout_constraintTop_toTopOf="parent"/>
+
+                <include layout="@layout/toolbar_shopping_cart_summary"
+                         android:layout_width="wrap_content"
+                         android:layout_height="@dimen/value_40dp"
+                         app:layout_constraintBottom_toBottomOf="parent"
+                         app:layout_constraintRight_toRightOf="parent"
+                         app:layout_constraintTop_toTopOf="parent"/>
+            </LinearLayout>
+
+        </android.support.v7.widget.Toolbar>
+
+        <!-- Tab Bar -->
+        <android.support.design.widget.TabLayout
+            android:id="@+id/families_tabs"
+            style="@style/AppTheme.TabLayout"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/min_touch"
+            app:tabMode="scrollable"
+            app:tabGravity="center"/>
+
+    </android.support.design.widget.AppBarLayout>
+
+    <!-- PAGER -->
+    <android.support.v4.view.ViewPager
+        android:id="@+id/families_pager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:nestedScrollingEnabled="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/families_app_bar"/>
+
+
+</android.support.constraint.ConstraintLayout>

@@ -149,6 +149,9 @@
         <activity android:name=".ui.product.shelves.view.ProductShelvesActivity"
                   android:parentActivityName=".ui.product.universes.view.ProductUniversesActivity"/>
 
+        <activity android:name=".ui.product.families.view.ProductFamiliesActivity"
+                  android:parentActivityName=".ui.product.shelves.view.ProductShelvesActivity"/>
+
         <meta-data
             android:name="io.fabric.ApiKey"
             android:value="43af9f7a640c2f8d96fb453a234a4476c696494f"/>

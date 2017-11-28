@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
 import com.intermarche.moninter.ui.search.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
@@ -17,6 +18,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
+import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
 import javax.inject.Inject
@@ -32,7 +34,10 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
     }
 
     @Inject lateinit var viewModel: ProductShelvesViewModel
-    private lateinit var viewManager: ProductShelvesViewManager
+    private val viewManager by unsafeLazy {
+        ProductShelvesViewManager(rootView,
+                                  { uiCategory -> goTo(ProductFamiliesActivity.createIntent(this, uiCategory.category)) })
+    }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
 
     private val disposables = CompositeDisposable()
@@ -47,12 +52,11 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         parentCategory = Parcels.unwrap(intent.extras.getParcelable(ARG_CATEGORY))
-        findViewById<View>(R.id.home_toolbar_searchview).setOnClickListener {
+        findViewById<View>(R.id.shelves_searchview).setOnClickListener {
             goTo(SearchActivity.createIntent(this))
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = parentCategory.name
-        viewManager = ProductShelvesViewManager(rootView)
     }
 
     override fun onResume() {

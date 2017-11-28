@@ -14,9 +14,10 @@ import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.cancelUrlLoading
 import com.intermarche.moninter.utils.loadUrl
+import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.unsafeLazy
 
-class ProductShelvesViewManager(view: View) {
+class ProductShelvesViewManager(view: View, onCategoryClick: (UiCategory) -> Unit) {
 
     private val listView by unsafeLazy {
         view.findViewById<EmptyRecyclerView>(R.id.shelve_list).apply {
@@ -25,7 +26,10 @@ class ProductShelvesViewManager(view: View) {
             addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
         }
     }
-    private val adapter by unsafeLazy { ArrayAdapter(SimpleDelegate(R.layout.product_shelves_item, ::ItemView)).also { listView.adapter = it } }
+    private val adapter by unsafeLazy {
+        ArrayAdapter(SimpleDelegate(R.layout.product_shelves_item,
+                                    { view -> ItemView(view, onCategoryClick) })).also { listView.adapter = it }
+    }
     private val emptyView by unsafeLazy { view.findViewById<View>(R.id.shelve_empty_view) }
 
     fun setData(items: List<UiCategory>) {
@@ -37,17 +41,20 @@ class ProductShelvesViewManager(view: View) {
     /*      ItemView     */
     /* ***************** */
 
-    class ItemView(override val view: View) : ViewHolderDelegate<UiCategory> {
+    class ItemView(override val view: View,
+                   private val onClick: (UiCategory) -> Unit) : ViewHolderDelegate<UiCategory> {
         private val nameView by view.bindView<TextView>(R.id.shelve_name)
         private val imageView by view.bindView<ImageView>(R.id.shelve_image)
 
         override fun bindItem(item: UiCategory) {
             nameView.text = item.name
             imageView.loadUrl(item.imageUrl)
+            view.setOnClickListener { onClick(item) }
         }
 
         override fun unbindItem() {
             imageView.cancelUrlLoading()
+            view.removeOnClickListener()
         }
     }
 }

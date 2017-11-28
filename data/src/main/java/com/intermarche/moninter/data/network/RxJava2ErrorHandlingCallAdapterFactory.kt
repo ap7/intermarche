@@ -11,6 +11,7 @@ import retrofit2.HttpException
 import retrofit2.Retrofit
 import retrofit2.adapter.rxjava2.RxJava2CallAdapterFactory
 import java.lang.reflect.Type
+import java.net.ConnectException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 
@@ -45,7 +46,7 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
         }
 
         private fun handleError(t: Throwable): Throwable = when (t) {
-            is SocketTimeoutException -> NetworkUnavailableException(t)
+            is SocketTimeoutException, is ConnectException -> NetworkUnavailableException(t)
             is HttpException -> when (t.code()) {
                 500 -> {
                     try {

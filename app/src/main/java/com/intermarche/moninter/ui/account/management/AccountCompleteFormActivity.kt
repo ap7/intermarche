@@ -229,8 +229,7 @@ class AccountCompleteFormActivity : BaseActivity(R.layout.complete_form_layout) 
                                    displaySnackbar(R.string.complete_form_submit_error_message,
                                                    R.string.complete_form_submit_error_retry,
                                                    Snackbar.LENGTH_LONG,
-                                                   SnackbarType.ERROR,
-                                                   { updateAccount() })
+                                                   SnackbarType.ERROR) { updateAccount() }
                                })
         }
     }

@@ -146,6 +146,7 @@
 
     <string name="error_service_unavailable">Le serveur ne répond pas</string>
     <string name="error_unexpected">Une erreur inattendue s\'est produite</string>
+    <string name="error_no_network">Oups! Il semblerait que vous soyez coupé du monde :/</string>
 
     <string name="search_error_business">Une erreur métier s\'est produite</string>
     <plurals name="search_header_results_nbr">
@@ -161,7 +162,7 @@
     <string name="search_query_hint">Rechercher un article</string>
     <string name="search_snackbar_cta_ok">@string/ok</string>
     <string name="search_snackbar_cta_retry">réessayer</string>
-    <string name="search_snackbar_no_network">Oups! Il semblerait que vous soyez coupé du monde :/</string>
+    <string name="search_snackbar_no_network">@string/error_no_network</string>
     <string name="search_sort_default">Défaut</string>
     <string name="search_sort_price_asc">Prix croissant</string>
     <string name="search_sort_price_cap_asc">Prix au kg/litre croissant</string>

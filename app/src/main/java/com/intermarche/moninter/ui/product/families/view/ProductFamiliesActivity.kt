@@ -2,15 +2,16 @@ package com.intermarche.moninter.ui.product.families.view
 
 import android.app.Activity
 import android.os.Bundle
-import android.view.MenuItem
 import android.view.View
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
-import com.intermarche.moninter.ui.search.SearchActivity
+import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
@@ -22,7 +23,9 @@ import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
 import javax.inject.Inject
 
-class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_activity, Type.SHELVES) {
+class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_activity, Type.SHELVES),
+        QuantityPickerDialog.OnDialogInteractionListener,
+        ProductFamilyFragment.Delegate {
 
     companion object {
         private val ARG_CATEGORY = "x-category"
@@ -73,8 +76,19 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         super.onPause()
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home) onBackPressed()
-        return true
+    override fun onSupportNavigateUp() = finish().let { true }
+
+
+    /* ***************** */
+    /*  Quantity Picker  */
+    /* ***************** */
+
+    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
+        viewModel.addOrUpdateShoppingCart(product, newQuantity)
     }
+
+    override fun showQuantityPicker(product: Product) {
+        QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.ean13)?.units)
+    }
+
 }

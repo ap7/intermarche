@@ -17,14 +17,22 @@ import com.intermarche.moninter.utils.tint
 
 abstract class NavigableActivity(private val layoutId: Int,
                                  private var type: Type,
-                                 private val isRootActivity: Boolean = false) : BaseActivity(R.layout.navigable_activity), OnTabSelectedListener {
+                                 private val isRootActivity: Boolean = false,
+                                 private val useNavigableCoordinatorLayout: Boolean = true) : BaseActivity(R.layout.navigable_activity), OnTabSelectedListener {
 
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
-    protected val viewContainer by bindView<CoordinatorLayout>(R.id.nav_bar_view_container)
+    protected val viewContainer by bindView<CoordinatorLayout>(R.id.navigable_coordinator_layout)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (layoutId > 0) inflate(layoutId, findViewById(R.id.nav_bar_view_container), true)
+        if (layoutId > 0) {
+            if (useNavigableCoordinatorLayout) {
+                inflate(R.layout.navigable_coordinator_layout, findViewById(R.id.nav_bar_view_container), true)
+                inflate(layoutId, findViewById(R.id.navigable_coordinator_layout), true)
+            } else {
+                inflate(layoutId, findViewById(R.id.nav_bar_view_container), true)
+            }
+        }
         findViewById<DrawerLayout>(R.id.navigable_drawer_layout)
                 .setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         initToolbar()

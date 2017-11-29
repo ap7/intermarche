@@ -15,9 +15,9 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.ui.search.SmoothScrollLinearLayoutManager
 import com.intermarche.moninter.ui.shared.dialog.QuantityContent.Item
 import com.intermarche.moninter.ui.shared.dialog.QuantityRecyclerViewAdapter.OnQuantityPickerListener
+import com.intermarche.moninter.ui.shared.views.SmoothScrollLinearLayoutManager
 import com.intermarche.moninter.utils.FontProvider
 import com.intermarche.moninter.utils.FontProvider.FontType
 import com.intermarche.moninter.utils.inflate

@@ -1,100 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
-    android:id="@+id/search_rootview"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:compat="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context=".ui.search.SearchActivity">
+    android:orientation="vertical">
 
-    <android.support.design.widget.AppBarLayout
+    <!-- Toolbar -->
+    <android.support.v7.widget.Toolbar
+        android:id="@id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="?attr/actionBarSize">
 
-        <android.support.v7.widget.Toolbar
-            android:id="@+id/search_toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:elevation="0dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:paddingEnd="16dp"
-                android:paddingStart="16dp">
-
-                <android.support.v7.widget.SearchView
-                    android:id="@+id/search_toolbar_searchview"
-                    android:layout_width="0dp"
-                    android:layout_height="40dp"
-                    android:layout_gravity="center"
-                    android:layout_weight="1"
-                    compat:iconifiedByDefault="false"
-                    compat:queryHint="@string/search_query_hint"
-                    compat:searchIcon="@drawable/ic_search_expanded"/>
-
-                <include layout="@layout/toolbar_shopping_cart_summary"/>
-            </LinearLayout>
-
-        </android.support.v7.widget.Toolbar>
-
-        <me.zhanghai.android.materialprogressbar.MaterialProgressBar
-            android:id="@+id/product_search_progressbar2"
-            style="@style/Widget.MaterialProgressBar.ProgressBar.Horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="3dp"
-            android:indeterminate="true"
-            android:visibility="invisible"
-            compat:layout_constraintLeft_toLeftOf="@+id/search_result_list_header"
-            compat:layout_constraintRight_toRightOf="@+id/search_result_list_header"
-            compat:layout_constraintTop_toTopOf="@+id/search_result_list_header"
-            compat:mpb_progressStyle="horizontal"
-            compat:mpb_useIntrinsicPadding="false"
-            tools:visibility="visible"/>
-
-        <com.intermarche.moninter.ui.search.SearchListHeaderLayout
-            android:id="@+id/search_result_list_header"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/light_grey"
             android:orientation="horizontal"
-            android:padding="16dp"
-            android:visibility="gone"
-            tools:visibility="visible">
+            android:paddingEnd="16dp"
+            android:paddingStart="16dp">
 
-            <TextView android:id="@+id/search_result_header_results_nbr"
-                      android:layout_width="wrap_content"
-                      android:layout_height="wrap_content"
-                      tools:text="12 résultats"/>
+            <android.support.v7.widget.SearchView
+                android:id="@+id/search_toolbar_searchview"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:layout_weight="1"
+                compat:iconifiedByDefault="false"
+                compat:queryHint="@string/search_query_hint"
+                compat:searchIcon="@drawable/ic_search_expanded"/>
 
-            <TextView android:id="@+id/search_result_header_sort_order"
-                      style="@style/AppTheme.TextAppearance.Title.H4"
-                      android:layout_width="0dp"
-                      android:layout_height="match_parent"
-                      android:layout_weight="1"
-                      android:gravity="end"
-                      android:text="@string/search_header_sort_order"
-                      android:visibility="gone"
-                      tools:visibility="visible"/>
+            <include layout="@layout/toolbar_shopping_cart_summary"/>
 
-        </com.intermarche.moninter.ui.search.SearchListHeaderLayout>
+        </LinearLayout>
 
-    </android.support.design.widget.AppBarLayout>
+    </android.support.v7.widget.Toolbar>
 
-    <com.intermarche.moninter.ui.widget.EmptyRecyclerView
-        android:id="@+id/search_recyclerview"
+    <android.support.design.widget.CoordinatorLayout
+        android:id="@id/navigable_coordinator_layout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="0dp"
+        android:layout_weight="1.0">
 
-    <TextView
-        android:id="@+id/search_emptyview"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-        android:visibility="gone"/>
+        <!-- List Header -->
+        <android.support.design.widget.AppBarLayout
+            android:id="@+id/app_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            compat:elevation="0dp">
 
+            <include android:id="@+id/product_list_header"
+                     layout="@layout/product_list_header"
+                     android:layout_width="match_parent"
+                     android:layout_height="@dimen/value_40dp"
+                     compat:layout_scrollFlags="scroll|enterAlways"/>
+        </android.support.design.widget.AppBarLayout>
+
+        <!-- Progress Bar -->
+        <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+            android:id="@+id/search_progressbar"
+            style="@style/AppTheme.Progress.Horizontal"
+            android:indeterminate="true"
+            android:visibility="invisible"
+            tools:visibility="visible"/>
+
+        <!-- List -->
+        <com.intermarche.moninter.ui.widget.EmptyRecyclerView
+            android:id="@+id/search_recyclerview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            compat:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+
+        <!-- Empty View -->
+        <TextView
+            android:id="@+id/search_emptyview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+            android:visibility="gone"/>
+
+    </android.support.design.widget.CoordinatorLayout>
 </LinearLayout>

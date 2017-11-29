@@ -15,13 +15,14 @@ import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.ProductRepository
 import com.intermarche.moninter.domain.product.ProductRepository.Query
-import com.intermarche.moninter.domain.product.ProductRepository.SortOrder.CAP_DESC
-import com.intermarche.moninter.domain.product.ProductRepository.SortOrder.DEFAULT
-import com.intermarche.moninter.domain.product.ProductRepository.SortOrder.PRICE_ASC
+import com.intermarche.moninter.domain.product.SortOrder.CAP_DESC
+import com.intermarche.moninter.domain.product.SortOrder.DEFAULT
+import com.intermarche.moninter.domain.product.SortOrder.PRICE_ASC
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
 import io.reactivex.Observable

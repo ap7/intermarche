@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.product.families
 
+import com.google.common.truth.Truth
+import com.intermarche.moninter.core.update
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
@@ -44,7 +46,7 @@ class ProductFamiliesViewModelTest {
     }
 
     @Test
-    fun should_observe_shelves() {
+    fun should_observe_families() {
         // Given
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(repository.observeCategories(any())).willReturn(observable)
@@ -56,6 +58,28 @@ class ProductFamiliesViewModelTest {
                 .assertNotComplete()
                 .assertValueCount(1)
         then(repository).should(never()).refresh(any())
+    }
+
+    @Test
+    fun should_get_shopping_cart_item() {
+        // Given
+        shoppingCart.update(product, 2)
+        // When
+        val cartItem = viewModel.getShoppingCartItem("3571492480009")
+        // Then
+        Truth.assertThat(cartItem).isNotNull()
+        Truth.assertThat(cartItem!!.product).isEqualTo(product)
+    }
+
+    @Test
+    fun should_add_or_update_shopping_cart_item() {
+        // Given
+        viewModel.addOrUpdateShoppingCart(product, 2)
+        // When
+        val cartItem = shoppingCart["3571492480009"]
+        // Then
+        Truth.assertThat(cartItem).isNotNull()
+        Truth.assertThat(cartItem!!.product).isEqualTo(product)
     }
 }
 

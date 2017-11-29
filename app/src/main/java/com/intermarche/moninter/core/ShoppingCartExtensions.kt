@@ -20,3 +20,7 @@ fun computeQuantityLabel(product: Product, quantity: Int, locale: Locale = Local
                                     product.measureUnit)
     PPV, PUV, PUP, PU -> quantity.toString()
 }
+
+fun ShoppingCart.update(product: Product, quantity: Int) {
+    if (quantity > 0) addOrUpdate(product, quantity) else delete(product)
+}

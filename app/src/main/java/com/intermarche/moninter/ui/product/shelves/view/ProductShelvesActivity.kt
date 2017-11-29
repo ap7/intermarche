@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.product.shelves.view
 
 import android.app.Activity
 import android.os.Bundle
-import android.view.MenuItem
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -11,7 +10,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
-import com.intermarche.moninter.ui.search.SearchActivity
+import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
@@ -77,8 +76,5 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
         super.onPause()
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home) onBackPressed()
-        return true
-    }
+    override fun onSupportNavigateUp() = finish().let { true }
 }

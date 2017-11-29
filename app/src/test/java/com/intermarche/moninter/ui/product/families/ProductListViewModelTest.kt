@@ -1,0 +1,182 @@
+package com.intermarche.moninter.ui.product.families
+
+import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.cart.MemoryShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.ProductRepository
+import com.intermarche.moninter.domain.product.SortOrder
+import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
+import io.reactivex.Observable
+import io.reactivex.Single
+import io.reactivex.schedulers.Schedulers
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import java.util.Locale
+
+@RunWith(RobolectricTestRunner::class)
+class ProductListViewModelTest {
+
+    private lateinit var locale: Locale
+    private lateinit var shoppingCart: ShoppingCart
+    private lateinit var repository: ProductRepository
+    private lateinit var localPreferences: LocalPreferences
+    private lateinit var viewModel: ProductListViewModel
+
+    @Before
+    fun before() {
+        ItmSchedulers.init(computation = Schedulers.trampoline(),
+                           io = Schedulers.trampoline(),
+                           mainThread = Schedulers.trampoline())
+        localPreferences = mock()
+        given(localPreferences.getDriveStore()).willReturn(store)
+        repository = mock()
+        locale = Locale.FRANCE
+        shoppingCart = MemoryShoppingCart(listOf())
+        viewModel = ProductListViewModel(repository, shoppingCart, localPreferences, locale)
+    }
+
+    @Test
+    fun should_trigger_product_list() {
+        // Given
+        given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(listOf(product))))
+        val errorObserver = viewModel.observeErrors().test()
+        // When
+        val observer = viewModel.observeProductList(category).test()
+        // Then
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(1)
+                .assertValueAt(0) { it.size == 1 }
+        errorObserver.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(0)
+    }
+
+    @Test
+    fun should_trigger_error() {
+        // Given
+        given(repository.searchProduct(any())).willReturn(Single.error(Exception()))
+        val errorObserver = viewModel.observeErrors().test()
+        // When
+        val observer = viewModel.observeProductList(category).test()
+        // Then
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(0)
+        errorObserver.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(1)
+    }
+
+    @Test
+    fun should_retry() {
+        // Given
+        var triggerError = true
+        given(repository.searchProduct(any()))
+                .willReturn(Single.fromObservable(Observable.fromCallable<List<Product>> {
+                    when (triggerError) {
+                        true -> {
+                            triggerError = false
+                            throw Exception()
+                        }
+                        else -> {
+                            listOf()
+                        }
+                    }
+                }))
+        val errorObserver = viewModel.observeErrors().test()
+        // When
+        val observer = viewModel.observeProductList(category).test()
+        viewModel.retrySearch()
+        // Then
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(1)
+        errorObserver.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(1)
+    }
+
+    @Test
+    fun should_sort() {
+        // Given
+        given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(listOf())))
+        // When
+        val observer = viewModel.observeProductList(category).test()
+        viewModel.setSortOrder(SortOrder.PRICE_ASC)
+        // Then
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(2)
+    }
+
+    @Test
+    fun should_add_or_update_shopping_cart_item() {
+        // Given
+        viewModel.addOrUpdateShoppingCart(product, 2)
+        // When
+        val cartItem = shoppingCart["3571492480009"]
+        // Then
+        Truth.assertThat(cartItem).isNotNull()
+        Truth.assertThat(cartItem!!.product).isEqualTo(product)
+    }
+}
+
+private val category = ProductCategory(id = 12,
+                                       name = "name",
+                                       imageUrl = "url",
+                                       productCount = 23,
+                                       hasSubCategories = true)
+
+private val store = Store(id = "50302",
+                          tradeNameLabel = "Intermarche",
+                          modelLabel = "Contact",
+                          address = Store.Address(address = "Avenue de lorraine",
+                                                  additionalAddress = "Le reperoux",
+                                                  postCode = "87290",
+                                                  latLon = LatLon(46.13396, 1.27541),
+                                                  townLabel = "Chateauponsac"),
+                          services = listOf(Store.Service("bou", "Boucherie"),
+                                            Store.Service("ess24", "Station service 24/24"),
+                                            Store.Service("D", "Drive"),
+                                            Store.Service("D24", "Drive 24")),
+                          contact = Store.Contact(tel = "0555765758",
+                                                  mail = "PDV50302@MOUSQUETAIRES.COM",
+                                                  fax = "0555765900",
+                                                  mobile = null),
+                          distance = 22834,
+                          eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE), Store.ECommerceService(Store.AccessMode.DRIVE24)),
+                          openingDays = linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
+                                                    Pair("tuesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
+                                                    Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00")))),
+                          openTill = 12
+)
+
+private val product = Product(ean13 = "3571492480009",
+                              volume = 130,
+                              brand = "labeyrie",
+                              label = "Saumon fumé BIO",
+                              conditioning = "La barquette de 4 tranches ",
+                              priceOrigin = null,
+                              price = 7.43,
+                              minQuantity = 1,
+                              maxQuantity = 99,
+                              stock = 500,
+                              quantityInterval = 1,
+                              measureUnit = "g",
+                              measureUnitCalculated = Product.MeasureUnitCalculated(label = "€/Kilo",
+                                                                                    ratio = 1000,
+                                                                                    price = 57.15),
+                              type = Product.ProductType.PU,
+                              imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                              stockFlag = false)

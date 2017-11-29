@@ -10,6 +10,8 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.getOpeningHoursMsg
+import com.intermarche.moninter.domain.store.getTimeSlotsMsg
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint

@@ -2,10 +2,6 @@ package com.intermarche.moninter.domain.store
 
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
-import java.util.Locale
 
 @Parcel(Parcel.Serialization.BEAN)
 data class Store @ParcelConstructor constructor(
@@ -19,29 +15,6 @@ data class Store @ParcelConstructor constructor(
         val openingDays: LinkedHashMap<String, MutableList<TimeSlot>>?,
         val distance: Int?,
         val openTill: Long?) {
-
-    fun getOpeningHoursMsg(now: Long, closedMsg: String, openTillMsg: String): String {
-        var msg = closedMsg
-        openTill?.let {
-            val cal = Calendar.getInstance().apply {
-                timeInMillis = now
-            }
-            val formatter = SimpleDateFormat("HH:mm", Locale.FRENCH)
-            if (cal.timeInMillis < it) msg = "$openTillMsg ${formatter.format(Date(it))}"
-        }
-        return msg
-    }
-
-    fun getTimeSlotsMsg(slots: List<TimeSlot>): String {
-        return (0 until slots.size).fold(arrayListOf<String>()) { sb, index ->
-            sb.apply {
-                slots[index].let {
-                    if (it.from.isNotEmpty()
-                            && it.to.isNotEmpty()) add("${it.from} - ${it.to}")
-                }
-            }
-        }.joinToString(" / ")
-    }
 
     enum class AccessMode(val value: String, val label: String) {
         DRIVE("D", "Drive Auto"),

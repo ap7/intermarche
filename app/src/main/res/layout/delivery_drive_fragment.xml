@@ -5,22 +5,18 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingEnd="@dimen/value_16dp"
-    android:paddingStart="@dimen/value_16dp"
     tools:context=".ui.checkout.DeliveryMethodsActivity">
 
     <ImageView
         android:id="@+id/delivery_drive_icon"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:contentDescription="@null"
         android:paddingEnd="@dimen/value_4dp"
         android:paddingStart="@dimen/value_4dp"
-        android:textSize="14sp"
         android:tint="@color/intermarche_black"
-        app:layout_constraintBottom_toTopOf="@+id/delivery_drive_desc_guideline"
+        app:layout_constraintBottom_toTopOf="@+id/delivery_drive_store_header"
         app:layout_constraintEnd_toStartOf="@id/delivery_drive_vertical_guideline"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/ic_drive"/>
@@ -29,6 +25,9 @@
         android:id="@+id/delivery_drive_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="3dp"
+        android:layout_marginEnd="@dimen/value_16dp"
+        android:layout_marginTop="@dimen/value_16dp"
         android:ellipsize="end"
         android:text="@string/delivery_drive_fragment_subtitle"
         android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
@@ -42,19 +41,79 @@
         android:id="@+id/delivery_drive_detail"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/value_16dp"
+        android:layout_marginEnd="@dimen/value_16dp"
+        android:paddingBottom="@dimen/value_16dp"
         android:text="@string/delivery_drive_fragment_desc"
-        app:layout_constraintBottom_toTopOf="@+id/delivery_drive_desc_guideline"
+        app:layout_constraintBottom_toTopOf="@+id/delivery_drive_store_header"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/delivery_drive_vertical_guideline"
         app:layout_constraintTop_toBottomOf="@+id/delivery_drive_title"/>
 
-    <!-- Guidelines -->
-    <android.support.constraint.Guideline
-        android:id="@+id/delivery_drive_desc_guideline"
-        android:layout_width="match_parent"
+    <TextView
+        android:id="@+id/delivery_drive_store_header"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/value_48dp"
+        android:background="@drawable/address_top_bottom_separator"
+        android:padding="@dimen/value_16dp"
+        android:text="@string/delivery_fragment_store_title"
+        android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/delivery_drive_detail"/>
+
+
+    <ImageView
+        android:id="@+id/delivery_drive_store_icon"
+        android:layout_width="@dimen/value_24dp"
+        android:layout_height="@dimen/value_24dp"
+        android:contentDescription="@null"
+        android:paddingEnd="@dimen/value_4dp"
+        android:paddingStart="@dimen/value_4dp"
+        android:tint="@color/intermarche_black"
+        app:layout_constraintBottom_toBottomOf="@id/delivery_drive_store_city"
+        app:layout_constraintEnd_toStartOf="@id/delivery_drive_vertical_guideline"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/delivery_drive_store_header"
+        app:srcCompat="@drawable/ic_store"/>
+
+
+    <TextView
+        android:id="@+id/delivery_drive_store_name"
+        style="@style/AppTheme.TextAppearance.Title.H4"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_begin="@dimen/value_96dp"/>
+        android:layout_marginBottom="3dp"
+        android:layout_marginEnd="@dimen/value_16dp"
+        android:layout_marginTop="@dimen/value_16dp"
+        android:maxLines="1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/delivery_drive_vertical_guideline"
+        app:layout_constraintTop_toBottomOf="@+id/delivery_drive_store_header"
+        tools:text="Express Intermarché Paris"/>
+
+    <TextView
+        android:id="@+id/delivery_drive_store_address"
+        android:layout_width="0dp"
+        android:layout_height="16dp"
+        android:layout_marginEnd="@dimen/value_16dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/delivery_drive_vertical_guideline"
+        app:layout_constraintTop_toBottomOf="@+id/delivery_drive_store_name"
+        tools:text="30 rue du chemin vert"/>
+
+    <TextView
+        android:id="@+id/delivery_drive_store_city"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/value_16dp"
+        android:maxLines="1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/delivery_drive_vertical_guideline"
+        app:layout_constraintTop_toBottomOf="@+id/delivery_drive_store_address"
+        tools:text="75001 Paris"/>
 
     <android.support.constraint.Guideline
 
@@ -62,6 +121,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        app:layout_constraintGuide_begin="@dimen/value_48dp"/>
+        app:layout_constraintGuide_begin="@dimen/value_64dp"/>
 
 </android.support.constraint.ConstraintLayout>

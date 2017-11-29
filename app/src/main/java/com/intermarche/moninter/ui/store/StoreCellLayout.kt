@@ -9,6 +9,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.getOpeningHoursMsg
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat

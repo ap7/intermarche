@@ -12,6 +12,8 @@ import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.Store.Service
+import com.intermarche.moninter.domain.store.getOpeningHoursMsg
+import com.intermarche.moninter.domain.store.getTimeSlotsMsg
 import org.junit.Test
 import java.text.SimpleDateFormat
 import java.util.Calendar

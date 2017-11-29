@@ -2,22 +2,19 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.Activity
 import android.os.Bundle
-import android.text.Spannable
-import android.text.SpannableStringBuilder
-import android.text.style.ForegroundColorSpan
 import android.view.MenuItem
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.color
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
+import com.intermarche.moninter.utils.StoreNameSpanner
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
@@ -68,12 +65,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
 
     private fun bindStore(store: Store) {
         viewModel.form.loyaltyStoreId = store.id
-        storeName.text = SpannableStringBuilder(store.modelLabel)
-                .apply {
-                    setSpan(ForegroundColorSpan(getColorCompat(color.accent)), 0,
-                            store.modelLabel.length,
-                            Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
-                }.append(" ${store.tradeNameLabel} ${store.address.townLabel}")
+        storeName.text = StoreNameSpanner.setSpan(this, store)
         storeAddress.text = store.address.address
         storeCity.text = getString(R.string.loyalty_store_selected_postcode_town, store.address.postCode, store.address.townLabel)
         toggleServices(StoreService.from(store))

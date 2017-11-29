@@ -5,14 +5,13 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
-import android.text.Spannable
-import android.text.SpannableStringBuilder
-import android.text.style.ForegroundColorSpan
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.fullAddress
+import com.intermarche.moninter.domain.store.postCodeCity
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.Field.EmailField
@@ -24,6 +23,7 @@ import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
+import com.intermarche.moninter.utils.StoreNameSpanner
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
@@ -103,14 +103,9 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
 
     private fun bindStore(store: Store) {
         viewModel.form.storeId = store.id
-        storeName.text = SpannableStringBuilder(store.modelLabel)
-                .apply {
-                    setSpan(ForegroundColorSpan(getColorCompat(R.color.accent)), 0,
-                            store.modelLabel.length,
-                            Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
-                }.append(" ${store.tradeNameLabel} ${store.address.townLabel}")
-        storeAddress.text = store.address.address
-        storeCity.text = "${store.address.postCode} ${store.address.townLabel}"
+        storeName.text = StoreNameSpanner.setSpan(this, store)
+        storeAddress.text = store.fullAddress
+        storeCity.text = store.postCodeCity
     }
 
     override fun onStart() {

@@ -23,7 +23,7 @@ class DeliveryDriveFragment : Fragment() {
 
     private lateinit var storeViewManager: StoreViewManager
 
-    private var disposable = CompositeDisposable()
+    private val disposable = CompositeDisposable()
 
     companion object {
         fun newInstance() = DeliveryDriveFragment()
@@ -50,7 +50,6 @@ class DeliveryDriveFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        disposable = CompositeDisposable()
         disposable += viewModel.observePreferredStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

@@ -21,7 +21,7 @@ class DeliveryDrive24Fragment : Fragment() {
     @Inject lateinit var viewModel: CheckoutViewModel
     private val subtitle by bindView<TextView>(R.id.delivery_drive24_title)
 
-    private lateinit var disposable: CompositeDisposable
+    private val disposable = CompositeDisposable()
 
     private lateinit var storeViewManager: StoreViewManager
 
@@ -50,7 +50,6 @@ class DeliveryDrive24Fragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        disposable = CompositeDisposable()
         disposable += viewModel.observePreferredStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

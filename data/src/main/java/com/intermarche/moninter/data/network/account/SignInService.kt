@@ -41,25 +41,24 @@ class DirectAccessSignInService(private val signInApi: SignInApi,
         val existingAccountMaybe = createLocalStoreSingle()
 
         return Singles.zip(signInSingle, existingAccountMaybe)
-                      .flatMapCompletable { (onlineAccount, localStore) ->
-                          if (onlineAccount.storeId != localStore.id) {
-                              storeApi.storeDetails(onlineAccount.storeId!!)
-                                      .map { storeDetailsJson -> storeDetailsJson.toStore() }
-                                      .doOnSuccess { store -> userProfile.saveDriveStore(store) }
-                                      .toCompletable()
-                          } else {
-                              Completable.complete()
-                          }
-                      }
-                      .onErrorResumeNext { t -> CompletableError(t as? UnauthorizedException ?: UnexpectedException(t)) }
+                .flatMapCompletable { (onlineAccount, localStore) ->
+                    if (onlineAccount.storeId != localStore.id) {
+                        storeApi.storeDetails(onlineAccount.storeId!!)
+                                .map { storeDetailsJson -> storeDetailsJson.toStore() }
+                                .doOnSuccess { store -> userProfile.saveDriveStore(store) }
+                                .toCompletable()
+                    } else {
+                        Completable.complete()
+                    }
+                }
+                .onErrorResumeNext { t -> CompletableError(t as? UnauthorizedException ?: UnexpectedException(t)) }
     }
 
     private fun createSingInSingle(email: String, password: String): Single<Account> {
         return signInApi.signIn(email = email,
                                 password = password,
                                 grantType = "password",
-                                clientId = "red-app",
-                                clientSecret = "11fc60d8-9570-4570-bdb5-5fb1ea0b7860")
+                                clientId = "red-mobile")
                 .map { token -> token.accessToken to gson.fromJson(decode(token.accessToken), AuthTokenPayload::class.java).accountId }
                 .doOnSuccess { (accessToken, accountId) ->
                     onlinePreferences.saveAuthProfile(AuthProfile(accessToken, accountId))

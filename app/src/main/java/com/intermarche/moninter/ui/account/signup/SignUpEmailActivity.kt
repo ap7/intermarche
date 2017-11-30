@@ -10,8 +10,6 @@ import android.view.ViewGroup
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.fullAddress
-import com.intermarche.moninter.domain.store.postCodeCity
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.Field.EmailField
@@ -19,17 +17,18 @@ import com.intermarche.moninter.ui.Field.PasswordField
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.account.signin.SignInActivity
+import com.intermarche.moninter.ui.shared.views.StoreViewManager
 import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
-import com.intermarche.moninter.utils.StoreNameSpanner
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.tint
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
@@ -44,14 +43,12 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
     }
 
     private val storeChange by bindView<TextView>(R.id.signup_email_selectedstore_change)
-    private val storeName by bindView<TextView>(R.id.signup_email_selectedstore_name)
-    private val storeAddress by bindView<TextView>(R.id.signup_email_selectedstore_address)
-    private val storeCity by bindView<TextView>(R.id.signup_email_selectedstore_city)
 
     private val emailInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_email)
     private val passwordInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_password)
     private val progressButton by bindView<LoadingButton>(R.id.signup_email_next_button)
     private lateinit var disposable: CompositeDisposable
+    private lateinit var storeViewManager: StoreViewManager
 
     private var alertDialog: AlertDialog? = null
 
@@ -68,6 +65,7 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
         supportActionBar?.setDisplayHomeAsUpEnabled(!isTaskRoot)
         toolbar?.setNavigationOnClickListener { finish() }
 
+        storeViewManager = StoreViewManager(rootView)
         val formContainer = findViewById<ViewGroup>(R.id.signup_form_container)
         formContainer.setOnFocusChangeListener { v, hasFocus -> if (hasFocus) hideKeyboard(v) }
 
@@ -101,17 +99,18 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
         }
     }
 
-    private fun bindStore(store: Store) {
+    private fun storeObtained(store: Store) {
         viewModel.form.storeId = store.id
-        storeName.text = StoreNameSpanner.setSpan(this, store)
-        storeAddress.text = store.fullAddress
-        storeCity.text = store.postCodeCity
+        storeViewManager.bindStore(store)
     }
 
     override fun onStart() {
         super.onStart()
         disposable = CompositeDisposable()
-        disposable += viewModel.observePreferredStore().subscribe(this::bindStore)
+        disposable += viewModel.observePreferredStore()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(this::storeObtained)
     }
 
     private fun attemptSubmit() {

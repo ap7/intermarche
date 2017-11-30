@@ -7,6 +7,7 @@
     android:layout_height="match_parent"
     tools:context=".ui.checkout.DeliveryMethodsActivity">
 
+    <!-- DELIVERY METHOD DESCRIPTION -->
     <ImageView
         android:id="@+id/delivery_pickup_icon"
         android:layout_width="0dp"
@@ -50,6 +51,7 @@
         app:layout_constraintStart_toEndOf="@+id/delivery_pickup_vertical_guideline"
         app:layout_constraintTop_toBottomOf="@+id/delivery_pickup_title"/>
 
+    <!-- STORE HEADER -->
     <TextView
         android:id="@+id/delivery_pickup_store_header"
         android:layout_width="0dp"
@@ -71,52 +73,26 @@
         android:paddingEnd="@dimen/value_4dp"
         android:paddingStart="@dimen/value_4dp"
         android:tint="@color/intermarche_black"
-        app:layout_constraintBottom_toBottomOf="@id/delivery_pickup_store_city"
+        app:layout_constraintBottom_toBottomOf="@id/store_description"
         app:layout_constraintEnd_toStartOf="@id/delivery_pickup_vertical_guideline"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/delivery_pickup_store_header"
         app:srcCompat="@drawable/ic_store"/>
 
-
-    <TextView
-        android:id="@+id/delivery_pickup_store_name"
-        style="@style/AppTheme.TextAppearance.Title.H4"
+    <!-- STORE DESCRIPTION -->
+    <include
+        android:id="@+id/store_description"
+        layout="@layout/store_description"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="3dp"
         android:layout_marginEnd="@dimen/value_16dp"
         android:layout_marginTop="@dimen/value_16dp"
-        android:maxLines="1"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/delivery_pickup_vertical_guideline"
-        app:layout_constraintTop_toBottomOf="@+id/delivery_pickup_store_header"
-        tools:text="Express Intermarché Paris"/>
+        app:layout_constraintStart_toEndOf="@+id/delivery_pickup_vertical_guideline"
+        app:layout_constraintTop_toBottomOf="@+id/delivery_pickup_store_header"/>
 
-    <TextView
-        android:id="@+id/delivery_pickup_store_address"
-        android:layout_width="0dp"
-        android:layout_height="16dp"
-        android:layout_marginEnd="@dimen/value_16dp"
-        android:ellipsize="end"
-        android:maxLines="1"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/delivery_pickup_vertical_guideline"
-        app:layout_constraintTop_toBottomOf="@+id/delivery_pickup_store_name"
-        tools:text="30 rue du chemin vert"/>
-
-    <TextView
-        android:id="@+id/delivery_pickup_store_city"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/value_16dp"
-        android:maxLines="1"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/delivery_pickup_vertical_guideline"
-        app:layout_constraintTop_toBottomOf="@+id/delivery_pickup_store_address"
-        tools:text="75001 Paris"/>
-
+    <!-- GUIDELINE -->
     <android.support.constraint.Guideline
-
         android:id="@+id/delivery_pickup_vertical_guideline"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

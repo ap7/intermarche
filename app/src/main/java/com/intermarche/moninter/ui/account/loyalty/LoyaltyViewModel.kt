@@ -65,8 +65,8 @@ class LoyaltyViewModel(private val accountService: AccountService,
                 .onErrorResumeNext(Observable.empty<Barcode>())
     }
 
-    fun observePreferredStore(): Single<Store> {
-        return Single.create { emitter -> emitter.onSuccess(userProfile.getLoyaltyStore()!!) }
+    fun observeLoyaltyStore(): Single<Store> {
+        return Single.create { emitter -> emitter.onSuccess(getLoyaltyStore()) }
     }
 
     fun updateAccountWithLoyaltyInfo(): Completable {
@@ -128,7 +128,7 @@ class LoyaltyViewModel(private val accountService: AccountService,
         return userProfile.getAccount()!!.address == null
     }
 
-    fun getLoyaltyStore(): Store {
+    private fun getLoyaltyStore(): Store {
         return if (userProfile.containsLoyaltyStore()) {
             userProfile.getLoyaltyStore()!!
         } else {

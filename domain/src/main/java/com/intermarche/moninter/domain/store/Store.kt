@@ -72,5 +72,3 @@ data class Store @ParcelConstructor constructor(
     data class TimeSlot @ParcelConstructor constructor(val from: String,
                                                        val to: String)
 }
-
-

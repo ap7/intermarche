@@ -35,6 +35,4 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
     fun observePreferredStore(): Single<Store> {
         return Single.create { emitter -> emitter.onSuccess(localPreferences.getDriveStore()!!) }
     }
-
-
 }

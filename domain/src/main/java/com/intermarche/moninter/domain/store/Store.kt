@@ -1,6 +1,5 @@
 package com.intermarche.moninter.domain.store
 
-import com.intermarche.moninter.domain.store.Store.TimeSlot
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
 import java.text.SimpleDateFormat

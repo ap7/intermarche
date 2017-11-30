@@ -1,0 +1,183 @@
+{
+  "idPdvNetfective": 73,
+  "identifiantPdv": "06583",
+  "nom": "SA Maisal",
+  "fax": "01 43 96 54 83",
+  "email": "pdv06583@mousquetaires.com",
+  "adresse1": "12 avenue Gambetta",
+  "adresse2": "",
+  "commune": "MAISONS ALFORT",
+  "codePostal": "94700",
+  "departement": "Val-de-Marne",
+  "codeDepartement": "94",
+  "region": "Paris",
+  "enseigne": "Intermarché Express",
+  "vocation": "Express",
+  "nomSociete": "SA Maisal",
+  "formeSociete": "SA",
+  "capital": "106714,31",
+  "adresseSociete": "12, Avenue Gambetta   94700  MAISONS ALFORT",
+  "telephoneSociete": "0143965474",
+  "lieuRCS": "Creteil",
+  "numeroRCS": "1986 B 00507",
+  "foOuvert": true,
+  "boPDVOuvert": true,
+  "latitude": 48.81013,
+  "longitude": 2.43621,
+  "typeLivraisonOuvert": [
+    "DRIVE_PIETON",
+    "A_DOMICILE"
+  ],
+  "typeLivraisonBientotDispo": [],
+  "afficherAlerteLivraison": false,
+  "estPrive": false,
+  "horaires": {
+    "lundi": {
+      "debutMatin": "09h00",
+      "finMatin": "",
+      "debutApresMidi": "",
+      "finApresMidi": "19h30"
+    },
+    "mardi": {
+      "debutMatin": "09h00",
+      "finMatin": "",
+      "debutApresMidi": "",
+      "finApresMidi": "19h30"
+    },
+    "mercredi": {
+      "debutMatin": "09h00",
+      "finMatin": "",
+      "debutApresMidi": "",
+      "finApresMidi": "19h30"
+    },
+    "jeudi": {
+      "debutMatin": "09h00",
+      "finMatin": "",
+      "debutApresMidi": "",
+      "finApresMidi": "19h30"
+    },
+    "vendredi": {
+      "debutMatin": "09h00",
+      "finMatin": "",
+      "debutApresMidi": "",
+      "finApresMidi": "19h30"
+    },
+    "samedi": {
+      "debutMatin": "09h00",
+      "finMatin": "",
+      "debutApresMidi": "",
+      "finApresMidi": "19h30"
+    },
+    "dimanche": {
+      "debutMatin": "09h00",
+      "finMatin": "12h30",
+      "debutApresMidi": "",
+      "finApresMidi": ""
+    }
+  },
+  "phrase": "Commandez vite et à prix bas et faites vous livrer à domicile !  Notre site de @commerce vous permet d'être livré directement chez vous.  Paiement à la livraison par carte bancaire.   <a href= http://www.expressmarche.com >WWW.EXPRESSMARCHE.COM </a>",
+  "services": [
+    {
+      "code": "amx",
+      "libelle": "American Express",
+      "description": "Votre magasin accepte la carte American Express.",
+      "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/66",
+      "url": ""
+    },
+    {
+      "code": "dis",
+      "libelle": "Distributeur de billets",
+      "description": "Un distributeur de billets est disponible.",
+      "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/41",
+      "url": ""
+    },
+    {
+      "code": "fid",
+      "libelle": "Carte de fidélité",
+      "description": "Chez Intermarché, votre fidélité se récompense en euros !",
+      "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/43",
+      "url": ""
+    },
+    {
+      "code": "lad",
+      "libelle": "Livraison à domicile",
+      "description": "Pour plus de simplicité, faites vous livrer à domicile !",
+      "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/49",
+      "url": ""
+    },
+    {
+      "code": "lce",
+      "libelle": "Livraison e-commerce",
+      "description": "Achetez sur internet et recevez vos courses livrées à domicile.",
+      "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/23",
+      "url": "http://drive.intermarche.com/Home?pi=$var_id_pdv$"
+    },
+    {
+      "code": "phk",
+      "libelle": "Photocopies",
+      "description": "Une borne \"Photocopies\" est à votre disposition dans la galerie marchande de votre magasin.",
+      "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/56",
+      "url": ""
+    },
+    {
+      "code": "pil",
+      "libelle": "Collecte piles usagées",
+      "description": "Nous collectons vos piles usagées !",
+      "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/58",
+      "url": ""
+    },
+    {
+      "code": "pre",
+      "libelle": "Presse",
+      "description": "Votre Intermarché dispose d'un point presse.",
+      "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/60",
+      "url": ""
+    },
+    {
+      "code": "ret",
+      "libelle": "Drive piéton (Retrait en magasin)",
+      "description": "Achetez sur internet plus vite, à prix bas et retirez vos courses à l'accueil du magasin ! ",
+      "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/24",
+      "url": "http://drive.intermarche.com/Home?pi=$var_id_pdv$"
+    }
+  ],
+  "estSatellite": false,
+  "bonAchatActif": true,
+  "briActif": true,
+  "codeReductionActif": true,
+  "decagnottageFidActif": true,
+  "paiementEnLigneActif": true,
+  "promotionActif": true,
+  "consigneInPostActif": false,
+  "notifSmsActif": true,
+  "notifMailActif": false,
+  "delaiEnvoiMinutes": 0,
+  "ipPrincipale": "192.168.32.25:122",
+  "ipEntrepot": "",
+  "prestataireBorne": "NONE",
+  "typeBorne": "NONE",
+  "gestionStock": "NON_AUTORISEE",
+  "prestataireConsigne": "NONE",
+  "imprimerCodeBarresSurBordereauDePrep": true,
+  "imprimerBordereauxDeTrad": true,
+  "envoyerFluxStockApresLaPrepration": true,
+  "utiliserZonesStockageEnPreparation": false,
+  "utiliserZonesStockageEnLivraison": false,
+  "utiliserBacs": false,
+  "bloquerAffectationManuelle": false,
+  "suiviActiviteEcranLive": true,
+  "afficherProduitsManquantsSurPDA": true,
+  "typeValidationLivraisonPDA": "STANDARD",
+  "cheminPreparationPDV": "A_LA_TABLETTE",
+  "cheminPreparationEntrepot": "NONE",
+  "gestionDeStockFOActif": false,
+  "cdesEnDechargementPartielAffectesAuto": false,
+  "bloquerCircuitsSimultannees": false,
+  "tokenUnique": "c4d691a2-0548-4bc3-87de-02fb452cc451",
+  "circuits": [
+    {
+      "idCircuit": 3151,
+      "nom": "Charcuteries"
+    }
+  ]
+}

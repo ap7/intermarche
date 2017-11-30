@@ -8,7 +8,6 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.showAlertDialog
@@ -25,7 +24,6 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         fun createIntent(source: Activity) = source.intentFor<AccountActivity>()
     }
 
-    @Inject lateinit var userProfile: UserProfile
     @Inject lateinit var viewModel: AccountViewModel
 
     private var alertDialog: AlertDialog? = null
@@ -40,9 +38,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
 
-        nameView.text = viewModel.getAccount()?.fullName
-        profileView.setOnClickListener { goTo(AccountInfoActivity.createIntent(this)) }
-        helpView.setOnClickListener { goTo(AccountHelpActivity.createIntent(this)) }
+        initViews()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -55,6 +51,22 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
             R.id.account_menu_signout -> showLogoutDialog()
         }
         return super.onOptionsItemSelected(item)
+    }
+
+    override fun onPause() {
+        alertDialog?.dismiss()
+        super.onPause()
+    }
+
+    override fun onStop() {
+        disposable.clear()
+        super.onStop()
+    }
+
+    private fun initViews() {
+        nameView.text = viewModel.getAccount()?.fullName
+        profileView.setOnClickListener { goTo(AccountInfoActivity.createIntent(this)) }
+        helpView.setOnClickListener { goTo(AccountHelpActivity.createIntent(this)) }
     }
 
     private fun showLogoutDialog() {
@@ -71,11 +83,4 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
         }
     }
-
-    override fun onPause() {
-        alertDialog?.dismiss()
-        disposable.clear()
-        super.onPause()
-    }
-
 }

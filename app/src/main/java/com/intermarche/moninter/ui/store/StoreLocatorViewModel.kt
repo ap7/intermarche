@@ -127,7 +127,6 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
             DRIVE -> userProfile.saveDriveStore(store)
             LOYALTY -> userProfile.saveLoyaltyStore(store)
         }
-
     }
 
     fun getStore(storeType: StoreType): Store? {
@@ -136,5 +135,4 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
             LOYALTY -> userProfile.getLoyaltyStore()
         }
     }
-
 }

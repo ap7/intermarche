@@ -92,3 +92,16 @@ private fun computeOpenTill(openingDays: LinkedHashMap<String, MutableList<TimeS
     }
     return cal.timeInMillis
 }
+
+fun StoreDetailsJson.toStore() = Store(
+            id = id,
+            tradeNameLabel = enseigne,
+            modelLabel = vocation.toLowerCase().capitalize(),
+            address = Address(address1, address2, LatLon(lat, long), zipCode, city, region),
+            services = null,
+            contact = Contact(tel = tel, mail = email, fax = fax, mobile = null),
+            eCommerceServices = null,
+            openingDays = null,
+            distance = null,
+            openTill = null
+    )

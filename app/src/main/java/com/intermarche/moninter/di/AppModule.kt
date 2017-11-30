@@ -11,6 +11,7 @@ import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
+import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.PersistedShoppingCart
@@ -18,6 +19,7 @@ import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.AccountService
 import com.intermarche.moninter.data.network.account.DirectAccessSignInService
+import com.intermarche.moninter.data.network.account.ItmConnectSignInService
 import com.intermarche.moninter.data.network.account.NetworkAccountService
 import com.intermarche.moninter.data.network.account.SignInApi
 import com.intermarche.moninter.data.network.account.SignInService
@@ -48,7 +50,10 @@ import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.management.AccountViewModel
+import com.intermarche.moninter.ui.account.management.ItmConnectProvider
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
@@ -227,13 +232,24 @@ class AppModule(private val application: Application) {
                              signInApi: SignInApi,
                              accountService: AccountService,
                              storeApi: StoreApi,
+                             authStateManager: AuthStateManager,
                              userProfile: UserProfile): SignInService {
-        return DirectAccessSignInService(signInApi = signInApi,
-                                         accountService = accountService,
-                                         storeApi = storeApi,
-                                         onlinePreferences = onlinePreferences,
-                                         userProfile = userProfile,
-                                         gson = gson)
+
+
+        return if (LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT))
+            ItmConnectSignInService(accountService = accountService,
+                                    storeApi = storeApi,
+                                    onlinePreferences = onlinePreferences,
+                                    userProfile = userProfile,
+                                    authStateManager = authStateManager,
+                                    gson = gson)
+        else
+            return DirectAccessSignInService(signInApi = signInApi,
+                                             accountService = accountService,
+                                             storeApi = storeApi,
+                                             onlinePreferences = onlinePreferences,
+                                             userProfile = userProfile,
+                                             gson = gson)
     }
 
     @Provides
@@ -280,5 +296,15 @@ class AppModule(private val application: Application) {
                                           locale: Locale): ProductListViewModel {
         return ProductListViewModel(productSearchRepository, shoppingCart, localPreferences, locale)
     }
+
+    @Singleton
+    @Provides
+    fun provideAuthStateManager(preferencesStorage: PreferencesStorage): AuthStateManager {
+        return AuthStateManager(preferencesStorage)
+    }
+
+    @Provides
+    fun provideItmConnectProvider(authStateManager: AuthStateManager, signInService: SignInService) =
+            ItmConnectProvider(authStateManager, signInService)
 }
 

@@ -10,6 +10,7 @@ import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
+import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.HomeActivity
@@ -45,6 +46,7 @@ interface AppComponent {
     fun inject(activity: AccountAuthenticationActivity)
     fun inject(activity: AccountHelpActivity)
     fun inject(activity: AccountInfoActivity)
+    fun inject(activity: ItmConnectActivity)
     fun inject(activity: ShoppingCartActivity)
     fun inject(activity: HomeActivity)
     fun inject(activity: ProductUniversesActivity)

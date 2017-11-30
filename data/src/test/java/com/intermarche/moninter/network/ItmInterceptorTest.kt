@@ -1,5 +1,7 @@
 package com.intermarche.moninter.network
 
+import com.intermarche.moninter.data.local.AuthStateManager
+import com.intermarche.moninter.data.local.config.TokenProvider
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.ItmInterceptor.Config
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -28,13 +30,15 @@ class ItmInterceptorTest {
 
     lateinit var itmInterceptor: ItmInterceptor
     @Mock lateinit var onlinePreferences: OnlinePreferences
+    @Mock lateinit var authStateManager: AuthStateManager
+    lateinit var tokenProvider: TokenProvider
 
     @Before
     fun before() {
         mockServer = MockServer().apply { start() }
         appVersion = "v1"
         platformId = "platformId"
-        itmInterceptor = ItmInterceptor(onlinePreferences, Config(platformId, appVersion))
+        itmInterceptor = ItmInterceptor(tokenProvider, Config(platformId, appVersion))
 
         okHttpClient = OkHttpClient()
                 .newBuilder()

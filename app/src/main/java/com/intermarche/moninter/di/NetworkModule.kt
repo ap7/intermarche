@@ -3,6 +3,10 @@ package com.intermarche.moninter.di
 import android.app.Application
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.data.local.AuthStateManager
+import com.intermarche.moninter.data.local.config.ItmConnectTokenProvider
+import com.intermarche.moninter.data.local.config.OldAuthenticationTokenProvider
+import com.intermarche.moninter.data.local.config.TokenProvider
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory
 import com.intermarche.moninter.data.network.account.AccountApi
@@ -14,6 +18,8 @@ import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import dagger.Module
 import dagger.Provides
 import okhttp3.Cache
@@ -42,10 +48,17 @@ class NetworkModule {
     }
 
     @Provides
+    fun provideTokenProvider(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager) =
+            if (LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)) {
+                ItmConnectTokenProvider(authStateManager)
+            } else {
+                OldAuthenticationTokenProvider(onlinePreferences)
+            }
+
+    @Provides
     @Singleton
-    fun provideItmInterceptor(onlinePreferences: OnlinePreferences): ItmInterceptor {
-        return ItmInterceptor(onlinePreferences, ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.VERSION_NAME))
-    }
+    fun provideItmInterceptor(tokenProvider: TokenProvider) =
+            ItmInterceptor(tokenProvider, ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.VERSION_NAME))
 
     @Provides
     @Singleton

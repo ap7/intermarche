@@ -7,6 +7,7 @@ import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 class DaggerComponentInjector(private val application: MonInterApplication) {
 
     private var signUpComponent: SignUpComponent? = null
+    private var signInComponent: SignInComponent? = null
     private var checkoutComponent: CheckoutComponent? = null
 
     fun appComponent(): AppComponent = application.component
@@ -22,9 +23,13 @@ class DaggerComponentInjector(private val application: MonInterApplication) {
     }
 
     fun signInComponent(): SignInComponent {
-        return application.component.signInComponentBuilder()
+        return signInComponent ?: application.component.signInComponentBuilder()
                 .signInModule(SignInModule())
                 .build()
+    }
+
+    fun releaseSignInComponent() {
+        signInComponent = null
     }
 
     fun checkoutComponent(checkoutMethods: CheckoutMethods? = null,

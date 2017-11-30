@@ -8,10 +8,9 @@ import retrofit2.http.POST
 interface SignInApi {
 
     @FormUrlEncoded
-    @POST("auth/realms/rcu/protocol/openid-connect/token")
+    @POST("auth/realms/red-mobile/protocol/openid-connect/token")
     fun signIn(@Field("username") email: String,
                @Field("password") password: String,
                @Field("client_id") clientId: String,
-               @Field("client_secret") clientSecret: String,
                @Field("grant_type") grantType: String): Single<AuthResponse>
 }

@@ -34,7 +34,7 @@ android {
         buildConfigField "String", "ACCOUNT_API_BASE_URL", base_url
         buildConfigField "String", "PRODUCT_API_BASE_URL", base_url
         buildConfigField "String", "STORE_API_BASE_URL", base_url
-        buildConfigField "String", "SIGNIN_API_BASE_URL", "\"http://int-itmconnect.mousquetaires.com/\""
+        buildConfigField "String", "SIGNIN_API_BASE_URL", "\"https://uat-itmconnect.mousquetaires.com/\""
         buildConfigField "String", "CHECKOUT_API_BASE_URL", "\"http://api-creneaux-pdv.int.red.mousquetaires.com/\""
         buildConfigField "String", "TOS_BASE_URL", "\"http://www.coolhunting.com/tech/leblox-3d-app/\""
         buildConfigField "String", "SHOPPING_CART_API_BASE_URL", base_url

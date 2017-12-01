@@ -1,5 +1,8 @@
 package com.intermarche.moninter.ui.checkout
 
+import com.google.gson.Gson
+import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
+import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
@@ -23,6 +26,8 @@ class CheckoutViewModelTest {
     private lateinit var viewModel: CheckoutViewModel
     @Mock private lateinit var checkoutMethod: CheckoutMethods
     private lateinit var shoppingCart: ShoppingCart
+    private lateinit var localPreferences: IntermarcheLocalPreferences
+    @Mock lateinit var sharedPreferencesStorage: PreferencesStorage
     private val locale = Locale.FRANCE
     private val product = Product(ean13 = "3571492480009",
                                   volume = 130,
@@ -46,7 +51,8 @@ class CheckoutViewModelTest {
     @Before
     fun before() {
         shoppingCart = MemoryShoppingCart(listOf())
-        viewModel = CheckoutViewModel(checkoutMethod, shoppingCart, Locale.FRANCE, true)
+        localPreferences = IntermarcheLocalPreferences(sharedPreferencesStorage, Gson())
+        viewModel = CheckoutViewModel(checkoutMethod, shoppingCart, localPreferences, Locale.FRANCE, true)
     }
 
 

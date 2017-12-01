@@ -2,19 +2,17 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.Activity
 import android.os.Bundle
-import android.text.Spannable
-import android.text.SpannableStringBuilder
-import android.text.style.ForegroundColorSpan
 import android.view.MenuItem
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.color
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType.CREATION
+import com.intermarche.moninter.ui.shared.views.StoreViewManager
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
@@ -23,6 +21,7 @@ import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.tint
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
@@ -35,10 +34,8 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
 
     @Inject override lateinit var viewModel: LoyaltyViewModel
 
+    private lateinit var storeViewManager: StoreViewManager
     private val storeChange by bindView<TextView>(R.id.loyalty_store_selectedstore_change)
-    private val storeName by bindView<TextView>(R.id.loyalty_store_selectedstore_name)
-    private val storeAddress by bindView<TextView>(R.id.loyalty_store_selectedstore_address)
-    private val storeCity by bindView<TextView>(R.id.loyalty_store_selectedstore_city)
     private val drive by bindView<ImageView>(R.id.loyalty_store_cell_drive)
     private val drivePedestrian by bindView<ImageView>(R.id.loyalty_store_cell_drive_pedestrian)
     private val delivery by bindView<ImageView>(R.id.loyalty_store_cell_delivery)
@@ -62,20 +59,14 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
             setOnClickListener { StoreLocatorActivity.startForResult(this@LoyaltyStoreActivity, 1, StoreType.LOYALTY) }
         }
-        bindStore(viewModel.getLoyaltyStore())
+
+        storeViewManager = StoreViewManager(rootView)
         nextButton.setOnClickListener { goTo(LoyaltyFormActivity.createIntent(this)) }
     }
 
-    private fun bindStore(store: Store) {
+    private fun storeObtained(store: Store) {
         viewModel.form.loyaltyStoreId = store.id
-        storeName.text = SpannableStringBuilder(store.modelLabel)
-                .apply {
-                    setSpan(ForegroundColorSpan(getColorCompat(color.accent)), 0,
-                            store.modelLabel.length,
-                            Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
-                }.append(" ${store.tradeNameLabel} ${store.address.townLabel}")
-        storeAddress.text = store.address.address
-        storeCity.text = getString(R.string.loyalty_store_selected_postcode_town, store.address.postCode, store.address.townLabel)
+        storeViewManager.bindStore(store)
         toggleServices(StoreService.from(store))
     }
 
@@ -100,6 +91,14 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
     override fun onStart() {
         super.onStart()
         disposable = CompositeDisposable()
-        disposable += viewModel.observePreferredStore().subscribe(this::bindStore)
+        disposable += viewModel.observeLoyaltyStore()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(this::storeObtained)
+    }
+
+    override fun onStop() {
+        disposable.dispose()
+        super.onStop()
     }
 }

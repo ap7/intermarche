@@ -2,9 +2,11 @@ package com.intermarche.moninter.ui.checkout
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Single
@@ -12,6 +14,7 @@ import java.util.Locale
 
 class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
                         private val shoppingCart: ShoppingCart,
+                        private val localPreferences: LocalPreferences,
                         private val locale: Locale,
                         var shouldResetCheckoutFlow: Boolean) {
 
@@ -29,4 +32,7 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
 
     fun isSingleMode(): Boolean = deliveryMethodsList.size == 1
 
+    fun observePreferredStore(): Single<Store> {
+        return Single.create { emitter -> emitter.onSuccess(localPreferences.getDriveStore()!!) }
+    }
 }

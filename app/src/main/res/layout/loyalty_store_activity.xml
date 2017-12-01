@@ -57,41 +57,20 @@
                 android:paddingRight="@dimen/form_horizontal_margin"
                 android:paddingTop="13dp">
 
-
-                <TextView
-                    android:id="@+id/loyalty_store_selectedstore_name"
-                    style="@style/AppTheme.TextAppearance.Title.H4"
+                <include
+                    android:id="@+id/store_description"
+                    layout="@layout/store_description"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignEnd="@+id/loyalty_store_selectedstore_separator"
                     android:layout_alignParentStart="true"
-                    android:layout_marginBottom="3dp"
-                    tools:text="Express Intermarché Paris"/>
-
-                <TextView
-                    android:id="@+id/loyalty_store_selectedstore_address"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignEnd="@+id/loyalty_store_selectedstore_separator"
-                    android:layout_alignParentStart="true"
-                    android:layout_below="@+id/loyalty_store_selectedstore_name"
-                    tools:text="30 rue du chemin vert"/>
-
-                <TextView
-                    android:id="@+id/loyalty_store_selectedstore_city"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignEnd="@+id/loyalty_store_selectedstore_separator"
-                    android:layout_alignParentStart="true"
-                    android:layout_below="@+id/loyalty_store_selectedstore_address"
-                    tools:text="75001 Paris"/>
+                    android:layout_alignEnd="@+id/loyalty_store_selectedstore_separator"/>
 
                 <View
                     android:id="@+id/loyalty_store_selectedstore_separator"
                     android:layout_width="1dp"
                     android:layout_height="wrap_content"
-                    android:layout_alignBottom="@id/loyalty_store_selectedstore_city"
-                    android:layout_alignTop="@id/loyalty_store_selectedstore_name"
+                    android:layout_alignBottom="@id/store_description"
+                    android:layout_alignTop="@id/store_description"
                     android:layout_marginEnd="10dp"
                     android:layout_marginStart="10dp"
                     android:layout_toStartOf="@+id/loyalty_store_selectedstore_change"
@@ -116,7 +95,7 @@
                     android:id="@+id/loyalty_store_cell_services"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/loyalty_store_selectedstore_city"
+                    android:layout_below="@+id/store_description"
                     android:orientation="horizontal"
                     >
 
@@ -146,7 +125,7 @@
                     <ImageView
                         android:id="@+id/loyalty_store_cell_drive_24"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
                         android:layout_marginEnd="10dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_drive_24"
@@ -168,7 +147,7 @@
                     <ImageView
                         android:id="@+id/loyalty_store_cell_delivery"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
                         android:layout_marginEnd="10dp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_shipping"

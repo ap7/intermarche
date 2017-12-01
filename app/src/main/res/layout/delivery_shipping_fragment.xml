@@ -5,22 +5,19 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingEnd="@dimen/value_16dp"
-    android:paddingStart="@dimen/value_16dp"
     tools:context=".ui.checkout.DeliveryMethodsActivity">
 
+    <!-- DELIVERY METHOD DESCRIPTION -->
     <ImageView
         android:id="@+id/delivery_shipping_icon"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:contentDescription="@null"
         android:paddingEnd="@dimen/value_4dp"
         android:paddingStart="@dimen/value_4dp"
-        android:textSize="14sp"
         android:tint="@color/intermarche_black"
         app:layout_constraintBottom_toTopOf="@+id/delivery_shipping_desc_guideline"
         app:layout_constraintEnd_toStartOf="@id/delivery_shipping_vertical_guideline"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/ic_shipping"/>
@@ -29,6 +26,9 @@
         android:id="@+id/delivery_shipping_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/value_4dp"
+        android:layout_marginEnd="@dimen/value_16dp"
+        android:layout_marginTop="@dimen/value_16dp"
         android:ellipsize="end"
         android:text="@string/delivery_shipping_fragment_subtitle"
         android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
@@ -42,13 +42,16 @@
         android:id="@+id/delivery_shipping_detail"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/value_16dp"
+        android:layout_marginEnd="@dimen/value_16dp"
+        android:paddingBottom="@dimen/value_16dp"
         android:text="@string/delivery_shipping_fragment_desc"
         app:layout_constraintBottom_toTopOf="@+id/delivery_shipping_desc_guideline"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/delivery_shipping_vertical_guideline"
         app:layout_constraintTop_toBottomOf="@+id/delivery_shipping_title"/>
 
-    <!-- Guidelines -->
+    <!-- GUIDELINES -->
     <android.support.constraint.Guideline
         android:id="@+id/delivery_shipping_desc_guideline"
         android:layout_width="match_parent"
@@ -57,11 +60,10 @@
         app:layout_constraintGuide_begin="@dimen/value_96dp"/>
 
     <android.support.constraint.Guideline
-
         android:id="@+id/delivery_shipping_vertical_guideline"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        app:layout_constraintGuide_begin="@dimen/value_48dp"/>
+        app:layout_constraintGuide_begin="@dimen/value_64dp"/>
 
 </android.support.constraint.ConstraintLayout>

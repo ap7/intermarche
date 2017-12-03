@@ -53,6 +53,18 @@
         app:layout_constraintTop_toTopOf="parent"/>
 
     <TextView
+        android:id="@+id/delivery_picked_slot"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/value_4dp"
+        android:visibility="invisible"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/delivery_vertical_guideline"
+        app:layout_constraintTop_toBottomOf="@+id/delivery_calendar_title"
+        tools:text="lundi 24 septembre à 15:30 - 16:00"
+        tools:visibility="visible"/>
+
+    <TextView
         android:id="@+id/delivery_first_slot"
         style="@style/AppTheme.TextAppearance.Checkout.Slot.Alert"
         android:layout_width="0dp"
@@ -67,7 +79,7 @@
         app:layout_constraintTop_toBottomOf="@+id/delivery_calendar_title"
         tools:drawableTint="@color/accent"
         tools:text="Prochain créneau disponible :\nlundi 24 septembre à 15:30 - 16:00"
-        tools:visibility="visible"/>
+        tools:visibility="invisible"/>
 
     <!-- GUIDELINE -->
     <android.support.constraint.Guideline

@@ -11,24 +11,28 @@ import java.util.Locale
 
 class DeliveryMethodRulesTest {
 
+    val date1 = LocalDate.parse("2017-11-22", DateTimeFormatter.ISO_LOCAL_DATE)
+    val date2 = LocalDate.parse("2017-11-24", DateTimeFormatter.ISO_LOCAL_DATE)
+    val date3 = LocalDate.parse("2017-11-23", DateTimeFormatter.ISO_LOCAL_DATE)
+
     private val fullSlotsDay1 by lazy {
-        DeliveryMethod.Day(date = LocalDate.parse("2017-11-22", DateTimeFormatter.ISO_LOCAL_DATE),
+        DeliveryMethod.Day(date = date1,
                            timeSlots = listOf(unavailableSlot1, fullSlot1, unavailableSlot2))
     }
 
     private val fullSlotsDay2 by lazy {
-        DeliveryMethod.Day(date = LocalDate.parse("2017-11-24", DateTimeFormatter.ISO_LOCAL_DATE),
+        DeliveryMethod.Day(date = date2,
                            timeSlots = listOf(fullSlot2, fullSlot3, fullSlot4, fullSlot5))
     }
 
     private val availableSlotsDay by lazy {
-        DeliveryMethod.Day(date = LocalDate.parse("2017-11-23", DateTimeFormatter.ISO_LOCAL_DATE),
+        DeliveryMethod.Day(date = date3,
                            timeSlots = listOf(availableSlot1, availableSlot2, availableSlot3))
     }
 
     private val mixedAvailabilitySlotsDay by lazy {
-        DeliveryMethod.Day(date = LocalDate.parse("2017-11-23", DateTimeFormatter.ISO_LOCAL_DATE),
-                           timeSlots = listOf(fullSlot1, availableSlot2, availableSlot3))
+        DeliveryMethod.Day(date = date3,
+                           timeSlots = listOf(fullSlot2, fullSlot3, availableSlot2, fullSlot4, fullSlot5, availableSlot3))
     }
 
     private val unavailableSlot1 by lazy {
@@ -38,7 +42,8 @@ class DeliveryMethodRulesTest {
                                 fees = 0,
                                 type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
                                 status = DeliveryMethod.TimeSlotStatus.UNAVAILABLE,
-                                freeShipping = true)
+                                freeShipping = true,
+                                date = date1)
     }
 
     private val fullSlot1 by lazy {
@@ -48,7 +53,8 @@ class DeliveryMethodRulesTest {
                                 fees = 0,
                                 type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
                                 status = DeliveryMethod.TimeSlotStatus.FULL,
-                                freeShipping = true)
+                                freeShipping = true,
+                                date = date1)
     }
 
     private val unavailableSlot2 by lazy {
@@ -58,17 +64,19 @@ class DeliveryMethodRulesTest {
                                 fees = 0,
                                 type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
                                 status = DeliveryMethod.TimeSlotStatus.UNAVAILABLE,
-                                freeShipping = true)
+                                freeShipping = true,
+                                date = date1)
     }
 
     private val availableSlot1 by lazy {
         DeliveryMethod.TimeSlot(start = "08:30",
                                 end = "10:30",
                                 id = 40056,
-                                fees = 0,
+                                fees = 3,
                                 type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
                                 status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
-                                freeShipping = true)
+                                freeShipping = true,
+                                date = date3)
     }
 
     private val availableSlot2 by lazy {
@@ -78,7 +86,8 @@ class DeliveryMethodRulesTest {
                                 fees = 0,
                                 type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
                                 status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
-                                freeShipping = true)
+                                freeShipping = true,
+                                date = date3)
     }
 
     private val availableSlot3 by lazy {
@@ -88,7 +97,8 @@ class DeliveryMethodRulesTest {
                                 fees = 0,
                                 type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
                                 status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
-                                freeShipping = true)
+                                freeShipping = true,
+                                date = date3)
     }
 
     private val fullSlot2 by lazy {
@@ -98,7 +108,8 @@ class DeliveryMethodRulesTest {
                                 fees = 0,
                                 type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
                                 status = DeliveryMethod.TimeSlotStatus.UNAVAILABLE,
-                                freeShipping = false)
+                                freeShipping = false,
+                                date = date2)
     }
     private val fullSlot3 by lazy {
         DeliveryMethod.TimeSlot(start = "11:30",
@@ -107,7 +118,8 @@ class DeliveryMethodRulesTest {
                                 fees = 0,
                                 type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
                                 status = DeliveryMethod.TimeSlotStatus.FULL,
-                                freeShipping = false)
+                                freeShipping = false,
+                                date = date2)
     }
     private val fullSlot4 by lazy {
         DeliveryMethod.TimeSlot(start = "13:30",
@@ -116,7 +128,8 @@ class DeliveryMethodRulesTest {
                                 fees = 0,
                                 type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
                                 status = DeliveryMethod.TimeSlotStatus.FULL,
-                                freeShipping = false)
+                                freeShipping = false,
+                                date = date2)
     }
 
     private val fullSlot5 by lazy {
@@ -126,7 +139,8 @@ class DeliveryMethodRulesTest {
                                 fees = 0,
                                 type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
                                 status = DeliveryMethod.TimeSlotStatus.FULL,
-                                freeShipping = false)
+                                freeShipping = false,
+                                date = date2)
     }
 
     private lateinit var deliveryMethod: DeliveryMethod
@@ -183,7 +197,7 @@ class DeliveryMethodRulesTest {
         // Given
         given(deliveryMethod.daysList).willAnswer { listOf(fullSlotsDay1, availableSlotsDay) }
         // When
-        val availableSlotString = deliveryMethod.firstSlotFullDateString(Locale.FRANCE)
+        val availableSlotString = deliveryMethod.firstSlotFormattedDay(Locale.FRANCE)
         // Then
         Truth.assertThat(availableSlotString).isEqualTo("jeudi 23 novembre 2017")
     }
@@ -197,4 +211,42 @@ class DeliveryMethodRulesTest {
         // Then
         Truth.assertThat(timeSlotFormatted).isEqualTo("${availableSlot1.start} - ${availableSlot1.end}")
     }
+
+    @Test
+    fun should_format_date_to_full_day_label() {
+        // Given
+        val date = availableSlot1.date
+        // When
+        val dayFormatted = date.formatDay(Locale.FRANCE)
+        // Then
+        Truth.assertThat(dayFormatted).isEqualTo("jeudi 23 novembre 2017")
+    }
+
+
+    @Test
+    fun should_format_day_to_full_day_label() {
+        // When
+        val dayFormatted = availableSlotsDay.format(Locale.FRANCE)
+        // Then
+        Truth.assertThat(dayFormatted).isEqualTo("jeudi 23 novembre 2017")
+    }
+
+    @Test
+    fun should_extract_day_available_slots() {
+        // When
+        val availableSlots = mixedAvailabilitySlotsDay.availableSlots
+        // Then
+        Truth.assertThat(availableSlots.size).isEqualTo(2)
+        Truth.assertThat(availableSlots[0]).isEqualTo(availableSlot2)
+        Truth.assertThat(availableSlots[1]).isEqualTo(availableSlot3)
+    }
+
+    @Test
+    fun should_extract_0_day_available_slots() {
+        // When
+        val availableSlots = fullSlotsDay2.availableSlots
+        // Then
+        Truth.assertThat(availableSlots.size).isEqualTo(0)
+    }
+
 }

@@ -115,6 +115,10 @@
         <item name="android:textSize">11sp</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.Checkout.Slot.Fees" parent="AppTheme.TextAppearance.Link">
+        <item name="android:fontFamily">@font/opensans_regular</item>
+    </style>
+
     <style name="AppTheme.Progress.Horizontal" parent="Widget.MaterialProgressBar.ProgressBar.Horizontal">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">3dp</item>

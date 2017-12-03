@@ -78,6 +78,7 @@
     <string name="delivery_drive24_fragment_desc">Un accès sécurisé à nos consignes et des casiers toujours à la bonne température.</string>
     <string name="delivery_fragment_slots_desc">Sélectionnez votre créneau de retrait</string>
     <string name="delivery_fragment_slots_first_slot">Prochain créneau disponible\u00a0: \n%1$s à %2$s</string>
+    <string name="delivery_fragment_slots_picked_slot">%1$s • %2$s</string>
     <string name="delivery_fragment_delivery_slots_title">Créneau</string>
     <string name="delivery_fragment_full_title">%1$s - %2$s</string>
     <string name="delivery_fragment_store_title">Point de vente</string>
@@ -87,6 +88,12 @@
     <string name="delivery_shipping_fragment_desc">Vous courses quand vous voulez, où vous voulez. Et même au 5ème étage.</string>
     <string name="delivery_shipping_fragment_subtitle">Le plus confort</string>
     <string name="delivery_shipping_fragment_title">Livraison</string>
+
+    <plurals name="delivery_slot_picker_list_header_count">
+        <item quantity="one">%1$d dispo (sur %2$d)</item>
+        <item quantity="other">%1$d dispos (sur %2$d)</item>
+    </plurals>
+    <string name="delivery_slot_picker_list_header_full">Complet</string>
 
 
     <string name="favourite_title">Habituels</string>

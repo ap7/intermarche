@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.utils.PriceFormatter
@@ -26,6 +27,11 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
             if (containsKey(AccessMode.SHIPPING)) add(R.string.delivery_shipping_fragment_title)
         }
     }.toList()
+
+    lateinit var drivePickedSlot: DeliveryMethod.TimeSlot
+    lateinit var drive24PickedSlot: DeliveryMethod.TimeSlot
+    lateinit var pickupPickedSlot: DeliveryMethod.TimeSlot
+    lateinit var shippingPickedSlot: DeliveryMethod.TimeSlot
 
     val deliveryMethods
         get() = checkoutMethods.deliveryMethods

@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.view.LayoutInflater
@@ -8,10 +10,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
+import org.parceler.Parcels
 import javax.inject.Inject
 
 class DeliveryShippingFragment : Fragment() {
@@ -42,7 +45,20 @@ class DeliveryShippingFragment : Fragment() {
                                       getString(R.string.delivery_shipping_fragment_subtitle))
         }
         slotViewManager = SlotViewManager(view.findViewById(R.id.time_slot_detail), viewModel.deliveryMethods[Store.AccessMode.SHIPPING]!!) {
-            RouterActivity.goTo(activity, DeliverySlotPicker.createIntent(activity))
+            startActivityForResult(DeliverySlotPickerActivity.createIntent(activity)
+                                           .apply {
+                                               putExtra(DeliverySlotPickerActivity.EXTRA_DELIVERY_METHOD, Store.AccessMode.SHIPPING.value)
+                                           },
+                                   DeliverySlotPickerActivity.SLOT_PICKER_REQUEST_CODE)
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (DeliverySlotPickerActivity.SLOT_PICKER_REQUEST_CODE == requestCode && Activity.RESULT_OK == resultCode) {
+            val pickedTimeSlot = Parcels.unwrap<DeliveryMethod.TimeSlot>(data?.getParcelableExtra(DeliverySlotPickerActivity.ARG_SLOT))
+            slotViewManager.bindSlot(pickedTimeSlot)
+            viewModel.shippingPickedSlot = pickedTimeSlot
         }
     }
 }

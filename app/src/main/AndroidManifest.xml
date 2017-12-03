@@ -114,9 +114,10 @@
                   android:label="@string/checkout_delivery_methods_title"
                   android:parentActivityName=".ui.cart.ShoppingCartActivity"/>
 
-        <activity android:name=".ui.checkout.DeliverySlotPicker"
+        <activity android:name=".ui.checkout.DeliverySlotPickerActivity"
                   android:label="@string/checkout_delivery_slot_picker_title"
-                  android:parentActivityName=".ui.checkout.DeliveryMethodsActivity"/>
+                  android:parentActivityName=".ui.checkout.DeliveryMethodsActivity"
+                  android:theme="@style/AppTheme.Modal"/>
 
         <activity android:name=".ui.favourite.FavouriteActivity"/>
 

@@ -1,12 +1,8 @@
 package com.intermarche.moninter.ui.search
 
-import android.graphics.Typeface
-import android.text.Spannable
-import android.text.SpannableStringBuilder
-import android.text.style.RelativeSizeSpan
-import android.text.style.StyleSpan
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.core.getQuantityLabel
+import com.intermarche.moninter.core.product.ProductQueryParameters
+import com.intermarche.moninter.core.update
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
@@ -14,9 +10,10 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductRepository
-import com.intermarche.moninter.domain.product.ProductRepository.Query
-import com.intermarche.moninter.domain.product.ProductRepository.SortOrder
+import com.intermarche.moninter.domain.product.SortOrder
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+import com.intermarche.moninter.ui.shared.views.product.map
 import com.intermarche.moninter.utils.PriceFormatter
 import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
@@ -26,96 +23,50 @@ import io.reactivex.Single
 import io.reactivex.functions.BiFunction
 import io.reactivex.rxkotlin.Observables
 import timber.log.Timber
-import java.text.DecimalFormatSymbols
 import java.util.Locale
 
 class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       private val productRepository: ProductRepository,
                       private val shoppingCart: ShoppingCart,
-                      private val localPreferences: LocalPreferences,
+                      localPreferences: LocalPreferences,
                       private val locale: Locale) {
 
-    private val queryRelay = BehaviorRelay.create<String>()
-    private val paginationRelay = BehaviorRelay.create<Int>()
-    private val sortOrderRelay = BehaviorRelay.create<SortOrder>()
+    private val searchRelay = BehaviorRelay.create<String>()
+    private val queryParams = ProductQueryParameters(localPreferences)
     private val errorsRelay = PublishRelay.create<Throwable>()
-    private val retryRelay = PublishRelay.create<Int>()
 
     fun observeNetworkInfo(): Single<NetworkInfo> = networkInfoStream.observeNetworkInfo().firstOrError()
 
     fun observeSearchResults(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<ProductCellLayout.Model>> {
-        return Observables
-                .combineLatest(queryRelay.filter { it.isNotBlank() },
-                               paginationRelay.startWith(0),
-                               sortOrderRelay.startWith(SortOrder.DEFAULT),
-                               Single.create<String> { emitter ->
-                                   localPreferences.getDriveStore()?.let { emitter.onSuccess(it.id) } ?: emitter.onError(NullPointerException("Store not registered"))
-                               }.toObservable()) { query, page, sortOrder, posId -> Query(posId, query, page, sortOrder) }
+        return Observables.combineLatest(searchRelay.filter { it.isNotBlank() },
+                                         queryParams.observePagination(),
+                                         queryParams.observeSortOrder(),
+                                         queryParams.observeStore()) { search, page, sortOrder, storeId -> ProductRepository.Query(storeId, search, page, sortOrder) }
                 .switchMap { query ->
                     productRepository.searchProduct(query).toObservable()
                             .subscribeOn(scheduler)
                             .doOnError { errorsRelay.accept(it) }
                             .retryWhen { errors ->
-                                errors.zipWith(retryRelay, BiFunction<Throwable, Int, Throwable> { error, _ -> error })
+                                errors.zipWith(queryParams.observeRetry(), BiFunction<Throwable, Int, Throwable> { error, _ -> error })
                             }
-
-                }
-                .doOnNext { Timber.i("New search products -> $it") }
-                .switchMap { products ->
-                    val shoppingCartObservable = shoppingCart.asObservable().map { it.third.associateBy { it.product.ean13 } }
-                            .doOnNext { Timber.i("New ShoppingCart ") }
-                    Observables
-                            .combineLatest(shoppingCartObservable, Observable.just(products))
-                            .flatMap { (shoppingCart, products) ->
-                                Observable.fromIterable(products).map { product ->
-
-                                    val item = shoppingCart[product.ean13]
-                                    val quantity = item?.quantity ?: 0
-                                    val quantityLabel = item?.getQuantityLabel(locale) ?: ""
-                                    val description = SpannableStringBuilder(if (product.brand != null) "${product.brand} - ${product.label}" else product.label).apply {
-                                        setSpan(StyleSpan(Typeface.BOLD), 0, product.brand?.let { it.length + 2 } ?: 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
-                                    }
-                                    val priceString = PriceFormatter.format(locale, currency, product.price)
-                                    val originPrice = product.priceOrigin?.let {
-                                        PriceFormatter.format(locale, currency, it) as CharSequence
-                                    }
-                                    val floatIndex = priceString.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
-                                    val price = SpannableStringBuilder(priceString).apply {
-                                        setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
-                                    }
-                                    val unitMeasurePrice = "${PriceFormatter.format(locale, product.measureUnitCalculated.price)} ${product.measureUnitCalculated.label}"
-                                    ProductCellLayout.Model(product, quantity, quantityLabel, description, price, originPrice, unitMeasurePrice)
-                                }.toList().toObservable()
-                            }
-
-                }
+                }.map(shoppingCart, locale)
     }
 
-    fun retrySearch() {
-        retryRelay.accept(1)
-    }
+    fun retrySearch(): Unit = queryParams.retry()
 
-    fun setSearchQuery(query: CharSequence) {
-        queryRelay.accept(query.toString())
-    }
+    fun setSearchQuery(query: CharSequence): Unit = searchRelay.accept(query.toString())
 
-    fun setSortOrder(sortOrder: SortOrder) {
-        sortOrderRelay.accept(sortOrder)
-    }
+    fun setSortOrder(sortOrder: SortOrder): Unit = queryParams.setSortOrder(sortOrder)
 
-    fun getShoppingCartItem(ean13: String): ShoppingCart.Item? {
-        return shoppingCart[ean13]
-    }
+    fun observeErrors(): Observable<Throwable> = errorsRelay
 
-    fun addOrUpdateShoppingCart(product: Product, newQuantity: Int): ShoppingCart.Item? {
-        return shoppingCart.addOrUpdate(product, newQuantity)
-    }
+    fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
+
+    fun addOrUpdateShoppingCart(product: Product, newQuantity: Int): Unit = shoppingCart.update(product, newQuantity)
 
     fun observeShoppingCart(): Observable<Triple<String, Int, Collection<ShoppingCart.Item>>> {
-        return shoppingCart.asObservable().doOnNext { Timber.i("New ShoppingCart -> ${it.third}") }.map { (price, count, items) -> Triple(PriceFormatter.format(locale, currency, price), count, items) }
-    }
-
-    fun observeErrors(): Observable<Throwable> {
-        return errorsRelay
+        return shoppingCart.asObservable().
+                doOnNext { Timber.i("New ShoppingCart -> ${it.third}") }
+                .map { (price, count, items) -> Triple(PriceFormatter.format(locale, currency, price), count, items) }
     }
 }

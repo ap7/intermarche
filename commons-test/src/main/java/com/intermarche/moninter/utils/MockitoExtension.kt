@@ -17,6 +17,7 @@ fun atLeast(minNumberOfInvocations: Int) = BDDMockito.atLeast(minNumberOfInvocat
 fun ignore() = BDDMockito.atLeast(0)
 fun times(wantedNumberOfInvocations: Int) = BDDMockito.times(wantedNumberOfInvocations)
 fun once() = BDDMockito.times(1)
+fun twice() = BDDMockito.times(2)
 fun never() = BDDMockito.never()
 fun <T> mock(type: Class<T>) = BDDMockito.mock(type)
 inline fun <reified T : Any> mock(crossinline defaultAnswer: (InvocationOnMock) -> Any?) = BDDMockito.mock(T::class.java, Answer {

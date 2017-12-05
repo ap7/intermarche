@@ -30,7 +30,7 @@ class ProductFamiliesViewManager(view: View,
             fragmentManager: FragmentManager,
             private val families: List<UiCategory>) : FragmentPagerAdapter(fragmentManager) {
 
-        override fun getItem(position: Int): Fragment = ProductFamilyFragment.newInstance()
+        override fun getItem(position: Int): Fragment = ProductFamilyFragment.newInstance(families[position].category)
 
         override fun getCount() = families.size
 

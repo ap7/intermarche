@@ -137,6 +137,13 @@
     <string name="nav_bar_shelves">Rayons</string>
     <string name="nav_bar_store">Magasin</string>
 
+    <plurals name="product_list_header_results_nbr">
+        <item quantity="zero">%d produit</item>
+        <item quantity="one">%d produit</item>
+        <item quantity="other">%d produits</item>
+    </plurals>
+    <string name="product_list_header_sort_order">Trier</string>
+
     <plurals name="quantity_picker_insufficient_stock">
         <item quantity="zero">Bientôt disponible</item>
         <item quantity="one">Plus que %d disponible</item>
@@ -151,12 +158,6 @@
     <string name="error_no_network">Oups! Il semblerait que vous soyez coupé du monde :/</string>
 
     <string name="search_error_business">Une erreur métier s\'est produite</string>
-    <plurals name="search_header_results_nbr">
-        <item quantity="zero">%d résultat</item>
-        <item quantity="one">%d résultat</item>
-        <item quantity="other">%d résultats</item>
-    </plurals>
-    <string name="search_header_sort_order">Trier</string>
     <string name="search_product_see_details">Voir plus de détails</string>
     <string name="search_product_unavailable">Bientôt disponible</string>
     <string name="search_product_unavailable_flash">Victime de son succès</string>

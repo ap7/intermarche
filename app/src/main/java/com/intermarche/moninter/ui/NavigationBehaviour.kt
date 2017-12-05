@@ -16,7 +16,7 @@ import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
-import com.intermarche.moninter.ui.search.SearchActivity
+import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.utils.goTo
 
 object NavigationBehaviour {

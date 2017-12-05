@@ -129,7 +129,7 @@
 
         <activity android:name=".ui.RouterActivity"/>
 
-        <activity android:name=".ui.search.SearchActivity"
+        <activity android:name=".ui.search.view.SearchActivity"
                   android:windowSoftInputMode="adjustPan"/>
 
         <activity android:name=".ui.store.StoreDetailActivity"/>

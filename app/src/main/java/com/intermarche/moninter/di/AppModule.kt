@@ -49,6 +49,7 @@ import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
+import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.search.SearchViewModel
@@ -264,4 +265,13 @@ class AppModule(private val application: Application) {
                                         locale: Locale): ProductFamiliesViewModel {
         return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, locale)
     }
+
+    @Provides
+    fun provideFamilyProductListViewModel(productRepository: ProductRepository,
+                                          shoppingCart: ShoppingCart,
+                                          localPreferences: LocalPreferences,
+                                          locale: Locale): ProductListViewModel {
+        return ProductListViewModel(productRepository, shoppingCart, localPreferences, locale)
+    }
 }
+

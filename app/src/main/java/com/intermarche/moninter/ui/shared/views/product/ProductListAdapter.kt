@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.search
+package com.intermarche.moninter.ui.shared.views.product
 
 import android.content.Context
 import android.support.v7.util.DiffUtil
@@ -7,14 +7,12 @@ import android.support.v7.widget.RecyclerView
 import android.support.v7.widget.RecyclerView.ViewHolder
 import android.view.ViewGroup
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.search.ProductCellLayout.Model
-import com.intermarche.moninter.ui.search.ProductCellLayout.ProductClickListener
-import com.intermarche.moninter.ui.search.SearchAdapter.ProductCellViewHolder
 import com.intermarche.moninter.utils.inflate
 
-class SearchAdapter(private val context: Context) : RecyclerView.Adapter<ProductCellViewHolder>() {
+class ProductListAdapter(private val context: Context,
+                         private val onItemClickListener: OnItemClickListener) : RecyclerView.Adapter<ProductListAdapter.ProductCellViewHolder>() {
 
-    private var itemClickListener: OnItemClickListener? = null
+    private var itemClickListener: OnItemClickListener = onItemClickListener
 
     private enum class ViewType {
         EXPANDED, COLLAPSED
@@ -26,25 +24,25 @@ class SearchAdapter(private val context: Context) : RecyclerView.Adapter<Product
     override fun onBindViewHolder(holder: ProductCellViewHolder, position: Int) {
         holder.view.apply {
             bind(getItem(position), holder.isExpanded)
-            setOnProductClickListener(object : ProductClickListener {
-                override fun onQuickViewClose(model: Model) {
+            setOnProductClickListener(object : ProductCellLayout.ProductClickListener {
+                override fun onQuickViewClose(model: ProductCellLayout.Model) {
                     viewsExpanded.remove(model.product.ean13)
                     notifyItemChanged(holder.adapterPosition)
-                    itemClickListener?.onQuickViewClose(holder.adapterPosition)
+                    itemClickListener.onQuickViewClose(holder.adapterPosition)
                 }
 
-                override fun onQuickViewOpen(model: Model) {
+                override fun onQuickViewOpen(model: ProductCellLayout.Model) {
                     viewsExpanded.add(model.product.ean13)
                     notifyItemChanged(holder.adapterPosition)
-                    itemClickListener?.onQuickViewOpen(holder.adapterPosition)
+                    itemClickListener.onQuickViewOpen(holder.adapterPosition)
                 }
 
                 override fun onShoppingCartQuantityClick(view: ProductCellLayout, model: ProductCellLayout.Model) {
-                    itemClickListener?.onShoppingCartQuantityClick(view, holder.adapterPosition, model)
+                    itemClickListener.onShoppingCartQuantityClick(model)
                 }
 
                 override fun onShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model) {
-                    itemClickListener?.onShoppingCartClick(view, holder.adapterPosition, model)
+                    itemClickListener.onShoppingCartClick(model)
                 }
             })
         }
@@ -55,7 +53,7 @@ class SearchAdapter(private val context: Context) : RecyclerView.Adapter<Product
     override fun getItemCount(): Int = models.size
 
     override fun onCreateViewHolder(parent: ViewGroup?, viewType: Int): ProductCellViewHolder {
-        return ProductCellViewHolder(context.inflate(R.layout.search_result_cell_content, parent) as ProductCellLayout,
+        return ProductCellViewHolder(context.inflate(R.layout.product_list_item, parent) as ProductCellLayout,
                                      viewType == ViewType.EXPANDED.ordinal)
     }
 
@@ -68,27 +66,38 @@ class SearchAdapter(private val context: Context) : RecyclerView.Adapter<Product
 
     private fun getItem(position: Int): ProductCellLayout.Model = models[position]
 
-    fun updateData(models: List<Model>, diff: DiffResult? = null) {
+    fun updateData(models: List<ProductCellLayout.Model>, diff: DiffResult? = null) {
         this.models = models.toList()
-        diff?.apply { dispatchUpdatesTo(this@SearchAdapter) } ?: notifyDataSetChanged()
+        diff?.apply { dispatchUpdatesTo(this@ProductListAdapter) } ?: notifyDataSetChanged()
     }
 
     fun clear() {
         updateData(listOf())
     }
 
-    fun setOnItemClickListener(l: OnItemClickListener) {
-        itemClickListener = l
-    }
+
+    /* ******************** */
+    /*  OnItemClickListener */
+    /* ******************** */
 
     interface OnItemClickListener {
-        fun onShoppingCartClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model)
-        fun onShoppingCartQuantityClick(view: ProductCellLayout, position: Int, model: ProductCellLayout.Model)
+        fun onShoppingCartClick(model: ProductCellLayout.Model)
+        fun onShoppingCartQuantityClick(model: ProductCellLayout.Model)
         fun onQuickViewOpen(position: Int)
         fun onQuickViewClose(position: Int)
     }
 
+
+    /* ***************** */
+    /*     ViewHolder    */
+    /* ***************** */
+
     class ProductCellViewHolder(val view: ProductCellLayout, var isExpanded: Boolean) : ViewHolder(view)
+
+
+    /* ***************** */
+    /*      DiffUtil      */
+    /* ***************** */
 
     class DiffUtilCallback(private val oldItems: List<ProductCellLayout.Model>,
                            private val newItems: List<ProductCellLayout.Model>) : DiffUtil.Callback() {

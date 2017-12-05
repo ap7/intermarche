@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.search
+package com.intermarche.moninter.ui.shared.views.product
 
 import android.content.Context
 import android.graphics.Color
@@ -196,8 +196,8 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     interface ProductClickListener {
         fun onQuickViewOpen(model: Model)
         fun onQuickViewClose(model: Model)
-        fun onShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model)
-        fun onShoppingCartQuantityClick(view: ProductCellLayout, model: ProductCellLayout.Model)
+        fun onShoppingCartClick(view: ProductCellLayout, model: Model)
+        fun onShoppingCartQuantityClick(view: ProductCellLayout, model: Model)
     }
 
 

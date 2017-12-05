@@ -2,7 +2,7 @@
 <resources>
     <item name="toolbar" type="id"/>
     <item name="toolbar_shopping_cart_summary" type="id"/>
-    
+
     <item name="bottom_bar_store" type="id"/>
     <item name="bottom_bar_shelves" type="id"/>
     <item name="bottom_bar_favourites" type="id"/>
@@ -10,4 +10,6 @@
     <item name="bottom_bar_account" type="id"/>
 
     <item name="shopping_cart_footer" type="id"/>
+
+    <item name="navigable_coordinator_layout" type="id"/>
 </resources>

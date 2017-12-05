@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import org.threeten.bp.LocalDate
 
 data class CheckoutMethods(
         val isLoyaltyActive: Boolean,
@@ -45,13 +46,36 @@ data class DeliveryMethod(
                              val maxAlcoholOrderAmount: Double,
                              val paymentCardList: List<String>)
 
-    data class Day(val date: String?, val timeSlots: List<TimeSlot>?)
+    data class Day(val date: LocalDate, val timeSlots: List<TimeSlot>)
 
-    data class TimeSlot(val start: String?,
-                        val end: String?,
+    data class TimeSlot(val start: String,
+                        val end: String,
                         val id: Int?,
                         val fees: Int,
-                        val type: String?,
-                        val status: String?,
+                        val type: TimeSlotPeriodType,
+                        val status: TimeSlotStatus,
                         val freeShipping: Boolean)
+
+    enum class TimeSlotStatus(val status: String) {
+        AVAILABLE("available"),
+        UNAVAILABLE("unavailable"),
+        FULL("full"),
+        HOLIDAY("holiday");
+
+        companion object {
+            private val map = TimeSlotStatus.values().associateBy(TimeSlotStatus::status)
+            fun fromString(status: String) = map[status]
+        }
+    }
+
+    enum class TimeSlotPeriodType(val periodType: String) {
+        NORMAL("PeriodeNormale"),
+        INCREASED("PeriodeMajoree"),
+        PROMO("PeriodePromo");
+
+        companion object {
+            private val map = TimeSlotPeriodType.values().associateBy(TimeSlotPeriodType::periodType)
+            fun fromString(periodType: String) = map[periodType]
+        }
+    }
 }

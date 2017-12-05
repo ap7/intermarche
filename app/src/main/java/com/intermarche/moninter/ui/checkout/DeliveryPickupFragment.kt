@@ -8,8 +8,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.shared.views.StoreViewManager
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
@@ -22,6 +24,7 @@ class DeliveryPickupFragment : Fragment() {
     private val subtitle by bindView<TextView>(R.id.delivery_pickup_title)
 
     private lateinit var storeViewManager: StoreViewManager
+    private lateinit var slotViewManager: SlotViewManager
 
     private val disposable = CompositeDisposable()
 
@@ -46,6 +49,9 @@ class DeliveryPickupFragment : Fragment() {
                                       getString(R.string.delivery_pickup_fragment_subtitle))
         }
         storeViewManager = StoreViewManager(view)
+        slotViewManager = SlotViewManager(view.findViewById(R.id.time_slot_detail), viewModel.deliveryMethods[Store.AccessMode.PICKUP]!!) {
+            RouterActivity.goTo(activity, DeliverySlotPicker.createIntent(activity))
+        }
     }
 
     override fun onResume() {
@@ -57,7 +63,7 @@ class DeliveryPickupFragment : Fragment() {
     }
 
     override fun onStop() {
-        disposable.dispose()
+        disposable.clear()
         super.onStop()
     }
 }

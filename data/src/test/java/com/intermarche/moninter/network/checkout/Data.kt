@@ -3,6 +3,8 @@ package com.intermarche.moninter.network.checkout
 import com.intermarche.moninter.data.network.checkout.CheckoutResponse
 import com.intermarche.moninter.data.network.checkout.DeliveryMethodJson
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
+import org.threeten.bp.LocalDate
+import org.threeten.bp.format.DateTimeFormatter
 
 class Data {
 
@@ -24,12 +26,12 @@ class Data {
                                          "EUROCARD_MASTERCARD"))
 
         val day1 by lazy {
-            DeliveryMethod.Day(date = "2017-11-22",
+            DeliveryMethod.Day(date = LocalDate.parse("2017-11-22", DateTimeFormatter.ISO_LOCAL_DATE),
                                timeSlots = mutableListOf(slot11, slot12, slot13))
         }
 
         val day2 by lazy {
-            DeliveryMethod.Day(date = "2017-11-23",
+            DeliveryMethod.Day(date = LocalDate.parse("2017-11-23", DateTimeFormatter.ISO_LOCAL_DATE),
                                timeSlots = mutableListOf(slot21, slot22, slot23))
         }
 
@@ -38,8 +40,8 @@ class Data {
                                     end = "10:30",
                                     id = 40010,
                                     fees = 0,
-                                    type = "PeriodeNormale",
-                                    status = "Indisponible",
+                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlotStatus.UNAVAILABLE,
                                     freeShipping = true)
         }
 
@@ -48,8 +50,8 @@ class Data {
                                     end = "12:30",
                                     id = 40011,
                                     fees = 0,
-                                    type = "PeriodeNormale",
-                                    status = "Complet",
+                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlotStatus.FULL,
                                     freeShipping = true)
         }
 
@@ -58,8 +60,8 @@ class Data {
                                     end = "14:30",
                                     id = 40012,
                                     fees = 0,
-                                    type = "PeriodeNormale",
-                                    status = "Disponible",
+                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
                                     freeShipping = true)
         }
 
@@ -68,8 +70,8 @@ class Data {
                                     end = "10:30",
                                     id = 40056,
                                     fees = 0,
-                                    type = "PeriodeNormale",
-                                    status = "Disponible",
+                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
                                     freeShipping = true)
         }
 
@@ -78,8 +80,8 @@ class Data {
                                     end = "12:30",
                                     id = 40057,
                                     fees = 0,
-                                    type = "PeriodeNormale",
-                                    status = "Disponible",
+                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
                                     freeShipping = true)
         }
 
@@ -88,18 +90,18 @@ class Data {
                                     end = "14:30",
                                     id = 40058,
                                     fees = 0,
-                                    type = "PeriodeNormale",
-                                    status = "Disponible",
+                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
                                     freeShipping = true)
         }
 
         val day3 by lazy {
-            DeliveryMethod.Day(date = "2017-11-22",
+            DeliveryMethod.Day(date = LocalDate.parse("2017-11-22", DateTimeFormatter.ISO_LOCAL_DATE),
                                timeSlots = mutableListOf(slot31, slot32, slot33, slot34))
         }
 
         val day4 by lazy {
-            DeliveryMethod.Day(date = "2017-11-23",
+            DeliveryMethod.Day(date = LocalDate.parse("2017-11-23", DateTimeFormatter.ISO_LOCAL_DATE),
                                timeSlots = mutableListOf(slot41, slot42, slot43))
         }
 
@@ -108,8 +110,8 @@ class Data {
                                     end = "11:30",
                                     id = 23008784,
                                     fees = 0,
-                                    type = "PeriodeNormale",
-                                    status = "Indisponible",
+                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlotStatus.UNAVAILABLE,
                                     freeShipping = false)
         }
         val slot32 by lazy {
@@ -117,8 +119,8 @@ class Data {
                                     end = "13:30",
                                     id = 23008251,
                                     fees = 0,
-                                    type = "PeriodeNormale",
-                                    status = "Complet",
+                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlotStatus.FULL,
                                     freeShipping = false)
         }
         val slot33 by lazy {
@@ -126,8 +128,8 @@ class Data {
                                     end = "15:30",
                                     id = 23008252,
                                     fees = 0,
-                                    type = "PeriodeNormale",
-                                    status = "Complet",
+                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlotStatus.FULL,
                                     freeShipping = false)
         }
 
@@ -136,8 +138,8 @@ class Data {
                                     end = "17:30",
                                     id = 23008253,
                                     fees = 0,
-                                    type = "PeriodeNormale",
-                                    status = "Disponible",
+                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
                                     freeShipping = false)
         }
 
@@ -146,8 +148,8 @@ class Data {
                                     end = "11:30",
                                     id = 23024370,
                                     fees = 0,
-                                    type = "PeriodeNormale",
-                                    status = "Disponible",
+                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
                                     freeShipping = false)
         }
         val slot42 by lazy {
@@ -155,8 +157,8 @@ class Data {
                                     end = "13:30",
                                     id = 23023840,
                                     fees = 0,
-                                    type = "PeriodeNormale",
-                                    status = "Disponible",
+                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
                                     freeShipping = false)
         }
         val slot43 by lazy {
@@ -164,8 +166,8 @@ class Data {
                                     end = "15:30",
                                     id = 23023841,
                                     fees = 0,
-                                    type = "PeriodeNormale",
-                                    status = "Disponible",
+                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
                                     freeShipping = false)
         }
 
@@ -454,7 +456,6 @@ class Data {
                                             status = "Disponible",
                                             freeShipping = false)
         }
-
     }
 
 }

@@ -22,6 +22,8 @@ class DeliveryMethodsViewManager(view: View,
     init {
         if (singleMode) tabLayout.go()
         viewpager.adapter = DeliveryMethodsFragmentPagerAdapter(view.context, supportFragmentManager, deliveryMethodsList)
+        //Never more than 3 delivery methods
+        viewpager.offscreenPageLimit = 3
         tabLayout.setupWithViewPager(viewpager)
     }
 

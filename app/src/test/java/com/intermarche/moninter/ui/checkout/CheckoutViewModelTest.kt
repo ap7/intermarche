@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout
 
+import com.google.common.truth.Truth
 import com.google.gson.Gson
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.domain.PreferencesStorage
@@ -7,10 +8,14 @@ import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import io.reactivex.observers.TestObserver
 import org.junit.Before
 import org.junit.Test
@@ -70,5 +75,14 @@ class CheckoutViewModelTest {
                     && count == 1
         }
         observer.assertComplete()
+    }
+
+    @Test
+    fun should_get_delivery_methods() {
+        //given
+        val deliveryMethods = mock<Map<Store.AccessMode, DeliveryMethod>>()
+        given(checkoutMethod.deliveryMethods).willAnswer { deliveryMethods }
+        //then
+        Truth.assertThat(viewModel.deliveryMethods).isEqualTo(deliveryMethods)
     }
 }

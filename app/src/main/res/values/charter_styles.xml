@@ -143,4 +143,15 @@
         <item name="android:background">@color/white</item>
     </style>
 
+    <style name="AppTheme.TabLayout" parent="Widget.Design.TabLayout">
+        <item name="tabSelectedTextColor">?attr/colorAccent</item>
+        <item name="tabIndicatorColor">?attr/colorAccent</item>
+        <item name="tabTextAppearance">@style/AppTheme.TabLayout.Text</item>
+        <item name="android:scrollbars">horizontal</item>
+    </style>
+
+    <style name="AppTheme.TabLayout.Text" parent="@android:style/TextAppearance.Widget.TabWidget">
+        <item name="android:textAllCaps">true</item>
+    </style>
+
 </resources>

@@ -105,12 +105,6 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="AppTheme.TabLayout" parent="Widget.Design.TabLayout">
-        <item name="tabSelectedTextColor">?attr/colorAccent</item>
-        <item name="tabIndicatorColor">?attr/colorAccent</item>
-        <item name="android:scrollbars">horizontal</item>
-    </style>
-
     <style name="AppTheme.TextAppearance.Cart.Price" parent="AppTheme.TextAppearance.Title.H3">
         <item name="android:textSize">16sp</item>
         <item name="android:textColor">@color/white</item>

@@ -11,7 +11,7 @@ object DateFormatter {
     private var currentLocale: Locale = Locale.getDefault()
     private var formatter = DateTimeFormatter.ofPattern(DATE_PATTERN, currentLocale)
 
-    fun format(year: Int, month: Int, dayOfMont: Int, locale: Locale) : String {
+    fun format(year: Int, month: Int, dayOfMont: Int, locale: Locale): String {
         return format(LocalDate.of(year, month + 1, dayOfMont), locale)
     }
 

@@ -7,6 +7,8 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
+import org.threeten.bp.LocalDate
+import org.threeten.bp.format.DateTimeFormatter
 
 
 fun CheckoutResponse.toCheckoutMethods(): CheckoutMethods {
@@ -51,9 +53,9 @@ fun DeliveryMethodJson.toDeliveryMethod() = DeliveryMethod(
 )
 
 
-fun DeliveryMethodJson.DayJson.toDay() = DeliveryMethod.Day(
-        date = date,
-        timeSlots = timeSlots?.map { it.toTimeSlot() }
+fun DeliveryMethodJson.DayJson.toDay(): DeliveryMethod.Day = DeliveryMethod.Day(
+        date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE),
+        timeSlots = timeSlots?.map { it.toTimeSlot() } ?: listOf()
 )
 
 
@@ -69,11 +71,37 @@ fun DeliveryMethodJson.PaymentMethodJson.toPaymentMethod() = DeliveryMethod.Paym
         paymentCardList = paymentCardList ?: listOf())
 
 
-fun DeliveryMethodJson.TimeSlotJson.toTimeSlot() = DeliveryMethod.TimeSlot(
-        start = start,
-        end = end,
-        id = id,
-        fees = fees ?: 0,
-        type = type,
-        status = status,
-        freeShipping = freeShipping ?: false)
+fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(): DeliveryMethod.TimeSlot {
+    var startSlot = start
+    var endSlot = end
+    var slotStatus = status.toSlotStatus()
+    if (start == null || end == null) {
+        startSlot = "00:00"
+        endSlot = "00:00"
+        slotStatus = DeliveryMethod.TimeSlotStatus.UNAVAILABLE
+    }
+    return DeliveryMethod.TimeSlot(
+            start = startSlot!!,
+            end = endSlot!!,
+            id = id,
+            fees = fees ?: 0,
+            type = type.toSlotType(),
+            status = slotStatus,
+            freeShipping = freeShipping ?: false)
+
+}
+
+internal fun String?.toSlotStatus(): DeliveryMethod.TimeSlotStatus = when (this) {
+    "Disponible" -> DeliveryMethod.TimeSlotStatus.AVAILABLE
+    "Indisponible" -> DeliveryMethod.TimeSlotStatus.UNAVAILABLE
+    "Complet" -> DeliveryMethod.TimeSlotStatus.FULL
+    "Ferie" -> DeliveryMethod.TimeSlotStatus.HOLIDAY
+    else -> DeliveryMethod.TimeSlotStatus.UNAVAILABLE
+}
+
+internal fun String?.toSlotType(): DeliveryMethod.TimeSlotPeriodType = when (this) {
+    "PeriodeNormale" -> DeliveryMethod.TimeSlotPeriodType.NORMAL
+    "PeriodeMajoree" -> DeliveryMethod.TimeSlotPeriodType.INCREASED
+    "PeriodePromo" -> DeliveryMethod.TimeSlotPeriodType.PROMO
+    else -> DeliveryMethod.TimeSlotPeriodType.NORMAL
+}

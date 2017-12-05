@@ -68,6 +68,7 @@
     <!-- Checkout -->
     <string name="delivery_cart_footer_next_action">@string/next</string>
     <string name="checkout_delivery_methods_title">Retrait &amp; créneau</string>
+    <string name="checkout_delivery_slot_picker_title">Mon créneau</string>
     <string name="delivery_drive_fragment_desc">Vos courses chargées dans le coffre de votre véhicule en moins de 5 minutes.</string>
     <string name="delivery_drive_fragment_subtitle">Le plus rapide</string>
     <string name="delivery_drive_fragment_title">Drive</string>
@@ -75,6 +76,9 @@
     <string name="delivery_drive24_fragment_title">Consigne 24/24</string>
     <string name="delivery_drive24_fragment_subtitle">À toute heure</string>
     <string name="delivery_drive24_fragment_desc">Un accès sécurisé à nos consignes et des casiers toujours à la bonne température.</string>
+    <string name="delivery_fragment_slots_desc">Sélectionnez votre créneau de retrait</string>
+    <string name="delivery_fragment_slots_first_slot">Prochain créneau disponible\u00a0: \n%1$s à %2$s</string>
+    <string name="delivery_fragment_delivery_slots_title">Créneau</string>
     <string name="delivery_fragment_full_title">%1$s - %2$s</string>
     <string name="delivery_fragment_store_title">Point de vente</string>
     <string name="delivery_pickup_fragment_desc">Vos courses à l’accueil de votre magasin. Et la possibilité d’y faire un tour.</string>

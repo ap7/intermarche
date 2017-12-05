@@ -27,6 +27,9 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
         }
     }.toList()
 
+    val deliveryMethods
+        get() = checkoutMethods.deliveryMethods
+
     fun observeShoppingCart(): Single<Pair<String, Int>> = shoppingCart.asObservable().firstOrError()
             .map { (price, count, _) -> Pair(PriceFormatter.format(locale, currency, price), count) }
 

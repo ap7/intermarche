@@ -16,8 +16,8 @@
         android:paddingEnd="@dimen/value_4dp"
         android:paddingStart="@dimen/value_4dp"
         android:tint="@color/intermarche_black"
-        app:layout_constraintBottom_toTopOf="@+id/delivery_shipping_desc_guideline"
-        app:layout_constraintEnd_toStartOf="@id/delivery_shipping_vertical_guideline"
+        app:layout_constraintBottom_toTopOf="@+id/delivery_shipping_slots_header"
+        app:layout_constraintEnd_toStartOf="@id/delivery_vertical_guideline"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/ic_shipping"/>
@@ -26,7 +26,6 @@
         android:id="@+id/delivery_shipping_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/value_4dp"
         android:layout_marginEnd="@dimen/value_16dp"
         android:layout_marginTop="@dimen/value_16dp"
         android:ellipsize="end"
@@ -34,7 +33,7 @@
         android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
         app:layout_constraintBottom_toTopOf="@+id/delivery_shipping_detail"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/delivery_shipping_vertical_guideline"
+        app:layout_constraintStart_toEndOf="@+id/delivery_vertical_guideline"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_chainStyle="packed"/>
 
@@ -44,23 +43,43 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/value_16dp"
         android:layout_marginEnd="@dimen/value_16dp"
-        android:paddingBottom="@dimen/value_16dp"
+        android:layout_marginTop="@dimen/value_4dp"
         android:text="@string/delivery_shipping_fragment_desc"
-        app:layout_constraintBottom_toTopOf="@+id/delivery_shipping_desc_guideline"
+        app:layout_constraintBottom_toTopOf="@+id/delivery_shipping_slots_header"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/delivery_shipping_vertical_guideline"
+        app:layout_constraintStart_toEndOf="@+id/delivery_vertical_guideline"
         app:layout_constraintTop_toBottomOf="@+id/delivery_shipping_title"/>
 
-    <!-- GUIDELINES -->
-    <android.support.constraint.Guideline
-        android:id="@+id/delivery_shipping_desc_guideline"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_begin="@dimen/value_96dp"/>
+    <!-- SLOT HEADER -->
+    <TextView
+        android:id="@+id/delivery_shipping_slots_header"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/value_48dp"
+        android:layout_marginTop="@dimen/value_16dp"
+        android:background="@drawable/bg_section"
+        android:text="@string/delivery_fragment_delivery_slots_title"
+        android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/delivery_shipping_detail"/>
 
+    <!-- SLOT DETAIL -->
+    <include layout="@layout/time_slot_detail"
+             android:layout_width="0dp"
+             android:layout_height="wrap_content"
+             android:layout_marginEnd="@dimen/value_16dp"
+             android:layout_marginTop="@dimen/value_24dp"
+             app:layout_constraintEnd_toEndOf="parent"
+             app:layout_constraintStart_toStartOf="parent"
+             app:layout_constraintTop_toBottomOf="@+id/delivery_shipping_slots_header"/>
+
+    <View style="@style/separatorHorizontal"
+          android:layout_marginTop="@dimen/value_16dp"
+          app:layout_constraintTop_toBottomOf="@id/time_slot_detail"/>
+
+    <!-- GUIDELINE -->
     <android.support.constraint.Guideline
-        android:id="@+id/delivery_shipping_vertical_guideline"
+        android:id="@+id/delivery_vertical_guideline"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"

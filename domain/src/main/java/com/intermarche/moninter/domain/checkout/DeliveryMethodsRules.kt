@@ -11,7 +11,7 @@ fun DeliveryMethod.firstSlotFullDateString(locale: Locale = Locale.getDefault())
 
 val DeliveryMethod.firstAvailableSlot: DeliveryMethod.TimeSlot?
     get() = dayWithAvailableSlotsList
-            .takeIf { it.isNotEmpty() }?.first()?.timeSlots?.first()
+            .takeIf { it.isNotEmpty() }?.flatMap { it.timeSlots }?.first { it.status == DeliveryMethod.TimeSlotStatus.AVAILABLE }
 
 val DeliveryMethod.dayWithAvailableSlotsList
     get() = daysList.filter { it.timeSlots.any { it.status == DeliveryMethod.TimeSlotStatus.AVAILABLE } }

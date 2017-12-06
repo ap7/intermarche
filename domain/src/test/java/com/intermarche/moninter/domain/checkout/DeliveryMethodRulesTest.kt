@@ -26,6 +26,11 @@ class DeliveryMethodRulesTest {
                            timeSlots = listOf(availableSlot1, availableSlot2, availableSlot3))
     }
 
+    private val mixedAvailabilitySlotsDay by lazy {
+        DeliveryMethod.Day(date = LocalDate.parse("2017-11-23", DateTimeFormatter.ISO_LOCAL_DATE),
+                           timeSlots = listOf(fullSlot1, availableSlot2, availableSlot3))
+    }
+
     private val unavailableSlot1 by lazy {
         DeliveryMethod.TimeSlot(start = "08:30",
                                 end = "10:30",
@@ -156,11 +161,11 @@ class DeliveryMethodRulesTest {
     @Test
     fun should_extract_first_available_slot() {
         // Given
-        given(deliveryMethod.daysList).willAnswer { listOf(fullSlotsDay1, availableSlotsDay) }
+        given(deliveryMethod.daysList).willAnswer { listOf(mixedAvailabilitySlotsDay, availableSlotsDay) }
         // When
         val availableSlot = deliveryMethod.firstAvailableSlot
         // Then
-        Truth.assertThat(availableSlot).isEqualTo(availableSlot1)
+        Truth.assertThat(availableSlot).isEqualTo(availableSlot2)
     }
 
     @Test

@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -21,9 +22,11 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class ProductListViewModelTest {
 
     private lateinit var locale: Locale

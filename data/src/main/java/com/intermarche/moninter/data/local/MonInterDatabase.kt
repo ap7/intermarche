@@ -13,11 +13,13 @@ import org.threeten.bp.format.DateTimeFormatter
 
 
 @TypeConverters(Converters::class)
-@Database(entities = arrayOf(ShoppingCartEventEntity::class,
-                             ProductCategoryEntity::class,
-                             ConfigEntity::class,
-                             ProductEntity::class,
-                             ShoppingCartItemEntity::class),
+@Database(entities = [
+    ShoppingCartEventEntity::class,
+    ProductCategoryEntity::class,
+    ConfigEntity::class,
+    ProductEntity::class,
+    ShoppingCartItemEntity::class
+],
           version = MonInterDatabase.VERSION)
 abstract class MonInterDatabase : RoomDatabase(), DaoProvider {
     companion object {

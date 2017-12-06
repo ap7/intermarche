@@ -32,7 +32,7 @@ class LoyaltyBarCodeScannerActivity : LoyaltyFlowActivity(R.layout.loyalty_assoc
     private val camera by bindView<SurfaceView>(R.id.camera_view)
     private var rationaleDialog: AlertDialog? = null
 
-    @Inject override lateinit var viewModel: LoyaltyViewModel
+    @Inject override lateinit var viewModel: LoyaltyFlowViewModel
     @Inject lateinit var cameraSource: CameraSource
     private val compositeDisposable = CompositeDisposable()
 

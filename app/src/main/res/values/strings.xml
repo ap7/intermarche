@@ -95,6 +95,18 @@
     <string name="home_change_store">Changer de magasin</string>
     <string name="home_pick_store">Sélectionner un magasin</string>
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
+
+    <string name="loyalty_bonus_description">Mon bonus +%1$d%% de %2$s</string>
+    <string name="loyalty_bonus_title_ok">%s de bonus</string>
+    <string name="loyalty_bonus_title_nok">%s de bonus à saisir</string>
+    <string name="loyalty_timestamp">Au %1$s à %2$s</string>
+    <string name="loyalty_visits_description_0">Effectuez votre première visite</string>
+    <string name="loyalty_visits_description_1">Encore 3 visites pour toucher votre bonus +%d%% à la fin du mois</string>
+    <string name="loyalty_visits_description_2">Encore 2 visites pour toucher votre bonus +%d%% à la fin du mois</string>
+    <string name="loyalty_visits_description_3">Plus qu\'une visite pour toucher votre bonus +%d%% à la fin du mois</string>
+    <string name="loyalty_visits_description_4">Bravo ! Vous toucherez votre bonus +%d%% à la fin du mois</string>
+    <string name="loyalty_visits_title">Mes visites de %s</string>
+
     <string name="loyalty_barcode_rationale_msg">L\'application a besoin d\'accéder à la caméra</string>
     <string name="loyalty_cta_create_card">Créer ma carte</string>
     <string name="loyalty_form_create_cta">Créer carte</string>
@@ -428,4 +440,19 @@
     <!--  Universes -->
     <string name="universes_empty">Aucun Résultat</string>
 
+
+    <string-array name="months">
+        <item>Janvier</item>
+        <item>Février</item>
+        <item>Mars</item>
+        <item>Avril</item>
+        <item>Mai</item>
+        <item>Juin</item>
+        <item>Juillet</item>
+        <item>Août</item>
+        <item>Septembre</item>
+        <item>Octobre</item>
+        <item>Novembre</item>
+        <item>Décembre</item>
+    </string-array>
 </resources>

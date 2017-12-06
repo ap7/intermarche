@@ -31,7 +31,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity) {
         fun createIntent(source: Context) = source.intentFor<LoyaltyTosActivity>()
     }
 
-    @Inject override lateinit var viewModel: LoyaltyViewModel
+    @Inject override lateinit var viewModel: LoyaltyFlowViewModel
 
     private val webView by bindView<WebView>(R.id.loyalty_tos_webview)
     private val scrollView by bindView<NestedScrollView>(R.id.loyalty_tos_scrollview)

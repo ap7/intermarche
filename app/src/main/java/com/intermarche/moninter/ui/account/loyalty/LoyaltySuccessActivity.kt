@@ -6,7 +6,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -15,7 +15,7 @@ import javax.inject.Inject
 
 class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_activity) {
 
-    @Inject override lateinit var viewModel: LoyaltyViewModel
+    @Inject override lateinit var viewModel: LoyaltyFlowViewModel
 
     private val title by bindView<TextView>(R.id.loyalty_success_title)
     private val msg by bindView<TextView>(R.id.loyalty_success_msg)

@@ -4,8 +4,10 @@ import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
+import org.junit.rules.ExternalResource
 
-class MockServer {
+class MockServer : ExternalResource() {
+
     private val server = MockWebServer().apply {
         setDispatcher(DefaultTestDispatcher())
     }
@@ -21,6 +23,14 @@ class MockServer {
         server.shutdown()
     }
 
+    override fun before() {
+        start()
+    }
+
+    override fun after() {
+        stop()
+    }
+
     fun setDispatcher(f: (RecordedRequest) -> MockResponse) {
         server.setDispatcher(object : Dispatcher() {
             override fun dispatch(request: RecordedRequest) = f(request)
@@ -28,7 +38,7 @@ class MockServer {
     }
 
     fun takeRequest(): RecordedRequest {
-        return server.takeRequest()
+        return server.takeRequest() ?: throw IllegalStateException("Call Start before")
     }
 
     class DefaultTestDispatcher : Dispatcher() {

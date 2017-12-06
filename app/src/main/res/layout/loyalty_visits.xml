@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.intermarche.moninter.ui.account.loyalty.LoyaltyVisitsLayout
+    android:id="@+id/loyalty_visits"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/off_white"
+    android:paddingBottom="@dimen/value_12dp"
+    android:paddingEnd="@dimen/value_16dp"
+    android:paddingStart="@dimen/value_16dp"
+    android:paddingTop="@dimen/value_12dp">
+
+    <ImageView
+        android:id="@+id/loyalty_visits_imageview"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:srcCompat="@drawable/ic_cadis_4"/>
+
+    <TextView
+        android:id="@+id/loyalty_visits_title"
+        style="@style/AppTheme.TextAppearance.Title.H4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/value_16dp"
+        app:layout_constraintStart_toEndOf="@+id/loyalty_visits_imageview"
+        app:layout_constraintTop_toTopOf="@+id/loyalty_visits_imageview"
+        tools:text="Mes visites de [mois en cours]"/>
+
+    <TextView
+        android:id="@+id/loyalty_visits_desc"
+        style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/loyalty_visits_title"
+        app:layout_constraintTop_toBottomOf="@+id/loyalty_visits_title"
+        tools:text="Avec 4 visites, vous bénéficiez du bonus fréquence sur vos avantages carte du mois."/>
+
+</com.intermarche.moninter.ui.account.loyalty.LoyaltyVisitsLayout>

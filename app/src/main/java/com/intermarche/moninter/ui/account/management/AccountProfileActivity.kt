@@ -29,6 +29,7 @@ import com.intermarche.moninter.utils.text
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import org.threeten.bp.LocalDate
+import org.threeten.bp.Month
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
@@ -109,7 +110,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         }
 
         val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
-            viewModel.form.birthDate = DateFormatter.format(year, monthOfYear, dayOfMonth, locale)
+            viewModel.form.birthDate = DateFormatter.format(year, Month.of(monthOfYear + 1), dayOfMonth, locale)
             birthDateView.text = viewModel.form.birthDate
         }
         birthDateView.text = viewModel.form.birthDate

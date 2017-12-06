@@ -47,7 +47,7 @@ class NetworkShoppingCartSyncerTest {
             }
         }
 
-        //When
+        //Wheno
         val observer = TestObserver<Collection<Item>>()
         syncer.observeLastSynchronizedItems().subscribe(observer)
 

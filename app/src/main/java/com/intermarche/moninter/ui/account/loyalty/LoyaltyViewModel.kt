@@ -1,148 +1,89 @@
 package com.intermarche.moninter.ui.account.loyalty
 
-import com.google.android.gms.vision.barcode.Barcode
-import com.intermarche.moninter.data.network.account.AccountRequestBuilder
-import com.intermarche.moninter.data.network.account.AccountService
+import android.content.Context
+import android.text.Spannable
+import android.text.SpannableString
+import android.text.style.ForegroundColorSpan
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.account.Account.Gender
-import com.intermarche.moninter.domain.account.isMobilePhone
-import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType.CREATION
-import com.intermarche.moninter.ui.account.management.CompleteFormModel
-import io.reactivex.Completable
-import io.reactivex.Observable
-import io.reactivex.Scheduler
+import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
+import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyInfoModel
+import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.TimeFormatter
+import com.intermarche.moninter.utils.getColorCompat
 import io.reactivex.Single
-import io.reactivex.subjects.PublishSubject
-import org.threeten.bp.LocalDate
+import org.threeten.bp.ZonedDateTime
+import java.util.Currency
+import java.util.Locale
+import javax.inject.Inject
 
-class LoyaltyViewModel(private val accountService: AccountService,
-                       private val userProfile: UserProfile,
-                       val form: CompleteFormModel,
-                       val barcodeEmitter: PublishSubject<Barcode>,
-                       val countries: List<Country>,
-                       val genders: List<Gender>,
-                       val optinValues: List<CompleteFormModel.OptinValue>,
-                       var shouldResetLoyaltyFlow: Boolean) {
+class LoyaltyViewModel @Inject constructor(private val loyaltyRepository: LoyaltyRepository,
+                                           private val userProfile: UserProfile) {
 
-    enum class FlowType {
-        CREATION,
-        LINKING
+    fun observeLoyaltyInfos(context: Context, locale: Locale, now: ZonedDateTime = ZonedDateTime.now()): Single<LoyaltyInfoModel> {
+        return loyaltyRepository.getLoyaltyInfos(userProfile.getAccount()!!.loyaltyCard!!.cardNumber,
+                                                 userProfile.getAccount()!!.firstName!!,
+                                                 userProfile.getAccount()!!.lastName!!,
+                                                 now).map { it.infos!! }
+                .map { it.toLoyaltyInfoModel(context, locale) }
     }
 
-    var flowType: FlowType = FlowType.CREATION
+    data class LoyaltyInfoModel(val balance: Balance,
+                                val visits: Visits,
+                                val bonus: Bonus) {
 
-    val legalSubscriptionBirthDate: LocalDate = LocalDate.now().minusYears(18)
+        data class Balance(val value: CharSequence,
+                           val timeStamp: CharSequence)
 
-    init {
-        userProfile.getAccount()?.let { account ->
-            form.apply {
-                lastName = account.lastName
-                firstName = account.firstName
-                birthDate = account.birthDate
-                gender = account.gender
-                account.address?.let {
-                    address = it.address
-                    building = it.building
-                    sublocality = it.sublocality
-                    postCode = it.zipCode
-                    city = it.city
-                    country = it.country
-                }
-                email = account.email
-                phone = account.cellPhone ?: account.phone
-            }
-        }
+        data class Visits(val visitsTitle: CharSequence,
+                          val visitsDescription: CharSequence,
+                          val visitsIcon: Int)
 
-    }
-
-    fun observeBarcode(scheduler: Scheduler = ItmSchedulers.io()): Observable<Barcode> {
-        return barcodeEmitter
-                .distinctUntilChanged()
-                .subscribeOn(scheduler)
-                .onErrorResumeNext(Observable.empty<Barcode>())
-    }
-
-    fun observeLoyaltyStore(): Single<Store> {
-        return Single.create { emitter -> emitter.onSuccess(getLoyaltyStore()) }
-    }
-
-    fun updateAccountWithLoyaltyInfo(): Completable {
-        val account = AccountRequestBuilder.createAccount {
-
-            isCreatingLoyaltyCard = flowType == CREATION
-            loyaltyCardNumber = form.loyaltyCardNumber
-            loyaltyStoreId = form.loyaltyStoreId
-            gender = form.gender
-            firstName = form.firstName
-            lastName = form.lastName
-            birthDate = form.birthDate
-            email = form.email
-            password = form.password
-            address = form.address
-            sublocality = form.sublocality
-            building = form.building
-            postCode = form.postCode
-            city = form.city
-            country = form.country
-
-            form.phone?.let {
-                if (it.isMobilePhone(form.country)) {
-                    cellPhone = it
-                } else {
-                    phone = it
-                }
-            }
-
-            optins {
-                mail = form.optinMail?.value ?: false
-                sms = form.optinSms?.value ?: false
-                email = form.optinEmail?.value ?: false
-                shareDetails = form.optinShareDetails?.value ?: false
-            }
-        }
-        return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, account)
-    }
-
-    fun identifyCard(): Completable {
-        val account = AccountRequestBuilder.createAccount {
-            lastName = form.lastName
-            firstName = form.firstName
-            birthDate = form.birthDate
-            loyaltyCardNumber = form.loyaltyCardNumber
-        }
-        return accountService.identifyCard(userProfile.getAuthProfile()?.accountId!!, account)
-    }
-
-    fun userHasCardNumber(): Boolean {
-        return userProfile.hasLoyaltyCard()
-    }
-
-    fun isLoyaltyPending(): Boolean {
-        return userProfile.isLoyaltyPending()
-    }
-
-    fun isAccountMinimal(): Boolean {
-        return userProfile.getAccount()!!.address == null
-    }
-
-    private fun getLoyaltyStore(): Store {
-        return if (userProfile.containsLoyaltyStore()) {
-            userProfile.getLoyaltyStore()!!
-        } else {
-            userProfile.saveLoyaltyStore(userProfile.getDriveStore()!!)
-            userProfile.getDriveStore()!!
-        }
-
-    }
-
-    fun getLoyaltyCardNumber(): String? {
-        return userProfile.getAccount()!!.loyaltyCard?.cardNumber
-    }
-
-    fun getUserEmail(): String {
-        return userProfile.getAccount()!!.email!!
+        data class Bonus(val bonusTitle: CharSequence,
+                         val bonusDescription: CharSequence,
+                         val bonusIcon: Int)
     }
 }
+
+private fun LoyaltyState.Infos.toLoyaltyInfoModel(context: Context, locale: Locale): LoyaltyInfoModel {
+    val currency = Currency.getInstance("EUR")
+    val currentMonth = context.resources.getStringArray(R.array.months)[dateTime.monthValue - 1]
+    val balanceValue = PriceFormatter.format(locale, currency, balance / 100.0)
+    val timeStamp = context.getString(R.string.loyalty_timestamp, DateFormatter.format(dateTime, locale), TimeFormatter.format(dateTime, locale))
+    val balance = LoyaltyInfoModel.Balance(balanceValue, timeStamp)
+
+    val visitsTitle = context.getString(R.string.loyalty_visits_title, currentMonth)
+    val visitsDescription = when (visitsInProgress) {
+        0 -> context.getString(R.string.loyalty_visits_description_0)
+        1 -> context.getString(R.string.loyalty_visits_description_1, currentBonusRate / 100)
+        2 -> context.getString(R.string.loyalty_visits_description_2, currentBonusRate / 100)
+        3 -> context.getString(R.string.loyalty_visits_description_3, currentBonusRate / 100)
+        else -> context.getString(R.string.loyalty_visits_description_4, currentBonusRate / 100)
+    }
+    val visitsIcon = when (visitsInProgress) {
+        0 -> R.drawable.ic_cadis_0
+        1 -> R.drawable.ic_cadis_1
+        2 -> R.drawable.ic_cadis_2
+        3 -> R.drawable.ic_cadis_3
+        else -> R.drawable.ic_cadis_4
+    }
+    val visits = LoyaltyInfoModel.Visits(visitsTitle, visitsDescription, visitsIcon)
+
+    val bonusOk = visitsInProgress > 3
+    val bonusDescription = context.getString(R.string.loyalty_bonus_description, currentBonusRate / 100, currentMonth)
+    val bonusTitle = if (bonusOk) {
+        context.getString(R.string.loyalty_bonus_title_ok, PriceFormatter.format(locale, currency, currentBonus / 100.0)).run {
+            SpannableString(this).apply { setSpan(ForegroundColorSpan(context.getColorCompat(R.color.accent)), 0, length, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE) }
+        }
+    } else {
+        context.getString(R.string.loyalty_bonus_title_nok, PriceFormatter.format(locale, currency, currentBonus / 100.0))
+    }
+    val bonusIcon = if (bonusOk) R.drawable.ic_bonus_check else R.drawable.ic_loyalty_bonus_gift
+    val bonus = LoyaltyInfoModel.Bonus(bonusTitle, bonusDescription, bonusIcon)
+    return LoyaltyInfoModel(balance, visits, bonus)
+}
+
+
+

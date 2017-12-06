@@ -4,9 +4,13 @@ import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyPendingActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltySetupActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.management.AccountAuthenticationActivity
+import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartActivity
+import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.home.SplashScreenActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
@@ -34,13 +38,17 @@ interface AppComponent {
     fun inject(activity: SearchActivity)
     fun inject(activity: LoyaltyActivity)
     fun inject(activity: LoyaltyPendingActivity)
+    fun inject(activity: LoyaltySetupActivity)
     fun inject(activity: AccountActivity)
+    fun inject(activity: AccountAuthenticationActivity)
+    fun inject(activity: AccountHelpActivity)
     fun inject(activity: AccountInfoActivity)
     fun inject(activity: ShoppingCartActivity)
     fun inject(activity: HomeActivity)
     fun inject(activity: ProductUniversesActivity)
     fun inject(activity: ProductShelvesActivity)
     fun inject(activity: ProductFamiliesActivity)
+    fun inject(activity: FavouriteActivity)
     fun inject(fragment: ProductFamilyFragment)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)

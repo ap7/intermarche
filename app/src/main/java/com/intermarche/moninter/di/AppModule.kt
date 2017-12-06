@@ -25,6 +25,8 @@ import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.NetworkCheckoutRepository
+import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
+import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
 import com.intermarche.moninter.data.network.product.NetworkProductRepository
 import com.intermarche.moninter.data.network.product.ProductApi
 import com.intermarche.moninter.data.network.store.StoreApi
@@ -43,8 +45,10 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.SyncedShoppingCart
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
+import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.product.ProductRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.ui.NavigationBehaviour
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.home.HomeViewModel
@@ -154,8 +158,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideUserProfilePreferences(localPreferences: LocalPreferences, onlinePreferences: OnlinePreferences):
-            UserProfile {
+    fun provideUserProfile(localPreferences: LocalPreferences, onlinePreferences: OnlinePreferences): UserProfile {
         return IntermarcheUserProfile(localPreferences, onlinePreferences)
     }
 
@@ -264,6 +267,12 @@ class AppModule(private val application: Application) {
                                         shoppingCart: ShoppingCart,
                                         locale: Locale): ProductFamiliesViewModel {
         return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, locale)
+    }
+
+    @Provides
+    @Singleton
+    fun provideLoyaltyRepository(loyaltyApi: LoyaltyApi, gson: Gson):LoyaltyRepository{
+        return  NetworkLoyaltyRepository(loyaltyApi, gson)
     }
 
     @Provides

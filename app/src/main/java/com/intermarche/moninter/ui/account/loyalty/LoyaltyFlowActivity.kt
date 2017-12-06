@@ -7,7 +7,7 @@ import com.intermarche.moninter.utils.goTo
 
 abstract class LoyaltyFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
 
-    abstract var viewModel: LoyaltyViewModel
+    abstract var viewModel: LoyaltyFlowViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

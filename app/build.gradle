@@ -35,6 +35,7 @@ android {
         buildConfigField "String", "PRODUCT_API_BASE_URL", base_url
         buildConfigField "String", "STORE_API_BASE_URL", base_url
         buildConfigField "String", "SIGNIN_API_BASE_URL", "\"https://uat-itmconnect.mousquetaires.com/\""
+        buildConfigField "String", "LOYALTY_API_BASE_URL", "\"https://api-vip-rec-dmz.mousquetaires.com/\""
         buildConfigField "String", "CHECKOUT_API_BASE_URL", "\"http://api-creneaux-pdv.int.red.mousquetaires.com/\""
         buildConfigField "String", "TOS_BASE_URL", "\"http://www.coolhunting.com/tech/leblox-3d-app/\""
         buildConfigField "String", "SHOPPING_CART_API_BASE_URL", base_url
@@ -99,6 +100,12 @@ android {
         delivery.java.srcDirs += "src/debug/java"
         delivery.res.srcDirs += "src/debug/res"
     }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
 }
 
 configurations.all rootProject.ext.get("forceVersions")
@@ -160,11 +167,13 @@ dependencies {
     testCompile "junit:junit:$junit_version"
     testCompile "org.skyscreamer:jsonassert:$json_assert_version"
     testCompile "org.mockito:mockito-core:$mockito_version"
-    testCompile "org.robolectric:robolectric:$robolectric_version"
+    testImplementation "org.robolectric:robolectric:$robolectric_version"
     testCompile("org.threeten:threetenbp:$threetenbp_version") {
         exclude group: 'com.jakewharton.threetenabp', module: 'threetenabp'
     }
-    testCompile project(":commons-test")
+    testCompile(project(":commons-test")){
+        exclude group: "org.threeten", module: 'threetenbp'
+    }
 }
 
 def shouldApplyReleaseConfig = project.gradle.startParameter.taskNames.any {

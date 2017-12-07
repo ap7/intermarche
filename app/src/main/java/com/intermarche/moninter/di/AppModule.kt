@@ -48,7 +48,6 @@ import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.product.ProductRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
-import com.intermarche.moninter.ui.NavigationBehaviour
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.home.HomeViewModel
@@ -271,8 +270,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideLoyaltyRepository(loyaltyApi: LoyaltyApi, gson: Gson):LoyaltyRepository{
-        return  NetworkLoyaltyRepository(loyaltyApi, gson)
+    fun provideLoyaltyRepository(loyaltyApi: LoyaltyApi, gson: Gson): LoyaltyRepository {
+        return NetworkLoyaltyRepository(loyaltyApi, gson)
     }
 
     @Provides

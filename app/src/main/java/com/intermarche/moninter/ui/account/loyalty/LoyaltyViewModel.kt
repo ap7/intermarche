@@ -5,6 +5,7 @@ import android.text.Spannable
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -15,7 +16,6 @@ import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.getColorCompat
 import io.reactivex.Single
 import org.threeten.bp.ZonedDateTime
-import java.util.Currency
 import java.util.Locale
 import javax.inject.Inject
 
@@ -48,7 +48,6 @@ class LoyaltyViewModel @Inject constructor(private val loyaltyRepository: Loyalt
 }
 
 private fun LoyaltyState.Infos.toLoyaltyInfoModel(context: Context, locale: Locale): LoyaltyInfoModel {
-    val currency = Currency.getInstance("EUR")
     val currentMonth = context.resources.getStringArray(R.array.months)[dateTime.monthValue - 1]
     val balanceValue = PriceFormatter.format(locale, currency, balance / 100.0)
     val timeStamp = context.getString(R.string.loyalty_balance_timestamp, DateFormatter.format(dateTime, locale), TimeFormatter.format(dateTime, locale))

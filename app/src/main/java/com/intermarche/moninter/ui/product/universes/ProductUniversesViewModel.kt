@@ -6,7 +6,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.ui.ShoppingCartInfos
-import com.intermarche.moninter.ui.product.UiCategory
+import com.intermarche.moninter.ui.product.universes.view.UiCategory
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Observable
 import java.util.Locale
@@ -28,7 +28,7 @@ class ProductUniversesViewModel(private val repository: ProductCategoryRepositor
                     } ?: Observable.just(listOf())
                 } else {
                     Observable.create<List<UiCategory>> { emitter ->
-                        emitter.onNext(categories.map { UiCategory(it, it.imageUrl) })
+                        emitter.onNext(categories.map { UiCategory(it) })
                         emitter.onComplete()
                     }
                 }

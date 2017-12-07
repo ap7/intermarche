@@ -22,6 +22,7 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
@@ -38,12 +39,14 @@ import org.mockito.Mockito
 import org.mockito.MockitoAnnotations
 import org.mockito.junit.MockitoJUnit
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.util.Currency
 import java.util.Locale
 import java.util.Random
 import io.reactivex.schedulers.Schedulers as RxScheduler
 
 @RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class SearchViewModelTest {
 
     @Rule

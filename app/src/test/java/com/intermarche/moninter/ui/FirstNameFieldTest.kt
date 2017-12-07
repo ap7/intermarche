@@ -4,12 +4,15 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.Field.FirstNameField
 import com.intermarche.moninter.ui.Field.LastNameField
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.utils.Either
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class FirstNameFieldTest {
 
     @Test

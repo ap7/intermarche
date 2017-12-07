@@ -22,7 +22,7 @@ import com.intermarche.moninter.ui.Field.SublocalityField
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.account.configureForPostalCode
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.bindView
@@ -33,6 +33,7 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.toEpochMilli
+import org.threeten.bp.Month
 import java.util.Locale
 import javax.inject.Inject
 
@@ -43,7 +44,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.complete_form_layout) {
         fun createIntent(source: Context) = source.intentFor<LoyaltyFormActivity>()
     }
 
-    @Inject override lateinit var viewModel: LoyaltyViewModel
+    @Inject override lateinit var viewModel: LoyaltyFlowViewModel
 
     private val scrollView by bindView<ScrollView>(R.id.complete_form_scrollview)
     private val genderSpinner by bindView<AutoCompleteSpinner>(R.id.complete_form_gender_autocomplete)
@@ -81,7 +82,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.complete_form_layout) {
             setTitle(R.string.loyalty_form_title)
             button.setText(R.string.loyalty_form_create_cta)
             val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
-                viewModel.form.birthDate = DateFormatter.format(year, monthOfYear, dayOfMonth, Locale.getDefault())
+                viewModel.form.birthDate = DateFormatter.format(year, Month.of(monthOfYear + 1), dayOfMonth, Locale.getDefault())
                 birthDate.text = viewModel.form.birthDate
             }
             birthDate.editText?.apply {

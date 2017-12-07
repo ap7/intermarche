@@ -9,6 +9,7 @@ import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.SignInApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
+import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.product.ProductApi
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.store.StoreApi
@@ -131,4 +132,12 @@ class NetworkModule {
                              gsonConverterFactory = gsonConverterFactory).create(ProductCategoryApi::class.java)
     }
 
+    @Provides
+    @Singleton
+    fun provideLoyaltyApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory): LoyaltyApi {
+        return buildRetrofit(okHttpClient = okHttpClient,
+                             baseUrl = BuildConfig.LOYALTY_API_BASE_URL,
+                             gsonConverterFactory = gsonConverterFactory).create(LoyaltyApi::class.java)
+
+    }
 }

@@ -1,10 +1,16 @@
 package com.intermarche.moninter.utils
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.app.TestApplication
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import org.threeten.bp.LocalDate
 import java.util.Locale
 
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class DateFormatterTest {
 
     @Test

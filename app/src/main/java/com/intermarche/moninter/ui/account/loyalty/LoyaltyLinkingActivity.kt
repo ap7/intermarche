@@ -20,7 +20,7 @@ import com.intermarche.moninter.ui.Field.LastNameField
 import com.intermarche.moninter.ui.Field.LoyaltyCardField
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType.LINKING
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.DateFormatter
@@ -32,6 +32,7 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.toEpochMilli
 import io.reactivex.disposables.CompositeDisposable
+import org.threeten.bp.Month
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
@@ -43,7 +44,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
         const val BARCODE_REQUEST_CODE = 1002
     }
 
-    @Inject override lateinit var viewModel: LoyaltyViewModel
+    @Inject override lateinit var viewModel: LoyaltyFlowViewModel
     @Inject lateinit var locale: Locale
     private val scrollView by bindView<ScrollView>(R.id.loyalty_association_form_scrollview)
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_lastname)
@@ -103,7 +104,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
         formValidator.setFormRootView(scrollView)
 
         val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
-            viewModel.form.birthDate = DateFormatter.format(year, monthOfYear, dayOfMonth, locale)
+            viewModel.form.birthDate = DateFormatter.format(year, Month.of(monthOfYear + 1), dayOfMonth, locale)
             birthDate.text = viewModel.form.birthDate
         }
 

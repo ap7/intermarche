@@ -29,6 +29,7 @@ import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.toEpochMilli
 import io.reactivex.disposables.CompositeDisposable
+import org.threeten.bp.Month
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
@@ -87,7 +88,7 @@ class AccountCompleteFormActivity : BaseActivity(R.layout.complete_form_layout) 
 
     private fun initFormFields() {
         val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
-            viewModel.form.birthDate = DateFormatter.format(year, monthOfYear, dayOfMonth, Locale.getDefault())
+            viewModel.form.birthDate = DateFormatter.format(year, Month.of(monthOfYear + 1), dayOfMonth, Locale.getDefault())
             birthDate.text = viewModel.form.birthDate
         }
         birthDate.editText?.apply {

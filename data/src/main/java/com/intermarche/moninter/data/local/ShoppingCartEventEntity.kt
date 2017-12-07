@@ -10,7 +10,7 @@ import android.arch.persistence.room.Transaction
 import org.threeten.bp.LocalDateTime
 
 @Entity(tableName = "sce_shopping_cart_event",
-        primaryKeys = arrayOf("product_id", "date"))
+        primaryKeys = ["product_id", "date"])
 data class ShoppingCartEventEntity(
         @ColumnInfo(name = "product_id") val productId: String,
         @ColumnInfo(name = "private_data") val productPrivateData: String?,

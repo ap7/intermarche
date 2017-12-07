@@ -9,7 +9,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.france
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel
 import com.intermarche.moninter.ui.account.management.AccountAddressesViewModel
 import com.intermarche.moninter.ui.account.management.AccountCompleteFormViewModel
 import com.intermarche.moninter.ui.account.management.AccountCredentialsViewModel
@@ -57,9 +57,9 @@ class SignUpModule {
                                 barCodeEmitter: PublishSubject<Barcode>,
                                 countries: List<Country>,
                                 genders: List<Gender>,
-                                optinValues: List<CompleteFormModel.OptinValue>): LoyaltyViewModel {
+                                optinValues: List<CompleteFormModel.OptinValue>): LoyaltyFlowViewModel {
         val form = CompleteFormModel(defaultCountry = countries.france)
-        return LoyaltyViewModel(accountService, userProfile, form, barCodeEmitter, countries, genders, optinValues, true)
+        return LoyaltyFlowViewModel(accountService, userProfile, form, barCodeEmitter, countries, genders, optinValues, true)
     }
 
     @SignUpScope

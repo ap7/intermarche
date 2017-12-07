@@ -28,7 +28,7 @@ class MonInterApplication : BuildTypeApplication() {
         AppInitializer().init()
     }
 
-    inner class AppInitializer() {
+    inner class AppInitializer {
         @Inject lateinit var productCategoryRefreshStrategy: ProductCategoryRefreshStrategy
 
         init {

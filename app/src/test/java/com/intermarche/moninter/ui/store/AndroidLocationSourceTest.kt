@@ -7,6 +7,7 @@ import android.location.Location
 import android.os.Build.VERSION_CODES
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.utils.given
 import io.reactivex.Maybe
 import io.reactivex.observers.TestObserver
@@ -20,8 +21,10 @@ import org.mockito.Mock
 import org.mockito.Mockito
 import org.mockito.junit.MockitoJUnit
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class AndroidLocationSourceTest {
 
     @Rule

@@ -11,7 +11,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.FlowType.CREATION
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.shared.views.StoreViewManager
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
@@ -32,7 +32,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         fun createIntent(source: Activity) = source.intentFor<LoyaltyStoreActivity>()
     }
 
-    @Inject override lateinit var viewModel: LoyaltyViewModel
+    @Inject override lateinit var viewModel: LoyaltyFlowViewModel
 
     private lateinit var storeViewManager: StoreViewManager
     private val storeChange by bindView<TextView>(R.id.loyalty_store_selectedstore_change)

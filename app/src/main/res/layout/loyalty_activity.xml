@@ -15,25 +15,12 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/form_horizontal_margin"
-            android:layout_marginStart="@dimen/form_horizontal_margin"
+            android:divider="@drawable/divider_loyalty"
+            android:showDividers="middle"
             android:orientation="vertical">
-
-
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="88dp"
-                android:contentDescription="@null"
-                android:src="@drawable/img_loyalty_success"/>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="Retrouvez ici les informations de votre carte."
-                android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"/>
-
+            <include layout="@layout/loyalty_balance"/>
+            <include layout="@layout/loyalty_visits"/>
+            <include layout="@layout/loyalty_bonus"/>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

@@ -22,7 +22,7 @@ import org.mockito.junit.MockitoJUnit
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
-class LoyaltyViewModelTest {
+class LoyaltyFlowViewModelTest {
 
     private val mockedAccountService = mock<AccountService>()
 
@@ -35,18 +35,18 @@ class LoyaltyViewModelTest {
     @JvmField
     val mockitoRule = MockitoJUnit.rule()
 
-    private lateinit var viewModel: LoyaltyViewModel
+    private lateinit var viewModel: LoyaltyFlowViewModel
     @Before
     fun before() {
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
-        viewModel = LoyaltyViewModel(mockedAccountService,
-                                     userProfile,
-                                     form = CompleteFormModel(null),
-                                     barcodeEmitter = PublishSubject.create(),
-                                     countries = listOf(),
-                                     genders = listOf(),
-                                     optinValues = listOf(),
-                                     shouldResetLoyaltyFlow = true)
+        viewModel = LoyaltyFlowViewModel(mockedAccountService,
+                                         userProfile,
+                                         form = CompleteFormModel(null),
+                                         barcodeEmitter = PublishSubject.create(),
+                                         countries = listOf(),
+                                         genders = listOf(),
+                                         optinValues = listOf(),
+                                         shouldResetLoyaltyFlow = true)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
     }
 

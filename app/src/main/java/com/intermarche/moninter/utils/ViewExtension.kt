@@ -2,22 +2,13 @@ package com.intermarche.moninter.utils
 
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
-import android.content.Context
 import android.content.res.TypedArray
-import android.graphics.drawable.Drawable
 import android.support.design.widget.TextInputLayout
 import android.text.Editable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewStub
-import android.widget.ImageView
-import com.bumptech.glide.Glide
-import com.bumptech.glide.RequestBuilder
-import com.bumptech.glide.load.resource.bitmap.RoundedCorners
-import com.bumptech.glide.request.RequestOptions
-import com.intermarche.moninter.R
-import com.intermarche.moninter.ext.glide.GrayscaleTransformation
 import com.intermarche.moninter.utils.AnimationDuration.MEDIUM
 
 
@@ -113,21 +104,3 @@ fun ViewGroup.inflate(layoutId: Int): View = LayoutInflater.from(context).inflat
 
 fun ViewGroup.addView(layoutId: Int) = inflate(layoutId).also { this.addView(it) }
 
-
-// ImageView
-private fun ImageView.loadUrl(url: String?, configure: ((RequestBuilder<Drawable>) -> Unit)? = null) {
-    Glide.with(this).load(url).also { configure?.invoke(it) }.into(this)
-}
-
-fun ImageView.loadUrl(url: String?, vararg options: ImageOption) {
-    loadUrl(url, { requestBuilder -> options.forEach { it.action(requestBuilder, context) } })
-}
-
-enum class ImageOption(val action: (RequestBuilder<Drawable>, Context) -> Unit) {
-    DISABLED({ requestBuilder, context -> requestBuilder.apply(RequestOptions().transform(GrayscaleTransformation(context))) }),
-    ROUNDED_CORNERS({ requestBuilder, _ -> requestBuilder.apply(RequestOptions().transform(RoundedCorners(R.dimen.corner_radius))) })
-}
-
-fun ImageView.cancelUrlLoading() {
-    Glide.with(this).clear(this)
-}

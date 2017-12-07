@@ -17,12 +17,12 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.isAvailable
+import com.intermarche.moninter.ui.shared.views.ImageOption
+import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.utils.CapacityFormatter
 import com.intermarche.moninter.utils.CharSequenceParcelConverter
-import com.intermarche.moninter.utils.ImageOption.DISABLED
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
-import com.intermarche.moninter.utils.loadUrl
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
 import org.parceler.ParcelPropertyConverter
@@ -144,7 +144,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             this@ProductCellLayout.quantity = quantity
             val isProductAvailable = product.isAvailable
             setProductAvailable(this, isProductAvailable)
-            imageView.apply { product.imageUrl.let { if (isProductAvailable) loadUrl(it) else loadUrl(it, DISABLED) } }
+            imageView.apply { product.imageUrl.let { if (isProductAvailable) loadUrl(it) else loadUrl(it, ImageOption.disabled()) } }
             closeQuickView.setOnClickListener {
                 listener?.onQuickViewClose(this)
             }

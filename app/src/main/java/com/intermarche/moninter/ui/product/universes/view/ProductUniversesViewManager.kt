@@ -5,13 +5,14 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.product.UiCategory
+import com.intermarche.moninter.ui.shared.views.ImageOption
+import com.intermarche.moninter.ui.shared.views.cancelLoading
+import com.intermarche.moninter.ui.shared.views.loadResource
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.SimpleDelegate
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.cancelUrlLoading
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.unsafeLazy
@@ -52,14 +53,18 @@ class ProductUniversesViewManager(view: View, onCategoryClick: (UiCategory) -> U
         private val imageView by view.bindView<ImageView>(R.id.universe_image)
 
         override fun bindItem(item: UiCategory) {
-            nameView.text = item.name
-            view.setOnClickListener { onClick(item) }
-            // TODO load image : imageView.loadUrl(item.imageUrl, ImageOption.ROUNDED_CORNERS)
+            item.apply {
+                nameView.text = name
+                imageView.loadResource(imageResId,
+                                       ImageOption.placeholder(R.drawable.bg_universe_placeholder))
+                view.setOnClickListener { onClick(this) }
+            }
         }
 
         override fun unbindItem() {
-            imageView.cancelUrlLoading()
+            imageView.cancelLoading()
             view.removeOnClickListener()
         }
     }
 }
+

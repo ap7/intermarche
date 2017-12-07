@@ -5,12 +5,12 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.ui.shared.views.ImageOption
+import com.intermarche.moninter.ui.shared.views.cancelLoading
+import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
-import com.intermarche.moninter.utils.ImageOption.DISABLED
-import com.intermarche.moninter.utils.cancelUrlLoading
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
-import com.intermarche.moninter.utils.loadUrl
 import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.show
 
@@ -39,7 +39,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                 text = volume
                 if (volume == null) hide() else show()
             }
-            imageView.apply { imageUrl.let { if (isAvailable) loadUrl(it) else loadUrl(it, DISABLED) } }
+            imageView.apply { imageUrl.let { if (isAvailable) loadUrl(it) else loadUrl(it, ImageOption.disabled()) } }
 
             if (isAvailable) {
                 availableView.show()
@@ -62,7 +62,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
     }
 
     override fun unbindItem() {
-        imageView.cancelUrlLoading()
+        imageView.cancelLoading()
         quantityView.removeOnClickListener()
         deleteView.removeOnClickListener()
     }

@@ -72,6 +72,7 @@
 
     <style name="AppTheme.TextAppearance.Legend">
         <item name="android:textColor">@color/text_light</item>
+        <item name="android:textSize">11sp</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Link">

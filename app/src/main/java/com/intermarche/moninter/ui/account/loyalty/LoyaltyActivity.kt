@@ -26,6 +26,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     private var disposable: Disposable? = null
     private val bonusLayout by bindView<LoyaltyBonusLayout>(R.id.loyalty_bonus)
     private val visitsLayout by bindView<LoyaltyVisitsLayout>(R.id.loyalty_visits)
+    private val balanceLayout by bindView<LoyaltyBalanceLayout>(R.id.loyalty_balance)
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,9 +46,10 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         disposable = viewModel.observeLoyaltyInfos(this, Locale.getDefault())
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { infos ->
-                    bonusLayout.bind(infos.bonus)
-                    visitsLayout.bind(infos.visits)
+                .subscribe { (balance, visits, bonus) ->
+                    balanceLayout.bind(balance)
+                    bonusLayout.bind(bonus)
+                    visitsLayout.bind(visits)
                 }
 
     }

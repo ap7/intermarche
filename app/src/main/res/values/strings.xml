@@ -96,10 +96,11 @@
     <string name="home_pick_store">Sélectionner un magasin</string>
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
 
+    <string name="loyalty_balance_title">Mon solde disponible</string>
+    <string name="loyalty_balance_timestamp">Au %1$s à %2$s</string>
     <string name="loyalty_bonus_description">Mon bonus +%1$d%% de %2$s</string>
     <string name="loyalty_bonus_title_ok">%s de bonus</string>
     <string name="loyalty_bonus_title_nok">%s de bonus à saisir</string>
-    <string name="loyalty_timestamp">Au %1$s à %2$s</string>
     <string name="loyalty_visits_description_0">Effectuez votre première visite</string>
     <string name="loyalty_visits_description_1">Encore 3 visites pour toucher votre bonus +%d%% à la fin du mois</string>
     <string name="loyalty_visits_description_2">Encore 2 visites pour toucher votre bonus +%d%% à la fin du mois</string>

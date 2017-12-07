@@ -198,11 +198,32 @@ class LoyaltyViewModelTest {
         }
 
     }
-//
-//    @Test
-//    fun should_format_loyalty_balance() {
-//
-//    }
+
+    @Test
+    fun should_format_loyalty_balance_value() {
+        val now = ZonedDateTime.now()
+        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now))).willReturn(Single.fromCallable {
+            createLoyaltyState(balance = 420)
+        })
+
+        val observer = TestObserver<LoyaltyViewModel.LoyaltyInfoModel>()
+        viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now).subscribe(observer)
+        observer.assertValue { model -> model.balance.value.toString() == "4,20 €" }
+    }
+
+    @Test
+    fun should_format_loyalty_balance_timestamp() {
+        val now = ZonedDateTime.now()
+        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now))).willReturn(Single.fromCallable {
+            createLoyaltyState(dateTime = ZonedDateTime.parse("2017-01-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME))
+        })
+
+        val observer = TestObserver<LoyaltyViewModel.LoyaltyInfoModel>()
+        viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now).subscribe(observer)
+        observer.assertValue { model ->
+                    model.balance.timeStamp.toString()== context.resources.getString(R.string.loyalty_balance_timestamp, "01/01/2017", "11h59")
+        }
+    }
 
     private fun createLoyaltyState(loyaltyNumber: String = "1234567890123456789",
                                    storeId: String = "12345",

@@ -6,6 +6,7 @@ import android.util.AttributeSet
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyInfoModel.Balance
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyInfoModel.Bonus
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyInfoModel.Visits
 import com.intermarche.moninter.utils.bindView
@@ -32,5 +33,15 @@ class LoyaltyVisitsLayout(context: Context, attrs: AttributeSet? = null) : Const
         titleView.text = visits.visitsTitle
         descriptionView.text = visits.visitsDescription
         imageView.setImageResource(visits.visitsIcon)
+    }
+}
+
+class LoyaltyBalanceLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
+    private val balanceView by bindView<TextView>(R.id.loyalty_balance_value)
+    private val timeStampView by bindView<TextView>(R.id.loyalty_balance_timestamp)
+
+    fun bind(balance: Balance) {
+        balanceView.text = balance.value
+        timeStampView.text = balance.timeStamp
     }
 }

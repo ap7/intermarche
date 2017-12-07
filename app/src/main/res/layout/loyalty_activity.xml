@@ -18,6 +18,7 @@
             android:divider="@drawable/divider_loyalty"
             android:showDividers="middle"
             android:orientation="vertical">
+            <include layout="@layout/loyalty_balance"/>
             <include layout="@layout/loyalty_visits"/>
             <include layout="@layout/loyalty_bonus"/>
         </LinearLayout>

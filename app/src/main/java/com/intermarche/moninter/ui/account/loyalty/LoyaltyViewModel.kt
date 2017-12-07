@@ -51,7 +51,7 @@ private fun LoyaltyState.Infos.toLoyaltyInfoModel(context: Context, locale: Loca
     val currency = Currency.getInstance("EUR")
     val currentMonth = context.resources.getStringArray(R.array.months)[dateTime.monthValue - 1]
     val balanceValue = PriceFormatter.format(locale, currency, balance / 100.0)
-    val timeStamp = context.getString(R.string.loyalty_timestamp, DateFormatter.format(dateTime, locale), TimeFormatter.format(dateTime, locale))
+    val timeStamp = context.getString(R.string.loyalty_balance_timestamp, DateFormatter.format(dateTime, locale), TimeFormatter.format(dateTime, locale))
     val balance = LoyaltyInfoModel.Balance(balanceValue, timeStamp)
 
     val visitsTitle = context.getString(R.string.loyalty_visits_title, currentMonth)

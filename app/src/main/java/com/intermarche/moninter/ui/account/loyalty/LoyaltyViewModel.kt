@@ -15,6 +15,7 @@ import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.getColorCompat
 import io.reactivex.Single
+import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import java.util.Locale
 import javax.inject.Inject
@@ -22,12 +23,15 @@ import javax.inject.Inject
 class LoyaltyViewModel @Inject constructor(private val loyaltyRepository: LoyaltyRepository,
                                            private val userProfile: UserProfile) {
 
-    fun observeLoyaltyInfos(context: Context, locale: Locale, now: ZonedDateTime = ZonedDateTime.now()): Single<LoyaltyInfoModel> {
+    fun observeLoyaltyInfos(context: Context,
+                            locale: Locale = Locale.getDefault(),
+                            now: ZonedDateTime = ZonedDateTime.now(),
+                            targetZoneId: ZoneId = ZoneId.systemDefault()): Single<LoyaltyInfoModel> {
         return loyaltyRepository.getLoyaltyInfos(userProfile.getAccount()!!.loyaltyCard!!.cardNumber,
                                                  userProfile.getAccount()!!.firstName!!,
                                                  userProfile.getAccount()!!.lastName!!,
                                                  now).map { it.infos!! }
-                .map { it.toLoyaltyInfoModel(context, locale) }
+                .map { it.toLoyaltyInfoModel(context, locale, targetZoneId) }
     }
 
     data class LoyaltyInfoModel(val balance: Balance,
@@ -47,10 +51,10 @@ class LoyaltyViewModel @Inject constructor(private val loyaltyRepository: Loyalt
     }
 }
 
-private fun LoyaltyState.Infos.toLoyaltyInfoModel(context: Context, locale: Locale): LoyaltyInfoModel {
+private fun LoyaltyState.Infos.toLoyaltyInfoModel(context: Context, locale: Locale, targetZoneId: ZoneId): LoyaltyInfoModel {
     val currentMonth = context.resources.getStringArray(R.array.months)[dateTime.monthValue - 1]
     val balanceValue = PriceFormatter.format(locale, currency, balance / 100.0)
-    val timeStamp = context.getString(R.string.loyalty_balance_timestamp, DateFormatter.format(dateTime, locale), TimeFormatter.format(dateTime, locale))
+    val timeStamp = context.getString(R.string.loyalty_balance_timestamp, DateFormatter.format(dateTime, locale), TimeFormatter.format(dateTime, locale, targetZoneId))
     val balance = LoyaltyInfoModel.Balance(balanceValue, timeStamp)
 
     val visitsTitle = context.getString(R.string.loyalty_visits_title, currentMonth)

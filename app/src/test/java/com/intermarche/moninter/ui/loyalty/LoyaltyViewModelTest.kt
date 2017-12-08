@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
@@ -219,9 +220,9 @@ class LoyaltyViewModelTest {
         })
 
         val observer = TestObserver<LoyaltyViewModel.LoyaltyInfoModel>()
-        viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now).subscribe(observer)
+        viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now, ZONE_ID_PARIS).subscribe(observer)
         observer.assertValue { model ->
-                    model.balance.timeStamp.toString()== context.resources.getString(R.string.loyalty_balance_timestamp, "01/01/2017", "11h59")
+            model.balance.timeStamp.toString() == context.resources.getString(R.string.loyalty_balance_timestamp, "01/01/2017", "11h59")
         }
     }
 

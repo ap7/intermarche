@@ -7,7 +7,7 @@ import com.intermarche.moninter.data.network.loyalty.LoyaltyApi.Query.Header
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
-import com.intermarche.moninter.utils.toParisDateTime
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import io.reactivex.Single
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
@@ -37,7 +37,7 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi, private val g
     }
 
     private fun createLoyaltyQuery(loyaltyNumber: String, firstName: String, lastName: String, birthDate: String?, dateTime: ZonedDateTime): Query {
-        val parisDateTime = dateTime.toParisDateTime()
+        val parisDateTime = dateTime.withZoneSameInstant(ZONE_ID_PARIS)
         return Query(Header(requestDate = parisDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd")),
                             requestTime = parisDateTime.format(DateTimeFormatter.ofPattern("HHmmss")),
                             loyaltyCode = "IF",

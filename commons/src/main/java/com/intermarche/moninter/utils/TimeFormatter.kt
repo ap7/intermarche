@@ -1,7 +1,5 @@
 package com.intermarche.moninter.utils
 
-import org.threeten.bp.LocalDate
-import org.threeten.bp.Month
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
@@ -14,10 +12,10 @@ object TimeFormatter {
     private var formatter = DateTimeFormatter.ofPattern(DATE_PATTERN, currentLocale)
 
 
-    fun format(dateTime: ZonedDateTime, locale: Locale): String {
+    fun format(dateTime: ZonedDateTime, locale: Locale, targetZoneId: ZoneId = ZoneId.systemDefault()): String {
         return synchronized(this) {
             checkLocale(locale)
-            dateTime.withZoneSameInstant(ZoneId.systemDefault()).format(formatter)
+            dateTime.withZoneSameInstant(targetZoneId).format(formatter)
         }
     }
 

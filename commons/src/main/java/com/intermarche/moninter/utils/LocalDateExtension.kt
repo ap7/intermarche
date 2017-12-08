@@ -8,6 +8,6 @@ fun LocalDate.toEpochMilli(): Long {
     return this.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
 }
 
-fun ZonedDateTime.toParisDateTime(): ZonedDateTime = withZoneSameInstant(ZoneId.of("Europe/Paris"))
+val ZONE_ID_PARIS: ZoneId = ZoneId.of("Europe/Paris")
 
 fun now(): ZonedDateTime = ZonedDateTime.now()

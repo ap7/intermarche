@@ -8,14 +8,14 @@ import com.intermarche.moninter.utils.show
 
 class DeliverySlotItemView(override val view: View, private val callbacks: Callbacks) : ViewHolderDelegate<UiDeliverySlotItem> {
 
-    private val timeSlot = view.findViewById<TextView>(R.id.delivery_slot_picker_time)
-    private val timeSlotFees = view.findViewById<TextView>(R.id.delivery_slot_picker_fees)
+    private val timeSlotView = view.findViewById<TextView>(R.id.delivery_slot_picker_time)
+    private val timeSlotFeesView = view.findViewById<TextView>(R.id.delivery_slot_picker_fees)
 
     override fun bindItem(item: UiDeliverySlotItem) {
-        timeSlot.text = item.slotFormatted
+        timeSlotView.text = item.label
         if (item.slot.fees > 0) {
-            timeSlotFees.apply {
-                text = item.feesFormatted
+            timeSlotFeesView.apply {
+                text = item.fees
                 show()
             }
         }

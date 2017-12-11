@@ -15,10 +15,14 @@ import javax.inject.Inject
 class DeliverySlotPickerActivity : BaseActivity(R.layout.delivery_slot_picker_activity) {
 
     companion object {
-        fun createIntent(source: Activity) = source.intentFor<DeliverySlotPickerActivity>()
+        fun createIntent(source: Activity, deliveryMethod: Store.AccessMode) = source.intentFor<DeliverySlotPickerActivity>()
+                .apply {
+                    putExtra(DeliverySlotPickerActivity.EXTRA_DELIVERY_METHOD, deliveryMethod.value)
+                }
+
         const val SLOT_PICKER_REQUEST_CODE = 1
-        const val ARG_SLOT = "EXTRA_SLOT"
-        const val EXTRA_DELIVERY_METHOD = "EXTRA_DELIVERY_METHOD"
+        const val EXTRA_SLOT = "EXTRA_SLOT"
+        private const val EXTRA_DELIVERY_METHOD = "EXTRA_DELIVERY_METHOD"
     }
 
     @Inject lateinit var viewModel: CheckoutViewModel
@@ -31,17 +35,15 @@ class DeliverySlotPickerActivity : BaseActivity(R.layout.delivery_slot_picker_ac
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         intent.extras.getString(EXTRA_DELIVERY_METHOD)?.let {
             deliveryMethod = Store.AccessMode.fromValue(it)!!
-        } ?: throw IllegalArgumentException("Delivery method must be passed to ${this::class.java.canonicalName}")
+        } ?: throw IllegalStateException("Delivery method must be passed to ${this::class.java.canonicalName}")
 
-        rootView.let {
-            DeliverySlotView(it.findViewById(R.id.delivery_slot_picker_list),
-                             viewModel.deliveryMethods[deliveryMethod]!!.daysList,
-                             this::deliverySlotSelected)
-        }
+        DeliverySlotView(rootView.findViewById(R.id.delivery_slot_picker_list),
+                         viewModel.deliveryMethods[deliveryMethod]!!.daysList,
+                         this::deliverySlotSelected)
     }
 
     private fun deliverySlotSelected(item: UiDeliverySlotItem) {
-        setResult(Activity.RESULT_OK, Intent().apply { putExtra(ARG_SLOT, Parcels.wrap(item.slot)) })
+        setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_SLOT, Parcels.wrap(item.slot)) })
         finish()
     }
 }

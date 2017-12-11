@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.observers.TestObserver
@@ -60,7 +61,6 @@ class CheckoutViewModelTest {
         viewModel = CheckoutViewModel(checkoutMethod, shoppingCart, localPreferences, Locale.FRANCE, true)
     }
 
-
     @Test
     fun should_observe_shopping_cart_and_stop() {
         shoppingCart.add(product)
@@ -84,5 +84,61 @@ class CheckoutViewModelTest {
         given(checkoutMethod.deliveryMethods).willAnswer { deliveryMethods }
         //then
         Truth.assertThat(viewModel.deliveryMethods).isEqualTo(deliveryMethods)
+    }
+
+    @Test
+    fun should_observe_drive_store() {
+        //given
+        val store = mock<Store>()
+        given(sharedPreferencesStorage.get(any())).willAnswer { Gson().toJson(store) }
+        val driveStore = mock<Store>()
+        val observer = TestObserver<Store>()
+        //when
+        viewModel.observeDriveStore().subscribe(observer)
+        //then
+        observer.assertValueCount(1)
+        observer.assertValueAt(0) { it == driveStore }
+        observer.assertComplete()
+    }
+
+
+    @Test
+    fun should_observe_picked_delivery_slot() {
+        //given
+        val selectedSlotInfo = mock<CheckoutViewModel.TimeSlotInfo>()
+        val observer = TestObserver<CheckoutViewModel.TimeSlotInfo>()
+        viewModel.observeSelectedSlot().subscribe(observer)
+        //when
+        viewModel.updateSlot(selectedSlotInfo)
+        //then
+        observer.assertValueCount(1)
+        observer.assertValueAt(0) { it == selectedSlotInfo }
+        observer.assertNotComplete()
+    }
+
+    @Test
+    fun should_observe_last_picked_delivery_slot_before_subscription() {
+        //given
+        val selectedSlotInfo1 = mock<CheckoutViewModel.TimeSlotInfo>()
+        val selectedSlotInfo2 = mock<CheckoutViewModel.TimeSlotInfo>()
+        viewModel.updateSlot(selectedSlotInfo1)
+        viewModel.updateSlot(selectedSlotInfo2)
+        //when
+        val observer = TestObserver<CheckoutViewModel.TimeSlotInfo>()
+        viewModel.observeSelectedSlot().subscribe(observer)
+        //then
+        observer.assertValueCount(1)
+        observer.assertValueAt(0) { it == selectedSlotInfo2 }
+        observer.assertNotComplete()
+    }
+
+    @Test
+    fun should_wait_for_picked_delivery_slot() {
+        //given
+        val observer = TestObserver<CheckoutViewModel.TimeSlotInfo>()
+        viewModel.observeSelectedSlot().subscribe(observer)
+        //then
+        observer.assertValueCount(0)
+        observer.assertNotComplete()
     }
 }

@@ -10,7 +10,9 @@ import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.utils.PriceFormatter
+import io.reactivex.Observable
 import io.reactivex.Single
+import io.reactivex.subjects.BehaviorSubject
 import java.util.Locale
 
 class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
@@ -28,10 +30,9 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
         }
     }.toList()
 
-    lateinit var drivePickedSlot: DeliveryMethod.TimeSlot
-    lateinit var drive24PickedSlot: DeliveryMethod.TimeSlot
-    lateinit var pickupPickedSlot: DeliveryMethod.TimeSlot
-    lateinit var shippingPickedSlot: DeliveryMethod.TimeSlot
+    private val deliverySlotObservable = BehaviorSubject.create<TimeSlotInfo>()
+
+    private lateinit var pickedSlot: TimeSlotInfo
 
     val deliveryMethods
         get() = checkoutMethods.deliveryMethods
@@ -41,7 +42,16 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
 
     fun isSingleMode(): Boolean = deliveryMethodsList.size == 1
 
-    fun observePreferredStore(): Single<Store> {
+    fun observeDriveStore(): Single<Store> {
         return Single.create { emitter -> emitter.onSuccess(localPreferences.getDriveStore()!!) }
     }
+
+    fun observeSelectedSlot(): Observable<TimeSlotInfo> = deliverySlotObservable
+
+    fun updateSlot(timeSlotInfo: TimeSlotInfo) {
+        pickedSlot = timeSlotInfo
+        deliverySlotObservable.onNext(timeSlotInfo)
+    }
+
+    data class TimeSlotInfo(val method: AccessMode, val timeSlot: DeliveryMethod.TimeSlot)
 }

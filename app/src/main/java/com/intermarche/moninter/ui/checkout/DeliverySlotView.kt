@@ -17,12 +17,12 @@ import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.utils.unsafeLazy
 
 class DeliverySlotView(private val view: RecyclerView,
-                       listDays: List<DeliveryMethod.Day>,
-                       selectDeliverySlot: (UiDeliverySlotItem) -> Unit) {
+                       days: List<DeliveryMethod.Day>,
+                       onDeliverySlotSelected: (UiDeliverySlotItem) -> Unit) {
 
     private val adapter by unsafeLazy {
         val itemViewCallbacks = object : DeliverySlotItemView.Callbacks {
-            override fun onSlotClick(item: UiDeliverySlotItem) = selectDeliverySlot(item)
+            override fun onSlotClick(item: UiDeliverySlotItem) = onDeliverySlotSelected(item)
         }
         ArrayAdapter<Item>(MixedDelegate(
                 Binder<Item, UiDeliverySlotItem>(R.id.type_delivery_slot_item,
@@ -41,18 +41,18 @@ class DeliverySlotView(private val view: RecyclerView,
             layoutManager = LinearLayoutManager(context)
             addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
         }
-        setData(listDays)
+        setData(days)
     }
 
-    fun setData(items: Collection<DeliveryMethod.Day>) {
-        val listItems = mutableListOf<Item>()
-        items.forEach {
-            listItems.add(Header(it.format(), computeHeaderCount(it.availableSlots.size, it.timeSlots.size)))
-            it.availableSlots.takeIf { it.isNotEmpty() }?.forEach { slot -> listItems.add(UiDeliverySlotItem(slot)) }
+    private fun setData(items: Collection<DeliveryMethod.Day>) {
+        val listItems = items.fold(mutableListOf<Item>()) { acc, day ->
+            acc.apply {
+                add(Header(day.format(), computeHeaderCount(day.availableSlots.size, day.timeSlots.size)))
+                day.availableSlots.takeIf { it.isNotEmpty() }?.forEach { slot -> add(UiDeliverySlotItem(slot)) }
+            }
         }
         adapter.setItems(listItems, notifyChanges = false)
     }
-
 
     /* ***************** */
     /*       Header      */

@@ -17,12 +17,11 @@ class DeliverySlotPickerActivity : BaseActivity(R.layout.delivery_slot_picker_ac
     companion object {
         fun createIntent(source: Activity, deliveryMethod: Store.AccessMode) = source.intentFor<DeliverySlotPickerActivity>()
                 .apply {
-                    putExtra(DeliverySlotPickerActivity.EXTRA_DELIVERY_METHOD, deliveryMethod.value)
+                    putExtra(ARG_DELIVERY_METHOD, deliveryMethod.value)
                 }
 
-        const val SLOT_PICKER_REQUEST_CODE = 1
-        const val EXTRA_SLOT = "EXTRA_SLOT"
-        private const val EXTRA_DELIVERY_METHOD = "EXTRA_DELIVERY_METHOD"
+        private const val ARG_DELIVERY_METHOD = "ARG_DELIVERY_METHOD"
+        const val EXTRA_RESULT_SLOT = "EXTRA_RESULT_SLOT"
     }
 
     @Inject lateinit var viewModel: CheckoutViewModel
@@ -33,7 +32,7 @@ class DeliverySlotPickerActivity : BaseActivity(R.layout.delivery_slot_picker_ac
         super.onCreate(savedInstanceState)
         injector.checkoutComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        intent.extras.getString(EXTRA_DELIVERY_METHOD)?.let {
+        intent.extras.getString(ARG_DELIVERY_METHOD)?.let {
             deliveryMethod = Store.AccessMode.fromValue(it)!!
         } ?: throw IllegalStateException("Delivery method must be passed to ${this::class.java.canonicalName}")
 
@@ -43,7 +42,7 @@ class DeliverySlotPickerActivity : BaseActivity(R.layout.delivery_slot_picker_ac
     }
 
     private fun deliverySlotSelected(item: UiDeliverySlotItem) {
-        setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_SLOT, Parcels.wrap(item.slot)) })
+        setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_RESULT_SLOT, Parcels.wrap(item.slot)) })
         finish()
     }
 }

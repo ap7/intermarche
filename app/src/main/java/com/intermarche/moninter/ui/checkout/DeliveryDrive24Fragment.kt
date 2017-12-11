@@ -32,6 +32,8 @@ class DeliveryDrive24Fragment : Fragment() {
     private lateinit var slotViewManager: SlotViewManager
 
     companion object {
+        private val SLOT_PICKER_REQUEST_CODE = Activity.RESULT_FIRST_USER + 1
+
         fun newInstance() = DeliveryDrive24Fragment()
     }
 
@@ -54,7 +56,7 @@ class DeliveryDrive24Fragment : Fragment() {
         storeViewManager = StoreViewManager(view)
         slotViewManager = SlotViewManager(view.findViewById(R.id.time_slot_detail), viewModel.deliveryMethods[Store.AccessMode.DRIVE24]!!) {
             startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.DRIVE24),
-                                   DeliverySlotPickerActivity.SLOT_PICKER_REQUEST_CODE)
+                                   SLOT_PICKER_REQUEST_CODE)
         }
     }
 
@@ -83,8 +85,8 @@ class DeliveryDrive24Fragment : Fragment() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (DeliverySlotPickerActivity.SLOT_PICKER_REQUEST_CODE == requestCode && Activity.RESULT_OK == resultCode) {
-            val pickedTimeSlot = Parcels.unwrap<DeliveryMethod.TimeSlot>(data?.getParcelableExtra(DeliverySlotPickerActivity.EXTRA_SLOT))
+        if (SLOT_PICKER_REQUEST_CODE == requestCode && Activity.RESULT_OK == resultCode) {
+            val pickedTimeSlot = Parcels.unwrap<DeliveryMethod.TimeSlot>(data?.getParcelableExtra(DeliverySlotPickerActivity.EXTRA_RESULT_SLOT))
             viewModel.updateSlot(CheckoutViewModel.TimeSlotInfo(Store.AccessMode.DRIVE24, pickedTimeSlot))
         }
     }

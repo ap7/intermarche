@@ -25,11 +25,14 @@ class DeliveryShippingFragment : Fragment() {
     @Inject lateinit var viewModel: CheckoutViewModel
     private val subtitle by bindView<TextView>(R.id.delivery_shipping_title)
 
+
     private val disposable = CompositeDisposable()
 
     private lateinit var slotViewManager: SlotViewManager
 
     companion object {
+        private val SLOT_PICKER_REQUEST_CODE = Activity.RESULT_FIRST_USER + 1
+
         fun newInstance() = DeliveryShippingFragment()
     }
 
@@ -51,7 +54,7 @@ class DeliveryShippingFragment : Fragment() {
         }
         slotViewManager = SlotViewManager(view.findViewById(R.id.time_slot_detail), viewModel.deliveryMethods[Store.AccessMode.SHIPPING]!!) {
             startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.SHIPPING),
-                                   DeliverySlotPickerActivity.SLOT_PICKER_REQUEST_CODE)
+                                   SLOT_PICKER_REQUEST_CODE)
         }
     }
 
@@ -76,8 +79,8 @@ class DeliveryShippingFragment : Fragment() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (DeliverySlotPickerActivity.SLOT_PICKER_REQUEST_CODE == requestCode && Activity.RESULT_OK == resultCode) {
-            val pickedTimeSlot = Parcels.unwrap<DeliveryMethod.TimeSlot>(data?.getParcelableExtra(DeliverySlotPickerActivity.EXTRA_SLOT))
+        if (SLOT_PICKER_REQUEST_CODE == requestCode && Activity.RESULT_OK == resultCode) {
+            val pickedTimeSlot = Parcels.unwrap<DeliveryMethod.TimeSlot>(data?.getParcelableExtra(DeliverySlotPickerActivity.EXTRA_RESULT_SLOT))
             viewModel.updateSlot(CheckoutViewModel.TimeSlotInfo(Store.AccessMode.SHIPPING, pickedTimeSlot))
         }
     }

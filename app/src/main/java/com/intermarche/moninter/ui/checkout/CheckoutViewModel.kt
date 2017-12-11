@@ -32,7 +32,7 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
 
     private val deliverySlotObservable = BehaviorSubject.create<TimeSlotInfo>()
 
-    private lateinit var pickedSlot: TimeSlotInfo
+    private var pickedSlot: TimeSlotInfo? = null
 
     val deliveryMethods
         get() = checkoutMethods.deliveryMethods

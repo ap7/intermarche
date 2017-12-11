@@ -53,10 +53,13 @@ fun DeliveryMethodJson.toDeliveryMethod() = DeliveryMethod(
 )
 
 
-fun DeliveryMethodJson.DayJson.toDay(): DeliveryMethod.Day = DeliveryMethod.Day(
-        date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE),
-        timeSlots = timeSlots?.map { it.toTimeSlot() } ?: listOf()
-)
+fun DeliveryMethodJson.DayJson.toDay(): DeliveryMethod.Day {
+    val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
+    return DeliveryMethod.Day(
+            date = date,
+            timeSlots = timeSlots?.map { it.toTimeSlot(date) } ?: listOf()
+    )
+}
 
 
 fun DeliveryMethodJson.PaymentMethodJson.toPaymentMethod() = DeliveryMethod.PaymentMethod(
@@ -71,7 +74,7 @@ fun DeliveryMethodJson.PaymentMethodJson.toPaymentMethod() = DeliveryMethod.Paym
         paymentCardList = paymentCardList ?: listOf())
 
 
-fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(): DeliveryMethod.TimeSlot {
+fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): DeliveryMethod.TimeSlot {
     var startSlot = start
     var endSlot = end
     var slotStatus = status.toSlotStatus()
@@ -81,6 +84,7 @@ fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(): DeliveryMethod.TimeSlot {
         slotStatus = DeliveryMethod.TimeSlotStatus.UNAVAILABLE
     }
     return DeliveryMethod.TimeSlot(
+            date = date,
             start = startSlot!!,
             end = endSlot!!,
             id = id,

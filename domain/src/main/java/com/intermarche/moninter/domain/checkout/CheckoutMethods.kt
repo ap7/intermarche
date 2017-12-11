@@ -1,6 +1,8 @@
 package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import org.parceler.Parcel
+import org.parceler.ParcelConstructor
 import org.threeten.bp.LocalDate
 
 data class CheckoutMethods(
@@ -48,13 +50,15 @@ data class DeliveryMethod(
 
     data class Day(val date: LocalDate, val timeSlots: List<TimeSlot>)
 
-    data class TimeSlot(val start: String,
-                        val end: String,
-                        val id: Int?,
-                        val fees: Int,
-                        val type: TimeSlotPeriodType,
-                        val status: TimeSlotStatus,
-                        val freeShipping: Boolean)
+    @Parcel(Parcel.Serialization.BEAN)
+    data class TimeSlot @ParcelConstructor constructor(val date: LocalDate,
+                                                       val start: String,
+                                                       val end: String,
+                                                       val id: Int?,
+                                                       val fees: Int,
+                                                       val type: TimeSlotPeriodType,
+                                                       val status: TimeSlotStatus,
+                                                       val freeShipping: Boolean)
 
     enum class TimeSlotStatus(val status: String) {
         AVAILABLE("available"),

@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.view.LayoutInflater
@@ -8,10 +10,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.ui.RouterActivity
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
+import io.reactivex.disposables.CompositeDisposable
+import org.parceler.Parcels
 import javax.inject.Inject
 
 class DeliveryShippingFragment : Fragment() {
@@ -19,9 +25,14 @@ class DeliveryShippingFragment : Fragment() {
     @Inject lateinit var viewModel: CheckoutViewModel
     private val subtitle by bindView<TextView>(R.id.delivery_shipping_title)
 
+
+    private val disposable = CompositeDisposable()
+
     private lateinit var slotViewManager: SlotViewManager
 
     companion object {
+        private val SLOT_PICKER_REQUEST_CODE = Activity.RESULT_FIRST_USER + 1
+
         fun newInstance() = DeliveryShippingFragment()
     }
 
@@ -42,7 +53,35 @@ class DeliveryShippingFragment : Fragment() {
                                       getString(R.string.delivery_shipping_fragment_subtitle))
         }
         slotViewManager = SlotViewManager(view.findViewById(R.id.time_slot_detail), viewModel.deliveryMethods[Store.AccessMode.SHIPPING]!!) {
-            RouterActivity.goTo(activity, DeliverySlotPicker.createIntent(activity))
+            startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.SHIPPING),
+                                   SLOT_PICKER_REQUEST_CODE)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        disposable += viewModel.observeSelectedSlot()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe {
+                    if (it.method == Store.AccessMode.SHIPPING) {
+                        slotViewManager.bindSlot(it.timeSlot)
+                    } else {
+                        slotViewManager.clear()
+                    }
+                }
+    }
+
+    override fun onStop() {
+        disposable.clear()
+        super.onStop()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (SLOT_PICKER_REQUEST_CODE == requestCode && Activity.RESULT_OK == resultCode) {
+            val pickedTimeSlot = Parcels.unwrap<DeliveryMethod.TimeSlot>(data?.getParcelableExtra(DeliverySlotPickerActivity.EXTRA_RESULT_SLOT))
+            viewModel.updateSlot(CheckoutViewModel.TimeSlotInfo(Store.AccessMode.SHIPPING, pickedTimeSlot))
         }
     }
 }

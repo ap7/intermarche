@@ -42,7 +42,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     private lateinit var recyclerView: EmptyRecyclerView
     private lateinit var productListViewManager: ProductListViewManager
-    private lateinit var delegate: Delegate
+    private var delegate: Delegate? = null
 
 
     /* ***************** */
@@ -58,6 +58,11 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
         super.onAttach(context)
         activity.injector.appComponent().inject(this)
         delegate = activity as Delegate
+    }
+
+    override fun onDetach() {
+        delegate = null
+        super.onDetach()
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -119,7 +124,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
-        delegate.showQuantityPicker(model.product)
+        delegate!!.showQuantityPicker(model.product)
     }
 
     override fun onSortClick() {

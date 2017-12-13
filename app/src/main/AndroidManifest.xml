@@ -120,6 +120,11 @@
                   android:parentActivityName=".ui.checkout.DeliveryMethodsActivity"
                   android:theme="@style/AppTheme.Modal"/>
 
+        <activity android:name=".ui.checkout.MessageAndAlertActivity"
+                  android:label="@string/message_and_alerts_title"
+                  android:launchMode="singleTop"
+                  android:parentActivityName=".ui.checkout.DeliveryMethodsActivity"/>
+
         <activity android:name=".ui.favourite.FavouriteActivity"/>
 
         <activity android:name=".ui.home.HomeActivity"/>

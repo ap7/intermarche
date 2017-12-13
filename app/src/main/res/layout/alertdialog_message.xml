@@ -5,4 +5,4 @@
           android:layout_height="wrap_content"
           android:paddingLeft="?attr/dialogPreferredPadding"
           android:paddingRight="?attr/dialogPreferredPadding"
-          android:paddingTop="?attr/dialogPreferredPadding"/>
+          android:paddingTop="@dimen/value_8dp"/>

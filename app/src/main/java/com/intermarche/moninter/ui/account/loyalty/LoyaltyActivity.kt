@@ -1,8 +1,11 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import android.view.Menu
+import android.view.MenuItem
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -19,6 +22,7 @@ import javax.inject.Inject
 class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALTY, true) {
 
     companion object {
+        private const val DELETE_REQUEST_CODE = 1
         fun createIntent(source: Activity) = source.intentFor<LoyaltyActivity>()
     }
 
@@ -36,9 +40,34 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         if (!userProfile.hasLoyaltyCard()) {
             if (!userProfile.isLoyaltyPending()) {
                 goTo(LoyaltySetupActivity.createIntent(this))
+                finish()
             } else {
                 goTo(LoyaltyPendingActivity.createIntent(this))
+                finish()
             }
+        }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.loyalty_delete_menu, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+        return when (item?.itemId) {
+            R.id.loyalty_delete_menu_item_delete -> {
+                startActivityForResult(LoyaltyDeleteActivity.createIntent(this), DELETE_REQUEST_CODE)
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == DELETE_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+            goTo(LoyaltySetupActivity.createIntent(this))
+            finish()
         }
     }
 

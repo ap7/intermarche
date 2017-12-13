@@ -16,4 +16,3 @@ fun Completable.safeSubscribe(): Disposable = subscribe({}, {})
 fun Completable.safeSubscribe(onComplete: () -> Unit): Disposable = subscribe(onComplete, {})
 fun <T> Single<T>.safeSubscribe(onSuccess: (T) -> Unit): Disposable = subscribe(onSuccess, {})
 
-

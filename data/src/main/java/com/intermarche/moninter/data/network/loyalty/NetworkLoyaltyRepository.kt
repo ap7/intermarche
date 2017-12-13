@@ -1,18 +1,26 @@
 package com.intermarche.moninter.data.network.loyalty
 
 import com.google.gson.Gson
+import com.intermarche.moninter.data.network.account.AccountRequestBuilder
+import com.intermarche.moninter.data.network.account.AccountService
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi.Query
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi.Query.ClientIdentification
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi.Query.Header
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import io.reactivex.Completable
 import io.reactivex.Single
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
-class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi, private val gson: Gson) : LoyaltyRepository {
+class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
+                               private val gson: Gson,
+                               private val accountService: AccountService,
+                               private val onlinePreferences: OnlinePreferences) : LoyaltyRepository {
+
 
     override fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, dateTime: ZonedDateTime): Single<LoyaltyState> {
         return Single.fromCallable { createLoyaltyQuery(loyaltyNumber, firstName, lastName, null, dateTime) }
@@ -36,16 +44,24 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi, private val g
                 }
     }
 
-    private fun createLoyaltyQuery(loyaltyNumber: String, firstName: String, lastName: String, birthDate: String?, dateTime: ZonedDateTime): Query {
-        val parisDateTime = dateTime.withZoneSameInstant(ZONE_ID_PARIS)
-        return Query(Header(requestDate = parisDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd")),
-                            requestTime = parisDateTime.format(DateTimeFormatter.ofPattern("HHmmss")),
-                            loyaltyCode = "IF",
-                            channel = "WEB",
-                            lang = "FR",
-                            processType = 3),
-                     ClientIdentification(loyaltyNumber, lastName, firstName, birthDate))
+    override fun deleteLoyaltyCard(accountId: String): Completable {
+        return accountService
+                .updateAccount(accountId, AccountRequestBuilder.createAccount { loyaltyCardNumber = "" })
+                .andThen(accountService.getAccount(accountId))
+                .doOnSuccess(onlinePreferences::saveAccount)
+                .toCompletable()
     }
+}
+
+private fun createLoyaltyQuery(loyaltyNumber: String, firstName: String, lastName: String, birthDate: String?, dateTime: ZonedDateTime): Query {
+    val parisDateTime = dateTime.withZoneSameInstant(ZONE_ID_PARIS)
+    return Query(Header(requestDate = parisDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd")),
+                        requestTime = parisDateTime.format(DateTimeFormatter.ofPattern("HHmmss")),
+                        loyaltyCode = "IF",
+                        channel = "WEB",
+                        lang = "FR",
+                        processType = 3),
+                 ClientIdentification(loyaltyNumber, lastName, firstName, birthDate))
 }
 
 fun LoyaltyApi.Response.toLoyaltyState(): LoyaltyState {

@@ -2,13 +2,14 @@ package com.intermarche.moninter.data.network.account
 
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.data.network.BadRequestException
 import com.intermarche.moninter.data.network.UnexpectedException
 import com.intermarche.moninter.data.network.account.AccountJson.CorporationJson
 import com.intermarche.moninter.data.network.account.AccountJson.OptinJson
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.utils.DateFormatter
 import io.reactivex.Completable
 import io.reactivex.Single
@@ -20,6 +21,7 @@ interface AccountService {
     fun createAccount(account: AccountRequest): Completable
     fun updateAccount(accountId: String, account: AccountRequest): Completable
     fun identifyCard(accountId: String, account: AccountRequest): Completable
+    fun getAccount(accountId: String): Single<Account>
 }
 
 class NetworkAccountService(private val accountApi: AccountApi,
@@ -28,6 +30,10 @@ class NetworkAccountService(private val accountApi: AccountApi,
                             private val countries: List<Country>,
                             private val gson: Gson,
                             private val locale: Locale) : AccountService {
+
+    override fun getAccount(accountId: String): Single<Account> {
+        return accountApi.getAccount(accountId).map { it.toAccount(genders, countries) }
+    }
 
     override fun identifyCard(accountId: String, account: AccountRequest): Completable {
         return Completable.create { emitter ->

@@ -55,6 +55,8 @@
         <activity android:name=".ui.account.loyalty.LoyaltyActivity"
                   android:label="@string/loyalty_title"/>
 
+        <activity android:name=".ui.account.loyalty.LoyaltyDeleteActivity"
+                  android:label="@string/loyalty_delete_title"/>
         <activity android:name=".ui.account.loyalty.LoyaltyBarCodeScannerActivity"
                   android:label="@string/scan_loyalty_card_title"
                   android:parentActivityName=".ui.account.loyalty.LoyaltyLinkingActivity"/>

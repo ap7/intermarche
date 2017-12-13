@@ -1,10 +1,12 @@
 package com.intermarche.moninter.domain.loyalty
 
+import io.reactivex.Completable
 import io.reactivex.Single
 import org.threeten.bp.ZonedDateTime
 
 interface LoyaltyRepository {
     fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, dateTime: ZonedDateTime = ZonedDateTime.now()): Single<LoyaltyState>
+    fun deleteLoyaltyCard(accountId: String): Completable
 }
 
 data class LoyaltyException(val type: Type) : Exception() {

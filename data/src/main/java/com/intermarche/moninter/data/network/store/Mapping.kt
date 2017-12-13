@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.store
 
+import com.intermarche.moninter.data.network.store.StoreDetailsJson.Schedule
 import com.intermarche.moninter.data.network.store.StoreJson.ContactJson
 import com.intermarche.moninter.data.network.store.StoreJson.OpeningDayJson
 import com.intermarche.moninter.data.network.store.StoreJson.ServiceJson
@@ -12,9 +13,9 @@ import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.Service
 import com.intermarche.moninter.domain.store.Store.TimeSlot
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
+import org.threeten.bp.DayOfWeek
+import org.threeten.bp.LocalTime
+import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
 
 
@@ -39,7 +40,7 @@ fun ContactJson.toContact() = Contact(tel = tel,
                                       fax = fax,
                                       mobile = mobile)
 
-fun StoreJson.toStore(now: Long = Calendar.getInstance().timeInMillis): Store {
+fun StoreJson.toStore(): Store {
     val openingDays = openingDaysToMap()
     return Store(id = pos,
                  tradeNameLabel = tradeNameLabel.toLowerCase().capitalize(),
@@ -49,51 +50,40 @@ fun StoreJson.toStore(now: Long = Calendar.getInstance().timeInMillis): Store {
                  services = services?.map { it.toService() },
                  eCommerceServices = eCommerceServices?.filter { AccessMode.fromValue(it) != null }?.map { ECommerceService(AccessMode.fromValue(it)!!) },
                  openingDays = openingDays,
-                 distance = distance,
-                 openTill = computeOpenTill(openingDays, now))
+                 distance = distance)
 
 }
 
 private fun StoreJson.openingDaysToMap(): LinkedHashMap<String, MutableList<TimeSlot>>? {
-    if (openingDays == null || openingDays.isEmpty())
-        return null
-    val map: LinkedHashMap<String, MutableList<TimeSlot>> = linkedMapOf()
-    openingDays.forEach {
-        map.apply {
-            if (containsKey(it.day.toLowerCase()))
-                map[it.day.toLowerCase()]?.addAll(it.toOpeningDay().slots)
-            else
-                map.put(it.day.toLowerCase(), it.toOpeningDay().slots.toMutableList())
+    if (openingDays == null || openingDays.isEmpty()) return null
+    return openingDays.fold(linkedMapOf()) { acc, openingDay ->
+        val openingDayKey = openingDay.day.toLowerCase()
+        acc.apply {
+            if (acc.containsKey(openingDayKey)) {
+                acc[openingDayKey]?.addAll(openingDay.toOpeningDay().slots)
+            } else {
+                acc.put(openingDayKey, openingDay.toOpeningDay().slots.toMutableList())
+            }
         }
-
     }
-    return map
 }
 
-
-private fun computeOpenTill(openingDays: LinkedHashMap<String, MutableList<TimeSlot>>?, now: Long): Long? {
-    val nowDate = Date(now)
-    val locale = Locale.ENGLISH
-    val dateFormat = SimpleDateFormat("EEEE", locale)
-    val dayOfWeek = dateFormat.format(nowDate)
-    var time: String? = null
-    openingDays?.get(dayOfWeek.toLowerCase())?.let {
-        if (it.isNotEmpty()) time = it[it.lastIndex].to
+fun StoreDetailsJson.toStore(): Store {
+    val openingDays = schedules?.let { schedule ->
+        val sourceTimeParser = DateTimeFormatter.ofPattern("HH'h'mm", Locale.FRANCE)
+        val destTimeParser = DateTimeFormatter.ofPattern("HH':'mm", Locale.FRANCE)
+        arrayOf("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
+                .zip(DayOfWeek.values().map { it.name.toLowerCase() })
+                .map { (dayFrench, dayEnglish) ->
+                    dayEnglish to schedule[dayFrench].toTimeSlots(sourceTimeParser, destTimeParser)
+                }
+                .filter { (_, timeSlots) -> timeSlots.isNotEmpty() }
+                .fold(LinkedHashMap<String, MutableList<TimeSlot>>()) { openingDays, (day, timeSlots) ->
+                    openingDays.apply { put(day, timeSlots) }
+                }
     }
-    if (time == null) return null
-    val formatter = SimpleDateFormat("HH:mm", locale)
-    val closingTime = Calendar.getInstance().apply { setTime(formatter.parse(time)) }
-    val cal = Calendar.getInstance().apply {
-        setTime(nowDate)
-        set(Calendar.HOUR_OF_DAY, closingTime.get(Calendar.HOUR_OF_DAY))
-        set(Calendar.MINUTE, closingTime.get(Calendar.MINUTE))
-        set(Calendar.SECOND, 0)
-        set(Calendar.MILLISECOND, 0)
-    }
-    return cal.timeInMillis
-}
 
-fun StoreDetailsJson.toStore() = Store(
+    return Store(
             id = id,
             tradeNameLabel = enseigne,
             modelLabel = vocation.toLowerCase().capitalize(),
@@ -101,7 +91,32 @@ fun StoreDetailsJson.toStore() = Store(
             services = null,
             contact = Contact(tel = tel, mail = email, fax = fax, mobile = null),
             eCommerceServices = null,
-            openingDays = null,
-            distance = null,
-            openTill = null
-    )
+            openingDays = openingDays,
+            distance = null)
+}
+
+private fun Schedule?.toTimeSlots(sourceTimeParser: DateTimeFormatter, destTimeParser: DateTimeFormatter): MutableList<TimeSlot> {
+    return this?.let {
+        try {
+            when {
+                morningStart.isEmpty() && afternoonStart.isEmpty() -> mutableListOf()
+                morningEnd.isEmpty() -> {
+                    mutableListOf(TimeSlot(from = destTimeParser.format(LocalTime.parse(morningStart, sourceTimeParser)),
+                                           to = destTimeParser.format(LocalTime.parse(afternoonEnd, sourceTimeParser))))
+                }
+                afternoonEnd.isEmpty() -> {
+                    mutableListOf(TimeSlot(from = destTimeParser.format(LocalTime.parse(morningStart, sourceTimeParser)),
+                                           to = destTimeParser.format(LocalTime.parse(morningEnd, sourceTimeParser))))
+                }
+                else -> {
+                    mutableListOf(TimeSlot(from = destTimeParser.format(LocalTime.parse(morningStart, sourceTimeParser)),
+                                           to = destTimeParser.format(LocalTime.parse(morningEnd, sourceTimeParser))),
+                                  TimeSlot(from = destTimeParser.format(LocalTime.parse(afternoonStart, sourceTimeParser)),
+                                           to = destTimeParser.format(LocalTime.parse(afternoonEnd, sourceTimeParser))))
+                }
+            }
+        } catch (e: Exception) {
+            mutableListOf<TimeSlot>()
+        }
+    } ?: mutableListOf()
+}

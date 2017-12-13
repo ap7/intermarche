@@ -342,7 +342,7 @@
     <string name="store_locator_cell_chosen_label">Mon magasin</string>
     <string name="store_locator_cell_closed_msg">Fermé</string>
     <string name="store_locator_cell_detail">%1$s • %2$s</string>
-    <string name="store_locator_cell_open_till_msg">Ouvert jusqu\'à</string>
+    <string name="store_locator_cell_open_till_msg">Ouvert jusqu\'à %s</string>
     <string name="store_locator_delivery">Livraison</string>
     <string name="store_locator_drive">Drive</string>
     <string name="store_locator_drive_24">Drive 24/24</string>

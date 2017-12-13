@@ -155,6 +155,5 @@ private val store = Store(id = "50302",
                           eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE), Store.ECommerceService(Store.AccessMode.DRIVE24)),
                           openingDays = linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
                                                     Pair("tuesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00")))),
-                          openTill = 12
+                                                    Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))))
 )

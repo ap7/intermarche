@@ -10,6 +10,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewStub
 import com.intermarche.moninter.utils.AnimationDuration.MEDIUM
+import io.reactivex.Observable
+import io.reactivex.android.MainThreadDisposable
 
 
 inline fun <reified T> View.findById(resId: Int): T = findViewById<View>(resId) as T
@@ -104,3 +106,13 @@ fun ViewGroup.inflate(layoutId: Int): View = LayoutInflater.from(context).inflat
 
 fun ViewGroup.addView(layoutId: Int) = inflate(layoutId).also { this.addView(it) }
 
+
+
+fun <T : View> T.observeClicks(): Observable<T> {
+    return Observable.create<T> { emitter ->
+        setOnClickListener { view -> emitter.onNext(view as T) }
+        emitter.setDisposable(object : MainThreadDisposable() {
+            override fun onDispose() = setOnClickListener(null)
+        })
+    }
+}

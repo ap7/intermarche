@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <include layout="@layout/toolbar"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/value_16dp"
+            android:paddingTop="@dimen/value_16dp">
+
+            <TextView
+                style="@style/AppTheme.TextAppearance.Legend"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="5dp"
+                android:drawableStart="@drawable/ic_warning"
+                android:gravity="center_vertical"
+                android:paddingEnd="@dimen/value_32dp"
+                android:paddingStart="@dimen/value_32dp"
+                android:text="@string/loyalty_delete_warning"
+                android:textColor="?attr/colorAccent"/>
+
+            <TextView
+                style="@style/AppTheme.TextAppearance.Title.H4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_16dp"
+                android:paddingEnd="@dimen/value_32dp"
+                android:paddingStart="@dimen/value_32dp"
+                android:text="@string/loyalty_delete_1"/>
+
+            <TextView
+                style="@style/AppTheme.TextAppearance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingBottom="@dimen/value_16dp"
+                android:paddingEnd="@dimen/value_32dp"
+                android:paddingStart="@dimen/value_32dp"
+                android:paddingTop="@dimen/value_16dp"
+                android:text="@string/loyalty_delete_2"/>
+
+            <TextView
+                style="@style/AppTheme.TextAppearance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_loyalty_delete_grey"
+                android:paddingBottom="@dimen/value_16dp"
+                android:paddingEnd="@dimen/value_32dp"
+                android:paddingStart="@dimen/value_32dp"
+                android:paddingTop="@dimen/value_16dp"
+                android:text="@string/loyalty_delete_3"/>
+
+            <TextView
+                style="@style/AppTheme.TextAppearance.Title.H4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingBottom="@dimen/value_16dp"
+                android:paddingEnd="@dimen/value_32dp"
+                android:paddingStart="@dimen/value_32dp"
+                android:paddingTop="@dimen/value_16dp"
+                android:text="@string/loyalty_delete_4"/>
+
+            <com.intermarche.moninter.ui.widget.LoadingButton
+                android:id="@+id/loyalty_delete_action"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/value_32dp"
+                android:layout_marginStart="@dimen/value_32dp"
+                android:text="@string/loyalty_delete_action"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

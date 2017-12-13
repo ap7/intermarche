@@ -225,19 +225,15 @@ class AppModule(private val application: Application) {
     fun provideSignInService(onlinePreferences: OnlinePreferences,
                              gson: Gson,
                              signInApi: SignInApi,
-                             accountApi: AccountApi,
+                             accountService: AccountService,
                              storeApi: StoreApi,
-                             userProfile: UserProfile,
-                             genders: List<Gender>,
-                             countries: List<Country>): SignInService {
+                             userProfile: UserProfile): SignInService {
         return DirectAccessSignInService(signInApi = signInApi,
-                                         accountApi = accountApi,
+                                         accountService = accountService,
                                          storeApi = storeApi,
                                          onlinePreferences = onlinePreferences,
                                          userProfile = userProfile,
-                                         gson = gson,
-                                         genders = genders,
-                                         countries = countries)
+                                         gson = gson)
     }
 
     @Provides
@@ -270,8 +266,11 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideLoyaltyRepository(loyaltyApi: LoyaltyApi, gson: Gson): LoyaltyRepository {
-        return NetworkLoyaltyRepository(loyaltyApi, gson)
+    fun provideLoyaltyRepository(loyaltyApi: LoyaltyApi,
+                                 gson: Gson,
+                                 accountService: AccountService,
+                                 onlinePreferences: OnlinePreferences): LoyaltyRepository {
+        return NetworkLoyaltyRepository(loyaltyApi, gson, accountService, onlinePreferences)
     }
 
     @Provides

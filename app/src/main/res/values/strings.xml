@@ -120,7 +120,13 @@
     <string name="loyalty_visits_description_3">Plus qu\'une visite pour toucher votre bonus +%d%% à la fin du mois</string>
     <string name="loyalty_visits_description_4">Bravo ! Vous toucherez votre bonus +%d%% à la fin du mois</string>
     <string name="loyalty_visits_title">Mes visites de %s</string>
-
+    <string name="loyalty_delete_warning">Attention</string>
+    <string name="loyalty_delete_1">Vous êtes sur le point de supprimer la Carte Intermarché associée à votre compte Intermarché.</string>
+    <string name="loyalty_delete_2">La suppression de votre Carte Intermarché de votre compte ne la résiliera pas en magasin. Par conséquent vous continuerez à bénéficier de ses avantages et à recevoir les offres et informations liées à votre Carte Intermarché.</string>
+    <string name="loyalty_delete_3">Si vous le souhaitez, vous pouvez exercer vos droits d\'accès, de modification, de rectification et de suppression des informations vous concernant des manières suivantes :\n\n- par courrier\nService Carte de fidélité Intermarché\nCS 61704\n35617 Cession Sévigné Cedex\n\n- ou par email\ncartefidelite@mousquetaires.com\n\n- ou en magasin\nEn remplissant un nouveau bulletin d\'adhésion disponible à l\'accueil du magasin qui vous a délivré votre carte de fidélité</string>
+    <string name="loyalty_delete_4">Êtes vous sûr de vouloir supprimer votre numéro de carte de fidélité ?</string>
+    <string name="loyalty_delete_action">Supprimer ma carte</string>
+    <string name="loyalty_delete_title">Supprimer ma carte</string>
     <string name="loyalty_barcode_rationale_msg">L\'application a besoin d\'accéder à la caméra</string>
     <string name="loyalty_cta_create_card">Créer ma carte</string>
     <string name="loyalty_form_create_cta">Créer carte</string>
@@ -453,6 +459,7 @@
 
     <!--  Universes -->
     <string name="universes_empty">Aucun Résultat</string>
+
 
 
     <string-array name="months">

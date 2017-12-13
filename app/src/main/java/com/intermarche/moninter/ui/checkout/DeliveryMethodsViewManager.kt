@@ -8,12 +8,13 @@ import android.support.v4.app.FragmentPagerAdapter
 import android.support.v4.view.ViewPager
 import android.view.View
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 
 class DeliveryMethodsViewManager(view: View,
                                  supportFragmentManager: FragmentManager,
-                                 deliveryMethodsList: List<Int>,
+                                 sortedDeliveryMethods: List<Store.AccessMode>,
                                  singleMode: Boolean) {
 
     private val viewpager by view.bindView<ViewPager>(R.id.delivery_methods_viewpager)
@@ -21,11 +22,22 @@ class DeliveryMethodsViewManager(view: View,
 
     init {
         if (singleMode) tabLayout.go()
-        viewpager.adapter = DeliveryMethodsFragmentPagerAdapter(view.context, supportFragmentManager, deliveryMethodsList)
+        val modeTitles: List<Int> = sortedDeliveryMethods.map { it ->
+            when (it) {
+                Store.AccessMode.DRIVE -> R.string.delivery_drive_fragment_title
+                Store.AccessMode.PICKUP -> R.string.delivery_pickup_fragment_title
+                Store.AccessMode.DRIVE24 -> R.string.delivery_drive24_fragment_title
+                Store.AccessMode.SHIPPING -> R.string.delivery_shipping_fragment_title
+            }
+        }
+        viewpager.adapter = DeliveryMethodsFragmentPagerAdapter(view.context, supportFragmentManager, modeTitles)
         //Never more than 3 delivery methods
         viewpager.offscreenPageLimit = 3
         tabLayout.setupWithViewPager(viewpager)
     }
+
+    val activeTabIndex: Int
+        get() = viewpager.currentItem
 
     class DeliveryMethodsFragmentPagerAdapter(private val context: Context, fm: FragmentManager,
                                               private val deliverMethodsList: List<Int>) : FragmentPagerAdapter(fm) {

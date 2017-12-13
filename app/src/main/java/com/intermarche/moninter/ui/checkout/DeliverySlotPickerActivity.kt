@@ -29,8 +29,8 @@ class DeliverySlotPickerActivity : BaseActivity(R.layout.delivery_slot_picker_ac
     private lateinit var deliveryMethod: Store.AccessMode
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
         injector.checkoutComponent().inject(this)
+        super.onCreate(savedInstanceState)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         intent.extras.getString(ARG_DELIVERY_METHOD)?.let {
             deliveryMethod = Store.AccessMode.fromValue(it)!!

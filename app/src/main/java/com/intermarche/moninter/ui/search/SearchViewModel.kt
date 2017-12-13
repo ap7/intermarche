@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.search
 
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.product.ProductQueryParameters
+import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.update
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfo
@@ -9,8 +10,8 @@ import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.ProductRepository
-import com.intermarche.moninter.domain.product.SortOrder
+import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.map
@@ -26,7 +27,7 @@ import timber.log.Timber
 import java.util.Locale
 
 class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
-                      private val productRepository: ProductRepository,
+                      private val productSearchRepository: ProductSearchRepository,
                       private val shoppingCart: ShoppingCart,
                       localPreferences: LocalPreferences,
                       private val locale: Locale) {
@@ -40,10 +41,16 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
     fun observeSearchResults(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<ProductCellLayout.Model>> {
         return Observables.combineLatest(searchRelay.filter { it.isNotBlank() },
                                          queryParams.observePagination(),
-                                         queryParams.observeSortOrder(),
-                                         queryParams.observeStore()) { search, page, sortOrder, storeId -> ProductRepository.Query(storeId, search, page, sortOrder) }
+                                         queryParams.observeSort(),
+                                         queryParams.observeStore()) { search, page, sort, storeId ->
+            Query(storeId = storeId,
+                  text = search,
+                  pageIndex = page,
+                  sortCriteria = sort.criteria,
+                  sortOrder = sort.order)
+        }
                 .switchMap { query ->
-                    productRepository.searchProduct(query).toObservable()
+                    productSearchRepository.searchProduct(query).toObservable()
                             .subscribeOn(scheduler)
                             .doOnError { errorsRelay.accept(it) }
                             .retryWhen { errors ->
@@ -56,7 +63,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 
     fun setSearchQuery(query: CharSequence): Unit = searchRelay.accept(query.toString())
 
-    fun setSortOrder(sortOrder: SortOrder): Unit = queryParams.setSortOrder(sortOrder)
+    fun setSort(sort: Sort): Unit = queryParams.setSort(sort)
 
     fun observeErrors(): Observable<Throwable> = errorsRelay
 

@@ -23,6 +23,7 @@ import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import org.parceler.Parcels
+import timber.log.Timber
 import javax.inject.Inject
 
 class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
@@ -91,6 +92,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
         disposables += viewModel.observeErrors()
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { error ->
+                    Timber.w(error)
                     productListViewManager.onError()
                     val message = when (error) {
                         is NetworkUnavailableException, is ServiceUnavailableException -> R.string.error_service_unavailable

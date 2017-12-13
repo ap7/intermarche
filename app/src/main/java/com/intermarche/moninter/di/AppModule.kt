@@ -178,8 +178,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideCheckoutRepository(checkoutApi: CheckoutApi): CheckoutRepository {
-        return NetworkCheckoutRepository(checkoutApi)
+    fun provideCheckoutRepository(checkoutApi: CheckoutApi, cartSyncer: NetworkShoppingCartSyncer): CheckoutRepository {
+        return NetworkCheckoutRepository(checkoutApi, cartSyncer)
     }
 
     @Provides

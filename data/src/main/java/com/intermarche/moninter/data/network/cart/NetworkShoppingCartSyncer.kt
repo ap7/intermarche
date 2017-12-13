@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.ShoppingCartEvent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Observable
+import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
@@ -51,6 +52,7 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
 
     override fun observeSynchronizedItems(): Observable<Collection<Item>> = synchronizedItems
     override fun observeLastSynchronizedItems(): Observable<Collection<Item>> = lastSynchronizedItems
+    fun observeCartSnapshot(): Single<SynchronizedItems> = synchronizedItemsSubject.firstOrError()
 
     private fun synchronize(items: SynchronizedItems,
                             events: Collection<Event>,

@@ -1,7 +1,8 @@
 package com.intermarche.moninter.network.cart
 
-import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRequest
-import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRequest.ShoppingCartJson.ItemJson
+import com.intermarche.moninter.data.network.cart.EventJson
+import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
+import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson.ItemJson
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponse
 import com.intermarche.moninter.data.network.product.ProductJson
 
@@ -75,29 +76,29 @@ class Data {
         }
 
         val requestShoppingCart1 by lazy {
-            ShoppingCartSynchronizeRequest.ShoppingCartJson("2017-08-31T14:57:06", listOf(requestCartItem1))
+            LastSynchronizedShoppingCartJson("2017-08-31T14:57:06", listOf(requestCartItem1))
         }
 
         val requestCartItem1 by lazy {
-            ShoppingCartSynchronizeRequest.ShoppingCartJson.ItemJson(
+            LastSynchronizedShoppingCartJson.ItemJson(
                     ItemJson.ProductJson("3410280026190", "{\"nfProductId\": 2302}"),
                     3)
         }
 
         val event1 by lazy {
-            ShoppingCartSynchronizeRequest.EventJson(
+            EventJson(
                     "3410280026190", "{\"nfProductId\": 2302}", "2017-08-31T14:58:30", 1)
         }
         val event2 by lazy {
-            ShoppingCartSynchronizeRequest.EventJson(
+            EventJson(
                     "3410280026190", "{\"nfProductId\": 2302}", "2017-08-31T14:58:31", -1)
         }
         val event3 by lazy {
-            ShoppingCartSynchronizeRequest.EventJson(
+            EventJson(
                     "3410280026190", "{\"nfProductId\": 2302}", "2017-08-31T14:58:32", 1)
         }
         val event4 by lazy {
-            ShoppingCartSynchronizeRequest.EventJson(
+            EventJson(
                     "3256540010864", "{\"nfProductId\": 3462}", "2017-08-31T14:59:30", 1)
         }
 

@@ -11,7 +11,7 @@ import dagger.BindsInstance
 import dagger.Subcomponent
 
 @CheckoutScope
-@Subcomponent(modules = arrayOf(CheckoutModule::class))
+@Subcomponent(modules = [CheckoutModule::class])
 interface CheckoutComponent {
 
     fun inject(activity: DeliveryMethodsActivity)

@@ -1,17 +1,16 @@
 package com.intermarche.moninter.data.network.cart
 
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.ShoppingCartEvent
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SynchronizedItems
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
-import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZonedDateTime
 import java.util.concurrent.Executor
 
@@ -23,7 +22,7 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
 
     private val synchronizedItemsSubject = BehaviorSubject.createDefault<SynchronizedItems>(SynchronizedItems.Empty)
 
-    private val synchronizedItems: Observable<Collection<Item>> = Observables
+    private val synchronizedItems: Observable<SynchronizedItems.FilledSynchronizedItems> = Observables
             .combineLatest(
                     triggerSyncSubject.startWith(IdleEvent),
                     synchronizedItemsSubject.startWith(SynchronizedItems.Empty),
@@ -35,7 +34,7 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
             }
             .concatMap { (triggerEvent, items, events) -> synchronize(items, events, triggerEvent) }
 
-    private val lastSynchronizedItems: Observable<Collection<Item>> = synchronizedItems.replay(1).refCount()
+    private val lastSynchronizedItems: Observable<SynchronizedItems.FilledSynchronizedItems> = synchronizedItems.replay(1).refCount()
 
     internal fun flush() {
         executor.execute { eventRepository.deleteEvents() }
@@ -49,12 +48,12 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
         executor.execute { eventRepository.newEvent(event.shoppingCartEvent) }
     }
 
-    override fun observeSynchronizedItems(): Observable<Collection<Item>> = synchronizedItems
-    override fun observeLastSynchronizedItems(): Observable<Collection<Item>> = lastSynchronizedItems
+    override fun observeSynchronizedItems(): Observable<SynchronizedItems.FilledSynchronizedItems> = synchronizedItems
+    override fun observeLastSynchronizedItems(): Observable<SynchronizedItems.FilledSynchronizedItems> = lastSynchronizedItems
 
     private fun synchronize(items: SynchronizedItems,
                             events: Collection<Event>,
-                            triggerSyncEvent: Any): Observable<Collection<Item>> {
+                            triggerSyncEvent: Any): Observable<SynchronizedItems.FilledSynchronizedItems> {
 
         return shoppingCartApi.synchronize(ShoppingCartSynchronizeRequest(items.toJson(), events.map { it.toJson() }))
                 .map { response ->
@@ -72,17 +71,8 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
                         triggerSyncSubject.onNext(IdleEvent)
                     }
                 }
-                .map { it.items }
                 .toObservable()
                 .onErrorResumeNext(Observable.empty())
-    }
-
-    sealed class SynchronizedItems {
-        object Empty : SynchronizedItems()
-
-        data class FilledSynchronizedItems(
-                val lastSynchronizedDateTime: LocalDateTime,
-                val items: Collection<ShoppingCart.Item>) : SynchronizedItems()
     }
 
     private object IdleEvent

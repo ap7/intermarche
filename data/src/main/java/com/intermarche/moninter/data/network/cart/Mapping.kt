@@ -1,27 +1,27 @@
 package com.intermarche.moninter.data.network.cart
 
-import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer.SynchronizedItems.Empty
-import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.data.network.product.toProduct
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems
+import com.intermarche.moninter.domain.product.Product
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZoneId
 import org.threeten.bp.format.DateTimeFormatter
 
 // Event
-fun Event.toJson() = ShoppingCartSynchronizeRequest.EventJson(
+fun Event.toJson() = EventJson(
         productId,
         productPrivateData,
         date.toJson(),
         quantityDiff)
 
 // Cart Items
-fun NetworkShoppingCartSyncer.SynchronizedItems.toJson() = when (this) {
-    is Empty -> null
+fun ShoppingCartSyncer.SynchronizedItems.toJson() = when (this) {
+    is ShoppingCartSyncer.SynchronizedItems.Empty -> null
     is FilledSynchronizedItems -> {
-        ShoppingCartSynchronizeRequest.ShoppingCartJson(
+        LastSynchronizedShoppingCartJson(
                 lastSynchronizedDate = lastSynchronizedDateTime.toJson(),
                 products = items.map { it.toJson() }
         )
@@ -29,14 +29,14 @@ fun NetworkShoppingCartSyncer.SynchronizedItems.toJson() = when (this) {
 }
 
 // Item
-fun ShoppingCart.Item.toJson() = ShoppingCartSynchronizeRequest.ShoppingCartJson.ItemJson(
+fun ShoppingCart.Item.toJson() = LastSynchronizedShoppingCartJson.ItemJson(
         product.toJson(),
         quantity)
 
 fun ShoppingCartSynchronizeResponse.ShoppingCartJson.ItemJson.toProduct() = product.toProduct()
 
 // Product
-fun Product.toJson() = ShoppingCartSynchronizeRequest.ShoppingCartJson.ItemJson.ProductJson(
+fun Product.toJson() = LastSynchronizedShoppingCartJson.ItemJson.ProductJson(
         ean13,
         privateData
 )

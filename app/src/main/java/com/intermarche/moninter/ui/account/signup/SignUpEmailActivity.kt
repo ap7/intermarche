@@ -17,7 +17,7 @@ import com.intermarche.moninter.ui.Field.PasswordField
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.account.signin.SignInActivity
-import com.intermarche.moninter.ui.shared.views.StoreViewManager
+import com.intermarche.moninter.ui.shared.views.StoreInfoView
 import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -48,7 +48,7 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
     private val passwordInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_password)
     private val progressButton by bindView<LoadingButton>(R.id.signup_email_next_button)
     private lateinit var disposable: CompositeDisposable
-    private lateinit var storeViewManager: StoreViewManager
+    private lateinit var storeViewManager: StoreInfoView
 
     private var alertDialog: AlertDialog? = null
 
@@ -65,7 +65,7 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
         supportActionBar?.setDisplayHomeAsUpEnabled(!isTaskRoot)
         toolbar?.setNavigationOnClickListener { finish() }
 
-        storeViewManager = StoreViewManager(rootView)
+        storeViewManager = StoreInfoView(rootView)
         val formContainer = findViewById<ViewGroup>(R.id.signup_form_container)
         formContainer.setOnFocusChangeListener { v, hasFocus -> if (hasFocus) hideKeyboard(v) }
 

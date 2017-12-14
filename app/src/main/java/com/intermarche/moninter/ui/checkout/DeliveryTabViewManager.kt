@@ -1,0 +1,47 @@
+package com.intermarche.moninter.ui.checkout
+
+import android.support.constraint.Group
+import android.view.View
+import android.widget.TextView
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.checkout.DeliveryMethod
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.ui.shared.views.StoreInfoView
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.unsafeLazy
+
+class DeliveryTabViewManager(private val view: View,
+                             private val slotInfoView: SlotInfoView,
+                             private val emptyView: EmptyDeliveryView,
+                             private val storeInfoView: StoreInfoView? = null) {
+
+    private val subtitleView by unsafeLazy { view.findViewById<TextView>(R.id.delivery_title) }
+    private val filledViewGroup by unsafeLazy { view.findViewById<Group>(R.id.delivery_filled_view_group) }
+
+    fun setSubtitle(subtitle: String) {
+        subtitleView.text = subtitle
+    }
+
+    fun bindStore(store: Store) {
+        storeInfoView?.bindStore(store)
+    }
+
+    fun bindSlot(timeSlot: DeliveryMethod.TimeSlot) {
+        slotInfoView.bindSlot(timeSlot)
+    }
+
+    fun clearSlotView() {
+        slotInfoView.clear()
+    }
+
+    fun showEmptyView() {
+        filledViewGroup.go()
+        emptyView.show()
+    }
+
+    fun showFilledView() {
+        filledViewGroup.show()
+        emptyView.hide()
+    }
+}

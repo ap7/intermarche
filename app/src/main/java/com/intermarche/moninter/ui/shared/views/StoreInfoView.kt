@@ -9,7 +9,7 @@ import com.intermarche.moninter.domain.store.postCodeCity
 import com.intermarche.moninter.utils.decorateStoreName
 import com.intermarche.moninter.utils.unsafeLazy
 
-class StoreViewManager(private val view: View) {
+class StoreInfoView(private val view: View) {
 
     private val storeName by unsafeLazy { view.findViewById<TextView>(R.id.store_description_name) }
     private val storeAddress by unsafeLazy { view.findViewById<TextView>(R.id.store_description_address) }

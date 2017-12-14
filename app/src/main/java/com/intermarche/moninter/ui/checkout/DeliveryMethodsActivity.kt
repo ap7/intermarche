@@ -34,7 +34,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         layoutManager = DeliveryMethodsViewManager(rootView,
                                                    supportFragmentManager,
                                                    viewModel.sortedDeliveryMethodList,
-                                                   viewModel.isSingleMode())
+                                                   viewModel.isSingleMode)
 
         footerView = FooterCartView(findViewById(id.shopping_cart_footer),
                                     string.delivery_cart_footer_next_action,

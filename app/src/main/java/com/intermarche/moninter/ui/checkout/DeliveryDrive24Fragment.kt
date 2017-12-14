@@ -8,14 +8,12 @@ import android.support.v4.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.ui.shared.views.StoreViewManager
-import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.ui.shared.views.StoreInfoView
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
@@ -24,12 +22,11 @@ import javax.inject.Inject
 class DeliveryDrive24Fragment : Fragment() {
 
     @Inject lateinit var viewModel: CheckoutViewModel
-    private val subtitle by bindView<TextView>(R.id.delivery_drive24_title)
+
+    private lateinit var viewManager: DeliveryTabViewManager
 
     private val disposable = CompositeDisposable()
 
-    private lateinit var storeViewManager: StoreViewManager
-    private lateinit var slotViewManager: SlotViewManager
 
     companion object {
         private val SLOT_PICKER_REQUEST_CODE = Activity.RESULT_FIRST_USER + 1
@@ -48,15 +45,22 @@ class DeliveryDrive24Fragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        if (viewModel.isSingleMode()) {
-            subtitle.text = getString(R.string.delivery_fragment_full_title,
-                                      getString(R.string.delivery_drive24_fragment_title),
-                                      getString(R.string.delivery_drive24_fragment_subtitle))
-        }
-        storeViewManager = StoreViewManager(view)
-        slotViewManager = SlotViewManager(view.findViewById(R.id.time_slot_detail), viewModel.deliveryMethods[Store.AccessMode.DRIVE24]!!) {
-            startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.DRIVE24),
-                                   SLOT_PICKER_REQUEST_CODE)
+        viewManager = DeliveryTabViewManager(view = view,
+                                             storeInfoView = StoreInfoView(view),
+                                             slotInfoView = SlotInfoView(view.findViewById(R.id.time_slot_detail),
+                                                                         viewModel.drive24!!) {
+                                                 startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.DRIVE24),
+                                                                        SLOT_PICKER_REQUEST_CODE)
+                                             },
+                                             emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
+                                                                           R.drawable.img_drive24, viewModel.drive24!!.minAmountLabel()))
+
+        if (viewModel.isDrive24EmptyState) {
+            viewManager.showEmptyView()
+        } else {
+            if (viewModel.isSingleMode) viewManager.setSubtitle(getString(R.string.delivery_fragment_full_title,
+                                                                          getString(R.string.delivery_drive24_fragment_title),
+                                                                          getString(R.string.delivery_drive24_fragment_subtitle)))
         }
     }
 
@@ -65,15 +69,15 @@ class DeliveryDrive24Fragment : Fragment() {
         disposable += viewModel.observeDriveStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe(storeViewManager::bindStore)
+                .subscribe(viewManager::bindStore)
         disposable += viewModel.observeSelectedSlot()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe {
                     if (it.method == Store.AccessMode.DRIVE24) {
-                        slotViewManager.bindSlot(it.timeSlot)
+                        viewManager.bindSlot(it.timeSlot)
                     } else {
-                        slotViewManager.clear()
+                        viewManager.clearSlotView()
                     }
                 }
     }

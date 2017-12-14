@@ -16,9 +16,9 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.utils.unsafeLazy
 
-class DeliverySlotView(private val view: RecyclerView,
-                       days: List<DeliveryMethod.Day>,
-                       onDeliverySlotSelected: (UiDeliverySlotItem) -> Unit) {
+class DeliverySlotsView(private val view: RecyclerView,
+                        days: List<DeliveryMethod.Day>,
+                        onDeliverySlotSelected: (UiDeliverySlotItem) -> Unit) {
 
     private val adapter by unsafeLazy {
         val itemViewCallbacks = object : DeliverySlotItemView.Callbacks {

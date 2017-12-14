@@ -7,11 +7,12 @@ import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.DeliveryPickupFragment
 import com.intermarche.moninter.ui.checkout.DeliveryShippingFragment
 import com.intermarche.moninter.ui.checkout.DeliverySlotPickerActivity
+import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import dagger.BindsInstance
 import dagger.Subcomponent
 
 @CheckoutScope
-@Subcomponent(modules = [CheckoutModule::class])
+@Subcomponent(modules = [(CheckoutModule::class)])
 interface CheckoutComponent {
 
     fun inject(activity: DeliveryMethodsActivity)
@@ -26,6 +27,9 @@ interface CheckoutComponent {
     interface Builder {
         @BindsInstance
         fun checkoutMethods(checkoutMethods: CheckoutMethods): Builder
+
+        @BindsInstance
+        fun cartSummary(cartSummary: ShoppingCartSummary): Builder
 
         fun checkoutModule(module: CheckoutModule): Builder
         fun build(): CheckoutComponent

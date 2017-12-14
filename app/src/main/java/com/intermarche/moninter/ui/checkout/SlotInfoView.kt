@@ -14,7 +14,7 @@ import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.tint
 import com.intermarche.moninter.utils.unsafeLazy
 
-class SlotViewManager(private val view: View, deliveryMethod: DeliveryMethod, onSlotRequested: () -> Unit) {
+class SlotInfoView(private val view: View, deliveryMethod: DeliveryMethod, onSlotRequested: () -> Unit) {
 
     private val firstSlotView by unsafeLazy { view.findViewById<TextView>(R.id.delivery_first_slot) }
     private val pickedSlotView by unsafeLazy { view.findViewById<TextView>(R.id.delivery_picked_slot) }

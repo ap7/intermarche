@@ -36,9 +36,9 @@ class DeliverySlotPickerActivity : BaseActivity(R.layout.delivery_slot_picker_ac
             deliveryMethod = Store.AccessMode.fromValue(it)!!
         } ?: throw IllegalStateException("Delivery method must be passed to ${this::class.java.canonicalName}")
 
-        DeliverySlotView(rootView.findViewById(R.id.delivery_slot_picker_list),
-                         viewModel.deliveryMethods[deliveryMethod]!!.daysList,
-                         this::deliverySlotSelected)
+        DeliverySlotsView(rootView.findViewById(R.id.delivery_slot_picker_list),
+                          viewModel.deliveryMethods[deliveryMethod]!!.daysList,
+                          this::deliverySlotSelected)
     }
 
     private fun deliverySlotSelected(item: UiDeliverySlotItem) {

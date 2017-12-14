@@ -7,8 +7,10 @@ import com.intermarche.moninter.data.network.checkout.CheckoutRequest
 import com.intermarche.moninter.data.network.checkout.CheckoutResponse
 import com.intermarche.moninter.data.network.checkout.NetworkCheckoutRepository
 import com.intermarche.moninter.data.network.checkout.ShoppingCartJson
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
 import com.intermarche.moninter.utils.given
+import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import org.junit.Before
@@ -34,11 +36,9 @@ class NetworkCheckoutRepositoryTest {
     @Test
     fun should_use_observed_cart_snapshot_in_delivery_methods_call() {
         //given
-        val synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
-        given(cartSyncer.observeCartSnapshot()).willAnswer {
-            Single.create<NetworkShoppingCartSyncer.SynchronizedItems> {
-                it.onSuccess(synchronizedItems)
-            }
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        given(cartSyncer.observeLastSynchronizedItems()).willAnswer {
+            Observable.just(synchronizedItems)
         }
         given(checkoutApi.getDeliveryMethods(CheckoutRequest(ShoppingCartJson(synchronizedItems.toJson(), listOf()), "storeId"))).willAnswer {
             Single.create<CheckoutResponse> {

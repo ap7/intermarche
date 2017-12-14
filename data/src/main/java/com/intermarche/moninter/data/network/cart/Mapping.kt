@@ -1,10 +1,10 @@
 package com.intermarche.moninter.data.network.cart
 
-import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer.SynchronizedItems.Empty
-import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.product.Product
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZoneId
@@ -18,8 +18,8 @@ fun Event.toJson() = EventJson(
         quantityDiff)
 
 // Cart Items
-fun NetworkShoppingCartSyncer.SynchronizedItems.toJson() = when (this) {
-    is Empty -> null
+fun ShoppingCartSyncer.SynchronizedItems.toJson() = when (this) {
+    is ShoppingCartSyncer.SynchronizedItems.Empty -> null
     is FilledSynchronizedItems -> {
         LastSynchronizedShoppingCartJson(
                 lastSynchronizedDate = lastSynchronizedDateTime.toJson(),

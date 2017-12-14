@@ -9,7 +9,7 @@ import io.reactivex.Single
 class NetworkCheckoutRepository(private val checkoutApi: CheckoutApi, private val cartSyncer: NetworkShoppingCartSyncer) : CheckoutRepository {
 
     override fun getDeliveryMethods(storeId: String): Single<CheckoutMethods> {
-        return cartSyncer.observeCartSnapshot().flatMap { cartSnapshot ->
+        return cartSyncer.observeLastSynchronizedItems().firstOrError().flatMap { cartSnapshot ->
             checkoutApi.getDeliveryMethods(CheckoutRequest(ShoppingCartJson(cartSnapshot.toJson(), listOf()), storeId)).map { response ->
                 response.toCheckoutMethods()
             }

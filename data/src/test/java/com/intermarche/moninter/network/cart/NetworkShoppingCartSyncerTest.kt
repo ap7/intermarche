@@ -9,6 +9,7 @@ import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRespons
 import com.intermarche.moninter.data.network.cart.toJson
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.ShoppingCartEvent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.network.CurrentThreadExecutor
@@ -40,7 +41,7 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun init() {
         // Given
-        val synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
         given(api.synchronize(any())).willAnswer {
             Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> {
                 it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
@@ -49,7 +50,7 @@ class NetworkShoppingCartSyncerTest {
 
         //Wheno
         val observer = TestObserver<Collection<Item>>()
-        syncer.observeLastSynchronizedItems().subscribe(observer)
+        syncer.observeLastSynchronizedItems().map { it.items }.subscribe(observer)
 
         // Then
         observer.assertNotComplete()
@@ -60,7 +61,7 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun sendNewEvent_shouldUpdateCart() {
         // Given
-        val synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
         given(api.synchronize(any())).willAnswer {
             Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> {
                 it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
@@ -68,7 +69,7 @@ class NetworkShoppingCartSyncerTest {
         }
 
         val observer = TestObserver<Collection<Item>>()
-        syncer.observeLastSynchronizedItems().subscribe(observer)
+        syncer.observeLastSynchronizedItems().map { it.items }.subscribe(observer)
         // When
         syncer.newShoppingCartEvent(ShoppingCartEvent(event1))
         // Then
@@ -80,13 +81,13 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun sendNewEvent_shoudldDoNothingWhenFailure() {
         // Given
-        NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
         given(api.synchronize(any())).willAnswer {
             Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> { it.onError(Exception()) }
         }
 
         val observer = TestObserver<Collection<Item>>()
-        syncer.observeLastSynchronizedItems().subscribe(observer)
+        syncer.observeLastSynchronizedItems().map { it.items }.subscribe(observer)
         // When
         syncer.newShoppingCartEvent(ShoppingCartEvent(event1))
         // Then
@@ -98,7 +99,7 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun sendNewEvent_shouldUpdateCartAfterFailure() {
         // Given
-        val synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
 
         given(api.synchronize(ShoppingCartSynchronizeRequest(null, listOf(event1).map { it.toJson() }))).willAnswer {
             Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> { it.onError(Exception()) }
@@ -115,7 +116,7 @@ class NetworkShoppingCartSyncerTest {
         }
 
         val observer = TestObserver<Collection<Item>>()
-        syncer.observeLastSynchronizedItems().subscribe(observer)
+        syncer.observeLastSynchronizedItems().map { it.items }.subscribe(observer)
         // When
         syncer.newShoppingCartEvent(ShoppingCartEvent(event1))
         syncer.newShoppingCartEvent(ShoppingCartEvent(event2))
@@ -129,7 +130,7 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun should_retain_last_synchronized_items_when_new_subscriber() {
         // Given
-        val synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
 
         given(api.synchronize(any())).willAnswer {
             Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> {
@@ -138,21 +139,22 @@ class NetworkShoppingCartSyncerTest {
         }
 
         val observer1 = TestObserver<Collection<Item>>()
-        syncer.observeLastSynchronizedItems().subscribe(observer1)
+        syncer.observeLastSynchronizedItems().map { it.items }.subscribe(observer1)
         syncer.newShoppingCartEvent(ShoppingCartEvent(event1))
         syncer.newShoppingCartEvent(ShoppingCartEvent(event2))
 
         val observer2 = TestObserver<Collection<Item>>()
-        syncer.observeLastSynchronizedItems().subscribe(observer2)
+        syncer.observeLastSynchronizedItems().map { it.items }.subscribe(observer2)
 
         syncer.newShoppingCartEvent(ShoppingCartEvent(event1))
 
         observer2.assertValueCount(2)
     }
+
     @Test
     fun should_observe_last_cart_snapshot() {
         // Given
-        val synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
 
         given(api.synchronize(any())).willAnswer {
             Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> {
@@ -160,12 +162,12 @@ class NetworkShoppingCartSyncerTest {
             }
         }
         val observer2 = TestObserver<Collection<Item>>()
-        syncer.observeSynchronizedItems().subscribe(observer2)
+        syncer.observeSynchronizedItems().map { it.items }.subscribe(observer2)
         syncer.newShoppingCartEvent(ShoppingCartEvent(event1))
 
         //when
-        val observer = TestObserver<NetworkShoppingCartSyncer.SynchronizedItems>()
-        syncer.observeCartSnapshot().subscribe(observer)
+        val observer = TestObserver<ShoppingCartSyncer.SynchronizedItems>()
+        syncer.observeLastSynchronizedItems().firstOrError().subscribe(observer)
 
         //then
         observer.assertValueCount(1)
@@ -176,7 +178,7 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun trigger_sync_event_should_trigger_synchronization() {
         // Given
-        val synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
 
         given(api.synchronize(any())).willAnswer {
             Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> {
@@ -185,7 +187,7 @@ class NetworkShoppingCartSyncerTest {
         }
 
         val observer = TestObserver<Collection<Item>>()
-        syncer.observeSynchronizedItems().subscribe(observer)
+        syncer.observeSynchronizedItems().map { it.items }.subscribe(observer)
         syncer.sync()
 
         observer.assertValueCount(2)

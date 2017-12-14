@@ -5,8 +5,6 @@ import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.network.account.SignInService
 import com.intermarche.moninter.data.network.cart.MemoryShoppingCartEventRepository
 import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
-import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer.SynchronizedItems
-import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponse
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponse.ShoppingCartJson
@@ -17,9 +15,9 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
@@ -52,7 +50,7 @@ class ItmUserSessionTest {
     lateinit private var syncer: NetworkShoppingCartSyncer
     lateinit private var userSession: UserSession
     lateinit private var eventRepository: ShoppingCartEventRepository
-    lateinit private var synchronizedItems: SynchronizedItems
+    lateinit private var synchronizedItems: ShoppingCartSyncer.SynchronizedItems
 
     @Rule
     @JvmField
@@ -112,10 +110,10 @@ class ItmUserSessionTest {
                                      syncer,
                                      shoppingCart)
 
-        synchronizedItems = NetworkShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
         given(api.synchronize(any())).willAnswer {
             Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> {
-                it.onSuccess(ShoppingCartJson((synchronizedItems as FilledSynchronizedItems).lastSynchronizedDateTime.toJson(), listOf()))
+                it.onSuccess(ShoppingCartJson((synchronizedItems as ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems).lastSynchronizedDateTime.toJson(), listOf()))
             }
         }
     }
@@ -190,7 +188,7 @@ class ItmUserSessionTest {
     fun should_trigger_sync_event_on_sign_in() {
 
         //given
-        val observer = TestObserver<Collection<Item>>()
+        val observer = TestObserver<ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems>()
         syncer.observeSynchronizedItems().subscribe(observer)
         given(signInService.signIn(any(), any())).willReturn(Completable.complete())
 

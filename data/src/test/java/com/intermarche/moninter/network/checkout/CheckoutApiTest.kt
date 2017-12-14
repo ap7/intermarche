@@ -11,26 +11,26 @@ import okhttp3.mockwebserver.RecordedRequest
 import okio.Buffer
 import org.junit.After
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 
 class CheckoutApiTest {
 
+    @Rule @JvmField val mockServer = MockServer()
+
     private lateinit var data: Data
-    private lateinit var mockServer: MockServer
     private lateinit var httpApiFactory: HttpApiFactory
     private lateinit var api: CheckoutApi
 
     @Before
     fun before() {
         data = Data()
-        mockServer = MockServer().apply { start() }
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
         api = httpApiFactory.createHttpAPi<CheckoutApi>()
     }
 
     @After
     fun after() {
-        mockServer.stop()
         httpApiFactory.clearCache()
     }
 

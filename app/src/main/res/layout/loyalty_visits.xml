@@ -37,8 +37,8 @@
         android:layout_height="wrap_content"
         app:layout_constrainedWidth="true"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0"
         app:layout_constraintStart_toStartOf="@+id/loyalty_visits_title"
-        app:layout_constraintTop_toBottomOf="@+id/loyalty_visits_title"
-        tools:text="Avec 4 visites, vous bénéficiez du bonus fréquence sur vos avantages carte du mois."/>
+        app:layout_constraintTop_toBottomOf="@+id/loyalty_visits_title" tools:text="Effectuer votre"/>
 
 </com.intermarche.moninter.ui.account.loyalty.LoyaltyVisitsLayout>

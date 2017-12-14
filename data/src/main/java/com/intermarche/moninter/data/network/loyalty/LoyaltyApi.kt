@@ -8,7 +8,7 @@ import retrofit2.Response as HttpResponse
 
 interface LoyaltyApi {
 
-    @POST("ReferentielMetaService/card/env/7/v1/cardbonusinfo")
+    @POST("cartefidelite/ReferentielMetaService/card/env/7/v1/cardbonusinfo")
     fun getLoyaltyInfos(@Body query: Query): Single<HttpResponse<Response>>
 
     data class Query(@SerializedName("header") val header: Header,
@@ -19,7 +19,7 @@ interface LoyaltyApi {
                           @SerializedName("loyaltyCode") val loyaltyCode: String,
                           @SerializedName("Channel") val channel: String,
                           @SerializedName("Lang") val lang: String,
-                          @SerializedName("processType") val processType: Int)
+                          @SerializedName("processType") val processType: String)
 
         data class ClientIdentification(@SerializedName("numfid") val loyaltyNumber: String,
                                         @SerializedName("nom") val lastName: String,
@@ -36,7 +36,7 @@ interface LoyaltyApi {
                         @SerializedName("numPdv") val storeId: String,
                         @SerializedName("dateHeure") val dateTime: String)
 
-    data class Errors(@SerializedName("fidErrors")val errors:List<Error>)
+    data class Errors(@SerializedName("fidErrors") val errors: List<Error>)
 
     data class Error(@SerializedName("code") val code: Int,
                      @SerializedName("msg") val message: String)

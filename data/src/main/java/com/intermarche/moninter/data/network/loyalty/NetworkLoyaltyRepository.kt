@@ -60,7 +60,7 @@ private fun createLoyaltyQuery(loyaltyNumber: String, firstName: String, lastNam
                         loyaltyCode = "IF",
                         channel = "WEB",
                         lang = "FR",
-                        processType = 3),
+                        processType = "3"),
                  ClientIdentification(loyaltyNumber, lastName, firstName, birthDate))
 }
 

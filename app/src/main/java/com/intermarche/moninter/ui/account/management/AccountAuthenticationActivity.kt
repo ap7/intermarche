@@ -39,6 +39,7 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authent
         }
     }
 
+
     //================================================
     // Fields
     //================================================
@@ -54,6 +55,7 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authent
     //================================================
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        loginButton.revertAnimation()
         if ((RouterActivity.SIGNIN_REQUEST_CODE == requestCode || requestCode == AUTH_REQUEST_CODE) && resultCode == Activity.RESULT_OK) {
             goTo(AccountActivity.createIntent(this))
         }
@@ -80,6 +82,7 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authent
     private fun initViews() {
         loginButton.setOnClickListener {
             if (isItmConnectActivated) {
+                loginButton.startAnimation()
                 ItmConnectActivity.start(this, AUTH_REQUEST_CODE)
             } else {
                 SignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, RouterActivity.SIGNIN_REQUEST_CODE)

@@ -23,7 +23,7 @@ class ItmConnectProvider(val authStateManager: AuthStateManager,
     //================================================
 
     private lateinit var authServiceConfig: AuthorizationServiceConfiguration
-    lateinit var authService: AuthorizationService
+    var authService: AuthorizationService? = null
 
     //================================================
     // Token request
@@ -66,7 +66,7 @@ class ItmConnectProvider(val authStateManager: AuthStateManager,
                 ResponseTypeValues.CODE,
                 Uri.parse(AUTH_REDIRECT_URI)
         )
-        return authService.getAuthorizationRequestIntent(authRequestBuilder.build())
+        return authService!!.getAuthorizationRequestIntent(authRequestBuilder.build())
     }
 
     fun updateUserInfo() = signInService.signIn(null, null)

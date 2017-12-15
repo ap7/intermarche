@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ext.rx.safeSubscribe
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
@@ -49,7 +50,7 @@ class ItmConnectActivity : AppCompatActivity() {
             itmConnectProvider.authStateManager.updateAfterAuthorization(authorizationResponse, authorizationException)
 
             if (authorizationResponse != null) {
-                itmConnectProvider.authService.performTokenRequest(
+                itmConnectProvider.authService!!.performTokenRequest(
                         authorizationResponse.createTokenExchangeRequest(),
                         { tokenResponse, tokenAuthorizationException ->
 
@@ -94,12 +95,16 @@ class ItmConnectActivity : AppCompatActivity() {
         disposable += itmConnectProvider.observeItmConnectIntentRequest(this)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { intent -> startActivityForResult(intent, AUTH_REQUEST_CODE) }
+                .subscribe({ intent -> startActivityForResult(intent, AUTH_REQUEST_CODE) },
+                           {
+                               setResult(Activity.RESULT_CANCELED)
+                               finish()
+                           })
     }
 
     override fun onDestroy() {
         disposable.dispose()
-        itmConnectProvider.authService.dispose()
+        itmConnectProvider.authService?.dispose()
         super.onDestroy()
     }
 }

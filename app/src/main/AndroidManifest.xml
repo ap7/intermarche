@@ -168,6 +168,9 @@
         <activity android:name=".ui.account.management.ItmConnectActivity"
                   android:theme="@style/Theme.Transparent"/>
 
+        <activity android:name=".ui.account.loyalty.LoyaltyAuthenticationActivity"
+                  android:label="@string/loyalty_title"/>
+
         <meta-data
             android:name="io.fabric.ApiKey"
             android:value="43af9f7a640c2f8d96fb453a234a4476c696494f"/>

@@ -3,6 +3,7 @@ package com.intermarche.moninter.network.checkout
 import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.CheckoutResponse
+
 import com.intermarche.moninter.utils.MockServer
 import com.intermarche.moninter.utils.mock
 import io.reactivex.observers.TestObserver
@@ -47,6 +48,7 @@ class CheckoutApiTest {
         observer.assertValue { response -> response == data.json.responseCheckout }
         observer.assertComplete()
     }
+
 
     private fun dispatchCheckout(request: RecordedRequest, fileName: String) = when {
         request.path.startsWith("/tunnelachat/v1/tunnelAchat/etape1RecuperationCreneaux") -> {

@@ -1,13 +1,11 @@
-package com.intermarche.moninter.domain
+package com.intermarche.moninter.domain.product
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUP
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import org.junit.Test
-import java.util.Locale
 
 class ProductTest {
 

@@ -27,8 +27,8 @@ import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.NetworkCheckoutRepository
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
-import com.intermarche.moninter.data.network.product.NetworkProductRepository
-import com.intermarche.moninter.data.network.product.ProductApi
+import com.intermarche.moninter.data.network.product.search.NetworkProductSearchRepository
+import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoSource
@@ -46,8 +46,8 @@ import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.SyncedShoppingCart
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
-import com.intermarche.moninter.domain.product.ProductRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.home.HomeViewModel
@@ -173,8 +173,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideProductRepository(productApi: ProductApi): ProductRepository {
-        return NetworkProductRepository(productApi)
+    fun provideProductRepository(productSearchApi: ProductSearchApi): ProductSearchRepository {
+        return NetworkProductSearchRepository(productSearchApi)
     }
 
     @Provides
@@ -184,11 +184,11 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideSearchViewModel(networkInfoStream: NetworkInfoStream,
-                               productRepository: ProductRepository,
+                               productSearchRepository: ProductSearchRepository,
                                shoppingCart: ShoppingCart,
                                localPreferences: LocalPreferences,
                                locale: Locale): SearchViewModel {
-        return SearchViewModel(networkInfoStream, productRepository, shoppingCart, localPreferences, locale)
+        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, localPreferences, locale)
     }
 
     @Provides
@@ -274,11 +274,11 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideFamilyProductListViewModel(productRepository: ProductRepository,
+    fun provideFamilyProductListViewModel(productSearchRepository: ProductSearchRepository,
                                           shoppingCart: ShoppingCart,
                                           localPreferences: LocalPreferences,
                                           locale: Locale): ProductListViewModel {
-        return ProductListViewModel(productRepository, shoppingCart, localPreferences, locale)
+        return ProductListViewModel(productSearchRepository, shoppingCart, localPreferences, locale)
     }
 }
 

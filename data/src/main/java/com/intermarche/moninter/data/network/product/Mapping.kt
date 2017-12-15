@@ -15,10 +15,11 @@ import java.util.Locale
 
 fun ProductJson.toProduct(): Product {
     val type = ProductType.valueOf(type.code)
-    val roundedMeasureUnitPrice: Double
-    roundedMeasureUnitPrice = when (type) {
+    val unitRatio: Int = (unitRatio ?: 0).let { if (it == 0) 1000 else it }
+    val minAmount = minAmount ?: 0
+    val roundedMeasureUnitPrice: Double = when (type) {
         PU -> Math.round(100.0 * price) / 100.0
-        PVI, PUP, PUV, PPV -> Math.round(100.0 * (price * if (unitRatio == 0) 1000 else unitRatio) / weightVolume!!) / 100.0
+        PVI, PUP, PUV, PPV -> Math.round(100.0 * (price * unitRatio / weightVolume)) / 100.0
     }
     val dateFormat = SimpleDateFormat("YYYY-MM-dd", Locale.FRENCH)
     return Product(ean13 = ean13,
@@ -27,8 +28,9 @@ fun ProductJson.toProduct(): Product {
                    conditioning = packaging,
                    volume = weightVolume,
                    price = price,
-                   priceOrigin = priceOrigin,
+                   priceOrigin = null,
                    minQuantity = if (minAmount == 0) pviIncrement else minAmount,
+
                    maxQuantity = maxAmount,
                    quantityInterval = pviIncrement,
                    stock = stock,
@@ -38,10 +40,11 @@ fun ProductJson.toProduct(): Product {
                        PVI, PUP, PPV -> "g"
                        PUV -> "ml"
                    },
-                   measureUnitCalculated = MeasureUnitCalculated(unitSalesPriceType.value, if (unitRatio == 0) 1000 else unitRatio, roundedMeasureUnitPrice),
-                   countdownDiscount = if (promotionEndDate != null) dateFormat.parse(promotionEndDate).time else null,
-                   imageUrl = imageUrl,
+                   measureUnitCalculated = MeasureUnitCalculated(unitSalesPriceType.value, unitRatio, roundedMeasureUnitPrice),
+                   countdownDiscount = null,
+                   imageUrl = imageUrls?.first(),
                    privateData = privateData,
                    stockFlag = stockFlag ?: false
     )
 }
+

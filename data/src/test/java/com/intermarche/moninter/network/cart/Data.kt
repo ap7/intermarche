@@ -24,7 +24,7 @@ class Data {
 
         val responseCartItem1 by lazy {
             ShoppingCartSynchronizeResponse.ShoppingCartJson.ItemJson(
-                    ProductJson(
+                    ShoppingCartSynchronizeResponse.ShoppingCartJson.ItemJson.ProductJson(
                             productId = "3410280026190",
                             privateData = "{\"nfProductId\": 2302}",
                             ean13 = "3410280026190",
@@ -51,7 +51,7 @@ class Data {
 
         val responseCartItem2 by lazy {
             ShoppingCartSynchronizeResponse.ShoppingCartJson.ItemJson(
-                    ProductJson(
+                    ShoppingCartSynchronizeResponse.ShoppingCartJson.ItemJson.ProductJson(
                             productId = "3410280026190",
                             privateData = "{\"nfProductId\": 3462}",
                             ean13 = "3256540010864",

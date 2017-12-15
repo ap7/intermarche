@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.search
 
 import com.google.gson.Gson
+import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.product.ProductJson
@@ -13,16 +15,12 @@ import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
-import com.intermarche.moninter.domain.product.ProductRepository
-import com.intermarche.moninter.domain.product.ProductRepository.Query
-import com.intermarche.moninter.domain.product.SortOrder.CAP_DESC
-import com.intermarche.moninter.domain.product.SortOrder.DEFAULT
-import com.intermarche.moninter.domain.product.SortOrder.PRICE_ASC
+import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
@@ -54,7 +52,7 @@ class SearchViewModelTest {
     val mockitoRule = MockitoJUnit.rule()
 
     @Mock lateinit var networkInfoStream: NetworkInfoStream
-    @Mock lateinit var productRepository: ProductRepository
+    @Mock lateinit var productSearchRepository: ProductSearchRepository
     @Mock lateinit var prefsStorage: PreferencesStorage
 
     private val product = Product(ean13 = "3571492480009",
@@ -87,7 +85,7 @@ class SearchViewModelTest {
         MockitoAnnotations.initMocks(SearchViewModelTest::class.java)
         shoppingCart = MemoryShoppingCart(listOf())
         searchViewModel = SearchViewModel(networkInfoStream,
-                                          productRepository,
+                                          productSearchRepository,
                                           shoppingCart,
                                           IntermarcheLocalPreferences(prefsStorage, Gson()),
                                           locale)
@@ -100,7 +98,7 @@ class SearchViewModelTest {
     @Test
     fun should_compute_search_when_new_query_is_set() {
         given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
-        given(productRepository.searchProduct(any())).will {
+        given(productSearchRepository.searchProduct(any())).will {
             Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(arrayListOf()) }
         }
         val observer = TestObserver<List<ProductCellLayout.Model>>()
@@ -115,7 +113,7 @@ class SearchViewModelTest {
     @Test
     fun should_compute_search_with_sort_order_default_when_no_sort_order_set() {
         given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
-        given(productRepository.searchProduct(Query("pdvId", "query", 0, DEFAULT))).will {
+        given(productSearchRepository.searchProduct(any())).will {
             Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(arrayListOf()) }
         }
 
@@ -134,20 +132,20 @@ class SearchViewModelTest {
         val capDescList3 = mutableListOf<Product>(mockedRandomProductFixedEan(3))
 
         given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
-        given(productRepository.searchProduct(Query("pdvId", "query", 0, DEFAULT))).will {
+        given(productSearchRepository.searchProduct(Query("pdvId", "query"))).will {
             Single.create<List<Product>> { emitter -> emitter.onSuccess(defaultList1) }
         }
-        given(productRepository.searchProduct(Query("pdvId", "query", 0, PRICE_ASC))).will {
+        given(productSearchRepository.searchProduct(Query("pdvId", "query", sortCriteria = Query.SortCriteria.PRICE, sortOrder = Query.SortOrder.ASCENDING))).will {
             Single.create<List<Product>> { emitter -> emitter.onSuccess(priceAscList2) }
         }
-        given(productRepository.searchProduct(Query("pdvId", "query", 0, CAP_DESC))).will {
+        given(productSearchRepository.searchProduct(Query("pdvId", "query", sortCriteria = Query.SortCriteria.PRICE_PER_KILO, sortOrder = Query.SortOrder.DESCENDING))).will {
             Single.create<List<Product>> { emitter -> emitter.onSuccess(capDescList3) }
         }
         val observer = TestObserver<List<ProductCellLayout.Model>>()
         searchViewModel.observeSearchResults().subscribe(observer)
         searchViewModel.setSearchQuery("query")
-        searchViewModel.setSortOrder(PRICE_ASC)
-        searchViewModel.setSortOrder(CAP_DESC)
+        searchViewModel.setSort(Sort.PRICE_ASCENDING)
+        searchViewModel.setSort(Sort.PRICE_PER_KILO_DESCENDING)
 
         observer.assertValueCount(3)
         observer.assertValueAt(0, { it -> it[0].product.ean13 == defaultList1[0].ean13 })
@@ -169,7 +167,7 @@ class SearchViewModelTest {
     fun should_format_search_results() {
         given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
 
-        given(productRepository.searchProduct(any())).will {
+        given(productSearchRepository.searchProduct(any())).will {
             Single.create<List<Product>> { emitter ->
                 emitter.onSuccess(listOf(Product(ean13 = "3571492480009",
                                                  volume = 130,
@@ -207,7 +205,7 @@ class SearchViewModelTest {
     @Test
     fun should_observe_error_when_error_in_search() {
         given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
-        given(productRepository.searchProduct(any())).will {
+        given(productSearchRepository.searchProduct(any())).will {
             Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
         }
 
@@ -230,7 +228,7 @@ class SearchViewModelTest {
     @Test
     fun should_retry_search() {
         given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
-        given(productRepository.searchProduct(any())).will {
+        given(productSearchRepository.searchProduct(any())).will {
             Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
         }
 
@@ -307,7 +305,7 @@ class SearchViewModelTest {
     @Test
     fun should_emit_last_results_whenever_an_observer_subscribes() {
         // Given
-        given(productRepository.searchProduct(any())).will {
+        given(productSearchRepository.searchProduct(any())).will {
             Single.create<List<Product>> { emitter -> emitter.onSuccess(listOf()) }
         }
         searchViewModel.setSearchQuery("Any Query")

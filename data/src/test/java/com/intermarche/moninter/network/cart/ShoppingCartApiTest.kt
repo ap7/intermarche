@@ -1,11 +1,11 @@
 package com.intermarche.moninter.network.cart
 
-import com.intermarche.moninter.utils.MockServer
 import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRequest
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponse
-import com.intermarche.moninter.network.ProductApiTest
+import com.intermarche.moninter.data.network.product.search.ProductSearchApiTest
+import com.intermarche.moninter.utils.MockServer
 import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.RecordedRequest
@@ -69,13 +69,13 @@ class ShoppingCartApiTest {
 
     private fun dispatchSynchronize(request: RecordedRequest, fileName: String) = when {
         request.path.startsWith("/panier/v1/paniers/synchronize") -> {
-            ProductApiTest::class.java.classLoader.getResourceAsStream(fileName).use { stream ->
+            ProductSearchApiTest::class.java.classLoader.getResourceAsStream(fileName).use { stream ->
                 MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
             }
         }
         else -> MockResponse().setResponseCode(404)
     }
 
-    private fun readStringContentFile(fileName: String) = ProductApiTest::class.java.classLoader.getResource(fileName).readText()
+    private fun readStringContentFile(fileName: String) = ProductSearchApiTest::class.java.classLoader.getResource(fileName).readText()
 
 }

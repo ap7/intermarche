@@ -1,13 +1,14 @@
 package com.intermarche.moninter.ui.product.families
 
 import com.intermarche.moninter.core.product.ProductQueryParameters
+import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.update
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.ProductRepository
-import com.intermarche.moninter.domain.product.SortOrder
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.map
@@ -18,7 +19,7 @@ import io.reactivex.functions.BiFunction
 import io.reactivex.rxkotlin.Observables
 import java.util.Locale
 
-class ProductListViewModel(private val productRepository: ProductRepository,
+class ProductListViewModel(private val productSearchRepository: ProductSearchRepository,
                            private val shoppingCart: ShoppingCart,
                            localPreferences: LocalPreferences,
                            private val locale: Locale) {
@@ -28,10 +29,16 @@ class ProductListViewModel(private val productRepository: ProductRepository,
 
     fun observeProductList(category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<List<ProductCellLayout.Model>> {
         return Observables.combineLatest(queryParams.observePagination(),
-                                         queryParams.observeSortOrder(),
-                                         queryParams.observeStore()) { page, sortOrder, storeId -> ProductRepository.Query(storeId, category.name, page, sortOrder) }
+                                         queryParams.observeSort(),
+                                         queryParams.observeStore()) { page, sort, storeId ->
+            Query(storeId = storeId,
+                  categoryId = category.id,
+                  pageIndex = page,
+                  sortCriteria = sort.criteria,
+                  sortOrder = sort.order)
+        }
                 .switchMap { query ->
-                    productRepository.searchProduct(query).toObservable()
+                    productSearchRepository.searchProduct(query).toObservable()
                             .subscribeOn(scheduler)
                             .doOnError { errorsRelay.accept(it) }
                             .retryWhen { errors ->
@@ -42,7 +49,7 @@ class ProductListViewModel(private val productRepository: ProductRepository,
 
     fun retrySearch(): Unit = queryParams.retry()
 
-    fun setSortOrder(sortOrder: SortOrder): Unit = queryParams.setSortOrder(sortOrder)
+    fun setSort(sort: Sort): Unit = queryParams.setSort(sort)
 
     fun observeErrors(): Observable<Throwable> = errorsRelay
 

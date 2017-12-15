@@ -1,0 +1,37 @@
+package com.intermarche.moninter.domain.product.search
+
+data class Query(val storeId: String,
+                 val text: String? = null,
+                 val categoryId: Int? = null,
+                 val pageIndex: Int = 0,
+                 val pageSize: Int = 20,
+                 val sortCriteria: SortCriteria = SortCriteria.RELEVANCE,
+                 val sortOrder: SortOrder = SortOrder.ASCENDING,
+                 val filters: List<Filter> = listOf()) {
+
+    enum class SortCriteria(val value: String) {
+        FAVOURITES("favourites"),
+        RELEVANCE("relevance"),
+        PRICE("price"),
+        PRICE_PER_KILO("price_per_kilo"),
+        BRAND("brand")
+    }
+
+    enum class SortOrder(val value: String) {
+        ASCENDING("ascending"),
+        DESCENDING("descending")
+    }
+
+    data class Filter(val id: Int,
+                      val type: Type,
+                      val name: String,
+                      val productCount: Int) {
+
+        enum class Type(val value: String) {
+            BRAND("brand"),
+            CRITERIA("criteria"),
+            PROMO("promo"),
+            CATEGORY("category")
+        }
+    }
+}

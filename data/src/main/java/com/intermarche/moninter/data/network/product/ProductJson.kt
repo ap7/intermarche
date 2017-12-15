@@ -3,29 +3,25 @@ package com.intermarche.moninter.data.network.product
 import com.google.gson.annotations.SerializedName
 
 data class ProductJson(
-        @SerializedName("productId") val productId: String?,
-        @SerializedName("productEan13") val ean13: String,
-        @SerializedName("productItm8") val itm8: String?,
-        @SerializedName("brand") val brand: String?,
-        @SerializedName("shortLabel") val label: String,
-        @SerializedName("packaging") val packaging: String,
-        @SerializedName("price") val price: Double,
-        @SerializedName("priceNoVat") val priceNoVat: Double? = 0.0,
-        @SerializedName("vatRate") val vatRate: Double = 0.0,
-        @SerializedName("minAmount") val minAmount: Int,
-        @SerializedName("maxAmount") val maxAmount: Int,
-        @SerializedName("productCapacity") val weightVolume: Int?,
+        @SerializedName("idProduit") val productId: String?,
+        @SerializedName("produitEan13") val ean13: String,
+        @SerializedName("productItm8") val itm8: String?,  // Obsolete ?
+        @SerializedName("marque") val brand: String?,
+        @SerializedName("libelle") val label: String,
+        @SerializedName("conditionnement") val packaging: String,
+        @SerializedName("prix") val price: Double,
+        @SerializedName("minAmount") val minAmount: Int?, // TODO
+        @SerializedName("qteMaxPanier") val maxAmount: Int,
+        @SerializedName("capacite") val weightVolume: Int,
         @SerializedName("pviIncrement") val pviIncrement: Int,
-        @SerializedName("unitMeasure") val measureUnit: String?,
-        @SerializedName("productType") val type: ProductTypeJson,
-        @SerializedName("unitSalesPriceType") val unitSalesPriceType: UnitSalesPriceTypeJson,
-        @SerializedName("promotionEndDate") val promotionEndDate: String? = null,
-        @SerializedName("image") val imageUrl: String,
+        @SerializedName("unitMeasure") val measureUnit: String?, // Obsolete ?
+        @SerializedName("typeProduit") val type: ProductTypeJson,
+        @SerializedName("unitePrixVente") val unitSalesPriceType: UnitSalesPriceTypeJson,
+        @SerializedName("dateFinPromo") val promotionEndDate: String? = null,
+        @SerializedName("images") val imageUrls: List<String>?,
         @SerializedName("stock") val stock: Int?,
-        @SerializedName("baseUnit") val unitRatio: Int,
-        @SerializedName("PRIXTTC_ORIGINE") val priceOrigin: Double? = null,
-        @SerializedName("labels") val labels: List<Label>? = null,
-        @SerializedName("infos") val infos: List<Info>? = null,
+        @SerializedName("baseUnit") val unitRatio: Int?, // Obsolete ?
+        @SerializedName("PRIXTTC_ORIGINE") val priceOrigin: Double? = null, // Obsolete ?
         @SerializedName("privateData") val privateData: String? = null,
         @SerializedName("flagStock") val stockFlag: Boolean? = null) {
 

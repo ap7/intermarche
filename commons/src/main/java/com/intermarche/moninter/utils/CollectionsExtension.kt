@@ -13,3 +13,5 @@ fun <T, R> Array<T>.fold(createAccumulator: () -> R, operation: (R, T) -> Unit):
     for (element in this) operation(accumulator, element)
     return accumulator
 }
+
+fun <T> T?.toList(): List<T> = if (this == null) emptyList() else listOf(this)

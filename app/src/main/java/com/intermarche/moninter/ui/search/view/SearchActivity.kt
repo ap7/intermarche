@@ -26,6 +26,7 @@ import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import timber.log.Timber
 import javax.inject.Inject
 
 
@@ -80,7 +81,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         sortOrderDrawerManager = SortOrderDrawerManager(findViewById(R.id.navigable_drawer_layout)).apply {
             onSortChangedListener = {
                 productListViewManager.onLoading()
-                viewModel.setSortOrder(it)
+                viewModel.setSort(it)
             }
         }
     }
@@ -110,6 +111,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { error ->
+                    Timber.w(error)
                     productListViewManager.onError()
                     val message = when (error) {
                         is NetworkUnavailableException, is ServiceUnavailableException -> R.string.error_service_unavailable

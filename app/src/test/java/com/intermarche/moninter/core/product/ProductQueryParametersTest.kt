@@ -1,7 +1,8 @@
 package com.intermarche.moninter.core.product
 
+import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.product.SortOrder
+import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.given
@@ -47,10 +48,10 @@ class ProductQueryParametersTest {
     @Test
     fun should_init_sort_order() {
         // Then
-        queryParams.observeSortOrder()
+        queryParams.observeSort()
                 .test()
                 .assertValueCount(1)
-                .assertValue(SortOrder.DEFAULT)
+                .assertValue(Sort.DEFAULT)
                 .assertNotComplete()
                 .assertNoErrors()
     }
@@ -58,12 +59,12 @@ class ProductQueryParametersTest {
     @Test
     fun should_trigger_sort_order() {
         // When
-        queryParams.setSortOrder(SortOrder.PRICE_ASC)
+        queryParams.setSort(Sort.PRICE_ASCENDING)
         // Then
-        queryParams.observeSortOrder()
+        queryParams.observeSort()
                 .test()
                 .assertValueCount(2)
-                .assertValues(SortOrder.DEFAULT, SortOrder.PRICE_ASC)
+                .assertValues(Sort.DEFAULT, Sort.PRICE_ASCENDING)
                 .assertNotComplete()
                 .assertNoErrors()
     }
@@ -100,6 +101,37 @@ class ProductQueryParametersTest {
         observer.assertValueCount(1)
                 .assertNotComplete()
                 .assertNoErrors()
+    }
+
+
+    @Test
+    fun should_sort_be_price_ascending() {
+        Truth.assertThat(Sort.PRICE_ASCENDING.criteria).isEqualTo(Query.SortCriteria.PRICE)
+        Truth.assertThat(Sort.PRICE_ASCENDING.order).isEqualTo(Query.SortOrder.ASCENDING)
+    }
+
+    @Test
+    fun should_sort_be_price_descending() {
+        Truth.assertThat(Sort.PRICE_DESCENDING.criteria).isEqualTo(Query.SortCriteria.PRICE)
+        Truth.assertThat(Sort.PRICE_DESCENDING.order).isEqualTo(Query.SortOrder.DESCENDING)
+    }
+
+
+    @Test
+    fun should_sort_be_price_per_kilo_ascending() {
+        Truth.assertThat(Sort.PRICE_PER_KILO_ASCENDING.criteria).isEqualTo(Query.SortCriteria.PRICE_PER_KILO)
+        Truth.assertThat(Sort.PRICE_PER_KILO_ASCENDING.order).isEqualTo(Query.SortOrder.ASCENDING)
+    }
+
+    @Test
+    fun should_sort_be_price_per_kilo_descending() {
+        Truth.assertThat(Sort.PRICE_PER_KILO_DESCENDING.criteria).isEqualTo(Query.SortCriteria.PRICE_PER_KILO)
+        Truth.assertThat(Sort.PRICE_PER_KILO_DESCENDING.order).isEqualTo(Query.SortOrder.DESCENDING)
+    }
+
+    @Test
+    fun should_sort_be_relevance() {
+        Truth.assertThat(Sort.DEFAULT.criteria).isEqualTo(Query.SortCriteria.RELEVANCE)
     }
 }
 

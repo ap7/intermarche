@@ -1,17 +1,17 @@
 package com.intermarche.moninter.ui.product.families
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.ProductRepository
-import com.intermarche.moninter.domain.product.SortOrder
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -31,7 +31,7 @@ class ProductListViewModelTest {
 
     private lateinit var locale: Locale
     private lateinit var shoppingCart: ShoppingCart
-    private lateinit var repository: ProductRepository
+    private lateinit var repository: ProductSearchRepository
     private lateinit var localPreferences: LocalPreferences
     private lateinit var viewModel: ProductListViewModel
 
@@ -116,7 +116,7 @@ class ProductListViewModelTest {
         given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(listOf())))
         // When
         val observer = viewModel.observeProductList(category).test()
-        viewModel.setSortOrder(SortOrder.PRICE_ASC)
+        viewModel.setSort(Sort.PRICE_ASCENDING)
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()

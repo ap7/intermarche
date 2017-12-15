@@ -11,12 +11,12 @@ import android.widget.CheckedTextView
 import android.widget.ListView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
-import com.intermarche.moninter.domain.product.SortOrder
+import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.utils.inflate
 
 class SortOrderDrawerManager(private val sortDrawer: DrawerLayout) {
 
-    var onSortChangedListener: ((SortOrder) -> Unit)? = null
+    var onSortChangedListener: ((Sort) -> Unit)? = null
 
     private val itemListView = sortDrawer.findViewById<ListView>(id.navigable_drawer_list_view)
     private val adapter = SortOrderAdapter(sortDrawer.context)
@@ -26,7 +26,7 @@ class SortOrderDrawerManager(private val sortDrawer: DrawerLayout) {
             addHeaderView(sortDrawer.context.inflate(R.layout.search_sort_header), null, false)
             adapter = this@SortOrderDrawerManager.adapter
             setOnItemClickListener { _, _, position, _ ->
-                onSortChangedListener?.invoke(adapter.getItem(position) as SortOrder)
+                onSortChangedListener?.invoke(adapter.getItem(position) as Sort)
                 this@SortOrderDrawerManager.adapter.notifyDataSetChanged()
                 closeDrawer()
             }
@@ -43,7 +43,7 @@ class SortOrderDrawerManager(private val sortDrawer: DrawerLayout) {
     }
 
     class SortOrderAdapter(val context: Context) : BaseAdapter() {
-        private val data = SortOrder.values()
+        private val data = Sort.values()
 
         override fun getView(position: Int, view: View?, parent: ViewGroup?): View {
             val convertView = view?.let { it as CheckedTextView } ?: context.inflate(R.layout.search_sort_order_item, parent) as CheckedTextView
@@ -51,16 +51,16 @@ class SortOrderDrawerManager(private val sortDrawer: DrawerLayout) {
                                              if (convertView.isChecked) R.style.AppTheme_TextAppearance_Title_H4 else R.style.AppTheme_TextAppearance_Black)
             return convertView.apply {
                 setText(when (data[position]) {
-                            SortOrder.DEFAULT -> R.string.search_sort_default
-                            SortOrder.PRICE_ASC -> R.string.search_sort_price_asc
-                            SortOrder.PRICE_DESC -> R.string.search_sort_price_desc
-                            SortOrder.CAP_ASC -> R.string.search_sort_price_cap_asc
-                            SortOrder.CAP_DESC -> R.string.search_sort_price_cap_desc
+                            Sort.DEFAULT -> R.string.search_sort_default
+                            Sort.PRICE_ASCENDING -> R.string.search_sort_price_asc
+                            Sort.PRICE_DESCENDING -> R.string.search_sort_price_desc
+                            Sort.PRICE_PER_KILO_ASCENDING -> R.string.search_sort_price_cap_asc
+                            Sort.PRICE_PER_KILO_DESCENDING -> R.string.search_sort_price_cap_desc
                         })
             }
         }
 
-        override fun getItem(position: Int): SortOrder {
+        override fun getItem(position: Int): Sort {
             return data[position]
         }
 

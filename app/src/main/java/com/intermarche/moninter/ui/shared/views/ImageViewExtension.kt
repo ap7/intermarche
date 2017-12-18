@@ -9,13 +9,12 @@ import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.bumptech.glide.request.RequestOptions
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.glide.GrayscaleTransformation
-import com.intermarche.moninter.utils.fold
 
 
 fun ImageView.loadUrl(url: String?, vararg options: ImageOption) {
     loadUrl(url, { requestBuilder ->
-        options.fold({ RequestOptions() },
-                     { requestOptions, option -> option.apply(requestOptions, context) })?.let { requestBuilder.apply(it) }
+        options.fold<ImageOption, RequestOptions?>(null, { acc, option -> (acc ?: RequestOptions()).apply { option.apply(this, context) } })
+                ?.let { requestBuilder.apply(it) }
     })
 }
 
@@ -25,8 +24,8 @@ private fun ImageView.loadUrl(url: String?, configure: ((RequestBuilder<Drawable
 
 fun ImageView.loadResource(res: Int?, vararg options: ImageOption) {
     loadResource(res, { requestBuilder ->
-        options.fold({ RequestOptions() },
-                     { requestOptions, option -> option.apply(requestOptions, context) })?.let { requestBuilder.apply(it) }
+        options.fold<ImageOption, RequestOptions?>(null, { acc, option -> (acc ?: RequestOptions()).apply { option.apply(this, context) } })
+                ?.let { requestBuilder.apply(it) }
     })
 }
 

@@ -188,7 +188,8 @@
         <item quantity="one">%d produit</item>
         <item quantity="other">%d produits</item>
     </plurals>
-    <string name="product_list_header_sort_order">Trier</string>
+    <string name="product_list_header_filter">Filtrer</string>
+    <string name="product_list_header_sort">Trier</string>
 
     <plurals name="quantity_picker_insufficient_stock">
         <item quantity="zero">Bientôt disponible</item>
@@ -203,7 +204,13 @@
     <string name="error_unexpected">Une erreur inattendue s\'est produite</string>
     <string name="error_no_network">Oups! Il semblerait que vous soyez coupé du monde :/</string>
 
+    <!-- Search -->
     <string name="search_error_business">Une erreur métier s\'est produite</string>
+    <string name="search_filter_title">Filtres</string>
+    <string name="search_filter_group_promos">Promos</string>
+    <string name="search_filter_group_brands">Marques</string>
+    <string name="search_filter_group_categories">Sous-Familles</string>
+    <string name="search_filter_group_all">Tout</string>
     <string name="search_product_see_details">Voir plus de détails</string>
     <string name="search_product_unavailable">Bientôt disponible</string>
     <string name="search_product_unavailable_flash">Victime de son succès</string>
@@ -220,6 +227,7 @@
     <string name="search_sort_title">Trier par</string>
     <string name="search_zero_results">Aucun Résultat</string>
 
+    <!-- Sign-In -->
     <string name="signin_action_go_ime">Se connecter</string>
     <string name="signin_action_next">@string/next</string>
     <string name="signin_action_next_ime">@string/next</string>
@@ -469,7 +477,6 @@
 
     <!--  Universes -->
     <string name="universes_empty">Aucun Résultat</string>
-
 
 
     <string-array name="months">

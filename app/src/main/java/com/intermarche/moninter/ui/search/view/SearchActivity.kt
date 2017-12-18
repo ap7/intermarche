@@ -18,7 +18,8 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogIn
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
-import com.intermarche.moninter.ui.shared.views.product.SortOrderDrawerManager
+import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
+import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
@@ -62,7 +63,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                                         findViewById(R.id.search_emptyview),
                                                         findViewById(R.id.product_list_header),
                                                         findViewById(R.id.search_progressbar),
-                                                        this)
+                                                        this,
+                                                        filterEnabled = false)
 
         searchView.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
@@ -78,7 +80,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             }
         })
 
-        sortOrderDrawerManager = SortOrderDrawerManager(findViewById(R.id.navigable_drawer_layout)).apply {
+        navigationDrawerContentView.addView(R.layout.search_sort)
+        sortOrderDrawerManager = SortOrderDrawerManager(drawerLayout).apply {
             onSortChangedListener = {
                 productListViewManager.onLoading()
                 viewModel.setSort(it)
@@ -91,7 +94,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         disposables += viewModel.observeNetworkInfo()
                 .filter { !it.isConnected }
                 .subscribe {
-                    snackbars += displaySnackbar(view = viewContainer,
+                    snackbars += displaySnackbar(view = contentView,
                                                  messageResId = R.string.search_snackbar_no_network,
                                                  actionResId = R.string.search_snackbar_cta_ok,
                                                  duration = Snackbar.LENGTH_INDEFINITE) { snackbar ->
@@ -103,8 +106,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { results ->
                     snackbars.forEach { it.dismiss() }
-                    productListViewManager.setTotalItemCount(results.size)
-                    productListViewManager.setData(results)
+                    productListViewManager.setData(totalItemCount = results.size,
+                                                   filterCount = 0,
+                                                   items = results)
                 }
 
         disposables += viewModel.observeErrors()
@@ -119,7 +123,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                         else -> R.string.error_unexpected
                     }
 
-                    displaySnackbar(view = viewContainer,
+                    displaySnackbar(view = contentView,
                                     messageResId = message,
                                     actionResId = R.string.search_snackbar_cta_retry,
                                     duration = Snackbar.LENGTH_INDEFINITE) { snackbar ->
@@ -149,6 +153,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onRestoreInstanceState(savedInstanceState: Bundle) {
         super.onRestoreInstanceState(savedInstanceState)
         productListViewManager.onRestoreInstanceState(savedInstanceState)
+    }
+
+    override fun onBackPressed() {
+        if (sortOrderDrawerManager.isDrawerOpen()) sortOrderDrawerManager.closeDrawer()
+        else super.onBackPressed()
     }
 
     override fun onSupportNavigateUp(): Boolean {

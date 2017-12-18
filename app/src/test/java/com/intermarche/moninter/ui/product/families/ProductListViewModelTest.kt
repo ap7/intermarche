@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
@@ -51,7 +52,7 @@ class ProductListViewModelTest {
     @Test
     fun should_trigger_product_list() {
         // Given
-        given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(listOf(product))))
+        given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(mock())))
         val errorObserver = viewModel.observeErrors().test()
         // When
         val observer = viewModel.observeProductList(category).test()
@@ -59,7 +60,6 @@ class ProductListViewModelTest {
         observer.assertNotComplete()
                 .assertNoErrors()
                 .assertValueCount(1)
-                .assertValueAt(0) { it.size == 1 }
         errorObserver.assertNotComplete()
                 .assertNoErrors()
                 .assertValueCount(0)
@@ -86,14 +86,14 @@ class ProductListViewModelTest {
         // Given
         var triggerError = true
         given(repository.searchProduct(any()))
-                .willReturn(Single.fromObservable(Observable.fromCallable<List<Product>> {
+                .willReturn(Single.fromObservable(Observable.fromCallable<ProductList> {
                     when (triggerError) {
                         true -> {
                             triggerError = false
                             throw Exception()
                         }
                         else -> {
-                            listOf()
+                            mock()
                         }
                     }
                 }))
@@ -113,7 +113,7 @@ class ProductListViewModelTest {
     @Test
     fun should_sort() {
         // Given
-        given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(listOf())))
+        given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(mock())))
         // When
         val observer = viewModel.observeProductList(category).test()
         viewModel.setSort(Sort.PRICE_ASCENDING)

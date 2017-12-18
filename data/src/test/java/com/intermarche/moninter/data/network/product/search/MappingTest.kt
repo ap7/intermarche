@@ -40,4 +40,57 @@ class MappingTest {
     fun should_map_criteria_to_marque() {
         Truth.assertThat(Query.SortCriteria.BRAND.toJson()).isEqualTo("MARQUE")
     }
+
+    @Test
+    fun should_map_int_to_filter_brand() {
+        Truth.assertThat(1.toFilterType()).isEqualTo(Query.Filter.Type.BRAND)
+    }
+
+    @Test
+    fun should_map_int_to_filter_criteria() {
+        Truth.assertThat(2.toFilterType()).isEqualTo(Query.Filter.Type.CRITERIA)
+    }
+
+    @Test
+    fun should_map_int_to_filter_promo() {
+        Truth.assertThat(3.toFilterType()).isEqualTo(Query.Filter.Type.PROMO)
+    }
+
+    @Test
+    fun should_map_int_to_filter_category() {
+        Truth.assertThat(4.toFilterType()).isEqualTo(Query.Filter.Type.CATEGORY)
+    }
+
+    @Test
+    fun should_map_filter_brand_to_json() {
+        Truth.assertThat(Query.Filter.Type.BRAND.toJson()).isEqualTo(1)
+    }
+
+    @Test
+    fun should_map_filter_criteria_to_json() {
+        Truth.assertThat(Query.Filter.Type.CRITERIA.toJson()).isEqualTo(2)
+    }
+
+    @Test
+    fun should_map_filter_promo_to_json() {
+        Truth.assertThat(Query.Filter.Type.PROMO.toJson()).isEqualTo(3)
+    }
+
+    @Test
+    fun should_map_filter_category_to_json() {
+        Truth.assertThat(Query.Filter.Type.CATEGORY.toJson()).isEqualTo(4)
+    }
+
+    @Test
+    fun should_map_filter_to_json() {
+        Truth.assertThat(filter.toJson()).isEqualTo(filterJson)
+    }
+
+    @Test
+    fun should_map_json_to_filter() {
+        Truth.assertThat(filterJson.toFilter()).isEqualTo(filter)
+    }
 }
+
+private val filter = Query.Filter(3, Query.Filter.Type.BRAND, "name", 2)
+private val filterJson = ProductSearchFilterJson(3, 1, "name", 2)

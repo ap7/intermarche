@@ -6,6 +6,7 @@ import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.search.FilterGroup
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
@@ -13,12 +14,15 @@ import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
+import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.unsafeLazy
+import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
 import javax.inject.Inject
@@ -38,6 +42,10 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     @Inject lateinit var viewModel: ProductFamiliesViewModel
     private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager) }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
+    private val filterDrawerManager by unsafeLazy {
+        navigationDrawerContentView.addView(R.layout.search_filter)
+        FilterDrawerManager(drawerLayout)
+    }
 
     private val disposables = CompositeDisposable()
     private lateinit var parentCategory: ProductCategory
@@ -76,6 +84,11 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         super.onPause()
     }
 
+    override fun onBackPressed() {
+        if (filterDrawerManager.isOpen()) filterDrawerManager.close()
+        else super.onBackPressed()
+    }
+
     override fun onSupportNavigateUp() = finish().let { true }
 
 
@@ -89,6 +102,17 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
 
     override fun showQuantityPicker(product: Product) {
         QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.ean13)?.units)
+    }
+
+    /* ***************** */
+    /*       Filters     */
+    /* ***************** */
+
+    override fun showFilters(filtersObservable: Observable<Collection<FilterGroup>>) {
+        filterDrawerManager.apply {
+            setFilters(filtersObservable)
+            open()
+        }
     }
 
 }

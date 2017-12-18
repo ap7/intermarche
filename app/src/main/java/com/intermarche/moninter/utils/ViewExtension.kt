@@ -4,12 +4,14 @@ import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.content.res.TypedArray
 import android.support.design.widget.TextInputLayout
+import android.support.v7.widget.Toolbar
 import android.text.Editable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewStub
 import com.intermarche.moninter.utils.AnimationDuration.MEDIUM
+import com.intermarche.moninter.utils.AnimationDuration.VERY_SHORT
 import io.reactivex.Observable
 import io.reactivex.android.MainThreadDisposable
 
@@ -36,15 +38,28 @@ fun View.fadeIn(duration: AnimationDuration = MEDIUM) {
     }
 }
 
-fun View.fadeOut(duration: AnimationDuration = MEDIUM, gone: Boolean = false) {
+fun View.fadeOut(duration: AnimationDuration = MEDIUM, gone: Boolean = false, onEnd: (() -> Unit)? = null) {
     if (visibility == View.VISIBLE) {
         animate().alpha(0.0f)
                 .setDuration(duration.duration)
                 .setListener(object : AnimatorListenerAdapter() {
                     override fun onAnimationEnd(animation: Animator) {
                         visibility = if (gone) View.GONE else View.INVISIBLE
+                        onEnd?.invoke()
                     }
                 })
+    }
+}
+
+fun View.blink(doWhenHidden: (() -> Unit)? = null) {
+    if (visibility == View.VISIBLE) {
+        fadeOut(duration = VERY_SHORT) {
+            doWhenHidden?.invoke()
+            fadeIn(duration = VERY_SHORT)
+        }
+    } else {
+        doWhenHidden?.invoke()
+        fadeIn(duration = VERY_SHORT)
     }
 }
 
@@ -74,7 +89,7 @@ fun View.go(animated: Boolean = false) {
 }
 
 enum class AnimationDuration(val duration: Long) {
-    SHORT(200), MEDIUM(400), LONG(600)
+    VERY_SHORT(100), SHORT(200), MEDIUM(400), LONG(600)
 }
 
 // TextView
@@ -104,8 +119,7 @@ inline fun ViewGroup.forEachChild(f: (View) -> Unit) {
 
 fun ViewGroup.inflate(layoutId: Int): View = LayoutInflater.from(context).inflate(layoutId, this, false)
 
-fun ViewGroup.addView(layoutId: Int) = inflate(layoutId).also { this.addView(it) }
-
+fun ViewGroup.addView(layoutId: Int): View = inflate(layoutId).also { this.addView(it) }
 
 
 fun <T : View> T.observeClicks(): Observable<T> {
@@ -116,3 +130,7 @@ fun <T : View> T.observeClicks(): Observable<T> {
         })
     }
 }
+
+// Toolbar
+
+fun Toolbar.removeNavigationOnClickListener() = setNavigationOnClickListener(null)

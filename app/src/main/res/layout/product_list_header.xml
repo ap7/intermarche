@@ -6,13 +6,13 @@
     android:layout_width="match_parent"
     android:layout_height="@dimen/value_40dp"
     android:background="@drawable/bg_product_list_header"
+    android:gravity="center"
     android:orientation="horizontal"
     android:visibility="gone"
-    android:gravity="center"
-    tools:visibility="visible"
-    tools:showIn="@layout/search_activity">
+    tools:showIn="@layout/search_activity"
+    tools:visibility="visible">
 
-    <TextView android:id="@+id/product_list_header_results_nbr"
+    <TextView android:id="@+id/product_list_header_count"
               android:layout_width="0dp"
               android:layout_height="wrap_content"
               android:layout_weight="1"
@@ -20,17 +20,36 @@
               android:paddingStart="@dimen/value_16dp"
               tools:text="12 résultats"/>
 
-    <TextView android:id="@+id/product_list_header_sort_order"
+    <TextView android:id="@+id/product_list_header_sort"
               style="@style/AppTheme.TextAppearance.Title.H4"
               android:layout_width="wrap_content"
               android:layout_height="match_parent"
               android:background="?selectableItemBackground"
-              android:gravity="center_vertical|end"
-              android:text="@string/product_list_header_sort_order"
+              android:clickable="true"
+              android:focusable="true"
+              android:gravity="center_vertical"
               android:paddingEnd="@dimen/value_16dp"
               android:paddingStart="@dimen/value_16dp"
-              android:focusable="true"
+              android:text="@string/product_list_header_sort"
+              android:visibility="gone"
+              tools:visibility="visible"/>
+
+    <View android:id="@+id/product_list_header_separator"
+          style="@style/separatorVertical"
+          android:layout_width="1dp"
+          android:layout_height="@dimen/value_16dp"/>
+
+    <TextView android:id="@+id/product_list_header_filter"
+              style="@style/AppTheme.TextAppearance.Title.H4"
+              android:layout_width="wrap_content"
+              android:layout_height="match_parent"
+              android:background="?selectableItemBackground"
               android:clickable="true"
+              android:focusable="true"
+              android:gravity="center_vertical"
+              android:paddingEnd="@dimen/value_16dp"
+              android:paddingStart="@dimen/value_16dp"
+              android:text="@string/product_list_header_filter"
               android:visibility="gone"
               tools:visibility="visible"/>
 

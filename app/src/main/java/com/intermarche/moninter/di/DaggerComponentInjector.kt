@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 
 class DaggerComponentInjector(private val application: MonInterApplication) {
 
@@ -26,10 +27,12 @@ class DaggerComponentInjector(private val application: MonInterApplication) {
                 .build()
     }
 
-    fun checkoutComponent(checkoutMethods: CheckoutMethods? = null): CheckoutComponent {
+    fun checkoutComponent(checkoutMethods: CheckoutMethods? = null,
+                          cartSummary: ShoppingCartSummary? = null): CheckoutComponent {
         return checkoutComponent ?: application.component.checkoutComponentBuilder()
                 .checkoutModule(CheckoutModule())
                 .apply { checkoutMethods?.let { checkoutMethods(it) } }
+                .apply { cartSummary?.let { cartSummary(it) } }
                 .build().apply { checkoutComponent = this }
     }
 

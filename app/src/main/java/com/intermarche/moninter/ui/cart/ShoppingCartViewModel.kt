@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -48,6 +49,12 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     private fun validateCart(checkoutMethods: CheckoutMethods): CheckoutMethods {
         val minAmount = checkoutMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount ?: throw NoDeliveryOptionsException()
         return if (minAmount <= shoppingCart.totalPrice) checkoutMethods else throw MinimumOrderAmountNotReachedException(PriceFormatter.format(locale, currency, minAmount))
+    }
+
+    fun getCartSummary(): ShoppingCartSummary {
+        return ShoppingCartSummary(shoppingCart.totalPrice,
+                                   PriceFormatter.format(locale, currency, shoppingCart.totalPrice),
+                                   shoppingCart.countTotal)
     }
 
     class MinimumOrderAmountNotReachedException(minDeliveryAmount: String) : BusinessException(minDeliveryAmount)

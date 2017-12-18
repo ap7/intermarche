@@ -9,21 +9,21 @@
 
     <!-- DELIVERY METHOD DESCRIPTION -->
     <ImageView
-        android:id="@+id/delivery_shipping_icon"
+        android:id="@+id/delivery_icon"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:contentDescription="@null"
         android:paddingEnd="@dimen/value_4dp"
         android:paddingStart="@dimen/value_4dp"
         android:tint="@color/intermarche_black"
-        app:layout_constraintBottom_toTopOf="@+id/delivery_shipping_slots_header"
+        app:layout_constraintBottom_toTopOf="@+id/delivery_slots_header"
         app:layout_constraintEnd_toStartOf="@id/delivery_vertical_guideline"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/ic_shipping"/>
 
     <TextView
-        android:id="@+id/delivery_shipping_title"
+        android:id="@+id/delivery_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginEnd="@dimen/value_16dp"
@@ -31,37 +31,37 @@
         android:ellipsize="end"
         android:text="@string/delivery_shipping_fragment_subtitle"
         android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-        app:layout_constraintBottom_toTopOf="@+id/delivery_shipping_detail"
+        app:layout_constraintBottom_toTopOf="@+id/delivery_detail"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/delivery_vertical_guideline"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_chainStyle="packed"/>
 
     <TextView
-        android:id="@+id/delivery_shipping_detail"
+        android:id="@+id/delivery_detail"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/value_16dp"
         android:layout_marginEnd="@dimen/value_16dp"
         android:layout_marginTop="@dimen/value_4dp"
         android:text="@string/delivery_shipping_fragment_desc"
-        app:layout_constraintBottom_toTopOf="@+id/delivery_shipping_slots_header"
+        app:layout_constraintBottom_toTopOf="@+id/delivery_slots_header"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/delivery_vertical_guideline"
-        app:layout_constraintTop_toBottomOf="@+id/delivery_shipping_title"/>
+        app:layout_constraintTop_toBottomOf="@+id/delivery_title"/>
 
     <!-- SLOT HEADER -->
     <TextView
-        android:id="@+id/delivery_shipping_slots_header"
+        android:id="@+id/delivery_slots_header"
         android:layout_width="0dp"
         android:layout_height="@dimen/value_48dp"
         android:layout_marginTop="@dimen/value_16dp"
         android:background="@drawable/bg_section"
-        android:text="@string/delivery_fragment_delivery_slots_title"
+        android:text="@string/delivery_fragment_slots_title"
         android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/delivery_shipping_detail"/>
+        app:layout_constraintTop_toBottomOf="@+id/delivery_detail"/>
 
     <!-- SLOT DETAIL -->
     <include layout="@layout/time_slot_detail"
@@ -69,7 +69,7 @@
              android:layout_height="wrap_content"
              app:layout_constraintEnd_toEndOf="parent"
              app:layout_constraintStart_toStartOf="parent"
-             app:layout_constraintTop_toBottomOf="@+id/delivery_shipping_slots_header"/>
+             app:layout_constraintTop_toBottomOf="@+id/delivery_slots_header"/>
 
     <View style="@style/separatorHorizontal"
           app:layout_constraintTop_toBottomOf="@id/time_slot_detail"/>
@@ -81,5 +81,17 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         app:layout_constraintGuide_begin="@dimen/value_64dp"/>
+
+    <include layout="@layout/delivery_empty_view"
+             android:visibility="gone"/>
+
+    <android.support.constraint.Group
+        android:id="@+id/delivery_filled_view_group"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:visibility="visible"
+        app:constraint_referenced_ids="time_slot_detail, delivery_slots_header, store_description
+        ,delivery_store_icon, delivery_store_header, delivery_detail, delivery_title
+        ,delivery_icon"/>
 
 </android.support.constraint.ConstraintLayout>

@@ -12,7 +12,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
-import com.intermarche.moninter.ui.shared.views.StoreViewManager
+import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
@@ -34,7 +34,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
 
     @Inject override lateinit var viewModel: LoyaltyFlowViewModel
 
-    private lateinit var storeViewManager: StoreViewManager
+    private lateinit var storeInfoViewManager: StoreInfoViewManager
     private val storeChange by bindView<TextView>(R.id.loyalty_store_selectedstore_change)
     private val drive by bindView<ImageView>(R.id.loyalty_store_cell_drive)
     private val drivePedestrian by bindView<ImageView>(R.id.loyalty_store_cell_drive_pedestrian)
@@ -60,13 +60,13 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
             setOnClickListener { StoreLocatorActivity.startForResult(this@LoyaltyStoreActivity, 1, StoreType.LOYALTY) }
         }
 
-        storeViewManager = StoreViewManager(rootView)
+        storeInfoViewManager = StoreInfoViewManager(rootView)
         nextButton.setOnClickListener { goTo(LoyaltyFormActivity.createIntent(this)) }
     }
 
     private fun storeObtained(store: Store) {
         viewModel.form.loyaltyStoreId = store.id
-        storeViewManager.bindStore(store)
+        storeInfoViewManager.bindStore(store)
         toggleServices(StoreService.from(store))
     }
 

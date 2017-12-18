@@ -172,7 +172,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 .doFinally { view.stopLoading() }
                 .subscribe(
                         {
-                            injector.checkoutComponent(it)
+                            injector.checkoutComponent(it, viewModel.getCartSummary())
                             goTo(DeliveryMethodsActivity.createIntent(this))
                         },
                         { e ->

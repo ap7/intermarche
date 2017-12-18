@@ -8,14 +8,12 @@ import android.support.v4.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.ui.shared.views.StoreViewManager
-import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
@@ -24,10 +22,8 @@ import javax.inject.Inject
 class DeliveryPickupFragment : Fragment() {
 
     @Inject lateinit var viewModel: CheckoutViewModel
-    private val subtitle by bindView<TextView>(R.id.delivery_pickup_title)
 
-    private lateinit var storeViewManager: StoreViewManager
-    private lateinit var slotViewManager: SlotViewManager
+    private lateinit var viewManager: DeliveryTabViewManager
 
     private val disposable = CompositeDisposable()
 
@@ -48,15 +44,22 @@ class DeliveryPickupFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        if (viewModel.isSingleMode()) {
-            subtitle.text = getString(R.string.delivery_fragment_full_title,
-                                      getString(R.string.delivery_pickup_fragment_title),
-                                      getString(R.string.delivery_pickup_fragment_subtitle))
-        }
-        storeViewManager = StoreViewManager(view)
-        slotViewManager = SlotViewManager(view.findViewById(R.id.time_slot_detail), viewModel.deliveryMethods[Store.AccessMode.PICKUP]!!) {
-            startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.PICKUP),
-                                   SLOT_PICKER_REQUEST_CODE)
+        viewManager = DeliveryTabViewManager(view = view,
+                                             storeInfoViewManager = StoreInfoViewManager(view),
+                                             slotInfoView = SlotInfoView(view.findViewById(R.id.time_slot_detail),
+                                                                         viewModel.pickupDeliveryMethod!!) {
+                                                 startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.PICKUP),
+                                                                        SLOT_PICKER_REQUEST_CODE)
+                                             },
+                                             emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
+                                                                           R.drawable.img_pickup, viewModel.pickupDeliveryMethod!!.minAmountLabel()))
+
+        if (viewModel.isPickupEmptyState) {
+            viewManager.showEmptyView()
+        } else {
+            if (viewModel.isSingleMode) viewManager.setSubtitle(getString(R.string.delivery_fragment_full_title,
+                                                                          getString(R.string.delivery_pickup_fragment_title),
+                                                                          getString(R.string.delivery_pickup_fragment_subtitle)))
         }
     }
 
@@ -65,15 +68,15 @@ class DeliveryPickupFragment : Fragment() {
         disposable += viewModel.observeDriveStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe(storeViewManager::bindStore)
+                .subscribe(viewManager::bindStore)
         disposable += viewModel.observeSelectedSlot()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe {
                     if (it.method == Store.AccessMode.PICKUP) {
-                        slotViewManager.bindSlot(it.timeSlot)
+                        viewManager.bindSlot(it.timeSlot)
                     } else {
-                        slotViewManager.clear()
+                        viewManager.clearSlotView()
                     }
                 }
     }

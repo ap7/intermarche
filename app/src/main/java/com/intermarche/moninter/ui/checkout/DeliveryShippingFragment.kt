@@ -8,13 +8,11 @@ import android.support.v4.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
@@ -23,12 +21,10 @@ import javax.inject.Inject
 class DeliveryShippingFragment : Fragment() {
 
     @Inject lateinit var viewModel: CheckoutViewModel
-    private val subtitle by bindView<TextView>(R.id.delivery_shipping_title)
 
+    private lateinit var viewManager: DeliveryTabViewManager
 
     private val disposable = CompositeDisposable()
-
-    private lateinit var slotViewManager: SlotViewManager
 
     companion object {
         private val SLOT_PICKER_REQUEST_CODE = Activity.RESULT_FIRST_USER + 1
@@ -47,14 +43,21 @@ class DeliveryShippingFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        if (viewModel.isSingleMode()) {
-            subtitle.text = getString(R.string.delivery_fragment_full_title,
-                                      getString(R.string.delivery_shipping_fragment_title),
-                                      getString(R.string.delivery_shipping_fragment_subtitle))
-        }
-        slotViewManager = SlotViewManager(view.findViewById(R.id.time_slot_detail), viewModel.deliveryMethods[Store.AccessMode.SHIPPING]!!) {
-            startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.SHIPPING),
-                                   SLOT_PICKER_REQUEST_CODE)
+        viewManager = DeliveryTabViewManager(view = view,
+                                             slotInfoView = SlotInfoView(view.findViewById(R.id.time_slot_detail),
+                                                                         viewModel.pickupDeliveryMethod!!) {
+                                                 startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.SHIPPING),
+                                                                        SLOT_PICKER_REQUEST_CODE)
+                                             },
+                                             emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
+                                                                           R.drawable.img_shipping, viewModel.shippingDeliveryMethod!!.minAmountLabel()))
+
+        if (viewModel.isShippingEmptyState) {
+            viewManager.showEmptyView()
+        } else {
+            if (viewModel.isSingleMode) viewManager.setSubtitle(getString(R.string.delivery_fragment_full_title,
+                                                                          getString(R.string.delivery_shipping_fragment_title),
+                                                                          getString(R.string.delivery_shipping_fragment_subtitle)))
         }
     }
 
@@ -65,9 +68,9 @@ class DeliveryShippingFragment : Fragment() {
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe {
                     if (it.method == Store.AccessMode.SHIPPING) {
-                        slotViewManager.bindSlot(it.timeSlot)
+                        viewManager.bindSlot(it.timeSlot)
                     } else {
-                        slotViewManager.clear()
+                        viewManager.clearSlotView()
                     }
                 }
     }

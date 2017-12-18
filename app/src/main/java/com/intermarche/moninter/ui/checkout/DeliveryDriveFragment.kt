@@ -13,7 +13,7 @@ import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.ui.shared.views.StoreInfoView
+import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
@@ -45,14 +45,14 @@ class DeliveryDriveFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         viewManager = DeliveryTabViewManager(view = view,
-                                             storeInfoView = StoreInfoView(view),
+                                             storeInfoViewManager = StoreInfoViewManager(view),
                                              slotInfoView = SlotInfoView(view.findViewById(R.id.time_slot_detail),
-                                                                         viewModel.drive!!) {
+                                                                         viewModel.driveDeliveryMethod!!) {
                                                  startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.DRIVE),
                                                                         SLOT_PICKER_REQUEST_CODE)
                                              },
                                              emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
-                                                                           R.drawable.img_drive, viewModel.drive!!.minAmountLabel()))
+                                                                           R.drawable.img_drive, viewModel.driveDeliveryMethod!!.minAmountLabel()))
 
         if (viewModel.isDriveEmptyState) {
             viewManager.showEmptyView()

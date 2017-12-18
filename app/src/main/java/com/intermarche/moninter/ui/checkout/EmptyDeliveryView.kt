@@ -10,11 +10,8 @@ import com.intermarche.moninter.utils.show
 class EmptyDeliveryView(private val view: View, imageRes: Int, minAmountLabel: String) {
 
     init {
-        view.findViewById<ImageView>(R.id.delivery_empty_image).apply { setImageResource(imageRes) }
-        view.findViewById<TextView>(R.id.delivery_empty_title).apply {
-            val string: String = context.getString(R.string.delivery_empty_state_title, minAmountLabel)
-            text = string
-        }
+        view.findViewById<ImageView>(R.id.delivery_empty_image).setImageResource(imageRes)
+        view.findViewById<TextView>(R.id.delivery_empty_title).text = view.context.getString(R.string.delivery_empty_state_title, minAmountLabel)
     }
 
     fun hide() {

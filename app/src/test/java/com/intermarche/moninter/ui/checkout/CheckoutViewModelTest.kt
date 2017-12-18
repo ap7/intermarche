@@ -51,25 +51,25 @@ class CheckoutViewModelTest {
     @Test
     fun should_delegate_drive_delivery_method_to_viewmodel() {
         //then
-        Truth.assertThat(viewModel.drive).isEqualTo(checkoutMethod.deliveryMethods[Store.AccessMode.DRIVE])
+        Truth.assertThat(viewModel.driveDeliveryMethod).isEqualTo(checkoutMethod.deliveryMethods[Store.AccessMode.DRIVE])
     }
 
     @Test
     fun should_delegate_pickup_delivery_method_to_viewmodel() {
         //then
-        Truth.assertThat(viewModel.pickup).isEqualTo(checkoutMethod.deliveryMethods[Store.AccessMode.PICKUP])
+        Truth.assertThat(viewModel.pickupDeliveryMethod).isEqualTo(checkoutMethod.deliveryMethods[Store.AccessMode.PICKUP])
     }
 
     @Test
     fun should_delegate_drive24_delivery_method_to_viewmodel() {
         //then
-        Truth.assertThat(viewModel.drive24).isEqualTo(checkoutMethod.deliveryMethods[Store.AccessMode.DRIVE24])
+        Truth.assertThat(viewModel.drive24DeliveryMethod).isEqualTo(checkoutMethod.deliveryMethods[Store.AccessMode.DRIVE24])
     }
 
     @Test
     fun should_delegate_shipping_delivery_method_to_viewmodel() {
         //then
-        Truth.assertThat(viewModel.shipping).isEqualTo(checkoutMethod.deliveryMethods[Store.AccessMode.SHIPPING])
+        Truth.assertThat(viewModel.shippingDeliveryMethod).isEqualTo(checkoutMethod.deliveryMethods[Store.AccessMode.SHIPPING])
     }
 
     @Test

@@ -45,12 +45,12 @@ class DeliveryShippingFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         viewManager = DeliveryTabViewManager(view = view,
                                              slotInfoView = SlotInfoView(view.findViewById(R.id.time_slot_detail),
-                                                                         viewModel.pickup!!) {
+                                                                         viewModel.pickupDeliveryMethod!!) {
                                                  startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.SHIPPING),
                                                                         SLOT_PICKER_REQUEST_CODE)
                                              },
                                              emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
-                                                                           R.drawable.img_shipping, viewModel.shipping!!.minAmountLabel()))
+                                                                           R.drawable.img_shipping, viewModel.shippingDeliveryMethod!!.minAmountLabel()))
 
         if (viewModel.isShippingEmptyState) {
             viewManager.showEmptyView()

@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.checkout
 
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
@@ -9,11 +8,9 @@ import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.utils.Either
-import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
-import java.util.Locale
 
 class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
                         val shoppingCartSummary: ShoppingCartSummary,
@@ -40,21 +37,21 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
     val isSingleMode: Boolean
         get() = sortedDeliveryMethodList.size == 1
 
-    val isDriveEmptyState = drive?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
-    val isDrive24EmptyState = drive24?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
-    val isPickupEmptyState = pickup?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
-    val isShippingEmptyState = shipping?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
+    val isDriveEmptyState = driveDeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
+    val isDrive24EmptyState = drive24DeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
+    val isPickupEmptyState = pickupDeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
+    val isShippingEmptyState = shippingDeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
 
-    val drive: DeliveryMethod?
+    val driveDeliveryMethod: DeliveryMethod?
         get() = deliveryMethods[Store.AccessMode.DRIVE]
 
-    val drive24: DeliveryMethod?
+    val drive24DeliveryMethod: DeliveryMethod?
         get() = deliveryMethods[Store.AccessMode.DRIVE24]
 
-    val pickup: DeliveryMethod?
+    val pickupDeliveryMethod: DeliveryMethod?
         get() = deliveryMethods[Store.AccessMode.PICKUP]
 
-    val shipping: DeliveryMethod?
+    val shippingDeliveryMethod: DeliveryMethod?
         get() = deliveryMethods[Store.AccessMode.SHIPPING]
 
     fun observeDriveStore(): Single<Store> {
@@ -96,5 +93,4 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
 
 }
 
-fun DeliveryMethod.isAvailable(amountCart: Double): Boolean = minAmount <= amountCart
-fun DeliveryMethod.minAmountLabel(locale: Locale = Locale.getDefault()) = PriceFormatter.format(Locale.getDefault(), currency, minAmount)
+internal fun DeliveryMethod.isAvailable(amountCart: Double): Boolean = minAmount <= amountCart

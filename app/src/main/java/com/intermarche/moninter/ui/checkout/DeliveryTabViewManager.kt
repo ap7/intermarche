@@ -6,7 +6,7 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.ui.shared.views.StoreInfoView
+import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
@@ -14,7 +14,7 @@ import com.intermarche.moninter.utils.unsafeLazy
 class DeliveryTabViewManager(private val view: View,
                              private val slotInfoView: SlotInfoView,
                              private val emptyView: EmptyDeliveryView,
-                             private val storeInfoView: StoreInfoView? = null) {
+                             private val storeInfoViewManager: StoreInfoViewManager? = null) {
 
     private val subtitleView by unsafeLazy { view.findViewById<TextView>(R.id.delivery_title) }
     private val filledViewGroup by unsafeLazy { view.findViewById<Group>(R.id.delivery_filled_view_group) }
@@ -24,7 +24,7 @@ class DeliveryTabViewManager(private val view: View,
     }
 
     fun bindStore(store: Store) {
-        storeInfoView?.bindStore(store)
+        storeInfoViewManager?.bindStore(store)
     }
 
     fun bindSlot(timeSlot: DeliveryMethod.TimeSlot) {

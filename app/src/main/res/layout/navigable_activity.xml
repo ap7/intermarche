@@ -40,12 +40,9 @@
 
     </RelativeLayout>
 
-    <ListView android:id="@+id/navigable_drawer_list_view"
-              android:layout_width="240dp"
-              android:layout_height="match_parent"
-              android:layout_gravity="end"
-              android:background="@color/white"
-              android:choiceMode="singleChoice"
-              android:divider="@color/grey_border"
-              android:dividerHeight="0.5dp"/>
+    <FrameLayout android:id="@+id/navigation_drawer_content"
+                 android:layout_width="@dimen/navigation_drawer_width"
+                 android:layout_height="match_parent"
+                 android:layout_gravity="end"
+                 android:background="@color/white"/>
 </android.support.v4.widget.DrawerLayout>

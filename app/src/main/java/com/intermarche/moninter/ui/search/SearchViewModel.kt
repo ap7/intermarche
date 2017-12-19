@@ -14,7 +14,7 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
-import com.intermarche.moninter.ui.shared.views.product.map
+import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.utils.PriceFormatter
 import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
@@ -56,7 +56,10 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                             .retryWhen { errors ->
                                 errors.zipWith(queryParams.observeRetry(), BiFunction<Throwable, Int, Throwable> { error, _ -> error })
                             }
-                }.map(shoppingCart, locale)
+                }
+                .switchMap { productList ->
+                    productList.products.combineWithShoppingCart(shoppingCart, locale)
+                }
     }
 
     fun retrySearch(): Unit = queryParams.retry()

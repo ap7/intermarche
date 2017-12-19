@@ -7,12 +7,15 @@ import android.support.design.widget.TabLayout
 import android.support.design.widget.TabLayout.OnTabSelectedListener
 import android.support.design.widget.TabLayout.Tab
 import android.support.v4.widget.DrawerLayout
+import android.widget.FrameLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint
+import com.intermarche.moninter.utils.unsafeLazy
 
 
 abstract class NavigableActivity(private val layoutId: Int,
@@ -21,7 +24,9 @@ abstract class NavigableActivity(private val layoutId: Int,
                                  private val useNavigableCoordinatorLayout: Boolean = true) : BaseActivity(R.layout.navigable_activity), OnTabSelectedListener {
 
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
-    protected val viewContainer by bindView<CoordinatorLayout>(R.id.navigable_coordinator_layout)
+    protected val contentView by bindView<CoordinatorLayout>(R.id.navigable_coordinator_layout)
+    protected val drawerLayout by bindView<DrawerLayout>(R.id.navigable_drawer_layout)
+    protected val navigationDrawerContentView by unsafeLazy { drawerLayout.findById<FrameLayout>(R.id.navigation_drawer_content) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

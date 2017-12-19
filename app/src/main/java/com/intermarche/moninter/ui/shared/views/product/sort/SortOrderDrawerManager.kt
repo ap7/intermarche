@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.shared.views.product
+package com.intermarche.moninter.ui.shared.views.product.sort
 
 import android.content.Context
 import android.support.v4.widget.DrawerLayout
@@ -18,7 +18,7 @@ class SortOrderDrawerManager(private val sortDrawer: DrawerLayout) {
 
     var onSortChangedListener: ((Sort) -> Unit)? = null
 
-    private val itemListView = sortDrawer.findViewById<ListView>(id.navigable_drawer_list_view)
+    private val itemListView = sortDrawer.findViewById<ListView>(id.search_sort)
     private val adapter = SortOrderAdapter(sortDrawer.context)
 
     init {
@@ -34,9 +34,11 @@ class SortOrderDrawerManager(private val sortDrawer: DrawerLayout) {
         }
     }
 
-    private fun closeDrawer() {
+    fun closeDrawer() {
         sortDrawer.post { sortDrawer.closeDrawer(Gravity.END) }
     }
+
+    fun isDrawerOpen(): Boolean = sortDrawer.isDrawerOpen(Gravity.END)
 
     fun openDrawer() {
         sortDrawer.openDrawer(Gravity.END)

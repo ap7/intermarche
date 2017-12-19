@@ -7,11 +7,12 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.search.FilterGroup
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
-import com.intermarche.moninter.ui.shared.views.product.map
+import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Scheduler
@@ -27,7 +28,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
     private val queryParams = ProductQueryParameters(localPreferences)
     private val errorsRelay = PublishRelay.create<Throwable>()
 
-    fun observeProductList(category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<List<ProductCellLayout.Model>> {
+    fun observeProductList(category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<Pair<List<ProductCellLayout.Model>, Collection<FilterGroup>>> {
         return Observables.combineLatest(queryParams.observePagination(),
                                          queryParams.observeSort(),
                                          queryParams.observeStore()) { page, sort, storeId ->
@@ -44,7 +45,10 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                             .retryWhen { errors ->
                                 errors.zipWith(queryParams.observeRetry(), BiFunction<Throwable, Int, Throwable> { error, _ -> error })
                             }
-                }.map(shoppingCart, locale)
+                }
+                .switchMap { productList ->
+                    productList.products.combineWithShoppingCart(shoppingCart, locale).map { products -> Pair(products, productList.filters) }
+                }
     }
 
     fun retrySearch(): Unit = queryParams.retry()

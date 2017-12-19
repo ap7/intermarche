@@ -5,7 +5,6 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.network.NetworkUnavailableException
-import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.PreferencesStorage
@@ -15,6 +14,7 @@ import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
+import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.LatLon
@@ -99,7 +99,13 @@ class SearchViewModelTest {
     fun should_compute_search_when_new_query_is_set() {
         given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
         given(productSearchRepository.searchProduct(any())).will {
-            Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(arrayListOf()) }
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(ProductList(totalCount = 0,
+                                              pageIndex = 0,
+                                              totalPageCount = 0,
+                                              products = listOf(),
+                                              filters = listOf()))
+            }
         }
         val observer = TestObserver<List<ProductCellLayout.Model>>()
         searchViewModel.observeSearchResults().subscribe(observer)
@@ -114,7 +120,13 @@ class SearchViewModelTest {
     fun should_compute_search_with_sort_order_default_when_no_sort_order_set() {
         given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
         given(productSearchRepository.searchProduct(any())).will {
-            Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(arrayListOf()) }
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(ProductList(totalCount = 0,
+                                              pageIndex = 0,
+                                              totalPageCount = 0,
+                                              products = listOf(),
+                                              filters = listOf()))
+            }
         }
 
         val observer = TestObserver<List<ProductCellLayout.Model>>()
@@ -133,13 +145,31 @@ class SearchViewModelTest {
 
         given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
         given(productSearchRepository.searchProduct(Query("pdvId", "query"))).will {
-            Single.create<List<Product>> { emitter -> emitter.onSuccess(defaultList1) }
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(ProductList(totalCount = 0,
+                                              pageIndex = 0,
+                                              totalPageCount = 0,
+                                              products = defaultList1,
+                                              filters = listOf()))
+            }
         }
         given(productSearchRepository.searchProduct(Query("pdvId", "query", sortCriteria = Query.SortCriteria.PRICE, sortOrder = Query.SortOrder.ASCENDING))).will {
-            Single.create<List<Product>> { emitter -> emitter.onSuccess(priceAscList2) }
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(ProductList(totalCount = 0,
+                                              pageIndex = 0,
+                                              totalPageCount = 0,
+                                              products = priceAscList2,
+                                              filters = listOf()))
+            }
         }
         given(productSearchRepository.searchProduct(Query("pdvId", "query", sortCriteria = Query.SortCriteria.PRICE_PER_KILO, sortOrder = Query.SortOrder.DESCENDING))).will {
-            Single.create<List<Product>> { emitter -> emitter.onSuccess(capDescList3) }
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(ProductList(totalCount = 0,
+                                              pageIndex = 0,
+                                              totalPageCount = 0,
+                                              products = capDescList3,
+                                              filters = listOf()))
+            }
         }
         val observer = TestObserver<List<ProductCellLayout.Model>>()
         searchViewModel.observeSearchResults().subscribe(observer)
@@ -168,23 +198,27 @@ class SearchViewModelTest {
         given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
 
         given(productSearchRepository.searchProduct(any())).will {
-            Single.create<List<Product>> { emitter ->
-                emitter.onSuccess(listOf(Product(ean13 = "3571492480009",
-                                                 volume = 130,
-                                                 brand = "labeyrie",
-                                                 label = "Saumon fumé BIO",
-                                                 conditioning = "La barquette de 4 tranches ",
-                                                 priceOrigin = null,
-                                                 price = 7.43,
-                                                 measureUnit = "g",
-                                                 measureUnitCalculated = MeasureUnitCalculated("€/Kilo", 1000, 57.15),
-                                                 minQuantity = 1,
-                                                 maxQuantity = 99,
-                                                 stock = 500,
-                                                 quantityInterval = 1,
-                                                 type = PU,
-                                                 imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                                                 stockFlag = false)))
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(ProductList(totalCount = 1,
+                                              pageIndex = 0,
+                                              totalPageCount = 1,
+                                              products = listOf(Product(ean13 = "3571492480009",
+                                                                        volume = 130,
+                                                                        brand = "labeyrie",
+                                                                        label = "Saumon fumé BIO",
+                                                                        conditioning = "La barquette de 4 tranches ",
+                                                                        priceOrigin = null,
+                                                                        price = 7.43,
+                                                                        measureUnit = "g",
+                                                                        measureUnitCalculated = MeasureUnitCalculated("€/Kilo", 1000, 57.15),
+                                                                        minQuantity = 1,
+                                                                        maxQuantity = 99,
+                                                                        stock = 500,
+                                                                        quantityInterval = 1,
+                                                                        type = PU,
+                                                                        imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                                                                        stockFlag = false)),
+                                              filters = listOf()))
             }
         }
 

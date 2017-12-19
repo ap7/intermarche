@@ -13,6 +13,7 @@ import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.search.FilterGroup
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
@@ -20,8 +21,10 @@ import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
+import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import io.reactivex.subjects.BehaviorSubject
 import org.parceler.Parcels
 import timber.log.Timber
 import javax.inject.Inject
@@ -39,6 +42,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     @Inject lateinit var viewModel: ProductListViewModel
 
     private val disposables = CompositeDisposable()
+    private val filtersObservable = BehaviorSubject.create<Collection<FilterGroup>>()
     private lateinit var parentCategory: ProductCategory
 
     private lateinit var recyclerView: EmptyRecyclerView
@@ -84,9 +88,11 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
         super.onResume()
         disposables += viewModel.observeProductList(parentCategory)
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { results ->
-                    productListViewManager.setTotalItemCount(results.size)
-                    productListViewManager.setData(results)
+                .subscribe { (results, filters) ->
+                    filtersObservable.onNext(filters)
+                    productListViewManager.setData(totalItemCount = results.size,
+                                                   filterCount = filters.size,
+                                                   items = results)
                 }
 
         disposables += viewModel.observeErrors()
@@ -134,7 +140,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     }
 
     override fun onFilterClick() {
-        // TODO Not implemented yet
+        delegate!!.showFilters(filtersObservable)
     }
 
 
@@ -144,5 +150,13 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     interface Delegate {
         fun showQuantityPicker(product: Product)
+        fun showFilters(filtersObservable: Observable<Collection<FilterGroup>>)
     }
+
+
+    /* ***************** */
+    /*      Filters      */
+    /* ***************** */
+
+    fun observeFilters(): Observable<Collection<FilterGroup>> = filtersObservable
 }

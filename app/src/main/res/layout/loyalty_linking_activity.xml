@@ -55,7 +55,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/loyalty_form_field_firstname"
+                    android:hint="@string/complete_form_field_firstname"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -76,7 +76,7 @@
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/loyalty_form_field_lastname"
+                    android:hint="@string/complete_form_field_lastname"
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
@@ -125,7 +125,7 @@
                     android:cursorVisible="false"
                     android:drawableEnd="@drawable/ic_calendar"
                     android:focusable="true"
-                    android:hint="@string/loyalty_form_field_birthdate"
+                    android:hint="@string/complete_form_field_birthdate"
                     android:maxLines="1"/>
 
             </com.intermarche.moninter.ui.FormTextInputLayout>

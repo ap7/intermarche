@@ -62,7 +62,7 @@ class AuthStateManager (private val preferencesStorage: PreferencesStorage) {
     private fun readState(): AuthState? {
         return synchronized(this) {
             try {
-                val authStateJson = preferencesStorage.get(STORE_NAME)
+                val authStateJson = preferencesStorage.get(KEY_STATE)
                 authStateJson?.let {
                     AuthState.jsonDeserialize(authStateJson)
                 }

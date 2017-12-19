@@ -48,12 +48,14 @@ class NetworkModule {
     }
 
     @Provides
-    fun provideTokenProvider(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager) =
-            if (LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)) {
+    fun provideTokenProvider(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager): TokenProvider {
+            return if (LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)) {
                 ItmConnectTokenProvider(authStateManager)
+
             } else {
                 OldAuthenticationTokenProvider(onlinePreferences)
             }
+    }
 
     @Provides
     @Singleton

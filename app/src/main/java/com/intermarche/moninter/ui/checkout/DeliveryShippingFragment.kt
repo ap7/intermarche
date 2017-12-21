@@ -45,7 +45,7 @@ class DeliveryShippingFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         viewManager = DeliveryTabViewManager(view = view,
                                              slotInfoView = SlotInfoView(view.findViewById(R.id.time_slot_detail),
-                                                                         viewModel.pickupDeliveryMethod!!) {
+                                                                         viewModel.shippingDeliveryMethod!!) {
                                                  startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.SHIPPING),
                                                                         SLOT_PICKER_REQUEST_CODE)
                                              },

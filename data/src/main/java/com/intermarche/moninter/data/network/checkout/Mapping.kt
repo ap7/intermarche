@@ -88,7 +88,7 @@ fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): DeliveryMethod.
             start = startSlot!!,
             end = endSlot!!,
             id = id,
-            fees = fees ?: 0,
+            fees = fees ?: 0.0,
             type = type.toSlotType(),
             status = slotStatus,
             freeShipping = freeShipping ?: false)

@@ -55,7 +55,7 @@ data class DeliveryMethod(
                                                        val start: String,
                                                        val end: String,
                                                        val id: Int?,
-                                                       val fees: Int,
+                                                       val fees: Double,
                                                        val type: TimeSlotPeriodType,
                                                        val status: TimeSlotStatus,
                                                        val freeShipping: Boolean)

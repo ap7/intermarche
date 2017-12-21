@@ -13,11 +13,11 @@ import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
-import com.intermarche.moninter.domain.product.search.FilterGroup
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
+import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
@@ -42,7 +42,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     @Inject lateinit var viewModel: ProductListViewModel
 
     private val disposables = CompositeDisposable()
-    private val filtersObservable = BehaviorSubject.create<Collection<FilterGroup>>()
+    private val filtersObservable = BehaviorSubject.create<List<UiFilterGroup>>()
     private lateinit var parentCategory: ProductCategory
 
     private lateinit var recyclerView: EmptyRecyclerView
@@ -150,7 +150,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     interface Delegate {
         fun showQuantityPicker(product: Product)
-        fun showFilters(filtersObservable: Observable<Collection<FilterGroup>>)
+        fun showFilters(filtersObservable: Observable<List<UiFilterGroup>>)
     }
 
 
@@ -158,5 +158,5 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     /*      Filters      */
     /* ***************** */
 
-    fun observeFilters(): Observable<Collection<FilterGroup>> = filtersObservable
+    fun observeFilters(): Observable<List<UiFilterGroup>> = filtersObservable
 }

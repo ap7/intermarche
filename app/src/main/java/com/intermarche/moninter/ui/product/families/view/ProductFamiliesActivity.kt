@@ -6,7 +6,6 @@ import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
-import com.intermarche.moninter.domain.product.search.FilterGroup
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
@@ -15,6 +14,7 @@ import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
+import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
@@ -108,7 +108,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     /*       Filters     */
     /* ***************** */
 
-    override fun showFilters(filtersObservable: Observable<Collection<FilterGroup>>) {
+    override fun showFilters(filtersObservable: Observable<List<UiFilterGroup>>) {
         filterDrawerManager.apply {
             setFilters(filtersObservable)
             open()

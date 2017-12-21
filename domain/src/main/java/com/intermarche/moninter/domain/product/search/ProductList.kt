@@ -6,6 +6,6 @@ class ProductList(val totalCount: Int,
                   val pageIndex: Int,
                   val totalPageCount: Int,
                   val products: List<Product>,
-                  val filters: Collection<FilterGroup>) : Iterable<Product> by products {
+                  val filters: List<Query.Filter>) : Iterable<Product> by products {
     val size = products.size
 }

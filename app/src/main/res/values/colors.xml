@@ -16,5 +16,6 @@
     <color name="intermarche_grey">#4B4B46</color>
 
     <color name="universes_item_bg">@color/grey_border</color>
+    <color name="transparent">#00000000</color>
 
 </resources>

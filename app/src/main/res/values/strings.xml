@@ -10,6 +10,7 @@
     <string name="replace">Remplacer</string>
     <string name="search">Chercher</string>
     <string name="validate">Valider</string>
+    <string name="apply">Appliquer</string>
     <string name="retry">Réessayer</string>
     <string name="error_ws">Une erreur est survenue</string>
 
@@ -206,6 +207,7 @@
 
     <!-- Search -->
     <string name="search_error_business">Une erreur métier s\'est produite</string>
+    <string name="search_filter_apply">@string/apply</string>
     <string name="search_filter_title">Filtres</string>
     <string name="search_filter_group_promos">Promos</string>
     <string name="search_filter_group_brands">Marques</string>

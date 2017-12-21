@@ -21,10 +21,8 @@ import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
-import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import io.reactivex.subjects.BehaviorSubject
 import org.parceler.Parcels
 import timber.log.Timber
 import javax.inject.Inject
@@ -42,7 +40,9 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     @Inject lateinit var viewModel: ProductListViewModel
 
     private val disposables = CompositeDisposable()
-    private val filtersObservable = BehaviorSubject.create<List<UiFilterGroup>>()
+
+    private var filters = listOf<UiFilterGroup>()
+
     private lateinit var parentCategory: ProductCategory
 
     private lateinit var recyclerView: EmptyRecyclerView
@@ -89,7 +89,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
         disposables += viewModel.observeProductList(parentCategory)
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { (results, filters) ->
-                    filtersObservable.onNext(filters)
+                    this.filters = filters
                     productListViewManager.setData(totalItemCount = results.size,
                                                    filterCount = filters.size,
                                                    items = results)
@@ -140,7 +140,17 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     }
 
     override fun onFilterClick() {
-        delegate!!.showFilters(filtersObservable)
+        delegate!!.showFilters(filters)
+    }
+
+
+    /* ***************** */
+    /*      Filters      */
+    /* ***************** */
+
+    fun applyFilters(filters: List<UiFilterGroup>) {
+        productListViewManager.onLoading()
+        viewModel.setFilters(filters)
     }
 
 
@@ -150,13 +160,6 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     interface Delegate {
         fun showQuantityPicker(product: Product)
-        fun showFilters(filtersObservable: Observable<List<UiFilterGroup>>)
+        fun showFilters(filters: List<UiFilterGroup>)
     }
-
-
-    /* ***************** */
-    /*      Filters      */
-    /* ***************** */
-
-    fun observeFilters(): Observable<List<UiFilterGroup>> = filtersObservable
 }

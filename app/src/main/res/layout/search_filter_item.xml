@@ -1,12 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
-          android:id="@+id/search_filter_name"
-          android:layout_width="match_parent"
-          android:layout_height="@dimen/min_touch"
-          android:gravity="center_vertical"
-          android:ellipsize="end"
-          android:background="?attr/selectableItemBackground"
-          android:paddingStart="@dimen/value_16dp"
-          android:paddingEnd="@dimen/value_16dp"
-          android:textColor="@color/text_strong"
-          android:maxLines="1"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:tools="http://schemas.android.com/tools"
+              android:layout_width="match_parent"
+              android:layout_height="@dimen/min_touch"
+              android:clickable="true"
+              android:focusable="true"
+              android:gravity="center_vertical"
+              android:orientation="horizontal"
+              android:paddingEnd="@dimen/value_16dp"
+              android:paddingStart="@dimen/value_16dp">
+
+    <CheckBox android:id="@+id/search_filter_checkbox"
+              android:layout_width="@dimen/value_16dp"
+              android:layout_height="@dimen/value_16dp"
+              android:layout_marginEnd="@dimen/value_16dp"
+              android:button="@drawable/ic_check"
+              android:clickable="false"
+              android:focusable="false"/>
+
+    <TextView android:id="@+id/search_filter_name"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:ellipsize="end"
+              android:maxLines="1"
+              android:textColor="@color/text_strong"
+              tools:text="Blédina"/>
+</LinearLayout>
+

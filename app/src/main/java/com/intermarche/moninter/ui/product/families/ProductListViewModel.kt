@@ -33,23 +33,32 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
     fun observeProductList(category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<Pair<List<ProductCellLayout.Model>, List<UiFilterGroup>>> {
         return Observables.combineLatest(queryParams.observePagination(),
                                          queryParams.observeSort(),
-                                         queryParams.observeStore()) { page, sort, storeId ->
-            Query(storeId = storeId,
-                  categoryId = category.id,
-                  pageIndex = page,
-                  sortCriteria = sort.criteria,
-                  sortOrder = sort.order)
+                                         queryParams.observeFilters(),
+                                         queryParams.observeStore()) { page, sort, filters, storeId ->
+            Pair(filters,
+                 Query(storeId = storeId,
+                       categoryId = category.id,
+                       pageIndex = page,
+                       sortCriteria = sort.criteria,
+                       sortOrder = sort.order,
+                       filters = filters))
         }
-                .switchMap { query ->
+                .switchMap { (filters, query) ->
                     productSearchRepository.searchProduct(query).toObservable()
                             .subscribeOn(scheduler)
                             .doOnError { errorsRelay.accept(it) }
                             .retryWhen { errors ->
                                 errors.zipWith(queryParams.observeRetry(), BiFunction<Throwable, Int, Throwable> { error, _ -> error })
                             }
+                            .map { Pair(filters, it) }
                 }
-                .switchMap { productList ->
-                    productList.products.combineWithShoppingCart(shoppingCart, locale).map { products -> Pair(products, productList.filters.toUiModel(Mode.CATEGORY)) }
+                .switchMap { (currentFilters, productList) ->
+                    productList.products.combineWithShoppingCart(shoppingCart, locale)
+                            .map { products ->
+                                Pair(products,
+                                     productList.filters.toUiModel(Mode.CATEGORY).mapWithSelections(currentFilters)
+                                )
+                            }
                 }
     }
 
@@ -57,7 +66,17 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
 
     fun setSort(sort: Sort): Unit = queryParams.setSort(sort)
 
+    fun setFilters(filters: List<UiFilterGroup>) {
+        queryParams.setFilters(filters.toSelectedFilters())
+    }
+
     fun observeErrors(): Observable<Throwable> = errorsRelay
 
     fun addOrUpdateShoppingCart(product: Product, newQuantity: Int): Unit = shoppingCart.update(product, newQuantity)
 }
+
+internal fun List<UiFilterGroup>.mapWithSelections(selectedFilters: List<Query.Filter>) = this.toList().apply {
+    forEach { group -> group.filters.forEach { it.apply { if (selectedFilters.contains(it.filter)) it.isSelected = true } } }
+}
+
+internal fun List<UiFilterGroup>.toSelectedFilters() = flatMap { it.filters }.filter { it.isSelected }.map { it.filter }

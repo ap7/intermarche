@@ -13,6 +13,9 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.shared.views.product.filter.Data
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode
+import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -121,6 +124,34 @@ class ProductListViewModelTest {
         observer.assertNotComplete()
                 .assertNoErrors()
                 .assertValueCount(2)
+    }
+
+    @Test
+    fun should_filter() {
+        // Given
+        given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(mock())))
+        // When
+        val observer = viewModel.observeProductList(category).test()
+        viewModel.setFilters(listOf(mock()))
+        // Then
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(2)
+    }
+
+    @Test
+    fun should_convert_to_selected_filters() {
+        // Given
+        val data = Data()
+        val filters = Data().all.toUiModel(Mode.SEARCH).apply {
+            forEach { it.filters.forEach { if (it.name in listOf(data.filter12.name, data.filter41.name)) it.isSelected = true } }
+        }
+        // When
+       val selectedFilters = filters.toSelectedFilters()
+        // Then
+        Truth.assertThat(selectedFilters).hasSize(2)
+        Truth.assertThat(selectedFilters).contains(data.filter12)
+        Truth.assertThat(selectedFilters).contains(data.filter41)
     }
 
     @Test

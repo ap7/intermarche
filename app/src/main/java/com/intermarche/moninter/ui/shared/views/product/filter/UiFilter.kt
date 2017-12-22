@@ -5,7 +5,13 @@ import com.intermarche.moninter.domain.product.search.Query
 data class UiFilter(val filter: Query.Filter,
                     val name: String,
                     val label: String,
-                    val isSelected: Boolean = false)
+                    var isSelected: Boolean = false) {
+
+    fun clone() = UiFilter(filter,
+                           name,
+                           label,
+                           isSelected)
+}
 
 data class UiFilterGroup(val name: Int,
                          val filters: List<UiFilter>) {
@@ -22,4 +28,7 @@ data class UiFilterGroup(val name: Int,
             else acc
         })
     }
+
+    fun clone() = UiFilterGroup(name,
+                                filters.map { it.clone() })
 }

@@ -22,7 +22,6 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.unsafeLazy
-import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
 import javax.inject.Inject
@@ -44,7 +43,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val filterDrawerManager by unsafeLazy {
         navigationDrawerContentView.addView(R.layout.search_filter)
-        FilterDrawerManager(drawerLayout)
+        FilterDrawerManager(drawerLayout,
+                            onFiltersSelectionUpdate = { viewManager.currentFragment?.applyFilters(it) })
     }
 
     private val disposables = CompositeDisposable()
@@ -108,11 +108,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     /*       Filters     */
     /* ***************** */
 
-    override fun showFilters(filtersObservable: Observable<List<UiFilterGroup>>) {
-        filterDrawerManager.apply {
-            setFilters(filtersObservable)
-            open()
-        }
+    override fun showFilters(filters: List<UiFilterGroup>) {
+        filterDrawerManager.setFilters(filters)
     }
-
 }

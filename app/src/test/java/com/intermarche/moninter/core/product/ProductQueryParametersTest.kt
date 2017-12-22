@@ -70,6 +70,32 @@ class ProductQueryParametersTest {
     }
 
     @Test
+    fun should_init_filters() {
+        // Then
+        queryParams.observeFilters()
+                .test()
+                .assertValueCount(1)
+                .assertValue(listOf())
+                .assertNotComplete()
+                .assertNoErrors()
+    }
+
+    @Test
+    fun should_trigger_filters() {
+        // Given
+        val filter = Query.Filter(0, Query.Filter.Type.BRAND, "nom", 12)
+        // When
+        queryParams.setFilters(listOf(filter))
+        // Then
+        queryParams.observeFilters()
+                .test()
+                .assertValueCount(2)
+                .assertValues(listOf(), listOf(filter))
+                .assertNotComplete()
+                .assertNoErrors()
+    }
+
+    @Test
     fun should_init_store_id() {
         // Given
         given(localPreferences.getDriveStore()).willReturn(store)

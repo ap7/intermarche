@@ -5,24 +5,22 @@ import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.support.v7.widget.Toolbar
 import android.view.View
+import android.widget.CheckBox
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.safeSubscribe
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.SimpleDelegate
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.blink
+import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.removeNavigationOnClickListener
 import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.unsafeLazy
-import io.reactivex.Observable
 
 class SearchFilterViewManager(private val view: View,
-                              private val mode: Mode) {
+                              private val onFiltersSelectionUpdate: (List<UiFilterGroup>) -> Unit) {
 
     private val recyclerView by unsafeLazy {
         view.findViewById<RecyclerView>(R.id.search_filter_list).apply {
@@ -30,18 +28,15 @@ class SearchFilterViewManager(private val view: View,
             addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
         }
     }
-
     private val headerViewManager = HeaderViewManager(view.findViewById(R.id.search_filter_header),
                                                       ::onBack)
-    private var filters: List<UiFilterGroup>? = null
+    private val applyButton = view.findById<View>(R.id.search_filter_submit).apply { setOnClickListener { onFiltersSelectionUpdate(filters) } }
 
-    fun observeFilters(observable: Observable<List<UiFilterGroup>>) {
-        observable.subscribeOn(ItmSchedulers.mainThread())
-                .safeSubscribe {
-                    filters = it
-                    showFilterGroupListView()
-                }
-    }
+    var filters: List<UiFilterGroup> = listOf()
+        set(value) {
+            field = value.map { it.clone() }
+            showFilterGroupListView()
+        }
 
     private fun onBack() {
         showFilterGroupListView()
@@ -53,7 +48,7 @@ class SearchFilterViewManager(private val view: View,
         headerViewManager.reset()
         FilterGroupListViewManager(headerViewManager,
                                    recyclerView,
-                                   filters ?: listOf(),
+                                   filters,
                                    { filterGroup -> showFilterListView(filterGroup) })
     }
 
@@ -63,10 +58,12 @@ class SearchFilterViewManager(private val view: View,
                               recyclerView,
                               filterGroup.name,
                               filterGroup.filters,
-                              {})
+                              ::onFilterSelectionChange)
     }
 
-
+    private fun onFilterSelectionChange(filter: UiFilter, isSelected: Boolean) {
+        filter.isSelected = isSelected
+    }
 }
 
 
@@ -116,7 +113,7 @@ class FilterGroupListViewManager(private val header: HeaderViewManager,
                                  private val onFilterGroupSelected: (UiFilterGroup) -> Unit) {
     init {
         header.setTitle(R.string.search_filter_title)
-        recyclerView.adapter = ArrayAdapter(SimpleDelegate(R.layout.search_filter_item,
+        recyclerView.adapter = ArrayAdapter(SimpleDelegate(R.layout.search_filter_group_item,
                                                            { view ->
                                                                FilterGroupView(view,
                                                                                { filterGroup -> onFilterGroupSelected(filterGroup) })
@@ -145,21 +142,32 @@ class FilterGroupListViewManager(private val header: HeaderViewManager,
 
 class FilterListViewManager(private val header: HeaderViewManager,
                             private val recyclerView: RecyclerView,
-                            private val filterGroupName: Int,
-                            private val filters: List<UiFilter>,
-                            private val onFilterSelected: (Query.Filter) -> Unit) {
+                            filterGroupName: Int,
+                            filters: List<UiFilter>,
+                            onFilterSelectionChange: (UiFilter, isSelected: Boolean) -> Unit) {
     init {
         header.setTitle(filterGroupName)
         header.enableBack()
         recyclerView.adapter = ArrayAdapter(SimpleDelegate(R.layout.search_filter_item,
-                                                           { view -> FilterView(view) })).apply { setItems(filters) }
+                                                           { view -> FilterView(view, onFilterSelectionChange) })).apply { setItems(filters) }
     }
 
-    class FilterView(override val view: View) : ViewHolderDelegate<UiFilter> {
+    class FilterView(override val view: View,
+                     private val onFilterSelectionChange: (UiFilter, isSelected: Boolean) -> Unit) : ViewHolderDelegate<UiFilter> {
         private val nameView by view.bindView<TextView>(R.id.search_filter_name)
+        private val checkBox by view.bindView<CheckBox>(R.id.search_filter_checkbox)
 
         override fun bindItem(item: UiFilter) {
             nameView.text = item.name
+            view.setOnClickListener {
+                onFilterSelectionChange(item, !checkBox.isChecked)
+                checkBox.isChecked = item.isSelected
+            }
+            checkBox.isChecked = item.isSelected
+        }
+
+        override fun unbindItem() {
+            view.removeOnClickListener()
         }
     }
 }

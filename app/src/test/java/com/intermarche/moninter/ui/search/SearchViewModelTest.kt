@@ -255,7 +255,6 @@ class SearchViewModelTest {
 
         resultObserver.assertNoErrors()
         resultObserver.assertNotComplete()
-
     }
 
 

@@ -3,26 +3,25 @@ package com.intermarche.moninter.ui.welcome
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.support.design.widget.Snackbar
 import android.widget.Button
-import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.FormTextInputLayout
+import com.intermarche.moninter.ui.account.management.ItmConnectActivity
+import com.intermarche.moninter.ui.account.signin.SignInActivity
 import com.intermarche.moninter.ui.account.signin.SignInViewModel
 import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
 import com.intermarche.moninter.ui.home.HomeActivity
-import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.text
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
@@ -34,15 +33,23 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
         }
     }
 
+    //================================================
+    // Fields
+    //================================================
+
     private val startShoppingButton by bindView<Button>(R.id.welcome_store_button)
-    private val signInButton by bindView<LoadingButton>(R.id.welcome_signin_button)
-    private val emailInput by bindView<FormTextInputLayout>(R.id.signin_textinput_email)
-    private val passwordInput by bindView<FormTextInputLayout>(R.id.signin_textinput_password)
+    private val signInButton by bindView<LoadingButton>(R.id.login_button)
 
     private val disposable = CompositeDisposable()
 
     @Inject lateinit var userPreferences: LocalPreferences
     @Inject lateinit var viewModel: SignInViewModel
+
+    private val isItmConnectActivated = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)
+
+    //================================================
+    // Lifecycle
+    //================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,52 +59,35 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
         supportActionBar?.setDisplayHomeAsUpEnabled(false)
         supportActionBar?.setDisplayShowTitleEnabled(false)
 
-        signInButton.setOnClickListener { signIn() }
+        signInButton.setOnClickListener {
+            if (isItmConnectActivated) {
+                ItmConnectActivity.start(this, AUTH_REQUEST_CODE)
+            } else {
+                SignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, OLD_SIGNIN_REQUEST_CODE)
+            }
+        }
         startShoppingButton.setOnClickListener { startShopping() }
 
-        passwordInput.editText!!.setOnEditorActionListener(TextView.OnEditorActionListener { view, _, _ ->
-            hideKeyboard(view)
-            signIn()
-            return@OnEditorActionListener true
-        })
-    }
-
-    private fun signIn() {
-        disposable += viewModel.signIn(emailInput.text!!, passwordInput.text!!)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { signInButton.startAnimation() }
-                .doFinally { signInButton.revertAnimation() }
-                .subscribe(
-                        {
-                            goTo(HomeActivity.createIntent(this))
-                            finish()
-                        },
-                        {
-                            showAlertDialog {
-                                setTitle(R.string.signin_email_error_dialog_bad_credentials_title)
-                                setMessage(R.string.signin_email_error_dialog_bad_credentials_msg)
-                                setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
-                            }
-                        }
-                )
-    }
-
-    private fun startShopping() {
-        if (userPreferences.containsDriveStore()) {
-            goTo(SignUpEmailActivity.createIntent(this))
-            finish()
-        } else {
-            StoreLocatorActivity.startForResult(this, 1)
-        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (resultCode == RESULT_OK) {
-            goTo(SignUpEmailActivity.createIntent(this))
+        when (requestCode) {
+            AUTH_REQUEST_CODE ->
+                if (resultCode == Activity.RESULT_OK) {
+                    goTo(HomeActivity.createIntent(this))
+                } else {
+                    displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+                }
+
+            OLD_SIGNIN_REQUEST_CODE ->
+                if (resultCode == Activity.RESULT_OK) {
+                    goTo(SignUpEmailActivity.createIntent(this))
+                } else {
+                    displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+                }
+
+            else -> super.onActivityResult(requestCode, resultCode, data)
         }
-        finish()
     }
 
     override fun onPause() {
@@ -110,4 +100,21 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
         signInButton.dispose()
     }
 
+    //================================================
+    // Private
+    //================================================
+
+    private fun startShopping() {
+        if (userPreferences.containsDriveStore()) {
+            goTo(SignUpEmailActivity.createIntent(this))
+            finish()
+        } else {
+            StoreLocatorActivity.startForResult(this, 1)
+        }
+    }
+
 }
+
+const private val EXTRA_TOOLBAR_TITLE_RESOURCE = "EXTRA_TOOLBAR_TITLE_RESOURCE"
+private const val AUTH_REQUEST_CODE = 150
+private const val OLD_SIGNIN_REQUEST_CODE = 250

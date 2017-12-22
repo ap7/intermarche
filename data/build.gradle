@@ -66,6 +66,8 @@ dependencies {
 
     compile "com.jakewharton.timber:timber:$timber_version"
 
+    compile "net.openid:appauth:$appauth_version"
+
     testCompile "com.google.truth:truth:$truth_version"
     testCompile "com.squareup.okhttp3:mockwebserver:$okhttp_version"
     testCompile "org.skyscreamer:jsonassert:$json_assert_version"

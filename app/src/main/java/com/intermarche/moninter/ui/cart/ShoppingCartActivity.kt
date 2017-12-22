@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.cart
 
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
@@ -11,6 +12,7 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.ServiceUnavailableException
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -18,6 +20,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MOCK_PRODUCT_AVAILABILITY
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
@@ -45,6 +48,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     @Inject lateinit var viewModel: ShoppingCartViewModel
     @Inject lateinit var locale: Locale
+    @Inject lateinit var userProfile: UserProfile
 
     private val view by unsafeLazy {
         rootView.let {
@@ -75,6 +79,17 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         toolbar?.setNavigationOnClickListener { finish() }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode == AUTH_REQUEST_CODE) {
+            view.stopLoading()
+            if (resultCode == Activity.RESULT_OK) validateCart()
+            else displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
+                                 messageResId = R.string.error_unexpected,
+                                 duration = Snackbar.LENGTH_SHORT)
+        }
+
     }
 
     override fun onResume() {
@@ -165,46 +180,51 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     /* ******************* */
 
     private fun validateCart() {
-        disposables += viewModel.observeDeliverySlots()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { view.startLoading() }
-                .doFinally { view.stopLoading() }
-                .subscribe(
-                        {
-                            injector.checkoutComponent(it, viewModel.getCartSummary())
-                            goTo(DeliveryMethodsActivity.createIntent(this))
-                        },
-                        { e ->
-                            when (e) {
-                                is BusinessException -> {
-                                    val message: String = when (e) {
-                                        is MinimumOrderAmountNotReachedException -> getString(R.string.shopping_cart_validation_warning_dialog_msg, e.message)
-                                        is ShoppingCartViewModel.NoDeliveryOptionsException -> getString(R.string.shopping_cart_no_options_warning_dialog_msg)
-                                        else -> getString(R.string.error_unexpected)
+        if (userProfile.containsAccount()) {
+            disposables += viewModel.observeDeliverySlots()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .doOnSubscribe { view.startLoading() }
+                    .doFinally { view.stopLoading() }
+                    .subscribe(
+                            {
+                                injector.checkoutComponent(it, viewModel.getCartSummary())
+                                goTo(DeliveryMethodsActivity.createIntent(this))
+                            },
+                            { throwable ->
+                                when (throwable) {
+                                    is BusinessException -> {
+                                        val message: String = when (throwable) {
+                                            is MinimumOrderAmountNotReachedException -> getString(R.string.shopping_cart_validation_warning_dialog_msg, throwable.message)
+                                            is ShoppingCartViewModel.NoDeliveryOptionsException -> getString(R.string.shopping_cart_no_options_warning_dialog_msg)
+                                            else -> getString(R.string.error_unexpected)
+                                        }
+                                        dialog = showAlertDialog {
+                                            setTitle(R.string.shopping_cart_validation_warning_dialog_title)
+                                            setIcon(R.drawable.img_warning)
+                                            setMessage(message)
+                                            setPositiveButton(R.string.shopping_cart_validation_warning_dialog_ok) { dialog, _ -> dialog.dismiss() }
+                                        }
                                     }
-                                    dialog = showAlertDialog {
-                                        setTitle(R.string.shopping_cart_validation_warning_dialog_title)
-                                        setIcon(R.drawable.img_warning)
-                                        setMessage(message)
-                                        setPositiveButton(R.string.shopping_cart_validation_warning_dialog_ok) { dialog, _ -> dialog.dismiss() }
+                                    else -> {
+                                        val message = when (throwable) {
+                                            is NetworkUnavailableException -> R.string.error_no_network
+                                            is ServiceUnavailableException -> R.string.error_service_unavailable
+                                            else -> R.string.error_unexpected
+                                        }
+                                        displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
+                                                        messageResId = message,
+                                                        duration = Snackbar.LENGTH_SHORT)
                                     }
+                                }
 
-                                }
-                                else -> {
-                                    val message = when (e) {
-                                        is NetworkUnavailableException -> R.string.error_no_network
-                                        is ServiceUnavailableException -> R.string.error_service_unavailable
-                                        else -> R.string.error_unexpected
-                                    }
-                                    displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
-                                                    messageResId = message,
-                                                    duration = Snackbar.LENGTH_SHORT)
-                                }
                             }
-
-                        }
-                )
+                    )
+        }
+        else {
+            view.startLoading()
+            ItmConnectActivity.start(this, AUTH_REQUEST_CODE)
+        }
     }
 
 }
@@ -214,3 +234,5 @@ private fun Collection<Item>.toUiItems(locale: Locale, currency: Currency) = map
 private fun Collection<Item>.toMockedUiItems(locale: Locale, currency: Currency) = mapIndexed { index, item ->
     UiCartItem(item, locale, currency, index !in (0..1))
 }
+
+private const val AUTH_REQUEST_CODE = 150

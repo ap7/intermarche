@@ -10,7 +10,6 @@ class SignInModule {
 
     @SignInScope
     @Provides
-    fun provideSignInViewModel(userSession: UserSession): SignInViewModel {
-        return SignInViewModel(userSession = userSession)
-    }
+    fun provideSignInViewModel(userSession: UserSession): SignInViewModel = SignInViewModel(userSession = userSession)
+
 }

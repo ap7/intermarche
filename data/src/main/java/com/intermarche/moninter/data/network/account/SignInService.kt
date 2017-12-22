@@ -14,7 +14,7 @@ import java.nio.charset.Charset
 
 
 interface SignInService {
-    fun signIn(email: String, password: String): Completable
+    fun signIn(email: String?, password: String?): Completable
 }
 
 class DirectAccessSignInService(private val signInApi: SignInApi,
@@ -24,8 +24,8 @@ class DirectAccessSignInService(private val signInApi: SignInApi,
                                 private val userProfile: UserProfile,
                                 private val gson: Gson) : SignInService {
 
-    override fun signIn(email: String, password: String): Completable {
-        return signInApi.signIn(email = email, password = password, grantType = "password", clientId = "red-mobile")
+    override fun signIn(email: String?, password: String?): Completable {
+        return signInApi.signIn(email = email!!, password = password!!, grantType = "password", clientId = "red-mobile")
                 .map { token -> token.accessToken to gson.fromJson(decode(token.accessToken), AuthTokenPayload::class.java).accountId }
                 .doOnSuccess { (accessToken, accountId) -> onlinePreferences.saveAuthProfile(AuthProfile(accessToken, accountId)) }
                 .flatMap { (_, accountId) -> accountService.getAccount(accountId) }

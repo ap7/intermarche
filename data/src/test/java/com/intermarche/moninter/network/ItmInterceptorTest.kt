@@ -1,8 +1,8 @@
 package com.intermarche.moninter.network
 
+import com.intermarche.moninter.data.local.account.TokenProvider
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.ItmInterceptor.Config
-import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.utils.MockServer
 import com.intermarche.moninter.utils.given
@@ -27,14 +27,14 @@ class ItmInterceptorTest {
     private lateinit var platformId: String
 
     lateinit var itmInterceptor: ItmInterceptor
-    @Mock lateinit var onlinePreferences: OnlinePreferences
+    @Mock lateinit var tokenProvider: TokenProvider
 
     @Before
     fun before() {
         mockServer = MockServer().apply { start() }
         appVersion = "v1"
         platformId = "platformId"
-        itmInterceptor = ItmInterceptor(onlinePreferences, Config(platformId, appVersion))
+        itmInterceptor = ItmInterceptor(tokenProvider, Config(platformId, appVersion))
 
         okHttpClient = OkHttpClient()
                 .newBuilder()
@@ -68,9 +68,8 @@ class ItmInterceptorTest {
     @Test
     fun should_add_header_authorization_to_request() {
 
-        given(onlinePreferences.containsAuthProfile()).willAnswer { true }
+        given(tokenProvider.getAccessToken()).willAnswer{"fakeAccessToken"}
         val mockAuthProfile = AuthProfile("fakeAccessToken", "fakeAccountId")
-        given(onlinePreferences.getAuthProfile()).willAnswer { mockAuthProfile }
 
         okHttpClient.newCall(Request.Builder().url(mockServer.baseUrl).build()).execute()
 
@@ -80,8 +79,6 @@ class ItmInterceptorTest {
 
     @Test
     fun should_not_add_header_authorization_to_request_when_not_logged() {
-
-        given(onlinePreferences.containsAuthProfile()).willAnswer { false }
 
         okHttpClient.newCall(Request.Builder().url(mockServer.baseUrl).build()).execute()
 

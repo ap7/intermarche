@@ -5,6 +5,8 @@
     <color name="primary_dark">@color/text_black</color>
     <color name="accent">@color/intermarche_red</color>
 
+    <color name="transparent">#00000000</color>
+
     <color name="intermarche_basket_red">@color/intermarche_red</color>
     <color name="light_border">#E7E7E7</color>
     <color name="background_grey">#EBE8E8</color>

@@ -3,18 +3,25 @@ package com.intermarche.moninter.ui.account.management
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.support.design.widget.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.RouterActivity
-import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
 import com.intermarche.moninter.ui.account.signin.SignInActivity
+import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 
 
 class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authentication, Type.ACCOUNT) {
+
+    //================================================
+    // Companion object
+    //================================================
 
     companion object {
         fun start(source: Activity, titleId: Int, requestCode: Int) {
@@ -23,17 +30,32 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authent
             }
             source.startActivityForResult(intent, requestCode)
         }
+
         fun createIntent(source: Activity, titleId: Int) = source.intentFor<AccountAuthenticationActivity>().apply {
-                putExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, titleId)
+            putExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, titleId)
         }
     }
+
+
+    //================================================
+    // Fields
+    //================================================
 
     private val loginButton by bindView<LoadingButton>(R.id.login_button)
     private val registerButton by bindView<LoadingButton>(R.id.register_button)
 
+    private val isItmConnectActivated = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)
+
+
+    //================================================
+    // Lifecycle
+    //================================================
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (RouterActivity.SIGNIN_REQUEST_CODE == requestCode && resultCode == Activity.RESULT_OK) {
-            goTo(AccountActivity.createIntent(this))
+        loginButton.revertAnimation()
+        if (OLD_SIGNIN_REQUEST_CODE == requestCode || requestCode == AUTH_REQUEST_CODE) {
+            if (resultCode == Activity.RESULT_OK) goTo(AccountActivity.createIntent(this))
+            else displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
         }
     }
 
@@ -44,9 +66,28 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authent
             setTitle(intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title))
         }
 
-        loginButton.setOnClickListener({ SignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, RouterActivity.SIGNIN_REQUEST_CODE) })
+        initViews()
+    }
+
+
+    //================================================
+    // Private
+    //================================================
+
+    private fun initViews() {
+        loginButton.setOnClickListener {
+            if (isItmConnectActivated) {
+                loginButton.startAnimation()
+                ItmConnectActivity.start(this, AUTH_REQUEST_CODE)
+            } else {
+                SignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, OLD_SIGNIN_REQUEST_CODE)
+            }
+        }
         registerButton.setOnClickListener({ goTo(SignUpEmailActivity.createIntent(this)) })
     }
+
 }
 
 const private val EXTRA_TOOLBAR_TITLE_RESOURCE = "EXTRA_TOOLBAR_TITLE_RESOURCE"
+const private val AUTH_REQUEST_CODE = 150
+const private val OLD_SIGNIN_REQUEST_CODE = 250

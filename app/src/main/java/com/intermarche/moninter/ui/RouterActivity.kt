@@ -25,7 +25,6 @@ class RouterActivity : BaseActivity() {
 
     companion object {
 
-        val SIGNIN_REQUEST_CODE = 1000
         private val securedActivities = setOf(
                 LoyaltyStoreActivity::class.java.name,
                 LoyaltyActivity::class.java.name,
@@ -109,3 +108,5 @@ class RouterActivity : BaseActivity() {
 }
 
 private const val EXTRA_INTENT = "intent"
+private const val SIGNIN_REQUEST_CODE = 1000
+

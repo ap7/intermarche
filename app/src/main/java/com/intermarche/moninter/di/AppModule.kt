@@ -232,12 +232,12 @@ class AppModule(private val application: Application) {
                              storeApi: StoreApi,
                              userProfile: UserProfile): SignInService {
 
-            return DirectAccessSignInService(signInApi = signInApi,
-                                             accountService = accountService,
-                                             storeApi = storeApi,
-                                             onlinePreferences = onlinePreferences,
-                                             userProfile = userProfile,
-                                             gson = gson)
+        return DirectAccessSignInService(signInApi = signInApi,
+                                         accountService = accountService,
+                                         storeApi = storeApi,
+                                         onlinePreferences = onlinePreferences,
+                                         userProfile = userProfile,
+                                         gson = gson)
     }
 
     @Provides
@@ -249,11 +249,11 @@ class AppModule(private val application: Application) {
                                  userProfile: UserProfile): ItmConnectService {
 
         return ItmConnectService(accountService = accountService,
-                                                                               storeApi = storeApi,
-                                                                               onlinePreferences = onlinePreferences,
-                                                                               userProfile = userProfile,
-                                                                               authStateManager = authStateManager,
-                                                                               gson = gson)
+                                 storeApi = storeApi,
+                                 onlinePreferences = onlinePreferences,
+                                 userProfile = userProfile,
+                                 authStateManager = authStateManager,
+                                 gson = gson)
     }
 
 

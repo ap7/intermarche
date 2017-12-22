@@ -8,7 +8,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signin.SignInActivity
 import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
@@ -16,9 +15,7 @@ import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 
 
 class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authentication, Type.LOYALTY) {
@@ -56,7 +53,7 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authent
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         loginButton.revertAnimation()
-        if ((RouterActivity.SIGNIN_REQUEST_CODE == requestCode || requestCode == AUTH_REQUEST_CODE) && resultCode == Activity.RESULT_OK) {
+        if ((OLD_SIGNIN_REQUEST_CODE == requestCode || requestCode == AUTH_REQUEST_CODE) && resultCode == Activity.RESULT_OK) {
             setResult(Activity.RESULT_OK)
             finish()
         }
@@ -85,7 +82,7 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authent
                 loginButton.startAnimation()
                 ItmConnectActivity.start(this, AUTH_REQUEST_CODE)
             } else {
-                SignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, RouterActivity.SIGNIN_REQUEST_CODE)
+                SignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, OLD_SIGNIN_REQUEST_CODE)
             }
         }
         registerButton.setOnClickListener({ goTo(SignUpEmailActivity.createIntent(this)) })
@@ -95,3 +92,4 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authent
 
 const private val EXTRA_TOOLBAR_TITLE_RESOURCE = "EXTRA_TOOLBAR_TITLE_RESOURCE"
 const private val AUTH_REQUEST_CODE = 150
+const private val OLD_SIGNIN_REQUEST_CODE = 250

@@ -100,9 +100,7 @@ class ItmConnectActivity : AppCompatActivity() {
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doFinally { finish() }
-                .safeSubscribe({
-                                   setResult(Activity.RESULT_OK)
-                               })
+                .safeSubscribe{ setResult(Activity.RESULT_OK) }
     }
 
 }

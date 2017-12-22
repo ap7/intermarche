@@ -10,7 +10,6 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signin.SignInActivity
 import com.intermarche.moninter.ui.account.signin.SignInViewModel
@@ -64,7 +63,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
             if (isItmConnectActivated) {
                 ItmConnectActivity.start(this, AUTH_REQUEST_CODE)
             } else {
-                SignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, RouterActivity.SIGNIN_REQUEST_CODE)
+                SignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, OLD_SIGNIN_REQUEST_CODE)
             }
         }
         startShoppingButton.setOnClickListener { startShopping() }
@@ -80,7 +79,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
                     displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
                 }
 
-            RouterActivity.SIGNIN_REQUEST_CODE ->
+            OLD_SIGNIN_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
                     goTo(SignUpEmailActivity.createIntent(this))
                 } else {
@@ -118,3 +117,4 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
 
 const private val EXTRA_TOOLBAR_TITLE_RESOURCE = "EXTRA_TOOLBAR_TITLE_RESOURCE"
 private const val AUTH_REQUEST_CODE = 150
+private const val OLD_SIGNIN_REQUEST_CODE = 250

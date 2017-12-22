@@ -8,13 +8,14 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.computeOpenTillMessage
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.getOpeningHoursMsg
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.tint
-import java.util.Calendar
+import com.intermarche.moninter.utils.toEpochMilli
 
 class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
     private val storeNameTextView by bindView<TextView>(R.id.store_locator_store_cell_name)
@@ -32,9 +33,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
         storeNameTextView.text = model.storeLabel
 
         storeDetail.text = context.getString(R.string.store_locator_cell_detail, model.storeDetail,
-                                             model.store.getOpeningHoursMsg(Calendar.getInstance().timeInMillis,
-                                                                            context.getString(R.string.store_locator_cell_closed_msg),
-                                                                            context.getString(R.string.store_locator_cell_open_till_msg)))
+                                             model.store.computeOpenTillMessage(context, now().toEpochMilli()))
         setOnClickListener { onStoreClickListener?.onStoreClick(model) }
         if (!isMyStore) {
             storeChoose.compoundDrawables[1].tint(context.getColorCompat(R.color.accent))

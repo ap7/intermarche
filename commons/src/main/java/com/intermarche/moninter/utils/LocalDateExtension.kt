@@ -11,3 +11,4 @@ fun LocalDate.toEpochMilli(): Long {
 val ZONE_ID_PARIS: ZoneId = ZoneId.of("Europe/Paris")
 
 fun now(): ZonedDateTime = ZonedDateTime.now()
+fun ZonedDateTime.toEpochMilli(): Long = toInstant().toEpochMilli()

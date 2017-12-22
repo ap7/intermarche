@@ -13,8 +13,7 @@ data class Store @ParcelConstructor constructor(
         val services: List<Service>?,
         val eCommerceServices: List<ECommerceService>?,
         val openingDays: LinkedHashMap<String, MutableList<TimeSlot>>?,
-        val distance: Int?,
-        val openTill: Long?) {
+        val distance: Int?) {
 
     enum class AccessMode(val value: String, val label: String) {
         DRIVE("D", "Drive Auto"),

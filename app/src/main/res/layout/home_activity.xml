@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/off_white"
+    android:divider="@drawable/divider_vertical_transparent_8dp"
+    android:orientation="vertical"
+    android:showDividers="middle">
 
     <android.support.v7.widget.Toolbar
         android:id="@+id/home_toolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:layout_alignParentTop="true">
+        android:layout_height="?attr/actionBarSize">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -24,34 +28,66 @@
                 android:layout_height="40dp"
                 android:layout_gravity="center"
                 android:background="?attr/actionBarItemBackground"
+                android:contentDescription="@string/search"
                 android:padding="8dp"
-                android:src="@drawable/ic_search"
-                android:contentDescription="@string/search"/>
+                android:src="@drawable/ic_search"/>
 
             <include layout="@layout/toolbar_shopping_cart_summary"/>
         </LinearLayout>
 
     </android.support.v7.widget.Toolbar>
 
-    <TextView
-        android:id="@+id/home_store_selected"
-        android:layout_width="wrap_content"
+    <android.support.v7.widget.CardView
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        android:clickable="true"
-        android:focusable="true"
-        android:padding="8dp"
-        android:textSize="16sp"
-        android:visibility="visible"
-        android:gravity="center"/>
+        android:layout_marginEnd="@dimen/value_8dp"
+        android:layout_marginStart="@dimen/value_8dp"
+        >
 
-    <!-- To delete after tests-->
-    <Button
-        android:id="@+id/home_store_selector_button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:text="@string/home_pick_store"/>
+        <com.intermarche.moninter.ui.home.HomeStoreLayout
+            android:id="@+id/home_store_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/value_8dp"
+            android:paddingEnd="@dimen/value_16dp"
+            android:paddingStart="@dimen/value_16dp"
+            android:paddingTop="@dimen/value_8dp">
 
-</RelativeLayout>
+            <ImageView
+                android:id="@+id/home_store_image"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:tint="@color/intermarche_black"
+                app:layout_constraintBottom_toBottomOf="@+id/home_store_schedules"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/home_store_name"
+                app:srcCompat="@drawable/ic_store"/>
+
+            <TextView
+                android:id="@+id/home_store_name"
+                style="@style/AppTheme.TextAppearance.Title.H4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/value_4dp"
+                android:layout_marginStart="@dimen/value_16dp"
+                android:maxLines="1"
+                app:layout_constraintStart_toEndOf="@+id/home_store_image"
+                tools:text="Express Intermarché Paris"/>
+
+            <TextView
+                android:id="@+id/home_store_schedules"
+                style="@style/AppTheme.TextAppearance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/value_4dp"
+                android:maxLines="1"
+                app:layout_constraintStart_toStartOf="@+id/home_store_name"
+                app:layout_constraintTop_toBottomOf="@+id/home_store_name"
+                tools:text="Ouvert jusqu'à 20h"/>
+
+        </com.intermarche.moninter.ui.home.HomeStoreLayout>
+    </android.support.v7.widget.CardView>
+
+</LinearLayout>

@@ -124,7 +124,6 @@ class IntermarcheOnlinePreferencesTest {
                                                 eCommerceServices = null,
                                                 modelLabel = "",
                                                 openingDays = null,
-                                                openTill = null,
                                                 services = null,
                                                 tradeNameLabel = "")
 

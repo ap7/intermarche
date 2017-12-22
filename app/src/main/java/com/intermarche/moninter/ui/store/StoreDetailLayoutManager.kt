@@ -8,10 +8,10 @@ import android.widget.LinearLayout
 import android.widget.LinearLayout.LayoutParams
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.getOpeningHoursMsg
+import com.intermarche.moninter.core.getTimeSlotsMsg
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
-import com.intermarche.moninter.domain.store.getOpeningHoursMsg
-import com.intermarche.moninter.domain.store.getTimeSlotsMsg
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint
@@ -27,9 +27,6 @@ class StoreDetailLayoutManager(private val rootView: View) {
     }
 
     var onCtaClickListener: OnCtaClickListener? = null
-        set(value) {
-            field = value
-        }
 
     private fun fillView(resourceId: Int, label: String, detail: String?, view: View) {
         view.findViewById<TextView>(R.id.store_access_mode_cell_title).text = label
@@ -135,13 +132,8 @@ class StoreDetailLayoutManager(private val rootView: View) {
         val header = rootView.context.inflate(R.layout.store_expandable_list_header, rootView as ViewGroup, false)
         parentView.addView((header as StoreExpandableListHeaderLayout)
                                    .apply {
-                                       bind(R.drawable.ic_access_time,
-                                            store.getOpeningHoursMsg(Calendar.getInstance().timeInMillis,
-                                                                     context.getString(R.string.store_locator_cell_closed_msg),
-                                                                     context.getString(R.string.store_locator_cell_open_till_msg)))
-                                       setOnClickListener {
-                                           onExpandableHeaderClick(targetLinearlayout)
-                                       }
+                                       bind(R.drawable.ic_access_time, store.getOpeningHoursMsg(context, Calendar.getInstance().timeInMillis))
+                                       setOnClickListener { onExpandableHeaderClick(targetLinearlayout) }
                                    })
         for ((day, slots) in store.openingDays!!) {
             View.inflate(rootView.context, R.layout.store_opening_days_cell, null)?.apply {

@@ -1,22 +1,29 @@
 package com.intermarche.moninter.ui.home
 
 import android.app.Activity
+import android.content.Context
 import android.os.Bundle
+import android.support.constraint.ConstraintLayout
+import android.util.AttributeSet
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.computeOpenTillMessage
+import com.intermarche.moninter.core.decorateStoreName
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ext.rx.safeSubscribe
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
-import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.unsafeLazy
+import com.intermarche.moninter.utils.now
+import com.intermarche.moninter.utils.toEpochMilli
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 
 class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true) {
@@ -25,9 +32,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         fun createIntent(source: Activity) = source.intentFor<HomeActivity>()
     }
 
-    private val shoppingCartView by unsafeLazy { findViewById<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary) }
-    private val storeSelectedView by bindView<TextView>(R.id.home_store_selected)
-    private val storeSelectorButton by bindView<TextView>(R.id.home_store_selector_button)
+    private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
+    private val homeStoreLayout by bindView<HomeStoreLayout>(R.id.home_store_layout)
 
     private val disposables = CompositeDisposable()
     @Inject lateinit var viewModel: HomeViewModel
@@ -44,29 +50,31 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         findViewById<ImageView>(R.id.home_toolbar_searchview).setOnClickListener {
             goTo(SearchActivity.createIntent(this))
         }
-        storeSelectorButton.setOnClickListener { StoreLocatorActivity.startForResult(this@HomeActivity, 1) }
+
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (price, count) -> shoppingCartView.update(price, count) }
+                .safeSubscribe { (price, count) -> shoppingCartView.update(price, count) }
 
-        storeSelectedView.setOnClickListener {
-            StoreLocatorActivity.startForResult(this@HomeActivity, 1)
-        }
-
-        disposables += viewModel
-                .observeStoreSaved()
-                .map { it to getString(R.string.home_change_store) }
-                .defaultIfEmpty(getString(R.string.home_store_selected_not_found) to getString(R.string.home_pick_store))
-                .subscribe { (storeLabel, buttonLabel) ->
-                    storeSelectedView.text = storeLabel
-                    storeSelectorButton.text = buttonLabel
-                }
-
+        disposables += viewModel.observeStoreSaved()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(homeStoreLayout::bindStore)
     }
 
     override fun onPause() {
         super.onPause()
         disposables.clear()
+    }
+}
+
+class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
+
+    private val storeNameView by bindView<TextView>(R.id.home_store_name)
+    private val storeSchedulesView by bindView<TextView>(R.id.home_store_schedules)
+
+    fun bindStore(store: Store) {
+        storeNameView.text = store.decorateStoreName(context)
+        storeSchedulesView.text = store.computeOpenTillMessage(context, now().toEpochMilli())
     }
 }

@@ -1,16 +1,13 @@
 package com.intermarche.moninter.ui.home
 
-import android.graphics.Typeface
-import android.text.Spannable
-import android.text.SpannableStringBuilder
-import android.text.style.StyleSpan
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.asObservable
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.PriceFormatter
-import io.reactivex.Maybe
 import io.reactivex.Observable
+import io.reactivex.Single
 import java.util.Locale
 
 class HomeViewModel(private val shoppingCart: ShoppingCart,
@@ -21,12 +18,9 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
         return shoppingCart.asObservable().map { (price, count, _) -> Pair(PriceFormatter.format(locale, currency, price), count) }
     }
 
-    fun observeStoreSaved(): Maybe<CharSequence> {
-        return Maybe.create<CharSequence> { emitter ->
-            userPreferences.getDriveStore()?.let { (id) ->
-                emitter.onSuccess(SpannableStringBuilder(id)
-                                          .apply { setSpan(StyleSpan(Typeface.BOLD_ITALIC), 0, id.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) })
-            } ?: emitter.onComplete()
-        }
+    fun observeStoreSaved(): Single<Store> {
+        return Single.create<Store> { emitter -> userPreferences.getDriveStore()?.let(emitter::onSuccess) ?: emitter.onError(NoStoreSelectedException()) }
     }
+
+    class NoStoreSelectedException : Exception()
 }

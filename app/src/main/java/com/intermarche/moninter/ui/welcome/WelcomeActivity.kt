@@ -72,15 +72,22 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == AUTH_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            goTo(HomeActivity.createIntent(this))
-        }
-        else if (resultCode == RESULT_OK) {
-            goTo(SignUpEmailActivity.createIntent(this))
-        }
-        else {
-            displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+        when (requestCode) {
+            AUTH_REQUEST_CODE ->
+                if (resultCode == Activity.RESULT_OK) {
+                    goTo(HomeActivity.createIntent(this))
+                } else {
+                    displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+                }
+
+            RouterActivity.SIGNIN_REQUEST_CODE ->
+                if (resultCode == Activity.RESULT_OK) {
+                    goTo(SignUpEmailActivity.createIntent(this))
+                } else {
+                    displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+                }
+
+            else -> super.onActivityResult(requestCode, resultCode, data)
         }
     }
 

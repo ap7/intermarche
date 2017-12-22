@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.data.local.AuthStateManager
+import com.intermarche.moninter.data.network.account.ItmConnectService
 import com.intermarche.moninter.data.network.account.SignInService
 import io.reactivex.Completable
 import io.reactivex.Single
@@ -16,7 +17,7 @@ import net.openid.appauth.AuthorizationServiceConfiguration
 import net.openid.appauth.ResponseTypeValues
 
 class ItmConnectProvider(val authStateManager: AuthStateManager,
-                         private val signInService: SignInService) {
+                         private val itmConnectService: ItmConnectService) {
 
     //================================================
     // Fields
@@ -69,7 +70,7 @@ class ItmConnectProvider(val authStateManager: AuthStateManager,
         return authService!!.getAuthorizationRequestIntent(authRequestBuilder.build())
     }
 
-    fun updateUserInfo() = signInService.signIn(null, null)
+    fun loadUserInfo() = itmConnectService.loadUserInfo()
 
 }
 

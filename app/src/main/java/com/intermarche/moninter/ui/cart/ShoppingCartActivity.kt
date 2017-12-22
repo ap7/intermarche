@@ -191,11 +191,11 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                 injector.checkoutComponent(it, viewModel.getCartSummary())
                                 goTo(DeliveryMethodsActivity.createIntent(this))
                             },
-                            { e ->
-                                when (e) {
+                            { throwable ->
+                                when (throwable) {
                                     is BusinessException -> {
-                                        val message: String = when (e) {
-                                            is MinimumOrderAmountNotReachedException -> getString(R.string.shopping_cart_validation_warning_dialog_msg, e.message)
+                                        val message: String = when (throwable) {
+                                            is MinimumOrderAmountNotReachedException -> getString(R.string.shopping_cart_validation_warning_dialog_msg, throwable.message)
                                             is ShoppingCartViewModel.NoDeliveryOptionsException -> getString(R.string.shopping_cart_no_options_warning_dialog_msg)
                                             else -> getString(R.string.error_unexpected)
                                         }
@@ -207,7 +207,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                         }
                                     }
                                     else -> {
-                                        val message = when (e) {
+                                        val message = when (throwable) {
                                             is NetworkUnavailableException -> R.string.error_no_network
                                             is ServiceUnavailableException -> R.string.error_service_unavailable
                                             else -> R.string.error_unexpected

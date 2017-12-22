@@ -19,7 +19,7 @@ import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.AccountService
 import com.intermarche.moninter.data.network.account.DirectAccessSignInService
-import com.intermarche.moninter.data.network.account.ItmConnectSignInService
+import com.intermarche.moninter.data.network.account.ItmConnectService
 import com.intermarche.moninter.data.network.account.NetworkAccountService
 import com.intermarche.moninter.data.network.account.SignInApi
 import com.intermarche.moninter.data.network.account.SignInService
@@ -50,8 +50,6 @@ import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
@@ -232,18 +230,8 @@ class AppModule(private val application: Application) {
                              signInApi: SignInApi,
                              accountService: AccountService,
                              storeApi: StoreApi,
-                             authStateManager: AuthStateManager,
                              userProfile: UserProfile): SignInService {
 
-
-        return if (LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT))
-            ItmConnectSignInService(accountService = accountService,
-                                    storeApi = storeApi,
-                                    onlinePreferences = onlinePreferences,
-                                    userProfile = userProfile,
-                                    authStateManager = authStateManager,
-                                    gson = gson)
-        else
             return DirectAccessSignInService(signInApi = signInApi,
                                              accountService = accountService,
                                              storeApi = storeApi,
@@ -251,6 +239,23 @@ class AppModule(private val application: Application) {
                                              userProfile = userProfile,
                                              gson = gson)
     }
+
+    @Provides
+    fun provideItmConnectService(onlinePreferences: OnlinePreferences,
+                                 gson: Gson,
+                                 accountService: AccountService,
+                                 storeApi: StoreApi,
+                                 authStateManager: AuthStateManager,
+                                 userProfile: UserProfile): ItmConnectService {
+
+        return ItmConnectService(accountService = accountService,
+                                                                               storeApi = storeApi,
+                                                                               onlinePreferences = onlinePreferences,
+                                                                               userProfile = userProfile,
+                                                                               authStateManager = authStateManager,
+                                                                               gson = gson)
+    }
+
 
     @Provides
     fun provideUniversesViewModel(productCategoryRepository: ProductCategoryRepository,
@@ -304,7 +309,7 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideItmConnectProvider(authStateManager: AuthStateManager, signInService: SignInService) =
-            ItmConnectProvider(authStateManager, signInService)
+    fun provideItmConnectProvider(authStateManager: AuthStateManager, itmConnectService: ItmConnectService) =
+            ItmConnectProvider(authStateManager, itmConnectService)
 }
 

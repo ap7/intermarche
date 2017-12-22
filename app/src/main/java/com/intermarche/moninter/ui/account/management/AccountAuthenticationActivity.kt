@@ -56,11 +56,9 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authent
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         loginButton.revertAnimation()
-        if ((RouterActivity.SIGNIN_REQUEST_CODE == requestCode || requestCode == AUTH_REQUEST_CODE) && resultCode == Activity.RESULT_OK) {
-            goTo(AccountActivity.createIntent(this))
-        }
-        else {
-            displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+        if (OLD_SIGNIN_REQUEST_CODE == requestCode || requestCode == AUTH_REQUEST_CODE) {
+            if (resultCode == Activity.RESULT_OK) goTo(AccountActivity.createIntent(this))
+            else displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
         }
     }
 
@@ -95,3 +93,4 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authent
 
 const private val EXTRA_TOOLBAR_TITLE_RESOURCE = "EXTRA_TOOLBAR_TITLE_RESOURCE"
 const private val AUTH_REQUEST_CODE = 150
+const private val OLD_SIGNIN_REQUEST_CODE = 250

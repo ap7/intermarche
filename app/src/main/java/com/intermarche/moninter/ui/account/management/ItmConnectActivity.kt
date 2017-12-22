@@ -22,15 +22,11 @@ class ItmConnectActivity : AppCompatActivity() {
     //===============================================
 
     companion object {
-
         fun start(source: Activity, requestCode: Int) {
             val intent = source.intentFor<ItmConnectActivity>()
             source.startActivityForResult(intent, requestCode)
         }
-
-        fun createIntent(source: Activity) = source.intentFor<ItmConnectActivity>()
     }
-
 
     //===============================================
     // Fields
@@ -44,42 +40,9 @@ class ItmConnectActivity : AppCompatActivity() {
     //===============================================
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        setResult(Activity.RESULT_CANCELED)
         if (requestCode == AUTH_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            val authorizationResponse = AuthorizationResponse.fromIntent(data!!)
-            val authorizationException = AuthorizationException.fromIntent(data)
-            itmConnectProvider.authStateManager.updateAfterAuthorization(authorizationResponse, authorizationException)
-
-            if (authorizationResponse != null) {
-                itmConnectProvider.authService!!.performTokenRequest(
-                        authorizationResponse.createTokenExchangeRequest(),
-                        { tokenResponse, tokenAuthorizationException ->
-
-                            itmConnectProvider.authStateManager.updateAfterTokenResponse(tokenResponse, tokenAuthorizationException)
-                            if (tokenResponse != null) {
-                                itmConnectProvider.authStateManager.replace(itmConnectProvider.authStateManager.currentState)
-                                itmConnectProvider.updateUserInfo()
-                                        .subscribeOn(ItmSchedulers.io())
-                                        .observeOn(ItmSchedulers.mainThread())
-                                        .subscribe({
-                                                       setResult(Activity.RESULT_OK)
-                                                       finish()
-                                                   },
-                                                   {
-                                                       setResult(Activity.RESULT_CANCELED)
-                                                       finish()
-                                                   })
-
-                            } else {
-                                setResult(Activity.RESULT_CANCELED)
-                                finish()
-                            }
-
-
-                        })
-            } else {
-                setResult(Activity.RESULT_CANCELED)
-                finish()
-            }
+            handleItmConnectResponse(data!!)
         } else {
             finish()
         }
@@ -89,8 +52,6 @@ class ItmConnectActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         injector.appComponent().inject(this)
-
-        rootView.setBackgroundColor(resources.getColor(android.R.color.transparent))
 
         disposable += itmConnectProvider.observeItmConnectIntentRequest(this)
                 .subscribeOn(ItmSchedulers.io())
@@ -107,6 +68,43 @@ class ItmConnectActivity : AppCompatActivity() {
         itmConnectProvider.authService?.dispose()
         super.onDestroy()
     }
+
+    //================================================
+    // Private
+    //================================================
+
+    private fun handleItmConnectResponse(data: Intent) {
+        val authorizationResponse = AuthorizationResponse.fromIntent(data)
+        val authorizationException = AuthorizationException.fromIntent(data)
+
+        itmConnectProvider.authStateManager.updateAfterAuthorization(authorizationResponse, authorizationException)
+
+        if (authorizationResponse != null) {
+            itmConnectProvider.authService!!.performTokenRequest(
+                    authorizationResponse.createTokenExchangeRequest(),
+                    { tokenResponse, tokenAuthorizationException ->
+
+                        itmConnectProvider.authStateManager.updateAfterTokenResponse(tokenResponse, tokenAuthorizationException)
+                        if (tokenResponse != null) {
+                            itmConnectProvider.authStateManager.replace(itmConnectProvider.authStateManager.currentState)
+                            loadUserInfo()
+                        }
+                    })
+        } else {
+            finish()
+        }
+    }
+
+    private fun loadUserInfo() {
+        itmConnectProvider.loadUserInfo()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doFinally { finish() }
+                .safeSubscribe({
+                                   setResult(Activity.RESULT_OK)
+                               })
+    }
+
 }
 
 const private val AUTH_REQUEST_CODE = 150

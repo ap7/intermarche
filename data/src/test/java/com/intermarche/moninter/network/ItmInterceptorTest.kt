@@ -1,6 +1,6 @@
 package com.intermarche.moninter.network
 
-import com.intermarche.moninter.data.local.config.TokenProvider
+import com.intermarche.moninter.data.local.account.TokenProvider
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.ItmInterceptor.Config
 import com.intermarche.moninter.domain.auth.AuthProfile

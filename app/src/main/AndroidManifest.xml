@@ -166,7 +166,7 @@
                   android:parentActivityName=".ui.product.shelves.view.ProductShelvesActivity"/>
 
         <activity android:name=".ui.account.management.ItmConnectActivity"
-                  android:theme="@style/Theme.Transparent"/>
+                  android:theme="@style/AppTheme.Transparent"/>
 
         <activity android:name=".ui.account.loyalty.LoyaltyAuthenticationActivity"
                   android:label="@string/loyalty_title"/>

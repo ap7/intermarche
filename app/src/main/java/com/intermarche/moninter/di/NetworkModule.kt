@@ -4,10 +4,10 @@ import android.app.Application
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.data.local.AuthStateManager
-import com.intermarche.moninter.data.local.config.ItmConnectTokenProvider
-import com.intermarche.moninter.data.local.config.OldAuthenticationTokenProvider
-import com.intermarche.moninter.data.local.config.TokenProvider
+import com.intermarche.moninter.data.local.account.ItmConnectTokenProvider
+import com.intermarche.moninter.data.local.account.OldAuthenticationTokenProvider
 import com.intermarche.moninter.data.network.ItmInterceptor
+import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.SignInApi

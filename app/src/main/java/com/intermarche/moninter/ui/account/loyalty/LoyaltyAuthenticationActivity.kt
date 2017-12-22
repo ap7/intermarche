@@ -57,7 +57,6 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authent
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         loginButton.revertAnimation()
         if ((RouterActivity.SIGNIN_REQUEST_CODE == requestCode || requestCode == AUTH_REQUEST_CODE) && resultCode == Activity.RESULT_OK) {
-            // goTo(LoyaltyActivity.createIntent(this))
             setResult(Activity.RESULT_OK)
             finish()
         }

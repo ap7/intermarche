@@ -1,6 +1,5 @@
 package com.intermarche.moninter.data.network
 
-import com.intermarche.moninter.data.local.config.TokenProvider
 import okhttp3.Interceptor
 import okhttp3.Interceptor.Chain
 import okhttp3.Response
@@ -23,5 +22,8 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
     }
 
     data class Config(val platformId: String, val appVersion: String)
-}
 
+    interface TokenProvider {
+        fun getAccessToken(): String?
+    }
+}

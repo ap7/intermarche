@@ -92,7 +92,7 @@ class ProductFamiliesViewModelTest {
         val filters = data.all.toUiModel(Mode.SEARCH).map { it.clone() }
         val selected = listOf(data.filter12, data.filter41)
         val expected = data.all.toUiModel(Mode.SEARCH).map { it.clone() }.apply {
-            forEach { it.filters.forEach { if (it.name in listOf("nom12", "nom41")) it.isSelected = true } }
+            forEach { it.filters.forEach { if (it.name in listOf(data.filter12.name, data.filter41.name)) it.isSelected = true } }
         }
         // Then
         Truth.assertThat(filters.mapWithSelections(selected)).isEqualTo(expected)

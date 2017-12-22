@@ -53,9 +53,11 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authent
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         loginButton.revertAnimation()
-        if (OLD_SIGNIN_REQUEST_CODE == requestCode || requestCode == AUTH_REQUEST_CODE) {
-            if (resultCode == Activity.RESULT_OK) goTo(AccountActivity.createIntent(this))
-            else displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+        when(requestCode) {
+            AUTH_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) goTo(AccountActivity.createIntent(this))
+                                 else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+
+            OLD_SIGNIN_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) goTo(AccountActivity.createIntent(this))
         }
     }
 

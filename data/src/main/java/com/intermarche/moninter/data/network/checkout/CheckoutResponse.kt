@@ -52,7 +52,7 @@ data class DeliveryMethodJson(
     data class TimeSlotJson(@SerializedName("heureDebut") val start: String?,
                             @SerializedName("heureFin") val end: String?,
                             @SerializedName("idCreneau") val id: Int?,
-                            @SerializedName("frais") val fees: Int?,
+                            @SerializedName("frais") val fees: Double?,
                             @SerializedName("typePeriode") val type: String?,
                             @SerializedName("statut") val status: String?,
                             @SerializedName("fraisOfferts") val freeShipping: Boolean?)

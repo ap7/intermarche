@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.support.constraint.ConstraintLayout
 import android.util.AttributeSet
 import android.widget.ImageView
-import android.widget.LinearLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.computeOpenTillMessage
@@ -34,7 +33,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
-    private val homeStoreLoayout by bindView<HomeStoreLayout>(R.id.home_store_layout)
+    private val homeStoreLayout by bindView<HomeStoreLayout>(R.id.home_store_layout)
 
     private val disposables = CompositeDisposable()
     @Inject lateinit var viewModel: HomeViewModel
@@ -60,7 +59,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         disposables += viewModel.observeStoreSaved()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe(homeStoreLoayout::bindStore)
+                .subscribe(homeStoreLayout::bindStore)
     }
 
     override fun onPause() {

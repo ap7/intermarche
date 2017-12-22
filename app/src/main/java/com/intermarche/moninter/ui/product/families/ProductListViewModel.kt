@@ -7,12 +7,14 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
-import com.intermarche.moninter.domain.product.search.FilterGroup
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode
+import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
+import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Scheduler
@@ -28,7 +30,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
     private val queryParams = ProductQueryParameters(localPreferences)
     private val errorsRelay = PublishRelay.create<Throwable>()
 
-    fun observeProductList(category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<Pair<List<ProductCellLayout.Model>, Collection<FilterGroup>>> {
+    fun observeProductList(category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<Pair<List<ProductCellLayout.Model>, List<UiFilterGroup>>> {
         return Observables.combineLatest(queryParams.observePagination(),
                                          queryParams.observeSort(),
                                          queryParams.observeStore()) { page, sort, storeId ->
@@ -47,7 +49,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                             }
                 }
                 .switchMap { productList ->
-                    productList.products.combineWithShoppingCart(shoppingCart, locale).map { products -> Pair(products, productList.filters) }
+                    productList.products.combineWithShoppingCart(shoppingCart, locale).map { products -> Pair(products, productList.filters.toUiModel(Mode.CATEGORY)) }
                 }
     }
 

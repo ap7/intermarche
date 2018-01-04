@@ -25,6 +25,7 @@ inline fun <reified T : Any> mock(crossinline defaultAnswer: (InvocationOnMock) 
 })
 
 inline fun <reified T : Any> mock() = BDDMockito.mock(T::class.java)
+inline fun <reified T : Any> fullMock() = BDDMockito.mock(T::class.java, BDDMockito.RETURNS_MOCKS)
 fun <T> reset(vararg mock: T) = BDDMockito.reset(*mock)
 fun <T> then(mock: T) = BDDMockito.then(mock)
 fun thenNoMoreInteractions(vararg mocks: Any) = BDDMockito.verifyNoMoreInteractions(*mocks)

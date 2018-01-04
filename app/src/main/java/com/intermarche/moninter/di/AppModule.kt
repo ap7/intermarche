@@ -50,6 +50,8 @@ import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.versioning.AppVersioningRepository
+import com.intermarche.moninter.system.ApplicationInfos
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
@@ -59,6 +61,7 @@ import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.search.SearchViewModel
+import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.LocationProvider
@@ -110,6 +113,10 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideNetworkInfo(source: NetworkInfoSource): NetworkInfoStream = NetworkInfoStream(source)
+
+    @Provides
+    @Singleton
+    fun provideApplicationInfos(context: Context): ApplicationInfos = ApplicationInfos(context)
 
     @Provides
     @Singleton
@@ -311,5 +318,12 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideItmConnectProvider(authStateManager: AuthStateManager, itmConnectService: ItmConnectService) =
             ItmConnectProvider(authStateManager, itmConnectService)
-}
 
+    @Provides
+    fun provideSplashViewModel(repository: AppVersioningRepository,
+                               applicationInfos: ApplicationInfos,
+                               localPreferences: LocalPreferences,
+                               userSession: UserSession): SplashViewModel {
+        return SplashViewModel(repository, applicationInfos, localPreferences, userSession)
+    }
+}

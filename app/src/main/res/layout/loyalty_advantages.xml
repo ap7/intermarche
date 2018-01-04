@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.intermarche.moninter.ui.account.loyalty.LoyaltyAdvantagesLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	android:id="@+id/loyalty_advantages"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:background="@color/white"
+	android:foreground="?attr/selectableItemBackground"
+	android:paddingBottom="@dimen/value_12dp"
+	android:paddingEnd="@dimen/value_16dp"
+	android:paddingStart="@dimen/value_16dp"
+	android:paddingTop="@dimen/value_12dp"
+	tools:showIn="@layout/loyalty_activity"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<ImageView
+		android:id="@+id/loyalty_advantages_imageview"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintLeft_toLeftOf="parent"
+		app:layout_constraintTop_toTopOf="parent"
+		app:srcCompat="@drawable/ic_fidelity_advantage"
+		android:importantForAccessibility="no"/>
+
+	<TextView
+		android:id="@+id/loyalty_advantages_title"
+		style="@style/AppTheme.TextAppearance.Title.H4"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginStart="@dimen/value_16dp"
+		app:layout_constraintStart_toEndOf="@+id/loyalty_advantages_imageview"
+		app:layout_constraintTop_toTopOf="parent"
+		android:text="@string/loyalty_advantages_title"/>
+
+	<TextView
+		android:id="@+id/loyalty_advantages_desc"
+		style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		app:layout_constraintStart_toStartOf="@+id/loyalty_advantages_title"
+		app:layout_constraintTop_toBottomOf="@+id/loyalty_advantages_title"
+		android:text="@string/loyalty_advantages_subtitle"/>
+
+
+</com.intermarche.moninter.ui.account.loyalty.LoyaltyAdvantagesLayout>

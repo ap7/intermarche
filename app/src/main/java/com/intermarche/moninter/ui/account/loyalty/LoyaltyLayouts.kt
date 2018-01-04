@@ -45,3 +45,10 @@ class LoyaltyBalanceLayout(context: Context, attrs: AttributeSet? = null) : Cons
         timeStampView.text = balance.timeStamp
     }
 }
+
+class LoyaltyAdvantagesLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
+
+    fun setOnShowAdvantagesListener(listener: () -> Unit) {
+        setOnClickListener { listener() }
+    }
+}

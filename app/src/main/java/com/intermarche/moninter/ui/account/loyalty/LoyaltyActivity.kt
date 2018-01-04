@@ -2,20 +2,19 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.Activity
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.support.customtabs.CustomTabsIntent
 import android.support.design.widget.Snackbar
 import android.view.Menu
 import android.view.MenuItem
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.SnackbarType.ERROR
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.Disposable
 import javax.inject.Inject
 
@@ -33,6 +32,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     private val bonusLayout by bindView<LoyaltyBonusLayout>(R.id.loyalty_bonus)
     private val visitsLayout by bindView<LoyaltyVisitsLayout>(R.id.loyalty_visits)
     private val balanceLayout by bindView<LoyaltyBalanceLayout>(R.id.loyalty_balance)
+    private val advantagesLayout by bindView<LoyaltyAdvantagesLayout>(R.id.loyalty_advantages)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,6 +45,10 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
                 goTo(LoyaltyPendingActivity.createIntent(this))
                 finish()
             }
+            return
+        }
+        advantagesLayout.setOnShowAdvantagesListener {
+            customTabsIntent().launchUrl(this, Uri.parse(BuildConfig.LOYALTY_ADVANTAGES_URL))
         }
     }
 

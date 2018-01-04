@@ -22,6 +22,8 @@ class ItmConnectActivity : AppCompatActivity() {
     //===============================================
 
     companion object {
+        const val FAIL_RESULT_CODE = 4
+
         fun start(source: Activity, requestCode: Int) {
             val intent = source.intentFor<ItmConnectActivity>()
             source.startActivityForResult(intent, requestCode)
@@ -58,7 +60,7 @@ class ItmConnectActivity : AppCompatActivity() {
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ intent -> startActivityForResult(intent, AUTH_REQUEST_CODE) },
                            {
-                               setResult(Activity.RESULT_CANCELED)
+                               setResult(FAIL_RESULT_CODE)
                                finish()
                            })
     }
@@ -100,11 +102,11 @@ class ItmConnectActivity : AppCompatActivity() {
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doFinally { finish() }
-                .safeSubscribe{ setResult(Activity.RESULT_OK) }
+                .subscribe({ setResult(Activity.RESULT_OK) },
+                           { setResult(FAIL_RESULT_CODE) })
     }
 
 }
 
 const private val AUTH_REQUEST_CODE = 150
-
 

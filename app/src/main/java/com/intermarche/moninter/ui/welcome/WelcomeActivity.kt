@@ -73,17 +73,16 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (requestCode) {
             AUTH_REQUEST_CODE ->
-                if (resultCode == Activity.RESULT_OK) {
+                if (resultCode == RESULT_OK) {
                     goTo(HomeActivity.createIntent(this))
-                } else {
+                }
+                else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
                     displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
                 }
 
             OLD_SIGNIN_REQUEST_CODE ->
-                if (resultCode == Activity.RESULT_OK) {
+                if (resultCode == RESULT_OK) {
                     goTo(SignUpEmailActivity.createIntent(this))
-                } else {
-                    displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
                 }
 
             else -> super.onActivityResult(requestCode, resultCode, data)

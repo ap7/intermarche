@@ -8,6 +8,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signin.SignInActivity
 import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
@@ -53,12 +54,21 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authent
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         loginButton.revertAnimation()
-        if ((OLD_SIGNIN_REQUEST_CODE == requestCode || requestCode == AUTH_REQUEST_CODE) && resultCode == Activity.RESULT_OK) {
-            setResult(Activity.RESULT_OK)
-            finish()
-        }
-        else {
-            displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+        when (requestCode) {
+            AUTH_REQUEST_CODE ->
+                if (resultCode == Activity.RESULT_OK) {
+                    setResult(Activity.RESULT_OK)
+                    finish()
+                } else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
+                    displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+                }
+            OLD_SIGNIN_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) {
+                setResult(Activity.RESULT_OK)
+                finish()
+            }
+
+            else -> super.onActivityResult(requestCode, resultCode, data)
+
         }
     }
 

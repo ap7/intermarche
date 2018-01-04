@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/toolbar"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <android.support.constraint.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:focusableInTouchMode="true">
+
+            <!-- Instructions -->
+
+            <android.support.constraint.Group
+                android:id="@+id/group_msg"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                app:constraint_referenced_ids="checkout_instructions_msg_input_layout,
+                checkout_instructions_msg_desc, checkout_instructions_msg_title"
+                app:layout_constraintBottom_toTopOf="@+id/groups_sms"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_chainStyle="spread_inside"/>
+
+            <TextView
+                android:id="@+id/checkout_instructions_msg_title"
+                style="@style/AppTheme.TextAppearance.Title.H4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:paddingTop="@dimen/value_24dp"
+                android:text="@string/checkout_instructions_msg_title"
+                app:layout_constraintBottom_toTopOf="@id/checkout_instructions_msg_desc"
+                app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+                app:layout_constraintRight_toRightOf="@id/guideline_right"
+                app:layout_constraintTop_toTopOf="@id/group_msg"
+                app:layout_constraintVertical_bias="0.2"
+                app:layout_constraintVertical_chainStyle="packed"/>
+
+            <TextView
+                android:id="@+id/checkout_instructions_msg_desc"
+                style="@style/AppTheme.TextAppearance.Black"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_16dp"
+                android:text="@string/checkout_instructions_msg_desc"
+                app:layout_constraintBottom_toTopOf="@id/checkout_instructions_msg_input_layout"
+                app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+                app:layout_constraintRight_toRightOf="@id/guideline_right"
+                app:layout_constraintTop_toBottomOf="@id/checkout_instructions_msg_title"/>
+
+            <com.intermarche.moninter.ui.FormTextInputLayout
+                android:id="@+id/checkout_instructions_msg_input_layout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_16dp"
+                android:hint="@string/checkout_instructions_msg_hint"
+                android:paddingBottom="@dimen/value_16dp"
+                app:counterEnabled="true"
+                app:counterMaxLength="@integer/checkout_instructions_max_length"
+                app:layout_constraintBottom_toBottomOf="@id/group_msg"
+                app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+                app:layout_constraintRight_toRightOf="@id/guideline_right"
+                app:layout_constraintTop_toBottomOf="@id/checkout_instructions_msg_desc">
+
+                <android.support.design.widget.TextInputEditText
+                    android:id="@+id/checkout_instructions_msg_input"
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:maxLength="@integer/checkout_instructions_max_length"/>
+
+            </com.intermarche.moninter.ui.FormTextInputLayout>
+
+            <!-- SMS -->
+            <android.support.constraint.Group
+                android:id="@+id/groups_sms"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:background="@color/off_white"
+                android:visibility="invisible"
+                app:constraint_referenced_ids="checkout_instructions_sms_title, checkout_instructions_sms_desc,
+                checkout_instructions_tel_input"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/group_msg"/>
+
+            <TextView
+                android:id="@+id/checkout_instructions_sms_title"
+                style="@style/AppTheme.TextAppearance.Title.H4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:paddingTop="@dimen/value_24dp"
+                android:text="@string/checkout_instructions_sms_title"
+                app:layout_constraintBottom_toTopOf="@id/checkout_instructions_sms_desc"
+                app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+                app:layout_constraintRight_toRightOf="@id/guideline_right"
+                app:layout_constraintTop_toTopOf="@id/groups_sms"
+                app:layout_constraintVertical_bias="0.2"
+                app:layout_constraintVertical_chainStyle="packed"/>
+
+
+            <CheckBox
+                android:id="@+id/checkout_instructions_sms_desc"
+                style="@style/AppTheme.TextAppearance"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_16dp"
+                android:paddingStart="@dimen/value_16dp"
+                android:text="@string/checkout_instructions_sms_desc"
+                app:layout_constraintBottom_toTopOf="@id/checkout_instructions_tel_input"
+                app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+                app:layout_constraintRight_toRightOf="@id/guideline_right"
+                app:layout_constraintTop_toBottomOf="@id/checkout_instructions_sms_title">
+            </CheckBox>
+
+            <com.intermarche.moninter.ui.FormTextInputLayout
+                android:id="@+id/checkout_instructions_tel_input"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_16dp"
+                android:hint="@string/checkout_instructions_tel_hint"
+                android:paddingBottom="@dimen/value_32dp"
+                app:layout_constraintBottom_toBottomOf="@id/groups_sms"
+                app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+                app:layout_constraintRight_toRightOf="@id/guideline_right"
+                app:layout_constraintTop_toBottomOf="@id/checkout_instructions_sms_desc">
+
+                <android.support.design.widget.TextInputEditText
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="phone"
+                    android:maxLines="1"/>
+            </com.intermarche.moninter.ui.FormTextInputLayout>
+
+            <!-- Guidelines -->
+
+            <android.support.constraint.Guideline
+                android:id="@+id/guideline_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_begin="@dimen/value_40dp"/>
+
+            <android.support.constraint.Guideline
+                android:id="@+id/guideline_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_end="@dimen/value_40dp"/>
+
+        </android.support.constraint.ConstraintLayout>
+    </ScrollView>
+</LinearLayout>

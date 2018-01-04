@@ -67,6 +67,8 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authent
                 finish()
             }
 
+            else -> super.onActivityResult(requestCode, resultCode, data)
+
         }
     }
 

@@ -58,6 +58,8 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authent
                                  else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
 
             OLD_SIGNIN_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) goTo(AccountActivity.createIntent(this))
+
+            else -> super.onActivityResult(requestCode, resultCode, data)
         }
     }
 

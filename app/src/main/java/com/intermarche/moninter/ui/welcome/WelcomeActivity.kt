@@ -73,7 +73,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (requestCode) {
             AUTH_REQUEST_CODE ->
-                if (resultCode == Activity.RESULT_OK) {
+                if (resultCode == RESULT_OK) {
                     goTo(HomeActivity.createIntent(this))
                 }
                 else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
@@ -81,7 +81,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
                 }
 
             OLD_SIGNIN_REQUEST_CODE ->
-                if (resultCode == Activity.RESULT_OK) {
+                if (resultCode == RESULT_OK) {
                     goTo(SignUpEmailActivity.createIntent(this))
                 }
 

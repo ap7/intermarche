@@ -25,6 +25,8 @@ class RouterActivity : BaseActivity() {
 
     companion object {
 
+        const val NEED_STORE_UPDATE_NOTIFICATION = "NEED_STORE_UPDATE_NOTIFICATION"
+
         private val securedActivities = setOf(
                 LoyaltyStoreActivity::class.java.name,
                 LoyaltyActivity::class.java.name,
@@ -101,6 +103,7 @@ class RouterActivity : BaseActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == SIGNIN_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+            targetActivity.putExtra(NEED_STORE_UPDATE_NOTIFICATION, data?.getBooleanExtra(NEED_STORE_UPDATE_NOTIFICATION, false))
             startActivity(targetActivity)
         }
         finish()

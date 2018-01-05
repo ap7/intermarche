@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import android.support.v7.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
 import com.intermarche.moninter.BuildConfig
@@ -12,6 +13,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.RouterActivity
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.SnackbarType.ERROR
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.customTabsIntent
@@ -24,10 +27,18 @@ import javax.inject.Inject
 
 class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALTY, true) {
 
+    //================================================
+    // Companion object
+    //================================================
+
     companion object {
         private const val DELETE_REQUEST_CODE = 1
         fun createIntent(source: Activity) = source.intentFor<LoyaltyActivity>()
     }
+
+    //================================================
+    // Fields
+    //================================================
 
     @Inject lateinit var viewModel: LoyaltyViewModel
     @Inject lateinit var userProfile: UserProfile
@@ -37,6 +48,13 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     private val visitsLayout by bindView<LoyaltyVisitsLayout>(R.id.loyalty_visits)
     private val balanceLayout by bindView<LoyaltyBalanceLayout>(R.id.loyalty_balance)
     private val advantagesLayout by bindView<LoyaltyAdvantagesLayout>(R.id.loyalty_advantages)
+
+    private var alertDialog: AlertDialog? = null
+
+
+    //================================================
+    // Lifecycle
+    //================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,21 +72,9 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         advantagesLayout.setOnShowAdvantagesListener {
             customTabsIntent().launchUrl(this, Uri.parse(BuildConfig.LOYALTY_ADVANTAGES_URL))
         }
-    }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.loyalty_delete_menu, menu)
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
-        return when (item?.itemId) {
-            R.id.loyalty_delete_menu_item_delete -> {
-                startActivityForResult(LoyaltyDeleteActivity.createIntent(this), DELETE_REQUEST_CODE)
-                true
-            }
-            else -> super.onOptionsItemSelected(item)
-        }
+        val storeUpdated = intent.getBooleanExtra(RouterActivity.NEED_STORE_UPDATE_NOTIFICATION, false)
+        if (storeUpdated) showStoreUpdatedDialog()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -99,6 +105,33 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     override fun onPause() {
         super.onPause()
+        alertDialog?.dismiss()
         disposable?.dispose()
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.loyalty_delete_menu, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem?): Boolean {
+        return when (item?.itemId) {
+            R.id.loyalty_delete_menu_item_delete -> {
+                startActivityForResult(LoyaltyDeleteActivity.createIntent(this), DELETE_REQUEST_CODE)
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+
+    //================================================
+    // Private methods
+    //================================================
+
+    private fun showStoreUpdatedDialog() {
+        alertDialog = showAlertDialog {
+            setTitle(R.string.account_profile_store_updated)
+            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+        }
     }
 }

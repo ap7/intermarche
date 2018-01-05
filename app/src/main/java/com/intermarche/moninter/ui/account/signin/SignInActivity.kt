@@ -15,6 +15,7 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.Field
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -102,7 +103,7 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
                 .doOnSubscribe { signInNextButton.startAnimation() }
                 .doFinally { signInNextButton.revertAnimation() }
                 .subscribe({
-                               setResult(RESULT_OK)
+                               setResult(RESULT_OK, Intent().apply { putExtra(AccountActivity.NEED_STORE_UPDATE_NOTIFICATION, viewModel.storeUpdated) })
                                finish()
                            },
                            { t ->

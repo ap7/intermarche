@@ -8,17 +8,13 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.account.fullName
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.toast
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
@@ -56,10 +52,10 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
 
-        val needStoreUpdateNotification = intent.getBooleanExtra("NEED_STORE_UPDATE_NOTIFICATION", false)
-
         initViews()
-        if (needStoreUpdateNotification) showStoreUpdateDialog()
+
+        val needStoreUpdateNotification = intent.getBooleanExtra(NEED_STORE_UPDATE_NOTIFICATION, false)
+        if (needStoreUpdateNotification) showStoreUpdatedDialog()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -109,7 +105,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         }
     }
 
-    private fun showStoreUpdateDialog() {
+    private fun showStoreUpdatedDialog() {
         alertDialog = showAlertDialog {
             setTitle(R.string.account_profile_store_updated)
             setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }

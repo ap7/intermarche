@@ -54,6 +54,7 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.system.ApplicationInfos
 import com.intermarche.moninter.tools.log.RemoteLogger
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
@@ -329,6 +330,11 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideAccountAuthenticationViewModel(localPreferences: LocalPreferences): AccountAuthenticationViewModel {
         return AccountAuthenticationViewModel(localPreferences)
+    }
+
+    @Provides
+    fun provideLoyaltyAuthenticationViewModel(localPreferences: LocalPreferences): LoyaltyAuthenticationViewModel {
+        return LoyaltyAuthenticationViewModel(localPreferences)
     }
 
     @Provides

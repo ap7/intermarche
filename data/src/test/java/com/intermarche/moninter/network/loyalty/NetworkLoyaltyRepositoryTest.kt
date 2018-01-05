@@ -226,4 +226,43 @@ class NetworkLoyaltyRepositoryTest {
         assertThat(info, notNullValue())
         assertThat(info.balanceReset, nullValue())
     }
+
+    @Test
+    fun should_not_crash_when_reset_date_formats_are_not_as_expected_in_specs() {
+        /* GIVEN */
+        val loyaltyApi: LoyaltyApi = mock()
+        val gson: Gson = mock()
+        val accountService: AccountService = mock()
+        val onlinePreferences: OnlinePreferences = mock()
+
+        val repository = NetworkLoyaltyRepository(
+                loyaltyApi = loyaltyApi,
+                gson = gson,
+                accountService = accountService,
+                onlinePreferences = onlinePreferences
+        )
+        val response = LoyaltyApi.Response(
+                loyaltyNumber = "loyaltyNumber",
+                visitsInProgress = 1,
+                minVisitsForBonus = 1,
+                currentBonusRate = 1,
+                currentBonus = 1,
+                balance = 1,
+                storeId = "storeId",
+                dateTime = "2018-01-05T13:18:00+01:00",
+                resetBalance = 125,
+                resetBalanceMeasuredDate = "2018-01-05T13:18:00+01:00",// Unexpected format
+                resetEndDate =  "2018-01-05T13:18:00+01:00"// Unexpected format
+        )
+        given(loyaltyApi.getLoyaltyInfos(any())).willReturn(Single.just(Response.success(response)))
+
+        /* WHEN */
+        val loyaltyInfos = repository.getLoyaltyInfos("number", "firstname", "lastname").blockingGet()
+
+        /* THEN */
+        assertThat(loyaltyInfos.infos, notNullValue())
+        val info = loyaltyInfos.infos!!
+        assertThat(info, notNullValue())
+        assertThat(info.balanceReset, nullValue())
+    }
 }

@@ -42,7 +42,7 @@ interface LoyaltyApi {
                         /**
                          * Date (optional) when the balance to be reset was measured
                          */
-                        @SerializedName("dateRaz") val resetBalanceMeasuredDate: String?,
+                        @SerializedName("dateSoldeRaz") val resetBalanceMeasuredDate: String?,
                         /**
                          * Date (optional) when the reset period will be over
                          */

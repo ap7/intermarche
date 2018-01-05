@@ -18,21 +18,15 @@ object DateFormatter {
     }
 
     fun format(date: LocalDate): String {
-        return synchronized(this) {
-            date.format(formatter)
-        }
+        return date.format(formatter)
     }
 
     fun format(dateTime: ZonedDateTime): String {
-        return synchronized(this) {
-            dateTime.withZoneSameInstant(ZoneId.systemDefault()).format(formatter)
-        }
+        return dateTime.withZoneSameInstant(ZoneId.systemDefault()).format(formatter)
     }
 
     fun parse(date: String): LocalDate {
-        return synchronized(this) {
-            LocalDate.parse(date, formatter)
-        }
+        return LocalDate.parse(date, formatter)
     }
 
 }

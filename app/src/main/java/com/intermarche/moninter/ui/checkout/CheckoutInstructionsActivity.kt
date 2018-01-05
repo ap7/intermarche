@@ -10,6 +10,7 @@ import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -41,7 +42,7 @@ class CheckoutInstructionsActivity : CheckoutFlowActivity(R.layout.checkout_inst
         footerView = FooterCartView(findViewById(R.id.shopping_cart_footer),
                                     R.string.delivery_cart_footer_next_action,
                                     {
-                                        //TODO validate instructions
+                                        validateInstructions()
                                     })
 
         phoneInputLayout.apply {
@@ -59,4 +60,9 @@ class CheckoutInstructionsActivity : CheckoutFlowActivity(R.layout.checkout_inst
     }
 
     override fun onSupportNavigateUp() = finish().let { true }
+
+    private fun validateInstructions() {
+        val isInstructionsValid = if (smsCheckBox.isChecked) formValidator.validateForm() else true
+        if (isInstructionsValid) goTo(PaymentActivity.createIntent(this))
+    }
 }

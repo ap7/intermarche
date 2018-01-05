@@ -120,6 +120,10 @@
     </plurals>
     <string name="delivery_slot_picker_list_header_full">Complet</string>
 
+    <string name="error_service_unavailable">Le serveur ne répond pas</string>
+    <string name="error_unexpected">Une erreur inattendue s\'est produite</string>
+    <string name="error_no_network">Oups! Il semblerait que vous soyez coupé du monde :/</string>
+
     <string name="favourite_title">Habituels</string>
 
     <string name="home_action_search">Rechercher</string>
@@ -127,9 +131,9 @@
     <string name="home_pick_store">Sélectionner un magasin</string>
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
 
-	<string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
-	<string name="loyalty_advantages_title">Retrouver mes avantages</string>
-	<string name="loyalty_balance_title">Mon solde disponible</string>
+    <string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
+    <string name="loyalty_advantages_title">Retrouver mes avantages</string>
+    <string name="loyalty_balance_title">Mon solde disponible</string>
     <string name="loyalty_balance_timestamp">Au %1$s à %2$s</string>
     <string name="loyalty_bonus_description">Mon bonus +%1$d%% de %2$s</string>
     <string name="loyalty_bonus_title_ok">%s de bonus</string>
@@ -193,6 +197,8 @@
     <string name="nav_bar_shelves">Rayons</string>
     <string name="nav_bar_store">Magasin</string>
 
+    <string name="payment_title">Paiement</string>
+
     <plurals name="product_list_header_results_nbr">
         <item quantity="zero">%d produit</item>
         <item quantity="one">%d produit</item>
@@ -209,10 +215,6 @@
     <string name="quantity_picker_title">Quantité</string>
 
     <string name="scan_loyalty_card_title">Scanner ma carte</string>
-
-    <string name="error_service_unavailable">Le serveur ne répond pas</string>
-    <string name="error_unexpected">Une erreur inattendue s\'est produite</string>
-    <string name="error_no_network">Oups! Il semblerait que vous soyez coupé du monde :/</string>
 
     <!-- Search -->
     <string name="search_error_business">Une erreur métier s\'est produite</string>
@@ -492,7 +494,7 @@
     <string name="universes_empty">Aucun Résultat</string>
 
 
-	<string-array name="months">
+    <string-array name="months">
         <item>Janvier</item>
         <item>Février</item>
         <item>Mars</item>

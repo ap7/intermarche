@@ -1,9 +1,13 @@
 package com.intermarche.moninter.ui.cart
 
+import com.google.common.truth.Truth
 import com.google.gson.Gson
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
+import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -37,7 +41,7 @@ class ShoppingCartViewModelTest {
 
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var viewModel: ShoppingCartViewModel
-    private lateinit var localPreferences: IntermarcheLocalPreferences
+    private lateinit var userProfile: UserProfile
     private val locale = Locale.FRANCE
     @Mock lateinit var sharedPreferencesStorage: PreferencesStorage
     @Mock lateinit var checkoutRepository: CheckoutRepository
@@ -109,10 +113,11 @@ class ShoppingCartViewModelTest {
     @Before
     fun before() {
         shoppingCart = MemoryShoppingCart(listOf())
-        localPreferences = IntermarcheLocalPreferences(sharedPreferencesStorage, Gson())
+        userProfile = IntermarcheUserProfile(IntermarcheLocalPreferences(sharedPreferencesStorage, Gson()),
+                                             IntermarcheOnlinePreferences(sharedPreferencesStorage, Gson()))
         viewModel = ShoppingCartViewModel(shoppingCart = shoppingCart,
                                           locale = locale,
-                                          localPreferences = localPreferences,
+                                          userProfile = userProfile,
                                           checkoutRepository = checkoutRepository,
                                           shoppingCartSyncer = shoppingCartSyncer)
     }
@@ -207,6 +212,26 @@ class ShoppingCartViewModelTest {
 
         //then
         observer.assertError(NoDeliveryOptionsException::class.java)
+    }
+
+    @Test
+    fun should_user_not_be_logged_in() {
+        //given
+        given(sharedPreferencesStorage.contains(any())).willReturn(false)
+        //when
+        val isLoggedIn = viewModel.isUserLoggedIn()
+        //then
+        Truth.assertThat(isLoggedIn).isFalse()
+    }
+
+    @Test
+    fun should_user_be_logged_in() {
+        //given
+        given(sharedPreferencesStorage.contains(any())).willReturn(true)
+        //when
+        val isLoggedIn = viewModel.isUserLoggedIn()
+        //then
+        Truth.assertThat(isLoggedIn).isTrue()
     }
 
 }

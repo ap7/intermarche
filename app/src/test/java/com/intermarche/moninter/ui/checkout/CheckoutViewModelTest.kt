@@ -1,15 +1,13 @@
 package com.intermarche.moninter.ui.checkout
 
 import com.google.common.truth.Truth
-import com.google.gson.Gson
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
-import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.Either
-import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.observers.TestObserver
@@ -29,8 +27,8 @@ class CheckoutViewModelTest {
                                                               Store.AccessMode.DRIVE24 to mock<DeliveryMethod>(),
                                                               Store.AccessMode.PICKUP to mock<DeliveryMethod>()))
     @Mock private lateinit var shoppingCartSummary: ShoppingCartSummary
-    private lateinit var localPreferences: IntermarcheLocalPreferences
-    @Mock private lateinit var sharedPreferencesStorage: PreferencesStorage
+    @Mock private lateinit var userProfile: UserProfile
+    @Mock private lateinit var userAccount: Account
 
     private fun checkoutMethods(deliveryMethod: Map<Store.AccessMode, DeliveryMethod>) = CheckoutMethods(isDiscountActive = false,
                                                                                                          isLoyaltyActive = false,
@@ -38,9 +36,31 @@ class CheckoutViewModelTest {
 
     @Before
     fun before() {
-        localPreferences = IntermarcheLocalPreferences(sharedPreferencesStorage, Gson())
-        viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, localPreferences, true)
+        given(userProfile.getAccount()).willAnswer { userAccount }
+        viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true)
     }
+
+
+    @Test
+    fun should_delegate_user_cell_phone_to_viewmodel() {
+        //given
+        val phoneNumber = "0634127683"
+        given(userAccount.cellPhone).willAnswer { phoneNumber }
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), userProfile, mock(), true)
+        //then
+        Truth.assertThat(viewModel.userCellPhone).isEqualTo(phoneNumber)
+    }
+
+
+    @Test
+    fun should_user_cell_phone_be_null() {
+        //given
+        given(userAccount.cellPhone).willAnswer { null }
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), userProfile, mock(), true)
+        //then
+        Truth.assertThat(viewModel.userCellPhone).isNull()
+    }
+
 
     @Test
     fun should_delegate_delivery_methods_to_viewmodel() {
@@ -77,7 +97,7 @@ class CheckoutViewModelTest {
         //given
         given(checkoutMethod.deliveryMethods[Store.AccessMode.DRIVE]!!.minAmount).willAnswer { 50.0 }
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true)
         //when
         val isEmptyState = viewModel.isDriveEmptyState
         //then
@@ -89,7 +109,7 @@ class CheckoutViewModelTest {
         //given
         given(checkoutMethod.deliveryMethods[Store.AccessMode.DRIVE]!!.minAmount).willAnswer { 30.0 }
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true)
         //when
         val isEmptyState = viewModel.isDriveEmptyState
         //then
@@ -101,7 +121,7 @@ class CheckoutViewModelTest {
         //given
         val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.PICKUP to mock<DeliveryMethod>()))
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true)
         //when
         val isEmptyState = viewModel.isDriveEmptyState
         //then
@@ -113,7 +133,7 @@ class CheckoutViewModelTest {
         //given
         given(checkoutMethod.deliveryMethods[Store.AccessMode.PICKUP]!!.minAmount).willAnswer { 50.0 }
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true)
         //whenPickup
         val isEmptyState = viewModel.isPickupEmptyState
         //then
@@ -125,7 +145,7 @@ class CheckoutViewModelTest {
         //given
         given(checkoutMethod.deliveryMethods[Store.AccessMode.PICKUP]!!.minAmount).willAnswer { 30.0 }
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true)
         //when
         val isEmptyState = viewModel.isPickupEmptyState
         //then
@@ -137,7 +157,7 @@ class CheckoutViewModelTest {
         //given
         val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.DRIVE to mock<DeliveryMethod>()))
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true)
         //when
         val isEmptyState = viewModel.isPickupEmptyState
         //then
@@ -149,7 +169,7 @@ class CheckoutViewModelTest {
         //given
         given(checkoutMethod.deliveryMethods[Store.AccessMode.DRIVE24]!!.minAmount).willAnswer { 50.0 }
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true)
         //when
         val isEmptyState = viewModel.isDrive24EmptyState
         //then
@@ -161,7 +181,7 @@ class CheckoutViewModelTest {
         //given
         given(checkoutMethod.deliveryMethods[Store.AccessMode.DRIVE24]!!.minAmount).willAnswer { 30.0 }
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true)
         //when
         val isEmptyState = viewModel.isDrive24EmptyState
         //then
@@ -173,7 +193,7 @@ class CheckoutViewModelTest {
         //given
         val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.DRIVE to mock<DeliveryMethod>()))
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true)
         //when
         val isEmptyState = viewModel.isDrive24EmptyState
         //then
@@ -185,7 +205,7 @@ class CheckoutViewModelTest {
         //given
         given(checkoutMethod.deliveryMethods[Store.AccessMode.SHIPPING]!!.minAmount).willAnswer { 50.0 }
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true)
         //when
         val isEmptyState = viewModel.isShippingEmptyState
         //then
@@ -197,7 +217,7 @@ class CheckoutViewModelTest {
         //given
         given(checkoutMethod.deliveryMethods[Store.AccessMode.SHIPPING]!!.minAmount).willAnswer { 30.0 }
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true)
         //when
         val isEmptyState = viewModel.isShippingEmptyState
         //then
@@ -209,7 +229,7 @@ class CheckoutViewModelTest {
         //given
         val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.DRIVE to mock<DeliveryMethod>()))
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true)
         //when
         val isEmptyState = viewModel.isShippingEmptyState
         //then
@@ -219,9 +239,8 @@ class CheckoutViewModelTest {
     @Test
     fun should_observe_drive_store() {
         //given
-        val store = mock<Store>()
-        given(sharedPreferencesStorage.get(any())).willAnswer { Gson().toJson(store) }
         val driveStore = mock<Store>()
+        given(userProfile.getDriveStore()).willAnswer { driveStore }
         val observer = TestObserver<Store>()
         //when
         viewModel.observeDriveStore().subscribe(observer)
@@ -275,7 +294,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_position_drive_if_present_at_0() {
         //given
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), userProfile, mock(), true)
         //when
         val deliveryMethod = viewModel.sortedDeliveryMethodList[0]
         //then
@@ -285,7 +304,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_position_pickup_if_present_at_1() {
         //given
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), userProfile, mock(), true)
         //when
         val deliveryMethod = viewModel.sortedDeliveryMethodList[1]
         //then
@@ -295,8 +314,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_position_drive24_if_present_at_2() {
         //given
-
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), userProfile, mock(), true)
         //when
         val deliveryMethod = viewModel.sortedDeliveryMethodList[2]
         //then
@@ -306,7 +324,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_position_shipping_if_present_at_3() {
         //given
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), userProfile, mock(), true)
         //when
         val deliveryMethod = viewModel.sortedDeliveryMethodList[3]
         //then
@@ -421,7 +439,7 @@ class CheckoutViewModelTest {
     fun should_be_in_single_tab_mode() {
         //given
         val checkoutMethods = checkoutMethods(mutableMapOf(Store.AccessMode.SHIPPING to mock<DeliveryMethod>()))
-        val viewModel = CheckoutViewModel(checkoutMethods, mock(), mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethods, mock(), userProfile, mock(), true)
         //when
         val isSingleMode = viewModel.isSingleMode
         //then

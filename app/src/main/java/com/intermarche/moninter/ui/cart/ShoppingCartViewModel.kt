@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.cart
 
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
-import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -18,7 +18,7 @@ import java.util.Locale
 
 class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                             private val checkoutRepository: CheckoutRepository,
-                            private val localPreferences: LocalPreferences,
+                            private val userProfile: UserProfile,
                             private val locale: Locale,
                             shoppingCartSyncer: ShoppingCartSyncer) {
 
@@ -42,9 +42,11 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     }
 
     fun observeDeliverySlots(): Single<CheckoutMethods> {
-        return checkoutRepository.getDeliveryMethods(localPreferences.getDriveStore()!!.id)
+        return checkoutRepository.getDeliveryMethods(userProfile.getDriveStore()!!.id)
                 .map { validateCart(it) }
     }
+
+    fun isUserLoggedIn() = userProfile.containsAccount()
 
     private fun validateCart(checkoutMethods: CheckoutMethods): CheckoutMethods {
         val minAmount = checkoutMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount ?: throw NoDeliveryOptionsException()

@@ -14,12 +14,16 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         private const val STORE_KEY = "selected_store"
     }
 
-    private val storeObservable = BehaviorSubject.create<Store>()
+    private val storeObservable by lazy {
+        BehaviorSubject.create<Store>().apply {
+            startWith(Observable.create<Store> { emitter ->
+                getDriveStore()?.let(emitter::onNext)
+                emitter.onComplete()
+            })
+        }
+    }
 
-    override fun observeStore(): Observable<Store> = storeObservable.startWith(Observable.create<Store> { emitter ->
-        getDriveStore()?.let(emitter::onNext)
-        emitter.onComplete()
-    })
+    override fun observeStore(): Observable<Store> = storeObservable
 
     override fun saveDriveStore(store: Store) {
         synchronized(this) {

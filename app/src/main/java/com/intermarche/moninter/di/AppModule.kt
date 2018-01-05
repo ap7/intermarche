@@ -54,6 +54,7 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.system.ApplicationInfos
 import com.intermarche.moninter.tools.log.RemoteLogger
+import com.intermarche.moninter.ui.account.management.AccountAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
@@ -324,6 +325,11 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideItmConnectProvider(authStateManager: AuthStateManager, itmConnectService: ItmConnectService) =
             ItmConnectProvider(authStateManager, itmConnectService)
+
+    @Provides
+    fun provideAccountAuthenticationViewModel(localPreferences: LocalPreferences): AccountAuthenticationViewModel {
+        return AccountAuthenticationViewModel(localPreferences)
+    }
 
     @Provides
     fun provideSplashViewModel(repository: AppVersioningRepository,

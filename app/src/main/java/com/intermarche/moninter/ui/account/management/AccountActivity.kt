@@ -8,23 +8,35 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.account.fullName
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.toast
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUNT, true) {
 
+    //================================================
+    // Companion Object
+    //================================================
+
     companion object {
+        const val NEED_STORE_UPDATE_NOTIFICATION = "NEED_STORE_UPDATE_NOTIFICATION"
+
         fun createIntent(source: Activity) = source.intentFor<AccountActivity>()
     }
 
-    @Inject lateinit var viewModel: AccountViewModel
+    //================================================
+    // Fields
+    //================================================
 
     private var alertDialog: AlertDialog? = null
 
@@ -34,11 +46,20 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
     private val disposable = CompositeDisposable()
 
+    @Inject lateinit var viewModel: AccountViewModel
+
+    //================================================
+    // Lifecycle
+    //================================================
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
 
+        val needStoreUpdateNotification = intent.getBooleanExtra("NEED_STORE_UPDATE_NOTIFICATION", false)
+
         initViews()
+        if (needStoreUpdateNotification) showStoreUpdateDialog()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -58,10 +79,14 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         super.onPause()
     }
 
-    override fun onStop() {
-        disposable.clear()
-        super.onStop()
+    override fun onDestroy() {
+        disposable.dispose()
+        super.onDestroy()
     }
+
+    //================================================
+    // Private methods
+    //================================================
 
     private fun initViews() {
         nameView.text = viewModel.getAccount()?.fullName
@@ -81,6 +106,13 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
                 finish()
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+        }
+    }
+
+    private fun showStoreUpdateDialog() {
+        alertDialog = showAlertDialog {
+            setTitle(R.string.account_profile_store_updated)
+            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
     }
 }

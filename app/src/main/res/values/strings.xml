@@ -120,9 +120,9 @@
     <string name="home_pick_store">Sélectionner un magasin</string>
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
 
-	<string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
-	<string name="loyalty_advantages_title">Retrouver mes avantages</string>
-	<string name="loyalty_balance_title">Mon solde disponible</string>
+    <string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
+    <string name="loyalty_advantages_title">Retrouver mes avantages</string>
+    <string name="loyalty_balance_title">Mon solde disponible</string>
     <string name="loyalty_balance_timestamp">Au %1$s à %2$s</string>
     <string name="loyalty_bonus_description">Mon bonus +%1$d%% de %2$s</string>
     <string name="loyalty_bonus_title_ok">%s de bonus</string>
@@ -156,6 +156,8 @@
     <string name="loyalty_no_card_question">Pas encore de carte ?</string>
     <string name="loyalty_pending_msg">Vous recevrez un email de confirmation à l’adresse %s dès qu’elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
     <string name="loyalty_pending_title">Votre carte est en cours de création.</string>
+    <string name="loyalty_reminder">Rappel</string>
+    <string name="loyalty_reset_warn_sentence">Dont %1$s à utiliser avant le %2$s (solde calculé le %3$s).</string>
     <string name="loyalty_setup_linking_cta">Associer une carte</string>
     <string name="loyalty_setup_text">Associez-la à votre compte en quelques étapes\u00a0! Munissez-vous de votre numéro fidélité (présent sur votre carte ou dans vos emails fidélité). Pour le reste, on s’occupe de tout.</string>
     <string name="loyalty_setup_title">Associez ou créer votre carte</string>
@@ -484,8 +486,7 @@
     <!--  Universes -->
     <string name="universes_empty">Aucun Résultat</string>
 
-
-	<string-array name="months">
+    <string-array name="months">
         <item>Janvier</item>
         <item>Février</item>
         <item>Mars</item>

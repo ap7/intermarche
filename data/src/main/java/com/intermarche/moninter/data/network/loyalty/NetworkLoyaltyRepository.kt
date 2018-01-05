@@ -10,6 +10,8 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
+import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import io.reactivex.Completable
 import io.reactivex.Single
@@ -65,15 +67,24 @@ private fun createLoyaltyQuery(loyaltyNumber: String, firstName: String, lastNam
 }
 
 fun LoyaltyApi.Response.toLoyaltyState(): LoyaltyState {
+    val balanceReset = if (resetBalance != null && resetBalanceMeasuredDate != null && resetEndDate != null) {
+        BalanceReset(
+                amount = resetBalance,
+                updatedAt = DateFormatter.parse(resetBalanceMeasuredDate),
+                endDate = DateFormatter.parse(resetEndDate)
+        )
+    } else null
+
     return LoyaltyState(
-            infos = LoyaltyState.Infos(loyaltyNumber,
-                                       visitsInProgress,
-                                       minVisitsForBonus,
-                                       currentBonusRate,
-                                       currentBonus,
-                                       balance,
-                                       storeId,
-                                       ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME)),
+            infos = LoyaltyState.Infos(loyaltyNumber = loyaltyNumber,
+                                       visitsInProgress = visitsInProgress,
+                                       minVisitsForBonus = minVisitsForBonus,
+                                       currentBonusRate = currentBonusRate,
+                                       currentBonus = currentBonus,
+                                       balance = balance,
+                                       storeId = storeId,
+                                       dateTime = ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                                       balanceReset = balanceReset),
             status = LoyaltyState.Status.OK
     )
 }

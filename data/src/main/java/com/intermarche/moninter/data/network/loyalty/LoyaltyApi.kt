@@ -34,7 +34,20 @@ interface LoyaltyApi {
                         @SerializedName("bonusEnCours") val currentBonus: Int,
                         @SerializedName("solde") val balance: Long,
                         @SerializedName("numPdv") val storeId: String,
-                        @SerializedName("dateHeure") val dateTime: String)
+                        @SerializedName("dateHeure") val dateTime: String,
+                        /**
+                         * Balance (optional) that will be lost when the reset happens
+                         */
+                        @SerializedName("soldeRaz") val resetBalance: Int?,
+                        /**
+                         * Date (optional) when the balance to be reset was measured
+                         */
+                        @SerializedName("dateRaz") val resetBalanceMeasuredDate: String?,
+                        /**
+                         * Date (optional) when the reset period will be over
+                         */
+                        @SerializedName("dateFinRaz") val resetEndDate: String?
+    )
 
     data class Errors(@SerializedName("fidErrors") val errors: List<Error>)
 

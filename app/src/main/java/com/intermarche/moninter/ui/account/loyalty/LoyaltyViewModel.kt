@@ -39,7 +39,8 @@ class LoyaltyViewModel @Inject constructor(private val loyaltyRepository: Loyalt
                                 val bonus: Bonus) {
 
         data class Balance(val value: CharSequence,
-                           val timeStamp: CharSequence)
+                           val timeStamp: CharSequence,
+                           val resetSentence: CharSequence?)
 
         data class Visits(val visitsTitle: CharSequence,
                           val visitsDescription: CharSequence,
@@ -54,8 +55,11 @@ class LoyaltyViewModel @Inject constructor(private val loyaltyRepository: Loyalt
 private fun LoyaltyState.Infos.toLoyaltyInfoModel(context: Context, locale: Locale, targetZoneId: ZoneId): LoyaltyInfoModel {
     val currentMonth = context.resources.getStringArray(R.array.months)[dateTime.monthValue - 1]
     val balanceValue = PriceFormatter.format(locale, currency, balance / 100.0)
-    val timeStamp = context.getString(R.string.loyalty_balance_timestamp, DateFormatter.format(dateTime, locale), TimeFormatter.format(dateTime, locale, targetZoneId))
-    val balance = LoyaltyInfoModel.Balance(balanceValue, timeStamp)
+    val timeStamp = context.getString(R.string.loyalty_balance_timestamp, DateFormatter.format(dateTime), TimeFormatter.format(dateTime, locale, targetZoneId))
+    val balanceReset = balanceReset?.let {
+        context.getString(R.string.loyalty_reset_warn_sentence, PriceFormatter.format(Locale.FRANCE, currency, it.amount / 100.0), DateFormatter.format(it.endDate), DateFormatter.format(it.updatedAt))
+    }
+    val balance = LoyaltyInfoModel.Balance(balanceValue, timeStamp, balanceReset)
 
     val visitsTitle = context.getString(R.string.loyalty_visits_title, currentMonth)
     val visitsDescription = when (visitsInProgress) {

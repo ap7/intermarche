@@ -8,12 +8,18 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.now
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
+import org.hamcrest.CoreMatchers.equalTo
+import org.hamcrest.CoreMatchers.notNullValue
+import org.hamcrest.CoreMatchers.nullValue
+import org.hamcrest.MatcherAssert.assertThat
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -23,6 +29,7 @@ import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
@@ -226,6 +233,34 @@ class LoyaltyViewModelTest {
         }
     }
 
+
+    @Test
+    fun should_map_reset_balance_when_reset_is_present() {
+        /* GIVEN */
+        val loyaltyState = createLoyaltyState(reset = BalanceReset(1200, LocalDate.of(2018, 1, 5), LocalDate.of(2018, 1, 7)))
+        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
+
+        /* WHEN */
+        val infos = viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now(), ZONE_ID_PARIS).blockingGet()
+
+        /* THEN */
+        assertThat(infos.balance.resetSentence, notNullValue())
+        assertThat(infos.balance.resetSentence.toString(), equalTo(context.getString(R.string.loyalty_reset_warn_sentence, "12,00 €", "07/01/2018", "05/01/2018")))
+    }
+
+    @Test
+    fun should_set_reset_balance_to_null_when_reset_is_not_present() {
+        /* GIVEN */
+        val loyaltyState = createLoyaltyState(reset = null)
+        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
+
+        /* WHEN */
+        val infos = viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now(), ZONE_ID_PARIS).blockingGet()
+
+        /* THEN */
+        assertThat(infos.balance.resetSentence, nullValue())
+    }
+
     private fun createLoyaltyState(loyaltyNumber: String = "1234567890123456789",
                                    storeId: String = "12345",
                                    visitsInProgress: Int = 0,
@@ -233,7 +268,8 @@ class LoyaltyViewModelTest {
                                    dateTime: ZonedDateTime = ZonedDateTime.now(),
                                    currentBonusRate: Int = 2500,
                                    currentBonus: Int = 420,
-                                   balance: Long = 374): LoyaltyState {
+                                   balance: Long = 374,
+                                   reset: BalanceReset? = null): LoyaltyState {
         return LoyaltyState(infos = LoyaltyState.Infos(loyaltyNumber = loyaltyNumber,
                                                        storeId = storeId,
                                                        visitsInProgress = visitsInProgress,
@@ -241,7 +277,8 @@ class LoyaltyViewModelTest {
                                                        dateTime = dateTime,
                                                        currentBonusRate = currentBonusRate,
                                                        currentBonus = currentBonus,
-                                                       balance = balance),
+                                                       balance = balance,
+                                                       balanceReset = reset),
                             status = LoyaltyState.Status.OK)
     }
 }

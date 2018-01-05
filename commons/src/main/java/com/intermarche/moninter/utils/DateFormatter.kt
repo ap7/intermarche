@@ -11,38 +11,28 @@ object DateFormatter {
 
     private const val DATE_PATTERN = "dd/MM/yyyy"
 
-    private var currentLocale: Locale = Locale.getDefault()
-    private var formatter = DateTimeFormatter.ofPattern(DATE_PATTERN, currentLocale)
+    private val formatter = DateTimeFormatter.ofPattern(DATE_PATTERN)
 
     fun format(year: Int, month: Month, dayOfMonth: Int, locale: Locale): String {
-        return format(LocalDate.of(year, month, dayOfMonth), locale)
+        return format(LocalDate.of(year, month, dayOfMonth))
     }
 
-    fun format(date: LocalDate, locale: Locale): String {
+    fun format(date: LocalDate): String {
         return synchronized(this) {
-            checkLocale(locale)
             date.format(formatter)
         }
     }
 
-    fun format(dateTime: ZonedDateTime, locale: Locale): String {
+    fun format(dateTime: ZonedDateTime): String {
         return synchronized(this) {
-            checkLocale(locale)
             dateTime.withZoneSameInstant(ZoneId.systemDefault()).format(formatter)
         }
     }
 
-    fun parse(date: String, locale: Locale): LocalDate {
+    fun parse(date: String): LocalDate {
         return synchronized(this) {
-            checkLocale(locale)
             LocalDate.parse(date, formatter)
         }
     }
 
-    private fun checkLocale(locale: Locale) {
-        if (locale != currentLocale) {
-            currentLocale = locale
-            formatter = formatter.withLocale(locale)
-        }
-    }
 }

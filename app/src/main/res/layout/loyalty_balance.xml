@@ -45,6 +45,7 @@
         app:layout_constraintStart_toStartOf="@+id/loyalty_balance_title"
         app:layout_constraintTop_toTopOf="@+id/loyalty_balance_value"
         app:srcCompat="@drawable/ic_loyalty_card"
+		android:importantForAccessibility="no"
         />
 
     <TextView
@@ -58,4 +59,24 @@
         app:layout_constraintTop_toBottomOf="@+id/loyalty_balance_title"
         tools:text="4,20€ "
         />
+
+	<TextView
+		android:id="@+id/loyalty_reminder_title"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		app:layout_constraintStart_toStartOf="@+id/loyalty_balance_imageview"
+		app:layout_constraintTop_toBottomOf="@+id/loyalty_balance_imageview"
+		android:layout_marginTop="@dimen/value_12dp"
+		android:text="@string/loyalty_reminder"
+		style="@style/AppTheme.TextAppearance.Warning"
+		/>
+
+	<TextView
+		android:id="@+id/loyalty_reminder_contents"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		app:layout_constraintStart_toStartOf="@+id/loyalty_balance_imageview"
+		app:layout_constraintTop_toBottomOf="@+id/loyalty_reminder_title"
+		tools:text="Dont xx,xx€ à utiliser avant le xx/xx/xxxx (solde calculé le xx/xx/xxxx)"
+		/>
 </com.intermarche.moninter.ui.account.loyalty.LoyaltyBalanceLayout>

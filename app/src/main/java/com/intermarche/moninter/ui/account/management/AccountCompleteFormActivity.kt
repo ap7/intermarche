@@ -237,7 +237,7 @@ class AccountCompleteFormActivity : BaseActivity(R.layout.complete_form_layout) 
 
     private fun showBirthDatePicker(listener: DatePickerDialog.OnDateSetListener) {
         val legalSubscriptionBirthDate = viewModel.legalSubscriptionBirthDate
-        val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(viewModel.form.birthDate!!, Locale.getDefault()) }
+        val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(viewModel.form.birthDate!!) }
 
         (birthDate ?: legalSubscriptionBirthDate).let { date ->
             DatePickerDialog(this,

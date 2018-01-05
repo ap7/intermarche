@@ -39,7 +39,7 @@ class AppVersioningApiTest {
         api.getInfos("version").subscribe(observer)
         // Then
         observer.assertValueCount(1)
-        observer.assertValue { response -> response.application == data.json.deprecated }
+        observer.assertValue { response -> response.application == data.json.optionalUpdate }
         observer.assertComplete()
     }
 

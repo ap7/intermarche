@@ -22,12 +22,12 @@ class NetworkAppVersioningRepositoryTest {
     @Test
     fun should_get_version() {
         // Given
-        given(api.getInfos(any())).willReturn(Single.create<VersionResponseJson> { emitter -> emitter.onSuccess(VersionResponseJson(data.json.deprecated)) })
+        given(api.getInfos(any())).willReturn(Single.create<VersionResponseJson> { emitter -> emitter.onSuccess(VersionResponseJson(data.json.optionalUpdate)) })
         // Then
         repository.getVersionInfos("version")
                 .test()
                 .assertNoErrors()
                 .assertComplete()
-                .assertValue(data.domain.deprecated)
+                .assertValue(data.domain.optionalUpdate)
     }
 }

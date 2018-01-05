@@ -1,16 +1,18 @@
 package com.intermarche.moninter.data.network.versioning
 
+import com.intermarche.moninter.data.network.versioning.VersionResponseJson.ApplicationJson
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 
-fun VersionResponseJson.ApplicationJson.toVersionInfos() = AppVersionInfos(lastAvailableVersion = lastAvailableVersion,
-                                                                           updateInfos = if (status in arrayOf(STATUS_DEPRECATED, STATUS_BLOCKED)) {
-                                                                               AppVersionInfos.UpdateInfos(isMandatory = status == STATUS_BLOCKED,
-                                                                                                           title = update!!.title,
-                                                                                                           message = update.message,
-                                                                                                           appUrl = lastAvailableVersionUrl)
-                                                                           } else {
-                                                                               null
-                                                                           })
+fun ApplicationJson.toVersionInfos() = AppVersionInfos(status = toStatus(),
+                                                       lastAppVersion = lastAvailableVersion,
+                                                       lastAppUrl = lastAvailableVersionUrl,
+                                                       message = update?.let { AppVersionInfos.Message(it.title, it.message) })
+
+private fun ApplicationJson.toStatus() = when (status) {
+    STATUS_BLOCKED -> if (installedVersion == lastAvailableVersion) AppVersionInfos.Status.BLOCKED else AppVersionInfos.Status.MANDATORY_UPDATE
+    STATUS_DEPRECATED -> AppVersionInfos.Status.OPTIONAL_UPDATE
+    else -> AppVersionInfos.Status.UP_TO_DATE
+}
 
 private const val STATUS_DEPRECATED = "deprecated"
 private const val STATUS_UP_TO_DATE = "validated"

@@ -1,11 +1,14 @@
 package com.intermarche.moninter.ui.splash.view
 
 import android.os.Bundle
+import android.support.v7.app.AlertDialog
 import android.support.v7.app.AppCompatActivity
-import com.intermarche.moninter.domain.versioning.isUpdateAvailable
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.home.HomeActivity
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.goTo
@@ -19,6 +22,7 @@ class SplashScreenActivity : AppCompatActivity() {
     @Inject lateinit var viewModel: SplashViewModel
 
     private val disposables = CompositeDisposable()
+    private var dialog: AlertDialog? = null
 
 
     /* ***************** */
@@ -28,11 +32,12 @@ class SplashScreenActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        checkApplicationUpdate()
+        checkApplicationStatus()
     }
 
     override fun onDestroy() {
         disposables.clear()
+        dialog?.dismiss()
         super.onDestroy()
     }
 
@@ -41,14 +46,15 @@ class SplashScreenActivity : AppCompatActivity() {
     /*      Private      */
     /* ***************** */
 
-    private fun checkApplicationUpdate() {
+    private fun checkApplicationStatus() {
         disposables += viewModel.observeAppVersionInfos()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(
                         { appVersionInfos ->
-                            if (!appVersionInfos.isUpdateAvailable) {
-                                openApplication()
+                            when (appVersionInfos.status) {
+                                AppVersionInfos.Status.BLOCKED -> displayBlockedDialog(appVersionInfos.message!!)
+                                else -> openApplication()
                             }
                         },
                         { error ->
@@ -66,5 +72,15 @@ class SplashScreenActivity : AppCompatActivity() {
         }
         finish()
     }
+
+    private fun displayBlockedDialog(message: AppVersionInfos.Message) = showAlertDialog {
+        setTitle(message.title)
+        setMessage(message.text)
+        setPositiveButton(R.string.ok) { dialog, _ ->
+            dialog.dismiss()
+            finish()
+        }
+        setCancelable(false)
+    }.also { dialog = it }
 }
 

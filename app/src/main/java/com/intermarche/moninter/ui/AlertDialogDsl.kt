@@ -37,8 +37,8 @@ class AlertDialogHelper(private val context: Context) {
         return this
     }
 
-    fun setMessage(resId: CharSequence): AlertDialogHelper {
-        builder.setView(inflateBody().apply { text = resId })
+    fun setMessage(text: CharSequence): AlertDialogHelper {
+        builder.setView(inflateBody().apply { setText(text) })
         return this
     }
 

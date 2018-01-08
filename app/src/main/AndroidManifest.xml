@@ -133,7 +133,7 @@
 
         <activity android:name=".ui.home.HomeActivity"/>
 
-        <activity android:name=".ui.home.SplashScreenActivity"
+        <activity android:name=".ui.splash.view.SplashScreenActivity"
                   android:screenOrientation="userPortrait"
                   android:theme="@style/AppTheme.Splash">
             <intent-filter>

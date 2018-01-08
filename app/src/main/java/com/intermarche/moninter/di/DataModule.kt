@@ -13,8 +13,11 @@ import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
 import com.intermarche.moninter.data.network.product.category.NetworkProductCategoryRepository
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
+import com.intermarche.moninter.data.network.versioning.AppVersioningApi
+import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import dagger.Module
 import dagger.Provides
 import javax.inject.Singleton
@@ -57,5 +60,11 @@ class DataModule {
     @Singleton
     fun provideShoppingCartEventRepository(db: MonInterDatabase): ShoppingCartEventRepository {
         return ReactivePersistedShoppingCartEventRepository(db.shoppingCartEventDao())
+    }
+
+    @Provides
+    @Singleton
+    fun provideNetworkAppVersionRepository(api: AppVersioningApi): AppVersioningRepository {
+        return NetworkAppVersioningRepository(api)
     }
 }

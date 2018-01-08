@@ -1,0 +1,14 @@
+{
+  "application": {
+    "applicationName": "android",
+    "lastAvailableVersion": "1.0.0",
+    "lastAvailableVersionUrl": "url",
+    "os": "android",
+    "status": "deprecated",
+    "update": {
+      "message": "message",
+      "title": "title"
+    },
+    "version": "0.9.0"
+  }
+}

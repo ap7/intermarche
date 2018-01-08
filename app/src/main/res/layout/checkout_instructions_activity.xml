@@ -129,6 +129,8 @@
                 android:layout_marginTop="@dimen/value_16dp"
                 android:hint="@string/checkout_instructions_tel_hint"
                 android:paddingBottom="@dimen/value_32dp"
+                app:isRequired="true"
+                app:star_suffix="false"
                 app:layout_constraintBottom_toBottomOf="@id/groups_sms"
                 app:layout_constraintLeft_toLeftOf="@id/guideline_left"
                 app:layout_constraintRight_toRightOf="@id/guideline_right"
@@ -164,6 +166,5 @@
     <include android:id="@+id/shopping_cart_footer"
              layout="@layout/shopping_cart_footer"
              android:layout_width="match_parent"
-             android:layout_height="@dimen/value_56dp"
-             android:visibility="gone"/>
+             android:layout_height="@dimen/value_56dp"/>
 </LinearLayout>

@@ -92,7 +92,7 @@
 
     <style name="AppTheme.TextAppearence.Cart.Item.Description"
            parent="AppTheme.TextAppearence.ProductCell.Description">
-        <item name="android:textColor">@color/text_regular</item>
+        <item name="android:textColor">@color/text_black</item>
     </style>
 
     <style name="AppTheme.TextAppearence.Cart.Item.Conditioning"

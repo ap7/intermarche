@@ -1,6 +1,7 @@
 package com.intermarche.moninter.di
 
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.ui.checkout.CheckoutInstructionsActivity
 import com.intermarche.moninter.ui.checkout.DeliveryDrive24Fragment
 import com.intermarche.moninter.ui.checkout.DeliveryDriveFragment
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
@@ -17,6 +18,7 @@ interface CheckoutComponent {
 
     fun inject(activity: DeliveryMethodsActivity)
     fun inject(activity: DeliverySlotPickerActivity)
+    fun inject(activity: CheckoutInstructionsActivity)
 
     fun inject(fragment: DeliveryDriveFragment)
     fun inject(fragment: DeliveryDrive24Fragment)

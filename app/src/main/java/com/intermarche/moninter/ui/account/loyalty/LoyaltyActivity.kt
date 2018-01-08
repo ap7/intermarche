@@ -13,7 +13,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.SnackbarType.ERROR
 import com.intermarche.moninter.utils.bindView
@@ -33,7 +32,8 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     companion object {
         private const val DELETE_REQUEST_CODE = 1
-        fun createIntent(source: Activity) = source.intentFor<LoyaltyActivity>()
+        const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
+        fun createIntent(source: Activity) = source.intentFor<LoyaltyActivity>().apply {  }
     }
 
     //================================================
@@ -56,6 +56,14 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     // Lifecycle
     //================================================
 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == DELETE_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+            goTo(LoyaltySetupActivity.createIntent(this))
+            finish()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -73,16 +81,8 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
             customTabsIntent().launchUrl(this, Uri.parse(BuildConfig.LOYALTY_ADVANTAGES_URL))
         }
 
-        val storeUpdated = intent.getBooleanExtra(RouterActivity.NEED_STORE_UPDATE_NOTIFICATION, false)
-        if (storeUpdated) showStoreUpdatedDialog()
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == DELETE_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            goTo(LoyaltySetupActivity.createIntent(this))
-            finish()
-        }
+        val needStoreUpdatedNotification = intent.getBooleanExtra(NEED_STORE_UPDATED_NOTIFICATION, false)
+        if (needStoreUpdatedNotification && savedInstanceState == null) showStoreUpdatedDialog()
     }
 
     override fun onResume() {

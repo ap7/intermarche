@@ -40,7 +40,7 @@ object NavigationBehaviour {
                     && source !is AccountAddressesActivity
                     && source !is AccountHelpActivity
                     && source !is AccountCredentialsActivity
-                    && source !is AccountAuthenticationActivity) source.goTo(AccountActivity.createIntent(source))
+                    && source !is AccountAuthenticationActivity) source.goTo(AccountActivity.createIntent(source, false))
         }
     }
 

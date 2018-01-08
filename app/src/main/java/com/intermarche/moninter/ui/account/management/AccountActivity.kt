@@ -25,9 +25,12 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     //================================================
 
     companion object {
-        const val NEED_STORE_UPDATE_NOTIFICATION = "NEED_STORE_UPDATE_NOTIFICATION"
+        const val NEED_STORE_UPDATE_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
 
-        fun createIntent(source: Activity) = source.intentFor<AccountActivity>()
+        fun createIntent(source: Activity, needStoreUpdatedNotification: Boolean) =
+                source.intentFor<AccountActivity>().apply {
+                    putExtra(NEED_STORE_UPDATE_NOTIFICATION, needStoreUpdatedNotification)
+                }
     }
 
     //================================================
@@ -55,7 +58,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         initViews()
 
         val needStoreUpdateNotification = intent.getBooleanExtra(NEED_STORE_UPDATE_NOTIFICATION, false)
-        if (needStoreUpdateNotification) showStoreUpdatedDialog()
+        if (needStoreUpdateNotification && savedInstanceState == null) showStoreUpdatedDialog()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -97,7 +100,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
             setCancelable(false)
             setPositiveButton(R.string.confirm) { dialog, _ ->
                 viewModel.signOut()
-                goTo(createIntent(this@AccountActivity))
+                goTo(createIntent(this@AccountActivity, false))
                 dialog.dismiss()
                 finish()
             }

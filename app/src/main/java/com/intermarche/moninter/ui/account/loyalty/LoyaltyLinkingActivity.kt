@@ -20,7 +20,6 @@ import com.intermarche.moninter.ui.Field.LastNameField
 import com.intermarche.moninter.ui.Field.LoyaltyCardField
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
-import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -47,6 +46,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
     companion object {
         const val BARCODE_REQUEST_CODE = 1002
+        const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
     }
 
     //================================================
@@ -74,12 +74,12 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
 
-        val needStoreUpdateNotification = intent.getBooleanExtra(RouterActivity.NEED_STORE_UPDATE_NOTIFICATION, false)
+        val needStoreUpdateNotification = intent.getBooleanExtra(NEED_STORE_UPDATED_NOTIFICATION, false)
 
         if (viewModel.userHasCardNumber() || viewModel.isLoyaltyPending()) {
             injector.releaseSignUpComponent()
             goTo(LoyaltyActivity.createIntent(this).apply {
-                putExtra(RouterActivity.NEED_STORE_UPDATE_NOTIFICATION, needStoreUpdateNotification)
+                putExtra(LoyaltyActivity.NEED_STORE_UPDATED_NOTIFICATION, needStoreUpdateNotification)
             })
         }
         viewModel.shouldResetLoyaltyFlow = false

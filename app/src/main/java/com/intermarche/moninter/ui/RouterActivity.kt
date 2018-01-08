@@ -10,6 +10,7 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity.Companion
 import com.intermarche.moninter.ui.account.loyalty.LoyaltySetupActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
@@ -24,8 +25,6 @@ import javax.inject.Inject
 class RouterActivity : BaseActivity() {
 
     companion object {
-
-        const val NEED_STORE_UPDATE_NOTIFICATION = "NEED_STORE_UPDATE_NOTIFICATION"
 
         private val securedActivities = setOf(
                 LoyaltyStoreActivity::class.java.name,
@@ -103,7 +102,13 @@ class RouterActivity : BaseActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == SIGNIN_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            targetActivity.putExtra(NEED_STORE_UPDATE_NOTIFICATION, data?.getBooleanExtra(NEED_STORE_UPDATE_NOTIFICATION, false))
+            val targetClassName = targetActivity.component.className
+            when (targetClassName) {
+                LoyaltyActivity::class.java.name -> targetActivity.putExtra(LoyaltyActivity.NEED_STORE_UPDATED_NOTIFICATION, data?.getBooleanExtra(LoyaltyAuthenticationActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
+
+                LoyaltyLinkingActivity::class.java.name -> targetActivity.putExtra(LoyaltyLinkingActivity.NEED_STORE_UPDATED_NOTIFICATION, data?.getBooleanExtra(LoyaltyAuthenticationActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
+
+            }
             startActivity(targetActivity)
         }
         finish()

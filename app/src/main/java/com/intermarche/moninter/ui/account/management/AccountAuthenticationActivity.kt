@@ -16,7 +16,6 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import timber.log.Timber
 import javax.inject.Inject
 
 
@@ -59,16 +58,10 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authent
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         loginButton.revertAnimation()
         when (requestCode) {
-            AUTH_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) {
-                goTo(AccountActivity.createIntent(this).apply {
-                        putExtra(AccountActivity.NEED_STORE_UPDATE_NOTIFICATION, viewModel.storeUpdated)
-                    })
+            AUTH_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) goTo(AccountActivity.createIntent(this, viewModel.storeUpdated))
+                                 else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
 
-            } else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
-
-            OLD_SIGNIN_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) goTo(AccountActivity.createIntent(this).apply {
-                putExtra(AccountActivity.NEED_STORE_UPDATE_NOTIFICATION, viewModel.storeUpdated)
-            })
+            OLD_SIGNIN_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) goTo(AccountActivity.createIntent(this, viewModel.storeUpdated))
 
             else -> super.onActivityResult(requestCode, resultCode, data)
         }

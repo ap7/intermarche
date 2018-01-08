@@ -7,11 +7,11 @@ import com.intermarche.moninter.ext.rx.safeSubscribe
 class LoyaltyAuthenticationViewModel(localPreferences: LocalPreferences) {
 
     private var localStore = localPreferences.getDriveStore()
+    var storeUpdated = false
 
     init {
         observeStore(localPreferences)
     }
-
 
     private fun observeStore(localPreferences: LocalPreferences) {
         localPreferences.observeStore()
@@ -19,7 +19,4 @@ class LoyaltyAuthenticationViewModel(localPreferences: LocalPreferences) {
                     storeUpdated = store != localStore
                 }
     }
-
-    var storeUpdated = false
-
 }

@@ -57,7 +57,7 @@ android {
             versionNameSuffix = "-debug"
             resValue 'string', 'app_name', "debug-" + generateVersionName()
             minifyEnabled false
-            ext.enableCrashlytics = false
+            ext.enableCrashlytics = true
             signingConfig signingConfigs.debug
             matchingFallbacks = ['debug']
         }

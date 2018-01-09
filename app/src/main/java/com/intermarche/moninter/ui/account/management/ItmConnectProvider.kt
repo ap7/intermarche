@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.R
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.account.ItmConnectService
 import com.intermarche.moninter.data.network.account.SignInService
@@ -31,7 +32,7 @@ class ItmConnectProvider(val authStateManager: AuthStateManager,
     //================================================
 
     fun observeItmConnectIntentRequest(context: Context): Single<Intent> {
-        return observeInitAuthService(context).andThen(SingleCreate<Intent> { emitter -> emitter.onSuccess(getItmConnectIntent()) })
+        return observeInitAuthService(context).andThen(SingleCreate<Intent> { emitter -> emitter.onSuccess(getItmConnectIntent(context)) })
     }
 
 
@@ -60,14 +61,17 @@ class ItmConnectProvider(val authStateManager: AuthStateManager,
     // ItmConnect Intent Creation
     //================================================
 
-    private fun getItmConnectIntent(): Intent {
+    private fun getItmConnectIntent(context: Context): Intent {
         val authRequestBuilder = AuthorizationRequest.Builder(
                 authServiceConfig,
                 AUTH_CLIENT_ID,
                 ResponseTypeValues.CODE,
                 Uri.parse(AUTH_REDIRECT_URI)
         )
-        return authService!!.getAuthorizationRequestIntent(authRequestBuilder.build())
+        val builder = authService!!.createCustomTabsIntentBuilder()
+        builder.setShowTitle(true)
+
+        return authService!!.getAuthorizationRequestIntent(authRequestBuilder.build(), builder.build())
     }
 
     fun loadUserInfo() = itmConnectService.loadUserInfo()

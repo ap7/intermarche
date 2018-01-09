@@ -8,10 +8,10 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.Field
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
-import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
@@ -39,21 +39,23 @@ class CheckoutInstructionsActivity : CheckoutFlowActivity(R.layout.checkout_inst
 
         formValidator.setFormRootView(rootView as ViewGroup)
 
-        footerView = FooterCartView(findViewById(R.id.shopping_cart_footer),
-                                    R.string.delivery_cart_footer_next_action,
-                                    {
-                                        validateInstructions()
-                                    })
+        initCheckoutFooter(actionNameResource = R.string.delivery_cart_footer_next_action,
+                           isDisplayingCartSummary = true) { validateInstructions() }
 
         phoneInputLayout.apply {
-            viewModel.userCellPhone?.let { text = it }
-            textChangeListener = viewModel.form::phone::set
+            text = viewModel.form.orderPhoneNumber
+            textChangeListener = viewModel.form::orderPhoneNumber::set
             validator = { value, required -> Field.PhoneField(true, { viewModel.form.country }).validate(value, required) }
         }
 
         smsCheckBox.setOnCheckedChangeListener { _, isChecked ->
             phoneInputLayout.apply {
-                if (isChecked) show(animated = true) else hide(animated = true)
+                if (isChecked) {
+                    show(animated = true)
+                } else {
+                    hide(animated = true)
+                    hideKeyboard()
+                }
                 error = null
             }
         }

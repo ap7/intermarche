@@ -51,7 +51,8 @@
         app:layout_constraintTop_toBottomOf="@+id/footer_count_items"
         tools:text="89,90 €"/>
 
-    <View style="@style/separatorVertical.white"
+    <View android:id="@+id/footer_separator"
+          style="@style/separatorVertical.white"
           app:layout_constraintStart_toStartOf="@id/footer_guideline"/>
 
     <com.intermarche.moninter.ui.widget.LoadingButton
@@ -68,5 +69,12 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/footer_guideline"
         app:layout_constraintTop_toTopOf="parent"/>
+
+    <android.support.constraint.Group
+        android:id="@+id/footer_cart_summary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:constraint_referenced_ids="footer_price, footer_count_items,
+        footer_icon, footer_separator"/>
 
 </android.support.constraint.ConstraintLayout>

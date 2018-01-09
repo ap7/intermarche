@@ -29,13 +29,19 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
 
     override fun onResume() {
         super.onResume()
-        viewModel.shoppingCartSummary.apply {
-            footerView.update(priceLabel,
-                              resources.getQuantityString(R.plurals.shopping_cart_footer_item_count, itemCount, itemCount))
-        }
+        if (footerView.isDisplayingCartSummary)
+            viewModel.shoppingCartSummary.apply {
+                footerView.update(priceLabel,
+                                  resources.getQuantityString(R.plurals.shopping_cart_footer_item_count, itemCount, itemCount))
+            }
     }
 
-    override fun onPause() {
-        super.onPause()
+    protected fun initCheckoutFooter(actionNameResource: Int,
+                                     isDisplayingCartSummary: Boolean,
+                                     footerAction: () -> Unit) {
+        footerView = FooterCartView(findViewById(R.id.shopping_cart_footer),
+                                    actionNameResource = actionNameResource,
+                                    isDisplayingCartSummary = isDisplayingCartSummary)
+        { footerAction() }
     }
 }

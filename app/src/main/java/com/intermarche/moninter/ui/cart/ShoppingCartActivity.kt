@@ -58,8 +58,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                              EmptyCartView(it,
                                            { goTo(FavouriteActivity.createIntent(this)) }),
                              FooterCartView(it.findViewById(R.id.shopping_cart_footer),
-                                            R.string.shopping_cart_footer_validate_action,
-                                            { validateCart() }),
+                                            actionNameResource = R.string.shopping_cart_footer_validate_action)
+                             { validateCart() },
                              onStateChange = { invalidateOptionsMenu() })
         }
     }
@@ -220,8 +220,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
                             }
                     )
-        }
-        else {
+        } else {
             view.startLoading()
             ItmConnectActivity.start(this, AUTH_REQUEST_CODE)
         }

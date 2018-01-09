@@ -29,7 +29,13 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
 
     private val deliverySlotObservable = BehaviorSubject.create<TimeSlotInfo>()
 
-    private var pickedSlot: TimeSlotInfo? = null
+    var pickedSlot: TimeSlotInfo? = null
+        private set
+    var pickedDeliveryMethod: DeliveryMethod? = null
+        private set
+
+    var totalPayable: Double = shoppingCartSummary.price
+        private set
     private var pickedShippingAddress: Account.Address? = null
 
     val deliveryMethods = checkoutMethods.deliveryMethods
@@ -46,7 +52,9 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
     val isPickupEmptyState = pickupDeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
     val isShippingEmptyState = shippingDeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
 
-    val userCellPhone: String? = userProfile.getAccount()!!.cellPhone
+    init {
+        form.orderPhoneNumber = userProfile.getAccount()!!.cellPhone
+    }
 
     fun observeDriveStore(): Single<Store> {
         return Single.create { emitter -> emitter.onSuccess(userProfile.getDriveStore()!!) }
@@ -63,10 +71,10 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
         pickedShippingAddress = address
     }
 
-    fun validate(activeTabIndex: Int): Either<Boolean, Int> {
-        val isSlotOk = pickedSlot?.method == sortedDeliveryMethodList[activeTabIndex]
+    fun validate(accessMode: AccessMode): Either<Boolean, Int> {
+        val isSlotOk = pickedSlot?.method == accessMode
         val isAddressOk = pickedShippingAddress != null
-        return when (sortedDeliveryMethodList[activeTabIndex]) {
+        return when (accessMode) {
             Store.AccessMode.DRIVE,
             Store.AccessMode.DRIVE24,
             Store.AccessMode.PICKUP -> if (isSlotOk) return Either.OK else Either(false, R.string.delivery_fragment_validation_err_slot)
@@ -83,12 +91,16 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
         }
     }
 
+    fun pickDeliveryMethod(deliveryMethod: DeliveryMethod) {
+        pickedDeliveryMethod = deliveryMethod
+        totalPayable += pickedSlot!!.timeSlot.fees + deliveryMethod.volumeFees + deliveryMethod.locationFees
+    }
+
     data class TimeSlotInfo(val method: AccessMode, val timeSlot: DeliveryMethod.TimeSlot)
 
     class CheckoutFormModel(val country: Account.Country) {
-        var phone: String? = null
+        var orderPhoneNumber: String? = null
     }
-
 }
 
 internal fun DeliveryMethod.isAvailable(amountCart: Double): Boolean = minAmount <= amountCart

@@ -199,7 +199,18 @@
     <string name="nav_bar_shelves">Rayons</string>
     <string name="nav_bar_store">Magasin</string>
 
+    <!-- Payment -->
+    <string name="payment_fees_shipping">Frais de livraison</string>
+    <string name="payment_fees_shipping_free">Offert</string>
+    <string name="payment_fees_liquid">Frais de liquide</string>
+    <string name="payment_fees_floor">Frais d\'étage</string>
+    <string name="payment_fees_preparation">Frais de préparation</string>
+    <string name="payment_method_title">Méthode de paiement</string>
+    <string name="payment_method_desc">Sélectionnez un mode de paiement</string>
     <string name="payment_title">Paiement</string>
+    <string name="payment_total_cart">Total panier</string>
+    <string name="payment_total_payable">Total à payer</string>
+    <string name="payment_footer_action">Confirmer la commande</string>
 
     <plurals name="product_list_header_results_nbr">
         <item quantity="zero">%d produit</item>

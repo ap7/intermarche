@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.loyalty
 import android.content.Context
 import android.support.constraint.ConstraintLayout
 import android.util.AttributeSet
+import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
@@ -39,10 +40,15 @@ class LoyaltyVisitsLayout(context: Context, attrs: AttributeSet? = null) : Const
 class LoyaltyBalanceLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
     private val balanceView by bindView<TextView>(R.id.loyalty_balance_value)
     private val timeStampView by bindView<TextView>(R.id.loyalty_balance_timestamp)
+    private val reminderTitleView by bindView<TextView>(R.id.loyalty_reminder_title)
+    private val reminderContentsView by bindView<TextView>(R.id.loyalty_reminder_contents)
 
     fun bind(balance: Balance) {
         balanceView.text = balance.value
         timeStampView.text = balance.timeStamp
+        reminderTitleView.visibility = if (balance.resetSentence == null) View.GONE else View.VISIBLE
+        reminderContentsView.visibility = if (balance.resetSentence == null) View.GONE else View.VISIBLE
+        reminderContentsView.text = balance.resetSentence
     }
 }
 

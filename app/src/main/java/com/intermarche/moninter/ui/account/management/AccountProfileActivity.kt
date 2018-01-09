@@ -119,7 +119,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
             setOnClickListener { view ->
                 post { hideKeyboard(view) }
                 post {
-                    val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(viewModel.form.birthDate!!, locale) }
+                    val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(viewModel.form.birthDate!!) }
                     (birthDate ?: viewModel.legalSubscriptionBirthDate).let { date -> showBirthDatePicker(listener, date) }
                 }
             }

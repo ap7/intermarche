@@ -165,7 +165,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
     private fun showBirthDatePicker(listener: OnDateSetListener) {
         val legalSubscriptionBirthDate = viewModel.legalSubscriptionBirthDate
-        val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(viewModel.form.birthDate!!, locale) }
+        val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(viewModel.form.birthDate!!) }
 
         (birthDate ?: legalSubscriptionBirthDate).let { date ->
             DatePickerDialog(this,

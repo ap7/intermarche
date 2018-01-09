@@ -1,7 +1,4 @@
 package com.intermarche.moninter.domain.versioning
 
 val AppVersionInfos.isUpdateAvailable: Boolean
-    get() = updateInfos != null
-
-val AppVersionInfos.isUpdateMandatory: Boolean
-    get() = isUpdateAvailable && updateInfos?.isMandatory ?: false
+    get() = status == AppVersionInfos.Status.OPTIONAL_UPDATE || status == AppVersionInfos.Status.MANDATORY_UPDATE

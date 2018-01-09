@@ -19,14 +19,17 @@ class MappingTest {
     }
 
     @Test
-    fun should_map_deprecated() {
-        Truth.assertThat(data.json.deprecated.toVersionInfos()).isEqualTo(data.domain.deprecated)
+    fun should_map_optional_update() {
+        Truth.assertThat(data.json.optionalUpdate.toVersionInfos()).isEqualTo(data.domain.optionalUpdate)
+    }
+
+    @Test
+    fun should_map_mandatory_update() {
+        Truth.assertThat(data.json.mandatoryUpdate.toVersionInfos()).isEqualTo(data.domain.mandatoryUpdate)
     }
 
     @Test
     fun should_map_blocked() {
         Truth.assertThat(data.json.blocked.toVersionInfos()).isEqualTo(data.domain.blocked)
     }
-
-
 }

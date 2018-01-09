@@ -36,7 +36,7 @@
         <item name="alertDialogTheme">@style/AppTheme.Dialog.Alert</item>
     </style>
 
-    <style name="AppTheme.Splash" parent="Theme.AppCompat.Light.DarkActionBar">
+    <style name="AppTheme.Splash">
         <item name="android:windowBackground">@drawable/splash_background</item>
     </style>
 

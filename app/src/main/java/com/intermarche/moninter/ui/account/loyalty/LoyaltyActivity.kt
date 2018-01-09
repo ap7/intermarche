@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.support.customtabs.CustomTabsIntent
 import android.support.design.widget.Snackbar
 import android.view.Menu
 import android.view.MenuItem
@@ -13,8 +12,13 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.utils.*
 import com.intermarche.moninter.utils.SnackbarType.ERROR
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.customTabsIntent
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.Disposable
 import javax.inject.Inject
 

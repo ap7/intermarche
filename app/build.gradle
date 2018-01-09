@@ -44,6 +44,7 @@ android {
         buildConfigField "String", "PRODUCT_CATEGORY_API_BASE_URL", base_url
         buildConfigField "String", "ITM_CONNECT_DISCOVERY_URL", "\"https://uat-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration\""
         buildConfigField "String", "LOYALTY_ADVANTAGES_URL", "\"https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html\""
+        buildConfigField "String", "APP_VERSION_API_BASE_URL", "\"http://api-mobile-versions.int.red.mousquetaires.com/\""
 
         ext.betaDistributionGroupAliases = "RED"
 
@@ -179,7 +180,7 @@ dependencies {
     testCompile("org.threeten:threetenbp:$threetenbp_version") {
         exclude group: 'com.jakewharton.threetenabp', module: 'threetenabp'
     }
-    testCompile(project(":commons-test")){
+    testCompile(project(":commons-test")) {
         exclude group: "org.threeten", module: 'threetenbp'
     }
 }

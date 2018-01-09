@@ -54,7 +54,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     private fun validateDeliveryMethod() {
         val validationResult = viewModel.validate(layoutManager.activeTabIndex)
         if (validationResult.value) {
-            goTo(MessageAndAlertActivity.createIntent(this@DeliveryMethodsActivity))
+            goTo(CheckoutInstructionsActivity.createIntent(this@DeliveryMethodsActivity))
         } else {
             dialog = showAlertDialog {
                 setTitle(R.string.delivery_fragment_validation_err_dialog_title)

@@ -7,11 +7,11 @@
 
     <include layout="@layout/toolbar"/>
 
-    <TextView android:id="@+id/message_and_alerts_title"
+    <TextView android:id="@+id/payment_title"
               android:layout_width="match_parent"
               android:layout_height="wrap_content"
               android:gravity="center"
-              android:text="@string/message_and_alerts_title"
+              android:text="@string/payment_title"
               android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
               app:layout_constraintBottom_toBottomOf="parent"
               app:layout_constraintTop_toTopOf="parent"/>

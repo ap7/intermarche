@@ -6,13 +6,16 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.intentFor
 
-class MessageAndAlertActivity : BaseActivity(R.layout.message_and_alerts_activity) {
+class PaymentActivity : BaseActivity(R.layout.payment_activity) {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<MessageAndAlertActivity>()
+        fun createIntent(source: Context) = source.intentFor<PaymentActivity>()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
+
+    override fun onSupportNavigateUp() = finish().let { true }
 }

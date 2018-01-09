@@ -67,9 +67,18 @@
     <string name="associate_loyalty_card_title">Associer ma carte</string>
 
     <!-- Checkout -->
-    <string name="delivery_cart_footer_next_action">@string/next</string>
     <string name="checkout_delivery_methods_title">Retrait &amp; créneau</string>
     <string name="checkout_delivery_slot_picker_title">Mon créneau</string>
+
+    <string name="checkout_instructions_msg_desc">Faites-nous part de vos commentaires sur votre commande. Nous les prendrons en compte dans la mesure du possible.</string>
+    <string name="checkout_instructions_msg_hint">Votre message</string>
+    <string name="checkout_instructions_msg_title">Un message pour le préparateur ou le livreur\u00a0?</string>
+    <string name="checkout_instructions_sms_desc">Je souhaite qu\’Intermarché m’envoie un SMS quand ma commande est prête à être retirée ou livrée, au numéro suivant</string>
+    <string name="checkout_instructions_sms_title">Être alerté par SMS</string>
+    <string name="checkout_instructions_tel_hint">Numéro de téléphone portable</string>
+    <string name="checkout_instructions_title">Mes instructions</string>
+
+    <string name="delivery_cart_footer_next_action">@string/next</string>
     <string name="delivery_drive_empty_state_msg">@string/delivery_empty_state_msg</string>
     <string name="delivery_drive_empty_state_title">@string/delivery_empty_state_title</string>
     <string name="delivery_drive_fragment_desc">Vos courses chargées dans le coffre de votre véhicule en moins de 5 minutes.</string>
@@ -110,8 +119,10 @@
         <item quantity="other">%1$d dispos (sur %2$d)</item>
     </plurals>
     <string name="delivery_slot_picker_list_header_full">Complet</string>
-    <string name="message_and_alerts_title">Message et Alerte SMS</string>
 
+    <string name="error_service_unavailable">Le serveur ne répond pas</string>
+    <string name="error_unexpected">Une erreur inattendue s\'est produite</string>
+    <string name="error_no_network">Oups! Il semblerait que vous soyez coupé du monde :/</string>
 
     <string name="favourite_title">Habituels</string>
 
@@ -188,6 +199,8 @@
     <string name="nav_bar_shelves">Rayons</string>
     <string name="nav_bar_store">Magasin</string>
 
+    <string name="payment_title">Paiement</string>
+
     <plurals name="product_list_header_results_nbr">
         <item quantity="zero">%d produit</item>
         <item quantity="one">%d produit</item>
@@ -204,10 +217,6 @@
     <string name="quantity_picker_title">Quantité</string>
 
     <string name="scan_loyalty_card_title">Scanner ma carte</string>
-
-    <string name="error_service_unavailable">Le serveur ne répond pas</string>
-    <string name="error_unexpected">Une erreur inattendue s\'est produite</string>
-    <string name="error_no_network">Oups! Il semblerait que vous soyez coupé du monde :/</string>
 
     <!-- Search -->
     <string name="search_error_business">Une erreur métier s\'est produite</string>
@@ -486,7 +495,8 @@
     <!--  Universes -->
     <string name="universes_empty">Aucun Résultat</string>
 
-    <string-array name="months">
+
+	<string-array name="months">
         <item>Janvier</item>
         <item>Février</item>
         <item>Mars</item>

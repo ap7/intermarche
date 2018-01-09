@@ -14,4 +14,10 @@
             android:checkable="true"
             android:title="@string/feature_flipping_itm_connect"/>
     </group>
+    <group android:id="@+id/other_group">
+        <item
+            android:id="@+id/go_to-store_locator"
+            android:checkable="false"
+            android:title="StoreLocator"/>
+    </group>
 </menu>

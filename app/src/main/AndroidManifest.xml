@@ -112,6 +112,10 @@
         <activity android:name=".ui.account.signup.SignUpSuccessActivity"
                   android:label="@string/signup_success_title"/>
 
+        <activity android:name=".ui.checkout.CheckoutInstructionsActivity"
+                  android:label="@string/checkout_instructions_title"
+                  android:windowSoftInputMode="adjustPan"/>
+
         <activity android:name=".ui.checkout.DeliveryMethodsActivity"
                   android:label="@string/checkout_delivery_methods_title"
                   android:launchMode="singleTop"
@@ -122,16 +126,14 @@
                   android:parentActivityName=".ui.checkout.DeliveryMethodsActivity"
                   android:theme="@style/AppTheme.Modal"/>
 
-        <activity android:name=".ui.checkout.MessageAndAlertActivity"
-                  android:label="@string/message_and_alerts_title"
-                  android:launchMode="singleTop"
-                  android:parentActivityName=".ui.checkout.DeliveryMethodsActivity"/>
+        <activity android:name=".ui.checkout.PaymentActivity"
+                  android:label="@string/payment_title"/>
 
         <activity android:name=".ui.favourite.FavouriteActivity"/>
 
         <activity android:name=".ui.home.HomeActivity"/>
 
-        <activity android:name=".ui.home.SplashScreenActivity"
+        <activity android:name=".ui.splash.view.SplashScreenActivity"
                   android:screenOrientation="userPortrait"
                   android:theme="@style/AppTheme.Splash">
             <intent-filter>

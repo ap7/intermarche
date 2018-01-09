@@ -13,6 +13,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.featureflipping.Feature
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.unsafeLazy
 
@@ -39,6 +41,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
     private fun initializeDebugDrawer() {
         injectDebugDrawerInViewHierarchy()
         initializeFeatureToggleSection()
+
     }
 
     private fun injectDebugDrawerInViewHierarchy() {
@@ -67,6 +70,12 @@ abstract class BuildTypeActivity : AppCompatActivity() {
 
                 // Display toggled features as checked in the menu
                 menuItemSwitchView.isChecked = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.fromFeatureId(menuItem.itemId)!!)
+            }
+            else {
+                menuItem.setOnMenuItemClickListener { _ ->
+                    StoreLocatorActivity.startForResult(this, 10)
+                    true
+                }
             }
             i++
         }

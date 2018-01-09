@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.checkout
 
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
@@ -14,7 +14,8 @@ import io.reactivex.subjects.BehaviorSubject
 
 class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
                         val shoppingCartSummary: ShoppingCartSummary,
-                        private val localPreferences: LocalPreferences,
+                        private val userProfile: UserProfile,
+                        val form: CheckoutFormModel,
                         var shouldResetCheckoutFlow: Boolean) {
 
     val sortedDeliveryMethodList: List<AccessMode> = mutableListOf<AccessMode>().apply {
@@ -31,31 +32,24 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
     private var pickedSlot: TimeSlotInfo? = null
     private var pickedShippingAddress: Account.Address? = null
 
-    val deliveryMethods
-        get() = checkoutMethods.deliveryMethods
+    val deliveryMethods = checkoutMethods.deliveryMethods
 
-    val isSingleMode: Boolean
-        get() = sortedDeliveryMethodList.size == 1
+    val isSingleMode = sortedDeliveryMethodList.size == 1
+
+    val driveDeliveryMethod: DeliveryMethod? = deliveryMethods[Store.AccessMode.DRIVE]
+    val drive24DeliveryMethod: DeliveryMethod? = deliveryMethods[Store.AccessMode.DRIVE24]
+    val pickupDeliveryMethod: DeliveryMethod? = deliveryMethods[Store.AccessMode.PICKUP]
+    val shippingDeliveryMethod: DeliveryMethod? = deliveryMethods[Store.AccessMode.SHIPPING]
 
     val isDriveEmptyState = driveDeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
     val isDrive24EmptyState = drive24DeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
     val isPickupEmptyState = pickupDeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
     val isShippingEmptyState = shippingDeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
 
-    val driveDeliveryMethod: DeliveryMethod?
-        get() = deliveryMethods[Store.AccessMode.DRIVE]
-
-    val drive24DeliveryMethod: DeliveryMethod?
-        get() = deliveryMethods[Store.AccessMode.DRIVE24]
-
-    val pickupDeliveryMethod: DeliveryMethod?
-        get() = deliveryMethods[Store.AccessMode.PICKUP]
-
-    val shippingDeliveryMethod: DeliveryMethod?
-        get() = deliveryMethods[Store.AccessMode.SHIPPING]
+    val userCellPhone: String? = userProfile.getAccount()!!.cellPhone
 
     fun observeDriveStore(): Single<Store> {
-        return Single.create { emitter -> emitter.onSuccess(localPreferences.getDriveStore()!!) }
+        return Single.create { emitter -> emitter.onSuccess(userProfile.getDriveStore()!!) }
     }
 
     fun observeSelectedSlot(): Observable<TimeSlotInfo> = deliverySlotObservable
@@ -68,8 +62,6 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
     fun updateShippingAddress(address: Account.Address) {
         pickedShippingAddress = address
     }
-
-    data class TimeSlotInfo(val method: AccessMode, val timeSlot: DeliveryMethod.TimeSlot)
 
     fun validate(activeTabIndex: Int): Either<Boolean, Int> {
         val isSlotOk = pickedSlot?.method == sortedDeliveryMethodList[activeTabIndex]
@@ -89,6 +81,12 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
                     }
                 }
         }
+    }
+
+    data class TimeSlotInfo(val method: AccessMode, val timeSlot: DeliveryMethod.TimeSlot)
+
+    class CheckoutFormModel(val country: Account.Country) {
+        var phone: String? = null
     }
 
 }

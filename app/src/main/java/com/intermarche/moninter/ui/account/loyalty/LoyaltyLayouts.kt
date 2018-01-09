@@ -40,15 +40,15 @@ class LoyaltyVisitsLayout(context: Context, attrs: AttributeSet? = null) : Const
 class LoyaltyBalanceLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
     private val balanceView by bindView<TextView>(R.id.loyalty_balance_value)
     private val timeStampView by bindView<TextView>(R.id.loyalty_balance_timestamp)
-    private val reminderTitle by bindView<TextView>(R.id.loyalty_reminder_title)
-    private val reminderContents by bindView<TextView>(R.id.loyalty_reminder_contents)
+    private val reminderTitleView by bindView<TextView>(R.id.loyalty_reminder_title)
+    private val reminderContentsView by bindView<TextView>(R.id.loyalty_reminder_contents)
 
     fun bind(balance: Balance) {
         balanceView.text = balance.value
         timeStampView.text = balance.timeStamp
-        reminderTitle.visibility = if (balance.resetSentence == null) View.GONE else View.VISIBLE
-        reminderContents.visibility = if (balance.resetSentence == null) View.GONE else View.VISIBLE
-        reminderContents.text = balance.resetSentence
+        reminderTitleView.visibility = if (balance.resetSentence == null) View.GONE else View.VISIBLE
+        reminderContentsView.visibility = if (balance.resetSentence == null) View.GONE else View.VISIBLE
+        reminderContentsView.text = balance.resetSentence
     }
 }
 

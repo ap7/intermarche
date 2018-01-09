@@ -35,7 +35,7 @@ data class LoyaltyState(val infos: Infos?,
      */
     data class BalanceReset(
             val amount:Int,
-            val updatedAt: LocalDate,
+            val lastUpdateDate: LocalDate,
             val endDate: LocalDate
     )
 

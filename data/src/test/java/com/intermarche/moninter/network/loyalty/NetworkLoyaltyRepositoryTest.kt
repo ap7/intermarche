@@ -34,9 +34,7 @@ import retrofit2.Response
 @RunWith(MockitoJUnitRunner::class)
 class NetworkLoyaltyRepositoryTest {
 
-    @Rule
-    @JvmField
-    val mockServer = MockServer()
+    @Rule @JvmField val mockServer = MockServer()
 
     private lateinit var loyaltyApi: LoyaltyApi
     private lateinit var httpApiFactory: HttpApiFactory
@@ -183,7 +181,7 @@ class NetworkLoyaltyRepositoryTest {
         assertThat(info, notNullValue())
         assertThat(info.balanceReset, notNullValue())
         assertThat(info.balanceReset!!.amount, equalTo(125))
-        assertThat(info.balanceReset!!.updatedAt, equalTo(LocalDate.of(2018, 1, 5)))
+        assertThat(info.balanceReset!!.lastUpdateDate, equalTo(LocalDate.of(2018, 1, 5)))
         assertThat(info.balanceReset!!.endDate, equalTo(LocalDate.of(2018, 1, 7)))
 
     }

@@ -249,6 +249,20 @@ class LoyaltyViewModelTest {
     }
 
     @Test
+    fun should_map_reset_balance_with_US_locale_when_US_locale_is_provided() {
+        /* GIVEN */
+        val loyaltyState = createLoyaltyState(reset = BalanceReset(1200, LocalDate.of(2018, 1, 5), LocalDate.of(2018, 1, 7)))
+        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
+
+        /* WHEN */
+        val infos = viewModel.observeLoyaltyInfos(context, Locale.US, now(), ZONE_ID_PARIS).blockingGet()
+
+        /* THEN */
+        assertThat(infos.balance.resetSentence, notNullValue())
+        assertThat(infos.balance.resetSentence.toString(), equalTo(context.getString(R.string.loyalty_reset_warn_sentence, "EUR12.00", "07/01/2018", "05/01/2018")))
+    }
+
+    @Test
     fun should_set_reset_balance_to_null_when_reset_is_not_present() {
         /* GIVEN */
         val loyaltyState = createLoyaltyState(reset = null)

@@ -13,13 +13,13 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
 import com.intermarche.moninter.utils.DateFormatter
-import com.intermarche.moninter.utils.Logger
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import io.reactivex.Completable
 import io.reactivex.Single
 import org.threeten.bp.DateTimeException
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
+import timber.log.Timber
 
 class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                                private val gson: Gson,
@@ -69,34 +69,30 @@ private fun createLoyaltyQuery(loyaltyNumber: String, firstName: String, lastNam
                  ClientIdentification(loyaltyNumber, lastName, firstName, birthDate))
 }
 
-fun LoyaltyApi.Response.toLoyaltyState(): LoyaltyState {
-    val balanceReset = getBalanceReset(resetBalanceMeasuredDate, resetEndDate, resetBalance)
+fun LoyaltyApi.Response.toLoyaltyState(): LoyaltyState = LoyaltyState(
+        infos = LoyaltyState.Infos(loyaltyNumber = loyaltyNumber,
+                                   visitsInProgress = visitsInProgress,
+                                   minVisitsForBonus = minVisitsForBonus,
+                                   currentBonusRate = currentBonusRate,
+                                   currentBonus = currentBonus,
+                                   balance = balance,
+                                   storeId = storeId,
+                                   dateTime = ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                                   balanceReset = getBalanceReset()),
+        status = LoyaltyState.Status.OK
+)
 
-    return LoyaltyState(
-            infos = LoyaltyState.Infos(loyaltyNumber = loyaltyNumber,
-                                       visitsInProgress = visitsInProgress,
-                                       minVisitsForBonus = minVisitsForBonus,
-                                       currentBonusRate = currentBonusRate,
-                                       currentBonus = currentBonus,
-                                       balance = balance,
-                                       storeId = storeId,
-                                       dateTime = ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-                                       balanceReset = balanceReset),
-            status = LoyaltyState.Status.OK
-    )
-}
-
-private fun Response.getBalanceReset(resetBalanceMeasuredDate: String?, resetEndDate: String?, resetBalance: Int?): BalanceReset? {
+private fun Response.getBalanceReset(): BalanceReset? {
     if (resetBalance == null || resetBalanceMeasuredDate == null || resetEndDate == null) return null
 
     return try {
         BalanceReset(
                 amount = resetBalance,
-                updatedAt = DateFormatter.parse(resetBalanceMeasuredDate),
+                lastUpdateDate = DateFormatter.parse(resetBalanceMeasuredDate),
                 endDate = DateFormatter.parse(resetEndDate)
         )
     } catch (e: DateTimeException) {
-        Logger.e(e) { "Wrong date format for update or end date : ${this}" }
+        Timber.e("Wrong date format for update or end date : ${this}", e)
         null
     }
 }

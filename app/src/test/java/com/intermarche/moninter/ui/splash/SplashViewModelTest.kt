@@ -1,14 +1,19 @@
 package com.intermarche.moninter.ui.splash
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.data.network.NotFoundException
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
+import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.fullMock
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.then
 import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
@@ -20,13 +25,15 @@ class SplashViewModelTest {
     lateinit var repository: AppVersioningRepository
     lateinit var localPreferences: LocalPreferences
     lateinit var userSession: UserSession
+    lateinit var remoteLogger: RemoteLogger
 
     @Before
     fun before() {
         repository = mock()
         localPreferences = mock()
         userSession = mock()
-        viewModel = SplashViewModel(repository, fullMock(), localPreferences, userSession)
+        remoteLogger = mock()
+        viewModel = SplashViewModel(repository, fullMock(), localPreferences, userSession, remoteLogger)
     }
 
     @Test
@@ -41,6 +48,32 @@ class SplashViewModelTest {
                 .assertComplete()
                 .assertNoErrors()
                 .assertValue(mock)
+    }
+
+    @Test
+    fun should_log_not_found_exception() {
+        // Given
+        given(repository.getVersionInfos(any())).willReturn(Single.error(NotFoundException()))
+        // Then
+        viewModel.observeAppVersionInfos()
+                .test()
+                .assertNotComplete()
+                .assertError(NotFoundException::class.java)
+                .assertNoValues()
+        then(remoteLogger).should(once()).log(any())
+    }
+
+    @Test
+    fun should_not_log_other_than_not_found_exception() {
+        // Given
+        given(repository.getVersionInfos(any())).willReturn(Single.error(Exception()))
+        // Then
+        viewModel.observeAppVersionInfos()
+                .test()
+                .assertNotComplete()
+                .assertError(Exception::class.java)
+                .assertNoValues()
+        then(remoteLogger).should(never()).log(any())
     }
 
     @Test

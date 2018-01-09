@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import android.app.Application
 import android.content.Context
+import com.crashlytics.android.answers.Answers
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.gson.Gson
@@ -52,6 +53,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.system.ApplicationInfos
+import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
@@ -92,6 +94,10 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideLocale(): Locale = Locale.getDefault()
+
+    @Provides
+    @Singleton
+    fun provideRemoteLogger(): RemoteLogger = RemoteLogger(Answers.getInstance())
 
     @Provides
     fun provideFormCountries(context: Context): List<Country> {
@@ -323,7 +329,8 @@ class AppModule(private val application: Application) {
     fun provideSplashViewModel(repository: AppVersioningRepository,
                                applicationInfos: ApplicationInfos,
                                localPreferences: LocalPreferences,
-                               userSession: UserSession): SplashViewModel {
-        return SplashViewModel(repository, applicationInfos, localPreferences, userSession)
+                               userSession: UserSession,
+                               remoteLogger: RemoteLogger): SplashViewModel {
+        return SplashViewModel(repository, applicationInfos, localPreferences, userSession, remoteLogger)
     }
 }

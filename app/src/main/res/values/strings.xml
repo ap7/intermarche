@@ -421,6 +421,11 @@
     <string name="shopping_cart_price_format">%1$s (%2$d)</string>
 
 
+    <!-- Splash -->
+    <string name="splash_dialog_update_ok">Redirection</string>
+    <string name="splash_dialog_update_later">Plus tard</string>
+
+
     <!-- Account -->
     <string name="account_login_title">Déjà enregistré\u00a0?</string>
     <string name="account_login_description">Connectez-vous à votre compte pour accéder à l’ensemble des fonctionnalités de votre application.</string>

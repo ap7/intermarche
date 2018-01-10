@@ -27,7 +27,7 @@ class CheckoutApiTest {
     fun before() {
         data = Data()
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
-        api = httpApiFactory.createHttpAPi<CheckoutApi>()
+        api = httpApiFactory.createHttpAPi()
     }
 
     @After

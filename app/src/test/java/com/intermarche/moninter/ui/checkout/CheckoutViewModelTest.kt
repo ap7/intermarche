@@ -42,23 +42,23 @@ class CheckoutViewModelTest {
 
 
     @Test
-    fun should_delegate_user_cell_phone_to_viewmodel() {
+    fun should_init_order_phone_number_with_user_cell_phone() {
         //given
         val phoneNumber = "0634127683"
         given(userAccount.cellPhone).willAnswer { phoneNumber }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), userProfile, mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), userProfile, CheckoutViewModel.CheckoutFormModel(mock()), true)
         //then
-        Truth.assertThat(viewModel.userCellPhone).isEqualTo(phoneNumber)
+        Truth.assertThat(viewModel.form.orderPhoneNumber).isEqualTo(phoneNumber)
     }
 
 
     @Test
-    fun should_user_cell_phone_be_null() {
+    fun should_order_phone_number_be_null_if_no_user_cell_phone() {
         //given
         given(userAccount.cellPhone).willAnswer { null }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), userProfile, mock(), true)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), userProfile, CheckoutViewModel.CheckoutFormModel(mock()), true)
         //then
-        Truth.assertThat(viewModel.userCellPhone).isNull()
+        Truth.assertThat(viewModel.form.orderPhoneNumber).isNull()
     }
 
 
@@ -266,6 +266,16 @@ class CheckoutViewModelTest {
     }
 
     @Test
+    fun should_update_picked_delivery_slot() {
+        //given
+        val selectedSlotInfo = mock<CheckoutViewModel.TimeSlotInfo>()
+        //when
+        viewModel.updateSlot(selectedSlotInfo)
+        //then
+        Truth.assertThat(viewModel.pickedSlot).isEqualTo(selectedSlotInfo)
+    }
+
+    @Test
     fun should_observe_last_picked_delivery_slot_before_subscription() {
         //given
         val selectedSlotInfo1 = mock<CheckoutViewModel.TimeSlotInfo>()
@@ -337,7 +347,7 @@ class CheckoutViewModelTest {
         viewModel.updateSlot(CheckoutViewModel.TimeSlotInfo(Store.AccessMode.DRIVE, mock()))
         viewModel.sortedDeliveryMethodList.indexOf(Store.AccessMode.DRIVE)
         //when
-        val validationResult = viewModel.validate(viewModel.sortedDeliveryMethodList.indexOf(Store.AccessMode.DRIVE))
+        val validationResult = viewModel.validate(Store.AccessMode.DRIVE)
         //then
         Truth.assertThat(validationResult).isEqualTo(Either.OK)
     }
@@ -347,7 +357,7 @@ class CheckoutViewModelTest {
         //given
         viewModel.updateSlot(CheckoutViewModel.TimeSlotInfo(Store.AccessMode.DRIVE24, mock()))
         //when
-        val validationResult = viewModel.validate(viewModel.sortedDeliveryMethodList.indexOf(Store.AccessMode.DRIVE24))
+        val validationResult = viewModel.validate(Store.AccessMode.DRIVE24)
         //then
         Truth.assertThat(validationResult).isEqualTo(Either.OK)
     }
@@ -357,7 +367,7 @@ class CheckoutViewModelTest {
         //given
         viewModel.updateSlot(CheckoutViewModel.TimeSlotInfo(Store.AccessMode.PICKUP, mock()))
         //when
-        val validationResult = viewModel.validate(viewModel.sortedDeliveryMethodList.indexOf(Store.AccessMode.PICKUP))
+        val validationResult = viewModel.validate(Store.AccessMode.PICKUP)
         //then
         Truth.assertThat(validationResult).isEqualTo(Either.OK)
     }
@@ -368,7 +378,7 @@ class CheckoutViewModelTest {
         viewModel.updateShippingAddress(mock())
         viewModel.updateSlot(CheckoutViewModel.TimeSlotInfo(Store.AccessMode.SHIPPING, mock()))
         //when
-        val validationResult = viewModel.validate(viewModel.sortedDeliveryMethodList.indexOf(Store.AccessMode.SHIPPING))
+        val validationResult = viewModel.validate(Store.AccessMode.SHIPPING)
         //then
         Truth.assertThat(validationResult).isEqualTo(Either.OK)
     }
@@ -378,7 +388,7 @@ class CheckoutViewModelTest {
         //given
         viewModel.updateSlot(CheckoutViewModel.TimeSlotInfo(Store.AccessMode.SHIPPING, mock()))
         //when
-        val validationResult = viewModel.validate(viewModel.sortedDeliveryMethodList.indexOf(Store.AccessMode.SHIPPING))
+        val validationResult = viewModel.validate(Store.AccessMode.SHIPPING)
         //then
         Truth.assertThat(validationResult).isEqualTo(Either(false, R.string.delivery_fragment_validation_err_address))
     }
@@ -388,7 +398,7 @@ class CheckoutViewModelTest {
         //given
         viewModel.updateShippingAddress(mock())
         //when
-        val validationResult = viewModel.validate(viewModel.sortedDeliveryMethodList.indexOf(Store.AccessMode.SHIPPING))
+        val validationResult = viewModel.validate(Store.AccessMode.SHIPPING)
         //then
         Truth.assertThat(validationResult).isEqualTo(Either(false, R.string.delivery_fragment_validation_err_slot))
     }
@@ -396,7 +406,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_fail_shipping_validation_when_slot_and_address_missing() {
         //when
-        val validationResult = viewModel.validate(viewModel.sortedDeliveryMethodList.indexOf(Store.AccessMode.SHIPPING))
+        val validationResult = viewModel.validate(Store.AccessMode.SHIPPING)
         //then
         Truth.assertThat(validationResult).isEqualTo(Either(false, R.string.delivery_fragment_validation_err_address_and_slot))
     }
@@ -404,7 +414,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_fail_drive_validation_when_slot_missing() {
         //when
-        val validationResult = viewModel.validate(viewModel.sortedDeliveryMethodList.indexOf(Store.AccessMode.DRIVE))
+        val validationResult = viewModel.validate(Store.AccessMode.DRIVE)
         //then
         Truth.assertThat(validationResult).isEqualTo(Either(false, R.string.delivery_fragment_validation_err_slot))
     }
@@ -412,7 +422,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_fail_pickup_validation_when_slot_missing() {
         //when
-        val validationResult = viewModel.validate(viewModel.sortedDeliveryMethodList.indexOf(Store.AccessMode.PICKUP))
+        val validationResult = viewModel.validate(Store.AccessMode.PICKUP)
         //then
         Truth.assertThat(validationResult).isEqualTo(Either(false, R.string.delivery_fragment_validation_err_slot))
     }
@@ -420,7 +430,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_fail_drive24_validation_when_slot_missing() {
         //when
-        val validationResult = viewModel.validate(viewModel.sortedDeliveryMethodList.indexOf(Store.AccessMode.DRIVE24))
+        val validationResult = viewModel.validate(Store.AccessMode.DRIVE24)
         //then
         Truth.assertThat(validationResult).isEqualTo(Either(false, R.string.delivery_fragment_validation_err_slot))
     }
@@ -430,7 +440,7 @@ class CheckoutViewModelTest {
         //given
         viewModel.updateSlot(CheckoutViewModel.TimeSlotInfo(Store.AccessMode.DRIVE24, mock()))
         //when
-        val validationResult = viewModel.validate(viewModel.sortedDeliveryMethodList.indexOf(Store.AccessMode.DRIVE))
+        val validationResult = viewModel.validate(Store.AccessMode.DRIVE)
         //then
         Truth.assertThat(validationResult).isEqualTo(Either(false, R.string.delivery_fragment_validation_err_slot))
     }
@@ -438,8 +448,8 @@ class CheckoutViewModelTest {
     @Test
     fun should_be_in_single_tab_mode() {
         //given
-        val checkoutMethods = checkoutMethods(mutableMapOf(Store.AccessMode.SHIPPING to mock<DeliveryMethod>()))
-        val viewModel = CheckoutViewModel(checkoutMethods, mock(), userProfile, mock(), true)
+        val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.SHIPPING to mock<DeliveryMethod>()))
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), userProfile, mock(), true)
         //when
         val isSingleMode = viewModel.isSingleMode
         //then
@@ -477,5 +487,55 @@ class CheckoutViewModelTest {
         val priceLabel = deliveryMethod.minAmountLabel(Locale.FRANCE)
         //then
         Truth.assertThat(priceLabel).isEqualTo("30,00 €")
+    }
+
+    @Test
+    fun should_init_total_payable_with_total_cart_amount() {
+        //given
+        given(shoppingCartSummary.price).willAnswer { 45.0 }
+        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true)
+
+        //then
+        Truth.assertThat(viewModel.totalPayable).isEqualTo(45.0)
+    }
+
+    @Test
+    fun should_pick_delivery_method() {
+        //given
+        val selectedDeliveryMethod = mock<DeliveryMethod>()
+        val selectedSlotInfo = mock<CheckoutViewModel.TimeSlotInfo>()
+        val selectedTimeSlot = mock<DeliveryMethod.TimeSlot>()
+        given(shoppingCartSummary.price).willAnswer { 45.0 }
+        given(selectedDeliveryMethod.volumeFees).willAnswer { 1.9 }
+        given(selectedDeliveryMethod.locationFees).willAnswer { 2.1 }
+        given(selectedSlotInfo.timeSlot).willAnswer { selectedTimeSlot }
+        given(selectedTimeSlot.fees).willAnswer { 2.0 }
+        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true)
+        viewModel.updateSlot(selectedSlotInfo)
+        //when
+        viewModel.pickDeliveryMethod(selectedDeliveryMethod)
+        //then
+        Truth.assertThat(viewModel.pickedDeliveryMethod).isEqualTo(selectedDeliveryMethod)
+    }
+
+
+    @Test
+    fun should_picking_delivery_method_update_total_payable_with_fees() {
+        //given
+        val selectedDeliveryMethod = mock<DeliveryMethod>()
+        val selectedSlotInfo = mock<CheckoutViewModel.TimeSlotInfo>()
+        val selectedTimeSlot = mock<DeliveryMethod.TimeSlot>()
+        given(shoppingCartSummary.price).willAnswer { 45.0 }
+        given(selectedDeliveryMethod.volumeFees).willAnswer { 1.9 }
+        given(selectedDeliveryMethod.locationFees).willAnswer { 2.1 }
+        given(selectedSlotInfo.timeSlot).willAnswer { selectedTimeSlot }
+        given(selectedTimeSlot.fees).willAnswer { 2.0 }
+        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true)
+        viewModel.updateSlot(selectedSlotInfo)
+
+        //when
+        viewModel.pickDeliveryMethod(selectedDeliveryMethod)
+        //then
+        Truth.assertThat(viewModel.totalPayable).isEqualTo(51.0)
     }
 }

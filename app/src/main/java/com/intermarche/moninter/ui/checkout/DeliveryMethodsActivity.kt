@@ -36,9 +36,8 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                                                    viewModel.sortedDeliveryMethodList,
                                                    viewModel.isSingleMode)
 
-        footerView = FooterCartView(findViewById(id.shopping_cart_footer),
-                                    string.delivery_cart_footer_next_action,
-                                    { validateDeliveryMethod() })
+        initCheckoutFooter(actionNameResource = R.string.delivery_cart_footer_next_action,
+                           isDisplayingCartSummary = true) { validateDeliveryMethod() }
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -52,8 +51,10 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     private fun validateDeliveryMethod() {
-        val validationResult = viewModel.validate(layoutManager.activeTabIndex)
+        val accessMode = viewModel.sortedDeliveryMethodList[layoutManager.activeTabIndex]
+        val validationResult = viewModel.validate(accessMode)
         if (validationResult.value) {
+            viewModel.pickDeliveryMethod(viewModel.deliveryMethods[accessMode]!!)
             goTo(CheckoutInstructionsActivity.createIntent(this@DeliveryMethodsActivity))
         } else {
             dialog = showAlertDialog {

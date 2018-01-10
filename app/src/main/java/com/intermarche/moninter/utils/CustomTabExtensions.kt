@@ -12,6 +12,7 @@ import com.intermarche.moninter.R
 
 fun Activity.customTabsIntent(): CustomTabsIntent {
     val builder = CustomTabsIntent.Builder()
+    builder.setShowTitle(true)
 
     val accentAttribute = TypedValue()
     if (theme.resolveAttribute(R.attr.colorAccent, accentAttribute, true)) {

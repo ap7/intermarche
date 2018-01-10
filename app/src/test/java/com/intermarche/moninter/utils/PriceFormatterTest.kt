@@ -4,6 +4,8 @@ import com.google.common.truth.Truth
 import org.junit.Test
 import java.util.Currency
 import java.util.Locale
+import java.util.concurrent.Callable
+import java.util.concurrent.Executors
 
 class PriceFormatterTest {
 
@@ -53,5 +55,58 @@ class PriceFormatterTest {
     fun should_force_to_2_decimal_digit_without_currency() {
         val formattedPrice = PriceFormatter.format(Locale.FRANCE, 7.9)
         Truth.assertThat(formattedPrice).isEqualTo("7,90")
+    }
+
+    @Test
+    fun should_have_correct_outputs_when_intensively_attacked_by_mutliple_threads() {
+        /* GIVEN */
+        val callables = mutableListOf<Callable<List<Pair<String, String>>>>()
+        callables += Callable<List<Pair<String, String>>> {
+            (1..999).map {
+                val formatted = PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), it.toDouble())
+                formatted to "$it,00 €"
+            }
+        }
+        callables += Callable<List<Pair<String, String>>> {
+            (1..999).map {
+                val formatted = PriceFormatter.format(Locale.FRANCE, Currency.getInstance("USD"), it.toDouble())
+                formatted to "$it,00 USD"
+            }
+        }
+        callables += Callable<List<Pair<String, String>>> {
+            (1..999).map {
+                val formatted = PriceFormatter.format(Locale.FRANCE, it.toDouble())
+                formatted to "$it,00"
+            }
+        }
+        callables += Callable<List<Pair<String, String>>> {
+            (1..999).map {
+                val formatted = PriceFormatter.format(Locale.US, Currency.getInstance("EUR"), it.toDouble())
+                formatted to "EUR$it.00"
+            }
+        }
+        callables += Callable<List<Pair<String, String>>> {
+            (1..999).map {
+                val formatted = PriceFormatter.format(Locale.US, Currency.getInstance("USD"), it.toDouble())
+                formatted to "$$it.00"
+            }
+        }
+        callables += Callable<List<Pair<String, String>>> {
+            (1..999).map {
+                val formatted = PriceFormatter.format(Locale.US, it.toDouble())
+                formatted to "$it.00"
+            }
+        }
+
+        /* WHEN */
+        val fixedThreadPool = Executors.newFixedThreadPool(7)
+        val allConcurrentResults = fixedThreadPool.invokeAll(callables)
+
+        /* THEN */
+        allConcurrentResults
+                .flatMap { it.get() }
+                .forEach { (result, expected) ->
+                    Truth.assertThat(result).isEqualTo(expected)
+                }
     }
 }

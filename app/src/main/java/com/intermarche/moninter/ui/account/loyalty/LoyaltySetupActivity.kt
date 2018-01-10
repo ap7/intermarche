@@ -22,7 +22,7 @@ class LoyaltySetupActivity : NavigableActivity(R.layout.loyalty_setup_activity, 
         super.onCreate(savedInstanceState)
 
         associateButton.setOnClickListener {
-            goTo(intentFor<LoyaltyLinkingActivity>())
+            goTo(LoyaltyLinkingActivity.createIntent(this, false))
         }
 
         creationCta.setOnClickListener {

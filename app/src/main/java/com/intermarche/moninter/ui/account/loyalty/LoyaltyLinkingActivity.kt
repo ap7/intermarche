@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.loyalty
 
+import android.app.Activity
 import android.app.DatePickerDialog
 import android.app.DatePickerDialog.OnDateSetListener
 import android.content.Intent
@@ -47,6 +48,10 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     companion object {
         const val BARCODE_REQUEST_CODE = 1002
         const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
+
+        fun createIntent(source: Activity, needStoreUpdatedNotification: Boolean) = source.intentFor<LoyaltyLinkingActivity>().apply {
+            putExtra(NEED_STORE_UPDATED_NOTIFICATION, needStoreUpdatedNotification)
+        }
     }
 
     //================================================
@@ -74,13 +79,11 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
 
-        val needStoreUpdateNotification = intent.getBooleanExtra(NEED_STORE_UPDATED_NOTIFICATION, false)
+        val needStoreUpdatedNotification = intent.getBooleanExtra(NEED_STORE_UPDATED_NOTIFICATION, false)
 
         if (viewModel.userHasCardNumber() || viewModel.isLoyaltyPending()) {
             injector.releaseSignUpComponent()
-            goTo(LoyaltyActivity.createIntent(this).apply {
-                putExtra(LoyaltyActivity.NEED_STORE_UPDATED_NOTIFICATION, needStoreUpdateNotification)
-            })
+            goTo(LoyaltyActivity.createIntent(this, needStoreUpdatedNotification))
         }
         viewModel.shouldResetLoyaltyFlow = false
         viewModel.flowType = LINKING
@@ -89,7 +92,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
         initFormFields()
         button.setOnClickListener { attemptIdentification() }
 
-        if (needStoreUpdateNotification) showStoreUpdatedDialog()
+        if (needStoreUpdatedNotification) showStoreUpdatedDialog()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

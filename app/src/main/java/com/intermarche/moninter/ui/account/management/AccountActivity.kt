@@ -25,11 +25,11 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     //================================================
 
     companion object {
-        const val NEED_STORE_UPDATE_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
+        private const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
 
         fun createIntent(source: Activity, needStoreUpdatedNotification: Boolean) =
                 source.intentFor<AccountActivity>().apply {
-                    putExtra(NEED_STORE_UPDATE_NOTIFICATION, needStoreUpdatedNotification)
+                    putExtra(NEED_STORE_UPDATED_NOTIFICATION, needStoreUpdatedNotification)
                 }
     }
 
@@ -57,7 +57,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
         initViews()
 
-        val needStoreUpdateNotification = intent.getBooleanExtra(NEED_STORE_UPDATE_NOTIFICATION, false)
+        val needStoreUpdateNotification = intent.getBooleanExtra(NEED_STORE_UPDATED_NOTIFICATION, false)
         if (needStoreUpdateNotification && savedInstanceState == null) showStoreUpdatedDialog()
     }
 

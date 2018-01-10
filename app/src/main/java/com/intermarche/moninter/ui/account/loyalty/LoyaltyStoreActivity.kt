@@ -49,7 +49,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         injector.signUpComponent().inject(this)
         if (viewModel.userHasCardNumber() || viewModel.isLoyaltyPending()) {
             injector.releaseSignUpComponent()
-            goTo(LoyaltyActivity.createIntent(this))
+            goTo(LoyaltyActivity.createIntent(this, false))
         }
         viewModel.shouldResetLoyaltyFlow = false
         viewModel.flowType = CREATION

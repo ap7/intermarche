@@ -11,8 +11,11 @@ import io.reactivex.Observable
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.junit.MockitoJUnitRunner
 
+@RunWith(MockitoJUnitRunner::class)
 class LoyaltyAuthenticationViewModelTest {
 
     @Mock lateinit var localPreferences: LocalPreferences

@@ -10,7 +10,6 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity.Companion
 import com.intermarche.moninter.ui.account.loyalty.LoyaltySetupActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
@@ -104,9 +103,9 @@ class RouterActivity : BaseActivity() {
         if (requestCode == SIGNIN_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
             val targetClassName = targetActivity.component.className
             when (targetClassName) {
-                LoyaltyActivity::class.java.name -> targetActivity.putExtra(LoyaltyActivity.NEED_STORE_UPDATED_NOTIFICATION, data?.getBooleanExtra(LoyaltyAuthenticationActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
+                LoyaltyActivity::class.java.name -> targetActivity.putExtra(LoyaltyActivity.NEED_STORE_UPDATED_NOTIFICATION, data?.getBooleanExtra(SignInActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
 
-                LoyaltyLinkingActivity::class.java.name -> targetActivity.putExtra(LoyaltyLinkingActivity.NEED_STORE_UPDATED_NOTIFICATION, data?.getBooleanExtra(LoyaltyAuthenticationActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
+                LoyaltyLinkingActivity::class.java.name -> targetActivity.putExtra(LoyaltyLinkingActivity.NEED_STORE_UPDATED_NOTIFICATION, data?.getBooleanExtra(SignInActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
 
             }
             startActivity(targetActivity)

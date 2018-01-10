@@ -33,7 +33,7 @@ object NavigationBehaviour {
             3 -> if (source !is LoyaltyActivity
                     && source !is LoyaltyAuthenticationActivity
                     && source !is LoyaltySetupActivity
-                    && source !is LoyaltyPendingActivity) source.goTo(LoyaltyActivity.createIntent(source))
+                    && source !is LoyaltyPendingActivity) source.goTo(LoyaltyActivity.createIntent(source, false))
             4 -> if (source !is AccountActivity
                     && source !is AccountProfileActivity
                     && source !is AccountInfoActivity

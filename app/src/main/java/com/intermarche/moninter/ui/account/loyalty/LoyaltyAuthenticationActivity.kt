@@ -61,13 +61,13 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authent
         when (requestCode) {
             AUTH_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
-                    setResult(RESULT_OK, Intent().apply { putExtra(LoyaltyActivity.NEED_STORE_UPDATED_NOTIFICATION, viewModel.storeUpdated) })
+                    setResult(RESULT_OK, Intent().apply { putExtra(NEED_STORE_UPDATED_NOTIFICATION, viewModel.storeUpdated) })
                     finish()
                 } else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
                     displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
                 }
             OLD_SIGNIN_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) {
-                setResult(RESULT_OK, Intent().apply { putExtra(LoyaltyActivity.NEED_STORE_UPDATED_NOTIFICATION, viewModel.storeUpdated) })
+                setResult(RESULT_OK, Intent().apply { putExtra(NEED_STORE_UPDATED_NOTIFICATION, viewModel.storeUpdated) })
                 finish()
             }
 
@@ -101,7 +101,10 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authent
                 SignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, OLD_SIGNIN_REQUEST_CODE)
             }
         }
-        registerButton.setOnClickListener({ goTo(SignUpEmailActivity.createIntent(this)) })
+        registerButton.setOnClickListener({
+                                              goTo(SignUpEmailActivity.createIntent(this))
+                                              finish()
+                                          })
     }
 
 }

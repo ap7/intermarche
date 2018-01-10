@@ -33,7 +33,9 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     companion object {
         private const val DELETE_REQUEST_CODE = 1
         const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
-        fun createIntent(source: Activity) = source.intentFor<LoyaltyActivity>().apply {  }
+        fun createIntent(source: Activity, needStoreUpdatedNotification: Boolean) = source.intentFor<LoyaltyActivity>().apply {
+            putExtra(NEED_STORE_UPDATED_NOTIFICATION, needStoreUpdatedNotification)
+        }
     }
 
     //================================================

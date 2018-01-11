@@ -6,4 +6,4 @@ import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale
 
 
-fun DeliveryMethod.minAmountLabel(locale: Locale = Locale.getDefault()) = PriceFormatter.format(Locale.getDefault(), currency, minAmount)
+fun DeliveryMethod.minAmountLabel(locale: Locale = Locale.getDefault()) = PriceFormatter.format(locale, currency, minAmount)

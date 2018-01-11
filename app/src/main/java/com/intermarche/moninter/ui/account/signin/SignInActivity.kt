@@ -15,6 +15,7 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.Field
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -33,6 +34,8 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
     companion object {
         const val EXTRA_TITLE_RESOURCE = "EXTRA_TITLE_RESOURCE"
         const val EXTRA_DESC_RESOURCE = "EXTRA_DESC_RESOURCE"
+        const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
+
 
         fun createIntent(source: Activity, titleId: Int = R.string.signin_default_title, descId: Int = R.string.signin_default_desc): Intent {
             return source.intentFor<SignInActivity>().apply {
@@ -102,7 +105,7 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
                 .doOnSubscribe { signInNextButton.startAnimation() }
                 .doFinally { signInNextButton.revertAnimation() }
                 .subscribe({
-                               setResult(RESULT_OK)
+                               setResult(RESULT_OK, Intent().apply { putExtra(NEED_STORE_UPDATED_NOTIFICATION, viewModel.storeUpdated) })
                                finish()
                            },
                            { t ->

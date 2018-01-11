@@ -8,7 +8,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signin.SignInActivity
 import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
@@ -16,7 +15,9 @@ import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import javax.inject.Inject
 
 
 class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authentication, Type.LOYALTY) {
@@ -26,6 +27,8 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authent
     //================================================
 
     companion object {
+        const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
+
         fun start(source: Activity, titleId: Int, requestCode: Int) {
             val intent = source.intentFor<LoyaltyAuthenticationActivity>().apply {
                 putExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, titleId)
@@ -47,6 +50,7 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authent
 
     private val isItmConnectActivated = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)
 
+    @Inject lateinit var viewModel: LoyaltyAuthenticationViewModel
 
     //================================================
     // Lifecycle
@@ -57,13 +61,13 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authent
         when (requestCode) {
             AUTH_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
-                    setResult(Activity.RESULT_OK)
+                    setResult(RESULT_OK, Intent().apply { putExtra(NEED_STORE_UPDATED_NOTIFICATION, viewModel.storeUpdated) })
                     finish()
                 } else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
                     displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
                 }
             OLD_SIGNIN_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) {
-                setResult(Activity.RESULT_OK)
+                setResult(RESULT_OK, Intent().apply { putExtra(NEED_STORE_UPDATED_NOTIFICATION, viewModel.storeUpdated) })
                 finish()
             }
 
@@ -74,6 +78,8 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authent
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        injector.appComponent().inject(this)
 
         supportActionBar?.apply {
             setTitle(intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title))
@@ -95,7 +101,10 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authent
                 SignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, OLD_SIGNIN_REQUEST_CODE)
             }
         }
-        registerButton.setOnClickListener({ goTo(SignUpEmailActivity.createIntent(this)) })
+        registerButton.setOnClickListener({
+                                              goTo(SignUpEmailActivity.createIntent(this))
+                                              finish()
+                                          })
     }
 
 }

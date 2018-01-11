@@ -77,7 +77,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity) {
                                 if (viewModel.userHasCardNumber())
                                     goTo(LoyaltySuccessActivity.createIntent(this))
                                 else {
-                                    goTo(LoyaltyActivity.createIntent(this))
+                                    goTo(LoyaltyActivity.createIntent(this, false))
                                     injector.releaseSignUpComponent()
                                 }
                             },

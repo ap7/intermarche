@@ -20,11 +20,22 @@ import javax.inject.Inject
 
 class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUNT, true) {
 
+    //================================================
+    // Companion Object
+    //================================================
+
     companion object {
-        fun createIntent(source: Activity) = source.intentFor<AccountActivity>()
+        private const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
+
+        fun createIntent(source: Activity, needStoreUpdatedNotification: Boolean) =
+                source.intentFor<AccountActivity>().apply {
+                    putExtra(NEED_STORE_UPDATED_NOTIFICATION, needStoreUpdatedNotification)
+                }
     }
 
-    @Inject lateinit var viewModel: AccountViewModel
+    //================================================
+    // Fields
+    //================================================
 
     private var alertDialog: AlertDialog? = null
 
@@ -34,11 +45,20 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
     private val disposable = CompositeDisposable()
 
+    @Inject lateinit var viewModel: AccountViewModel
+
+    //================================================
+    // Lifecycle
+    //================================================
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
 
         initViews()
+
+        val needStoreUpdateNotification = intent.getBooleanExtra(NEED_STORE_UPDATED_NOTIFICATION, false)
+        if (needStoreUpdateNotification && savedInstanceState == null) showStoreUpdatedDialog()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -58,10 +78,14 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         super.onPause()
     }
 
-    override fun onStop() {
-        disposable.clear()
-        super.onStop()
+    override fun onDestroy() {
+        disposable.dispose()
+        super.onDestroy()
     }
+
+    //================================================
+    // Private methods
+    //================================================
 
     private fun initViews() {
         nameView.text = viewModel.getAccount()?.fullName
@@ -76,11 +100,18 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
             setCancelable(false)
             setPositiveButton(R.string.confirm) { dialog, _ ->
                 viewModel.signOut()
-                goTo(createIntent(this@AccountActivity))
+                goTo(createIntent(this@AccountActivity, false))
                 dialog.dismiss()
                 finish()
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+        }
+    }
+
+    private fun showStoreUpdatedDialog() {
+        alertDialog = showAlertDialog {
+            setTitle(R.string.account_profile_store_updated)
+            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
     }
 }

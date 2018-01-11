@@ -460,6 +460,7 @@
     <string name="account_profile_error_dialog_unkown_title">@string/error_ws</string>
     <string name="account_profile_error_dialog_unkown_msg">La mise à jour de votre profil a échoué</string>
     <string name="account_profile_update_success">Votre modification a bien été prise en compte</string>
+    <string name="account_profile_store_updated">Votre magasin a été mis à jour</string>
 
     <string name="account_info_title">Mes infos</string>
     <string name="account_info_description">Un déménagement, un changement d\'email\u00a0? Assurez-vous que tout est toujours bien à jour.</string>

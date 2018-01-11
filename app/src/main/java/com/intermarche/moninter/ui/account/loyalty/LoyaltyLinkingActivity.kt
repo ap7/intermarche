@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.loyalty
 
+import android.app.Activity
 import android.app.DatePickerDialog
 import android.app.DatePickerDialog.OnDateSetListener
 import android.content.Intent
@@ -40,12 +41,26 @@ import javax.inject.Inject
 
 class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_activity) {
 
+    //================================================
+    // Companion Object
+    //================================================
+
     companion object {
         const val BARCODE_REQUEST_CODE = 1002
+        const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
+
+        fun createIntent(source: Activity, needStoreUpdatedNotification: Boolean) = source.intentFor<LoyaltyLinkingActivity>().apply {
+            putExtra(NEED_STORE_UPDATED_NOTIFICATION, needStoreUpdatedNotification)
+        }
     }
+
+    //================================================
+    // Fields
+    //================================================
 
     @Inject override lateinit var viewModel: LoyaltyFlowViewModel
     @Inject lateinit var locale: Locale
+
     private val scrollView by bindView<ScrollView>(R.id.loyalty_association_form_scrollview)
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_lastname)
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_firstname)
@@ -57,11 +72,18 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     private val compositeDisposable = CompositeDisposable()
     private var alertDialog: AlertDialog? = null
 
+    //================================================
+    // Lifecycle
+    //================================================
+
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
+
+        val needStoreUpdatedNotification = intent.getBooleanExtra(NEED_STORE_UPDATED_NOTIFICATION, false)
+
         if (viewModel.userHasCardNumber() || viewModel.isLoyaltyPending()) {
             injector.releaseSignUpComponent()
-            goTo(LoyaltyActivity.createIntent(this))
+            goTo(LoyaltyActivity.createIntent(this, needStoreUpdatedNotification))
         }
         viewModel.shouldResetLoyaltyFlow = false
         viewModel.flowType = LINKING
@@ -69,7 +91,37 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
         initFormFields()
         button.setOnClickListener { attemptIdentification() }
+
+        if (needStoreUpdatedNotification) showStoreUpdatedDialog()
     }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) injector.releaseSignUpComponent()
+        return super.onOptionsItemSelected(item)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == BARCODE_REQUEST_CODE && resultCode == RESULT_OK) {
+            fidNumberInput.text = data?.extras?.getString(LoyaltyBarCodeScannerActivity.EXTRA_BARCODE)
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        alertDialog?.dismiss()
+        compositeDisposable.clear()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        button.dispose()
+        compositeDisposable.dispose()
+    }
+
+    //================================================
+    // Private methods
+    //================================================
 
     private fun attemptIdentification() {
         if (formValidator.validateForm()) {
@@ -179,27 +231,10 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
         }
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home) injector.releaseSignUpComponent()
-        return super.onOptionsItemSelected(item)
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == BARCODE_REQUEST_CODE && resultCode == RESULT_OK) {
-            fidNumberInput.text = data?.extras?.getString(LoyaltyBarCodeScannerActivity.EXTRA_BARCODE)
+    private fun showStoreUpdatedDialog() {
+        alertDialog = showAlertDialog {
+            setTitle(R.string.account_profile_store_updated)
+            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
-    }
-
-    override fun onPause() {
-        super.onPause()
-        alertDialog?.dismiss()
-        compositeDisposable.clear()
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        button.dispose()
-        compositeDisposable.dispose()
     }
 }

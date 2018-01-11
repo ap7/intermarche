@@ -14,7 +14,9 @@ import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import javax.inject.Inject
 
 
 class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authentication, Type.ACCOUNT) {
@@ -41,6 +43,8 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authent
     // Fields
     //================================================
 
+    @Inject lateinit var viewModel: AccountAuthenticationViewModel
+
     private val loginButton by bindView<LoadingButton>(R.id.login_button)
     private val registerButton by bindView<LoadingButton>(R.id.register_button)
 
@@ -53,11 +57,11 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authent
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         loginButton.revertAnimation()
-        when(requestCode) {
-            AUTH_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) goTo(AccountActivity.createIntent(this))
+        when (requestCode) {
+            AUTH_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) goTo(AccountActivity.createIntent(this, viewModel.storeUpdated))
                                  else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
 
-            OLD_SIGNIN_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) goTo(AccountActivity.createIntent(this))
+            OLD_SIGNIN_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) goTo(AccountActivity.createIntent(this, viewModel.storeUpdated))
 
             else -> super.onActivityResult(requestCode, resultCode, data)
         }
@@ -65,6 +69,8 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.account_authent
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        injector.appComponent().inject(this)
 
         supportActionBar?.apply {
             setTitle(intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title))

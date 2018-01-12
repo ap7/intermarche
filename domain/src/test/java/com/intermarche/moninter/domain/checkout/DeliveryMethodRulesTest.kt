@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.checkout
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
@@ -143,6 +144,17 @@ class DeliveryMethodRulesTest {
                                 date = date2)
     }
 
+    private val fullSlot6 by lazy {
+        DeliveryMethod.TimeSlot(start = "15:30",
+                                end = "17:30",
+                                id = 23008254,
+                                fees = 5.0,
+                                type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
+                                status = DeliveryMethod.TimeSlotStatus.FULL,
+                                freeShipping = false,
+                                date = date2)
+    }
+
     private lateinit var deliveryMethod: DeliveryMethod
 
     @Before
@@ -249,4 +261,108 @@ class DeliveryMethodRulesTest {
         Truth.assertThat(availableSlots.size).isEqualTo(0)
     }
 
+    @Test
+    fun should_only_have_delivery_fee() {
+        //Given
+        val deliveryMethod = createDeliveryMethod(Store.AccessMode.SHIPPING)
+        val expected = listOf(Fee(Fee.Type.DELIVERY, Amount(0.0, isFree = true)))
+        //Then
+        Truth.assertThat(deliveryMethod.getFees(fullSlot1)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_only_have_preparation_fee() {
+        //Given
+        val deliveryMethod = createDeliveryMethod(Store.AccessMode.DRIVE)
+        val expected = listOf(Fee(Fee.Type.PREPARATION, Amount(0.0, isFree = true)))
+        //Then
+        Truth.assertThat(deliveryMethod.getFees(fullSlot1)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_have_free_delivery() {
+        //Given
+        val deliveryMethod = createDeliveryMethod(Store.AccessMode.SHIPPING)
+        val expected = listOf(Fee(Fee.Type.DELIVERY, Amount(3.0, isFree = true)))
+        //Then
+        Truth.assertThat(deliveryMethod.getFees(availableSlot1)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_have_not_free_delivery() {
+        //Given
+        val deliveryMethod = createDeliveryMethod(Store.AccessMode.SHIPPING)
+        val expected = listOf(Fee(Fee.Type.DELIVERY, Amount(5.0, isFree = false)))
+        //Then
+        Truth.assertThat(deliveryMethod.getFees(fullSlot6)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_have_volume_fee() {
+        //Given
+        val deliveryMethod = createDeliveryMethod(Store.AccessMode.SHIPPING, volumeFees = 2.0)
+        val expected = listOf(Fee(Fee.Type.DELIVERY, Amount(5.0, isFree = false)),
+                              Fee(Fee.Type.VOLUME, Amount(2.0)))
+        //Then
+        Truth.assertThat(deliveryMethod.getFees(fullSlot6)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_have_location_fee() {
+        //Given
+        val deliveryMethod = createDeliveryMethod(Store.AccessMode.SHIPPING, locationFees = 2.0)
+        val expected = listOf(Fee(Fee.Type.DELIVERY, Amount(5.0, isFree = false)),
+                              Fee(Fee.Type.LOCATION, Amount(2.0)))
+        //Then
+        Truth.assertThat(deliveryMethod.getFees(fullSlot6)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_shipping_be_delivery_type() {
+        Truth.assertThat(Store.AccessMode.SHIPPING.toFeeType()).isEqualTo(Fee.Type.DELIVERY)
+    }
+
+    @Test
+    fun should_drive_be_preparation_type() {
+        Truth.assertThat(Store.AccessMode.DRIVE.toFeeType()).isEqualTo(Fee.Type.PREPARATION)
+    }
+
+    @Test
+    fun should_drive24_be_preparation_type() {
+        Truth.assertThat(Store.AccessMode.DRIVE24.toFeeType()).isEqualTo(Fee.Type.PREPARATION)
+    }
+
+    @Test
+    fun should_pickup_be_preparation_type() {
+        Truth.assertThat(Store.AccessMode.PICKUP.toFeeType()).isEqualTo(Fee.Type.PREPARATION)
+    }
+
 }
+
+private fun createDeliveryMethod(accessMode: Store.AccessMode,
+                                 volumeFees: Double = 0.0,
+                                 locationFees: Double = 0.0) = DeliveryMethod(accessMode = accessMode,
+                                                                              serviceStatus = null,
+                                                                              volumeFees = volumeFees,
+                                                                              locationFees = locationFees,
+                                                                              minAmount = 0.0,
+                                                                              firstDeliveryMsg = null,
+                                                                              smallCartThreshold = 0,
+                                                                              bigCartThreshold = 0,
+                                                                              smallCartNormalPricing = 0.0,
+                                                                              normalCartNormalPricing = 0.0,
+                                                                              bigCartNormalPricing = 0.0,
+                                                                              smallCartIncreasedPricing = 0.0,
+                                                                              normalCartIncreasedPricing = 0.0,
+                                                                              bigCartIncreasedPricing = 0.0,
+                                                                              smallCartPromoPricing = 0.0,
+                                                                              normalCartPromoPricing = 0.0,
+                                                                              bigCartPromoPricing = 0.0,
+                                                                              hasLocationExtraCost = false,
+                                                                              locationExtraCostAmount = 0.0,
+                                                                              floorType = null,
+                                                                              hasVolumeExtraCost = false,
+                                                                              volumeExtraCostAmount = 0.0,
+                                                                              daysList = listOf(),
+                                                                              paymentsList = listOf(),
+                                                                              hasMobileParking = false)

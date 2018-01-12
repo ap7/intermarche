@@ -27,8 +27,8 @@ class DeliveryTabViewManager(private val view: View,
         storeInfoViewManager?.bindStore(store)
     }
 
-    fun bindSlot(timeSlot: DeliveryMethod.TimeSlot) {
-        slotInfoView.bindSlot(timeSlot)
+    fun bindSlot(timeSlot: DeliveryMethod.TimeSlot, fees: List<UiFee>) {
+        slotInfoView.bindSlot(timeSlot, fees)
     }
 
     fun clearSlotView() {

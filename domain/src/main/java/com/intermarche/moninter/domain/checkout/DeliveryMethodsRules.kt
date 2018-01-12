@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.checkout
 
+import com.intermarche.moninter.domain.store.Store
 import org.threeten.bp.LocalDate
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
@@ -28,3 +29,11 @@ fun DeliveryMethod.Day.format(locale: Locale = Locale.getDefault()): String {
 }
 
 fun LocalDate.formatDay(locale: Locale = Locale.getDefault()): String = format(fullDateFormatter.withLocale(locale))
+
+fun DeliveryMethod.getFees(timeSlot: DeliveryMethod.TimeSlot): List<Fee> = mutableListOf<Fee>().apply {
+    this += Fee(accessMode.toFeeType(), Amount(timeSlot.fees, timeSlot.freeShipping))
+    volumeFees.let { if (it > 0.0) this += Fee(Fee.Type.VOLUME, Amount(it)) }
+    locationFees.let { if (it > 0.0) this += Fee(Fee.Type.LOCATION, Amount(it)) }
+}.toList()
+
+fun Store.AccessMode.toFeeType() = if (this == Store.AccessMode.SHIPPING) Fee.Type.DELIVERY else Fee.Type.PREPARATION

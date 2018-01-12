@@ -4,9 +4,6 @@ import android.content.Context
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.id
-import com.intermarche.moninter.R.string
-import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -33,7 +30,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
 
         layoutManager = DeliveryMethodsViewManager(rootView,
                                                    supportFragmentManager,
-                                                   viewModel.sortedDeliveryMethodList,
+                                                   viewModel.sortedAccessModeList,
                                                    viewModel.isSingleMode)
 
         initCheckoutFooter(actionNameResource = R.string.delivery_cart_footer_next_action,
@@ -51,7 +48,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     private fun validateDeliveryMethod() {
-        val accessMode = viewModel.sortedDeliveryMethodList[layoutManager.activeTabIndex]
+        val accessMode = viewModel.sortedAccessModeList[layoutManager.activeTabIndex]
         val validationResult = viewModel.validate(accessMode)
         if (validationResult.value) {
             viewModel.pickDeliveryMethod(viewModel.deliveryMethods[accessMode]!!)

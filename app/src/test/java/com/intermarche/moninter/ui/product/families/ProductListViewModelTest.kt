@@ -205,7 +205,7 @@ class ProductListViewModelTest {
         viewModel.setFilters(listOf(UiFilterGroup(1, listOf(UiFilter(mock(), "name", "label", true)))))
 
         // Then
-        testObserver.assertValueCount(2)
+        testObserver.assertValueCount(3)
                 .assertValueAt(0) { (productList, _) -> productList.size == 1 && productList[0].product == product1 }
                 .assertValueAt(1) { (productList, _) -> productList.size == 2 && productList[0].product == product1 && productList[1].product == product2 }
                 .assertValueAt(2) { (productList, _) -> productList.size == 1 && productList[0].product == filteredProduct1 }

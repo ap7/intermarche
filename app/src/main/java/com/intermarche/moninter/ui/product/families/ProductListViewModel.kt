@@ -16,11 +16,11 @@ import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
+import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.functions.BiFunction
-import io.reactivex.rxkotlin.Observables
 import java.util.Locale
 
 class ProductListViewModel(private val productSearchRepository: ProductSearchRepository,
@@ -28,16 +28,15 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                            localPreferences: LocalPreferences,
                            private val locale: Locale) {
 
-    private val queryParams = ProductQueryParameters(localPreferences)
+    private val store = localPreferences.getDriveStore() ?: throw IllegalStateException("A drive store should be selected at this point !")
+    private val queryParams = BehaviorRelay.createDefault<ProductQueryParameters>(ProductQueryParameters(store = store))
     private val errorsRelay = PublishRelay.create<Throwable>()
+    private val retry = PublishRelay.create<Unit>()
 
     fun observeProductList(category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<Pair<List<ProductCellLayout.Model>, List<UiFilterGroup>>> =
-            Observables.combineLatest(queryParams.observePagination(),
-                                          queryParams.observeSort(),
-                                          queryParams.observeFilters(),
-                                          queryParams.observeStore()) { page, sort, filters, storeId ->
+            queryParams.map { (store, page, filters, sort) ->
                 Pair(filters,
-                     Query(storeId = storeId,
+                     Query(storeId = store.id,
                            categoryId = category.id,
                            pageIndex = page,
                            sortCriteria = sort.criteria,
@@ -49,7 +48,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                                 .subscribeOn(scheduler)
                                 .doOnError { errorsRelay.accept(it) }
                                 .retryWhen { errors ->
-                                    errors.zipWith(queryParams.observeRetry(), BiFunction<Throwable, Int, Throwable> { error, _ -> error })
+                                    errors.zipWith(retry, BiFunction<Throwable, Unit, Throwable> { error, _ -> error })
                                 }
                                 .map { Pair(filters, it) }
                     }
@@ -63,7 +62,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                             else -> throw IllegalStateException("Unexpected case : received new page $newLastPage when latest page was $oldLastPage")
                         }
                     })
-                    .filter { (_, products) -> products.lastPageIndex > 0}
+                    .filter { (_, products) -> products.lastPageIndex > 0 }
                     .switchMap { (currentFilters, productList) ->
                         productList.products.combineWithShoppingCart(shoppingCart, locale)
                                 .map { products ->
@@ -73,19 +72,22 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                                 }
                     }
 
-    fun retrySearch(): Unit = queryParams.retry()
+    fun retrySearch(): Unit = retry.accept(Unit)
 
-    fun setSort(sort: Sort): Unit = queryParams.setSort(sort)
+    fun setSort(sort: Sort): Unit = queryParams.accept(queryParams.value.copy(sort = sort, page = 1))
 
     fun setFilters(filters: List<UiFilterGroup>) {
-        queryParams.setFilters(filters.toSelectedFilters())
+        queryParams.accept(queryParams.value.copy(filters = filters.toSelectedFilters(), page = 1))
     }
 
     fun observeErrors(): Observable<Throwable> = errorsRelay
 
     fun addOrUpdateShoppingCart(product: Product, newQuantity: Int): Unit = shoppingCart.update(product, newQuantity)
 
-    fun nextPage(): Unit = queryParams.nextPage()
+    fun nextPage(): Unit {
+        val currentParams = queryParams.value
+        queryParams.accept(currentParams.copy(page = currentParams.page + 1))
+    }
 }
 
 typealias ProductListAndFilters = Pair<List<Query.Filter>, ProductList>

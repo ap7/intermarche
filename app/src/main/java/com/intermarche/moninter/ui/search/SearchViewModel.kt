@@ -21,8 +21,8 @@ import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.Single
-import io.reactivex.functions.BiFunction
 import io.reactivex.rxkotlin.Observables
+import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import java.util.Locale
 
@@ -33,40 +33,40 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       private val locale: Locale) {
 
     private val searchRelay = BehaviorRelay.create<String>()
-    private val queryParams = ProductQueryParameters(localPreferences)
+    private val store = localPreferences.getDriveStore() ?: throw IllegalStateException("A drive store should be selected at this point !")
+    private val queryParams = BehaviorSubject.createDefault<ProductQueryParameters>(ProductQueryParameters(store = store))
     private val errorsRelay = PublishRelay.create<Throwable>()
+    private val retry = PublishRelay.create<Unit>()
 
     fun observeNetworkInfo(): Single<NetworkInfo> = networkInfoStream.observeNetworkInfo().firstOrError()
 
     fun observeSearchResults(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<ProductCellLayout.Model>> {
         return Observables.combineLatest(searchRelay.filter { it.isNotBlank() },
-                                         queryParams.observePagination(),
-                                         queryParams.observeSort(),
-                                         queryParams.observeStore()) { search, page, sort, storeId ->
-            Query(storeId = storeId,
+                                         queryParams) { search, queryParams ->
+            Query(storeId = queryParams.store.id,
                   text = search,
-                  pageIndex = page,
-                  sortCriteria = sort.criteria,
-                  sortOrder = sort.order)
+                  pageIndex = queryParams.page,
+                  sortCriteria = queryParams.sort.criteria,
+                  sortOrder = queryParams.sort.order)
         }
                 .switchMap { query ->
                     productSearchRepository.searchProduct(query).toObservable()
                             .subscribeOn(scheduler)
                             .doOnError { errorsRelay.accept(it) }
-                            .retryWhen { errors ->
-                                errors.zipWith(queryParams.observeRetry(), BiFunction<Throwable, Int, Throwable> { error, _ -> error })
-                            }
+                            .retryWhen { retry }/*{ errors ->
+                                errors.zipWith(retry, BiFunction<Throwable, Unit, Throwable> { error, _ -> error })
+                            }*/
                 }
                 .switchMap { productList ->
                     productList.products.combineWithShoppingCart(shoppingCart, locale)
                 }
     }
 
-    fun retrySearch(): Unit = queryParams.retry()
+    fun retrySearch(): Unit = retry.accept(Unit)
 
     fun setSearchQuery(query: CharSequence): Unit = searchRelay.accept(query.toString())
 
-    fun setSort(sort: Sort): Unit = queryParams.setSort(sort)
+    fun setSort(sort: Sort): Unit = queryParams.onNext(queryParams.value.copy(sort = sort, page = 1))
 
     fun observeErrors(): Observable<Throwable> = errorsRelay
 

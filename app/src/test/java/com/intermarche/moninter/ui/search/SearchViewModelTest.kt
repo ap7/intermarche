@@ -101,7 +101,7 @@ class SearchViewModelTest {
         given(productSearchRepository.searchProduct(any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
-                                              pageIndex = 0,
+                                              lastPageIndex = 0,
                                               totalPageCount = 0,
                                               products = listOf(),
                                               filters = listOf()))
@@ -122,7 +122,7 @@ class SearchViewModelTest {
         given(productSearchRepository.searchProduct(any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
-                                              pageIndex = 0,
+                                              lastPageIndex = 0,
                                               totalPageCount = 0,
                                               products = listOf(),
                                               filters = listOf()))
@@ -147,7 +147,7 @@ class SearchViewModelTest {
         given(productSearchRepository.searchProduct(Query("pdvId", "query"))).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
-                                              pageIndex = 0,
+                                              lastPageIndex = 0,
                                               totalPageCount = 0,
                                               products = defaultList1,
                                               filters = listOf()))
@@ -156,7 +156,7 @@ class SearchViewModelTest {
         given(productSearchRepository.searchProduct(Query("pdvId", "query", sortCriteria = Query.SortCriteria.PRICE, sortOrder = Query.SortOrder.ASCENDING))).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
-                                              pageIndex = 0,
+                                              lastPageIndex = 0,
                                               totalPageCount = 0,
                                               products = priceAscList2,
                                               filters = listOf()))
@@ -165,7 +165,7 @@ class SearchViewModelTest {
         given(productSearchRepository.searchProduct(Query("pdvId", "query", sortCriteria = Query.SortCriteria.PRICE_PER_KILO, sortOrder = Query.SortOrder.DESCENDING))).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
-                                              pageIndex = 0,
+                                              lastPageIndex = 0,
                                               totalPageCount = 0,
                                               products = capDescList3,
                                               filters = listOf()))
@@ -200,7 +200,7 @@ class SearchViewModelTest {
         given(productSearchRepository.searchProduct(any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 1,
-                                              pageIndex = 0,
+                                              lastPageIndex = 0,
                                               totalPageCount = 1,
                                               products = listOf(Product(ean13 = "3571492480009",
                                                                         volume = 130,

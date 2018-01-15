@@ -15,8 +15,11 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.shared.views.product.filter.Data
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
+import com.intermarche.moninter.ui.shared.views.product.filter.UiFilter
+import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
@@ -55,7 +58,7 @@ class ProductListViewModelTest {
     @Test
     fun should_trigger_product_list() {
         // Given
-        given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(mock())))
+        given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val errorObserver = viewModel.observeErrors().test()
         // When
         val observer = viewModel.observeProductList(category).test()
@@ -96,7 +99,7 @@ class ProductListViewModelTest {
                             throw Exception()
                         }
                         else -> {
-                            mock()
+                            monoProductList
                         }
                     }
                 }))
@@ -116,7 +119,7 @@ class ProductListViewModelTest {
     @Test
     fun should_sort() {
         // Given
-        given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(mock())))
+        given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         // When
         val observer = viewModel.observeProductList(category).test()
         viewModel.setSort(Sort.PRICE_ASCENDING)
@@ -129,7 +132,7 @@ class ProductListViewModelTest {
     @Test
     fun should_filter() {
         // Given
-        given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(mock())))
+        given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         // When
         val observer = viewModel.observeProductList(category).test()
         viewModel.setFilters(listOf(mock()))
@@ -147,7 +150,7 @@ class ProductListViewModelTest {
             forEach { it.filters.forEach { if (it.name in listOf(data.filter12.name, data.filter41.name)) it.isSelected = true } }
         }
         // When
-       val selectedFilters = filters.toSelectedFilters()
+        val selectedFilters = filters.toSelectedFilters()
         // Then
         Truth.assertThat(selectedFilters).hasSize(2)
         Truth.assertThat(selectedFilters).contains(data.filter12)
@@ -164,6 +167,51 @@ class ProductListViewModelTest {
         Truth.assertThat(cartItem).isNotNull()
         Truth.assertThat(cartItem!!.product).isEqualTo(product)
     }
+
+    @Test
+    fun should_add_pages_when_invoking_next_page() {
+        // Given
+        val product1 = product
+        val product2 = product.copy(ean13 = "anotherOne")
+        given(repository.searchProduct(argThat { it.pageIndex == 1 })).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
+        given(repository.searchProduct(argThat { it.pageIndex == 2 })).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
+
+        val testObserver = viewModel.observeProductList(category).test()
+
+        // When
+        viewModel.nextPage()
+
+        // Then
+        testObserver.assertValueCount(2)
+                .assertValueAt(0) { (productList, _) -> productList.size == 1 && productList[0].product == product1 }
+                .assertValueAt(1) { (productList, _) -> productList.size == 2 && productList[0].product == product1 && productList[1].product == product2 }
+    }
+
+    @Test
+    fun should_reinitialize_pages_when_filters_change() {
+        // Given
+        val product1 = product
+        val product2 = product.copy(ean13 = "anotherOne")
+        val filteredProduct1 = product.copy(ean13 = "filteredOne")
+
+        given(repository.searchProduct(argThat { it.pageIndex == 1 && it.filters.isEmpty() })).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
+        given(repository.searchProduct(argThat { it.pageIndex == 2 && it.filters.isEmpty() })).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
+        given(repository.searchProduct(argThat { it.pageIndex == 1 && it.filters.isNotEmpty() })).willReturn(Single.just(ProductList(1, 1, 1, listOf(filteredProduct1), emptyList())))
+
+        val testObserver = viewModel.observeProductList(category).test()
+
+        // When
+        viewModel.nextPage()
+        viewModel.setFilters(listOf(UiFilterGroup(1, listOf(UiFilter(mock(), "name", "label", true)))))
+
+        // Then
+        testObserver.assertValueCount(2)
+                .assertValueAt(0) { (productList, _) -> productList.size == 1 && productList[0].product == product1 }
+                .assertValueAt(1) { (productList, _) -> productList.size == 2 && productList[0].product == product1 && productList[1].product == product2 }
+                .assertValueAt(2) { (productList, _) -> productList.size == 1 && productList[0].product == filteredProduct1 }
+
+    }
+
 }
 
 private val category = ProductCategory(id = 12,
@@ -213,3 +261,5 @@ private val product = Product(ean13 = "3571492480009",
                               type = Product.ProductType.PU,
                               imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
                               stockFlag = false)
+
+private val monoProductList: ProductList = ProductList(1, 1, 1, listOf(product), emptyList())

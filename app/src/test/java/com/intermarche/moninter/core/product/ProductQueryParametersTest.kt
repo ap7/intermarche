@@ -51,7 +51,7 @@ class ProductQueryParametersTest {
         queryParams.observeSort()
                 .test()
                 .assertValueCount(1)
-                .assertValue(Sort.DEFAULT)
+                .assertValue(ProductQuerySort.DEFAULT)
                 .assertNotComplete()
                 .assertNoErrors()
     }
@@ -59,12 +59,12 @@ class ProductQueryParametersTest {
     @Test
     fun should_trigger_sort_order() {
         // When
-        queryParams.setSort(Sort.PRICE_ASCENDING)
+        queryParams.setSort(ProductQuerySort.PRICE_ASCENDING)
         // Then
         queryParams.observeSort()
                 .test()
                 .assertValueCount(2)
-                .assertValues(Sort.DEFAULT, Sort.PRICE_ASCENDING)
+                .assertValues(ProductQuerySort.DEFAULT, ProductQuerySort.PRICE_ASCENDING)
                 .assertNotComplete()
                 .assertNoErrors()
     }
@@ -132,32 +132,32 @@ class ProductQueryParametersTest {
 
     @Test
     fun should_sort_be_price_ascending() {
-        Truth.assertThat(Sort.PRICE_ASCENDING.criteria).isEqualTo(Query.SortCriteria.PRICE)
-        Truth.assertThat(Sort.PRICE_ASCENDING.order).isEqualTo(Query.SortOrder.ASCENDING)
+        Truth.assertThat(ProductQuerySort.PRICE_ASCENDING.criteria).isEqualTo(Query.SortCriteria.PRICE)
+        Truth.assertThat(ProductQuerySort.PRICE_ASCENDING.order).isEqualTo(Query.SortOrder.ASCENDING)
     }
 
     @Test
     fun should_sort_be_price_descending() {
-        Truth.assertThat(Sort.PRICE_DESCENDING.criteria).isEqualTo(Query.SortCriteria.PRICE)
-        Truth.assertThat(Sort.PRICE_DESCENDING.order).isEqualTo(Query.SortOrder.DESCENDING)
+        Truth.assertThat(ProductQuerySort.PRICE_DESCENDING.criteria).isEqualTo(Query.SortCriteria.PRICE)
+        Truth.assertThat(ProductQuerySort.PRICE_DESCENDING.order).isEqualTo(Query.SortOrder.DESCENDING)
     }
 
 
     @Test
     fun should_sort_be_price_per_kilo_ascending() {
-        Truth.assertThat(Sort.PRICE_PER_KILO_ASCENDING.criteria).isEqualTo(Query.SortCriteria.PRICE_PER_KILO)
-        Truth.assertThat(Sort.PRICE_PER_KILO_ASCENDING.order).isEqualTo(Query.SortOrder.ASCENDING)
+        Truth.assertThat(ProductQuerySort.PRICE_PER_KILO_ASCENDING.criteria).isEqualTo(Query.SortCriteria.PRICE_PER_KILO)
+        Truth.assertThat(ProductQuerySort.PRICE_PER_KILO_ASCENDING.order).isEqualTo(Query.SortOrder.ASCENDING)
     }
 
     @Test
     fun should_sort_be_price_per_kilo_descending() {
-        Truth.assertThat(Sort.PRICE_PER_KILO_DESCENDING.criteria).isEqualTo(Query.SortCriteria.PRICE_PER_KILO)
-        Truth.assertThat(Sort.PRICE_PER_KILO_DESCENDING.order).isEqualTo(Query.SortOrder.DESCENDING)
+        Truth.assertThat(ProductQuerySort.PRICE_PER_KILO_DESCENDING.criteria).isEqualTo(Query.SortCriteria.PRICE_PER_KILO)
+        Truth.assertThat(ProductQuerySort.PRICE_PER_KILO_DESCENDING.order).isEqualTo(Query.SortOrder.DESCENDING)
     }
 
     @Test
     fun should_sort_be_relevance() {
-        Truth.assertThat(Sort.DEFAULT.criteria).isEqualTo(Query.SortCriteria.RELEVANCE)
+        Truth.assertThat(ProductQuerySort.DEFAULT.criteria).isEqualTo(Query.SortCriteria.RELEVANCE)
     }
 }
 

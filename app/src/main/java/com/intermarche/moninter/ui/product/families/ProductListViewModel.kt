@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -30,37 +31,47 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
     private val queryParams = ProductQueryParameters(localPreferences)
     private val errorsRelay = PublishRelay.create<Throwable>()
 
-    fun observeProductList(category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<Pair<List<ProductCellLayout.Model>, List<UiFilterGroup>>> {
-        return Observables.combineLatest(queryParams.observePagination(),
-                                         queryParams.observeSort(),
-                                         queryParams.observeFilters(),
-                                         queryParams.observeStore()) { page, sort, filters, storeId ->
-            Pair(filters,
-                 Query(storeId = storeId,
-                       categoryId = category.id,
-                       pageIndex = page,
-                       sortCriteria = sort.criteria,
-                       sortOrder = sort.order,
-                       filters = filters))
-        }
-                .switchMap { (filters, query) ->
-                    productSearchRepository.searchProduct(query).toObservable()
-                            .subscribeOn(scheduler)
-                            .doOnError { errorsRelay.accept(it) }
-                            .retryWhen { errors ->
-                                errors.zipWith(queryParams.observeRetry(), BiFunction<Throwable, Int, Throwable> { error, _ -> error })
-                            }
-                            .map { Pair(filters, it) }
-                }
-                .switchMap { (currentFilters, productList) ->
-                    productList.products.combineWithShoppingCart(shoppingCart, locale)
-                            .map { products ->
-                                Pair(products,
-                                     productList.filters.toUiModel(Mode.CATEGORY).mapWithSelections(currentFilters)
-                                )
-                            }
-                }
-    }
+    fun observeProductList(category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<Pair<List<ProductCellLayout.Model>, List<UiFilterGroup>>> =
+            Observables.combineLatest(queryParams.observePagination(),
+                                          queryParams.observeSort(),
+                                          queryParams.observeFilters(),
+                                          queryParams.observeStore()) { page, sort, filters, storeId ->
+                Pair(filters,
+                     Query(storeId = storeId,
+                           categoryId = category.id,
+                           pageIndex = page,
+                           sortCriteria = sort.criteria,
+                           sortOrder = sort.order,
+                           filters = filters))
+            }
+                    .switchMap { (filters, query) ->
+                        productSearchRepository.searchProduct(query).toObservable()
+                                .subscribeOn(scheduler)
+                                .doOnError { errorsRelay.accept(it) }
+                                .retryWhen { errors ->
+                                    errors.zipWith(queryParams.observeRetry(), BiFunction<Throwable, Int, Throwable> { error, _ -> error })
+                                }
+                                .map { Pair(filters, it) }
+                    }
+                    .scan(emptyList<Query.Filter>() to ProductList.EMPTY_PRODUCT_LIST, { old, new ->
+                        val (_, oldLastPage, _, oldProducts, _) = old.second
+                        val (_, newLastPage, _, newProducts, _) = new.second
+
+                        when {
+                            newLastPage == 1 -> new
+                            oldLastPage == newLastPage - 1 -> new.first to new.second.copy(products = oldProducts + newProducts)
+                            else -> throw IllegalStateException("Unexpected case : received new page $newLastPage when latest page was $oldLastPage")
+                        }
+                    })
+                    .filter { (_, products) -> products.lastPageIndex > 0}
+                    .switchMap { (currentFilters, productList) ->
+                        productList.products.combineWithShoppingCart(shoppingCart, locale)
+                                .map { products ->
+                                    Pair(products,
+                                         productList.filters.toUiModel(Mode.CATEGORY).mapWithSelections(currentFilters)
+                                    )
+                                }
+                    }
 
     fun retrySearch(): Unit = queryParams.retry()
 
@@ -73,7 +84,11 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
     fun observeErrors(): Observable<Throwable> = errorsRelay
 
     fun addOrUpdateShoppingCart(product: Product, newQuantity: Int): Unit = shoppingCart.update(product, newQuantity)
+
+    fun nextPage(): Unit = queryParams.nextPage()
 }
+
+typealias ProductListAndFilters = Pair<List<Query.Filter>, ProductList>
 
 internal fun List<UiFilterGroup>.mapWithSelections(selectedFilters: List<Query.Filter>) = this.toList().apply {
     forEach { group -> group.filters.forEach { it.apply { if (selectedFilters.contains(it.filter)) it.isSelected = true } } }

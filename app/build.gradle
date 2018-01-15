@@ -4,7 +4,7 @@ apply plugin: 'kotlin-kapt'
 apply plugin: 'io.fabric'
 
 ext.versionMajor = 0
-ext.versionMinor = 17
+ext.versionMinor = 18
 ext.versionPatch = 0
 ext.versionClassifier = ""
 ext.appName = "Mon Inter"

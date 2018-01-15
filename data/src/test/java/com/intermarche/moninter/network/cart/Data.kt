@@ -24,7 +24,7 @@ class Data {
 
         val responseCartItem1 by lazy {
             ShoppingCartSynchronizeResponse.ShoppingCartJson.ItemJson(
-                    ShoppingCartSynchronizeResponse.ShoppingCartJson.ItemJson.ProductJson(
+                    ProductJson(
                             productId = "3410280026190",
                             privateData = "{\"nfProductId\": 2302}",
                             ean13 = "3410280026190",
@@ -37,13 +37,12 @@ class Data {
                             label = "Pommes rissolées",
                             packaging = "le sachet de 1 kg",
                             price = 0.79,
-                            imageUrl = "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/CDC468EC5CD0ED83B4A164FCAC6D9A27.jpg",
+                            imageUrls = listOf("http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/CDC468EC5CD0ED83B4A164FCAC6D9A27.jpg"),
                             itm8 = null,
                             measureUnit = null,
-                            minAmount = 0, // FIXME null
+                            minAmount = null, // FIXME null
                             stock = null,
-                            unitRatio = 0, // FIXME null
-                            priceNoVat = null
+                            unitRatio = null // FIXME null
                     ),
                     quantity = 4
             )
@@ -51,7 +50,7 @@ class Data {
 
         val responseCartItem2 by lazy {
             ShoppingCartSynchronizeResponse.ShoppingCartJson.ItemJson(
-                    ShoppingCartSynchronizeResponse.ShoppingCartJson.ItemJson.ProductJson(
+                    ProductJson(
                             productId = "3410280026190",
                             privateData = "{\"nfProductId\": 3462}",
                             ean13 = "3256540010864",
@@ -64,13 +63,12 @@ class Data {
                             label = "Pitch - Beignets pomme",
                             packaging = "les 8 beignets de 43,75 g",
                             price = 2.0,
-                            imageUrl = "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/B148ADF4D74D395AE3F3ACF20B05F394.jpg",
+                            imageUrls = listOf("http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/B148ADF4D74D395AE3F3ACF20B05F394.jpg"),
                             itm8 = null,
                             measureUnit = null,
-                            minAmount = 0, // FIXME  null
+                            minAmount = null, // FIXME  null
                             stock = null,
-                            unitRatio = 0, // FIXME null
-                            priceNoVat = null
+                            unitRatio = null // FIXME null
                     ),
                     quantity = 1)
         }

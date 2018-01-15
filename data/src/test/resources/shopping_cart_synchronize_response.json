@@ -3,50 +3,53 @@
   "products": [
     {
       "product": {
-        "productId": "3410280026190",
+        "idProduit": "3410280026190",
         "privateData": "{\"nfProductId\": 2302}",
-        "productEan13": "3410280026190",
-        "productType": {
+        "produitEan13": "3410280026190",
+        "typeProduit": {
           "code": "PUP",
           "value": "Pièce avec poids"
         },
-        "unitSalesPriceType": {
+        "unitePrixVente": {
           "value": "€/Kg"
         },
         "pviIncrement": 1,
-        "productCapacity": "1000",
-        "maxAmount": 99,
-        "brand": "Top Budget",
-        "shortLabel": "Pommes rissolées",
-        "packaging": "le sachet de 1 kg",
-        "price": 0.79,
-        "image": "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/CDC468EC5CD0ED83B4A164FCAC6D9A27.jpg"
+        "capacite": 1000,
+        "qteMaxPanier": 99,
+        "marque": "Top Budget",
+        "libelle": "Pommes rissolées",
+        "conditionnement": "le sachet de 1 kg",
+        "prix": 0.79,
+        "images": [
+          "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/CDC468EC5CD0ED83B4A164FCAC6D9A27.jpg"
+        ]
       },
       "quantity": 4
     },
     {
       "product": {
-        "productId": "3410280026190",
+        "idProduit": "3410280026190",
         "privateData": "{\"nfProductId\": 3462}",
-        "productEan13": "3256540010864",
-        "productType": {
+        "produitEan13": "3256540010864",
+        "typeProduit": {
           "code": "PUP",
           "value": "Pièce avec poids"
         },
-        "unitSalesPriceType": {
+        "unitePrixVente": {
           "value": "€/Kg"
         },
         "pviIncrement": 1,
-        "productCapacity": "350",
-        "maxAmount": 99,
-        "brand": "Brioche Pasquier",
-        "shortLabel": "Pitch - Beignets pomme",
-        "packaging": "les 8 beignets de 43,75 g",
-        "price": 2,
-        "image": "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/B148ADF4D74D395AE3F3ACF20B05F394.jpg"
+        "capacite": 350,
+        "qteMaxPanier": 99,
+        "marque": "Brioche Pasquier",
+        "libelle": "Pitch - Beignets pomme",
+        "conditionnement": "les 8 beignets de 43,75 g",
+        "prix": 2,
+        "images": [
+          "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/B148ADF4D74D395AE3F3ACF20B05F394.jpg"
+        ]
       },
       "quantity": 1
     }
   ]
 }
-

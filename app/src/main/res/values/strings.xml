@@ -12,6 +12,7 @@
     <string name="validate">Valider</string>
     <string name="apply">Appliquer</string>
     <string name="retry">Réessayer</string>
+    <string name="free">Offert</string>
     <string name="error_ws">Une erreur est survenue</string>
 
     <string name="account_item_info_subtitle">Vos identifiants et vos adresses</string>
@@ -103,6 +104,15 @@
     <string name="delivery_fragment_validation_err_dialog_ok">@string/ok</string>
     <string name="delivery_fragment_validation_err_dialog_title">Pas si vite !</string>
     <string name="delivery_fragment_validation_err_slot">Veuillez sélectionner un créneau</string>
+    <string name="delivery_methods_fee_delivery_label">Livraison</string>
+    <string name="delivery_methods_fee_expand_description_open">Affiche la description</string>
+    <string name="delivery_methods_fee_expand_description_close">Cache la description</string>
+    <string name="delivery_methods_fee_location_label">Étages</string>
+    <string name="delivery_methods_fee_location_legend">Parce que nos livreurs sont à la hauteur, même sans ascenseur.</string>
+    <string name="delivery_methods_fee_preparation_label">Préparation</string>
+    <string name="delivery_methods_fee_title">Frais associés</string>
+    <string name="delivery_methods_fee_volume_label">Liquides lourds</string>
+    <string name="delivery_methods_fee_volume_legend">Parce que plus une commande est lourde, plus on met de temps à la livrer.</string>
     <string name="delivery_pickup_empty_state_msg">@string/delivery_empty_state_msg</string>
     <string name="delivery_pickup_empty_state_title">@string/delivery_empty_state_title</string>
     <string name="delivery_pickup_fragment_desc">Vos courses à l’accueil de votre magasin. Et la possibilité d’y faire un tour.</string>
@@ -513,7 +523,7 @@
     <string name="universes_empty">Aucun Résultat</string>
 
 
-	<string-array name="months">
+    <string-array name="months">
         <item>Janvier</item>
         <item>Février</item>
         <item>Mars</item>

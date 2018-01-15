@@ -3,6 +3,7 @@ package com.intermarche.moninter.network.checkout
 import com.intermarche.moninter.data.network.checkout.CheckoutResponse
 import com.intermarche.moninter.data.network.checkout.DeliveryMethodJson
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
+import com.intermarche.moninter.domain.store.Store
 import org.threeten.bp.LocalDate
 import org.threeten.bp.format.DateTimeFormatter
 
@@ -187,7 +188,8 @@ class Data {
                                     date = date2)
         }
 
-        val drive24Option = DeliveryMethod(serviceStatus = "Actif",
+        val drive24Option = DeliveryMethod(accessMode = Store.AccessMode.DRIVE24,
+                                           serviceStatus = "Actif",
                                            volumeFees = 0.0,
                                            locationFees = 0.0,
                                            minAmount = 40.0,
@@ -211,7 +213,8 @@ class Data {
                                            daysList = listOf(day1, day2),
                                            paymentsList = listOf(payment),
                                            hasMobileParking = false)
-        val shippingOption = DeliveryMethod(serviceStatus = "Actif",
+        val shippingOption = DeliveryMethod(accessMode = Store.AccessMode.SHIPPING,
+                                            serviceStatus = "Actif",
                                             volumeFees = 0.0,
                                             locationFees = 0.0,
                                             minAmount = 60.0,

@@ -28,6 +28,10 @@ fun View.removeOnClickListener() = setOnClickListener(null)
 
 inline fun <reified T : View> View.inflateStub(resId: Int) = findViewById<ViewStub>(resId).inflate() as T
 
+fun View.setContentDescription(resId: Int): Unit {
+    contentDescription = context.getString(resId)
+}
+
 fun View.fadeIn(duration: AnimationDuration = MEDIUM) {
     if (visibility != View.VISIBLE) {
         alpha = 0.0f

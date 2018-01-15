@@ -5,8 +5,10 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
+import com.intermarche.moninter.domain.checkout.getFees
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.utils.Either
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -16,9 +18,10 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
                         val shoppingCartSummary: ShoppingCartSummary,
                         private val userProfile: UserProfile,
                         val form: CheckoutFormModel,
-                        var shouldResetCheckoutFlow: Boolean) {
+                        var shouldResetCheckoutFlow: Boolean,
+                        private val stringResource: StringResource) {
 
-    val sortedDeliveryMethodList: List<AccessMode> = mutableListOf<AccessMode>().apply {
+    val sortedAccessModeList: List<AccessMode> = mutableListOf<AccessMode>().apply {
         checkoutMethods.deliveryMethods.apply {
             if (containsKey(AccessMode.DRIVE)) add(AccessMode.DRIVE)
             if (containsKey(AccessMode.PICKUP)) add(AccessMode.PICKUP)
@@ -40,7 +43,7 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
 
     val deliveryMethods = checkoutMethods.deliveryMethods
 
-    val isSingleMode = sortedDeliveryMethodList.size == 1
+    val isSingleMode = sortedAccessModeList.size == 1
 
     val driveDeliveryMethod: DeliveryMethod? = deliveryMethods[Store.AccessMode.DRIVE]
     val drive24DeliveryMethod: DeliveryMethod? = deliveryMethods[Store.AccessMode.DRIVE24]
@@ -62,9 +65,11 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
 
     fun observeSelectedSlot(): Observable<TimeSlotInfo> = deliverySlotObservable
 
-    fun updateSlot(timeSlotInfo: TimeSlotInfo) {
-        pickedSlot = timeSlotInfo
-        deliverySlotObservable.onNext(timeSlotInfo)
+    fun updateSlot(method: AccessMode, timeSlot: DeliveryMethod.TimeSlot) {
+        TimeSlotInfo(method, timeSlot, deliveryMethods[method]!!.getFees(timeSlot).map { it.toUiFee(stringResource) }).let {
+            pickedSlot = it
+            deliverySlotObservable.onNext(it)
+        }
     }
 
     fun updateShippingAddress(address: Account.Address) {
@@ -96,7 +101,7 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
         totalPayable += pickedSlot!!.timeSlot.fees + deliveryMethod.volumeFees + deliveryMethod.locationFees
     }
 
-    data class TimeSlotInfo(val method: AccessMode, val timeSlot: DeliveryMethod.TimeSlot)
+    data class TimeSlotInfo(val method: AccessMode, val timeSlot: DeliveryMethod.TimeSlot, val fees: List<UiFee>)
 
     class CheckoutFormModel(val country: Account.Country) {
         var orderPhoneNumber: String? = null

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.checkout
 
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
@@ -12,6 +13,7 @@ data class CheckoutMethods(
 )
 
 data class DeliveryMethod(
+        val accessMode: Store.AccessMode,
         val serviceStatus: String?,
         val volumeFees: Double,
         val locationFees: Double,
@@ -83,3 +85,9 @@ data class DeliveryMethod(
         }
     }
 }
+
+data class Fee(val type: Type, val value: Amount) {
+    enum class Type { PREPARATION, DELIVERY, VOLUME, LOCATION }
+}
+
+data class Amount(val value: Double, val isFree: Boolean = false)

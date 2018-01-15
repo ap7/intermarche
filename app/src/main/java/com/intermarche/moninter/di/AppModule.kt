@@ -53,6 +53,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.system.ApplicationInfos
+import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationViewModel
@@ -100,6 +101,10 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideRemoteLogger(): RemoteLogger = RemoteLogger(Answers.getInstance())
+
+    @Provides
+    @Singleton
+    fun provideStringResource(context: Context): StringResource = StringResource(context)
 
     @Provides
     fun provideFormCountries(context: Context): List<Country> {

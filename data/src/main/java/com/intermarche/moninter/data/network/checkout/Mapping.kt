@@ -16,16 +16,17 @@ fun CheckoutResponse.toCheckoutMethods(): CheckoutMethods {
             isLoyaltyActive = isLoyaltyActive ?: false,
             isDiscountActive = isDiscountActive ?: false,
             deliveryMethods = mutableMapOf<AccessMode, DeliveryMethod>().apply {
-                shipping?.let { put(SHIPPING, it.toDeliveryMethod()) }
-                drive?.let { put(DRIVE, it.toDeliveryMethod()) }
-                drive24?.let { put(DRIVE24, it.toDeliveryMethod()) }
-                pickup?.let { put(PICKUP, it.toDeliveryMethod()) }
+                shipping?.let { put(SHIPPING, it.toDeliveryMethod(SHIPPING)) }
+                drive?.let { put(DRIVE, it.toDeliveryMethod(DRIVE)) }
+                drive24?.let { put(DRIVE24, it.toDeliveryMethod(DRIVE24)) }
+                pickup?.let { put(PICKUP, it.toDeliveryMethod(PICKUP)) }
             }
 
     )
 }
 
-fun DeliveryMethodJson.toDeliveryMethod() = DeliveryMethod(
+fun DeliveryMethodJson.toDeliveryMethod(accessMode: AccessMode) = DeliveryMethod(
+        accessMode = accessMode,
         serviceStatus = serviceStatus,
         volumeFees = volumeFees ?: 0.0,
         locationFees = locationFees ?: 0.0,

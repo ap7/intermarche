@@ -44,7 +44,7 @@ class DeliveryShippingFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         viewManager = DeliveryTabViewManager(view = view,
-                                             slotInfoView = SlotInfoView(view.findViewById(R.id.time_slot_detail),
+                                             slotInfoView = SlotInfoView(view.findViewById(R.id.delivery_time_slot_detail),
                                                                          viewModel.shippingDeliveryMethod!!) {
                                                  startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.SHIPPING),
                                                                         SLOT_PICKER_REQUEST_CODE)
@@ -68,7 +68,7 @@ class DeliveryShippingFragment : Fragment() {
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe {
                     if (it.method == Store.AccessMode.SHIPPING) {
-                        viewManager.bindSlot(it.timeSlot)
+                        viewManager.bindSlot(it.timeSlot, it.fees)
                     } else {
                         viewManager.clearSlotView()
                     }
@@ -84,7 +84,7 @@ class DeliveryShippingFragment : Fragment() {
         super.onActivityResult(requestCode, resultCode, data)
         if (SLOT_PICKER_REQUEST_CODE == requestCode && Activity.RESULT_OK == resultCode) {
             val pickedTimeSlot = Parcels.unwrap<DeliveryMethod.TimeSlot>(data?.getParcelableExtra(DeliverySlotPickerActivity.EXTRA_RESULT_SLOT))
-            viewModel.updateSlot(CheckoutViewModel.TimeSlotInfo(Store.AccessMode.SHIPPING, pickedTimeSlot))
+            viewModel.updateSlot(Store.AccessMode.SHIPPING, pickedTimeSlot)
         }
     }
 }

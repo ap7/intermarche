@@ -85,7 +85,8 @@ class ShoppingCartViewModelTest {
                               services = null,
                               tradeNameLabel = "")
 
-    private fun deliveryMethod(minAmount: Double) = DeliveryMethod(serviceStatus = null,
+    private fun deliveryMethod(minAmount: Double) = DeliveryMethod(accessMode = AccessMode.SHIPPING,
+                                                                   serviceStatus = null,
                                                                    volumeFees = 0.0,
                                                                    locationFees = 0.0,
                                                                    minAmount = minAmount,

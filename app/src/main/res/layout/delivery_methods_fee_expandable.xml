@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                                             xmlns:app="http://schemas.android.com/apk/res-auto"
+                                             xmlns:tools="http://schemas.android.com/tools"
+                                             android:layout_width="match_parent"
+                                             android:layout_height="wrap_content">
+
+    <include android:id="@+id/delivery_fee"
+             layout="@layout/delivery_methods_fee"/>
+
+    <!-- Expand Arrow -->
+    <ImageButton android:id="@+id/delivery_fee_toggle"
+                 android:layout_width="@dimen/value_40dp"
+                 android:layout_height="@dimen/value_56dp"
+                 android:background="?attr/selectableItemBackground"
+                 app:srcCompat="@drawable/ic_expandable_arrow"
+                 android:contentDescription="@string/delivery_methods_fee_expand_description_open"
+                 app:layout_constraintRight_toRightOf="parent"/>
+
+    <!-- Legend -->
+    <TextView android:id="@+id/delivery_fee_legend"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_marginEnd="@dimen/value_40dp"
+              android:layout_marginStart="@dimen/value_16dp"
+              android:paddingBottom="@dimen/value_8dp"
+              android:visibility="gone"
+              app:layout_constraintTop_toBottomOf="@id/delivery_fee_toggle"
+              tools:text="@string/delivery_methods_fee_location_legend"
+              tools:visibility="visible"/>
+</android.support.constraint.ConstraintLayout>

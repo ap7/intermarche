@@ -68,7 +68,7 @@ class ShoppingCartApiTest {
     }
 
     private fun dispatchSynchronize(request: RecordedRequest, fileName: String) = when {
-        request.path.startsWith("/panier/v1/paniers/synchronize") -> {
+        request.path.startsWith("/panier/v2/paniers/synchronize") -> {
             ProductSearchApiTest::class.java.classLoader.getResourceAsStream(fileName).use { stream ->
                 MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
             }

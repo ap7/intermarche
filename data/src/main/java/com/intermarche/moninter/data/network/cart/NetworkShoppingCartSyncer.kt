@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.cart
 
+import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
@@ -59,7 +60,7 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
                 .map { response ->
                     SynchronizedItems.FilledSynchronizedItems(
                             ZonedDateTime.parse(response.lastSynchronizedDate).toLocalDateTime(),
-                            response.products.map { Item.create(it.toProduct(), it.quantity) }
+                            response.products.map { Item.create(it.product.toProduct(), it.quantity) }
                     )
                 }
                 .doOnSuccess {

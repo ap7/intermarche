@@ -7,10 +7,11 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import org.junit.Ignore
 import org.junit.Test
 
 class IntermarcheLocalPreferencesTest {
-
+    @Ignore
     @Test
     fun should_observable_inited_with_persisted_store_id() {
         // Given

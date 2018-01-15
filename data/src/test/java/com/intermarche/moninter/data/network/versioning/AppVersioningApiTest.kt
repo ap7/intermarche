@@ -10,7 +10,6 @@ import org.junit.After
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
-import retrofit2.Response
 
 class AppVersioningApiTest {
 
@@ -35,12 +34,12 @@ class AppVersioningApiTest {
     fun should_parse_synchronize_response() {
         // Given
         mockServer.setDispatcher { request -> dispatchSynchronize(request, "versioning.json") }
-        val observer = TestObserver<Response<VersionResponseJson>>()
+        val observer = TestObserver<VersionResponseJson>()
         // When
         api.getInfos("version").subscribe(observer)
         // Then
         observer.assertValueCount(1)
-        observer.assertValue { response -> response.body()!!.application == data.json.optionalUpdate }
+        observer.assertValue { response -> response.application == data.json.optionalUpdate }
         observer.assertComplete()
     }
 

@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.splash
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.data.network.NotFoundException
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
@@ -51,20 +50,21 @@ class SplashViewModelTest {
     }
 
     @Test
-    fun should_log_not_found_exception() {
+    fun should_log_not_found_status() {
         // Given
-        given(repository.getVersionInfos(any())).willReturn(Single.error(NotFoundException()))
+        val expected = AppVersionInfos(AppVersionInfos.Status.NOT_FOUND, "version", "url", null)
+        given(repository.getVersionInfos(any())).willReturn(Single.create<AppVersionInfos> { emitter -> emitter.onSuccess(expected) })
         // Then
         viewModel.observeAppVersionInfos()
                 .test()
-                .assertNotComplete()
-                .assertError(NotFoundException::class.java)
-                .assertNoValues()
+                .assertComplete()
+                .assertNoErrors()
+                .assertValue(expected)
         then(remoteLogger).should(once()).log(any())
     }
 
     @Test
-    fun should_not_log_other_than_not_found_exception() {
+    fun should_not_log_exception() {
         // Given
         given(repository.getVersionInfos(any())).willReturn(Single.error(Exception()))
         // Then

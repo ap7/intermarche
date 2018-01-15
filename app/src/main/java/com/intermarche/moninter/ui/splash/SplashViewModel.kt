@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.splash
 
-import com.intermarche.moninter.data.network.NotFoundException
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
@@ -20,5 +19,5 @@ class SplashViewModel(private val repository: AppVersioningRepository,
         get() = !userSession.isLoggedIn() && !localPreferences.containsDriveStore()
 
     fun observeAppVersionInfos(): Single<AppVersionInfos> = repository.getVersionInfos(applicationInfos.versionName)
-            .doOnError { error -> if (error is NotFoundException) remoteLogger.logAppVersionNotFound() }
+            .doOnSuccess { appInfos -> if (appInfos.status == AppVersionInfos.Status.NOT_FOUND) remoteLogger.logAppVersionNotFound() }
 }

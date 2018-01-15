@@ -133,7 +133,7 @@
             android:id="@+id/delivery_filled_view_group"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:constraint_referenced_ids="time_slot_detail, delivery_slots_header, store_description
+            app:constraint_referenced_ids="delivery_time_slot_detail, delivery_slots_header, store_description
         ,delivery_store_icon, delivery_store_header, delivery_detail, delivery_title
         ,delivery_icon"
             tools:visibility="visible"/>

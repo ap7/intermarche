@@ -58,6 +58,7 @@ import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountViewModel
+import com.intermarche.moninter.ui.account.management.AppAuthConfig
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.home.HomeViewModel
@@ -75,6 +76,7 @@ import com.intermarche.moninter.ui.store.StoreDetailViewModel
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
 import dagger.Provides
+import net.openid.appauth.AuthorizationService
 import java.util.Locale
 import java.util.concurrent.Executors
 import javax.inject.Singleton
@@ -328,9 +330,20 @@ class AppModule(private val application: Application) {
         return AuthStateManager(preferencesStorage)
     }
 
+    @Singleton
     @Provides
-    fun provideItmConnectProvider(authStateManager: AuthStateManager, itmConnectService: ItmConnectService) =
-            ItmConnectProvider(authStateManager, itmConnectService)
+    fun provideAuthorizationService(context: Context): AuthorizationService {
+        return AuthorizationService(context)
+    }
+
+    @Singleton
+    @Provides
+    fun provideAppAuthConfig(authStateManager: AuthStateManager, authorizationService: AuthorizationService) =
+            AppAuthConfig(authStateManager, authorizationService)
+
+    @Provides
+    fun provideItmConnectProvider(authStateManager: AuthStateManager, authorizationService: AuthorizationService, itmConnectService: ItmConnectService) =
+            ItmConnectProvider(authStateManager, authorizationService, itmConnectService)
 
     @Provides
     fun provideAccountAuthenticationViewModel(localPreferences: LocalPreferences): AccountAuthenticationViewModel {

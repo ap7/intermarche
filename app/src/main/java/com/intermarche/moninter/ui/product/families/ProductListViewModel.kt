@@ -21,6 +21,7 @@ import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.functions.BiFunction
+import timber.log.Timber
 import java.util.Locale
 
 class ProductListViewModel(private val productSearchRepository: ProductSearchRepository,
@@ -33,7 +34,10 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
     private val errorsRelay = PublishRelay.create<Throwable>()
     private val retry = PublishRelay.create<Unit>()
 
-    fun observeProductList(category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<Pair<List<ProductCellLayout.Model>, List<UiFilterGroup>>> =
+    private val resultRelay = BehaviorRelay.create<ProductListResult>()
+
+    fun observeProductList(category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<ProductListResult> {
+        if (!resultRelay.hasValue()) {
             queryParams.map { (store, page, filters, sort) ->
                 Pair(filters,
                      Query(storeId = store.id,
@@ -44,6 +48,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                            filters = filters))
             }
                     .switchMap { (filters, query) ->
+                        Timber.v("Requested $query")
                         productSearchRepository.searchProduct(query).toObservable()
                                 .subscribeOn(scheduler)
                                 .doOnError { errorsRelay.accept(it) }
@@ -62,15 +67,24 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                             else -> throw IllegalStateException("Unexpected case : received new page $newLastPage when latest page was $oldLastPage")
                         }
                     })
+                    .doOnError {
+                        Timber.w(it, "Error while loading products")
+                        errorsRelay.accept(it)
+                    }
                     .filter { (_, products) -> products.lastPageIndex > 0 }
                     .switchMap { (currentFilters, productList) ->
                         productList.products.combineWithShoppingCart(shoppingCart, locale)
                                 .map { products ->
-                                    Pair(products,
-                                         productList.filters.toUiModel(Mode.CATEGORY).mapWithSelections(currentFilters)
+                                    ProductListResult(products = products,
+                                                      filters = productList.filters.toUiModel(Mode.CATEGORY).mapWithSelections(currentFilters),
+                                                      totalProductCount = productList.totalCount
                                     )
                                 }
-                    }
+                    }.subscribe(resultRelay)
+        }
+        return resultRelay
+    }
+
 
     fun retrySearch(): Unit = retry.accept(Unit)
 
@@ -90,10 +104,10 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
     }
 }
 
-typealias ProductListAndFilters = Pair<List<Query.Filter>, ProductList>
-
 internal fun List<UiFilterGroup>.mapWithSelections(selectedFilters: List<Query.Filter>) = this.toList().apply {
     forEach { group -> group.filters.forEach { it.apply { if (selectedFilters.contains(it.filter)) it.isSelected = true } } }
 }
 
 internal fun List<UiFilterGroup>.toSelectedFilters() = flatMap { it.filters }.filter { it.isSelected }.map { it.filter }
+
+data class ProductListResult(val products: List<ProductCellLayout.Model>, val filters: List<UiFilterGroup>, val totalProductCount: Int)

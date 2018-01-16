@@ -88,9 +88,9 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
         super.onResume()
         disposables += viewModel.observeProductList(parentCategory)
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (results, filters) ->
+                .subscribe { (results, filters, totalCount) ->
                     this.filters = filters
-                    productListViewManager.setData(totalItemCount = results.size,
+                    productListViewManager.setData(totalItemCount = totalCount,
                                                    filterCount = filters.size,
                                                    items = results)
                 }
@@ -143,6 +143,9 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
         delegate!!.showFilters(filters)
     }
 
+    override fun onNextPageRequested() {
+        viewModel.nextPage()
+    }
 
     /* ***************** */
     /*      Filters      */

@@ -32,10 +32,6 @@ class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
 
     private var isLoading = false
 
-    init {
-        adapter.registerAdapterDataObserver(observerAdapter)
-    }
-
     override fun getItemCount(): Int {
         val itemCount = adapter.itemCount
         return if (itemCount < maxItems) {

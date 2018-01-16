@@ -22,12 +22,14 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.times
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.schedulers.Schedulers
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.util.Locale
@@ -210,6 +212,60 @@ class ProductListViewModelTest {
                 .assertValueAt(1) { (productList, _) -> productList.size == 2 && productList[0].product == product1 && productList[1].product == product2 }
                 .assertValueAt(2) { (productList, _) -> productList.size == 1 && productList[0].product == filteredProduct1 }
 
+    }
+
+    @Test
+    fun should_retrieve_existing_list_when_resubscribe_after_filter() {
+        // Given
+        val product1 = product
+        val product2 = product.copy(ean13 = "anotherOne")
+        val filteredProduct1 = product.copy(ean13 = "filteredOne")
+
+        given(repository.searchProduct(argThat { it.pageIndex == 1 && it.filters.isEmpty() })).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
+        given(repository.searchProduct(argThat { it.pageIndex == 2 && it.filters.isEmpty() })).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
+        given(repository.searchProduct(argThat { it.pageIndex == 1 && it.filters.isNotEmpty() })).willReturn(Single.just(ProductList(1, 1, 1, listOf(filteredProduct1), emptyList())))
+
+        val testObserver1 = viewModel.observeProductList(category).test()
+        viewModel.nextPage()
+        viewModel.setFilters(listOf(UiFilterGroup(1, listOf(UiFilter(mock(), "name", "label", true)))))
+
+        // When
+        val testObserver2 = viewModel.observeProductList(category).test()
+
+        // Then
+        testObserver1.assertValueCount(3)
+                .assertValueAt(0) { (productList, _) -> productList.size == 1 && productList[0].product == product1 }
+                .assertValueAt(1) { (productList, _) -> productList.size == 2 && productList[0].product == product1 && productList[1].product == product2 }
+                .assertValueAt(2) { (productList, _) -> productList.size == 1 && productList[0].product == filteredProduct1 }
+
+        testObserver2.assertValueCount(1)
+                .assertValueAt(0) { (productList, _) -> productList.size == 1 && productList[0].product == filteredProduct1 }
+    }
+
+    @Test
+    fun should_retrieve_existing_list_when_resubscribe_after_paging() {
+        // Given
+        val product1 = product
+        val product2 = product.copy(ean13 = "anotherOne")
+
+        given(repository.searchProduct(argThat { it.pageIndex == 1 && it.filters.isEmpty() })).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
+        given(repository.searchProduct(argThat { it.pageIndex == 2 && it.filters.isEmpty() })).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
+
+        // When
+        val testObserver1 = viewModel.observeProductList(category).test()
+        viewModel.nextPage()
+
+        val testObserver2 = viewModel.observeProductList(category).test()
+
+        // Then
+        testObserver1.assertValueCount(2)
+                .assertValueAt(0) { (productList, _) -> productList.size == 1 && productList[0].product == product1 }
+                .assertValueAt(1) { (productList, _) -> productList.size == 2 && productList[0].product == product1 && productList[1].product == product2 }
+
+        testObserver2.assertValueCount(1)
+                .assertValueAt(0) { (productList, _) -> productList.size == 2 && productList[0].product == product1 && productList[1].product == product2 }
+
+        verify(repository, times(2)).searchProduct(any())
     }
 
 }

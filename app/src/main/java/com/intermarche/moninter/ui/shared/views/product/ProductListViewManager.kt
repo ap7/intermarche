@@ -9,6 +9,8 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
+import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
+import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.RefreshCallbacks
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
@@ -22,7 +24,7 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
                              private val progressBar: ProgressBar,
                              private val callbacks: Callbacks,
                              filterEnabled: Boolean = true,
-                             sortOrderEnabled: Boolean = true) : ProductListAdapter.OnItemClickListener {
+                             sortOrderEnabled: Boolean = true) : ProductListAdapter.OnItemClickListener, RefreshCallbacks {
 
     companion object {
         private const val STATE_RECYCLER_VIEW = "ProductListViewManager-recycler.view"
@@ -33,7 +35,14 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
         val onSortClick: (() -> Unit)? = if (sortOrderEnabled) { -> callbacks.onSortClick() } else null
         HeaderViewManager(headerView, onFilterClick, onSortClick)
     }
-    private val adapter by unsafeLazy { ProductListAdapter(recyclerView.context, this).apply { recyclerView.adapter = this } }
+
+    private val pagingAdapter by unsafeLazy {
+        PagingRecyclerAdapter(adapter = productsAdapter, refreshCallbacks = this).apply { recyclerView.adapter = this }
+    }
+
+    private val productsAdapter by unsafeLazy {
+        ProductListAdapter(recyclerView.context, this)
+    }
 
     init {
         recyclerView.apply {
@@ -44,7 +53,8 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
 
     fun setData(totalItemCount: Int, filterCount: Int, items: List<ProductCellLayout.Model>) {
         progressBar.hide()
-        adapter.updateData(items, DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(adapter.getItems(), items)))
+        productsAdapter.updateData(items, DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(productsAdapter.getItems(), items)))
+        pagingAdapter.maxItems = totalItemCount
         if (items.isEmpty()) {
             recyclerView.emptyView = emptyView.apply { setText(R.string.search_zero_results) }
         }
@@ -54,7 +64,8 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
     fun onLoading() {
         headerViewManager.hide()
         emptyView.text = ""
-        adapter.clear()
+        pagingAdapter.maxItems = 0
+        productsAdapter.clear()
         progressBar.show()
     }
 
@@ -91,6 +102,9 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
         callbacks.onShoppingCartQuantityClick(model)
     }
 
+    override fun onLoadNext(nextPosition: Int) {
+        callbacks.onNextPageRequested()
+    }
 
     /* ***************** */
     /*     Callbacks     */
@@ -101,6 +115,7 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
         fun onShoppingCartQuantityClick(model: ProductCellLayout.Model)
         fun onSortClick()
         fun onFilterClick()
+        fun onNextPageRequested()
     }
 
 

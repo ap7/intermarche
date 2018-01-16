@@ -79,4 +79,10 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                 doOnNext { Timber.i("New ShoppingCart -> ${it.third}") }
                 .map { (price, count, items) -> Triple(PriceFormatter.format(locale, currency, price), count, items) }
     }
+
+    fun nextPage() {
+        val currentParams = queryParams.value
+        queryParams.onNext(currentParams.copy(page = currentParams.page + 1))
+    }
+
 }

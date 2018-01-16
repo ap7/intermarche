@@ -199,5 +199,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onFilterClick() {
         // TODO Not implemented yet
     }
+
+    override fun onNextPageRequested() {
+        viewModel.nextPage()
+    }
 }
 

@@ -6,33 +6,46 @@ import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyInfoModel
+import com.intermarche.moninter.ui.account.management.AuthConfig
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.getColorCompat
 import io.reactivex.Single
+import net.openid.appauth.AuthorizationService
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import java.util.Locale
 import javax.inject.Inject
 
 class LoyaltyViewModel @Inject constructor(private val loyaltyRepository: LoyaltyRepository,
-                                           private val userProfile: UserProfile) {
+                                           private val userProfile: UserProfile,
+                                           private val authStateManager: AuthStateManager) {
 
     fun observeLoyaltyInfos(context: Context,
                             locale: Locale = Locale.getDefault(),
                             now: ZonedDateTime = ZonedDateTime.now(),
                             targetZoneId: ZoneId = ZoneId.systemDefault()): Single<LoyaltyInfoModel> {
-        return loyaltyRepository.getLoyaltyInfos(userProfile.getAccount()!!.loyaltyCard!!.cardNumber,
-                                                 userProfile.getAccount()!!.firstName!!,
-                                                 userProfile.getAccount()!!.lastName!!,
-                                                 now).map { it.infos!! }
-                .map { it.toLoyaltyInfoModel(context, locale, targetZoneId) }
-    }
+//        return loyaltyRepository.getLoyaltyInfos(userProfile.getAccount()!!.loyaltyCard!!.cardNumber,
+//                                                 userProfile.getAccount()!!.firstName!!,
+//                                                 userProfile.getAccount()!!.lastName!!,
+//                                                 now).map { it.infos!! }
+//                .map { it.toLoyaltyInfoModel(context, locale, targetZoneId) }
+
+        return AuthConfig(authStateManager, AuthorizationService(context)).makeNetworkRequest {
+                loyaltyRepository.getLoyaltyInfos(userProfile.getAccount()!!.loyaltyCard!!.cardNumber,
+                                                  userProfile.getAccount()!!.firstName!!,
+                                                  userProfile.getAccount()!!.lastName!!,
+                                                  now)
+                        .map { it.infos!! }
+                        .map { it.toLoyaltyInfoModel(context, locale, targetZoneId) }
+            }
+        }
 
     data class LoyaltyInfoModel(val balance: Balance,
                                 val visits: Visits,

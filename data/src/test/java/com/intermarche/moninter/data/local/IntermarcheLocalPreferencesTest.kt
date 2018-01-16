@@ -11,6 +11,7 @@ import org.junit.Ignore
 import org.junit.Test
 
 class IntermarcheLocalPreferencesTest {
+
     @Ignore
     @Test
     fun should_observable_inited_with_persisted_store_id() {

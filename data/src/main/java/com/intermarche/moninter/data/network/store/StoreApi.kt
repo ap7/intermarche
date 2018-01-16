@@ -8,14 +8,14 @@ import retrofit2.http.Query
 
 interface StoreApi {
 
-    @GET("pdvs/api/v1/pdvs/latitudeNW/{latNW}/longitudeNW/{lonNW}/latitudeSE/{latSE}/longitudeSE/{lonSE}/nbMinimumResultat/{nbMinResults}")
-    fun search(@Path("latNW") latNW: Double,
-               @Path("lonNW") lonNW: Double,
-               @Path("latSE") latSE: Double,
-               @Path("lonSE") lonSE: Double,
-               @Path("nbMinResults") minResult: Int,
-               @Query("locationLat") lat: Double,
-               @Query("locationLong") long: Double): Single<Response<StoresSearchResponse>>
+    @GET("pdvs/v2/pdvs")
+    fun search(@Query("nw_lat") latNW: Double,
+               @Query("nw_lon") lonNW: Double,
+               @Query("se_lat") latSE: Double,
+               @Query("se_lon") lonSE: Double,
+               @Query("min") minResult: Int,
+               @Query("lat") lat: Double,
+               @Query("lon") long: Double): Single<Response<StoresSearchResponse>>
 
     @GET("pdvs/v1/pdvs/{idStore}")
     fun storeDetails(@Path("idStore") id: String): Single<StoreDetailsJson>

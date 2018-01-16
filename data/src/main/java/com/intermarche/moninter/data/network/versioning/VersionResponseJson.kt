@@ -8,7 +8,7 @@ data class VersionResponseJson(@SerializedName("application") val application: A
                                @SerializedName("lastAvailableVersion") val lastAvailableVersion: String,
                                @SerializedName("lastAvailableVersionUrl") val lastAvailableVersionUrl: String,
                                @SerializedName("status") val status: String,
-                               @SerializedName("version") val installedVersion: String,
+                               @SerializedName("version") val installedVersion: String?,
                                @SerializedName("update") val update: UpdateJson?) {
 
         data class UpdateJson(@SerializedName("title") val title: String,

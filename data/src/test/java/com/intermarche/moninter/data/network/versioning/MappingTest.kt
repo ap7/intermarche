@@ -32,4 +32,9 @@ class MappingTest {
     fun should_map_blocked() {
         Truth.assertThat(data.json.blocked.toVersionInfos()).isEqualTo(data.domain.blocked)
     }
+
+    @Test
+    fun should_map_not_found() {
+        Truth.assertThat(data.json.notFound.toVersionInfos()).isEqualTo(data.domain.notFound)
+    }
 }

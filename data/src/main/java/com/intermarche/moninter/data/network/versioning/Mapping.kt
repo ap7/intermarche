@@ -11,9 +11,11 @@ fun ApplicationJson.toVersionInfos() = AppVersionInfos(status = toStatus(),
 private fun ApplicationJson.toStatus() = when (status) {
     STATUS_BLOCKED -> if (installedVersion == lastAvailableVersion) AppVersionInfos.Status.BLOCKED else AppVersionInfos.Status.MANDATORY_UPDATE
     STATUS_DEPRECATED -> AppVersionInfos.Status.OPTIONAL_UPDATE
+    STATUS_NOT_FOUND -> AppVersionInfos.Status.NOT_FOUND
     else -> AppVersionInfos.Status.UP_TO_DATE
 }
 
 private const val STATUS_DEPRECATED = "deprecated"
 private const val STATUS_UP_TO_DATE = "validated"
 private const val STATUS_BLOCKED = "blocked"
+private const val STATUS_NOT_FOUND = "not_found"

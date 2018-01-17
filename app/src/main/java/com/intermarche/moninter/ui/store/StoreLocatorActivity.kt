@@ -25,18 +25,14 @@ import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.places.Places
-import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.IntermarcheUserProfile
-import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
-import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.HttpApiFactory
-import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.data.network.store.NetworkStoreRepository
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -62,6 +58,7 @@ import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
 import timber.log.Timber
 import java.util.Locale
+import javax.inject.Inject
 
 
 class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnConnectionFailedListener {
@@ -90,6 +87,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     private lateinit var storeMapManager: StoreMapManager
     private lateinit var filterDrawerManager: FilterDrawerManager
 
+    @Inject
+    lateinit var userProfile: UserProfile
     private val viewModel by unsafeLazy {
         StoreLocatorViewModel(
                 locationSource = AndroidLocationSource(this,
@@ -101,8 +100,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                                         .build(),
                                                 Geocoder(this, Locale.getDefault())),
                 storeRepository = NetworkStoreRepository(HttpApiFactory(BuildConfig.STORE_API_BASE_URL).createHttpAPi()),
-                userProfile = IntermarcheUserProfile(IntermarcheLocalPreferences(AndroidSharedPreferencesStorage(this), Gson()),
-                                                     IntermarcheOnlinePreferences(AndroidSharedPreferencesStorage(this), Gson())),
+                userProfile = userProfile,
                 locale = Locale.getDefault()
         )
     }

@@ -5,16 +5,15 @@ import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.fullMock
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import org.junit.Ignore
 import org.junit.Test
 
 class IntermarcheLocalPreferencesTest {
 
-    @Ignore
     @Test
-    fun should_observable_inited_with_persisted_store_id() {
+    fun should_observable_be_inited_with_persisted_store() {
         // Given
         val gson = Gson()
         val storage = mock<PreferencesStorage>().apply {
@@ -32,7 +31,7 @@ class IntermarcheLocalPreferencesTest {
     }
 
     @Test
-    fun should_get_last_store_id_when_subscribing() {
+    fun should_get_last_store_when_subscribing() {
         // Given
         val storage = mock<PreferencesStorage>()
         val preferences = IntermarcheLocalPreferences(storage, Gson())
@@ -47,7 +46,7 @@ class IntermarcheLocalPreferencesTest {
     }
 
     @Test
-    fun should_get_store_id_when_observing() {
+    fun should_get_store_when_observing() {
         // Given
         val storage = mock<PreferencesStorage>()
         val preferences = IntermarcheLocalPreferences(storage, Gson())
@@ -58,6 +57,26 @@ class IntermarcheLocalPreferencesTest {
         testObserver.assertNotComplete()
                 .assertValueCount(1)
                 .assertValue(store)
+                .assertNoErrors()
+    }
+
+    @Test
+    fun should_get_all_stores_when_observing() {
+        // Given
+        val gson = Gson()
+        val initValue = fullMock<Store>()
+        val storage = mock<PreferencesStorage>().apply {
+            given(get(any())).willReturn(gson.toJson(initValue))
+        }
+        val preferences = IntermarcheLocalPreferences(storage, gson)
+        val testObserver = preferences.observeStore().test()
+        // When
+        preferences.saveDriveStore(store)
+        // Then
+        testObserver.assertNotComplete()
+                .assertValueCount(2)
+                .assertValueAt(0, { it == initValue })
+                .assertValueAt(1, { it == store })
                 .assertNoErrors()
     }
 

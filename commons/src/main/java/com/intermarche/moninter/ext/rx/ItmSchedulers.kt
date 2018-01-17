@@ -27,3 +27,9 @@ object ItmSchedulers {
     fun trampoline() = trampoline
     fun mainThread() = mainThread
 }
+
+fun ItmSchedulers.initForTests() {
+    init(io = RxSchedulers.trampoline(),
+         computation = RxSchedulers.trampoline(),
+         mainThread = RxSchedulers.trampoline())
+}

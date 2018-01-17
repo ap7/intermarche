@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -38,28 +39,44 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
     private val errorsRelay = PublishRelay.create<Throwable>()
     private val retry = PublishRelay.create<Unit>()
 
+    private val productsRelay = BehaviorRelay.create<SearchResult>()
+
     fun observeNetworkInfo(): Single<NetworkInfo> = networkInfoStream.observeNetworkInfo().firstOrError()
 
-    fun observeSearchResults(scheduler: Scheduler = ItmSchedulers.io()): Observable<List<ProductCellLayout.Model>> {
-        return Observables.combineLatest(searchRelay.filter { it.isNotBlank() },
-                                         queryParams) { search, queryParams ->
-            Query(storeId = queryParams.store.id,
-                  text = search,
-                  pageIndex = queryParams.page,
-                  sortCriteria = queryParams.sort.criteria,
-                  sortOrder = queryParams.sort.order)
+    fun observeSearchResults(scheduler: Scheduler = ItmSchedulers.io()): Observable<SearchResult> {
+        if (!productsRelay.hasValue()) {
+            Observables.combineLatest(searchRelay.filter { it.isNotBlank() },
+                                      queryParams) { search, queryParams ->
+                Query(storeId = queryParams.store.id,
+                      text = search,
+                      pageIndex = queryParams.page,
+                      sortCriteria = queryParams.sort.criteria,
+                      sortOrder = queryParams.sort.order)
+            }
+                    .switchMap { query ->
+                        productSearchRepository.searchProduct(query).toObservable()
+                                .subscribeOn(scheduler)
+                                .doOnError { errorsRelay.accept(it) }
+                                .retryWhen { retry }
+                    }
+                    .scan(ProductList.EMPTY_PRODUCT_LIST, {old, new ->
+                        val oldPage = old.lastPageIndex
+                        val newPage = new.lastPageIndex
+
+                        when (newPage) {
+                            1 -> new
+                            oldPage + 1 -> new.copy(products = old.products + new.products)
+                            else -> throw IllegalStateException("Should not have page $newPage when old page was $oldPage")
+                        }
+                    })
+                    .filter { it.lastPageIndex > 0 }
+                    .switchMap { productList ->
+                        productList.products.combineWithShoppingCart(shoppingCart, locale)
+                                .map { SearchResult(it, productList.totalCount, productList.lastPageIndex) }
+                    }
+                    .subscribe(productsRelay)
         }
-                .switchMap { query ->
-                    productSearchRepository.searchProduct(query).toObservable()
-                            .subscribeOn(scheduler)
-                            .doOnError { errorsRelay.accept(it) }
-                            .retryWhen { retry }/*{ errors ->
-                                errors.zipWith(retry, BiFunction<Throwable, Unit, Throwable> { error, _ -> error })
-                            }*/
-                }
-                .switchMap { productList ->
-                    productList.products.combineWithShoppingCart(shoppingCart, locale)
-                }
+        return productsRelay
     }
 
     fun retrySearch(): Unit = retry.accept(Unit)
@@ -82,7 +99,15 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 
     fun nextPage() {
         val currentParams = queryParams.value
-        queryParams.onNext(currentParams.copy(page = currentParams.page + 1))
+        val lastPage = if (productsRelay.hasValue()) productsRelay.value.lastPageIndex
+        else {
+            Timber.w("Model should have hold a last page index before calling nextPage")
+            0
+        }
+        queryParams.onNext(currentParams.copy(page = lastPage + 1))
     }
 
 }
+
+
+data class SearchResult(val models: List<ProductCellLayout.Model>, val totalProductCount: Int, val lastPageIndex: Int)

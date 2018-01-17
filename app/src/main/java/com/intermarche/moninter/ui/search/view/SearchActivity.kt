@@ -104,9 +104,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
         disposables += viewModel.observeSearchResults()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { results ->
+                .subscribe { (results, totalCount, _) ->
                     snackbars.forEach { it.dismiss() }
-                    productListViewManager.setData(totalItemCount = results.size,
+                    productListViewManager.setData(totalItemCount = totalCount,
                                                    filterCount = 0,
                                                    items = results)
                 }

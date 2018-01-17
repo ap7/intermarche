@@ -4,10 +4,17 @@ import android.support.annotation.LayoutRes
 import android.support.v7.widget.RecyclerView
 import android.support.v7.widget.RecyclerView.Adapter
 import android.support.v7.widget.RecyclerView.AdapterDataObserver
+import android.support.v7.widget.RecyclerView.ViewHolder
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.State.ERROR
+import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.State.FINISHED
+import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.State.IDLE
+import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.State.LOADING
 
 /**
  * Recycler adapter that adds paging capabilities.
@@ -15,27 +22,44 @@ import com.intermarche.moninter.R
 class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
         private val adapter: RecyclerView.Adapter<T>,
         private val refreshCallbacks: RefreshCallbacks,
-        private @LayoutRes val loadingLayout: Int = R.layout.view_loading
+        private @LayoutRes val loadingLayout: Int = R.layout.view_paging_adapter_default_loading
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     companion object {
-        const val TYPE_LOADER_HOLDER: Int = 498732312 // Random Int, to be replaced by dynamic value if necessary
+        const val TYPE_LOADER_HOLDER: Int = 498732312 // Random Int, to avoid collision with other adapter view types
+        const val TYPE_ERROR_HOLDER: Int = 213237894 // Random Int, to be replaced by dynamic value if necessary
     }
 
-    private val observerAdapter = RelayAdapterObserver(adapter = this, defaultOnChangeBehavior = { isLoading = false })
+    private val observerAdapter = RelayAdapterObserver(adapter = this, defaultOnChangeBehavior = { onDelegateAdapterContentChanged() })
 
     var maxItems = 0
         set(value) {
             field = value
-            notifyDataSetChanged()
+            onDelegateAdapterContentChanged()
         }
 
-    private var isLoading = false
+    var currentState: State = LOADING
+        set(value) {
+            val oldLayoutType = field.viewType
+            field = value
+            if (value.viewType != oldLayoutType) {
+                notifyDataSetChanged()
+            }
+        }
+    var currentErrorMessage: CharSequence? = null
+
+    fun onDelegateAdapterContentChanged() {
+        currentState = when {
+            adapter.itemCount >= maxItems -> FINISHED
+            else -> IDLE
+        }
+    }
+
 
     override fun getItemCount(): Int {
         val itemCount = adapter.itemCount
-        return if (itemCount < maxItems) {
-            itemCount + 1 // Add a loader view at bottom
+        return if (itemCount < maxItems || currentState == ERROR) {
+            itemCount + 1 // Add a loader or error view at bottom
         } else {
             itemCount
         }
@@ -43,7 +67,7 @@ class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
 
     override fun getItemViewType(position: Int): Int =
             if (position >= adapter.itemCount) {
-                TYPE_LOADER_HOLDER
+                currentState.viewType
             } else {
                 adapter.getItemViewType(position)
             }
@@ -51,6 +75,7 @@ class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder =
             when (viewType) {
                 TYPE_LOADER_HOLDER -> createLoadingHolder(parent)
+                TYPE_ERROR_HOLDER -> createErrorHolder(parent)
                 else -> adapter.onCreateViewHolder(parent, viewType)
             }
 
@@ -59,18 +84,30 @@ class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
         return LoadingHolder(inflater.inflate(loadingLayout, parent, false))
     }
 
+    private fun createErrorHolder(parent: ViewGroup): ViewHolder {
+        val inflater = LayoutInflater.from(parent.context)
+        return ErrorHolder(inflater.inflate(R.layout.view_paging_adapter_error_message, parent, false), {
+            currentState = LOADING
+            refreshCallbacks.onRetry(it.adapterPosition)
+        })
+    }
+
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) =
             when (holder) {
                 is LoadingHolder -> {
                 } // DO nothing
+                is ErrorHolder -> {
+                    holder.setErrorMessage(currentErrorMessage)
+                }
                 else -> adapter.onBindViewHolder(holder as T, position)
             }
 
     override fun onViewAttachedToWindow(holder: RecyclerView.ViewHolder?) {
         super.onViewAttachedToWindow(holder)
-        if (!isLoading && holder is LoadingHolder) {
-            isLoading = true
+
+        if (currentState != LOADING && holder is LoadingHolder) {
+            currentState = LOADING
             refreshCallbacks.onLoadNext(holder.adapterPosition)
         }
     }
@@ -90,8 +127,20 @@ class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
      */
     interface RefreshCallbacks {
         fun onLoadNext(nextPosition: Int)
+        fun onRetry(nextPosition: Int)
     }
 
+    fun onError(message: CharSequence) {
+        currentState = ERROR
+        currentErrorMessage = message
+    }
+
+    enum class State(@LayoutRes val viewType: Int) {
+        IDLE(TYPE_LOADER_HOLDER),
+        LOADING(TYPE_LOADER_HOLDER),
+        ERROR(TYPE_ERROR_HOLDER),
+        FINISHED(0)
+    }
 }
 
 /**
@@ -131,3 +180,19 @@ private class RelayAdapterObserver(private val adapter: Adapter<*>, private val 
  * Loading holder that doew nothing but show a loader (or a text or anything)
  */
 class LoadingHolder(itemView: View) : RecyclerView.ViewHolder(itemView)
+
+class ErrorHolder(itemView: View, onRetry: (ErrorHolder) -> Unit) : ViewHolder(itemView) {
+
+    private val errorTextView: TextView = itemView.findViewById(R.id.error_message)
+    private val retryButton: Button = itemView.findViewById(R.id.retry_button)
+
+    init {
+        retryButton.setOnClickListener {
+            onRetry(this)
+        }
+    }
+
+    fun setErrorMessage(message: CharSequence?) {
+        errorTextView.text = message
+    }
+}

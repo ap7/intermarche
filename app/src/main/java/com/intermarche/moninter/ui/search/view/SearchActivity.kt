@@ -116,12 +116,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { error ->
                     Timber.w(error)
-                    productListViewManager.onError()
                     val message = when (error) {
                         is NetworkUnavailableException, is ServiceUnavailableException -> R.string.error_service_unavailable
                         is BusinessException -> R.string.search_error_business
                         else -> R.string.error_unexpected
                     }
+                    productListViewManager.onError(getString(message))
 
                     displaySnackbar(view = contentView,
                                     messageResId = message,
@@ -202,6 +202,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun onNextPageRequested() {
         viewModel.nextPage()
+    }
+
+    override fun onRetryRequested() {
+        viewModel.retrySearch()
     }
 }
 

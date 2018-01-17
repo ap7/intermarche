@@ -155,7 +155,7 @@
                 android:layout_marginStart="@dimen/form_horizontal_margin"
                 android:layout_marginTop="16dp"
                 android:text="@string/signup_action_later"
-                android:theme="@style/AppTheme.Button.Borderless"/>
+                style="@style/AppTheme.Button.Borderless"/>
 
         </LinearLayout>
     </ScrollView>

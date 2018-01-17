@@ -69,8 +69,9 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
         progressBar.show()
     }
 
-    fun onError() {
+    fun onError(error: String) {
         progressBar.hide()
+        pagingAdapter.onError(error)
     }
 
     fun onSaveInstanceState(outState: Bundle) {
@@ -106,6 +107,10 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
         callbacks.onNextPageRequested()
     }
 
+    override fun onRetry(nextPosition: Int) {
+        callbacks.onRetryRequested()
+    }
+
     /* ***************** */
     /*     Callbacks     */
     /* ***************** */
@@ -116,6 +121,7 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
         fun onSortClick()
         fun onFilterClick()
         fun onNextPageRequested()
+        fun onRetryRequested()
     }
 
 

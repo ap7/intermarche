@@ -99,21 +99,12 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { error ->
                     Timber.w(error)
-                    productListViewManager.onError()
                     val message = when (error) {
                         is NetworkUnavailableException, is ServiceUnavailableException -> R.string.error_service_unavailable
                         is BusinessException -> R.string.search_error_business
                         else -> R.string.error_unexpected
                     }
-
-                    activity.displaySnackbar(view = recyclerView,
-                                             messageResId = message,
-                                             actionResId = R.string.search_snackbar_cta_retry,
-                                             duration = Snackbar.LENGTH_INDEFINITE) { snackbar ->
-                        snackbar.dismiss()
-                        viewModel.retrySearch()
-                        productListViewManager.onLoading()
-                    }
+                    productListViewManager.onError(getString(message))
                 }
     }
 
@@ -145,6 +136,10 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onNextPageRequested() {
         viewModel.nextPage()
+    }
+
+    override fun onRetryRequested() {
+        viewModel.retrySearch()
     }
 
     /* ***************** */

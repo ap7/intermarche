@@ -36,19 +36,22 @@ data class DeliveryMethod(
         val hasVolumeExtraCost: Boolean,
         val volumeExtraCostAmount: Double,
         val daysList: List<Day>,
-        val paymentsList: List<PaymentMethod>,
+        val paymentsList: List<PaymentOption>,
         val hasMobileParking: Boolean) {
 
 
-    data class PaymentMethod(val paymentMethod: String?,
-                             val type: String?,
+    data class PaymentOption(val method: Method,
+                             val type: Type,
                              val isBlockingOrderAmount: Boolean,
                              val maxOrderAmount: Double,
                              val isBlockingFirstOrderAmount: Boolean,
                              val maxFirstOrderAmount: Double,
                              val isBlockingAlcoholOrderAmount: Boolean,
                              val maxAlcoholOrderAmount: Double,
-                             val paymentCardList: List<String>)
+                             val paymentCardList: List<String>) {
+        enum class Type { TERMINAL, ONLINE, PICKUP, DELIVERY }
+        enum class Method { CARD, CHECK }
+    }
 
     data class Day(val date: LocalDate, val timeSlots: List<TimeSlot>)
 
@@ -58,35 +61,15 @@ data class DeliveryMethod(
                                                        val end: String,
                                                        val id: Int?,
                                                        val fees: Double,
-                                                       val type: TimeSlotPeriodType,
-                                                       val status: TimeSlotStatus,
-                                                       val freeShipping: Boolean)
-
-    enum class TimeSlotStatus(val status: String) {
-        AVAILABLE("available"),
-        UNAVAILABLE("unavailable"),
-        FULL("full"),
-        HOLIDAY("holiday");
-
-        companion object {
-            private val map = TimeSlotStatus.values().associateBy(TimeSlotStatus::status)
-            fun fromString(status: String) = map[status]
-        }
-    }
-
-    enum class TimeSlotPeriodType(val periodType: String) {
-        NORMAL("PeriodeNormale"),
-        INCREASED("PeriodeMajoree"),
-        PROMO("PeriodePromo");
-
-        companion object {
-            private val map = TimeSlotPeriodType.values().associateBy(TimeSlotPeriodType::periodType)
-            fun fromString(periodType: String) = map[periodType]
-        }
+                                                       val type: PeriodType,
+                                                       val status: Status,
+                                                       val freeShipping: Boolean) {
+        enum class PeriodType { NORMAL, INCREASED, PROMO }
+        enum class Status { AVAILABLE, UNAVAILABLE, FULL, HOLIDAY }
     }
 }
 
-data class Fee(val type: Type, val value: Amount) {
+data class Fee(val type: Type, val amount: Amount) {
     enum class Type { PREPARATION, DELIVERY, VOLUME, LOCATION }
 }
 

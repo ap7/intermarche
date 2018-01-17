@@ -2,10 +2,13 @@ package com.intermarche.moninter.ui.checkout
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.checkout.Amount
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
+import com.intermarche.moninter.domain.checkout.Fee
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.fullMock
@@ -16,10 +19,13 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
-import org.mockito.junit.MockitoJUnitRunner
+import org.mockito.MockitoAnnotations
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.util.Locale
 
-@RunWith(MockitoJUnitRunner::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class CheckoutViewModelTest {
 
     private lateinit var viewModel: CheckoutViewModel
@@ -37,6 +43,7 @@ class CheckoutViewModelTest {
 
     @Before
     fun before() {
+        MockitoAnnotations.initMocks(this)
         given(userProfile.getAccount()).willAnswer { userAccount }
         viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true, fullMock())
     }
@@ -504,13 +511,6 @@ class CheckoutViewModelTest {
     fun should_pick_delivery_method() {
         //given
         val selectedDeliveryMethod = mock<DeliveryMethod>()
-        val selectedTimeSlot = mock<DeliveryMethod.TimeSlot>()
-        given(shoppingCartSummary.price).willAnswer { 45.0 }
-        given(selectedDeliveryMethod.volumeFees).willAnswer { 1.9 }
-        given(selectedDeliveryMethod.locationFees).willAnswer { 2.1 }
-        given(selectedTimeSlot.fees).willAnswer { 2.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true, fullMock())
-        viewModel.updateSlot(Store.AccessMode.PICKUP, selectedTimeSlot)
         //when
         viewModel.pickDeliveryMethod(selectedDeliveryMethod)
         //then
@@ -521,18 +521,40 @@ class CheckoutViewModelTest {
     @Test
     fun should_picking_delivery_method_update_total_payable_with_fees() {
         //given
-        val selectedDeliveryMethod = mock<DeliveryMethod>()
+        val selectedDeliveryMethod = fullMock<DeliveryMethod>()
+        given(shoppingCartSummary.price).willAnswer { 45.0 }
+        val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true, fullMock())
+        viewModel.fees = listOf(Fee(Fee.Type.PREPARATION, Amount(2.0, false)),
+                                Fee(Fee.Type.VOLUME, Amount(1.9, false)),
+                                Fee(Fee.Type.LOCATION, Amount(2.1, false)))
+        //when
+        viewModel.pickDeliveryMethod(selectedDeliveryMethod)
+        //then
+        Truth.assertThat(viewModel.totalPayable).isEqualTo(51.0)
+    }
+
+    @Test
+    fun should_update_slot_calculate_fees() {
+        //given
+        val selectedDeliveryMethod = fullMock<DeliveryMethod>()
         val selectedTimeSlot = mock<DeliveryMethod.TimeSlot>()
         given(shoppingCartSummary.price).willAnswer { 45.0 }
         given(selectedDeliveryMethod.volumeFees).willAnswer { 1.9 }
         given(selectedDeliveryMethod.locationFees).willAnswer { 2.1 }
         given(selectedTimeSlot.fees).willAnswer { 2.0 }
+        given(selectedTimeSlot.freeShipping).willAnswer { false }
+        val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.PICKUP to selectedDeliveryMethod))
         val viewModel = CheckoutViewModel(checkoutMethod, shoppingCartSummary, userProfile, mock(), true, fullMock())
-        viewModel.updateSlot(Store.AccessMode.PICKUP, selectedTimeSlot)
 
         //when
-        viewModel.pickDeliveryMethod(selectedDeliveryMethod)
+        viewModel.updateSlot(Store.AccessMode.PICKUP, selectedTimeSlot)
         //then
-        Truth.assertThat(viewModel.totalPayable).isEqualTo(51.0)
+        Truth.assertThat(viewModel.fees.size).isEqualTo(3)
+        Truth.assertThat(viewModel.fees[0].type).isEqualTo(Fee.Type.PREPARATION)
+        Truth.assertThat(viewModel.fees[0].amount.value).isEqualTo(2.0)
+        Truth.assertThat(viewModel.fees[1].type).isEqualTo(Fee.Type.VOLUME)
+        Truth.assertThat(viewModel.fees[1].amount.value).isEqualTo(1.9)
+        Truth.assertThat(viewModel.fees[2].type).isEqualTo(Fee.Type.LOCATION)
+        Truth.assertThat(viewModel.fees[2].amount.value).isEqualTo(2.1)
     }
 }

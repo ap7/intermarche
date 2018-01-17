@@ -38,17 +38,27 @@ class UiFeeTest {
 
     @Test
     fun should_amount_be_free() {
-        Truth.assertThat(Amount(2.2, isFree = true).toLabel(stringResource, locale)).isEqualTo("Offert")
+        Truth.assertThat(Amount(2.2, isFree = true).toLabel(stringResource, locale = locale)).isEqualTo("Offert")
     }
 
     @Test
     fun should_amount_be_zero() {
-        Truth.assertThat(Amount(0.0, isFree = false).toLabel(stringResource, locale)).isEqualTo("+0,00 €")
+        Truth.assertThat(Amount(0.0, isFree = false).toLabel(stringResource, locale = locale)).isEqualTo("+0,00 €")
     }
 
     @Test
     fun should_amount_be_non_zero() {
-        Truth.assertThat(Amount(2.2, isFree = false).toLabel(stringResource, locale)).isEqualTo("+2,20 €")
+        Truth.assertThat(Amount(2.2, isFree = false).toLabel(stringResource, locale = locale)).isEqualTo("+2,20 €")
+    }
+
+    @Test
+    fun should_amount_be_zero_without_suffix() {
+        Truth.assertThat(Amount(0.0, isFree = false).toLabel(stringResource, hasPlusPrefix = false, locale = locale)).isEqualTo("0,00 €")
+    }
+
+    @Test
+    fun should_amount_be_non_zero_without_suffix() {
+        Truth.assertThat(Amount(2.2, isFree = false).toLabel(stringResource, hasPlusPrefix = false, locale = locale)).isEqualTo("2,20 €")
     }
 
     @Test
@@ -85,5 +95,41 @@ class UiFeeTest {
         val expected = UiFee("Étages", "+1,00 €", "Parce que nos livreurs sont à la hauteur, même sans ascenseur.")
         //Then
         Truth.assertThat(fee.toUiFee(stringResource, locale)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_be_delivery_payment_fee() {
+        // Given
+        val fee = Fee(Fee.Type.DELIVERY, Amount(1.0))
+        val expected = UiPaymentFee(fee.type, "1,00 €")
+        //Then
+        Truth.assertThat(fee.toUiPaymentFee(stringResource, locale)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_be_volume_payment_fee() {
+        // Given
+        val fee = Fee(Fee.Type.VOLUME, Amount(21.0))
+        val expected = UiPaymentFee(fee.type, "21,00 €")
+        //Then
+        Truth.assertThat(fee.toUiPaymentFee(stringResource, locale)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_be_preparation_payment_fee() {
+        // Given
+        val fee = Fee(Fee.Type.PREPARATION, Amount(1.0, isFree = true))
+        val expected = UiPaymentFee(fee.type, "Offert")
+        //Then
+        Truth.assertThat(fee.toUiPaymentFee(stringResource, locale)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_be_location_payment_fee() {
+        // Given
+        val fee = Fee(Fee.Type.LOCATION, Amount(1.0))
+        val expected = UiPaymentFee(fee.type, "1,00 €")
+        //Then
+        Truth.assertThat(fee.toUiPaymentFee(stringResource, locale)).isEqualTo(expected)
     }
 }

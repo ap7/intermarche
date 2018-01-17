@@ -1,18 +1,22 @@
 package com.intermarche.moninter.ui.checkout
 
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
+import com.intermarche.moninter.domain.checkout.Fee
 import com.intermarche.moninter.domain.checkout.getFees
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.utils.Either
+import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
+import java.util.Locale
 
 class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
                         val shoppingCartSummary: ShoppingCartSummary,
@@ -45,6 +49,8 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
 
     val isSingleMode = sortedAccessModeList.size == 1
 
+    var fees: List<Fee> = listOf()
+
     val driveDeliveryMethod: DeliveryMethod? = deliveryMethods[Store.AccessMode.DRIVE]
     val drive24DeliveryMethod: DeliveryMethod? = deliveryMethods[Store.AccessMode.DRIVE24]
     val pickupDeliveryMethod: DeliveryMethod? = deliveryMethods[Store.AccessMode.PICKUP]
@@ -66,7 +72,8 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
     fun observeSelectedSlot(): Observable<TimeSlotInfo> = deliverySlotObservable
 
     fun updateSlot(method: AccessMode, timeSlot: DeliveryMethod.TimeSlot) {
-        TimeSlotInfo(method, timeSlot, deliveryMethods[method]!!.getFees(timeSlot).map { it.toUiFee(stringResource) }).let {
+        fees = deliveryMethods[method]!!.getFees(timeSlot)
+        TimeSlotInfo(method, timeSlot, fees.map { it.toUiFee(stringResource) }).let {
             pickedSlot = it
             deliverySlotObservable.onNext(it)
         }
@@ -98,14 +105,25 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
 
     fun pickDeliveryMethod(deliveryMethod: DeliveryMethod) {
         pickedDeliveryMethod = deliveryMethod
-        totalPayable += pickedSlot!!.timeSlot.fees + deliveryMethod.volumeFees + deliveryMethod.locationFees
+        fees.forEach {
+            if (!it.amount.isFree) totalPayable += it.amount.value
+        }
     }
 
-    data class TimeSlotInfo(val method: AccessMode, val timeSlot: DeliveryMethod.TimeSlot, val fees: List<UiFee>)
+    val paymentSummary: UiPaymentSummary
+        get() = UiPaymentSummary(totalCartLabel = shoppingCartSummary.priceLabel,
+                                 totalPayableLabel = PriceFormatter.format(Locale.getDefault(), currency, totalPayable),
+                                 fees = fees.map { it.toUiPaymentFee(stringResource) },
+                                 paymentOptions = pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(stringResource) })
 
     class CheckoutFormModel(val country: Account.Country) {
         var orderPhoneNumber: String? = null
+        var paymentMethod: UiPaymentOption? = null
     }
+
+    data class TimeSlotInfo(val method: AccessMode, val timeSlot: DeliveryMethod.TimeSlot, val fees: List<UiFee>)
 }
 
 internal fun DeliveryMethod.isAvailable(amountCart: Double): Boolean = minAmount <= amountCart
+
+data class UiPaymentSummary(val totalCartLabel: String, val totalPayableLabel: String, val fees: List<UiPaymentFee>, val paymentOptions: List<UiPaymentOption>)

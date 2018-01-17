@@ -215,12 +215,17 @@
     <string name="payment_fees_liquid">Frais de liquide</string>
     <string name="payment_fees_floor">Frais d\'étage</string>
     <string name="payment_fees_preparation">Frais de préparation</string>
-    <string name="payment_method_title">Méthode de paiement</string>
+    <string name="payment_footer_action">Confirmer la commande</string>
+    <string name="payment_method_title">Moyen de paiement</string>
     <string name="payment_method_desc">Sélectionnez un mode de paiement</string>
     <string name="payment_title">Paiement</string>
+    <string name="payment_tos">En confirmant mon paiment, j\’accepte les conditions générales d\’utilisation du service.</string>
     <string name="payment_total_cart">Total panier</string>
     <string name="payment_total_payable">Total à payer</string>
-    <string name="payment_footer_action">Confirmer la commande</string>
+    <string name="payment_type_terminal">Paiement à la borne</string>
+    <string name="payment_type_online">Paiement en ligne</string>
+    <string name="payment_type_pickup">Paiement à la réception</string>
+    <string name="payment_type_delivery">Paiement à la livraison</string>
 
     <plurals name="product_list_header_results_nbr">
         <item quantity="zero">%d produit</item>

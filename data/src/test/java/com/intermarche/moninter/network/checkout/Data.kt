@@ -16,9 +16,9 @@ class Data {
     class Domain {
         val date1 = LocalDate.parse("2017-11-22", DateTimeFormatter.ISO_LOCAL_DATE)
         val date2 = LocalDate.parse("2017-11-23", DateTimeFormatter.ISO_LOCAL_DATE)
-        val payment = DeliveryMethod.PaymentMethod(
-                paymentMethod = "CB",
-                type = "EnLigne",
+        val payment = DeliveryMethod.PaymentOption(
+                method = DeliveryMethod.PaymentOption.Method.CARD,
+                type = DeliveryMethod.PaymentOption.Type.ONLINE,
                 isBlockingOrderAmount = false,
                 maxOrderAmount = 9999.0,
                 isBlockingFirstOrderAmount = false,
@@ -44,8 +44,8 @@ class Data {
                                     end = "10:30",
                                     id = 40010,
                                     fees = 0.0,
-                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                    status = DeliveryMethod.TimeSlotStatus.UNAVAILABLE,
+                                    type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
                                     freeShipping = true,
                                     date = date1)
         }
@@ -55,8 +55,8 @@ class Data {
                                     end = "12:30",
                                     id = 40011,
                                     fees = 0.0,
-                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                    status = DeliveryMethod.TimeSlotStatus.FULL,
+                                    type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlot.Status.FULL,
                                     freeShipping = true,
                                     date = date1)
         }
@@ -66,8 +66,8 @@ class Data {
                                     end = "14:30",
                                     id = 40012,
                                     fees = 0.0,
-                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                    status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
+                                    type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                                     freeShipping = true,
                                     date = date1)
         }
@@ -77,8 +77,8 @@ class Data {
                                     end = "10:30",
                                     id = 40056,
                                     fees = 0.0,
-                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                    status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
+                                    type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                                     freeShipping = true,
                                     date = date2)
         }
@@ -88,8 +88,8 @@ class Data {
                                     end = "12:30",
                                     id = 40057,
                                     fees = 0.0,
-                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                    status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
+                                    type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                                     freeShipping = true,
                                     date = date2)
         }
@@ -99,8 +99,8 @@ class Data {
                                     end = "14:30",
                                     id = 40058,
                                     fees = 0.0,
-                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                    status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
+                                    type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                                     freeShipping = true,
                                     date = date2)
         }
@@ -120,8 +120,8 @@ class Data {
                                     end = "11:30",
                                     id = 23008784,
                                     fees = 0.0,
-                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                    status = DeliveryMethod.TimeSlotStatus.UNAVAILABLE,
+                                    type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
                                     freeShipping = false,
                                     date = date1)
         }
@@ -130,8 +130,8 @@ class Data {
                                     end = "13:30",
                                     id = 23008251,
                                     fees = 0.0,
-                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                    status = DeliveryMethod.TimeSlotStatus.FULL,
+                                    type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlot.Status.FULL,
                                     freeShipping = false,
                                     date = date1)
         }
@@ -140,8 +140,8 @@ class Data {
                                     end = "15:30",
                                     id = 23008252,
                                     fees = 0.0,
-                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                    status = DeliveryMethod.TimeSlotStatus.FULL,
+                                    type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlot.Status.FULL,
                                     freeShipping = false,
                                     date = date1)
         }
@@ -151,8 +151,8 @@ class Data {
                                     end = "17:30",
                                     id = 23008253,
                                     fees = 0.0,
-                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                    status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
+                                    type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                                     freeShipping = false,
                                     date = date1)
         }
@@ -162,8 +162,8 @@ class Data {
                                     end = "11:30",
                                     id = 23024370,
                                     fees = 0.0,
-                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                    status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
+                                    type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                                     freeShipping = false,
                                     date = date2)
         }
@@ -172,8 +172,8 @@ class Data {
                                     end = "13:30",
                                     id = 23023840,
                                     fees = 0.0,
-                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                    status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
+                                    type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                                     freeShipping = false,
                                     date = date2)
         }
@@ -182,8 +182,8 @@ class Data {
                                     end = "15:30",
                                     id = 23023841,
                                     fees = 0.0,
-                                    type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                    status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
+                                    type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                    status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                                     freeShipping = false,
                                     date = date2)
         }
@@ -385,7 +385,7 @@ class Data {
         }
 
         val payment1 by lazy {
-            DeliveryMethodJson.PaymentMethodJson(
+            DeliveryMethodJson.PaymentOptionJson(
                     paymentMethod = "CB",
                     type = "EnLigne",
                     isBlockingOrderAmount = false,

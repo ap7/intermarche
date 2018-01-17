@@ -40,7 +40,7 @@ class LoyaltyViewModelTest {
 
     @Mock lateinit var loyaltyRepository: LoyaltyRepository
     lateinit var viewModel: LoyaltyViewModel
-    val context: Context = RuntimeEnvironment.application
+    private val context: Context = RuntimeEnvironment.application
 
     @Before
     fun before() {

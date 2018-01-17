@@ -41,8 +41,8 @@ class DeliveryMethodRulesTest {
                                 end = "10:30",
                                 id = 40010,
                                 fees = 0.0,
-                                type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                status = DeliveryMethod.TimeSlotStatus.UNAVAILABLE,
+                                type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
                                 freeShipping = true,
                                 date = date1)
     }
@@ -52,8 +52,8 @@ class DeliveryMethodRulesTest {
                                 end = "12:30",
                                 id = 40011,
                                 fees = 0.0,
-                                type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                status = DeliveryMethod.TimeSlotStatus.FULL,
+                                type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                status = DeliveryMethod.TimeSlot.Status.FULL,
                                 freeShipping = true,
                                 date = date1)
     }
@@ -63,8 +63,8 @@ class DeliveryMethodRulesTest {
                                 end = "14:30",
                                 id = 40012,
                                 fees = 0.0,
-                                type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                status = DeliveryMethod.TimeSlotStatus.UNAVAILABLE,
+                                type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
                                 freeShipping = true,
                                 date = date1)
     }
@@ -74,8 +74,8 @@ class DeliveryMethodRulesTest {
                                 end = "10:30",
                                 id = 40056,
                                 fees = 3.0,
-                                type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
+                                type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                                 freeShipping = true,
                                 date = date3)
     }
@@ -85,8 +85,8 @@ class DeliveryMethodRulesTest {
                                 end = "12:30",
                                 id = 40057,
                                 fees = 0.0,
-                                type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
+                                type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                                 freeShipping = true,
                                 date = date3)
     }
@@ -96,8 +96,8 @@ class DeliveryMethodRulesTest {
                                 end = "14:30",
                                 id = 40058,
                                 fees = 0.0,
-                                type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                status = DeliveryMethod.TimeSlotStatus.AVAILABLE,
+                                type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                                 freeShipping = true,
                                 date = date3)
     }
@@ -107,8 +107,8 @@ class DeliveryMethodRulesTest {
                                 end = "11:30",
                                 id = 23008784,
                                 fees = 0.0,
-                                type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                status = DeliveryMethod.TimeSlotStatus.UNAVAILABLE,
+                                type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
                                 freeShipping = false,
                                 date = date2)
     }
@@ -117,8 +117,8 @@ class DeliveryMethodRulesTest {
                                 end = "13:30",
                                 id = 23008251,
                                 fees = 0.0,
-                                type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                status = DeliveryMethod.TimeSlotStatus.FULL,
+                                type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                status = DeliveryMethod.TimeSlot.Status.FULL,
                                 freeShipping = false,
                                 date = date2)
     }
@@ -127,8 +127,8 @@ class DeliveryMethodRulesTest {
                                 end = "15:30",
                                 id = 23008252,
                                 fees = 0.0,
-                                type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                status = DeliveryMethod.TimeSlotStatus.FULL,
+                                type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                status = DeliveryMethod.TimeSlot.Status.FULL,
                                 freeShipping = false,
                                 date = date2)
     }
@@ -138,8 +138,8 @@ class DeliveryMethodRulesTest {
                                 end = "17:30",
                                 id = 23008253,
                                 fees = 0.0,
-                                type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                status = DeliveryMethod.TimeSlotStatus.FULL,
+                                type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                status = DeliveryMethod.TimeSlot.Status.FULL,
                                 freeShipping = false,
                                 date = date2)
     }
@@ -149,8 +149,8 @@ class DeliveryMethodRulesTest {
                                 end = "17:30",
                                 id = 23008254,
                                 fees = 5.0,
-                                type = DeliveryMethod.TimeSlotPeriodType.NORMAL,
-                                status = DeliveryMethod.TimeSlotStatus.FULL,
+                                type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                status = DeliveryMethod.TimeSlot.Status.FULL,
                                 freeShipping = false,
                                 date = date2)
     }

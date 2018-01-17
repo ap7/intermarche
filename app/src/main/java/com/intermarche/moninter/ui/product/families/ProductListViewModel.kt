@@ -77,7 +77,8 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                                 .map { products ->
                                     ProductListResult(products = products,
                                                       filters = productList.filters.toUiModel(Mode.CATEGORY).mapWithSelections(currentFilters),
-                                                      totalProductCount = productList.totalCount
+                                                      totalProductCount = productList.totalCount,
+                                                      lastPageIndex = productList.lastPageIndex
                                     )
                                 }
                     }.subscribe(resultRelay)
@@ -100,7 +101,13 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
 
     fun nextPage(): Unit {
         val currentParams = queryParams.value
-        queryParams.accept(currentParams.copy(page = currentParams.page + 1))
+        val lastPage = if(resultRelay.hasValue()) {
+            resultRelay.value.lastPageIndex
+        } else {
+            Timber.w("Next page was requested when latest result never existed...")
+            0
+        }
+        queryParams.accept(currentParams.copy(page = lastPage + 1))
     }
 }
 
@@ -110,4 +117,4 @@ internal fun List<UiFilterGroup>.mapWithSelections(selectedFilters: List<Query.F
 
 internal fun List<UiFilterGroup>.toSelectedFilters() = flatMap { it.filters }.filter { it.isSelected }.map { it.filter }
 
-data class ProductListResult(val products: List<ProductCellLayout.Model>, val filters: List<UiFilterGroup>, val totalProductCount: Int)
+data class ProductListResult(val products: List<ProductCellLayout.Model>, val filters: List<UiFilterGroup>, val totalProductCount: Int, val lastPageIndex:Int)

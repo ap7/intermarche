@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.product.families
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
+import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -175,18 +176,22 @@ class ProductListViewModelTest {
         // Given
         val product1 = product
         val product2 = product.copy(ean13 = "anotherOne")
-        given(repository.searchProduct(argThat { it.pageIndex == 1 })).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
-        given(repository.searchProduct(argThat { it.pageIndex == 2 })).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
+        val product3 = product.copy(ean13 = "yetAnotherOne")
+        given(repository.searchProduct(argThat { it.pageIndex == 1 })).willReturn(Single.just(ProductList(21, 1, 3, listOf(product1), emptyList())))
+        given(repository.searchProduct(argThat { it.pageIndex == 2 })).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList())))
+        given(repository.searchProduct(argThat { it.pageIndex == 3 })).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList())))
 
         val testObserver = viewModel.observeProductList(category).test()
 
         // When
-        viewModel.nextPage()
+        viewModel.nextPage() // Will load page 2
+        viewModel.nextPage() // Will load page 3
 
         // Then
-        testObserver.assertValueCount(2)
+        testObserver.assertValueCount(3)
                 .assertValueAt(0) { (productList, _) -> productList.size == 1 && productList[0].product == product1 }
                 .assertValueAt(1) { (productList, _) -> productList.size == 2 && productList[0].product == product1 && productList[1].product == product2 }
+                .assertValueAt(2) { (productList, _) -> productList.size == 3 && productList[0].product == product1 && productList[1].product == product2 && productList[2].product == product3 }
     }
 
     @Test
@@ -266,6 +271,38 @@ class ProductListViewModelTest {
                 .assertValueAt(0) { (productList, _) -> productList.size == 2 && productList[0].product == product1 && productList[1].product == product2 }
 
         verify(repository, times(2)).searchProduct(any())
+    }
+
+    @Test
+    fun should_not_increment_page_when_error_occurred() {
+        // Given
+        val product1 = product
+        val product2 = product.copy(ean13 = "anotherOne")
+
+        given(repository.searchProduct(argThat { it.pageIndex == 1 && it.filters.isEmpty() }))
+                .willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
+        given(repository.searchProduct(argThat { it.pageIndex == 2 && it.filters.isEmpty() }))
+                .willReturn(Single.error<ProductList>(NetworkUnavailableException("For testing")))
+                .willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
+        given(repository.searchProduct(argThat { it.pageIndex > 2 }))
+                .willThrow(IllegalStateException("Should never ask for page > 2 in this test"))
+
+        val errors = viewModel.observeErrors().test()
+
+        // When
+        val testObserver1 = viewModel.observeProductList(category).test(false)
+        viewModel.nextPage() // First call to page 2 fails
+        viewModel.nextPage() // Second call to page 2 succeeds
+
+        // Then
+        errors.assertValueCount(1)
+                .assertValueAt(0) { it is NetworkUnavailableException }
+
+        testObserver1.assertValueCount(2)
+                .assertValueAt(0) { (productList, _) -> productList.size == 1 && productList[0].product == product1 }
+                .assertValueAt(1) { (productList, _) -> productList.size == 2 && productList[0].product == product1 && productList[1].product == product2 }
+
+        verify(repository, times(3)).searchProduct(any())
     }
 
 }

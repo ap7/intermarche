@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.store.Store
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
+import timber.log.Timber
 
 class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesStorage,
                                   private val gson: Gson) : LocalPreferences {
@@ -14,16 +15,12 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         private const val STORE_KEY = "selected_store"
     }
 
-    private val storeObservable by lazy {
-        BehaviorSubject.create<Store>().apply {
-            startWith(Observable.create<Store> { emitter ->
-                getDriveStore()?.let(emitter::onNext)
-                emitter.onComplete()
-            })
-        }
-    }
+    private val storeObservable = BehaviorSubject.create<Store>()
 
-    override fun observeStore(): Observable<Store> = storeObservable
+    override fun observeStore(): Observable<Store> = storeObservable.startWith(Observable.create { emitter ->
+        getDriveStore()?.let(emitter::onNext)
+        emitter.onComplete()
+    })
 
     override fun saveDriveStore(store: Store) {
         synchronized(this) {
@@ -38,6 +35,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
                 val storeJson = preferencesStorage.get(STORE_KEY)
                 storeJson?.let { gson.fromJson(it, Store::class.java) }
             } catch (e: Exception) {
+                Timber.e(e)
                 removeDriveStore()
                 null
             }

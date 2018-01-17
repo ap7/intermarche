@@ -3,7 +3,7 @@ package com.intermarche.moninter.app.data
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.safeSubscribe
+import timber.log.Timber
 
 class ProductCategoryRefreshStrategy(private val repository: ProductCategoryRepository,
                                      private val localPreferences: LocalPreferences) {
@@ -12,6 +12,18 @@ class ProductCategoryRefreshStrategy(private val repository: ProductCategoryRepo
         localPreferences.observeStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.io())
-                .safeSubscribe({ store -> repository.refresh(store.id).safeSubscribe() })
+                .subscribe({ store ->
+                               repository.refresh(store.id)
+                                       .subscribe({
+                                                      Timber.i("Catalog refreshed")
+                                                  },
+                                                  { error ->
+                                                      Timber.w(error)
+                                                  })
+                           },
+                           { error ->
+                               Timber.w(error)
+                           })
     }
 }
+

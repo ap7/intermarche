@@ -33,12 +33,12 @@ data class DeliveryMethodJson(
         @SerializedName("montantSurcoutVolumeActif") val hasVolumeExtraCost: Boolean?,
         @SerializedName("montantSurcoutVolume") val volumeExtraCostAmount: Double?,
         @SerializedName("jours") val daysList: List<DayJson>?,
-        @SerializedName("paiementsDisponibles") val paymentsList: List<PaymentMethodJson>?,
+        @SerializedName("paiementsDisponibles") val paymentsList: List<PaymentOptionJson>?,
         @SerializedName("parkingMobileActif") val hasMobileParking: Boolean?) {
 
 
-    data class PaymentMethodJson(@SerializedName("moyenDePaiement") val paymentMethod: String?,
-                                 @SerializedName("typeDePaiement") val type: String?,
+    data class PaymentOptionJson(@SerializedName("moyenDePaiement") val paymentMethod: String,
+                                 @SerializedName("typeDePaiement") val type: String,
                                  @SerializedName("blocageMontantCommandeActif") val isBlockingOrderAmount: Boolean?,
                                  @SerializedName("montantMaxCommande") val maxOrderAmount: Double?,
                                  @SerializedName("blocageMontantPremiereCommandeActif") val isBlockingFirstOrderAmount: Boolean?,

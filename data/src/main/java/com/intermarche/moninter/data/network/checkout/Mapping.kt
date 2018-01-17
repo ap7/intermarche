@@ -49,7 +49,7 @@ fun DeliveryMethodJson.toDeliveryMethod(accessMode: AccessMode) = DeliveryMethod
         hasVolumeExtraCost = hasVolumeExtraCost ?: false,
         volumeExtraCostAmount = volumeExtraCostAmount ?: 0.0,
         daysList = daysList?.map { it.toDay() } ?: listOf(),
-        paymentsList = paymentsList?.map { it.toPaymentMethod() } ?: listOf(),
+        paymentsList = paymentsList?.map { it.toPaymentOption() } ?: listOf(),
         hasMobileParking = hasMobileParking ?: false
 )
 
@@ -63,9 +63,9 @@ fun DeliveryMethodJson.DayJson.toDay(): DeliveryMethod.Day {
 }
 
 
-fun DeliveryMethodJson.PaymentMethodJson.toPaymentMethod() = DeliveryMethod.PaymentMethod(
-        paymentMethod = paymentMethod,
-        type = type,
+fun DeliveryMethodJson.PaymentOptionJson.toPaymentOption() = DeliveryMethod.PaymentOption(
+        method = paymentMethod.toPaymentMethod(),
+        type = type.toPaymentType(),
         isBlockingOrderAmount = isBlockingOrderAmount ?: false,
         maxOrderAmount = maxOrderAmount ?: 0.0,
         isBlockingFirstOrderAmount = isBlockingFirstOrderAmount ?: false,
@@ -82,7 +82,7 @@ fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): DeliveryMethod.
     if (start == null || end == null) {
         startSlot = "00:00"
         endSlot = "00:00"
-        slotStatus = DeliveryMethod.TimeSlotStatus.UNAVAILABLE
+        slotStatus = DeliveryMethod.TimeSlot.Status.UNAVAILABLE
     }
     return DeliveryMethod.TimeSlot(
             date = date,
@@ -96,17 +96,31 @@ fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): DeliveryMethod.
 
 }
 
-internal fun String?.toSlotStatus(): DeliveryMethod.TimeSlotStatus = when (this) {
-    "Disponible" -> DeliveryMethod.TimeSlotStatus.AVAILABLE
-    "Indisponible" -> DeliveryMethod.TimeSlotStatus.UNAVAILABLE
-    "Complet" -> DeliveryMethod.TimeSlotStatus.FULL
-    "Ferie" -> DeliveryMethod.TimeSlotStatus.HOLIDAY
-    else -> DeliveryMethod.TimeSlotStatus.UNAVAILABLE
+internal fun String?.toSlotStatus(): DeliveryMethod.TimeSlot.Status = when (this) {
+    "Disponible" -> DeliveryMethod.TimeSlot.Status.AVAILABLE
+    "Indisponible" -> DeliveryMethod.TimeSlot.Status.UNAVAILABLE
+    "Complet" -> DeliveryMethod.TimeSlot.Status.FULL
+    "Ferie" -> DeliveryMethod.TimeSlot.Status.HOLIDAY
+    else -> DeliveryMethod.TimeSlot.Status.UNAVAILABLE
 }
 
-internal fun String?.toSlotType(): DeliveryMethod.TimeSlotPeriodType = when (this) {
-    "PeriodeNormale" -> DeliveryMethod.TimeSlotPeriodType.NORMAL
-    "PeriodeMajoree" -> DeliveryMethod.TimeSlotPeriodType.INCREASED
-    "PeriodePromo" -> DeliveryMethod.TimeSlotPeriodType.PROMO
-    else -> DeliveryMethod.TimeSlotPeriodType.NORMAL
+internal fun String?.toSlotType(): DeliveryMethod.TimeSlot.PeriodType = when (this) {
+    "PeriodeNormale" -> DeliveryMethod.TimeSlot.PeriodType.NORMAL
+    "PeriodeMajoree" -> DeliveryMethod.TimeSlot.PeriodType.INCREASED
+    "PeriodePromo" -> DeliveryMethod.TimeSlot.PeriodType.PROMO
+    else -> DeliveryMethod.TimeSlot.PeriodType.NORMAL
+}
+
+internal fun String?.toPaymentType(): DeliveryMethod.PaymentOption.Type = when (this) {
+    "ALaBorne" -> DeliveryMethod.PaymentOption.Type.TERMINAL
+    "EnLigne" -> DeliveryMethod.PaymentOption.Type.ONLINE
+    "ALaReception" -> DeliveryMethod.PaymentOption.Type.PICKUP
+    "ALaLivraison" -> DeliveryMethod.PaymentOption.Type.DELIVERY
+    else -> DeliveryMethod.PaymentOption.Type.ONLINE
+}
+
+internal fun String?.toPaymentMethod(): DeliveryMethod.PaymentOption.Method = when (this) {
+    "CB" -> DeliveryMethod.PaymentOption.Method.CARD
+    "Cheque" -> DeliveryMethod.PaymentOption.Method.CHECK
+    else -> DeliveryMethod.PaymentOption.Method.CARD
 }

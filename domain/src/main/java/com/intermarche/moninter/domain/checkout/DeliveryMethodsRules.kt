@@ -9,16 +9,16 @@ private var fullDateFormatter = DateTimeFormatter.ofPattern("EEEE dd MMMM yyyy")
 
 val DeliveryMethod.firstAvailableSlot: DeliveryMethod.TimeSlot?
     get() = dayWithAvailableSlotsList
-            .takeIf { it.isNotEmpty() }?.flatMap { it.timeSlots }?.first { it.status == DeliveryMethod.TimeSlotStatus.AVAILABLE }
+            .takeIf { it.isNotEmpty() }?.flatMap { it.timeSlots }?.first { it.status == DeliveryMethod.TimeSlot.Status.AVAILABLE }
 
 val DeliveryMethod.dayWithAvailableSlotsList
-    get() = daysList.filter { it.timeSlots.any { it.status == DeliveryMethod.TimeSlotStatus.AVAILABLE } }
+    get() = daysList.filter { it.timeSlots.any { it.status == DeliveryMethod.TimeSlot.Status.AVAILABLE } }
 
 val DeliveryMethod.TimeSlot.formattedSlot
     get() = "$start - $end"
 
 val DeliveryMethod.Day.availableSlots: List<DeliveryMethod.TimeSlot>
-    get() = timeSlots.filter { it -> it.status == DeliveryMethod.TimeSlotStatus.AVAILABLE }
+    get() = timeSlots.filter { it -> it.status == DeliveryMethod.TimeSlot.Status.AVAILABLE }
 
 fun DeliveryMethod.firstSlotFormattedDay(locale: Locale = Locale.getDefault()): String? {
     return firstAvailableSlot?.date?.formatDay(locale)

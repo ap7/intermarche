@@ -3,7 +3,6 @@ package com.intermarche.moninter.data.network
 import okhttp3.Interceptor
 import okhttp3.Interceptor.Chain
 import okhttp3.Response
-import timber.log.Timber
 
 
 class ItmInterceptor(private val tokenProvider: TokenProvider,

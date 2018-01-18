@@ -1,13 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
-          android:id="@+id/search_filter_name"
-          android:layout_width="match_parent"
-          android:layout_height="@dimen/min_touch"
-          android:gravity="center_vertical"
-          android:ellipsize="end"
-          android:background="?attr/selectableItemBackground"
-          android:paddingStart="@dimen/value_16dp"
-          android:paddingEnd="@dimen/value_16dp"
-          android:textColor="@color/text_strong"
-          android:maxLines="1"/>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/value_48dp"
+    android:orientation="horizontal"
+    android:paddingEnd="@dimen/value_8dp"
+    android:paddingStart="@dimen/value_8dp">
 
+    <TextView
+        android:id="@+id/search_filter_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical|start"
+        android:layout_marginEnd="@dimen/value_16dp"
+        android:background="?attr/selectableItemBackground"
+        android:ellipsize="end"
+        android:gravity="center_vertical"
+        android:maxLines="1"
+        android:textColor="@color/text_strong"
+        tools:text="Marques"
+        />
+
+    <TextView
+        android:id="@+id/search_filter_selected_summary"
+        style="@style/AppTheme.TextAppearance.Legend"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical|end"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:gravity="end"
+        android:singleLine="true"
+        tools:text="Blédina, Bio Pâturages, Lactel, Candia, Grand lait, Viva, Croissance, Lactalis"/>
+
+</LinearLayout>

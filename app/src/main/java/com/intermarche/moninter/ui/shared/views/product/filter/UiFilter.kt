@@ -17,17 +17,11 @@ data class UiFilterGroup(val name: Int,
                          val filters: List<UiFilter>) {
 
     var selectedFilters: String? = null
+        get() = filters.filter { it.isSelected }.joinToString(
+                separator = ", ",
+                transform = UiFilter::name
+        )
 
-    init {
-        updateSelectedFilters()
-    }
-
-    fun updateSelectedFilters() {
-        selectedFilters = filters.fold<UiFilter, String?>(null, { acc, filter ->
-            if (filter.isSelected) acc ?: "" + "${filter.name} "
-            else acc
-        })
-    }
 
     fun clone() = UiFilterGroup(name,
                                 filters.map { it.clone() })

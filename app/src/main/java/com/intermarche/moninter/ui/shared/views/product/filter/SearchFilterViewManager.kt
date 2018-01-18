@@ -123,9 +123,11 @@ class FilterGroupListViewManager(private val header: HeaderViewManager,
     class FilterGroupView(override val view: View,
                           private val onClick: (UiFilterGroup) -> Unit) : ViewHolderDelegate<UiFilterGroup> {
         private val nameView by view.bindView<TextView>(R.id.search_filter_name)
+        private val selectedSummaryView by view.bindView<TextView>(R.id.search_filter_selected_summary)
 
         override fun bindItem(item: UiFilterGroup) {
             nameView.setText(item.name)
+            selectedSummaryView.text = item.selectedFilters
             view.setOnClickListener { onClick(item) }
         }
 

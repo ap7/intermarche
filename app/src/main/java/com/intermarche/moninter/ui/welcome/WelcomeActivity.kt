@@ -14,7 +14,7 @@ import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signin.SignInActivity
 import com.intermarche.moninter.ui.account.signin.SignInViewModel
 import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
-import com.intermarche.moninter.ui.home.HomeActivity
+import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
@@ -75,8 +75,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
             AUTH_REQUEST_CODE ->
                 if (resultCode == RESULT_OK) {
                     goTo(HomeActivity.createIntent(this))
-                }
-                else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
+                } else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
                     displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
                 }
 

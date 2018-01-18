@@ -1,31 +1,32 @@
 package com.intermarche.moninter.ui.home
 
-import com.google.gson.Gson
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
-import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
+import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.mockito.Mock
-import org.mockito.junit.MockitoJUnitRunner
 import java.util.Currency
 import java.util.Locale
 
-@RunWith(MockitoJUnitRunner::class)
 class HomeViewModelTest {
 
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var viewModel: HomeViewModel
-    @Mock lateinit var sharedPreferencesStorage: PreferencesStorage
     private lateinit var userPreferences: IntermarcheLocalPreferences
+    private lateinit var prospectusRepository: ProspectusRepository
     private val locale = Locale.FRANCE
 
     private val product = Product(ean13 = "3571492480009",
@@ -50,8 +51,9 @@ class HomeViewModelTest {
     @Before
     fun before() {
         shoppingCart = MemoryShoppingCart(listOf())
-        userPreferences = IntermarcheLocalPreferences(sharedPreferencesStorage, Gson())
-        viewModel = HomeViewModel(shoppingCart, locale, userPreferences)
+        userPreferences = mock()
+        prospectusRepository = mock()
+        viewModel = HomeViewModel(shoppingCart, locale, userPreferences, prospectusRepository, mock())
     }
 
     @Test
@@ -88,4 +90,32 @@ class HomeViewModelTest {
                     && count == 0
         }
     }
+
+    @Test
+    fun should_observe_prospectuses_with_error() {
+        // Given
+        given(prospectusRepository.getProspectuses(any())).willReturn(Single.create { emitter -> emitter.onSuccess(mock()) })
+        // Then
+        viewModel.observeProspectuses()
+                .test()
+                .assertNoValues()
+                .assertNotComplete()
+                .assertError(Throwable::class.java)
+    }
+
+    @Test
+    fun should_observe_prospectuses() {
+        // Given
+        given(prospectusRepository.getProspectuses(any())).willReturn(Single.create { emitter -> emitter.onSuccess(listOf()) })
+        given(userPreferences.getDriveStore()).willReturn(store)
+        // Then
+        viewModel.observeProspectuses()
+                .test()
+                .assertValueCount(1)
+                .assertComplete()
+                .assertNoErrors()
+    }
 }
+
+private val storeAddress = Store.Address(null, null, LatLon(1.0, 1.0), null, "", null)
+private val store = Store("storeId", "", "", null, storeAddress, null, null, null, null)

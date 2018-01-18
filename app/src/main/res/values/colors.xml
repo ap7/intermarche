@@ -17,4 +17,6 @@
 
     <color name="universes_item_bg">@color/grey_border</color>
 
+
+    <color name="home_prospectuses_validity">#999999</color>
 </resources>

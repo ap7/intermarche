@@ -13,7 +13,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.ui.createAlertDialog
-import com.intermarche.moninter.ui.home.HomeActivity
+import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.welcome.WelcomeActivity

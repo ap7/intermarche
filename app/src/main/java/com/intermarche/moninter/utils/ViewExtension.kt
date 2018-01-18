@@ -96,6 +96,19 @@ enum class AnimationDuration(val duration: Long) {
     VERY_SHORT(100), SHORT(200), MEDIUM(400), LONG(600)
 }
 
+fun <T : View> T.onDetached(action: (T) -> Unit) {
+    addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+        override fun onViewDetachedFromWindow(view: View) {
+            action(view as T)
+            removeOnAttachStateChangeListener(this)
+        }
+
+        override fun onViewAttachedToWindow(view: View) {
+            // Nothing to do
+        }
+    })
+}
+
 // TextView
 var TextInputLayout.text: String?
     get() = editText?.text?.toString()

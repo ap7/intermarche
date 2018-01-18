@@ -5,36 +5,31 @@ import android.graphics.drawable.Drawable
 import android.widget.ImageView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.RequestBuilder
+import com.bumptech.glide.RequestManager
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.bumptech.glide.request.RequestOptions
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.glide.GrayscaleTransformation
 
+typealias LoadingCancellation = () -> Unit
 
-fun ImageView.loadUrl(url: String?, vararg options: ImageOption) {
-    loadUrl(url, { requestBuilder ->
+fun ImageView.loadUrl(url: String?, vararg options: ImageOption): LoadingCancellation {
+    return load({ requestManager -> requestManager.load(url) }, { requestBuilder -> requestBuilder.configure(context, *options) })
+}
+
+fun ImageView.loadResource(res: Int?, vararg options: ImageOption): LoadingCancellation {
+    return load({ requestManager -> requestManager.load(res) }, { requestBuilder -> requestBuilder.configure(context, *options) })
+}
+
+private fun RequestBuilder<Drawable>.configure(context: Context, vararg options: ImageOption) =
         options.fold<ImageOption, RequestOptions?>(null, { acc, option -> (acc ?: RequestOptions()).apply { option.apply(this, context) } })
-                ?.let { requestBuilder.apply(it) }
-    })
-}
+                ?.let { apply(it) }
 
-private fun ImageView.loadUrl(url: String?, configure: ((RequestBuilder<Drawable>) -> Unit)? = null) {
-    Glide.with(this).load(url).also { configure?.invoke(it) }.into(this)
-}
-
-fun ImageView.loadResource(res: Int?, vararg options: ImageOption) {
-    loadResource(res, { requestBuilder ->
-        options.fold<ImageOption, RequestOptions?>(null, { acc, option -> (acc ?: RequestOptions()).apply { option.apply(this, context) } })
-                ?.let { requestBuilder.apply(it) }
-    })
-}
-
-private fun ImageView.loadResource(res: Int?, configure: ((RequestBuilder<Drawable>) -> Unit)? = null) {
-    Glide.with(this).load(res).also { configure?.invoke(it) }.into(this)
-}
-
-fun ImageView.cancelLoading() {
-    Glide.with(this).clear(this)
+private fun ImageView.load(load: (RequestManager) -> RequestBuilder<Drawable>, configure: ((RequestBuilder<Drawable>) -> Unit)? = null): LoadingCancellation {
+    Glide.with(this).let {
+        load(it).also { configure?.invoke(it) }.into(this)
+        return { it.clear(this) }
+    }
 }
 
 sealed class ImageOption {

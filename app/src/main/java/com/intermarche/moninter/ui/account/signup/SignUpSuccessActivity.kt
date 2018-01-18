@@ -6,9 +6,9 @@ import android.os.Bundle
 import android.support.v7.widget.Toolbar
 import android.widget.Button
 import android.widget.TextView
-import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.home.HomeActivity
+import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.intentFor
 

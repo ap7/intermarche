@@ -7,7 +7,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.product.UiCategory
-import com.intermarche.moninter.ui.shared.views.cancelLoading
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.SimpleDelegate
@@ -53,7 +52,6 @@ class ProductShelvesViewManager(view: View, onCategoryClick: (UiCategory) -> Uni
         }
 
         override fun unbindItem() {
-            imageView.cancelLoading()
             view.removeOnClickListener()
         }
     }

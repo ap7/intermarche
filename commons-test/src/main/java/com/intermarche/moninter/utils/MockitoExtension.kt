@@ -4,6 +4,7 @@ import com.google.gson.internal.ConstructorConstructor
 import com.google.gson.reflect.TypeToken
 import org.mockito.ArgumentCaptor
 import org.mockito.BDDMockito
+import org.mockito.Mockito
 import org.mockito.invocation.InvocationOnMock
 import org.mockito.stubbing.Answer
 import java.lang.reflect.Proxy.newProxyInstance
@@ -23,6 +24,10 @@ fun <T> mock(type: Class<T>) = BDDMockito.mock(type)
 inline fun <reified T : Any> mock(crossinline defaultAnswer: (InvocationOnMock) -> Any?) = BDDMockito.mock(T::class.java, Answer {
     defaultAnswer.invoke(it)
 })
+
+inline fun <reified T> argThat(noinline predicate: (T) -> Boolean): T {
+    return Mockito.argThat<T> { arg -> predicate(arg) } ?: fakeInstance()
+}
 
 inline fun <reified T : Any> mock() = BDDMockito.mock(T::class.java)
 inline fun <reified T : Any> fullMock() = BDDMockito.mock(T::class.java, BDDMockito.RETURNS_MOCKS)

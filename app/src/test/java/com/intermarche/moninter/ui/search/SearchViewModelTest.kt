@@ -1,13 +1,11 @@
 package com.intermarche.moninter.ui.search
 
-import com.google.gson.Gson
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
-import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.network.NetworkUnavailableException
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
-import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
@@ -21,9 +19,9 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.argThat
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
@@ -53,7 +51,7 @@ class SearchViewModelTest {
 
     @Mock lateinit var networkInfoStream: NetworkInfoStream
     @Mock lateinit var productSearchRepository: ProductSearchRepository
-    @Mock lateinit var prefsStorage: PreferencesStorage
+    @Mock lateinit var prefs: LocalPreferences
 
     private val product = Product(ean13 = "3571492480009",
                                   volume = 130,
@@ -84,10 +82,12 @@ class SearchViewModelTest {
 
         MockitoAnnotations.initMocks(SearchViewModelTest::class.java)
         shoppingCart = MemoryShoppingCart(listOf())
+        given(prefs.getDriveStore()).willReturn(mockedStore("pdvId"))
+
         searchViewModel = SearchViewModel(networkInfoStream,
                                           productSearchRepository,
                                           shoppingCart,
-                                          IntermarcheLocalPreferences(prefsStorage, Gson()),
+                                          prefs,
                                           locale)
     }
 
@@ -97,17 +97,16 @@ class SearchViewModelTest {
 
     @Test
     fun should_compute_search_when_new_query_is_set() {
-        given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
         given(productSearchRepository.searchProduct(any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
-                                              pageIndex = 0,
-                                              totalPageCount = 0,
+                                              lastPageIndex = 1,
+                                              totalPageCount = 1,
                                               products = listOf(),
                                               filters = listOf()))
             }
         }
-        val observer = TestObserver<List<ProductCellLayout.Model>>()
+        val observer = TestObserver<SearchResult>()
         searchViewModel.observeSearchResults().subscribe(observer)
         searchViewModel.setSearchQuery("query")
         searchViewModel.setSearchQuery("query")
@@ -118,18 +117,17 @@ class SearchViewModelTest {
 
     @Test
     fun should_compute_search_with_sort_order_default_when_no_sort_order_set() {
-        given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
         given(productSearchRepository.searchProduct(any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
-                                              pageIndex = 0,
-                                              totalPageCount = 0,
+                                              lastPageIndex = 1,
+                                              totalPageCount = 1,
                                               products = listOf(),
                                               filters = listOf()))
             }
         }
 
-        val observer = TestObserver<List<ProductCellLayout.Model>>()
+        val observer = TestObserver<SearchResult>()
         searchViewModel.observeSearchResults().subscribe(observer)
         searchViewModel.setSearchQuery("query")
 
@@ -143,50 +141,48 @@ class SearchViewModelTest {
         val priceAscList2 = mutableListOf<Product>(mockedRandomProductFixedEan(2))
         val capDescList3 = mutableListOf<Product>(mockedRandomProductFixedEan(3))
 
-        given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
-        given(productSearchRepository.searchProduct(Query("pdvId", "query"))).will {
-            Single.create<ProductList> { emitter ->
-                emitter.onSuccess(ProductList(totalCount = 0,
-                                              pageIndex = 0,
-                                              totalPageCount = 0,
-                                              products = defaultList1,
-                                              filters = listOf()))
-            }
-        }
-        given(productSearchRepository.searchProduct(Query("pdvId", "query", sortCriteria = Query.SortCriteria.PRICE, sortOrder = Query.SortOrder.ASCENDING))).will {
-            Single.create<ProductList> { emitter ->
-                emitter.onSuccess(ProductList(totalCount = 0,
-                                              pageIndex = 0,
-                                              totalPageCount = 0,
-                                              products = priceAscList2,
-                                              filters = listOf()))
-            }
-        }
-        given(productSearchRepository.searchProduct(Query("pdvId", "query", sortCriteria = Query.SortCriteria.PRICE_PER_KILO, sortOrder = Query.SortOrder.DESCENDING))).will {
-            Single.create<ProductList> { emitter ->
-                emitter.onSuccess(ProductList(totalCount = 0,
-                                              pageIndex = 0,
-                                              totalPageCount = 0,
-                                              products = capDescList3,
-                                              filters = listOf()))
-            }
-        }
-        val observer = TestObserver<List<ProductCellLayout.Model>>()
-        searchViewModel.observeSearchResults().subscribe(observer)
+        given(productSearchRepository.searchProduct(argThat { it.storeId == "pdvId" && it.text == "query" })).willReturn(
+                Single.create<ProductList> { emitter ->
+                    emitter.onSuccess(ProductList(totalCount = 0,
+                                                  lastPageIndex = 1,
+                                                  totalPageCount = 1,
+                                                  products = defaultList1,
+                                                  filters = listOf()))
+                }
+        )
+        given(productSearchRepository.searchProduct(argThat { it.storeId == "pdvId" && it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE && it.sortOrder == Query.SortOrder.ASCENDING })).willReturn(
+                Single.create<ProductList> { emitter ->
+                    emitter.onSuccess(ProductList(totalCount = 0,
+                                                  lastPageIndex = 1,
+                                                  totalPageCount = 1,
+                                                  products = priceAscList2,
+                                                  filters = listOf()))
+                }
+        )
+        given(productSearchRepository.searchProduct(argThat { it.storeId == "pdvId" && it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE_PER_KILO && it.sortOrder == Query.SortOrder.DESCENDING })).willReturn(
+                Single.create<ProductList> { emitter ->
+                    emitter.onSuccess(ProductList(totalCount = 0,
+                                                  lastPageIndex = 1,
+                                                  totalPageCount = 1,
+                                                  products = capDescList3,
+                                                  filters = listOf()))
+                }
+        )
+        val observer = searchViewModel.observeSearchResults().test()
         searchViewModel.setSearchQuery("query")
         searchViewModel.setSort(Sort.PRICE_ASCENDING)
         searchViewModel.setSort(Sort.PRICE_PER_KILO_DESCENDING)
 
         observer.assertValueCount(3)
-        observer.assertValueAt(0, { it -> it[0].product.ean13 == defaultList1[0].ean13 })
-        observer.assertValueAt(1, { it -> it[0].product.ean13 == priceAscList2[0].ean13 })
-        observer.assertValueAt(2, { it -> it[0].product.ean13 == capDescList3[0].ean13 })
+        observer.assertValueAt(0, { (it, _, _) -> it[0].product.ean13 == defaultList1[0].ean13 })
+        observer.assertValueAt(1, { (it, _, _) -> it[0].product.ean13 == priceAscList2[0].ean13 })
+        observer.assertValueAt(2, { (it, _, _) -> it[0].product.ean13 == capDescList3[0].ean13 })
         observer.assertNotComplete()
     }
 
     @Test
     fun should_not_compute_search_when_no_query_is_set() {
-        val observer = TestObserver<List<ProductCellLayout.Model>>()
+        val observer = TestObserver<SearchResult>()
         searchViewModel.observeSearchResults().subscribe(observer)
 
         observer.assertNoValues()
@@ -195,12 +191,11 @@ class SearchViewModelTest {
 
     @Test
     fun should_format_search_results() {
-        given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
 
         given(productSearchRepository.searchProduct(any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 1,
-                                              pageIndex = 0,
+                                              lastPageIndex = 1,
                                               totalPageCount = 1,
                                               products = listOf(Product(ean13 = "3571492480009",
                                                                         volume = 130,
@@ -222,11 +217,11 @@ class SearchViewModelTest {
             }
         }
 
-        val observer = TestObserver<List<ProductCellLayout.Model>>()
+        val observer = TestObserver<SearchResult>()
         searchViewModel.observeSearchResults().subscribe(observer)
         searchViewModel.setSearchQuery("query")
 
-        observer.assertValue { value ->
+        observer.assertValue { (value, _, _) ->
             value[0].run {
                 description.toString() == "labeyrie - Saumon fumé BIO"
                         && price.toString() == "7,43 €"
@@ -238,12 +233,11 @@ class SearchViewModelTest {
 
     @Test
     fun should_observe_error_when_error_in_search() {
-        given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
         given(productSearchRepository.searchProduct(any())).will {
             Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
         }
 
-        val resultObserver = TestObserver<List<ProductCellLayout.Model>>()
+        val resultObserver = TestObserver<SearchResult>()
         searchViewModel.observeSearchResults().subscribe(resultObserver)
 
         val errorObserver = TestObserver<Throwable>()
@@ -260,12 +254,11 @@ class SearchViewModelTest {
 
     @Test
     fun should_retry_search() {
-        given(prefsStorage.get(any())).willReturn(Gson().toJson(mockedStore("pdvId")))
         given(productSearchRepository.searchProduct(any())).will {
             Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
         }
 
-        val resultObserver = TestObserver<List<ProductCellLayout.Model>>()
+        val resultObserver = TestObserver<SearchResult>()
         searchViewModel.observeSearchResults().subscribe(resultObserver)
 
         val errorObserver = TestObserver<Throwable>()
@@ -348,6 +341,37 @@ class SearchViewModelTest {
         // Then
         observer.assertValueCount(1)
         observer.assertNotComplete()
+    }
+
+    @Test
+    fun should_get_next_pages_when_requesting_next_page() {
+        // Given
+        val product1 = product.copy(ean13 = "firstProduct")
+        val product2 = product.copy(ean13 = "secondProduct")
+        val product3 = product.copy(ean13 = "thirdProduct")
+        given(productSearchRepository.searchProduct(argThat { it.pageIndex == 1 }))
+                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 1, filters = emptyList(), totalPageCount = 3, products = listOf(product1))))
+        given(productSearchRepository.searchProduct(argThat { it.pageIndex == 2 }))
+                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 2, filters = emptyList(), totalPageCount = 3, products = listOf(product2))))
+        given(productSearchRepository.searchProduct(argThat { it.pageIndex == 3 }))
+                .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 3, filters = emptyList(), totalPageCount = 3, products = listOf(product3))))
+
+        val errors = searchViewModel.observeErrors().test()
+        val products = searchViewModel.observeSearchResults().test()
+
+        // When
+        searchViewModel.setSearchQuery("Anything")
+        searchViewModel.nextPage()
+        searchViewModel.nextPage()
+
+        // Then
+        errors.assertValueCount(0)
+        products.assertValueCount(3)
+                .assertValueAt(0) { it.models.map {it.product} == listOf(product1)}
+                .assertValueAt(1) { it.models.map {it.product} == listOf(product1, product2) }
+                .assertValueAt(2) { it.models.map {it.product} == listOf(product1, product2, product3) }
+
+
     }
 
     private fun mockedStore(id: String) = Store(id = id,

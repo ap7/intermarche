@@ -1,30 +1,17 @@
 package com.intermarche.moninter.core.product
 
-import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.core.product.Sort.DEFAULT
 import com.intermarche.moninter.domain.product.search.Query
-import com.jakewharton.rxrelay2.BehaviorRelay
-import com.jakewharton.rxrelay2.PublishRelay
-import io.reactivex.Observable
-import io.reactivex.Single
+import com.intermarche.moninter.domain.product.search.Query.Filter
+import com.intermarche.moninter.domain.store.Store
 
-class ProductQueryParameters(private val localPreferences: LocalPreferences) {
-    private val paginationRelay = BehaviorRelay.create<Int>().apply { accept(0) }
-    private val sortRelay = BehaviorRelay.create<Sort>()
-    private val filtersRelay = BehaviorRelay.create<List<Query.Filter>>()
-    private val retryRelay = PublishRelay.create<Int>()
-
-    fun observePagination(): Observable<Int> = paginationRelay
-    fun observeRetry(): PublishRelay<Int> = retryRelay
-    fun observeSort(): Observable<Sort> = sortRelay.startWith(Sort.DEFAULT)
-    fun observeFilters(): Observable<List<Query.Filter>> = filtersRelay.startWith(listOf<Query.Filter>())
-    fun observeStore(): Observable<String> = Single.create<String> { emitter ->
-        localPreferences.getDriveStore()?.let { emitter.onSuccess(it.id) } ?: emitter.onError(NullPointerException("Store not registered"))
-    }.toObservable()
-
-    fun retry(): Unit = retryRelay.accept(1)
-    fun setSort(sort: Sort): Unit = sortRelay.accept(sort)
-    fun setFilters(filters: List<Query.Filter>): Unit = filtersRelay.accept(filters)
-    fun nextPage(): Unit = paginationRelay.accept(paginationRelay.value + 1)
+/**
+ * Simple holder for query parameters.
+ */
+data class ProductQueryParameters(val store: Store,
+                                  val page: Int = 1,
+                                  val filters: List<Filter> = emptyList(),
+                                  val sort: Sort = DEFAULT) {
 }
 
 enum class Sort(val value: Int, val criteria: Query.SortCriteria, val order: Query.SortOrder) {

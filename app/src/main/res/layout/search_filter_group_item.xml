@@ -22,15 +22,16 @@
         tools:text="Marques"
         />
 
-    <TextView android:id="@+id/search_filter_selected_summary"
-              style="@style/AppTheme.TextAppearance.Legend"
-              android:layout_width="0dp"
-              android:layout_height="wrap_content"
-              android:layout_weight="1"
-              android:layout_gravity="center_vertical|end"
-              android:gravity="end"
-              android:singleLine="true"
-              android:ellipsize="end"
-              tools:text="Blédina, Bio Pâturages, Lactel, Candia, Grand lait, Viva, Croissance, Lactalis"/>
+    <TextView
+        android:id="@+id/search_filter_selected_summary"
+        style="@style/AppTheme.TextAppearance.Legend"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical|end"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:gravity="end"
+        android:singleLine="true"
+        tools:text="Blédina, Bio Pâturages, Lactel, Candia, Grand lait, Viva, Croissance, Lactalis"/>
 
 </LinearLayout>

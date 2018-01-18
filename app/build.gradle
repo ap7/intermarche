@@ -3,6 +3,8 @@ apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-kapt'
 apply plugin: 'io.fabric'
 
+apply from: "$rootDir/gradle/jacoco.gradle"
+
 ext.versionMajor = 0
 ext.versionMinor = 18
 ext.versionPatch = 0
@@ -193,8 +195,6 @@ if (shouldApplyReleaseConfig) {
     apply from: "$rootDir/signingConfigRelease.gradle"
 }
 
-apply from: "$rootDir/gradle/jacoco.gradle"
-
 private String generateVersionName() {
     def date = new Date()
     def formattedDate = date.format('MMddHHmm')
@@ -206,4 +206,6 @@ private String generateVersion() {
     String version = "${ext.versionMajor}.${ext.versionMinor}.${ext.versionPatch}"
     return version
 }
+
+
 

@@ -15,7 +15,7 @@ data class LastSynchronizedShoppingCartJson(
             @SerializedName("quantity") val quantity: Int) {
 
         data class ProductJson(
-                @SerializedName("productId") val productId: String,
+                @SerializedName("idProduit") val productId: String,
                 @SerializedName("privateData") val privateData: String?)
     }
 }

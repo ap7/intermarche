@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.management
+package com.intermarche.moninter.data.network
 
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers

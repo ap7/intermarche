@@ -10,7 +10,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyInfoModel
-import com.intermarche.moninter.ui.account.management.AppAuthConfig
+import com.intermarche.moninter.data.network.AppAuthConfig
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.TimeFormatter
@@ -22,22 +22,19 @@ import java.util.Locale
 import javax.inject.Inject
 
 class LoyaltyViewModel @Inject constructor(private val loyaltyRepository: LoyaltyRepository,
-                                           private val userProfile: UserProfile,
-                                           private val appAuthConfig: AppAuthConfig) {
+                                           private val userProfile: UserProfile) {
 
     fun observeLoyaltyInfos(context: Context,
                             locale: Locale = Locale.getDefault(),
                             now: ZonedDateTime = ZonedDateTime.now(),
                             targetZoneId: ZoneId = ZoneId.systemDefault()): Single<LoyaltyInfoModel> {
 
-        return appAuthConfig.makeNetworkRequest {
-            loyaltyRepository.getLoyaltyInfos(userProfile.getAccount()!!.loyaltyCard!!.cardNumber,
-                                              userProfile.getAccount()!!.firstName!!,
-                                              userProfile.getAccount()!!.lastName!!,
-                                              now)
-                    .map { it.infos!! }
-                    .map { it.toLoyaltyInfoModel(context, locale, targetZoneId) }
-        }
+        return loyaltyRepository.getLoyaltyInfos(userProfile.getAccount()!!.loyaltyCard!!.cardNumber,
+                                                 userProfile.getAccount()!!.firstName!!,
+                                                 userProfile.getAccount()!!.lastName!!,
+                                                 now)
+                .map { it.infos!! }
+                .map { it.toLoyaltyInfoModel(context, locale, targetZoneId) }
     }
 
     data class LoyaltyInfoModel(val balance: Balance,

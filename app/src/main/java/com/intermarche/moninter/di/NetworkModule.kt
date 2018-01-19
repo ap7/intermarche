@@ -6,6 +6,7 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.account.ItmConnectTokenProvider
 import com.intermarche.moninter.data.local.account.OldAuthenticationTokenProvider
+import com.intermarche.moninter.data.network.AppAuthConfig
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory
@@ -23,6 +24,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import dagger.Module
 import dagger.Provides
+import net.openid.appauth.AuthorizationService
 import okhttp3.Cache
 import okhttp3.OkHttpClient
 import okhttp3.OkHttpClient.Builder
@@ -60,8 +62,8 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideItmInterceptor(tokenProvider: TokenProvider) =
-            ItmInterceptor(tokenProvider, ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.VERSION_NAME))
+    fun provideItmInterceptor(tokenProvider: TokenProvider, appAuthConfig: AppAuthConfig) =
+            ItmInterceptor(tokenProvider, ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.VERSION_NAME), appAuthConfig)
 
     @Provides
     @Singleton
@@ -91,6 +93,11 @@ class NetworkModule {
                 .client(okHttpClient)
                 .build()
     }
+
+    @Singleton
+    @Provides
+    fun provideAppAuthConfig(authStateManager: AuthStateManager, authorizationService: AuthorizationService) =
+            AppAuthConfig(authStateManager, authorizationService)
 
     @Provides
     @Singleton

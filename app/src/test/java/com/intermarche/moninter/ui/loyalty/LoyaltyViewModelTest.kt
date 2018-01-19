@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.loyalty
 import android.content.Context
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
@@ -11,16 +10,12 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel
-import com.intermarche.moninter.ui.account.management.AppAuthConfig
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.fullMock
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.now
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
-import net.openid.appauth.AuthState
-import net.openid.appauth.AuthorizationService
 import org.hamcrest.CoreMatchers.equalTo
 import org.hamcrest.CoreMatchers.notNullValue
 import org.hamcrest.CoreMatchers.nullValue
@@ -29,7 +24,6 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito
-import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
@@ -45,9 +39,6 @@ import java.util.Locale
 class LoyaltyViewModelTest {
 
     @Mock lateinit var loyaltyRepository: LoyaltyRepository
-    @Mock lateinit var authStateManager: AuthStateManager
-    @Mock lateinit var authorizationService: AuthorizationService
-    @Mock lateinit var currentState: AuthState
     lateinit var viewModel: LoyaltyViewModel
     private val context: Context = RuntimeEnvironment.application
 
@@ -66,10 +57,7 @@ class LoyaltyViewModelTest {
         val userProfile = mock<UserProfile>()
         BDDMockito.given(userProfile.getAccount()).willReturn(account)
 
-        viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, AppAuthConfig(authStateManager, authorizationService))
-
-        given(authStateManager.currentState).willReturn(currentState)
-        given(currentState.needsTokenRefresh).willReturn(false)
+        viewModel = LoyaltyViewModel(loyaltyRepository, userProfile)
     }
 
     @Test

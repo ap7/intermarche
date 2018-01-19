@@ -58,7 +58,6 @@ import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountViewModel
-import com.intermarche.moninter.ui.account.management.AppAuthConfig
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.home.HomeViewModel
@@ -335,11 +334,6 @@ class AppModule(private val application: Application) {
     fun provideAuthorizationService(context: Context): AuthorizationService {
         return AuthorizationService(context)
     }
-
-    @Singleton
-    @Provides
-    fun provideAppAuthConfig(authStateManager: AuthStateManager, authorizationService: AuthorizationService) =
-            AppAuthConfig(authStateManager, authorizationService)
 
     @Provides
     fun provideItmConnectProvider(authStateManager: AuthStateManager, authorizationService: AuthorizationService, itmConnectService: ItmConnectService) =

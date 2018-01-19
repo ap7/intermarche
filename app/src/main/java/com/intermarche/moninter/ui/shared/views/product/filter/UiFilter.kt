@@ -4,12 +4,14 @@ import com.intermarche.moninter.domain.product.search.Query
 
 data class UiFilter(val filter: Query.Filter,
                     val name: String,
-                    val label: CharSequence,
+                    val desc: String,
+                    val quantityLabel: String,
                     var isSelected: Boolean = false) {
 
     fun clone() = UiFilter(filter,
                            name,
-                           label,
+                           desc,
+                           quantityLabel,
                            isSelected)
 }
 

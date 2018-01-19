@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.product.families
 
-import android.content.Context
 import com.intermarche.moninter.core.product.ProductQueryParameters
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.update
@@ -37,7 +36,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
 
     private val resultRelay = BehaviorRelay.create<ProductListResult>()
 
-    fun observeProductList(context:Context, category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<ProductListResult> {
+    fun observeProductList(category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<ProductListResult> {
         if (!resultRelay.hasValue()) {
             queryParams.map { (store, page, filters, sort) ->
                 Pair(filters,
@@ -77,7 +76,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                         productList.products.combineWithShoppingCart(shoppingCart, locale)
                                 .map { products ->
                                     ProductListResult(products = products,
-                                                      filters = productList.filters.toUiModel(context, Mode.CATEGORY).mapWithSelections(currentFilters),
+                                                      filters = productList.filters.toUiModel(Mode.CATEGORY).mapWithSelections(currentFilters),
                                                       totalProductCount = productList.totalCount,
                                                       lastPageIndex = productList.lastPageIndex
                                     )
@@ -102,7 +101,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
 
     fun nextPage(): Unit {
         val currentParams = queryParams.value
-        val lastPage = if(resultRelay.hasValue()) {
+        val lastPage = if (resultRelay.hasValue()) {
             resultRelay.value.lastPageIndex
         } else {
             Timber.w("Next page was requested when latest result never existed...")
@@ -118,4 +117,4 @@ internal fun List<UiFilterGroup>.mapWithSelections(selectedFilters: List<Query.F
 
 internal fun List<UiFilterGroup>.toSelectedFilters() = flatMap { it.filters }.filter { it.isSelected }.map { it.filter }
 
-data class ProductListResult(val products: List<ProductCellLayout.Model>, val filters: List<UiFilterGroup>, val totalProductCount: Int, val lastPageIndex:Int)
+data class ProductListResult(val products: List<ProductCellLayout.Model>, val filters: List<UiFilterGroup>, val totalProductCount: Int, val lastPageIndex: Int)

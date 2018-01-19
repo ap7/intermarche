@@ -1,73 +1,63 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
 
-import android.content.Context
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
-import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.search.Query
 import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
-import org.robolectric.annotation.Config
 
-@RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
 class MappingTest {
 
     lateinit var data: Data
-    lateinit var context:Context
     @Before
     fun before() {
         data = Data()
-        context = RuntimeEnvironment.application
     }
 
     @Test
     fun should_convert_filter_for_search() {
         val filters = data.all
         val expectedUiFilters = listOf(UiFilterGroup(R.string.search_filter_group_brands,
-                                                     listOf(UiFilter(data.filter41, "nom41", "nom41 (410)"),
-                                                            UiFilter(data.filter22, "nom22", "nom22 (220)"))),
+                                                     listOf(UiFilter(data.filter41, "nom41", "nom41 (410)", "(410)"),
+                                                            UiFilter(data.filter22, "nom22", "nom22 (220)", "(220)"))),
                                        UiFilterGroup(R.string.search_filter_group_universes,
-                                                     listOf(UiFilter(data.filter11, "nom11", "nom11 (110)"),
-                                                            UiFilter(data.filter32, "nom32", "nom32 (320)"))),
+                                                     listOf(UiFilter(data.filter11, "nom11", "nom11 (110)", "(110)"),
+                                                            UiFilter(data.filter32, "nom32", "nom32 (320)", "(320)"))),
                                        UiFilterGroup(R.string.search_filter_group_criterias,
-                                                     listOf(UiFilter(data.filter31, "nom31", "nom31 (310)"),
-                                                            UiFilter(data.filter12, "nom12", "nom12 (120)"))),
+                                                     listOf(UiFilter(data.filter31, "nom31", "nom31 (310)", "(310)"),
+                                                            UiFilter(data.filter12, "nom12", "nom12 (120)", "(120)"))),
                                        UiFilterGroup(R.string.search_filter_group_promos,
-                                                     listOf(UiFilter(data.filter21, "nom21", "nom21 (210)"),
-                                                            UiFilter(data.filter42, "nom42", "nom42 (420)"))))
+                                                     listOf(UiFilter(data.filter21, "nom21", "nom21 (210)", "(210)"),
+                                                            UiFilter(data.filter42, "nom42", "nom42 (420)", "(420)"))))
 
         // Lazily compare data class toString(), because labels are Spannables and not Strings.
-        Truth.assertThat(filters.toUiModel(context, Mode.SEARCH).toString()).isEqualTo(expectedUiFilters.toString())
+        Truth.assertThat(filters.toUiModel(Mode.SEARCH).toString()).isEqualTo(expectedUiFilters.toString())
     }
 
     @Test
     fun should_convert_filter_for_families() {
         val filters = data.all
         val expectedUiFilters = listOf(UiFilterGroup(R.string.search_filter_group_brands,
-                                                     listOf(UiFilter(data.filter41, "nom41", "nom41 (410)"),
-                                                            UiFilter(data.filter22, "nom22", "nom22 (220)"))),
+                                                     listOf(UiFilter(data.filter41, "nom41", "nom41 (410)", "(410)"),
+                                                            UiFilter(data.filter22, "nom22", "nom22 (220)", "(220)"))),
                                        UiFilterGroup(R.string.search_filter_group_subfamilies,
-                                                     listOf(UiFilter(data.filter11, "nom11", "nom11 (110)"),
-                                                            UiFilter(data.filter32, "nom32", "nom32 (320)"))),
+                                                     listOf(UiFilter(data.filter11, "nom11", "nom11 (110)", "(110)"),
+                                                            UiFilter(data.filter32, "nom32", "nom32 (320)", "(320)"))),
                                        UiFilterGroup(R.string.search_filter_group_criterias,
-                                                     listOf(UiFilter(data.filter31, "nom31", "nom31 (310)"),
-                                                            UiFilter(data.filter12, "nom12", "nom12 (120)"))),
+                                                     listOf(UiFilter(data.filter31, "nom31", "nom31 (310)", "(310)"),
+                                                            UiFilter(data.filter12, "nom12", "nom12 (120)", "(120)"))),
                                        UiFilterGroup(R.string.search_filter_group_promos,
-                                                     listOf(UiFilter(data.filter21, "nom21", "nom21 (210)"),
-                                                            UiFilter(data.filter42, "nom42", "nom42 (420)"))))
+                                                     listOf(UiFilter(data.filter21, "nom21", "nom21 (210)", "(210)"),
+                                                            UiFilter(data.filter42, "nom42", "nom42 (420)", "(420)"))))
 
         // Lazily compare data class toString(), because labels are Spannables and not Strings.
-        Truth.assertThat(filters.toUiModel(context, Mode.CATEGORY).toString()).isEqualTo(expectedUiFilters.toString())
+        Truth.assertThat(filters.toUiModel(Mode.CATEGORY).toString()).isEqualTo(expectedUiFilters.toString())
     }
 
     @Test
     fun should_clone() {
         // Given
-        val filters = data.all.toUiModel(context, Mode.SEARCH)
+        val filters = data.all.toUiModel(Mode.SEARCH)
         val same = filters.map { it }
         val cloned = same.map { it.clone() }
         // When

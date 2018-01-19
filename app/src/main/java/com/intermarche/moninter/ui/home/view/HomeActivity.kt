@@ -9,6 +9,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.safeSubscribe
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.bindView
@@ -28,7 +29,10 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val homeStoreLayout by bindView<HomeStoreLayout>(R.id.home_store_layout)
-    private val prospectusesViewManager by lazy { ProspectusesViewManager(findViewById<View>(R.id.home_prospectuses)) }
+    private val prospectusesViewManager by lazy {
+        ProspectusesViewManager(findViewById<View>(R.id.home_prospectuses),
+                                { uiProspectus -> openCustomTab(uiProspectus.catalogUrl) })
+    }
 
     private val disposables = CompositeDisposable()
     @Inject lateinit var viewModel: HomeViewModel

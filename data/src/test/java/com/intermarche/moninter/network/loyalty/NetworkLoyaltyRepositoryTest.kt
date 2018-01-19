@@ -149,7 +149,6 @@ class NetworkLoyaltyRepositoryTest {
         val loyaltyApi: LoyaltyApi = mock()
         val gson: Gson = mock()
         val accountService: AccountService = mock()
-        val onlinePreferences: OnlinePreferences = mock()
 
         val repository = NetworkLoyaltyRepository(
                 loyaltyApi = loyaltyApi,
@@ -193,7 +192,6 @@ class NetworkLoyaltyRepositoryTest {
         val loyaltyApi: LoyaltyApi = mock()
         val gson: Gson = mock()
         val accountService: AccountService = mock()
-        val onlinePreferences: OnlinePreferences = mock()
 
         val repository = NetworkLoyaltyRepository(
                 loyaltyApi = loyaltyApi,
@@ -233,7 +231,6 @@ class NetworkLoyaltyRepositoryTest {
         val loyaltyApi: LoyaltyApi = mock()
         val gson: Gson = mock()
         val accountService: AccountService = mock()
-        val onlinePreferences: OnlinePreferences = mock()
 
         val repository = NetworkLoyaltyRepository(
                 loyaltyApi = loyaltyApi,
@@ -273,7 +270,6 @@ class NetworkLoyaltyRepositoryTest {
         val loyaltyApi: LoyaltyApi = mock()
         val gson: Gson = mock()
         val accountService: AccountService = mock()
-        val onlinePreferences: OnlinePreferences = mock()
 
         val repository = NetworkLoyaltyRepository(
                 loyaltyApi = loyaltyApi,

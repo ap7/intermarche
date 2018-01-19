@@ -160,7 +160,7 @@ class FilterListViewManager(private val header: HeaderViewManager,
         private val checkBox by view.bindView<CheckBox>(R.id.search_filter_checkbox)
 
         override fun bindItem(item: UiFilter) {
-            nameView.text = item.name
+            nameView.text = item.label
             view.setOnClickListener {
                 onFilterSelectionChange(item, !checkBox.isChecked)
                 checkBox.isChecked = item.isSelected

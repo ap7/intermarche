@@ -4,7 +4,7 @@ import com.intermarche.moninter.domain.product.search.Query
 
 data class UiFilter(val filter: Query.Filter,
                     val name: String,
-                    val label: String,
+                    val label: CharSequence,
                     var isSelected: Boolean = false) {
 
     fun clone() = UiFilter(filter,

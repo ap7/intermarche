@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.product.families
 
+import android.content.Context
 import com.intermarche.moninter.core.product.ProductQueryParameters
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.update
@@ -36,7 +37,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
 
     private val resultRelay = BehaviorRelay.create<ProductListResult>()
 
-    fun observeProductList(category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<ProductListResult> {
+    fun observeProductList(context:Context, category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<ProductListResult> {
         if (!resultRelay.hasValue()) {
             queryParams.map { (store, page, filters, sort) ->
                 Pair(filters,
@@ -76,7 +77,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                         productList.products.combineWithShoppingCart(shoppingCart, locale)
                                 .map { products ->
                                     ProductListResult(products = products,
-                                                      filters = productList.filters.toUiModel(Mode.CATEGORY).mapWithSelections(currentFilters),
+                                                      filters = productList.filters.toUiModel(context, Mode.CATEGORY).mapWithSelections(currentFilters),
                                                       totalProductCount = productList.totalCount,
                                                       lastPageIndex = productList.lastPageIndex
                                     )

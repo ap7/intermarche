@@ -83,7 +83,7 @@ fun LoyaltyApi.Response.toLoyaltyState(): LoyaltyState = LoyaltyState(
 )
 
 private fun Response.getBalanceReset(): BalanceReset? {
-    if (resetBalance == null || resetBalanceMeasuredDate == null || resetEndDate == null) return null
+    if (!isResetPeriod || resetBalance == null || resetBalanceMeasuredDate == null || resetEndDate == null) return null
 
     return try {
         BalanceReset(

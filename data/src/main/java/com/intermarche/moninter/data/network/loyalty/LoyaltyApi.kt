@@ -35,6 +35,7 @@ interface LoyaltyApi {
                         @SerializedName("solde") val balance: Long,
                         @SerializedName("numPdv") val storeId: String,
                         @SerializedName("dateHeure") val dateTime: String,
+                        @SerializedName("flagRAZ") val isResetPeriod: Boolean = false,
                         /**
                          * Balance (optional) that will be lost when the reset happens
                          */

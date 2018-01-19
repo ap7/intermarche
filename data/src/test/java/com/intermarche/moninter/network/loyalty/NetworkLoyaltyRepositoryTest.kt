@@ -166,6 +166,7 @@ class NetworkLoyaltyRepositoryTest {
                 balance = 1,
                 storeId = "storeId",
                 dateTime = "2018-01-05T13:18:00+01:00",
+                isResetPeriod = true,
                 resetBalance = 125,
                 resetBalanceMeasuredDate = "05/01/2018",
                 resetEndDate = "07/01/2018"
@@ -209,9 +210,50 @@ class NetworkLoyaltyRepositoryTest {
                 balance = 1,
                 storeId = "storeId",
                 dateTime = "2018-01-05T13:18:00+01:00",
+                isResetPeriod = true,// vvv Won't help as below params are empty vvv
                 resetBalance = null,
                 resetBalanceMeasuredDate = null,
                 resetEndDate = null
+        )
+        given(loyaltyApi.getLoyaltyInfos(any())).willReturn(Single.just(Response.success(response)))
+
+        /* WHEN */
+        val loyaltyInfos = repository.getLoyaltyInfos("number", "firstname", "lastname").blockingGet()
+
+        /* THEN */
+        assertThat(loyaltyInfos.infos, notNullValue())
+        val info = loyaltyInfos.infos!!
+        assertThat(info, notNullValue())
+        assertThat(info.balanceReset, nullValue())
+    }
+
+    @Test
+    fun should_transform_get_null_balanceReset_when_all_parameters_are_present_but_flag_is_false() {
+        /* GIVEN */
+        val loyaltyApi: LoyaltyApi = mock()
+        val gson: Gson = mock()
+        val accountService: AccountService = mock()
+        val onlinePreferences: OnlinePreferences = mock()
+
+        val repository = NetworkLoyaltyRepository(
+                loyaltyApi = loyaltyApi,
+                gson = gson,
+                accountService = accountService,
+                onlinePreferences = onlinePreferences
+        )
+        val response = LoyaltyApi.Response(
+                loyaltyNumber = "loyaltyNumber",
+                visitsInProgress = 1,
+                minVisitsForBonus = 1,
+                currentBonusRate = 1,
+                currentBonus = 1,
+                balance = 1,
+                storeId = "storeId",
+                dateTime = "2018-01-05T13:18:00+01:00",
+                resetBalance = 120,
+                isResetPeriod = false,
+                resetBalanceMeasuredDate = "05/01/2018",
+                resetEndDate = "13/01/2018"
         )
         given(loyaltyApi.getLoyaltyInfos(any())).willReturn(Single.just(Response.success(response)))
 
@@ -248,6 +290,7 @@ class NetworkLoyaltyRepositoryTest {
                 balance = 1,
                 storeId = "storeId",
                 dateTime = "2018-01-05T13:18:00+01:00",
+                isResetPeriod = true,
                 resetBalance = 125,
                 resetBalanceMeasuredDate = "2018-01-05T13:18:00+01:00",// Unexpected format
                 resetEndDate =  "2018-01-05T13:18:00+01:00"// Unexpected format

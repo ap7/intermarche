@@ -11,20 +11,22 @@ import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.onDetached
 
-class ProspectusesViewManager(view: View) {
+class ProspectusesViewManager(view: View,
+                              private val onProspectusSelected: (UiProspectus) -> Unit) {
 
     private val contentView by view.bindView<ViewGroup>(R.id.home_prospectuses)
 
     fun bindProspectuses(prospectuses: List<UiProspectus>) {
         prospectuses.fold(contentView.apply { removeAllViews() }, { acc, prospectus ->
             acc.apply {
-                addView(R.layout.home_prospectus_list_item).also { view -> ProspectusViewManager(view, prospectus) }
+                addView(R.layout.home_prospectus_list_item).also { view -> ProspectusViewManager(view, prospectus, onProspectusSelected) }
             }
         })
     }
 }
 
-private class ProspectusViewManager(view: View, uiProspectus: UiProspectus) {
+private class ProspectusViewManager(view: View, uiProspectus: UiProspectus,
+                                    onProspectusSelected: (UiProspectus) -> Unit) {
 
     private val thumbnailView by view.bindView<ImageView>(R.id.home_prospectuses_item_thumbnail)
     private val validityView by view.bindView<TextView>(R.id.home_prospectuses_item_validity)
@@ -36,6 +38,7 @@ private class ProspectusViewManager(view: View, uiProspectus: UiProspectus) {
         }
         validityView.text = uiProspectus.validity
         nameView.text = uiProspectus.name
+        view.setOnClickListener { onProspectusSelected(uiProspectus) }
     }
 }
 

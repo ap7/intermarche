@@ -24,6 +24,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import dagger.Module
 import dagger.Provides
+import net.openid.appauth.AuthorizationService
 import okhttp3.Cache
 import okhttp3.OkHttpClient
 import okhttp3.OkHttpClient.Builder
@@ -50,9 +51,9 @@ class NetworkModule {
     }
 
     @Provides
-    fun provideTokenProvider(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager): TokenProvider {
+    fun provideTokenProvider(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager, authorizationService: AuthorizationService): TokenProvider {
         return if (LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)) {
-            ItmConnectTokenProvider(authStateManager)
+            ItmConnectTokenProvider(authStateManager, authorizationService)
 
         } else {
             OldAuthenticationTokenProvider(onlinePreferences)

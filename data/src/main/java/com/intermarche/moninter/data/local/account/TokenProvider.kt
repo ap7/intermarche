@@ -3,10 +3,34 @@ package com.intermarche.moninter.data.local.account
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.domain.OnlinePreferences
+import net.openid.appauth.AuthorizationService
+import timber.log.Timber
+import java.util.concurrent.CountDownLatch
 
 
-class ItmConnectTokenProvider(private val authStateManager: AuthStateManager) : TokenProvider {
-    override fun getAccessToken() = if (authStateManager.containsState()) authStateManager.currentState.accessToken else null
+class ItmConnectTokenProvider(val authStateManager: AuthStateManager, val authorizationService: AuthorizationService) : TokenProvider {
+    override fun getAccessToken(): String? {
+        return if (authStateManager.containsState()) {
+            refreshTokenIfNeeded()
+            authStateManager.currentState.accessToken
+        } else
+            null
+    }
+
+    private fun refreshTokenIfNeeded() {
+        val startSignal = CountDownLatch(1)
+        if (authStateManager.currentState.needsTokenRefresh) {
+            Timber.d("Need refresh token")
+            authStateManager.currentState.performActionWithFreshTokens(authorizationService) { accessToken, idToken, authException ->
+                Timber.e("Error when refreshing token: ${authException?.message}")
+                startSignal.countDown()
+            }
+        } else {
+            Timber.d("Don't need refresh token")
+            startSignal.countDown()
+        }
+        startSignal.await()
+    }
 }
 
 class OldAuthenticationTokenProvider(private val onlinePreferences: OnlinePreferences) : TokenProvider {

@@ -27,10 +27,12 @@ class LoyaltyViewModel @Inject constructor(private val loyaltyRepository: Loyalt
                             locale: Locale = Locale.getDefault(),
                             now: ZonedDateTime = ZonedDateTime.now(),
                             targetZoneId: ZoneId = ZoneId.systemDefault()): Single<LoyaltyInfoModel> {
+
         return loyaltyRepository.getLoyaltyInfos(userProfile.getAccount()!!.loyaltyCard!!.cardNumber,
                                                  userProfile.getAccount()!!.firstName!!,
                                                  userProfile.getAccount()!!.lastName!!,
-                                                 now).map { it.infos!! }
+                                                 now)
+                .map { it.infos!! }
                 .map { it.toLoyaltyInfoModel(context, locale, targetZoneId) }
     }
 

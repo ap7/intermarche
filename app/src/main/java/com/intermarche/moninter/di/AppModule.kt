@@ -76,6 +76,7 @@ import com.intermarche.moninter.ui.store.StoreDetailViewModel
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
 import dagger.Provides
+import net.openid.appauth.AuthorizationService
 import java.util.Locale
 import java.util.concurrent.Executors
 import javax.inject.Singleton
@@ -333,9 +334,15 @@ class AppModule(private val application: Application) {
         return AuthStateManager(preferencesStorage)
     }
 
+    @Singleton
     @Provides
-    fun provideItmConnectProvider(authStateManager: AuthStateManager, itmConnectService: ItmConnectService) =
-            ItmConnectProvider(authStateManager, itmConnectService)
+    fun provideAuthorizationService(context: Context): AuthorizationService {
+        return AuthorizationService(context)
+    }
+
+    @Provides
+    fun provideItmConnectProvider(authStateManager: AuthStateManager, authorizationService: AuthorizationService, itmConnectService: ItmConnectService) =
+            ItmConnectProvider(authStateManager, authorizationService, itmConnectService)
 
     @Provides
     fun provideAccountAuthenticationViewModel(localPreferences: LocalPreferences): AccountAuthenticationViewModel {

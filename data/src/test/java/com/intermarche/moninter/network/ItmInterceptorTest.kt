@@ -28,6 +28,7 @@ class ItmInterceptorTest {
     lateinit var itmInterceptor: ItmInterceptor
     @Mock lateinit var tokenProvider: ItmInterceptor.TokenProvider
 
+
     @Before
     fun before() {
         mockServer = MockServer().apply { start() }

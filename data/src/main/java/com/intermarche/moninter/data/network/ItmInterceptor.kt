@@ -14,6 +14,7 @@ class ItmInterceptor(private val tokenProvider: TokenProvider,
                 .apply {
                     addHeader("X-Red-Device", config.platformId)
                     addHeader("X-Red-Version", config.appVersion)
+
                     tokenProvider.getAccessToken()?.let {
                         addHeader("Authorization", "Bearer $it")
                     }

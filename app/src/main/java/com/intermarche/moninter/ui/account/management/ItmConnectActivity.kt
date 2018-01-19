@@ -6,10 +6,8 @@ import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.ext.rx.safeSubscribe
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.rootView
 import io.reactivex.disposables.CompositeDisposable
 import net.openid.appauth.AuthorizationException
 import net.openid.appauth.AuthorizationResponse
@@ -55,7 +53,7 @@ class ItmConnectActivity : AppCompatActivity() {
 
         injector.appComponent().inject(this)
 
-        disposable += itmConnectProvider.observeItmConnectIntentRequest(this)
+        disposable += itmConnectProvider.observeItmConnectIntentRequest()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ intent -> startActivityForResult(intent, AUTH_REQUEST_CODE) },
@@ -67,7 +65,7 @@ class ItmConnectActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         disposable.dispose()
-        itmConnectProvider.authService?.dispose()
+        itmConnectProvider.authorizationService.dispose()
         super.onDestroy()
     }
 
@@ -82,7 +80,7 @@ class ItmConnectActivity : AppCompatActivity() {
         itmConnectProvider.authStateManager.updateAfterAuthorization(authorizationResponse, authorizationException)
 
         if (authorizationResponse != null) {
-            itmConnectProvider.authService!!.performTokenRequest(
+            itmConnectProvider.authorizationService.performTokenRequest(
                     authorizationResponse.createTokenExchangeRequest(),
                     { tokenResponse, tokenAuthorizationException ->
 

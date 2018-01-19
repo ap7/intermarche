@@ -1,18 +1,27 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
 
+import android.content.Context
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.search.Query
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
-
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class MappingTest {
 
     lateinit var data: Data
+    lateinit var context:Context
     @Before
     fun before() {
         data = Data()
+        context = RuntimeEnvironment.application
     }
 
     @Test
@@ -31,7 +40,8 @@ class MappingTest {
                                                      listOf(UiFilter(data.filter21, "nom21", "nom21 (210)"),
                                                             UiFilter(data.filter42, "nom42", "nom42 (420)"))))
 
-        Truth.assertThat(filters.toUiModel(Mode.SEARCH)).isEqualTo(expectedUiFilters)
+        // Lazily compare data class toString(), because labels are Spannables and not Strings.
+        Truth.assertThat(filters.toUiModel(context, Mode.SEARCH).toString()).isEqualTo(expectedUiFilters.toString())
     }
 
     @Test
@@ -50,13 +60,14 @@ class MappingTest {
                                                      listOf(UiFilter(data.filter21, "nom21", "nom21 (210)"),
                                                             UiFilter(data.filter42, "nom42", "nom42 (420)"))))
 
-        Truth.assertThat(filters.toUiModel(Mode.CATEGORY)).isEqualTo(expectedUiFilters)
+        // Lazily compare data class toString(), because labels are Spannables and not Strings.
+        Truth.assertThat(filters.toUiModel(context, Mode.CATEGORY).toString()).isEqualTo(expectedUiFilters.toString())
     }
 
     @Test
     fun should_clone() {
         // Given
-        val filters = data.all.toUiModel(Mode.SEARCH)
+        val filters = data.all.toUiModel(context, Mode.SEARCH)
         val same = filters.map { it }
         val cloned = same.map { it.clone() }
         // When

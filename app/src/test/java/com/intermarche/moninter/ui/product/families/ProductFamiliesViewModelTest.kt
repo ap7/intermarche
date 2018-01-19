@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.product.families
 
+import android.content.Context
 import com.google.common.truth.Truth
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.update
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -19,14 +21,20 @@ import com.intermarche.moninter.utils.then
 import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 import java.util.Locale
-
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class ProductFamiliesViewModelTest {
 
     private lateinit var locale: Locale
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var repository: ProductCategoryRepository
     private lateinit var viewModel: ProductFamiliesViewModel
+    private lateinit var context: Context
 
     @Before
     fun before() {
@@ -34,6 +42,7 @@ class ProductFamiliesViewModelTest {
         locale = Locale.FRANCE
         shoppingCart = MemoryShoppingCart(listOf())
         viewModel = ProductFamiliesViewModel(repository, shoppingCart, locale)
+        context = RuntimeEnvironment.application
     }
 
     @Test
@@ -89,13 +98,13 @@ class ProductFamiliesViewModelTest {
     fun should_apply_selections_to_filters() {
         // Given
         val data = Data()
-        val filters = data.all.toUiModel(Mode.SEARCH).map { it.clone() }
+        val filters = data.all.toUiModel(context, Mode.SEARCH).map { it.clone() }
         val selected = listOf(data.filter12, data.filter41)
-        val expected = data.all.toUiModel(Mode.SEARCH).map { it.clone() }.apply {
+        val expected = data.all.toUiModel(context, Mode.SEARCH).map { it.clone() }.apply {
             forEach { it.filters.forEach { if (it.name in listOf(data.filter12.name, data.filter41.name)) it.isSelected = true } }
         }
         // Then
-        Truth.assertThat(filters.mapWithSelections(selected)).isEqualTo(expected)
+        Truth.assertThat(filters.mapWithSelections(selected).toString()).isEqualTo(expected.toString()) // Test equals on .toString(), because data objects have nested Spannables.
     }
 }
 

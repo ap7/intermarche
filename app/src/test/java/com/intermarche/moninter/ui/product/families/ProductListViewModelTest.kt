@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.product.families
 
-import android.content.Context
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
@@ -33,7 +32,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.util.Locale
 
@@ -46,7 +44,6 @@ class ProductListViewModelTest {
     private lateinit var repository: ProductSearchRepository
     private lateinit var localPreferences: LocalPreferences
     private lateinit var viewModel: ProductListViewModel
-    private lateinit var context: Context
 
     @Before
     fun before() {
@@ -59,7 +56,6 @@ class ProductListViewModelTest {
         locale = Locale.FRANCE
         shoppingCart = MemoryShoppingCart(listOf())
         viewModel = ProductListViewModel(repository, shoppingCart, localPreferences, locale)
-        context = RuntimeEnvironment.application
     }
 
     @Test
@@ -68,7 +64,7 @@ class ProductListViewModelTest {
         given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         val errorObserver = viewModel.observeErrors().test()
         // When
-        val observer = viewModel.observeProductList(context, category).test()
+        val observer = viewModel.observeProductList(category).test()
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
@@ -84,7 +80,7 @@ class ProductListViewModelTest {
         given(repository.searchProduct(any())).willReturn(Single.error(Exception()))
         val errorObserver = viewModel.observeErrors().test()
         // When
-        val observer = viewModel.observeProductList(context, category).test()
+        val observer = viewModel.observeProductList(category).test()
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
@@ -112,7 +108,7 @@ class ProductListViewModelTest {
                 }))
         val errorObserver = viewModel.observeErrors().test()
         // When
-        val observer = viewModel.observeProductList(context, category).test()
+        val observer = viewModel.observeProductList(category).test()
         viewModel.retrySearch()
         // Then
         observer.assertNotComplete()
@@ -128,7 +124,7 @@ class ProductListViewModelTest {
         // Given
         given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         // When
-        val observer = viewModel.observeProductList(context, category).test()
+        val observer = viewModel.observeProductList(category).test()
         viewModel.setSort(Sort.PRICE_ASCENDING)
         // Then
         observer.assertNotComplete()
@@ -141,7 +137,7 @@ class ProductListViewModelTest {
         // Given
         given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
         // When
-        val observer = viewModel.observeProductList(context, category).test()
+        val observer = viewModel.observeProductList(category).test()
         viewModel.setFilters(listOf(mock()))
         // Then
         observer.assertNotComplete()
@@ -153,7 +149,7 @@ class ProductListViewModelTest {
     fun should_convert_to_selected_filters() {
         // Given
         val data = Data()
-        val filters = Data().all.toUiModel(context, Mode.SEARCH).apply {
+        val filters = Data().all.toUiModel(Mode.SEARCH).apply {
             forEach { it.filters.forEach { if (it.name in listOf(data.filter12.name, data.filter41.name)) it.isSelected = true } }
         }
         // When
@@ -185,7 +181,7 @@ class ProductListViewModelTest {
         given(repository.searchProduct(argThat { it.pageIndex == 2 })).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList())))
         given(repository.searchProduct(argThat { it.pageIndex == 3 })).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList())))
 
-        val testObserver = viewModel.observeProductList(context, category).test()
+        val testObserver = viewModel.observeProductList(category).test()
 
         // When
         viewModel.nextPage() // Will load page 2
@@ -209,11 +205,11 @@ class ProductListViewModelTest {
         given(repository.searchProduct(argThat { it.pageIndex == 2 && it.filters.isEmpty() })).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
         given(repository.searchProduct(argThat { it.pageIndex == 1 && it.filters.isNotEmpty() })).willReturn(Single.just(ProductList(1, 1, 1, listOf(filteredProduct1), emptyList())))
 
-        val testObserver = viewModel.observeProductList(context, category).test()
+        val testObserver = viewModel.observeProductList(category).test()
 
         // When
         viewModel.nextPage()
-        viewModel.setFilters(listOf(UiFilterGroup(1, listOf(UiFilter(mock(), "name", "label", true)))))
+        viewModel.setFilters(listOf(UiFilterGroup(1, listOf(UiFilter(mock(), "name", "label", "q1", true)))))
 
         // Then
         testObserver.assertValueCount(3)
@@ -234,12 +230,12 @@ class ProductListViewModelTest {
         given(repository.searchProduct(argThat { it.pageIndex == 2 && it.filters.isEmpty() })).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
         given(repository.searchProduct(argThat { it.pageIndex == 1 && it.filters.isNotEmpty() })).willReturn(Single.just(ProductList(1, 1, 1, listOf(filteredProduct1), emptyList())))
 
-        val testObserver1 = viewModel.observeProductList(context, category).test()
+        val testObserver1 = viewModel.observeProductList(category).test()
         viewModel.nextPage()
-        viewModel.setFilters(listOf(UiFilterGroup(1, listOf(UiFilter(mock(), "name", "label", true)))))
+        viewModel.setFilters(listOf(UiFilterGroup(1, listOf(UiFilter(mock(), "name", "label", "q1", true)))))
 
         // When
-        val testObserver2 = viewModel.observeProductList(context, category).test()
+        val testObserver2 = viewModel.observeProductList(category).test()
 
         // Then
         testObserver1.assertValueCount(3)
@@ -261,10 +257,10 @@ class ProductListViewModelTest {
         given(repository.searchProduct(argThat { it.pageIndex == 2 && it.filters.isEmpty() })).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
 
         // When
-        val testObserver1 = viewModel.observeProductList(context, category).test()
+        val testObserver1 = viewModel.observeProductList(category).test()
         viewModel.nextPage()
 
-        val testObserver2 = viewModel.observeProductList(context, category).test()
+        val testObserver2 = viewModel.observeProductList(category).test()
 
         // Then
         testObserver1.assertValueCount(2)
@@ -294,7 +290,7 @@ class ProductListViewModelTest {
         val errors = viewModel.observeErrors().test()
 
         // When
-        val testObserver1 = viewModel.observeProductList(context, category).test(false)
+        val testObserver1 = viewModel.observeProductList(category).test(false)
         viewModel.nextPage() // First call to page 2 fails
         viewModel.nextPage() // Second call to page 2 succeeds
 

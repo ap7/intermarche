@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.product.families.view
 
 import android.content.Context
 import android.os.Bundle
-import android.support.design.widget.Snackbar
 import android.support.v4.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -19,7 +18,6 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -86,7 +84,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onResume() {
         super.onResume()
-        disposables += viewModel.observeProductList(context, parentCategory)
+        disposables += viewModel.observeProductList(parentCategory)
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { (results, filters, totalCount) ->
                     this.filters = filters

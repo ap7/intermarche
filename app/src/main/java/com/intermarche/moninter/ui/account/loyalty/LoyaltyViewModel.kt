@@ -10,7 +10,6 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.LoyaltyInfoModel
-import com.intermarche.moninter.data.network.AppAuthConfig
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.TimeFormatter

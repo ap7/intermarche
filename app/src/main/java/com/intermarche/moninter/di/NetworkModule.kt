@@ -6,7 +6,6 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.account.ItmConnectTokenProvider
 import com.intermarche.moninter.data.local.account.OldAuthenticationTokenProvider
-import com.intermarche.moninter.data.network.AppAuthConfig
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory
@@ -51,9 +50,9 @@ class NetworkModule {
     }
 
     @Provides
-    fun provideTokenProvider(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager): TokenProvider {
+    fun provideTokenProvider(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager, authorizationService: AuthorizationService): TokenProvider {
         return if (LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)) {
-            ItmConnectTokenProvider(authStateManager)
+            ItmConnectTokenProvider(authStateManager, authorizationService)
 
         } else {
             OldAuthenticationTokenProvider(onlinePreferences)
@@ -62,8 +61,8 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    fun provideItmInterceptor(tokenProvider: TokenProvider, appAuthConfig: AppAuthConfig) =
-            ItmInterceptor(tokenProvider, ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.VERSION_NAME), appAuthConfig)
+    fun provideItmInterceptor(tokenProvider: TokenProvider) =
+            ItmInterceptor(tokenProvider, ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.VERSION_NAME))
 
     @Provides
     @Singleton
@@ -93,11 +92,6 @@ class NetworkModule {
                 .client(okHttpClient)
                 .build()
     }
-
-    @Singleton
-    @Provides
-    fun provideAppAuthConfig(authStateManager: AuthStateManager, authorizationService: AuthorizationService) =
-            AppAuthConfig(authStateManager, authorizationService)
 
     @Provides
     @Singleton

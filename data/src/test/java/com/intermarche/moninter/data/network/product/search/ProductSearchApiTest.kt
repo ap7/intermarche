@@ -35,7 +35,7 @@ class ProductSearchApiTest {
     fun should_parse_search_response() {
         mockServer.setDispatcher { request ->
             when {
-                request.path.startsWith("/rechercheproduits/v1/pdvs/pdvId/products/byKeywordAndCategory") -> {
+                request.path.startsWith("/rechercheproduits/v2/pdvs/pdvId/products/byKeywordAndCategory") -> {
                     ProductSearchApiTest::class.java.classLoader.getResourceAsStream("search.json").use { stream ->
                         MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
                     }
@@ -44,7 +44,7 @@ class ProductSearchApiTest {
             }
         }
         val observer = TestObserver<ProductsSearchResponse>()
-        api.search("pdvId", "", 1, 1, 20, anyRequestBody).subscribe(observer)
+        api.search("pdvId", anyRequestBody).subscribe(observer)
         observer.assertValue { (metadata) -> metadata.totalProductCount == 135 }
         observer.assertValue { value -> value.products.size == 20 }
         observer.assertValue { value ->
@@ -76,4 +76,4 @@ class ProductSearchApiTest {
     }
 }
 
-val anyRequestBody = ProductSearchRequest("PRIX", "CROISSANT", listOf())
+val anyRequestBody = ProductSearchRequest(null, null, 0, 0,"PRIX", "CROISSANT", listOf())

@@ -8,11 +8,7 @@ import retrofit2.http.Query
 
 interface ProductSearchApi {
 
-    @POST("rechercheproduits/v1/pdvs/{storeId}/products/byKeywordAndCategory")
+    @POST("rechercheproduits/v2/pdvs/{storeId}/products/byKeywordAndCategory")
     fun search(@Path("storeId") posId: String,
-               @Query("keyword") query: String?,
-               @Query("categoryId") categoryId: Int?,
-               @Query("page") pageIndex: Int,
-               @Query("size") pageSize: Int,
                @Body body: ProductSearchRequest): Single<ProductsSearchResponse>
 }

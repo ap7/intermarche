@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<com.intermarche.moninter.ui.home.view.HomeStoreLayout android:id="@+id/home_store_layout"
+                                                       xmlns:android="http://schemas.android.com/apk/res/android"
+                                                       xmlns:app="http://schemas.android.com/apk/res-auto"
+                                                       xmlns:tools="http://schemas.android.com/tools"
+                                                       android:layout_width="match_parent"
+                                                       android:layout_height="wrap_content"
+                                                       android:gravity="center_vertical"
+                                                       android:orientation="vertical"
+                                                       android:paddingBottom="@dimen/value_8dp"
+                                                       android:paddingEnd="@dimen/value_16dp"
+                                                       android:paddingStart="@dimen/value_16dp"
+                                                       android:paddingTop="@dimen/value_8dp"
+                                                       tools:context=".ui.home.view.HomeActivity">
+
+    <ImageView
+        android:id="@+id/home_store_image"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:tint="@color/intermarche_black"
+        app:layout_constraintBottom_toBottomOf="@+id/home_store_schedules"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/home_store_name"
+        app:srcCompat="@drawable/ic_store"/>
+
+    <TextView
+        android:id="@+id/home_store_name"
+        style="@style/AppTheme.TextAppearance.Title.H4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/value_4dp"
+        android:layout_marginStart="@dimen/value_16dp"
+        android:maxLines="1"
+        app:layout_constraintStart_toEndOf="@+id/home_store_image"
+        tools:text="Express Intermarché Paris"/>
+
+    <TextView
+        android:id="@+id/home_store_schedules"
+        style="@style/AppTheme.TextAppearance"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/value_4dp"
+        android:maxLines="1"
+        app:layout_constraintStart_toStartOf="@+id/home_store_name"
+        app:layout_constraintTop_toBottomOf="@+id/home_store_name"
+        tools:text="Ouvert jusqu'à 20h"/>
+
+</com.intermarche.moninter.ui.home.view.HomeStoreLayout>

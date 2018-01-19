@@ -17,8 +17,8 @@ import com.intermarche.moninter.ui.Field.PasswordField
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.account.signin.SignInActivity
+import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
-import com.intermarche.moninter.ui.home.HomeActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.widget.LoadingButton

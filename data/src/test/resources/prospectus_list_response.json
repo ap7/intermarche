@@ -1,0 +1,48 @@
+{
+  "response": 200,
+  "message": "API_KEY_OK",
+  "catalogs": [
+    {
+      "name": "Les 4 semaines les moins chères de France",
+      "catalogid": 3255,
+      "zero_couv": "https://intermarche.webalogues.fr/uploads/catalog/3255/images/3/0.jpg",
+      "cataloglink": "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
+      "typeid": 1,
+      "start_date": "20180112T000006+0100",
+      "end_date": "20180121T235506+0100",
+      "validity_start_date": "20180116T000006+0100",
+      "validity_end_date": "20180121T235506+0100",
+      "first_page": "https://www.intermarche.com/home/prospectus.html/proximite/uploads/catalog/3255/images/3/0.jpg",
+      "total_pages": 86,
+      "last_modified": "20180115T103603+0100"
+    },
+    {
+      "name": "En gros, c'est moins cher.",
+      "catalogid": 3257,
+      "zero_couv": "https://intermarche.webalogues.fr/uploads/catalog/3257/images/3/0.jpg",
+      "cataloglink": "https://www.intermarche.com/home/prospectus.html/proximite/0118MGGros_Volume?v=v01",
+      "typeid": 1,
+      "start_date": "20180105T000044+0100",
+      "end_date": "20180121T235523+0100",
+      "validity_start_date": "20180109T000023+0100",
+      "validity_end_date": "20180121T235523+0100",
+      "first_page": "https://www.intermarche.com/home/prospectus.html/proximite/uploads/catalog/3257/images/3/0.jpg",
+      "total_pages": 20,
+      "last_modified": "20180104T090645+0100"
+    },
+    {
+      "name": "Qui a dit que le petit déj devait être petit ?",
+      "catalogid": 3290,
+      "zero_couv": "https://intermarche.webalogues.fr/uploads/catalog/3290/images/3/0.jpg",
+      "cataloglink": "https://www.intermarche.com/home/prospectus.html/proximite/0118MGPetit_Dejeuner?v=v01",
+      "typeid": 1,
+      "start_date": "20180112T000014+0100",
+      "end_date": "20180128T235514+0100",
+      "validity_start_date": "20180116T000014+0100",
+      "validity_end_date": "20180128T235514+0100",
+      "first_page": "https://www.intermarche.com/home/prospectus.html/proximite/uploads/catalog/3290/images/3/0.jpg",
+      "total_pages": 24,
+      "last_modified": "20180111T165622+0100"
+    }
+  ]
+}

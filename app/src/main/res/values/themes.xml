@@ -86,4 +86,9 @@
         <item name="android:windowIsFloating">true</item>
         <item name="android:backgroundDimEnabled">false</item>
     </style>
+
+    <!-- Home -->
+    <style name="AppTheme.Home">
+        <item name="android:windowBackground">@color/off_white</item>
+    </style>
 </resources>

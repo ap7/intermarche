@@ -17,6 +17,7 @@ import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.store.StoreApi
+import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum
@@ -163,6 +164,15 @@ class NetworkModule {
         return buildRetrofit(okHttpClient = okHttpClient,
                              baseUrl = BuildConfig.APP_VERSION_API_BASE_URL,
                              gsonConverterFactory = gsonConverterFactory).create(AppVersioningApi::class.java)
+
+    }
+
+    @Provides
+    @Singleton
+    fun provideProspectusApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory): ProspectusApi {
+        return buildRetrofit(okHttpClient = okHttpClient,
+                             baseUrl = BuildConfig.APP_PROSPECTUS_API_BASE_URL,
+                             gsonConverterFactory = gsonConverterFactory).create(ProspectusApi::class.java)
 
     }
 }

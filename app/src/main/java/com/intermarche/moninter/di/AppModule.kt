@@ -51,6 +51,7 @@ import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.system.ApplicationInfos
 import com.intermarche.moninter.system.StringResource
@@ -224,8 +225,12 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideHomeViewModel(shoppingCart: ShoppingCart, locale: Locale, localPreferences: LocalPreferences): HomeViewModel {
-        return HomeViewModel(shoppingCart, locale, localPreferences)
+    fun provideHomeViewModel(shoppingCart: ShoppingCart,
+                             locale: Locale,
+                             localPreferences: LocalPreferences,
+                             prospectusRepository: ProspectusRepository,
+                             stringResource: StringResource): HomeViewModel {
+        return HomeViewModel(shoppingCart, locale, localPreferences, prospectusRepository, stringResource)
     }
 
     @Provides

@@ -6,7 +6,6 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.ui.shared.views.ImageOption
-import com.intermarche.moninter.ui.shared.views.cancelLoading
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.utils.go
@@ -62,7 +61,6 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
     }
 
     override fun unbindItem() {
-        imageView.cancelLoading()
         quantityView.removeOnClickListener()
         deleteView.removeOnClickListener()
     }

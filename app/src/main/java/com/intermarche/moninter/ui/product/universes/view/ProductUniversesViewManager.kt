@@ -6,7 +6,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.views.ImageOption
-import com.intermarche.moninter.ui.shared.views.cancelLoading
 import com.intermarche.moninter.ui.shared.views.loadResource
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.SimpleDelegate
@@ -62,7 +61,6 @@ class ProductUniversesViewManager(view: View, onCategoryClick: (UiCategory) -> U
         }
 
         override fun unbindItem() {
-            imageView.cancelLoading()
             view.removeOnClickListener()
         }
     }

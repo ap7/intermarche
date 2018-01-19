@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:tools="http://schemas.android.com/tools"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:gravity="top"
+              android:orientation="vertical"
+              android:paddingBottom="@dimen/value_24dp"
+              android:paddingEnd="@dimen/value_16dp"
+              android:paddingStart="@dimen/value_16dp"
+              android:paddingTop="@dimen/value_24dp"
+              tools:context=".ui.home.view.HomeActivity">
+
+    <TextView style="@style/AppTheme.TextAppearance.Title.H3"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="@string/home_prospectus_title"/>
+
+    <HorizontalScrollView android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:layout_marginTop="@dimen/value_32dp">
+
+        <LinearLayout android:id="@+id/home_prospectuses"
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:orientation="horizontal"/>
+    </HorizontalScrollView>
+</LinearLayout>

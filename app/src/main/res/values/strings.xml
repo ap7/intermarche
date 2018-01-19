@@ -136,10 +136,15 @@
 
     <string name="favourite_title">Habituels</string>
 
+
+    <!-- Home -->
     <string name="home_action_search">Rechercher</string>
     <string name="home_change_store">Changer de magasin</string>
     <string name="home_pick_store">Sélectionner un magasin</string>
+    <string name="home_prospectus_title">Catalogues des promotions</string>
+    <string name="home_prospectus_list_item_validity">Du %1$s au %2$s</string>
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
+
 
     <string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
     <string name="loyalty_advantages_title">Retrouver mes avantages</string>

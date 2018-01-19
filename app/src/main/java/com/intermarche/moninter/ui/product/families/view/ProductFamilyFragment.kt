@@ -86,7 +86,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onResume() {
         super.onResume()
-        disposables += viewModel.observeProductList(parentCategory)
+        disposables += viewModel.observeProductList(context, parentCategory)
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { (results, filters, totalCount) ->
                     this.filters = filters

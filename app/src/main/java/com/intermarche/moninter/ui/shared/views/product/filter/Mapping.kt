@@ -30,7 +30,8 @@ private fun Query.Filter.toUiModel(context: Context) = UiFilter(
         name = name,
         label = SpannableStringBuilder()
                 .append(name)
-                .append(SpannableString(productCount.toString()).apply {
+                .append(' ')
+                .append(SpannableString("($productCount)").apply {
                     setSpan(TextAppearanceSpan(context, R.style.AppTheme_TextAppearance_Legend), 0, length, Spanned.SPAN_INCLUSIVE_EXCLUSIVE)
                 })
 )

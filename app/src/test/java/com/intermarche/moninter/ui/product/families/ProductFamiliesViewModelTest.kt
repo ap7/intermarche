@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.product.families
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.update
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -20,9 +19,6 @@ import com.intermarche.moninter.utils.then
 import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
 import java.util.Locale
 
 class ProductFamiliesViewModelTest {

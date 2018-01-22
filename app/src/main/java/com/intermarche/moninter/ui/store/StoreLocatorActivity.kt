@@ -77,6 +77,11 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             }
             source.startActivityForResult(intent, requestCode)
         }
+
+        fun createIntent(source: Activity, storeType: StoreType = StoreType.DRIVE) : Intent =
+                source.intentFor<StoreLocatorActivity>().apply {
+                    putExtra(EXTRA_STORE_TYPE, storeType.value)
+                }
     }
 
     private val coordinatorView by bindView<View>(R.id.store_locator_coordinator)

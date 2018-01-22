@@ -65,7 +65,6 @@ class ItmConnectActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         disposable.dispose()
-        itmConnectProvider.authorizationService.dispose()
         super.onDestroy()
     }
 

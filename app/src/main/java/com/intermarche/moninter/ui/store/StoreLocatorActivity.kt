@@ -40,6 +40,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.createAlertDialog
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.SearchLayoutManager.OnQueryListener
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.store.StoreCellLayout.Model
@@ -140,13 +141,16 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                     viewModel.saveStore(store, storeType).subscribeOn(ItmSchedulers.io())
                             .observeOn(ItmSchedulers.mainThread())
                             .subscribe({
-                                           Toast.makeText(this@StoreLocatorActivity, R.string.store_locator_store_update_toast, Toast.LENGTH_SHORT).show()
+                                           Timber.i("Store updated")
                                            setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, Parcels.wrap(store)) })
                                            finish()
                                        },
                                        { throwable ->
-                                           Timber.e(throwable)
-                                           Toast.makeText(this@StoreLocatorActivity, R.string.error_ws, Toast.LENGTH_SHORT).show()
+                                           Timber.e("Store failed to update: $throwable")
+                                           showAlertDialog {
+                                               setTitle(getString(R.string.error_ws))
+                                               setPositiveButton(getString(R.string.ok)) { dialogInterface, _ -> dialogInterface.dismiss() }
+                                           }
                                        })
 
                 }

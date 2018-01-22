@@ -26,7 +26,6 @@ import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.functions.BiFunction
-import timber.log.Timber
 import java.util.Locale
 
 class StoreLocatorViewModel(private val locationSource: LocationSource,
@@ -130,34 +129,24 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
     fun saveStore(store: Store, storeType: StoreType): Completable {
         when (storeType) {
             DRIVE -> {
-                if (userProfile.getAuthProfile() != null) {
-                    return userProfile.getAuthProfile()!!.let {
-                        Timber.e("Store: Saving")
+                return if (userProfile.getAuthProfile() != null) {
+                    userProfile.getAuthProfile()!!.let {
                         accountService.updateAccount(it.accountId, AccountRequestBuilder.createAccount {
                             storeId = store.id
                         }).doOnComplete {
-                            Timber.e("Store: Saved")
                             userProfile.saveDriveStore(store)
-                        }.doOnError {
-                            Timber.e("Store: ERROR TO HANDLE")
                         }
                     }
-                }
-                else {
-                        return Completable.create { emitter ->
-                            userProfile.saveDriveStore(store)
-                            emitter.onComplete()
-                        }
+                } else {
+                    Completable.create { emitter ->
+                        userProfile.saveDriveStore(store)
+                        emitter.onComplete()
+                    }
                 }
             }
             LOYALTY -> {
                 return Completable.create { emitter ->
                     userProfile.saveLoyaltyStore(store)
-                    emitter.onComplete()
-                }
-            }
-            else -> {
-                return Completable.create { emitter ->
                     emitter.onComplete()
                 }
             }

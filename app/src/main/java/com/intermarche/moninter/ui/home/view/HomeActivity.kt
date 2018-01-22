@@ -2,11 +2,8 @@ package com.intermarche.moninter.ui.home.view
 
 import android.app.Activity
 import android.os.Bundle
-import android.support.v7.widget.PopupMenu
-import android.view.MenuItem
 import android.view.View
 import android.widget.ImageView
-import android.widget.PopupMenu.OnMenuItemClickListener
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.safeSubscribe
@@ -15,7 +12,6 @@ import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
-import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -26,10 +22,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 
-class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true), OnMenuItemClickListener {
-    override fun onMenuItemClick(item: MenuItem?): Boolean {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
-    }
+class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<HomeActivity>()
@@ -79,6 +72,4 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         super.onPause()
         disposables.clear()
     }
-
-
 }

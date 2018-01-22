@@ -101,7 +101,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
 
     fun nextPage(): Unit {
         val currentParams = queryParams.value
-        val lastPage = if(resultRelay.hasValue()) {
+        val lastPage = if (resultRelay.hasValue()) {
             resultRelay.value.lastPageIndex
         } else {
             Timber.w("Next page was requested when latest result never existed...")
@@ -117,4 +117,4 @@ internal fun List<UiFilterGroup>.mapWithSelections(selectedFilters: List<Query.F
 
 internal fun List<UiFilterGroup>.toSelectedFilters() = flatMap { it.filters }.filter { it.isSelected }.map { it.filter }
 
-data class ProductListResult(val products: List<ProductCellLayout.Model>, val filters: List<UiFilterGroup>, val totalProductCount: Int, val lastPageIndex:Int)
+data class ProductListResult(val products: List<ProductCellLayout.Model>, val filters: List<UiFilterGroup>, val totalProductCount: Int, val lastPageIndex: Int)

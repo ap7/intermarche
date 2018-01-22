@@ -20,7 +20,12 @@ enum class Mode {
     SEARCH, CATEGORY
 }
 
-private fun Query.Filter.toUiModel() = UiFilter(this, name, "$name ($productCount)")
+private fun Query.Filter.toUiModel() = UiFilter(
+        filter = this,
+        name = name,
+        quantityLabel = "($productCount)",
+        desc = "$name ($productCount)"
+)
 
 private fun Query.Filter.Type.toName(mode: Mode): Int = when (this) {
     Query.Filter.Type.BRAND -> R.string.search_filter_group_brands

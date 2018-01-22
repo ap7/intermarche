@@ -4,10 +4,15 @@ import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.support.v7.widget.Toolbar
+import android.text.SpannableString
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.TextAppearanceSpan
 import android.view.View
 import android.widget.CheckBox
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.style
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.SimpleDelegate
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
@@ -142,8 +147,8 @@ class FilterGroupListViewManager(private val header: HeaderViewManager,
 /*  Filter ViewManager  */
 /* ******************** */
 
-class FilterListViewManager(private val header: HeaderViewManager,
-                            private val recyclerView: RecyclerView,
+class FilterListViewManager(header: HeaderViewManager,
+                            recyclerView: RecyclerView,
                             filterGroupName: Int,
                             filters: List<UiFilter>,
                             onFilterSelectionChange: (UiFilter, isSelected: Boolean) -> Unit) {
@@ -160,7 +165,13 @@ class FilterListViewManager(private val header: HeaderViewManager,
         private val checkBox by view.bindView<CheckBox>(R.id.search_filter_checkbox)
 
         override fun bindItem(item: UiFilter) {
-            nameView.text = item.name
+            nameView.text = SpannableStringBuilder()
+                    .append(item.name)
+                    .append(' ')
+                    .append(SpannableString(item.quantityLabel).apply {
+                        setSpan(TextAppearanceSpan(view.context, style.AppTheme_TextAppearance_Legend), 0, length, Spanned.SPAN_INCLUSIVE_EXCLUSIVE)
+                    })
+            nameView.contentDescription = item.desc
             view.setOnClickListener {
                 onFilterSelectionChange(item, !checkBox.isChecked)
                 checkBox.isChecked = item.isSelected

@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.product.search.Query
 import org.junit.Before
 import org.junit.Test
 
-
 class MappingTest {
 
     lateinit var data: Data
@@ -19,38 +18,40 @@ class MappingTest {
     fun should_convert_filter_for_search() {
         val filters = data.all
         val expectedUiFilters = listOf(UiFilterGroup(R.string.search_filter_group_brands,
-                                                     listOf(UiFilter(data.filter41, "nom41", "nom41 (410)"),
-                                                            UiFilter(data.filter22, "nom22", "nom22 (220)"))),
+                                                     listOf(UiFilter(data.filter41, "nom41", "nom41 (410)", "(410)"),
+                                                            UiFilter(data.filter22, "nom22", "nom22 (220)", "(220)"))),
                                        UiFilterGroup(R.string.search_filter_group_universes,
-                                                     listOf(UiFilter(data.filter11, "nom11", "nom11 (110)"),
-                                                            UiFilter(data.filter32, "nom32", "nom32 (320)"))),
+                                                     listOf(UiFilter(data.filter11, "nom11", "nom11 (110)", "(110)"),
+                                                            UiFilter(data.filter32, "nom32", "nom32 (320)", "(320)"))),
                                        UiFilterGroup(R.string.search_filter_group_criterias,
-                                                     listOf(UiFilter(data.filter31, "nom31", "nom31 (310)"),
-                                                            UiFilter(data.filter12, "nom12", "nom12 (120)"))),
+                                                     listOf(UiFilter(data.filter31, "nom31", "nom31 (310)", "(310)"),
+                                                            UiFilter(data.filter12, "nom12", "nom12 (120)", "(120)"))),
                                        UiFilterGroup(R.string.search_filter_group_promos,
-                                                     listOf(UiFilter(data.filter21, "nom21", "nom21 (210)"),
-                                                            UiFilter(data.filter42, "nom42", "nom42 (420)"))))
+                                                     listOf(UiFilter(data.filter21, "nom21", "nom21 (210)", "(210)"),
+                                                            UiFilter(data.filter42, "nom42", "nom42 (420)", "(420)"))))
 
-        Truth.assertThat(filters.toUiModel(Mode.SEARCH)).isEqualTo(expectedUiFilters)
+        // Lazily compare data class toString(), because labels are Spannables and not Strings.
+        Truth.assertThat(filters.toUiModel(Mode.SEARCH).toString()).isEqualTo(expectedUiFilters.toString())
     }
 
     @Test
     fun should_convert_filter_for_families() {
         val filters = data.all
         val expectedUiFilters = listOf(UiFilterGroup(R.string.search_filter_group_brands,
-                                                     listOf(UiFilter(data.filter41, "nom41", "nom41 (410)"),
-                                                            UiFilter(data.filter22, "nom22", "nom22 (220)"))),
+                                                     listOf(UiFilter(data.filter41, "nom41", "nom41 (410)", "(410)"),
+                                                            UiFilter(data.filter22, "nom22", "nom22 (220)", "(220)"))),
                                        UiFilterGroup(R.string.search_filter_group_subfamilies,
-                                                     listOf(UiFilter(data.filter11, "nom11", "nom11 (110)"),
-                                                            UiFilter(data.filter32, "nom32", "nom32 (320)"))),
+                                                     listOf(UiFilter(data.filter11, "nom11", "nom11 (110)", "(110)"),
+                                                            UiFilter(data.filter32, "nom32", "nom32 (320)", "(320)"))),
                                        UiFilterGroup(R.string.search_filter_group_criterias,
-                                                     listOf(UiFilter(data.filter31, "nom31", "nom31 (310)"),
-                                                            UiFilter(data.filter12, "nom12", "nom12 (120)"))),
+                                                     listOf(UiFilter(data.filter31, "nom31", "nom31 (310)", "(310)"),
+                                                            UiFilter(data.filter12, "nom12", "nom12 (120)", "(120)"))),
                                        UiFilterGroup(R.string.search_filter_group_promos,
-                                                     listOf(UiFilter(data.filter21, "nom21", "nom21 (210)"),
-                                                            UiFilter(data.filter42, "nom42", "nom42 (420)"))))
+                                                     listOf(UiFilter(data.filter21, "nom21", "nom21 (210)", "(210)"),
+                                                            UiFilter(data.filter42, "nom42", "nom42 (420)", "(420)"))))
 
-        Truth.assertThat(filters.toUiModel(Mode.CATEGORY)).isEqualTo(expectedUiFilters)
+        // Lazily compare data class toString(), because labels are Spannables and not Strings.
+        Truth.assertThat(filters.toUiModel(Mode.CATEGORY).toString()).isEqualTo(expectedUiFilters.toString())
     }
 
     @Test

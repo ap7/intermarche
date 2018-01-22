@@ -209,7 +209,7 @@ class ProductListViewModelTest {
 
         // When
         viewModel.nextPage()
-        viewModel.setFilters(listOf(UiFilterGroup(1, listOf(UiFilter(mock(), "name", "label", true)))))
+        viewModel.setFilters(listOf(UiFilterGroup(1, listOf(UiFilter(mock(), "name", "label", "q1", true)))))
 
         // Then
         testObserver.assertValueCount(3)
@@ -232,7 +232,7 @@ class ProductListViewModelTest {
 
         val testObserver1 = viewModel.observeProductList(category).test()
         viewModel.nextPage()
-        viewModel.setFilters(listOf(UiFilterGroup(1, listOf(UiFilter(mock(), "name", "label", true)))))
+        viewModel.setFilters(listOf(UiFilterGroup(1, listOf(UiFilter(mock(), "name", "label", "q1", true)))))
 
         // When
         val testObserver2 = viewModel.observeProductList(category).test()

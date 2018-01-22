@@ -4,6 +4,8 @@ import android.graphics.Typeface
 import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
+import com.intermarche.moninter.data.network.account.AccountRequestBuilder
+import com.intermarche.moninter.data.network.account.AccountService
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
@@ -19,14 +21,17 @@ import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import com.intermarche.moninter.utils.DistanceFormatter
 import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
+import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.functions.BiFunction
+import timber.log.Timber
 import java.util.Locale
 
 class StoreLocatorViewModel(private val locationSource: LocationSource,
                             private val placeSearch: PlaceSearch,
+                            private val accountService: AccountService,
                             private val storeRepository: StoreRepository,
                             private val userProfile: UserProfile,
                             private val locale: Locale) {
@@ -122,10 +127,40 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
         return errorsRelay
     }
 
-    fun saveStore(store: Store, storeType: StoreType) {
+    fun saveStore(store: Store, storeType: StoreType): Completable {
         when (storeType) {
-            DRIVE -> userProfile.saveDriveStore(store)
-            LOYALTY -> userProfile.saveLoyaltyStore(store)
+            DRIVE -> {
+                if (userProfile.getAuthProfile() != null) {
+                    return userProfile.getAuthProfile()!!.let {
+                        Timber.e("Store: Saving")
+                        accountService.updateAccount(it.accountId, AccountRequestBuilder.createAccount {
+                            storeId = store.id
+                        }).doOnComplete {
+                            Timber.e("Store: Saved")
+                            userProfile.saveDriveStore(store)
+                        }.doOnError {
+                            Timber.e("Store: ERROR TO HANDLE")
+                        }
+                    }
+                }
+                else {
+                        return Completable.create { emitter ->
+                            userProfile.saveDriveStore(store)
+                            emitter.onComplete()
+                        }
+                }
+            }
+            LOYALTY -> {
+                return Completable.create { emitter ->
+                    userProfile.saveLoyaltyStore(store)
+                    emitter.onComplete()
+                }
+            }
+            else -> {
+                return Completable.create { emitter ->
+                    emitter.onComplete()
+                }
+            }
         }
     }
 

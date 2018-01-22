@@ -31,6 +31,7 @@ import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.ServiceUnavailableException
+import com.intermarche.moninter.data.network.account.AccountService
 import com.intermarche.moninter.data.network.store.NetworkStoreRepository
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.LatLon
@@ -78,7 +79,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             source.startActivityForResult(intent, requestCode)
         }
 
-        fun createIntent(source: Activity, storeType: StoreType = StoreType.DRIVE) : Intent =
+        fun createIntent(source: Activity, storeType: StoreType = StoreType.DRIVE): Intent =
                 source.intentFor<StoreLocatorActivity>().apply {
                     putExtra(EXTRA_STORE_TYPE, storeType.value)
                 }
@@ -92,8 +93,9 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     private lateinit var storeMapManager: StoreMapManager
     private lateinit var filterDrawerManager: FilterDrawerManager
 
-    @Inject
-    lateinit var userProfile: UserProfile
+    @Inject lateinit var userProfile: UserProfile
+    @Inject lateinit var accountService: AccountService
+
     private val viewModel by unsafeLazy {
         StoreLocatorViewModel(
                 locationSource = AndroidLocationSource(this,
@@ -104,6 +106,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                                         .enableAutoManage(this, this)
                                                         .build(),
                                                 Geocoder(this, Locale.getDefault())),
+                accountService = accountService,
                 storeRepository = NetworkStoreRepository(HttpApiFactory(BuildConfig.STORE_API_BASE_URL).createHttpAPi()),
                 userProfile = userProfile,
                 locale = Locale.getDefault()
@@ -134,10 +137,18 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         storeListLayoutManager = StoreListLayoutManager(coordinatorView).apply {
             onStoreClickListener = object : OnStoreClickListener {
                 override fun onStoreChosen(store: Store) {
-                    viewModel.saveStore(store, storeType)
-                    Toast.makeText(this@StoreLocatorActivity, R.string.store_locator_store_update_toast, Toast.LENGTH_SHORT).show()
-                    setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, Parcels.wrap(store)) })
-                    finish()
+                    viewModel.saveStore(store, storeType).subscribeOn(ItmSchedulers.io())
+                            .observeOn(ItmSchedulers.mainThread())
+                            .subscribe({
+                                           Toast.makeText(this@StoreLocatorActivity, R.string.store_locator_store_update_toast, Toast.LENGTH_SHORT).show()
+                                           setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, Parcels.wrap(store)) })
+                                           finish()
+                                       },
+                                       { throwable ->
+                                           Timber.e(throwable)
+                                           Toast.makeText(this@StoreLocatorActivity, R.string.error_ws, Toast.LENGTH_SHORT).show()
+                                       })
+
                 }
 
                 override fun onStoreClick(store: Model) {

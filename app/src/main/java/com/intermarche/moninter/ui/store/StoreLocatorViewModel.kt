@@ -91,7 +91,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                                 distance = distance,
                                 store = it
                         )
-                    }.fold(StoreServiceFilter(FilterAlgorithm())) { filter, model -> filter.apply { add(model) } }
+                    }.fold(StoreServiceFilter()) { filter, model -> filter.apply { add(model) } }
                 }
         return Observable.combineLatest(
                 storesNearBy.toObservable(), storeServiceFilterRelay,

@@ -1,38 +1,59 @@
 package com.intermarche.moninter.ui.store
 
+import com.google.common.truth.Truth
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
+import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
+import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
+import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.Companion
+import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DRIVE24
+import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.FUEL
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Maybe
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import io.reactivex.schedulers.Schedulers
+import org.hamcrest.CoreMatchers
+import org.hamcrest.CoreMatchers.equalTo
+import org.junit.Assert.assertThat
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito
-import org.mockito.Mock
 import org.mockito.Mockito
-import org.mockito.junit.MockitoJUnitRunner
+import org.mockito.Mockito.verify
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.util.Locale
 
-@RunWith(MockitoJUnitRunner.Silent::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class StoreLocatorViewModelTest {
 
     private lateinit var viewModel: StoreLocatorViewModel
 
-    @Mock private lateinit var locationSource: LocationSource
-    @Mock private lateinit var placeSearch: PlaceSearch
-    @Mock private lateinit var storeRepository: StoreRepository
-    @Mock private lateinit var userProfilePref: UserProfile
+    private var locationSource: LocationSource = mock()
+    private var placeSearch: PlaceSearch = mock()
+    private var storeRepository: StoreRepository = mock()
+    private var userProfilePref: UserProfile = mock()
+
     private val locale = Locale.FRANCE
+
     @Before
     fun before() {
         viewModel = StoreLocatorViewModel(locationSource, placeSearch, storeRepository, userProfilePref, locale)
+        ItmSchedulers.initForTests()
     }
 
     @Test
@@ -117,4 +138,174 @@ class StoreLocatorViewModelTest {
         testObserver.assertValue { it == expected }
         testObserver.assertNotComplete()
     }
+
+    @Test
+    fun should_search_place_by_geocode_id_when_new_place_query_with_id() {
+        // Given
+        val observable = viewModel.observePlaceSearchResult().test()
+        val placeQuery = PlaceQuery("id", "text")
+        val address = PlaceSearch.Address("Address", LatLon(1.0, 2.0))
+
+        given(placeSearch.getPlaceByIdSingle(eq("id"))).willReturn(Single.just(address))
+
+        // When
+        viewModel.newPlaceQuery(placeQuery)
+
+        // Then
+        observable.assertValueCount(1)
+                .assertNoErrors()
+                .assertValueAt(0) { it == address }
+
+    }
+
+    @Test
+    fun should_geocode_search_fail_silently_and_publish_error_when_error_occurs() {
+        // Given
+        val observable = viewModel.observePlaceSearchResult().test()
+        val errors = viewModel.observeErrors().test()
+        val placeQuery = PlaceQuery("id", "text")
+
+        given(placeSearch.getPlaceByIdSingle(eq("id"))).willReturn(Single.error(RuntimeException("For tests")))
+
+        // When
+        viewModel.newPlaceQuery(placeQuery)
+
+        // Then
+        observable.assertValueCount(0)
+        errors.assertValueCount(1)
+                .assertValueAt(0) { it is RuntimeException }
+    }
+
+    @Test
+    fun should_search_place_by_geocode_text_when_new_place_query_without_id() {
+        // Given
+        val placeQuery = PlaceQuery(null, "searchText")
+        val address = PlaceSearch.Address("Address", LatLon(1.0, 2.0))
+        given(placeSearch.geocodeSingle(eq("searchText"), any())).willReturn(Maybe.fromSingle(Single.just(address)))
+
+        val observable = viewModel.observePlaceSearchResult().test()
+
+        // When
+        viewModel.newPlaceQuery(placeQuery)
+
+        // Then
+        observable.assertValueCount(1)
+                .assertNoErrors()
+                .assertValueAt(0) { it == address }
+
+    }
+
+    @Test
+    fun should_filter_stores_when_accepting_a_filter() {
+        // Given
+        val center = LatLon(0.0, 0.0)
+        val bounds = LatLonBounds(center, center)
+        val minResults = 10
+
+        given(storeRepository.searchStores(any())).willReturn(Single.just(listOf(
+                storeDrive24Fuel, storeDrive24, storeFuel
+        )))
+
+        val observable = viewModel.requestStoresNearby(center, bounds, minResults).test()
+
+        // When
+        viewModel.filterStores(listOf(DRIVE24, FUEL))
+
+        // Then
+        observable
+                .assertNoErrors()
+                .assertValueCount(2)
+                .assertValueAt(1) { it.filteredStores.size == 1 && it.filteredStores[0].store == storeDrive24Fuel }
+
+    }
+
+    @Test
+    fun should_save_store_to_drive_store_when_store_is_DRIVE() {
+        // Given
+        val store = storeDrive24
+        val type = StoreType.DRIVE
+
+        // When
+        viewModel.saveStore(store, type)
+
+        // Then
+        verify(userProfilePref).saveDriveStore(eq(store))
+
+    }
+
+    @Test
+    fun should_save_store_to_loyalty_store_when_store_is_LOYALTY() {
+        // Given
+        val store = storeDrive24
+        val type = StoreType.LOYALTY
+
+        // When
+        viewModel.saveStore(store, type)
+
+        // Then
+        verify(userProfilePref).saveLoyaltyStore(eq(store))
+
+    }
+
+    @Test
+    fun should_get_DRIVE_or_LOYALTY_store_when_asking_for_each_type() {
+        // Given
+        given(userProfilePref.getLoyaltyStore()).willReturn(storeFuel)
+        given(userProfilePref.getDriveStore()).willReturn(storeDrive24)
+
+        // When
+        val loyaltyStore = viewModel.getStore(StoreType.LOYALTY)
+        val driveStore = viewModel.getStore(StoreType.DRIVE)
+
+        // Then
+        assertThat(loyaltyStore, equalTo(storeFuel))
+        assertThat(driveStore, equalTo(storeDrive24))
+    }
+
+    private val mockAddress = Store.Address("address", "additional", LatLon(0.0, 0.0), "postCode", "townLabel")
+
+    private val storeDrive24Fuel = Store(
+            id = "storeDrive24Fuel",
+            tradeNameLabel = "storeDrive24Fuel",
+            modelLabel = "storeDrive24Fuel",
+            contact = null,
+            address = mockAddress,
+            services = listOf(
+                    Store.Service("ess24", "fuel")
+            ),
+            eCommerceServices = listOf(
+                    ECommerceService(accessMode = Store.AccessMode.DRIVE24)
+            ),
+            openingDays = null,
+            distance = 1
+    )
+
+    private val storeDrive24 = Store(
+            id = "storeDrive24",
+            tradeNameLabel = "storeDrive24",
+            modelLabel = "storeDrive24",
+            contact = null,
+            address = mockAddress,
+            services = null,
+            eCommerceServices = listOf(
+                    ECommerceService(accessMode = Store.AccessMode.DRIVE24)
+            ),
+            openingDays = null,
+            distance = 1
+    )
+
+    private val storeFuel = Store(
+            id = "storeFuel",
+            tradeNameLabel = "storeFuel",
+            modelLabel = "storeFuel",
+            contact = null,
+            address = mockAddress,
+            services = listOf(
+                    Store.Service("ess24", "fuel")
+            ),
+            eCommerceServices = null,
+            openingDays = null,
+            distance = 1
+    )
+
 }

@@ -39,6 +39,6 @@ class UiProspectusTest {
                                     catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01"
         )
         // Then
-        Truth.assertThat(prospectus.toUiProspectus(stringResource)).isEqualTo(expected)
+        Truth.assertThat(prospectus.toUiProspectus(stringResource, ZoneId.of("+01:00"))).isEqualTo(expected)
     }
 }

@@ -1,5 +1,7 @@
 package com.intermarche.moninter.data.network.product.search
 
+import com.intermarche.moninter.data.network.product.toProduct
+import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
@@ -35,5 +37,11 @@ internal fun Int.toFilterType(): Query.Filter.Type = when (this) {
 }
 
 internal fun Query.Filter.toJson() = ProductSearchFilterJson(id, type.toJson(), name, productCount)
+
+internal fun ProductsSearchResponseJson.toProductList() = ProductList(metadata.totalProductCount,
+                                                                      metadata.currentPage,
+                                                                      metadata.totalPages,
+                                                                      products.map { it.toProduct() },
+                                                                      filters.map { it.toFilter() })
 
 internal fun ProductSearchFilterJson.toFilter() = Query.Filter(id, type.toFilterType(), name, productCount)

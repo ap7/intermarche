@@ -61,6 +61,11 @@ class MappingTest {
         Truth.assertThat(4.toFilterType()).isEqualTo(Query.Filter.Type.CATEGORY)
     }
 
+    @Test(expected = IllegalArgumentException::class)
+    fun should_map_fancy_int_to_filter_category() {
+        5.toFilterType()
+    }
+
     @Test
     fun should_map_filter_brand_to_json() {
         Truth.assertThat(Query.Filter.Type.BRAND.toJson()).isEqualTo(1)

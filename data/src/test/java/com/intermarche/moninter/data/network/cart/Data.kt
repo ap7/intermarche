@@ -1,4 +1,4 @@
-package com.intermarche.moninter.network.cart
+package com.intermarche.moninter.data.network.cart
 
 import com.intermarche.moninter.data.network.cart.EventJson
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson

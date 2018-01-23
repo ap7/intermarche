@@ -1,18 +1,19 @@
-package com.intermarche.moninter.network.loyalty
+package com.intermarche.moninter.data.network.loyalty
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.network.HttpApiFactory
-import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
-import com.intermarche.moninter.data.network.loyalty.LoyaltyResponseJson
-import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.utils.MockServer
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.then
+import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse
@@ -55,7 +56,7 @@ class NetworkLoyaltyRepositoryTest {
     }
 
     @Test
-    fun should_parse_body() {
+    fun should_parse_get_loyalty_infos_body() {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(200).setBody(
                     """{
@@ -99,7 +100,7 @@ class NetworkLoyaltyRepositoryTest {
     }
 
     @Test
-    fun should_parse_canceled_error_body() {
+    fun should_parse_get_loyalty_infos_canceled_error_body() {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400).setBody(
                     """{
@@ -122,7 +123,7 @@ class NetworkLoyaltyRepositoryTest {
     }
 
     @Test
-    fun should_parse_bad_matching_error_body() {
+    fun should_parse_get_loyalty_infos_bad_matching_error_body() {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400).setBody(
                     """{
@@ -145,7 +146,7 @@ class NetworkLoyaltyRepositoryTest {
     }
 
     @Test
-    fun should_transform_obtain_balanceReset_when_reset_fields_are_provided() {
+    fun should_transform_obtain_balanceReset_when_reset_fields_are_provided_for_get_loyalty_infos() {
         /* GIVEN */
         val loyaltyApi: LoyaltyApi = mock()
         val gson: Gson = mock()
@@ -302,5 +303,20 @@ class NetworkLoyaltyRepositoryTest {
         val info = loyaltyInfos.infos!!
         assertThat(info, notNullValue())
         assertThat(info.balanceReset, nullValue())
+    }
+
+    @Test
+    fun should_delete_loyalty_card() {
+        // Given
+        val account: Account = mock()
+        given(accountService.updateAccount(any(), any())).willReturn(Completable.complete())
+        given(accountService.getAccount(any())).willReturn(Single.just(account))
+        val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, Gson(), accountService, onlinePreferences)
+        // When
+        loyaltyRepository.deleteLoyaltyCard("").test()
+        // Then
+        then(accountService).should(once()).updateAccount(any(), any())
+        then(accountService).should(once()).getAccount(any())
+        then(onlinePreferences).should(once()).saveAccount(any())
     }
 }

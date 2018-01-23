@@ -38,5 +38,5 @@ internal fun Product.toJson() = LastSynchronizedShoppingCartJson.ItemJson.Produc
         privateData
 )
 
-internal fun LocalDateTime.toJson() = atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)!!
+internal fun LocalDateTime.toJson(): String = atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
 

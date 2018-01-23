@@ -25,7 +25,7 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                         response.body()!!.toLoyaltyState()
                     } else {
                         val error = try {
-                            gson.fromJson(response.errorBody()!!.charStream(), LoyaltyApi.Errors::class.java).errors.first()
+                            gson.fromJson(response.errorBody()!!.charStream(), LoyaltyResponseJson.ErrorsJson::class.java).errors.first()
                         } catch (e: Exception) {
                             throw LoyaltyException(LoyaltyException.Type.UNKNOWN)
                         }

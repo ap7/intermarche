@@ -66,6 +66,7 @@ project.afterEvaluate {
                                            '**/*Fragment*.*',
                                            '**/com/intermarche/moninter/app/*.class',
                                            '**/com/intermarche/moninter/app/data',
+                                           '**/com/intermarche/moninter/data/network/**/*Json.class',
                                            '**/com/intermarche/moninter/system',
                                            '**/com/intermarche/moninter/ui/shared',
                                            '**/com/intermarche/moninter/ui/widget',

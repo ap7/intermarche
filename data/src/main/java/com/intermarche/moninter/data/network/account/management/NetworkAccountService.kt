@@ -37,20 +37,18 @@ class NetworkAccountService(private val accountApi: AccountApi,
     }
 
     override fun createAccount(account: AccountRequest): Completable {
-        return account.toJson().flatMapCompletable { accountApi.createAccount(it).onErrorResumeNext(this::handleError) }
+        return accountApi.createAccount(account.toJson()).onErrorResumeNext(this::handleError)
     }
 
     override fun updateAccount(accountId: String, account: AccountRequest): Completable {
-        return account.toJson().flatMapCompletable { it ->
-            accountApi.updateAccount(accountId, it)
-                    .andThen(accountApi.getAccount(accountId)
-                                     .doOnSuccess { accountJson -> onlinePreferences.saveAccount(accountJson.toAccount(genders, countries)) }
-                                     .toCompletable())
-        }
+        return accountApi.updateAccount(accountId, account.toJson())
+                .andThen(accountApi.getAccount(accountId)
+                                 .doOnSuccess { accountJson -> onlinePreferences.saveAccount(accountJson.toAccount(genders, countries)) }
+                                 .toCompletable())
     }
 
     override fun validateFields(account: AccountRequest): Completable {
-        return account.toJson().flatMapCompletable { accountApi.validateFields(it).onErrorResumeNext(this::handleError) }
+        return accountApi.validateFields(account.toJson()).onErrorResumeNext(this::handleError)
     }
 
     private fun handleError(t: Throwable): Completable {

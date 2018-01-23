@@ -3,7 +3,6 @@ package com.intermarche.moninter.data.network.account.management
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.utils.DateFormatter
-import io.reactivex.Single
 import org.threeten.bp.LocalDate
 
 internal fun AccountJson.toAccount(genders: List<Account.Gender>, countries: List<Account.Country>): Account {
@@ -35,47 +34,38 @@ internal fun AccountJson.toAccount(genders: List<Account.Gender>, countries: Lis
             loyaltyCard = if (loyaltyCardNumber == null) null else Account.LoyaltyCard(cardNumber = loyaltyCardNumber, storeId = loyaltyStoreId!!))
 }
 
-internal fun AccountRequest.toJson(): Single<AccountJson> {
-    return Single.create<AccountJson> { emitter ->
-        try {
-            val json = AccountJson(
-                    storeId = storeId,
-                    cellPhone = cellPhone,
-                    phone = phone,
-                    gender = gender?.value,
-                    lastName = lastName,
-                    firstName = firstName,
-                    birthDate = birthDate,
-                    email = email,
-                    password = password,
-                    address = address,
-                    building = building,
-                    sublocality = sublocality,
-                    postCode = postCode,
-                    city = city,
-                    country = country?.code,
-                    addressValidationDate = DateFormatter.format(LocalDate.now()),
-                    emailValidationDate = DateFormatter.format(LocalDate.now()),
-                    addressValidationStatus = 1,
-                    loyaltyCardNumber = loyaltyCardNumber,
-                    loyaltyStoreId = loyaltyStoreId,
-                    isCreatingLoyaltyCard = isCreatingLoyaltyCard,
-                    loyaltyCardStatus = loyaltyCardStatus,
-                    optins = optins?.run {
-                        listOf(AccountJson.OptinJson("email", email),
-                               AccountJson.OptinJson("mobile", sms),
-                               AccountJson.OptinJson("courrier", mail),
-                               AccountJson.OptinJson("partenaires", shareDetails),
-                               AccountJson.OptinJson("fixe", false))
-                    },
-                    corporation = corporation?.let { AccountJson.CorporationJson(companyName = it.companyName, siren = it.siren) }
-            )
-            emitter.onSuccess(json)
-        } catch (e: Exception) {
-            emitter.onError(e)
-        }
-    }
-}
+internal fun AccountRequest.toJson() = AccountJson(
+        storeId = storeId,
+        cellPhone = cellPhone,
+        phone = phone,
+        gender = gender?.value,
+        lastName = lastName,
+        firstName = firstName,
+        birthDate = birthDate,
+        email = email,
+        password = password,
+        address = address,
+        building = building,
+        sublocality = sublocality,
+        postCode = postCode,
+        city = city,
+        country = country?.code,
+        addressValidationDate = DateFormatter.format(LocalDate.now()),
+        emailValidationDate = DateFormatter.format(LocalDate.now()),
+        addressValidationStatus = 1,
+        loyaltyCardNumber = loyaltyCardNumber,
+        loyaltyStoreId = loyaltyStoreId,
+        isCreatingLoyaltyCard = isCreatingLoyaltyCard,
+        loyaltyCardStatus = loyaltyCardStatus,
+        optins = optins?.run {
+            listOf(AccountJson.OptinJson("email", email),
+                   AccountJson.OptinJson("mobile", sms),
+                   AccountJson.OptinJson("courrier", mail),
+                   AccountJson.OptinJson("partenaires", shareDetails),
+                   AccountJson.OptinJson("fixe", false))
+        },
+        corporation = corporation?.let { AccountJson.CorporationJson(companyName = it.companyName, siren = it.siren) }
+)
 
 
 private const val STATUS_CARD_ON_GOING = 1

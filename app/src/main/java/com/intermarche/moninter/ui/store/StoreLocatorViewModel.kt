@@ -4,9 +4,9 @@ import android.graphics.Typeface
 import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
-import com.intermarche.moninter.data.network.account.AccountRequestBuilder
-import com.intermarche.moninter.data.network.account.AccountService
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.AccountRequestBuilder
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.store.Store
@@ -129,20 +129,17 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
     fun saveStore(store: Store, storeType: StoreType): Completable {
         when (storeType) {
             DRIVE -> {
-                return if (userProfile.getAuthProfile() != null) {
-                    userProfile.getAuthProfile()!!.let {
-                        accountService.updateAccount(it.accountId, AccountRequestBuilder.createAccount {
-                            storeId = store.id
-                        }).doOnComplete {
-                            userProfile.saveDriveStore(store)
-                        }
-                    }
-                } else {
-                    Completable.create { emitter ->
+                return userProfile.getAuthProfile()?.let {
+                    accountService.updateAccount(it.accountId, AccountRequestBuilder.createAccount {
+                        storeId = store.id
+                    }).doOnComplete {
                         userProfile.saveDriveStore(store)
-                        emitter.onComplete()
                     }
+                } ?: Completable.create { emitter ->
+                    userProfile.saveDriveStore(store)
+                    emitter.onComplete()
                 }
+
             }
             LOYALTY -> {
                 return Completable.create { emitter ->

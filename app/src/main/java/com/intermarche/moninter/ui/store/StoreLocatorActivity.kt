@@ -19,7 +19,6 @@ import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
 import android.view.View.OnFocusChangeListener
-import android.widget.Toast
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
@@ -31,9 +30,9 @@ import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.ServiceUnavailableException
-import com.intermarche.moninter.data.network.account.AccountService
 import com.intermarche.moninter.data.network.store.NetworkStoreRepository
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers

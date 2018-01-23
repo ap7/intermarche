@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.store
 
-import com.intermarche.moninter.data.network.account.AccountService
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
@@ -175,5 +175,5 @@ class StoreLocatorViewModelTest {
     }
 }
 
-private val storeAddress = Store.Address(null, null, LatLon(1.0, 1.0), null, "", null)
+private val storeAddress = Store.Address("", "", LatLon(1.0, 1.0), "", "", "")
 private val store = Store("storeId", "", "", null, storeAddress, null, null, null, null)

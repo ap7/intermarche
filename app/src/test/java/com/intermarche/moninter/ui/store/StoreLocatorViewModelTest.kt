@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.store
 
-import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.LatLon
@@ -13,7 +12,6 @@ import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.Companion
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.DRIVE24
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService.FUEL
 import com.intermarche.moninter.utils.any
@@ -24,7 +22,6 @@ import io.reactivex.Maybe
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import io.reactivex.schedulers.Schedulers
-import org.hamcrest.CoreMatchers
 import org.hamcrest.CoreMatchers.equalTo
 import org.junit.Assert.assertThat
 import org.junit.Before

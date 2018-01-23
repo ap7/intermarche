@@ -43,7 +43,7 @@ class ProductSearchApiTest {
                 else -> MockResponse().setResponseCode(404)
             }
         }
-        val observer = TestObserver<ProductsSearchResponse>()
+        val observer = TestObserver<ProductsSearchResponseJson>()
         api.search("pdvId", anyRequestBody).subscribe(observer)
         observer.assertValue { (metadata) -> metadata.totalProductCount == 135 }
         observer.assertValue { value -> value.products.size == 20 }
@@ -76,4 +76,4 @@ class ProductSearchApiTest {
     }
 }
 
-val anyRequestBody = ProductSearchRequest(null, null, 0, 0,"PRIX", "CROISSANT", listOf())
+val anyRequestBody = ProductSearchRequestJson(null, null, 0, 0, "PRIX", "CROISSANT", listOf())

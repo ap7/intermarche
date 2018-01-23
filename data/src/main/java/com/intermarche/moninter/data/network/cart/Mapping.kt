@@ -10,14 +10,14 @@ import org.threeten.bp.ZoneId
 import org.threeten.bp.format.DateTimeFormatter
 
 // Event
-fun Event.toJson() = EventJson(
+internal fun Event.toJson() = EventJson(
         productId,
         productPrivateData,
         date.toJson(),
         quantityDiff)
 
 // Cart Items
-fun ShoppingCartSyncer.SynchronizedItems.toJson() = when (this) {
+internal fun ShoppingCartSyncer.SynchronizedItems.toJson() = when (this) {
     is ShoppingCartSyncer.SynchronizedItems.Empty -> null
     is FilledSynchronizedItems -> {
         LastSynchronizedShoppingCartJson(
@@ -28,15 +28,15 @@ fun ShoppingCartSyncer.SynchronizedItems.toJson() = when (this) {
 }
 
 // Item
-fun ShoppingCart.Item.toJson() = LastSynchronizedShoppingCartJson.ItemJson(
+internal fun ShoppingCart.Item.toJson() = LastSynchronizedShoppingCartJson.ItemJson(
         product.toJson(),
         quantity)
 
 // Product
-fun Product.toJson() = LastSynchronizedShoppingCartJson.ItemJson.ProductJson(
+internal fun Product.toJson() = LastSynchronizedShoppingCartJson.ItemJson.ProductJson(
         ean13,
         privateData
 )
 
-fun LocalDateTime.toJson() = atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)!!
+internal fun LocalDateTime.toJson() = atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)!!
 

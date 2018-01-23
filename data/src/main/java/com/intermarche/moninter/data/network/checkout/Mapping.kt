@@ -12,7 +12,7 @@ import org.threeten.bp.LocalDate
 import org.threeten.bp.format.DateTimeFormatter
 
 
-fun CheckoutResponse.toCheckoutMethods(): CheckoutMethods {
+internal fun CheckoutResponseJson.toCheckoutMethods(): CheckoutMethods {
     return CheckoutMethods(
             isLoyaltyActive = isLoyaltyActive ?: false,
             isDiscountActive = isDiscountActive ?: false,
@@ -26,7 +26,7 @@ fun CheckoutResponse.toCheckoutMethods(): CheckoutMethods {
     )
 }
 
-fun DeliveryMethodJson.toDeliveryMethod(accessMode: AccessMode) = DeliveryMethod(
+internal fun DeliveryMethodJson.toDeliveryMethod(accessMode: AccessMode) = DeliveryMethod(
         accessMode = accessMode,
         serviceStatus = serviceStatus,
         volumeFees = volumeFees ?: 0.0,
@@ -55,7 +55,7 @@ fun DeliveryMethodJson.toDeliveryMethod(accessMode: AccessMode) = DeliveryMethod
 )
 
 
-fun DeliveryMethodJson.DayJson.toDay(): DeliveryMethod.Day {
+internal fun DeliveryMethodJson.DayJson.toDay(): DeliveryMethod.Day {
     val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
     return DeliveryMethod.Day(
             date = date,
@@ -64,7 +64,7 @@ fun DeliveryMethodJson.DayJson.toDay(): DeliveryMethod.Day {
 }
 
 
-fun DeliveryMethodJson.PaymentOptionJson.toPaymentOption() = DeliveryMethod.PaymentOption(
+internal fun DeliveryMethodJson.PaymentOptionJson.toPaymentOption() = DeliveryMethod.PaymentOption(
         method = paymentMethod.toPaymentMethod(),
         type = type.toPaymentType(),
         isBlockingOrderAmount = isBlockingOrderAmount ?: false,
@@ -76,7 +76,7 @@ fun DeliveryMethodJson.PaymentOptionJson.toPaymentOption() = DeliveryMethod.Paym
         paymentCardList = paymentCardList ?: listOf())
 
 
-fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): DeliveryMethod.TimeSlot {
+internal fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): DeliveryMethod.TimeSlot {
     var startSlot = start
     var endSlot = end
     var slotStatus = status.toSlotStatus()
@@ -126,7 +126,7 @@ internal fun String?.toPaymentMethod(): DeliveryMethod.PaymentOption.Method = wh
     else -> DeliveryMethod.PaymentOption.Method.CARD
 }
 
-fun OrderPlacement.toJson(shoppingCart: LastSynchronizedShoppingCartJson) = OrderRequestJson(
+internal fun OrderPlacement.toJson(shoppingCart: LastSynchronizedShoppingCartJson) = OrderRequestJson(
         shoppingCart = ShoppingCartJson(shoppingCart, listOf()),
         storeId = storeId,
         deliveryInstruction = deliveryInstruction,
@@ -136,20 +136,20 @@ fun OrderPlacement.toJson(shoppingCart: LastSynchronizedShoppingCartJson) = Orde
         paymentOptionId = paymentType.toJson(),
         orderTypeId = orderTypeId)
 
-fun OrderPlacement.SmsInfos.toJson(): OrderRequestJson.SmsInfosJson? = if (optin) OrderRequestJson.SmsInfosJson(optin = optin, phoneNumber = phoneNumber) else null
+internal fun OrderPlacement.SmsInfos.toJson(): OrderRequestJson.SmsInfosJson? = if (optin) OrderRequestJson.SmsInfosJson(optin = optin, phoneNumber = phoneNumber) else null
 
-fun AccessMode.toJson(): String = when (this) {
+internal fun AccessMode.toJson(): String = when (this) {
     Store.AccessMode.DRIVE -> "DRIVE"
     Store.AccessMode.DRIVE24 -> "DRIVE24"
     Store.AccessMode.PICKUP -> "DRIVEPIETON"
     Store.AccessMode.SHIPPING -> "DOMICILE"
 }
 
-fun DeliveryMethod.PaymentOption.Type.toJson(): String = when (this) {
+internal fun DeliveryMethod.PaymentOption.Type.toJson(): String = when (this) {
     Type.TERMINAL -> "ALABORNE"
     Type.ONLINE -> "ENLIGNE"
     Type.PICKUP -> "ALARECEPTION"
     Type.DELIVERY -> "ALALIVRAISON"
 }
 
-fun OrderResponseJson.toOrderRecap() = OrderRecap(orderNumber = orderNumber)
+internal fun OrderResponseJson.toOrderRecap() = OrderRecap(orderNumber = orderNumber)

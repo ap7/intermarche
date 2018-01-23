@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data.network.store
 
-import com.intermarche.moninter.data.network.store.StoreDetailsJson.Schedule
+import com.intermarche.moninter.data.network.store.StoreDetailsJson.ScheduleJson
 import com.intermarche.moninter.data.network.store.StoreJson.ContactJson
 import com.intermarche.moninter.data.network.store.StoreJson.OpeningDayJson
 import com.intermarche.moninter.data.network.store.StoreJson.ServiceJson
@@ -19,28 +19,28 @@ import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
 
 
-fun StoreJson.AddressJson.toAddress() = Address(address = address.toLowerCase().capitalize(),
-                                                additionalAddress = additionalAddress?.toLowerCase()?.capitalize(),
-                                                latLon = LatLon(latitude, longitude),
-                                                postCode = postCode,
-                                                townLabel = townLabel.toLowerCase().capitalize(),
-                                                region = region?.toLowerCase()?.capitalize())
+internal fun StoreJson.AddressJson.toAddress() = Address(address = address.toLowerCase().capitalize(),
+                                                         additionalAddress = additionalAddress?.toLowerCase()?.capitalize(),
+                                                         latLon = LatLon(latitude, longitude),
+                                                         postCode = postCode,
+                                                         townLabel = townLabel.toLowerCase().capitalize(),
+                                                         region = region?.toLowerCase()?.capitalize())
 
-fun ServiceJson.toService() = Service(serviceCode = serviceCode,
-                                      serviceName = serviceName)
+internal fun ServiceJson.toService() = Service(serviceCode = serviceCode,
+                                               serviceName = serviceName)
 
-fun OpeningDayJson.toOpeningDay() = OpeningDay(day = day,
-                                               slots = slots.map { it.toTimeSlot() })
+internal fun OpeningDayJson.toOpeningDay() = OpeningDay(day = day,
+                                                        slots = slots.map { it.toTimeSlot() })
 
-fun StoreJson.TimeSlotJson.toTimeSlot() = TimeSlot(from = from,
-                                                   to = to)
+internal fun StoreJson.TimeSlotJson.toTimeSlot() = TimeSlot(from = from,
+                                                            to = to)
 
-fun ContactJson.toContact() = Contact(tel = tel,
-                                      mail = mail,
-                                      fax = fax,
-                                      mobile = mobile)
+internal fun ContactJson.toContact() = Contact(tel = tel,
+                                               mail = mail,
+                                               fax = fax,
+                                               mobile = mobile)
 
-fun StoreJson.toStore(): Store {
+internal fun StoreJson.toStore(): Store {
     val openingDays = openingDaysToMap()
     return Store(id = pos,
                  tradeNameLabel = tradeNameLabel.toLowerCase().capitalize(),
@@ -68,7 +68,7 @@ private fun StoreJson.openingDaysToMap(): LinkedHashMap<String, MutableList<Time
     }
 }
 
-fun StoreDetailsJson.toStore(): Store {
+internal fun StoreDetailsJson.toStore(): Store {
     val openingDays = schedules?.let { schedule ->
         val sourceTimeParser = DateTimeFormatter.ofPattern("HH'h'mm", Locale.FRANCE)
         val destTimeParser = DateTimeFormatter.ofPattern("HH':'mm", Locale.FRANCE)
@@ -95,7 +95,7 @@ fun StoreDetailsJson.toStore(): Store {
             distance = null)
 }
 
-private fun Schedule?.toTimeSlots(sourceTimeParser: DateTimeFormatter, destTimeParser: DateTimeFormatter): MutableList<TimeSlot> {
+private fun ScheduleJson?.toTimeSlots(sourceTimeParser: DateTimeFormatter, destTimeParser: DateTimeFormatter): MutableList<TimeSlot> {
     return this?.let {
         try {
             when {

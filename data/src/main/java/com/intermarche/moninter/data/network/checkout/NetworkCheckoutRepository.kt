@@ -14,13 +14,12 @@ class NetworkCheckoutRepository(private val checkoutApi: CheckoutApi, private va
             checkoutApi.placeOrder(order.toJson(cartSnapshot.toJson()!!)).map { orderResponse ->
                 orderResponse.toOrderRecap()
             }
-
         }
     }
 
     override fun getDeliveryMethods(storeId: String): Single<CheckoutMethods> {
         return cartSyncer.observeLastSynchronizedItems().firstOrError().flatMap { cartSnapshot ->
-            checkoutApi.getDeliveryMethods(CheckoutRequest(ShoppingCartJson(cartSnapshot.toJson(), listOf()), storeId)).map { response ->
+            checkoutApi.getDeliveryMethods(CheckoutRequestJson(ShoppingCartJson(cartSnapshot.toJson(), listOf()), storeId)).map { response ->
                 response.toCheckoutMethods()
             }
         }

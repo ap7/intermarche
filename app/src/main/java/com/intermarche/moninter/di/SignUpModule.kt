@@ -3,7 +3,7 @@ package com.intermarche.moninter.di
 import android.content.Context
 import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.network.account.AccountService
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country

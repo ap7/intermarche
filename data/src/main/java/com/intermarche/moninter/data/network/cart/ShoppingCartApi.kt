@@ -7,5 +7,5 @@ import retrofit2.http.POST
 interface ShoppingCartApi {
 
     @POST("panier/v2/paniers/synchronize")
-    fun synchronize(@Body shoppingCart: ShoppingCartSynchronizeRequest): Single<ShoppingCartSynchronizeResponse.ShoppingCartJson>
+    fun synchronize(@Body shoppingCart: ShoppingCartSynchronizeRequestJson): Single<ShoppingCartSynchronizeResponseJson.ShoppingCartJson>
 }

@@ -15,7 +15,7 @@ import com.intermarche.moninter.domain.product.Product.ProductType
 
 @Entity(tableName = "sci_shopping_cart_item")
 data class ShoppingCartItemEntity(@PrimaryKey @ColumnInfo(name = "product_id") val productId: String,
-                             @ColumnInfo(name = "quantity") val quantity: Int)
+                                  @ColumnInfo(name = "quantity") val quantity: Int)
 
 @Dao
 abstract class ShoppingCartItemDao {

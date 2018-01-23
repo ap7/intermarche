@@ -11,13 +11,13 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
     override fun searchProduct(query: Query): Single<ProductList> {
         return productSearchApi.search(
                 query.storeId,
-                ProductSearchRequest(keyword = query.text,
-                                     filters = query.filters.map { it.toJson() },
-                                     sortCriteria = query.sortCriteria.toJson(),
-                                     sortOrder = query.sortOrder.toJson(),
-                                     page = query.pageIndex,
-                                     pageSize = query.pageSize,
-                                     category = query.categoryId
+                ProductSearchRequestJson(keyword = query.text,
+                                         filters = query.filters.map { it.toJson() },
+                                         sortCriteria = query.sortCriteria.toJson(),
+                                         sortOrder = query.sortOrder.toJson(),
+                                         page = query.pageIndex,
+                                         pageSize = query.pageSize,
+                                         category = query.categoryId
                 )
         ).map { response ->
             ProductList(response.metadata.totalProductCount,

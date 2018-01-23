@@ -7,6 +7,7 @@ import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.toStore
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.AccountService
 import io.reactivex.Completable
 import timber.log.Timber
 import java.io.UnsupportedEncodingException
@@ -21,7 +22,7 @@ class ItmConnectService(private val accountService: AccountService,
 
 
     fun loadUserInfo(): Completable {
-        return accountService.getAccount(gson.fromJson(decode(authStateManager.currentState.accessToken!!), AuthTokenPayload::class.java).accountId)
+        return accountService.getAccount(gson.fromJson(decode(authStateManager.currentState.accessToken!!), AuthTokenJson::class.java).accountId)
                 .doOnSuccess { account -> onlinePreferences.saveAccount(account) }
                 .flatMap { onlineAccount -> storeApi.storeDetails(onlineAccount.storeId!!).map { it.toStore() } }
                 .doOnSuccess { store -> userProfile.saveDriveStore(store) }

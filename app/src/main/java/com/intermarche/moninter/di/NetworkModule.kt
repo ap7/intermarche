@@ -9,8 +9,8 @@ import com.intermarche.moninter.data.local.account.OldAuthenticationTokenProvide
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory
-import com.intermarche.moninter.data.network.account.AccountApi
-import com.intermarche.moninter.data.network.account.SignInApi
+import com.intermarche.moninter.data.network.account.management.AccountApi
+import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi

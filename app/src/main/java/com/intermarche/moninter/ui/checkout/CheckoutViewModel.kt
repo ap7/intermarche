@@ -128,11 +128,16 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
 
     val cartFooter: UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(stringResource)
 
-    fun validatePaymentOption(): Boolean {
-        /**
-         * Online payment not supported in MVP1
-         */
-        return form.paymentMethod?.let { it.value.type != DeliveryMethod.PaymentOption.Type.ONLINE } == true
+    /**
+     * Online payment not supported in MVP1
+     */
+    fun validatePaymentOption(): Either<Boolean, Int> {
+        if (form.paymentMethod == null) return Either(false, 0)
+        return if (form.paymentMethod!!.value.type != DeliveryMethod.PaymentOption.Type.ONLINE) {
+            Either.OK
+        } else {
+            Either(false, R.string.payment_validation_error_msg)
+        }
     }
 
     fun observePlacingOrder(): Completable {

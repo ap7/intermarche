@@ -518,7 +518,7 @@ class CheckoutViewModelTest {
         //when
         val isValid = viewModel.validatePaymentOption()
         //then
-        Truth.assertThat(isValid).isTrue()
+        Truth.assertThat(isValid.value).isTrue()
     }
 
     @Test
@@ -530,7 +530,8 @@ class CheckoutViewModelTest {
         //when
         val isValid = viewModel.validatePaymentOption()
         //then
-        Truth.assertThat(isValid).isFalse()
+        Truth.assertThat(isValid.value).isFalse()
+        Truth.assertThat(isValid.message).isEqualTo(R.string.payment_validation_error_msg)
     }
 
     @Test
@@ -540,7 +541,7 @@ class CheckoutViewModelTest {
         //when
         val isValid = viewModel.validatePaymentOption()
         //then
-        Truth.assertThat(isValid).isFalse()
+        Truth.assertThat(isValid.value).isFalse()
     }
 
     @Test

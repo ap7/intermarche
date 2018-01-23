@@ -39,7 +39,7 @@ data class Store @ParcelConstructor constructor(
 
 
     @Parcel(Parcel.Serialization.BEAN)
-    data class Address @ParcelConstructor constructor(val address: String?,
+    data class Address @ParcelConstructor constructor(val address: String,
                                                       val additionalAddress: String? = null,
                                                       val latLon: LatLon,
                                                       val postCode: String?,

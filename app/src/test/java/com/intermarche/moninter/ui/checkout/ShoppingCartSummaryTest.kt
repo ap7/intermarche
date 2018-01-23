@@ -1,0 +1,59 @@
+package com.intermarche.moninter.ui.checkout
+
+import com.google.common.truth.Truth
+import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.system.StringResource
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import java.util.Locale
+
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
+class ShoppingCartSummaryTest {
+
+    private lateinit var stringResource: StringResource
+    private lateinit var locale: Locale
+
+    @Before
+    fun before() {
+        stringResource = StringResource(RuntimeEnvironment.application)
+        locale = Locale.FRANCE
+    }
+
+    @Test
+    fun should_format_multiple_items_count_to_label() {
+        Truth.assertThat(ShoppingCartSummary(2.2, 3).toItemCountLabel(stringResource)).isEqualTo("3 articles")
+    }
+
+    @Test
+    fun should_format_single_item_count_to_label() {
+        Truth.assertThat(ShoppingCartSummary(2.2, 1).toItemCountLabel(stringResource)).isEqualTo("1 article")
+    }
+
+    @Test
+    fun should_format_single_item_count_to_label_0() {
+        Truth.assertThat(ShoppingCartSummary(2.2, 0).toItemCountLabel(stringResource)).isEqualTo("0 article")
+    }
+
+    @Test
+    fun should_format_amount_to_label() {
+        Truth.assertThat(ShoppingCartSummary(2.2, 1).toPriceLabel(locale)).isEqualTo("2,20 €")
+    }
+
+    @Test
+    fun should_format_0_amount_to_label() {
+        Truth.assertThat(ShoppingCartSummary(0.0, 1).toPriceLabel(locale)).isEqualTo("0,00 €")
+    }
+
+    @Test
+    fun should_format_shopping_cart_summary_to_cart_ui_model() {
+        val shoppingCartSummary = ShoppingCartSummary(24.2, 12)
+        val expected = UiCartFooter("24,20 €", "12 articles")
+        Truth.assertThat(shoppingCartSummary.toUiShoppingCartSummary(stringResource, locale)).isEqualTo(expected)
+    }
+
+}

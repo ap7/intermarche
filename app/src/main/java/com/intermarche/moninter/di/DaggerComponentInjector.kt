@@ -28,10 +28,6 @@ class DaggerComponentInjector(private val application: MonInterApplication) {
                 .build()
     }
 
-    fun releaseSignInComponent() {
-        signInComponent = null
-    }
-
     fun checkoutComponent(checkoutMethods: CheckoutMethods? = null,
                           cartSummary: ShoppingCartSummary? = null): CheckoutComponent {
         return checkoutComponent ?: application.component.checkoutComponentBuilder()
@@ -40,7 +36,6 @@ class DaggerComponentInjector(private val application: MonInterApplication) {
                 .apply { cartSummary?.let { cartSummary(it) } }
                 .build().apply { checkoutComponent = this }
     }
-
 
     fun releaseCheckoutComponent() {
         checkoutComponent = null

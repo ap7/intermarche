@@ -9,14 +9,6 @@
     android:padding="8dp"
     tools:showIn="@layout/shopping_cart_activity">
 
-    <!-- Guidelines -->
-    <android.support.constraint.Guideline
-        android:id="@+id/footer_guideline"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_end="97dp"/>
-
 
     <ImageView
         android:id="@+id/footer_icon"
@@ -53,21 +45,21 @@
 
     <View android:id="@+id/footer_separator"
           style="@style/separatorVertical.white"
-          app:layout_constraintStart_toStartOf="@id/footer_guideline"/>
+          app:layout_constraintEnd_toStartOf="@id/footer_button"/>
 
     <com.intermarche.moninter.ui.widget.LoadingButton
         android:id="@+id/footer_button"
         style="@style/AppTheme.Button.Loading.Borderless"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/value_8dp"
         android:drawableEnd="@drawable/ic_next"
+        android:paddingEnd="@dimen/value_8dp"
+        android:paddingStart="@dimen/value_16dp"
         android:drawablePadding="@dimen/value_8dp"
         android:gravity="center_vertical"
         android:text="@string/shopping_cart_footer_validate_action"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/footer_guideline"
         app:layout_constraintTop_toTopOf="parent"/>
 
     <android.support.constraint.Group

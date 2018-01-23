@@ -8,6 +8,7 @@
     <color name="light_grey">#F0EFEF</color>
     <color name="off_white">#F7F7F7</color>
     <color name="white">#ffffff</color>
+    <color name="black">#000000</color>
 
     <color name="red_promo">#D0021B</color>
     <color name="yellow_promo">#fff371</color>
@@ -16,10 +17,9 @@
     <color name="purple_promo">#7a0d9b</color>
     <color name="blue_new_top">#473ce7</color>
 
-    <color name="text_strong_shade">#000000</color>
+    <color name="text_strong_shade">@color/black</color>
     <color name="text_normal_shade">#4B4B4B</color>
     <color name="text_light_shade">#9f9f9f</color>
-
 
 
 </resources>

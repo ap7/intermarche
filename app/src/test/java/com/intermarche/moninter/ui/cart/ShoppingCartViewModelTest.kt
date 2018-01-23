@@ -71,7 +71,7 @@ class ShoppingCartViewModelTest {
                                                  stockFlag = false)
 
     private val store = Store(id = "storeId",
-                              address = Address(address = null,
+                              address = Address(address = "",
                                                 additionalAddress = null,
                                                 latLon = LatLon(0.0, 0.0),
                                                 postCode = null,

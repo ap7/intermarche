@@ -55,7 +55,6 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
 
     fun getCartSummary(): ShoppingCartSummary {
         return ShoppingCartSummary(shoppingCart.totalPrice,
-                                   PriceFormatter.format(locale, currency, shoppingCart.totalPrice),
                                    shoppingCart.countTotal)
     }
 

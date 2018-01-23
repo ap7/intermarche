@@ -31,6 +31,7 @@ inline fun <reified T> argThat(noinline predicate: (T) -> Boolean): T {
 
 inline fun <reified T : Any> mock() = BDDMockito.mock(T::class.java)
 inline fun <reified T : Any> fullMock() = BDDMockito.mock(T::class.java, BDDMockito.RETURNS_MOCKS)
+inline fun <reified T : Any> deepMock() = BDDMockito.mock(T::class.java, BDDMockito.RETURNS_DEEP_STUBS)
 fun <T> reset(vararg mock: T) = BDDMockito.reset(*mock)
 fun <T> then(mock: T) = BDDMockito.then(mock)
 fun thenNoMoreInteractions(vararg mocks: Any) = BDDMockito.verifyNoMoreInteractions(*mocks)

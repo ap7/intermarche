@@ -4,7 +4,7 @@ import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.decorateStoreName
-import com.intermarche.moninter.core.fullAddress
+import com.intermarche.moninter.core.longAddress
 import com.intermarche.moninter.core.postCodeCity
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.unsafeLazy
@@ -17,7 +17,7 @@ class StoreInfoViewManager(private val view: View) {
 
     fun bindStore(store: Store) {
         storeName.text = store.decorateStoreName(view.context)
-        storeAddress.text = store.fullAddress
+        storeAddress.text = store.longAddress
         storeCity.text = store.postCodeCity
     }
 }

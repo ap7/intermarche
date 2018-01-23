@@ -6,9 +6,12 @@ import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.CheckoutRequest
 import com.intermarche.moninter.data.network.checkout.CheckoutResponse
 import com.intermarche.moninter.data.network.checkout.NetworkCheckoutRepository
+import com.intermarche.moninter.data.network.checkout.OrderResponseJson
 import com.intermarche.moninter.data.network.checkout.ShoppingCartJson
+import com.intermarche.moninter.data.network.checkout.toJson
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.utils.given
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -48,6 +51,27 @@ class NetworkCheckoutRepositoryTest {
         //when
         val observer = TestObserver<CheckoutMethods>()
         checkoutStoreRepository.getDeliveryMethods("storeId").subscribe(observer)
+        //then
+        observer.assertValueCount(1)
+        observer.assertComplete()
+        observer.assertNoErrors()
+    }
+
+    @Test
+    fun should_use_observed_cart_snapshot_in_placing_order_call() {
+        //given
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        given(cartSyncer.observeLastSynchronizedItems()).willAnswer {
+            Observable.just(synchronizedItems)
+        }
+        given(checkoutApi.placeOrder(data.domain.orderPlacement.toJson(synchronizedItems.toJson()!!))).willAnswer {
+            Single.create<OrderResponseJson> {
+                it.onSuccess(data.json.responseOrder)
+            }
+        }
+        //when
+        val observer = TestObserver<OrderRecap>()
+        checkoutStoreRepository.placeOrder(data.domain.orderPlacement).subscribe(observer)
         //then
         observer.assertValueCount(1)
         observer.assertComplete()

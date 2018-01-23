@@ -2,7 +2,9 @@ package com.intermarche.moninter.network.checkout
 
 import com.intermarche.moninter.data.network.checkout.CheckoutResponse
 import com.intermarche.moninter.data.network.checkout.DeliveryMethodJson
+import com.intermarche.moninter.data.network.checkout.OrderResponseJson
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
+import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.store.Store
 import org.threeten.bp.LocalDate
 import org.threeten.bp.format.DateTimeFormatter
@@ -238,9 +240,26 @@ class Data {
                                             daysList = listOf(day3, day4),
                                             paymentsList = listOf(payment),
                                             hasMobileParking = false)
+
+        val smsInfos = OrderPlacement.SmsInfos(optin = true, phoneNumber = "0712985212")
+
+        val orderPlacement = OrderPlacement(storeId = "storeId",
+                                            usedCreditNote = false,
+                                            deliveryInstruction = "instructions",
+                                            acceptsSubstitution = false,
+                                            slotId = 1234,
+                                            smsInfos = smsInfos,
+                                            usingLoyalty = 0.0,
+                                            discountId = 0,
+                                            nif = null,
+                                            deliveryMethod = Store.AccessMode.DRIVE,
+                                            orderTypeId = "COMMANDE",
+                                            paymentType = DeliveryMethod.PaymentOption.Type.TERMINAL)
     }
 
     class Json {
+
+        val responseOrder by lazy { OrderResponseJson("1234") }
 
         val responseCheckout by lazy {
             CheckoutResponse(isLoyaltyActive = true,

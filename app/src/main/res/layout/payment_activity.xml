@@ -211,6 +211,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_16dp"
                 android:hint="@string/payment_method_desc"
+                app:hasStarSuffix="true"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true"
                 app:layout_constraintBottom_toTopOf="@id/payment_tos"
@@ -255,10 +256,16 @@
 
         </android.support.constraint.ConstraintLayout>
     </ScrollView>
+
+    <android.support.design.widget.CoordinatorLayout
+        android:id="@+id/shopping_cart_snackbar_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/shopping_cart_footer"
+        app:layout_constraintTop_toTopOf="parent"/>
     <!-- FOOTER VIEW-->
     <include android:id="@+id/shopping_cart_footer"
              layout="@layout/shopping_cart_footer"
              android:layout_width="match_parent"
-             android:layout_height="@dimen/value_56dp"
-             android:visibility="gone"/>
+             android:layout_height="@dimen/value_56dp"/>
 </LinearLayout>

@@ -13,7 +13,7 @@ data class StoreJson(
         @SerializedName("serviceEcom") val eCommerceServices: List<String>?,
         @SerializedName("openingHours") val openingDays: List<OpeningDayJson>?) {
 
-    data class AddressJson(@SerializedName("address") val address: String?,
+    data class AddressJson(@SerializedName("address") val address: String,
                            @SerializedName("additionalAddress") val additionalAddress: String?,
                            @SerializedName("longitude") val longitude: Double,
                            @SerializedName("latitude") val latitude: Double,

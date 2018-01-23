@@ -30,7 +30,7 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextI
         }
         context.obtainStyledAttributes(attrs, R.styleable.FormTextInputLayout, 0, 0).use {
             isRequired = getBoolean(R.styleable.FormTextInputLayout_isRequired, false)
-            addStarSuffix = isRequired && getBoolean(R.styleable.FormTextInputLayout_star_suffix, isRequired)
+            addStarSuffix = isRequired && getBoolean(R.styleable.FormTextInputLayout_hasStarSuffix, isRequired)
         }
     }
 

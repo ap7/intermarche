@@ -5,7 +5,7 @@
 
     <declare-styleable name="FormTextInputLayout">
         <attr name="isRequired" format="boolean"/>
-        <attr name="star_suffix" format="boolean"/>
+        <attr name="hasStarSuffix" format="boolean"/>
     </declare-styleable>
 
     <declare-styleable name="LoadingButton">

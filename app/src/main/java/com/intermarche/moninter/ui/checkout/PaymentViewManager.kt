@@ -6,6 +6,7 @@ import android.widget.ArrayAdapter
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.checkout.Fee
+import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.utils.bindView
 
@@ -22,6 +23,7 @@ class PaymentViewManager(view: View,
     private val totalCartView by view.bindView<TextView>(R.id.payment_total_cart_value)
     private val totalPayableView by view.bindView<TextView>(R.id.payment_total_payable_value)
     private val paymentMethodSpinner by view.bindView<AutoCompleteSpinner>(R.id.payment_method_spinner)
+    private val paymentMethodLayout by view.bindView<FormTextInputLayout>(R.id.payment_method_input_layout)
 
     init {
         model.fees.forEach {
@@ -53,6 +55,7 @@ class PaymentViewManager(view: View,
         paymentMethodSpinner.setAdapter(paymentModesAdapter)
         paymentMethodSpinner.setOnItemClickListener { _, _, position, _ ->
             paymentSelectionAction(paymentModesAdapter.getItem(position))
+            paymentMethodLayout.error = null
         }
 
         paymentMethodSpinner.setText(defaultPaymentOption?.label)

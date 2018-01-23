@@ -25,6 +25,7 @@ class CheckoutInstructionsActivity : CheckoutFlowActivity(R.layout.checkout_inst
         fun createIntent(source: Context) = source.intentFor<CheckoutInstructionsActivity>()
     }
 
+    private val instructionsInputLayout by bindView<FormTextInputLayout>(R.id.checkout_instructions_msg_input_layout)
     private val phoneInputLayout by bindView<FormTextInputLayout>(R.id.checkout_instructions_tel_input_layout)
     private val smsCheckBox by bindView<CheckBox>(R.id.checkout_instructions_sms_desc)
 
@@ -42,6 +43,11 @@ class CheckoutInstructionsActivity : CheckoutFlowActivity(R.layout.checkout_inst
         initCheckoutFooter(actionNameResource = R.string.delivery_cart_footer_next_action,
                            isDisplayingCartSummary = true) { validateInstructions() }
 
+        instructionsInputLayout.apply {
+            text = viewModel.form.checkoutInstructions
+            textChangeListener = viewModel.form::checkoutInstructions::set
+        }
+
         phoneInputLayout.apply {
             text = viewModel.form.orderPhoneNumber
             textChangeListener = viewModel.form::orderPhoneNumber::set
@@ -56,6 +62,7 @@ class CheckoutInstructionsActivity : CheckoutFlowActivity(R.layout.checkout_inst
                     hide(animated = true)
                     hideKeyboard()
                 }
+                viewModel.form.orderPhoneOptin = isChecked
                 error = null
             }
         }

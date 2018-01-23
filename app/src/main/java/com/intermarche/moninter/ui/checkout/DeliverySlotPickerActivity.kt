@@ -45,4 +45,6 @@ class DeliverySlotPickerActivity : BaseActivity(R.layout.delivery_slot_picker_ac
         setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_RESULT_SLOT, Parcels.wrap(item.slot)) })
         finish()
     }
+
+    override fun onSupportNavigateUp() = finish().let { true }
 }

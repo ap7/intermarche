@@ -19,7 +19,7 @@ import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
 
 
-fun StoreJson.AddressJson.toAddress() = Address(address = address?.toLowerCase()?.capitalize(),
+fun StoreJson.AddressJson.toAddress() = Address(address = address.toLowerCase().capitalize(),
                                                 additionalAddress = additionalAddress?.toLowerCase()?.capitalize(),
                                                 latLon = LatLon(latitude, longitude),
                                                 postCode = postCode,

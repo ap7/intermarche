@@ -2,24 +2,30 @@ package com.intermarche.moninter.ui.checkout
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.checkout.Fee
+import com.intermarche.moninter.domain.checkout.OrderPlacement
+import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.checkout.getFees
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
+import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import java.util.Locale
 
 class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
-                        val shoppingCartSummary: ShoppingCartSummary,
+                        private val checkoutRepository: CheckoutRepository,
+                        private val shoppingCartSummary: ShoppingCartSummary,
                         private val userProfile: UserProfile,
                         val form: CheckoutFormModel,
                         var shouldResetCheckoutFlow: Boolean,
@@ -36,14 +42,8 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
 
     private val deliverySlotObservable = BehaviorSubject.create<TimeSlotInfo>()
 
-    var pickedSlot: TimeSlotInfo? = null
-        private set
-    var pickedDeliveryMethod: DeliveryMethod? = null
-        private set
-
     var totalPayable: Double = shoppingCartSummary.price
         private set
-    private var pickedShippingAddress: Account.Address? = null
 
     val deliveryMethods = checkoutMethods.deliveryMethods
 
@@ -61,9 +61,7 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
     val isPickupEmptyState = pickupDeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
     val isShippingEmptyState = shippingDeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
 
-    init {
-        form.orderPhoneNumber = userProfile.getAccount()!!.cellPhone
-    }
+    var orderRecap: OrderRecap? = null
 
     fun observeDriveStore(): Single<Store> {
         return Single.create { emitter -> emitter.onSuccess(userProfile.getDriveStore()!!) }
@@ -74,18 +72,18 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
     fun updateSlot(method: AccessMode, timeSlot: DeliveryMethod.TimeSlot) {
         fees = deliveryMethods[method]!!.getFees(timeSlot)
         TimeSlotInfo(method, timeSlot, fees.map { it.toUiFee(stringResource) }).let {
-            pickedSlot = it
+            form.pickedSlot = it
             deliverySlotObservable.onNext(it)
         }
     }
 
     fun updateShippingAddress(address: Account.Address) {
-        pickedShippingAddress = address
+        form.pickedShippingAddress = address
     }
 
-    fun validate(accessMode: AccessMode): Either<Boolean, Int> {
-        val isSlotOk = pickedSlot?.method == accessMode
-        val isAddressOk = pickedShippingAddress != null
+    fun validateDeliveryMethod(accessMode: AccessMode): Either<Boolean, Int> {
+        val isSlotOk = form.pickedSlot?.method == accessMode
+        val isAddressOk = form.pickedShippingAddress != null
         return when (accessMode) {
             Store.AccessMode.DRIVE,
             Store.AccessMode.DRIVE24,
@@ -104,26 +102,75 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
     }
 
     fun pickDeliveryMethod(deliveryMethod: DeliveryMethod) {
-        pickedDeliveryMethod = deliveryMethod
+        form.pickedDeliveryMethod = deliveryMethod
         fees.forEach {
             if (!it.amount.isFree) totalPayable += it.amount.value
         }
     }
 
     val paymentSummary: UiPaymentSummary
-        get() = UiPaymentSummary(totalCartLabel = shoppingCartSummary.priceLabel,
+        get() = UiPaymentSummary(totalCartLabel = shoppingCartSummary.toPriceLabel(),
                                  totalPayableLabel = PriceFormatter.format(Locale.getDefault(), currency, totalPayable),
                                  fees = fees.map { it.toUiPaymentFee(stringResource) },
-                                 paymentOptions = pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(stringResource) })
+                                 paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(stringResource) })
 
-    class CheckoutFormModel(val country: Account.Country) {
-        var orderPhoneNumber: String? = null
-        var paymentMethod: UiPaymentOption? = null
+    val orderSummary: UiOrderSummary?
+        get() = orderRecap?.let {
+            UiOrderSummary(orderNumber = stringResource.getValue(R.string.order_recap_number, it.orderNumber),
+                           totalPayableLabel = PriceFormatter.format(Locale.getDefault(), currency, totalPayable),
+                           cartItemCountLabel = shoppingCartSummary.toItemCountLabel(stringResource),
+                           slotLabel = form.pickedSlot!!.toLabel(),
+                           accesModeLabel = form.pickedSlot!!.method.label,
+                           storeLabel = form.driveStore.tradeNameLabel,
+                           storeAddressLabel = form.driveStore.fullAddress,
+                           paymentOptionLabel = form.paymentMethod!!.label)
+        }
+
+    val cartFooter: UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(stringResource)
+
+    fun validatePaymentOption(): Boolean {
+        /**
+         * Online payment not supported in MVP1
+         */
+        return form.paymentMethod?.let { it.value.type != DeliveryMethod.PaymentOption.Type.ONLINE } == true
     }
 
-    data class TimeSlotInfo(val method: AccessMode, val timeSlot: DeliveryMethod.TimeSlot, val fees: List<UiFee>)
+    fun observePlacingOrder(): Completable {
+        return checkoutRepository.placeOrder(form.toOrderPlacement())
+                .map { orderRecap = it }.toCompletable()
+    }
+
+    class CheckoutFormModel(val driveStore: Store, var orderPhoneNumber: String?, val country: Account.Country) {
+        var checkoutInstructions: String? = null
+        var orderPhoneOptin: Boolean = false
+        var paymentMethod: UiPaymentOption? = null
+        var pickedSlot: TimeSlotInfo? = null
+        var pickedDeliveryMethod: DeliveryMethod? = null
+        /**
+         * Shipping addresses not implemented yet
+         */
+        var pickedShippingAddress: Account.Address? = null
+    }
+
+    private fun CheckoutFormModel.toOrderPlacement() = OrderPlacement(
+            storeId = driveStore.id,
+            deliveryInstruction = checkoutInstructions,
+            slotId = pickedSlot!!.timeSlot.id,
+            smsInfos = OrderPlacement.SmsInfos(orderPhoneOptin, orderPhoneNumber),
+            deliveryMethod = pickedDeliveryMethod!!.accessMode,
+            paymentType = paymentMethod!!.value.type)
+
 }
 
 internal fun DeliveryMethod.isAvailable(amountCart: Double): Boolean = minAmount <= amountCart
 
 data class UiPaymentSummary(val totalCartLabel: String, val totalPayableLabel: String, val fees: List<UiPaymentFee>, val paymentOptions: List<UiPaymentOption>)
+
+data class UiOrderSummary(val orderNumber: String,
+                          val totalPayableLabel: String,
+                          val cartItemCountLabel: String,
+                          val slotLabel: String,
+                          val accesModeLabel: String,
+                          val storeLabel: String,
+                          val storeAddressLabel: String,
+                          val paymentOptionLabel: String)

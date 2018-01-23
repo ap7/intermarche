@@ -1,6 +1,5 @@
 package com.intermarche.moninter.domain.checkout
 
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
@@ -13,7 +12,7 @@ data class CheckoutMethods(
 )
 
 data class DeliveryMethod(
-        val accessMode: Store.AccessMode,
+        val accessMode: AccessMode,
         val serviceStatus: String?,
         val volumeFees: Double,
         val locationFees: Double,
@@ -59,7 +58,7 @@ data class DeliveryMethod(
     data class TimeSlot @ParcelConstructor constructor(val date: LocalDate,
                                                        val start: String,
                                                        val end: String,
-                                                       val id: Int?,
+                                                       val id: Int,
                                                        val fees: Double,
                                                        val type: PeriodType,
                                                        val status: Status,

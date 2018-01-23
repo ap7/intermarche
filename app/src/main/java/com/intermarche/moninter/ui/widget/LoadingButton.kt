@@ -32,6 +32,8 @@ class LoadingButton : AppCompatButton {
 
     private var state = IDLE
     private var spinnerDrawable: LoadingSpinnerDrawable? = null
+    private var idleViewWidth: Int = 0
+    private var idleViewHeight: Int = 0
 
     private val params = Params()
 
@@ -52,10 +54,18 @@ class LoadingButton : AppCompatButton {
         if (state == PROGRESS) drawIndeterminateProgress(canvas)
     }
 
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        if (state == PROGRESS && idleViewWidth > 0 && idleViewHeight > 0) {
+            setMeasuredDimension(idleViewWidth, idleViewHeight)
+        } else {
+            super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+        }
+    }
+
     override fun setText(text: CharSequence?, type: BufferType?) {
         super.setText(text, type)
         if (!text.isNullOrBlank()) {
-            params?.text =  text.toString()
+            params?.text = text.toString()
         }
     }
 
@@ -102,6 +112,8 @@ class LoadingButton : AppCompatButton {
 
     fun startAnimation() {
         if (state != State.IDLE) return
+        idleViewHeight = measuredHeight
+        idleViewWidth = measuredWidth
         state = State.PROGRESS
         setCompoundDrawables(null, null, null, null)
         text = null

@@ -15,10 +15,13 @@ import java.util.Locale
 
 
 val Store.postCodeCity
-    get() = "${address.postCode} ${address.townLabel}"
+    get() = address.postCode?.let { "${address.postCode} ${address.townLabel}" } ?: address.townLabel
+
+val Store.longAddress
+    get() = address.additionalAddress?.let { "${address.address} $it" } ?: address.address
 
 val Store.fullAddress
-    get() = address.additionalAddress?.let { "${address.address} $it" } ?: address.address
+    get() = "$longAddress, $postCodeCity"
 
 val Store.fullStoreName
     get() = "$modelLabel $tradeNameLabel ${address.townLabel}"

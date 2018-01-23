@@ -39,7 +39,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
     }
 
     private fun initViews() {
-        viewModel.orderSummary?.apply {
+        viewModel.orderSummary()?.apply {
             orderNumberView.text = orderNumber
             cartAmountView.text = totalPayableLabel
             cartCountView.text = cartItemCountLabel

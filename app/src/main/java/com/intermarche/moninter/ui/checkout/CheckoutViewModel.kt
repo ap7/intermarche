@@ -108,25 +108,23 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
         }
     }
 
-    val paymentSummary: UiPaymentSummary
-        get() = UiPaymentSummary(totalCartLabel = shoppingCartSummary.toPriceLabel(),
-                                 totalPayableLabel = PriceFormatter.format(Locale.getDefault(), currency, totalPayable),
-                                 fees = fees.map { it.toUiPaymentFee(stringResource) },
-                                 paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(stringResource) })
+    fun paymentSummary(locale: Locale = Locale.getDefault()): UiPaymentSummary = UiPaymentSummary(totalCartLabel = shoppingCartSummary.toPriceLabel(),
+                                                                            totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
+                                                                            fees = fees.map { it.toUiPaymentFee(stringResource) },
+                                                                            paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(stringResource) })
 
-    val orderSummary: UiOrderSummary?
-        get() = orderRecap?.let {
-            UiOrderSummary(orderNumber = stringResource.getValue(R.string.order_recap_number, it.orderNumber),
-                           totalPayableLabel = PriceFormatter.format(Locale.getDefault(), currency, totalPayable),
-                           cartItemCountLabel = shoppingCartSummary.toItemCountLabel(stringResource),
-                           slotLabel = form.pickedSlot!!.toLabel(),
-                           accesModeLabel = form.pickedSlot!!.method.label,
-                           storeLabel = form.driveStore.tradeNameLabel,
-                           storeAddressLabel = form.driveStore.fullAddress,
-                           paymentOptionLabel = form.paymentMethod!!.label)
-        }
+    fun orderSummary(locale: Locale = Locale.getDefault()): UiOrderSummary? = orderRecap?.let {
+        UiOrderSummary(orderNumber = stringResource.getValue(R.string.order_recap_number, it.orderNumber),
+                       totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
+                       cartItemCountLabel = shoppingCartSummary.toItemCountLabel(stringResource),
+                       slotLabel = form.pickedSlot!!.toLabel(),
+                       accesModeLabel = form.pickedSlot!!.method.label,
+                       storeLabel = form.driveStore.tradeNameLabel,
+                       storeAddressLabel = form.driveStore.fullAddress,
+                       paymentOptionLabel = form.paymentMethod!!.label)
+    }
 
-    val cartFooter: UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(stringResource)
+    fun cartFooter(locale: Locale = Locale.getDefault()): UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(stringResource, locale)
 
     /**
      * Online payment not supported in MVP1

@@ -23,7 +23,7 @@ class ItmConnectService(private val accountService: AccountService,
 
 
     fun loadUserInfo(): Completable {
-        val accountId = gson.fromJson(decode(authStateManager.currentState.accessToken!!), AuthProfile::class.java).accountId
+        val accountId = gson.fromJson(decode(authStateManager.currentState.accessToken!!), AuthTokenJson::class.java).accountId
         return accountService.getAccount(accountId)
                 .doOnSuccess { account ->
                     onlinePreferences.saveAccount(account)

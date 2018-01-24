@@ -64,6 +64,6 @@ class NetworkAccountService(private val accountApi: AccountApi,
         }
     }
 
-    data class FieldValidationException(@SerializedName("err") val errors: List<FieldError>) : Exception()
-    data class FieldError(val code: String, val message: String)
+    data class FieldValidationException(@SerializedName("err") val errors: List<FieldErrorJson>) : Exception()
+    data class FieldErrorJson(val code: String, val message: String)
 }

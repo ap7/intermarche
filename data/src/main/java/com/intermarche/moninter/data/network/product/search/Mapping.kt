@@ -8,6 +8,14 @@ import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CRITERIA
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.PROMO
 
+internal fun Query.toJson() = ProductSearchRequestJson(keyword = text,
+                                                       filters = filters.map { it.toJson() },
+                                                       sortCriteria = sortCriteria.toJson(),
+                                                       sortOrder = sortOrder.toJson(),
+                                                       page = pageIndex,
+                                                       pageSize = pageSize,
+                                                       category = categoryId)
+
 internal fun Query.SortOrder.toJson(): String = when (this) {
     Query.SortOrder.ASCENDING -> "CROISSANT"
     Query.SortOrder.DESCENDING -> "DECROISSANT"

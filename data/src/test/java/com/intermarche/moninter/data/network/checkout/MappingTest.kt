@@ -1,4 +1,4 @@
-package com.intermarche.moninter.network.checkout
+package com.intermarche.moninter.data.network.checkout
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson

@@ -19,12 +19,6 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
                                          pageSize = query.pageSize,
                                          category = query.categoryId
                 )
-        ).map { response ->
-            ProductList(response.metadata.totalProductCount,
-                        response.metadata.currentPage,
-                        response.metadata.totalPages,
-                        response.products.map { it.toProduct() },
-                        response.filters.map { it.toFilter() })
-        }
+        ).map { response -> response.toProductList() }
     }
 }

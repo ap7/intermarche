@@ -40,7 +40,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                            isDisplayingCartSummary = false) { validate() }
         formValidator.setFormRootView(rootView as ViewGroup)
         viewManager = PaymentViewManager(rootView,
-                                         model = viewModel.paymentSummary,
+                                         model = viewModel.paymentSummary(),
                                          defaultPaymentOption = viewModel.form.paymentMethod) { viewModel.form.paymentMethod = it }
     }
 

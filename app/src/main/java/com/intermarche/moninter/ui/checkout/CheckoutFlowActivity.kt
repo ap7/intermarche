@@ -30,7 +30,7 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
     override fun onResume() {
         super.onResume()
         if (footerView?.isDisplayingCartSummary == true)
-            viewModel.cartFooter.apply {
+            viewModel.cartFooter().apply {
                 footerView!!.update(priceLabel, itemCountLabel)
             }
     }

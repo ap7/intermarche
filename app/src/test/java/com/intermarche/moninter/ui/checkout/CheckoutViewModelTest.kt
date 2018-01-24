@@ -643,7 +643,7 @@ class CheckoutViewModelTest {
         viewModel.orderRecap = OrderRecap("123")
 
         //then
-        Truth.assertThat(viewModel.orderSummary).isEqualTo(expected)
+        Truth.assertThat(viewModel.orderSummary(Locale.FRANCE)).isEqualTo(expected)
     }
 
     @Test
@@ -656,21 +656,19 @@ class CheckoutViewModelTest {
         val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, userProfile, formModel, true, stringResource)
 
         //then
-        Truth.assertThat(viewModel.paymentSummary).isEqualTo(expected)
+        Truth.assertThat(viewModel.paymentSummary(Locale.FRANCE)).isEqualTo(expected)
     }
 
     @Test
     fun should_create_cart_footer_ui_model() {
         //given
-        val formModel = deepMock<CheckoutViewModel.CheckoutFormModel>()
         val expected = UiCartFooter("45,00 €", "12 articles")
         given(shoppingCartSummary.price).willAnswer { 45.0 }
         given(shoppingCartSummary.itemCount).willAnswer { 12 }
-        given(formModel.pickedDeliveryMethod?.paymentsList).willAnswer { listOf<DeliveryMethod.PaymentOption>() }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, userProfile, formModel, true, stringResource)
+        val viewModel = CheckoutViewModel(mock(), mock(), shoppingCartSummary, mock(), mock(), true, stringResource)
 
         //then
-        Truth.assertThat(viewModel.cartFooter).isEqualTo(expected)
+        Truth.assertThat(viewModel.cartFooter(Locale.FRANCE)).isEqualTo(expected)
     }
 
     @Test

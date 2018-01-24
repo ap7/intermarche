@@ -14,7 +14,7 @@ data class ProspectusResponseJson(@SerializedName("response") val code: Int,
                               @SerializedName("end_date") val endDate: String,
                               @SerializedName("validity_start_date") val validityStartDate: String,
                               @SerializedName("validity_end_date") val validityEndDate: String,
-                              @SerializedName("first_page") val thumbnailUrl: String,
+                              @SerializedName("zero_couv") val thumbnailUrl: String,
                               @SerializedName("total_pages") val pageCount: Int,
                               @SerializedName("last_modified") val lastModified: String)
 }

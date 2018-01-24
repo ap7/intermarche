@@ -12,6 +12,7 @@ import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -20,6 +21,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 import javax.inject.Inject
+
 
 class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true) {
 
@@ -58,7 +60,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         disposables += viewModel.observeStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe(homeStoreLayout::bindStore)
+                .subscribe { store -> homeStoreLayout.bindStore(store, onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this)) }) }
 
         disposables += viewModel.observeProspectuses()
                 .subscribeOn(ItmSchedulers.io())
@@ -72,4 +74,3 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         disposables.clear()
     }
 }
-

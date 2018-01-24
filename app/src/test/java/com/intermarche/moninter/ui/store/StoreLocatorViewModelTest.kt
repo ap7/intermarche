@@ -1,12 +1,19 @@
 package com.intermarche.moninter.ui.store
 
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
+import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
+import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.once
+import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
@@ -17,6 +24,8 @@ import org.junit.runner.RunWith
 import org.mockito.BDDMockito
 import org.mockito.Mock
 import org.mockito.Mockito
+import org.mockito.Mockito.never
+import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 import java.util.Locale
 
@@ -27,12 +36,13 @@ class StoreLocatorViewModelTest {
 
     @Mock private lateinit var locationSource: LocationSource
     @Mock private lateinit var placeSearch: PlaceSearch
+    @Mock private lateinit var accountService: AccountService
     @Mock private lateinit var storeRepository: StoreRepository
     @Mock private lateinit var userProfilePref: UserProfile
     private val locale = Locale.FRANCE
     @Before
     fun before() {
-        viewModel = StoreLocatorViewModel(locationSource, placeSearch, storeRepository, userProfilePref, locale)
+        viewModel = StoreLocatorViewModel(locationSource, placeSearch, accountService, storeRepository, userProfilePref, locale)
     }
 
     @Test
@@ -117,4 +127,53 @@ class StoreLocatorViewModelTest {
         testObserver.assertValue { it == expected }
         testObserver.assertNotComplete()
     }
+
+
+    @Test
+    fun should_save_drive_store() {
+        // Given
+        given(userProfilePref.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
+        given(accountService.updateAccount(any(), any())).willReturn(Completable.complete())
+
+        // When
+        viewModel.saveStore(store, DRIVE)
+                .test()
+                .assertComplete()
+
+        // Then
+        verify(userProfilePref, once()).saveDriveStore(any())
+    }
+
+    @Test
+    fun should_save_loyalty_store() {
+        // Given
+        given(userProfilePref.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
+        given(accountService.updateAccount(any(), any())).willReturn(Completable.complete())
+
+        // When
+        viewModel.saveStore(store, LOYALTY)
+                .test()
+                .assertComplete()
+
+        // Then
+        verify(userProfilePref, once()).saveLoyaltyStore(any())
+    }
+
+    @Test
+    fun should_save_drive_store_locally() {
+        // Given
+        given(userProfilePref.getAuthProfile()).willReturn(null)
+
+        // When
+        viewModel.saveStore(store, DRIVE)
+                .test()
+                .assertComplete()
+
+        // Then
+        verify(userProfilePref, once()).saveDriveStore(any())
+        verify(accountService, never()).updateAccount(any(), any())
+    }
 }
+
+private val storeAddress = Store.Address("", "", LatLon(1.0, 1.0), "", "", "")
+private val store = Store("storeId", "", "", null, storeAddress, null, null, null, null)

@@ -144,6 +144,7 @@
     <string name="home_prospectus_title">Prospectus</string>
     <string name="home_prospectus_list_item_validity">Du %1$s au %2$s</string>
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
+    <string name="home_store_menu_change">Changer de magasin</string>
 
 
     <string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>

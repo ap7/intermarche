@@ -4,9 +4,11 @@ import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.content.res.TypedArray
 import android.support.design.widget.TextInputLayout
+import android.support.v7.widget.PopupMenu
 import android.support.v7.widget.Toolbar
 import android.text.Editable
 import android.view.LayoutInflater
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewStub
@@ -107,6 +109,16 @@ fun <T : View> T.onDetached(action: (T) -> Unit) {
             // Nothing to do
         }
     })
+}
+
+fun View.showPopupMenu(resId: Int, onMenuItemClickListener: (MenuItem) -> Unit) {
+    val popup = PopupMenu(context, this)
+    popup.inflate(resId)
+    popup.setOnMenuItemClickListener { item ->
+        onMenuItemClickListener(item)
+        true
+    }
+    popup.show()
 }
 
 // TextView

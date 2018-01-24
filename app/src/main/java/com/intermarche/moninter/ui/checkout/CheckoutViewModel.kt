@@ -108,16 +108,16 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
         }
     }
 
-    fun paymentSummary(locale: Locale = Locale.getDefault()): UiPaymentSummary = UiPaymentSummary(totalCartLabel = shoppingCartSummary.toPriceLabel(),
-                                                                            totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
-                                                                            fees = fees.map { it.toUiPaymentFee(stringResource) },
-                                                                            paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(stringResource) })
+    fun paymentSummary(locale: Locale = Locale.getDefault()): UiPaymentSummary = UiPaymentSummary(totalCartLabel = shoppingCartSummary.toPriceLabel(locale),
+                                                                                                  totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
+                                                                                                  fees = fees.map { it.toUiPaymentFee(stringResource) },
+                                                                                                  paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(stringResource) })
 
     fun orderSummary(locale: Locale = Locale.getDefault()): UiOrderSummary? = orderRecap?.let {
         UiOrderSummary(orderNumber = stringResource.getValue(R.string.order_recap_number, it.orderNumber),
                        totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
                        cartItemCountLabel = shoppingCartSummary.toItemCountLabel(stringResource),
-                       slotLabel = form.pickedSlot!!.toLabel(),
+                       slotLabel = form.pickedSlot!!.toLabel(locale),
                        accesModeLabel = form.pickedSlot!!.method.label,
                        storeLabel = form.driveStore.tradeNameLabel,
                        storeAddressLabel = form.driveStore.fullAddress,

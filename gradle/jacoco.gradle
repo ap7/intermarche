@@ -1,5 +1,8 @@
 apply plugin: 'jacoco'
 
+jacoco {
+    toolVersion = "0.8.1-kotlin-patch-itm"
+}
 
 android {
     testOptions {

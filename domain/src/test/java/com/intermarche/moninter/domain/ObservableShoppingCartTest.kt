@@ -4,6 +4,7 @@ import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ObservableShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.add
+import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
@@ -41,7 +42,7 @@ class ObservableShoppingCartTest {
     @Test
     fun should_observe_emit_first_initial_value() {
         val observer = TestObserver<Triple<Double, Int, Collection<Item>>>()
-        shoppingCart.observe().subscribe(observer)
+        shoppingCart.asObservable().subscribe(observer)
         observer.assertValue { (price, count, items) ->
             price == shoppingCart.totalPrice
                     && count == shoppingCart.countTotal

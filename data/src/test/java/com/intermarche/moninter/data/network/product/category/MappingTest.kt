@@ -34,12 +34,12 @@ class MappingTest {
     }
 
     @Test(expected = NullPointerException::class)
-    fun should_throw_exception_when_converting__json_with_null_category_id() {
+    fun should_throw_exception_when_converting_json_with_null_category_id() {
         data.json.category2.copy(categoryId = null).toCategory()
     }
 
     @Test(expected = NullPointerException::class)
-    fun should_throw_exception_when_converting__json_with_null_name() {
+    fun should_throw_exception_when_converting_json_with_null_name() {
         data.json.category2.copy(name = null).toCategory()
     }
 }

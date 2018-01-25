@@ -1,14 +1,11 @@
-package com.intermarche.moninter.local
+package com.intermarche.moninter.data.local.cart
 
 import android.arch.persistence.room.Room
 import com.google.common.truth.Expect
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.local.MonInterDatabase
-import com.intermarche.moninter.data.local.PersistedShoppingCart
-import com.intermarche.moninter.data.local.ProductEntityDao
-import com.intermarche.moninter.data.local.ShoppingCartItemDao
-import com.intermarche.moninter.data.local.toPair
-import com.intermarche.moninter.data.local.toProduct
+import com.intermarche.moninter.data.local.product.ProductEntityDao
+import com.intermarche.moninter.data.local.product.toProduct
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.Product

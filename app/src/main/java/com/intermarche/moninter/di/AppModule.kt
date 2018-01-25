@@ -15,13 +15,12 @@ import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.local.MonInterDatabase
-import com.intermarche.moninter.data.local.PersistedShoppingCart
+import com.intermarche.moninter.data.local.cart.PersistedShoppingCart
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
-import com.intermarche.moninter.data.network.account.management.AccountApi
-import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.data.network.account.signin.DirectAccessSignInService
 import com.intermarche.moninter.data.network.account.ItmConnectService
+import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
+import com.intermarche.moninter.data.network.account.signin.DirectAccessSignInService
 import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.account.signin.SignInService
 import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
@@ -42,6 +41,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ObservableShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -259,11 +259,11 @@ class AppModule(private val application: Application) {
                              userProfile: UserProfile): SignInService {
 
         return DirectAccessSignInService(signInApi = signInApi,
-                                                                                              accountService = accountService,
-                                                                                              storeApi = storeApi,
-                                                                                              onlinePreferences = onlinePreferences,
-                                                                                              userProfile = userProfile,
-                                                                                              gson = gson)
+                                         accountService = accountService,
+                                         storeApi = storeApi,
+                                         onlinePreferences = onlinePreferences,
+                                         userProfile = userProfile,
+                                         gson = gson)
     }
 
     @Provides

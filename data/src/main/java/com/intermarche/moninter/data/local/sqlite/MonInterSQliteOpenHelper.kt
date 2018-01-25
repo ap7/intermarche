@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.local
+package com.intermarche.moninter.data.local.sqlite
 
 import android.arch.persistence.db.SimpleSQLiteQuery
 import android.arch.persistence.db.SupportSQLiteDatabase

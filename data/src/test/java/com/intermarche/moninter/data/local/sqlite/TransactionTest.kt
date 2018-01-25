@@ -1,5 +1,6 @@
-package com.intermarche.moninter.data.local
+package com.intermarche.moninter.data.local.sqlite
 
+import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once

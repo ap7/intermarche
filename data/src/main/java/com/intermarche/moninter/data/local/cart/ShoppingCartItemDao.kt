@@ -1,21 +1,10 @@
-package com.intermarche.moninter.data.local
+package com.intermarche.moninter.data.local.cart
 
-import android.arch.persistence.room.ColumnInfo
 import android.arch.persistence.room.Dao
-import android.arch.persistence.room.Entity
 import android.arch.persistence.room.Insert
 import android.arch.persistence.room.OnConflictStrategy
-import android.arch.persistence.room.PrimaryKey
 import android.arch.persistence.room.Query
 import android.arch.persistence.room.Transaction
-import com.intermarche.moninter.data.local.ShoppingCartItemDao.ProductWithQuantity
-import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.Product.ProductType
-
-@Entity(tableName = "sci_shopping_cart_item")
-data class ShoppingCartItemEntity(@PrimaryKey @ColumnInfo(name = "product_id") val productId: String,
-                                  @ColumnInfo(name = "quantity") val quantity: Int)
 
 @Dao
 abstract class ShoppingCartItemDao {
@@ -84,30 +73,4 @@ abstract class ShoppingCartItemDao {
                                    val privateData: String?,
                                    val stockFlag: Boolean,
                                    val shoppingCartQuantity: Int)
-
-}
-
-internal fun ProductWithQuantity.toPair(): Pair<Product, Int> {
-    return Product(ean13,
-                   brand,
-                   label,
-                   conditioning,
-                   volume,
-                   price,
-                   priceOrigin,
-                   minQuantity,
-                   maxQuantity,
-                   quantityInterval,
-                   stock,
-                   ProductType.valueOf(type),
-                   measureUnit,
-                   Product.MeasureUnitCalculated(measureUnitCalculatedLabel, measureUnitCalculatedRatio, measureUnitCalculatedPrice),
-                   countdownDiscount,
-                   imageUrl,
-                   privateData,
-                   stockFlag) to shoppingCartQuantity
-}
-
-internal fun ShoppingCart.Item.toShoppingCartItemEntity(): ShoppingCartItemEntity {
-    return ShoppingCartItemEntity(product.ean13, units)
 }

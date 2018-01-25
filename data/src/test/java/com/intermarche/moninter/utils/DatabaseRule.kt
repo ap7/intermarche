@@ -1,8 +1,13 @@
-package com.intermarche.moninter.data.local
+package com.intermarche.moninter.utils
 
 import android.arch.persistence.room.Room
 import android.content.Context
+import com.intermarche.moninter.data.local.DaoProvider
+import com.intermarche.moninter.data.local.MonInterDatabase
+import com.intermarche.moninter.data.local.cart.ShoppingCartEventDao
+import com.intermarche.moninter.data.local.cart.ShoppingCartItemDao
 import com.intermarche.moninter.data.local.config.ConfigDao
+import com.intermarche.moninter.data.local.product.ProductEntityDao
 import com.intermarche.moninter.data.local.product.category.ProductCategoryDao
 import org.junit.rules.ExternalResource
 

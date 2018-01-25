@@ -50,7 +50,7 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
             is HttpException -> when (t.code()) {
                 500 -> {
                     try {
-                        val error = Gson().fromJson(t.response().errorBody()!!.charStream(), HttpError::class.java)
+                        val error = Gson().fromJson(t.response().errorBody()!!.charStream(), HttpErrorJson::class.java)
                         BusinessException(error.response.errorMessage)
                     } catch (e: Exception) {
                         UnexpectedHttpException(t)

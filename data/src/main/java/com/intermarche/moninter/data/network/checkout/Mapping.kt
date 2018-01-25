@@ -21,7 +21,7 @@ internal fun CheckoutResponseJson.toCheckoutMethods(): CheckoutMethods {
                 drive?.let { put(AccessMode.DRIVE, it.toDeliveryMethod(AccessMode.DRIVE)) }
                 drive24?.let { put(AccessMode.DRIVE24, it.toDeliveryMethod(AccessMode.DRIVE24)) }
                 pickup?.let { put(AccessMode.PICKUP, it.toDeliveryMethod(AccessMode.PICKUP)) }
-            }
+            }.toMap()
 
     )
 }

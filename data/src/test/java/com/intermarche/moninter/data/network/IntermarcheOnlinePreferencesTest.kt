@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network
 
 import com.google.common.truth.Expect
+import com.google.common.truth.Truth
 import com.google.gson.Gson
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
@@ -109,6 +110,21 @@ class IntermarcheOnlinePreferencesTest {
         //then
         expect.that(account).isNull()
         expect.that(onlinePreferences.containsLoyaltyStore()).isFalse()
+    }
+
+    @Test
+    fun should_get_null_auth_profile() {
+        Truth.assertThat(onlinePreferences.getAuthProfile()).isNull()
+    }
+
+    @Test
+    fun should_get_null_account() {
+        Truth.assertThat(onlinePreferences.getAccount()).isNull()
+    }
+
+    @Test
+    fun should_get_null_loyalty_store() {
+        Truth.assertThat(onlinePreferences.getLoyaltyStore()).isNull()
     }
 
     private fun mockedStore(id: String) = Store(id = id,

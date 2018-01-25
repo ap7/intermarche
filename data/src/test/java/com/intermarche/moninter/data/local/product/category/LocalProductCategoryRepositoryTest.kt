@@ -6,8 +6,6 @@ import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.Transaction
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
 import com.intermarche.moninter.data.local.createDatabase
-import com.intermarche.moninter.data.network.product.category.ProductCategoryJson
-import com.intermarche.moninter.domain.product.category.ProductCategory
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -20,6 +18,7 @@ class LocalProductCategoryRepositoryTest {
 
     private lateinit var db: MonInterDatabase
     private lateinit var repository: LocalProductCategoryRepository
+    private lateinit var data: Data
 
     @JvmField @Rule val instantTaskExecutorRule = InstantTaskExecutorRule()
 
@@ -29,6 +28,7 @@ class LocalProductCategoryRepositoryTest {
         repository = LocalProductCategoryRepository(Transaction(db),
                                                     db.productCategoryDao(),
                                                     LocalConfigRepository(db.configDao()))
+        data = Data()
     }
 
     @After
@@ -38,7 +38,7 @@ class LocalProductCategoryRepositoryTest {
 
     @Test
     fun should_get_hash() {
-        // Given
+        // When
         repository.saveCategories("12", listOf())
         // Then
         Truth.assertThat(repository.getLastHash()).isEqualTo("12")
@@ -49,29 +49,38 @@ class LocalProductCategoryRepositoryTest {
         // Given
         val observer = repository.observeRootCategories().test()
         // When
-        repository.saveCategories("12", listOf(json1))
+        repository.saveCategories("12", listOf(data.json.category1))
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
                 .assertValueCount(2)
-                .assertValues(listOf(), listOf(category1))
+                .assertValues(listOf(), listOf(data.domain.category1))
     }
 
     @Test
     fun should_observe_sub_categories() {
         // Given
-        val observer = repository.observeCategories(parent = category1).test()
+        val observer = repository.observeCategories(parent = data.domain.category1).test()
         // When
-        repository.saveCategories("12", listOf(json1))
+        repository.saveCategories("12", listOf(data.json.category1))
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
                 .assertValueCount(2)
-                .assertValues(listOf(), listOf(category2))
+                .assertValues(listOf(), listOf(data.domain.category2))
+    }
+
+    @Test
+    fun should_clear() {
+        // Given
+        repository.saveCategories("12", listOf(data.json.category1))
+        // When
+        repository.clear()
+        // Then
+        repository.observeRootCategories()
+                .test()
+                .assertValueCount(1)
+                .assertValue(listOf())
     }
 }
 
-private val json2 = ProductCategoryJson(2, "name2", "url2", 2, listOf())
-private val json1 = ProductCategoryJson(1, "name1", "url1", 0, listOf(json2))
-private val category2 = ProductCategory(2, "name2", "url2", 2, false)
-private val category1 = ProductCategory(1, "name1", "url1", 0, true)

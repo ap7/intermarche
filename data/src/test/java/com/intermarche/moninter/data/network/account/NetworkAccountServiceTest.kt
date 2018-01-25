@@ -4,13 +4,13 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.network.UnexpectedException
+import com.intermarche.moninter.data.network.account.management.AccountApi
+import com.intermarche.moninter.data.network.account.management.NetworkAccountService
+import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
-import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.data.network.account.management.NetworkAccountService
-import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.utils.MockServer
 import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse
@@ -39,6 +39,12 @@ class NetworkAccountServiceTest {
         onLinePreferences = IntermarcheOnlinePreferences(prefsStorage, Gson())
         accountApi = httpApiFactory.createHttpAPi<AccountApi>()
         accountService = NetworkAccountService(accountApi, onLinePreferences, listOf(), listOf(), Gson(), Locale.FRANCE)
+    }
+
+    @After
+    fun after() {
+        httpApiFactory.clearCache()
+        mockServer.stop()
     }
 
     @Test
@@ -124,11 +130,5 @@ class NetworkAccountServiceTest {
         accountService.updateAccount("idAccount", AccountRequestBuilder.createAccount { }).subscribe(observer)
         observer.assertError(Exception::class.java)
 
-    }
-
-    @After
-    fun after() {
-        httpApiFactory.clearCache()
-        mockServer.stop()
     }
 }

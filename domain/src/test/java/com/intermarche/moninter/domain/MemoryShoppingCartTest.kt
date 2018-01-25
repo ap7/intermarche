@@ -4,11 +4,14 @@ import com.google.common.truth.Expect
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.add
+import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
+import io.reactivex.observers.TestObserver
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -226,5 +229,38 @@ class MemoryShoppingCartTest {
     @Test(expected = IllegalArgumentException::class)
     fun should_throw_illegal_argument_exception_when_update_with_0() {
         shoppingCart.addOrUpdate(puProduct, 0)
+    }
+
+    @Test
+    fun should_price_be_zero_when_clear() {
+        val p1 = puProduct.copy(ean13 = "0")
+        val p2 = puProduct.copy(ean13 = "1")
+        val p3 = pviProduct.copy(ean13 = "2")
+        (1..3).forEach {
+            shoppingCart.add(p1)
+            shoppingCart.add(p2)
+            shoppingCart.add(p3)
+        }
+
+        shoppingCart.clear()
+
+        Truth.assertThat(shoppingCart.totalPrice).isZero()
+        Truth.assertThat(shoppingCart.countUnique).isEqualTo(0)
+    }
+
+    @Test
+    fun should_observe_shopping_cart_update_when_remove_product() {
+        val observer = TestObserver<Triple<Double, Int, Collection<Item>>>()
+        shoppingCart.add(puProduct)
+        shoppingCart.add(puProduct)
+        shoppingCart.asObservable().subscribe(observer)
+        shoppingCart.addOrUpdate(puProduct, 1)
+        observer.assertValueCount(2)
+        observer.assertValueAt(1) { (price, count, items) ->
+            price == shoppingCart.totalPrice
+                    && count == shoppingCart.countTotal
+                    && items.toList() == shoppingCart.toList()
+        }
+        observer.assertNotComplete()
     }
 }

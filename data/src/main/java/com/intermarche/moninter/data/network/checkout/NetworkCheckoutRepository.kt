@@ -10,18 +10,22 @@ import io.reactivex.Single
 
 class NetworkCheckoutRepository(private val checkoutApi: CheckoutApi, private val cartSyncer: NetworkShoppingCartSyncer) : CheckoutRepository {
     override fun placeOrder(order: OrderPlacement): Single<OrderRecap> {
-        return cartSyncer.observeLastSynchronizedItems().firstOrError().flatMap { cartSnapshot ->
-            checkoutApi.placeOrder(order.toJson(cartSnapshot.toJson()!!)).map { orderResponse ->
-                orderResponse.toOrderRecap()
-            }
-        }
+        return cartSyncer.observeLastSynchronizationResult()
+                .firstOrError()
+                .flatMap { cartSnapshot ->
+                    checkoutApi.placeOrder(order.toJson(cartSnapshot.toJson()!!)).map { orderResponse ->
+                        orderResponse.toOrderRecap()
+                    }
+                }
     }
 
     override fun getDeliveryMethods(storeId: String): Single<CheckoutMethods> {
-        return cartSyncer.observeLastSynchronizedItems().firstOrError().flatMap { cartSnapshot ->
-            checkoutApi.getDeliveryMethods(CheckoutRequestJson(ShoppingCartJson(cartSnapshot.toJson(), listOf()), storeId)).map { response ->
-                response.toCheckoutMethods()
-            }
-        }
+        return cartSyncer.observeLastSynchronizationResult()
+                .firstOrError()
+                .flatMap { cartSnapshot ->
+                    checkoutApi.getDeliveryMethods(CheckoutRequestJson(ShoppingCartJson(cartSnapshot.toJson(), listOf()), storeId)).map { response ->
+                        response.toCheckoutMethods()
+                    }
+                }
     }
 }

@@ -11,11 +11,10 @@ import com.intermarche.moninter.data.network.checkout.ShoppingCartJson
 import com.intermarche.moninter.data.network.checkout.toJson
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
-import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.utils.given
-import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
+import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -40,8 +39,27 @@ class NetworkCheckoutRepositoryTest {
     fun should_use_observed_cart_snapshot_in_delivery_methods_call() {
         //given
         val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
-        given(cartSyncer.observeLastSynchronizedItems()).willAnswer {
-            Observable.just(synchronizedItems)
+        given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
+            BehaviorSubject.createDefault(synchronizedItems)
+        }
+        given(checkoutApi.getDeliveryMethods(CheckoutRequestJson(ShoppingCartJson(synchronizedItems.toJson(), listOf()), "storeId"))).willAnswer {
+            Single.create<CheckoutResponseJson> {
+                it.onSuccess(data.json.responseCheckout)
+            }
+        }
+        checkoutStoreRepository.getDeliveryMethods("storeId")
+                .test()
+                .assertValueCount(1)
+                .assertComplete()
+                .assertNoErrors()
+    }
+
+    @Test
+    fun should_delivery_methods_succeed_even_when_no_last_synchornized_cart() {
+        //given
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.Empty
+        given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
+            BehaviorSubject.createDefault(synchronizedItems)
         }
         given(checkoutApi.getDeliveryMethods(CheckoutRequestJson(ShoppingCartJson(synchronizedItems.toJson(), listOf()), "storeId"))).willAnswer {
             Single.create<CheckoutResponseJson> {
@@ -58,23 +76,41 @@ class NetworkCheckoutRepositoryTest {
     }
 
     @Test
+    fun should_delivery_methods_throw_exception_event() {
+        //given
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.Empty
+        given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
+            BehaviorSubject.createDefault(synchronizedItems)
+        }
+        given(checkoutApi.getDeliveryMethods(CheckoutRequestJson(ShoppingCartJson(synchronizedItems.toJson(), listOf()), "storeId"))).willAnswer {
+            Single.create<CheckoutResponseJson> {
+                it.onError(Exception())
+            }
+        }
+        //then
+        checkoutStoreRepository.getDeliveryMethods("storeId")
+                .test()
+                .assertNoValues()
+                .assertNotComplete()
+                .assertError(Throwable::class.java)
+    }
+
+    @Test
     fun should_use_observed_cart_snapshot_in_placing_order_call() {
         //given
         val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
-        given(cartSyncer.observeLastSynchronizedItems()).willAnswer {
-            Observable.just(synchronizedItems)
+        given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
+            BehaviorSubject.createDefault(synchronizedItems)
         }
         given(checkoutApi.placeOrder(data.domain.orderPlacement.toJson(synchronizedItems.toJson()!!))).willAnswer {
             Single.create<OrderResponseJson> {
                 it.onSuccess(data.json.responseOrder)
             }
         }
-        //when
-        val observer = TestObserver<OrderRecap>()
-        checkoutStoreRepository.placeOrder(data.domain.orderPlacement).subscribe(observer)
-        //then
-        observer.assertValueCount(1)
-        observer.assertComplete()
-        observer.assertNoErrors()
+        checkoutStoreRepository.placeOrder(data.domain.orderPlacement)
+                .test()
+                .assertValueCount(1)
+                .assertComplete()
+                .assertNoErrors()
     }
 }

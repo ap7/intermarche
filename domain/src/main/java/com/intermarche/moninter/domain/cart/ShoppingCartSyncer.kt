@@ -5,10 +5,9 @@ import io.reactivex.Observable
 import org.threeten.bp.LocalDateTime
 
 interface ShoppingCartSyncer {
-    fun observeSynchronizedItems(): Observable<SynchronizedItems.FilledSynchronizedItems>
-    fun observeLastSynchronizedItems(): Observable<SynchronizedItems.FilledSynchronizedItems>
-    fun sync()
     fun newShoppingCartEvent(event: ShoppingCartEvent)
+    fun observeSynchronizedItems(): Observable<SynchronizedItems.FilledSynchronizedItems>
+    fun sync()
 
     data class ShoppingCartEvent(val shoppingCartEvent: Event)
     sealed class SynchronizedItems {

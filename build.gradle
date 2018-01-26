@@ -6,6 +6,13 @@ buildscript {
         google()
         jcenter()
         maven { url 'https://maven.fabric.io/public' }
+        maven {
+            credentials {
+                username "$mavenUser"
+                password "$mavenPassword"
+            }
+            url 'https://hub.sandbox.pfex.digitas.fr/repository/red-releases'
+        }
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:3.0.1'

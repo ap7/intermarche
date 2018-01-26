@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.product.Product
 import org.junit.Test
 import org.threeten.bp.LocalDateTime
+import org.threeten.bp.ZoneId
 
 class MappingTest {
 
@@ -25,7 +26,7 @@ class MappingTest {
 
     @Test
     fun should_convert_date_to_json() {
-        Truth.assertThat(dateTime.toJson()).isEqualTo(expectedDateTime)
+        Truth.assertThat(dateTime.toJson(ZoneId.of("+01:00"))).isEqualTo(expectedDateTime)
     }
 }
 

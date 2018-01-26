@@ -1,6 +1,7 @@
 package com.intermarche.moninter.utils
 
 import org.threeten.bp.LocalDate
+import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
@@ -18,3 +19,6 @@ fun ZonedDateTime.toEpochMilli(): Long = toInstant().toEpochMilli()
 
 fun ZonedDateTime.format(formatter: DateTimeFormatter,
                          zoneId: ZoneId): String = withZoneSameInstant(zoneId).format(formatter)
+
+fun LocalDateTime.format(formatter: DateTimeFormatter,
+                         zoneId: ZoneId): String = atZone(zoneId).format(formatter)

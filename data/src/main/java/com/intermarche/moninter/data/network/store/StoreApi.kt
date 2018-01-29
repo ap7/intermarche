@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.store
 
+import com.intermarche.moninter.domain.store.Store.TimeSlot
 import io.reactivex.Single
 import retrofit2.Response
 import retrofit2.http.GET
@@ -19,4 +20,7 @@ interface StoreApi {
 
     @GET("pdvs/v1/pdvs/{idStore}")
     fun storeDetails(@Path("idStore") id: String): Single<StoreDetailsJson>
+
+    @GET("/v1/pdvs/{pdvId}/creneaux")
+    fun storeTimeSlots(@Path("idStore") id: String): Single<List<TimeSlot>>
 }

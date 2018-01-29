@@ -23,7 +23,9 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
 
     fun bindStore(store: Store,
                   onChangeStoreClickListener: () -> Unit,
-                  onStoreDetailsClickListener: () -> Unit) {
+                  onStoreDetailsClickListener: () -> Unit,
+                  onTimeSlotsClickListener: () -> Unit) {
+
         storeNameView.text = store.decorateStoreName(context)
         storeSchedulesView.text = store.computeOpenTillMessage(context, now().toEpochMilli())
 
@@ -33,6 +35,7 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
             view.showPopupMenu(R.menu.home_store_menu) { item ->
                 when (item.itemId) {
                     R.id.home_store_menu_change -> onChangeStoreClickListener()
+                    R.id.home_store_menu_time_slots -> onTimeSlotsClickListener()
                 }
             }
         }

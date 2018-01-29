@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.checkout.DeliveryMethodsActivity">
+
+    <!-- APPBAR -->
+    <android.support.design.widget.AppBarLayout
+        android:id="@+id/delivery_methods_appbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toTopOf="@+id/delivery_methods_viewpager"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- TOOLBAR -->
+        <android.support.v7.widget.Toolbar
+            android:id="@id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:elevation="0dp"/>
+
+
+        <android.support.design.widget.TabLayout
+            android:id="@+id/delivery_methods_tablayout"
+            style="@style/AppTheme.TabLayout"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/value_48dp"
+            app:tabMode="fixed">
+
+        </android.support.design.widget.TabLayout>
+    </android.support.design.widget.AppBarLayout>
+
+    <!-- ViewPager -->
+    <android.support.v4.view.ViewPager
+        android:id="@+id/delivery_methods_viewpager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:nestedScrollingEnabled="true"
+        app:layout_constraintTop_toBottomOf="@id/delivery_methods_appbar"/>
+
+</android.support.constraint.ConstraintLayout>

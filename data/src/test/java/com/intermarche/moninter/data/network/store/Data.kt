@@ -1,0 +1,65 @@
+package com.intermarche.moninter.data.network.store
+
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.data.network.product.Data as productData
+
+class Data {
+
+    val domain by lazy { Domain() }
+    val json by lazy { Json() }
+
+    class Json() {
+        val storeJson = StoreJson(pos = "50302",
+                                  tradeNameLabel = "INTERMARCHE",
+                                  modelLabel = "CONTACT",
+                                  address = StoreJson.AddressJson(address = "AVENUE DE LORRAINE",
+                                                                  additionalAddress = "LE REPEROUX",
+                                                                  postCode = "87290",
+                                                                  latitude = 46.13396,
+                                                                  longitude = 1.27541,
+                                                                  townLabel = "CHATEAUPONSAC",
+                                                                  region = null),
+                                  services = listOf(StoreJson.ServiceJson("bou", "Boucherie"),
+                                                    StoreJson.ServiceJson("ess24", "Station service 24/24"),
+                                                    StoreJson.ServiceJson("D", "Drive"),
+                                                    StoreJson.ServiceJson("D24", "Drive 24")),
+                                  contact = StoreJson.ContactJson(tel = "0555765758",
+                                                                  mail = "PDV50302@MOUSQUETAIRES.COM",
+                                                                  fax = "0555765900",
+                                                                  mobile = null),
+                                  distance = 22834,
+                                  eCommerceServices = listOf("D", "D24"),
+                                  openingDays = listOf(StoreJson.OpeningDayJson("monday", mutableListOf(StoreJson.TimeSlotJson("09:00", "20:00"))),
+                                                       StoreJson.OpeningDayJson("tuesday", mutableListOf(StoreJson.TimeSlotJson("09:00", "20:00"))),
+                                                       StoreJson.OpeningDayJson("wednesday", mutableListOf(StoreJson.TimeSlotJson("09:00", "20:00"))))
+
+
+        )
+    }
+
+    class Domain() {
+        val store = Store(id = "50302",
+                          tradeNameLabel = "Intermarche",
+                          modelLabel = "Contact",
+                          address = Store.Address(address = "Avenue de lorraine",
+                                                  additionalAddress = "Le reperoux",
+                                                  postCode = "87290",
+                                                  latLon = LatLon(46.13396, 1.27541),
+                                                  townLabel = "Chateauponsac"),
+                          services = listOf(Store.Service("bou", "Boucherie"),
+                                            Store.Service("ess24", "Station service 24/24"),
+                                            Store.Service("D", "Drive"),
+                                            Store.Service("D24", "Drive 24")),
+                          contact = Store.Contact(tel = "0555765758",
+                                                  mail = "PDV50302@MOUSQUETAIRES.COM",
+                                                  fax = "0555765900",
+                                                  mobile = null),
+                          distance = 22834,
+                          eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE), Store.ECommerceService(Store.AccessMode.DRIVE24)),
+                          openingDays = linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
+                                                    Pair("tuesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
+                                                    Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))))
+        )
+    }
+}

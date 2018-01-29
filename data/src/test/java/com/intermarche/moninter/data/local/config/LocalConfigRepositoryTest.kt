@@ -2,7 +2,7 @@ package com.intermarche.moninter.data.local.config
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.local.MonInterDatabase
-import com.intermarche.moninter.data.local.createDatabase
+import com.intermarche.moninter.utils.createDatabase
 import org.junit.After
 import org.junit.Before
 import org.junit.Test

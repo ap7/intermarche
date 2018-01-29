@@ -10,12 +10,19 @@ import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.Store.Service
+import org.junit.Before
 import org.junit.Test
 import java.text.SimpleDateFormat
 import java.util.Locale
 
 class MappingTest {
     private val dateFormatter = SimpleDateFormat("EEEE HH:mm dd/MM/yyyy", Locale.ENGLISH)
+    private lateinit var data: Data
+
+    @Before
+    fun before() {
+        data = Data()
+    }
 
     @Test
     fun should_map_storejson_to_store() {

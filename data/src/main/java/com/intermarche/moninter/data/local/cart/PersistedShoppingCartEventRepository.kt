@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.local
+package com.intermarche.moninter.data.local.cart
 
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
@@ -26,12 +26,4 @@ class ReactivePersistedShoppingCartEventRepository(private val dao: ShoppingCart
     override fun observePendingEvents(): Observable<List<Event>> = eventsStream.startWith(Single.create<List<Event>> {
         if (!it.isDisposed) it.onSuccess(dao.getEvents().map { it.toEvent() })
     }.toObservable().subscribeOn(ItmSchedulers.io()))
-}
-
-private fun Event.toEventEntity(): ShoppingCartEventEntity {
-    return ShoppingCartEventEntity(productId, productPrivateData, quantityDiff, date)
-}
-
-private fun ShoppingCartEventEntity.toEvent(): Event {
-    return Event(productId, productPrivateData, quantityDiff, date)
 }

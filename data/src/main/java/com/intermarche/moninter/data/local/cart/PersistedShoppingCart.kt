@@ -1,5 +1,7 @@
-package com.intermarche.moninter.data.local
+package com.intermarche.moninter.data.local.cart
 
+import com.intermarche.moninter.data.local.product.ProductEntityDao
+import com.intermarche.moninter.data.local.product.toProductEntity
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCart.OnShoppingCartChangeListener

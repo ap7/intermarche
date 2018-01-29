@@ -19,11 +19,11 @@ internal fun Event.toJson() = EventJson(
         quantityDiff)
 
 // Cart Items
-internal fun ShoppingCartSyncer.SynchronizedItems.toJson() = when (this) {
+internal fun ShoppingCartSyncer.SynchronizedItems.toJson(zoneId: ZoneId = defaultZone) = when (this) {
     is ShoppingCartSyncer.SynchronizedItems.Empty -> null
     is FilledSynchronizedItems -> {
         LastSynchronizedShoppingCartJson(
-                lastSynchronizedDate = lastSynchronizedDateTime.toJson(),
+                lastSynchronizedDate = lastSynchronizedDateTime.toJson(zoneId),
                 products = items.map { it.toJson() }
         )
     }

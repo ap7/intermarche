@@ -21,7 +21,7 @@ class MappingTest {
         val items = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(dateTime, listOf(cartItem))
         val expected = LastSynchronizedShoppingCartJson(expectedDateTime, listOf(expectedItem))
         // Then
-        Truth.assertThat(items.toJson()).isEqualTo(expected)
+        Truth.assertThat(items.toJson(ZoneId.of("+01:00"))).isEqualTo(expected)
     }
 
     @Test

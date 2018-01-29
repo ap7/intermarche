@@ -1,8 +1,8 @@
-package com.intermarche.moninter.data.network.checkout
+package com.intermarche.moninter.data.network.delivery
 
 import com.google.gson.annotations.SerializedName
 
-data class CheckoutResponseJson(
+data class StoreDeliveryJson(
         @SerializedName("fidActive") val isLoyaltyActive: Boolean?,
         @SerializedName("codeReductionActif") val isDiscountActive: Boolean?,
         @SerializedName("livraisonADomicile") val shipping: DeliveryMethodJson?,

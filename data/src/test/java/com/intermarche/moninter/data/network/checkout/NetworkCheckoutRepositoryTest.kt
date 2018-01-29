@@ -2,13 +2,8 @@ package com.intermarche.moninter.data.network.checkout
 
 import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.network.cart.toJson
-import com.intermarche.moninter.data.network.checkout.CheckoutApi
-import com.intermarche.moninter.data.network.checkout.CheckoutRequestJson
-import com.intermarche.moninter.data.network.checkout.CheckoutResponseJson
-import com.intermarche.moninter.data.network.checkout.NetworkCheckoutRepository
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson
-import com.intermarche.moninter.data.network.checkout.ShoppingCartJson
-import com.intermarche.moninter.data.network.checkout.toJson
+import com.intermarche.moninter.data.network.delivery.OrderResponseJson
+import com.intermarche.moninter.data.network.delivery.StoreDeliveryJson
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
 import com.intermarche.moninter.utils.given
@@ -62,7 +57,7 @@ class NetworkCheckoutRepositoryTest {
             BehaviorSubject.createDefault(synchronizedItems)
         }
         given(checkoutApi.getDeliveryMethods(CheckoutRequestJson(ShoppingCartJson(synchronizedItems.toJson(), listOf()), "storeId"))).willAnswer {
-            Single.create<CheckoutResponseJson> {
+            Single.create<StoreDeliveryJson> {
                 it.onSuccess(data.json.responseCheckout)
             }
         }

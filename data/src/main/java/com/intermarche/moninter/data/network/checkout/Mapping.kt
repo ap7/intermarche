@@ -1,6 +1,9 @@
 package com.intermarche.moninter.data.network.checkout
 
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
+import com.intermarche.moninter.data.network.delivery.DeliveryMethodJson
+import com.intermarche.moninter.data.network.delivery.OrderResponseJson
+import com.intermarche.moninter.data.network.delivery.StoreDeliveryJson
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.checkout.DeliveryMethod.PaymentOption.Type
@@ -16,7 +19,7 @@ import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
 
-internal fun CheckoutResponseJson.toCheckoutMethods(): CheckoutMethods {
+internal fun StoreDeliveryJson.toCheckoutMethods(): CheckoutMethods {
     return CheckoutMethods(
             isLoyaltyActive = isLoyaltyActive ?: false,
             isDiscountActive = isDiscountActive ?: false,

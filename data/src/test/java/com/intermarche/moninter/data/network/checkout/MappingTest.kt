@@ -2,6 +2,8 @@ package com.intermarche.moninter.data.network.checkout
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
+import com.intermarche.moninter.data.network.delivery.DeliveryMethodJson
+import com.intermarche.moninter.data.network.delivery.OrderResponseJson
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.checkout.OrderPlacement
@@ -81,29 +83,29 @@ class MappingTest {
     fun should_map_delivery_method_with_null_values() {
         // Given
         val json = DeliveryMethodJson(serviceStatus = null,
-                                      volumeFees = null,
-                                      locationFees = null,
-                                      minAmount = 40.0,
-                                      firstDeliveryMsg = null,
-                                      smallCartThreshold = null,
-                                      bigCartThreshold = null,
-                                      smallCartNormalPricing = null,
-                                      normalCartNormalPricing = null,
-                                      bigCartNormalPricing = null,
-                                      smallCartIncreasedPricing = null,
-                                      normalCartIncreasedPricing = null,
-                                      bigCartIncreasedPricing = null,
-                                      smallCartPromoPricing = null,
-                                      normalCartPromoPricing = null,
-                                      bigCartPromoPricing = null,
-                                      hasLocationExtraCost = null,
-                                      locationExtraCostAmount = null,
-                                      floorType = 1,
-                                      hasVolumeExtraCost = null,
-                                      volumeExtraCostAmount = null,
-                                      daysList = null,
-                                      paymentsList = null,
-                                      hasMobileParking = null)
+                                                                                     volumeFees = null,
+                                                                                     locationFees = null,
+                                                                                     minAmount = 40.0,
+                                                                                     firstDeliveryMsg = null,
+                                                                                     smallCartThreshold = null,
+                                                                                     bigCartThreshold = null,
+                                                                                     smallCartNormalPricing = null,
+                                                                                     normalCartNormalPricing = null,
+                                                                                     bigCartNormalPricing = null,
+                                                                                     smallCartIncreasedPricing = null,
+                                                                                     normalCartIncreasedPricing = null,
+                                                                                     bigCartIncreasedPricing = null,
+                                                                                     smallCartPromoPricing = null,
+                                                                                     normalCartPromoPricing = null,
+                                                                                     bigCartPromoPricing = null,
+                                                                                     hasLocationExtraCost = null,
+                                                                                     locationExtraCostAmount = null,
+                                                                                     floorType = 1,
+                                                                                     hasVolumeExtraCost = null,
+                                                                                     volumeExtraCostAmount = null,
+                                                                                     daysList = null,
+                                                                                     paymentsList = null,
+                                                                                     hasMobileParking = null)
         val expected = DeliveryMethod(accessMode = Store.AccessMode.DRIVE24,
                                       serviceStatus = null,
                                       volumeFees = 0.0,

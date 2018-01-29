@@ -1,5 +1,8 @@
 package com.intermarche.moninter.data.network.checkout
 
+import com.intermarche.moninter.data.network.delivery.DeliveryMethodJson
+import com.intermarche.moninter.data.network.delivery.OrderResponseJson
+import com.intermarche.moninter.data.network.delivery.StoreDeliveryJson
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.store.Store
@@ -249,75 +252,75 @@ class Data {
         val responseOrder by lazy { OrderResponseJson("1234") }
 
         val responseCheckout by lazy {
-            CheckoutResponseJson(isLoyaltyActive = true,
-                                 isDiscountActive = true,
-                                 drive = null,
-                                 drive24 = responseDrive24,
-                                 shipping = responseShipping,
-                                 pickup = null)
+            StoreDeliveryJson(isLoyaltyActive = true,
+                                                                             isDiscountActive = true,
+                                                                             drive = null,
+                                                                             drive24 = responseDrive24,
+                                                                             shipping = responseShipping,
+                                                                             pickup = null)
         }
 
         val responseCheckoutWithZeroDeleiveryOption by lazy {
-            CheckoutResponseJson(isLoyaltyActive = true,
-                                 isDiscountActive = true,
-                                 drive = null,
-                                 drive24 = null,
-                                 shipping = null,
-                                 pickup = null)
+            StoreDeliveryJson(isLoyaltyActive = true,
+                                                                             isDiscountActive = true,
+                                                                             drive = null,
+                                                                             drive24 = null,
+                                                                             shipping = null,
+                                                                             pickup = null)
         }
 
         val responseDrive24 by lazy {
             DeliveryMethodJson(serviceStatus = "Actif",
-                               volumeFees = 0.0,
-                               locationFees = 0.0,
-                               minAmount = 40.0,
-                               firstDeliveryMsg = "",
-                               smallCartThreshold = 80,
-                               bigCartThreshold = 120,
-                               smallCartNormalPricing = 0.0,
-                               normalCartNormalPricing = 0.0,
-                               bigCartNormalPricing = 0.0,
-                               smallCartIncreasedPricing = 0.0,
-                               normalCartIncreasedPricing = 0.0,
-                               bigCartIncreasedPricing = 0.0,
-                               smallCartPromoPricing = 0.0,
-                               normalCartPromoPricing = 0.0,
-                               bigCartPromoPricing = 0.0,
-                               hasLocationExtraCost = false,
-                               locationExtraCostAmount = 0.0,
-                               floorType = 1,
-                               hasVolumeExtraCost = true,
-                               volumeExtraCostAmount = 2.0,
-                               daysList = listOf(day1, day2),
-                               paymentsList = listOf(payment1),
-                               hasMobileParking = false)
+                                                                              volumeFees = 0.0,
+                                                                              locationFees = 0.0,
+                                                                              minAmount = 40.0,
+                                                                              firstDeliveryMsg = "",
+                                                                              smallCartThreshold = 80,
+                                                                              bigCartThreshold = 120,
+                                                                              smallCartNormalPricing = 0.0,
+                                                                              normalCartNormalPricing = 0.0,
+                                                                              bigCartNormalPricing = 0.0,
+                                                                              smallCartIncreasedPricing = 0.0,
+                                                                              normalCartIncreasedPricing = 0.0,
+                                                                              bigCartIncreasedPricing = 0.0,
+                                                                              smallCartPromoPricing = 0.0,
+                                                                              normalCartPromoPricing = 0.0,
+                                                                              bigCartPromoPricing = 0.0,
+                                                                              hasLocationExtraCost = false,
+                                                                              locationExtraCostAmount = 0.0,
+                                                                              floorType = 1,
+                                                                              hasVolumeExtraCost = true,
+                                                                              volumeExtraCostAmount = 2.0,
+                                                                              daysList = listOf(day1, day2),
+                                                                              paymentsList = listOf(payment1),
+                                                                              hasMobileParking = false)
         }
 
         val responseShipping by lazy {
             DeliveryMethodJson(serviceStatus = "Actif",
-                               volumeFees = 0.0,
-                               locationFees = 0.0,
-                               minAmount = 60.0,
-                               firstDeliveryMsg = "",
-                               smallCartThreshold = 80,
-                               bigCartThreshold = 180,
-                               smallCartNormalPricing = 7.9,
-                               normalCartNormalPricing = 5.9,
-                               bigCartNormalPricing = 0.0,
-                               smallCartIncreasedPricing = 14.9,
-                               normalCartIncreasedPricing = 7.9,
-                               bigCartIncreasedPricing = 0.0,
-                               smallCartPromoPricing = 7.9,
-                               normalCartPromoPricing = 5.9,
-                               bigCartPromoPricing = 0.0,
-                               hasLocationExtraCost = false,
-                               locationExtraCostAmount = 0.0,
-                               floorType = 0,
-                               hasVolumeExtraCost = true,
-                               volumeExtraCostAmount = 3.0,
-                               daysList = listOf(day3, day4),
-                               paymentsList = listOf(payment1),
-                               hasMobileParking = null)
+                                                                              volumeFees = 0.0,
+                                                                              locationFees = 0.0,
+                                                                              minAmount = 60.0,
+                                                                              firstDeliveryMsg = "",
+                                                                              smallCartThreshold = 80,
+                                                                              bigCartThreshold = 180,
+                                                                              smallCartNormalPricing = 7.9,
+                                                                              normalCartNormalPricing = 5.9,
+                                                                              bigCartNormalPricing = 0.0,
+                                                                              smallCartIncreasedPricing = 14.9,
+                                                                              normalCartIncreasedPricing = 7.9,
+                                                                              bigCartIncreasedPricing = 0.0,
+                                                                              smallCartPromoPricing = 7.9,
+                                                                              normalCartPromoPricing = 5.9,
+                                                                              bigCartPromoPricing = 0.0,
+                                                                              hasLocationExtraCost = false,
+                                                                              locationExtraCostAmount = 0.0,
+                                                                              floorType = 0,
+                                                                              hasVolumeExtraCost = true,
+                                                                              volumeExtraCostAmount = 3.0,
+                                                                              daysList = listOf(day3, day4),
+                                                                              paymentsList = listOf(payment1),
+                                                                              hasMobileParking = null)
         }
 
         val day1 by lazy {

@@ -5,13 +5,14 @@ def mavenUsername = properties.getProperty('itm.nexus.username')
 def mavenPassword = properties.getProperty('itm.nexus.password')
 
 if (mavenUsername == null) {
-    System.err.println("WARNING : <itm.nexus.username> is absent from local.properties. Some libraries will miss.")
+    logger.warn("WARNING : <itm.nexus.username> is absent from local.properties. Some libraries will miss.")
 }
 if (mavenPassword == null) {
-    System.err.println("WARNING : <itm.nexus.password> is absent from local.properties. Some libraries will miss.")
+    logger.warn("WARNING : <itm.nexus.password> is absent from local.properties. Some libraries will miss.")
 }
 
 ext {
     nexusUsername = (mavenUsername ?: "")
     nexusPassword = (mavenPassword ?: "")
+    nexusIsConfigured = mavenUsername != null && mavenPassword != null
 }

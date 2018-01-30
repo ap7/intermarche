@@ -121,6 +121,7 @@ project.afterEvaluate {
                                            '**/OrderRecap.class',
                                            '**/LoyaltyState.class',
                                            '**/LoyaltyState$*.class',
+                                           '**/Quadruplet.class',
                                            '**/CheckoutMethods.class',
                                            '**/DeliveryMethod.class',
                                            '**/DeliveryMethod$*.class',
@@ -145,6 +146,7 @@ project.afterEvaluate {
                                            '**/ShoppingCartEventRepository$Event.class',
                                            '**/ShoppingCartSyncer$ShoppingCartEvent.class',
                                            '**/ShoppingCart$Item.class',
+                                           '**/DefaultNow.class',
 
 
                                 ])

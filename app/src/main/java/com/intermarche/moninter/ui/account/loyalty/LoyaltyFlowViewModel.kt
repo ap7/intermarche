@@ -1,24 +1,29 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import com.google.android.gms.vision.barcode.Barcode
-import com.intermarche.moninter.domain.account.AccountRequestBuilder
-import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.AccountRequestBuilder
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.isMobilePhone
+import com.intermarche.moninter.domain.loyalty.Quadruplet
+import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.management.CompleteFormModel
+import com.intermarche.moninter.utils.toLocalDate
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.LocalDate
+import org.threeten.bp.format.DateTimeFormatter
 
 class LoyaltyFlowViewModel(private val accountService: AccountService,
+                           private val verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase,
                            private val userProfile: UserProfile,
                            val form: CompleteFormModel,
                            val barcodeEmitter: PublishSubject<Barcode>,
@@ -106,14 +111,8 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
         return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, account)
     }
 
-    fun identifyCard(): Completable {
-        val account = AccountRequestBuilder.createAccount {
-            lastName = form.lastName
-            firstName = form.firstName
-            birthDate = form.birthDate
-            loyaltyCardNumber = form.loyaltyCardNumber
-        }
-        return accountService.identifyCard(userProfile.getAuthProfile()?.accountId!!, account)
+    fun verifyLoyaltyCard(): Completable {
+        return verifyLoyaltyCardUseCase.execute(quadruplet(form))
     }
 
     fun userHasCardNumber(): Boolean {
@@ -135,7 +134,6 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
             userProfile.saveLoyaltyStore(userProfile.getDriveStore()!!)
             userProfile.getDriveStore()!!
         }
-
     }
 
     fun getLoyaltyCardNumber(): String? {
@@ -146,3 +144,10 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
         return userProfile.getAccount()!!.email!!
     }
 }
+
+private val BIRTH_DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy")
+
+internal fun quadruplet(form: CompleteFormModel) = Quadruplet(form.loyaltyCardNumber!!,
+                                                              form.firstName!!,
+                                                              form.lastName!!,
+                                                              form.birthDate!!.toLocalDate(BIRTH_DATE_FORMATTER))

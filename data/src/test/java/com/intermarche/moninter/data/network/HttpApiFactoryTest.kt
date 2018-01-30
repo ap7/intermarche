@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.utils.MockServer
+import com.intermarche.moninter.data.utils.MockServer
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse
@@ -76,7 +76,7 @@ class HttpApiFactoryTest {
     }
 
     @Test
-    fun should_throw_bad_request_exception(){
+    fun should_throw_bad_request_exception() {
         mockServer.setDispatcher { MockResponse().setResponseCode(400) }
         val observer = TestObserver<String>()
         httpApiFactory.createHttpAPi<TestService>().query().subscribe(observer)

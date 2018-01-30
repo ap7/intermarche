@@ -1,10 +1,8 @@
 package com.intermarche.moninter.data.network.checkout
 
 import com.intermarche.moninter.data.network.HttpApiFactory
-import com.intermarche.moninter.data.network.checkout.CheckoutApi
-import com.intermarche.moninter.data.network.checkout.CheckoutResponseJson
 
-import com.intermarche.moninter.utils.MockServer
+import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.utils.mock
 import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse

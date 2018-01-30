@@ -2,12 +2,12 @@ package com.intermarche.moninter.data.network.loyalty
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.network.HttpApiFactory
+import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
-import com.intermarche.moninter.utils.MockServer
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock

@@ -5,7 +5,7 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
 import com.intermarche.moninter.data.local.sqlite.Transaction
-import com.intermarche.moninter.utils.createDatabase
+import com.intermarche.moninter.data.utils.createDatabase
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule

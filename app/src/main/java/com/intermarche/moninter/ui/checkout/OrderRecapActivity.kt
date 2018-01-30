@@ -3,6 +3,9 @@ package com.intermarche.moninter.ui.checkout
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.provider.CalendarContract
+import android.provider.CalendarContract.Events
+import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.home.view.HomeActivity
@@ -27,6 +30,8 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
     private val storeLabelView by bindView<TextView>(R.id.order_recap_store_label)
     private val storeAddressView by bindView<TextView>(R.id.order_recap_store_address)
     private val paymentMethodView by bindView<TextView>(R.id.order_recap_payment)
+    private val addReminderButton by bindView<Button>(R.id.order_recap_add_reminder_button)
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
@@ -49,7 +54,18 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
             storeAddressView.text = storeAddressLabel
             paymentMethodView.text = paymentOptionLabel
 
+            addReminderButton.setOnClickListener { startActivity(createAddEventIntent()) }
         }
+    }
+
+    private fun UiOrderSummary.createAddEventIntent(): Intent {
+        return Intent(Intent.ACTION_INSERT)
+                .setData(Events.CONTENT_URI)
+                .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, viewModel.form.pickedSlot!!.toStartEpochMilli())
+                .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, viewModel.form.pickedSlot!!.toEndEpochMilli())
+                .putExtra(Events.TITLE, getString(R.string.order_recap_event_title))
+                .putExtra(Events.EVENT_LOCATION, storeAddressLabel)
+                .putExtra(Events.AVAILABILITY, Events.AVAILABILITY_BUSY)
     }
 
     override fun onSupportNavigateUp(): Boolean {

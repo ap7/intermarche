@@ -18,7 +18,7 @@ data class Store @ParcelConstructor constructor(
     enum class AccessMode(val value: String, val label: String) {
         DRIVE("D", "Drive Auto"),
         DRIVE24("D24", "Drive 24"),
-        PICKUP("DP", "Retrait"),
+        PICKUP("DP", "Drive Piéton"),
         SHIPPING("LAD", "Livraison");
 
         companion object {

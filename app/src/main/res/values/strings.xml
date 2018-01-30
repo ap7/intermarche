@@ -217,6 +217,8 @@
     <string name="nav_bar_store">Magasin</string>
 
     <!-- Order -->
+    <string name="order_recap_add_reminder_button">Enregistrer dans mon agenda</string>
+    <string name="order_recap_event_title">Commande Drive Intermarché</string>
     <string name="order_recap_title">Félicitations\u00a0!</string>
     <string name="order_recap_msg">Votre commande est validée.</string>
     <string name="order_recap_number">N°%s</string>

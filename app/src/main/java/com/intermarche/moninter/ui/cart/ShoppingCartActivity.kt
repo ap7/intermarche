@@ -14,6 +14,7 @@ import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -55,7 +56,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         rootView.let {
             ShoppingCartView(FilledCartView(it.findViewById(R.id.filled_view),
                                             { showQuantityPicker(it) },
-                                            { viewModel.deleteFromShoppingCart(it.product) }),
+                                            this::onDeleteProduct),
                              EmptyCartView(it,
                                            { goTo(FavouriteActivity.createIntent(this)) }),
                              FooterCartView(it.findViewById(R.id.shopping_cart_footer),
@@ -163,17 +164,29 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         if (oldQuantity != 0 && newQuantity == 0) {
-            viewModel.deleteFromShoppingCart(product)
-            displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
-                            messageResId = R.string.shopping_cart_cancel_deletion_message,
-                            actionResId = R.string.shopping_cart_cancel_deletion_action,
-                            duration = Snackbar.LENGTH_LONG) {
-                viewModel.addOrUpdateToShoppingCart(product, oldQuantity)
-            }
+            cancellableRemoveFromShoppingCart(product, oldQuantity)
         } else {
             viewModel.addOrUpdateToShoppingCart(product, newQuantity)
+        }
+    }
+
+    private fun cancellableRemoveFromShoppingCart(product: Product, oldQuantity: Int) {
+        viewModel.deleteFromShoppingCart(product)
+        displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
+                        messageResId = R.string.shopping_cart_cancel_deletion_message,
+                        actionResId = R.string.shopping_cart_cancel_deletion_action,
+                        duration = Snackbar.LENGTH_LONG) {
+            viewModel.addOrUpdateToShoppingCart(product, oldQuantity)
 
         }
+    }
+
+    /* *********************************************
+     * Callbacks on delete
+     * *********************************************/
+
+    private fun onDeleteProduct(shoppingCartItem: ShoppingCart.Item) {
+        cancellableRemoveFromShoppingCart(shoppingCartItem.product, shoppingCartItem.quantity)
     }
 
     /* ******************* */

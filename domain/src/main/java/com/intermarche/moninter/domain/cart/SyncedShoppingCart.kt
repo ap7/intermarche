@@ -15,7 +15,7 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
     init {
         shoppingCart.addListener(this)
         networkInfoStream.observeNetworkInfo().filter { it.isConnected }.subscribe { syncer.sync() }
-        syncer.observeLastSynchronizedItems().map { it.items }.subscribe(this::setItems)
+        syncer.observeSynchronizedItems().map { it.items }.subscribe(this::setItems)
     }
 
     override fun onProductAdded(product: Product) {

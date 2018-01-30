@@ -12,6 +12,7 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.ServiceUnavailableException
+import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -209,6 +210,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                     else -> {
                                         val message = when (throwable) {
                                             is NetworkUnavailableException -> R.string.error_no_network
+                                            is UnauthorizedException -> R.string.error_not_authorized
                                             is ServiceUnavailableException -> R.string.error_service_unavailable
                                             else -> R.string.error_unexpected
                                         }

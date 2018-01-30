@@ -37,20 +37,9 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
 
     private val lastSynchronizedItems: Observable<SynchronizedItems.FilledSynchronizedItems> = synchronizedItems.replay(1).refCount()
 
-    internal fun flush() {
-        executor.execute { eventRepository.deleteEvents() }
-    }
+    override fun observeSynchronizedItems(): Observable<SynchronizedItems.FilledSynchronizedItems> = lastSynchronizedItems
 
-    override fun sync() {
-        triggerSyncSubject.onNext(TriggerSyncEvent)
-    }
-
-    override fun newShoppingCartEvent(event: ShoppingCartEvent) {
-        executor.execute { eventRepository.newEvent(event.shoppingCartEvent) }
-    }
-
-    override fun observeSynchronizedItems(): Observable<SynchronizedItems.FilledSynchronizedItems> = synchronizedItems
-    override fun observeLastSynchronizedItems(): Observable<SynchronizedItems.FilledSynchronizedItems> = lastSynchronizedItems
+    fun observeLastSynchronizationResult(): BehaviorSubject<SynchronizedItems> = synchronizedItemsSubject
 
     private fun synchronize(items: SynchronizedItems,
                             events: Collection<Event>,
@@ -74,6 +63,18 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
                 }
                 .toObservable()
                 .onErrorResumeNext(Observable.empty())
+    }
+
+    internal fun flush() {
+        executor.execute { eventRepository.deleteEvents() }
+    }
+
+    override fun sync() {
+        triggerSyncSubject.onNext(TriggerSyncEvent)
+    }
+
+    override fun newShoppingCartEvent(event: ShoppingCartEvent) {
+        executor.execute { eventRepository.newEvent(event.shoppingCartEvent) }
     }
 
     private object IdleEvent

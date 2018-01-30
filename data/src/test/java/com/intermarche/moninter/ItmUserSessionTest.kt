@@ -2,12 +2,12 @@ package com.intermarche.moninter
 
 import com.google.common.truth.Expect
 import com.intermarche.moninter.data.ItmUserSession
-import com.intermarche.moninter.data.network.account.SignInService
+import com.intermarche.moninter.data.network.account.signin.SignInService
 import com.intermarche.moninter.data.network.cart.MemoryShoppingCartEventRepository
 import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
-import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponse
-import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponse.ShoppingCartJson
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson
+import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson
 import com.intermarche.moninter.data.network.cart.toJson
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
@@ -112,7 +112,7 @@ class ItmUserSessionTest {
 
         synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
         given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponse.ShoppingCartJson> {
+            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> {
                 it.onSuccess(ShoppingCartJson((synchronizedItems as ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems).lastSynchronizedDateTime.toJson(), listOf()))
             }
         }

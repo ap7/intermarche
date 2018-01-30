@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.toEpochMilli
@@ -36,11 +37,9 @@ class StoreRulesTest {
     @Test
     fun should_format_post_code_city_properly() {
         // Given
-        val store = mock<Store>()
-        val address = mock<Address>()
-        given(store.address).willAnswer { address }
-        given(address.postCode).willAnswer { "75011" }
-        given(address.townLabel).willAnswer { "Paris" }
+        val store = deepMock<Store>()
+        given(store.address.postCode).willAnswer { "75011" }
+        given(store.address.townLabel).willAnswer { "Paris" }
         // When
         val postCodeCity = store.postCodeCity
         // Then
@@ -48,16 +47,26 @@ class StoreRulesTest {
     }
 
     @Test
+    fun should_show_city_only_when_postcode_null() {
+        // Given
+        val store = deepMock<Store>()
+        given(store.address.postCode).willAnswer { null }
+        given(store.address.townLabel).willAnswer { "Paris" }
+        // When
+        val postCodeCity = store.postCodeCity
+        // Then
+        Truth.assertThat(postCodeCity).isEqualTo("Paris")
+    }
+
+    @Test
     fun should_display_only_address_when_no_additional_address() {
         // Given
-        val store = mock<Store>()
-        val address = mock<Address>()
+        val store = deepMock<Store>()
         val addressString = "34 Rue du chemin pourpre"
-        given(store.address).willAnswer { address }
-        given(address.address).willAnswer { addressString }
-        given(address.additionalAddress).willAnswer { null }
+        given(store.address.address).willAnswer { addressString }
+        given(store.address.additionalAddress).willAnswer { null }
         // When
-        val postCodeCity = store.fullAddress
+        val postCodeCity = store.longAddress
         // Then
         Truth.assertThat(postCodeCity).isEqualTo(addressString)
     }
@@ -65,31 +74,45 @@ class StoreRulesTest {
     @Test
     fun should_display_address_and_additional_address() {
         // Given
-        val store = mock<Store>()
-        val address = mock<Address>()
+        val store = deepMock<Store>()
         val addressString = "34 Rue du chemin pourpre"
         val additionalAddressString = "La taverne péremptoire"
-        given(store.address).willAnswer { address }
-        given(address.address).willAnswer { addressString }
-        given(address.additionalAddress).willAnswer { additionalAddressString }
+        given(store.address.address).willAnswer { addressString }
+        given(store.address.additionalAddress).willAnswer { additionalAddressString }
         // When
-        val postCodeCity = store.fullAddress
+        val postCodeCity = store.longAddress
         // Then
         Truth.assertThat(postCodeCity).isEqualTo("$addressString $additionalAddressString")
     }
 
     @Test
+    fun should_display_full_address() {
+        // Given
+        val store = deepMock<Store>()
+        val addressString = "34 Rue du chemin pourpre"
+        val additionalAddressString = "La taverne péremptoire"
+        val townLabel = "Kaamelott"
+        val postCode = "XXVII"
+        given(store.address.address).willAnswer { addressString }
+        given(store.address.additionalAddress).willAnswer { additionalAddressString }
+        given(store.address.townLabel).willAnswer { "Kaamelott" }
+        given(store.address.postCode).willAnswer { "XXVII" }
+        // When
+        val fullAddress = store.fullAddress
+        // Then
+        Truth.assertThat(fullAddress).isEqualTo("$addressString $additionalAddressString, $postCode $townLabel")
+    }
+
+    @Test
     fun should_display_full_store_name() {
         // Given
-        val store = mock<Store>()
-        val address = mock<Address>()
+        val store = deepMock<Store>()
         val modelLablel = "Express"
         val tradeNameLabel = "Intermarché"
         val townLabel = "Paris"
-        given(store.address).willAnswer { address }
         given(store.modelLabel).willAnswer { modelLablel }
         given(store.tradeNameLabel).willAnswer { tradeNameLabel }
-        given(address.townLabel).willAnswer { townLabel }
+        given(store.address.townLabel).willAnswer { townLabel }
         // When
         val postCodeCity = store.fullStoreName
         // Then

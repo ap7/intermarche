@@ -56,7 +56,7 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
                             events: Collection<Event>,
                             triggerSyncEvent: Any): Observable<SynchronizedItems.FilledSynchronizedItems> {
 
-        return shoppingCartApi.synchronize(ShoppingCartSynchronizeRequest(items.toJson(), events.map { it.toJson() }))
+        return shoppingCartApi.synchronize(ShoppingCartSynchronizeRequestJson(items.toJson(), events.map { it.toJson() }))
                 .map { response ->
                     SynchronizedItems.FilledSynchronizedItems(
                             ZonedDateTime.parse(response.lastSynchronizedDate).toLocalDateTime(),

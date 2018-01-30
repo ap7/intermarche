@@ -1,0 +1,39 @@
+package com.intermarche.moninter.data.network.account.management
+
+import com.google.gson.annotations.SerializedName
+
+class AccountJson(@SerializedName("email") val email: String?,
+                  @SerializedName("mdp") val password: String?,
+                  @SerializedName("civilite") val gender: Int?,
+                  @SerializedName("prenom") val firstName: String?,
+                  @SerializedName("nom") val lastName: String?,
+                  @SerializedName("dateN") val birthDate: String?,
+                  @SerializedName("tel") val phone: String?,
+                  @SerializedName("mob") val cellPhone: String?,
+                  @SerializedName("adresse3") val address: String?,
+                  @SerializedName("adresse2") val building: String?,
+                  @SerializedName("adresse4") val sublocality: String?,
+                  @SerializedName("codePostal") val postCode: String?,
+                  @SerializedName("ville") val city: String?,
+                  @SerializedName("pays") val country: String?,
+                  @SerializedName("optins") val optins: List<OptinJson>?,
+                  @SerializedName("personneMorale") val corporation: CorporationJson?,
+                  @SerializedName("pdvDrive") val storeId: String?,
+                  @SerializedName("pdvFid") val loyaltyStoreId: String?,
+                  @SerializedName("numfid") val loyaltyCardNumber: String?,
+                  @SerializedName("veutCarteDemat") val isCreatingLoyaltyCard: Boolean?,
+                  @SerializedName("statutCarteFidDemat") val loyaltyCardStatus: Int?,
+                  @SerializedName("statutAdrOrda") private val addressValidationStatus: Int?,
+                  @SerializedName("dateAdrOrda") private val addressValidationDate: String?,
+                  @SerializedName("dateEmailOrda") private val emailValidationDate: String?) {
+
+
+    class OptinJson(@SerializedName("nom") val name: String,
+                    @SerializedName("valeur") val value: Boolean)
+
+
+    class CorporationJson(@SerializedName("raisonSociale") val companyName: String?,
+                          @SerializedName("siren") val siren: String?)
+}
+
+

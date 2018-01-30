@@ -75,9 +75,47 @@ class ProductListViewModelTest {
     }
 
     @Test
+    fun should_trigger_empty_product_list() {
+        // Given
+        given(repository.searchProduct(any())).willReturn(Single.fromObservable(Observable.just(ProductList(
+                totalCount = 0,
+                lastPageIndex = 1,
+                totalPageCount = 0,
+                products = emptyList(),
+                filters = emptyList()
+        ))))
+        val errorObserver = viewModel.observeErrors().test()
+        // When
+        val observer = viewModel.observeProductList(category).test()
+        // Then
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(1)
+        errorObserver.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(0)
+    }
+
+    @Test
     fun should_trigger_error() {
         // Given
         given(repository.searchProduct(any())).willReturn(Single.error(Exception()))
+        val errorObserver = viewModel.observeErrors().test()
+        // When
+        val observer = viewModel.observeProductList(category).test()
+        // Then
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(0)
+        errorObserver.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(1)
+    }
+
+    @Test
+    fun should_throw_exception() {
+        // Given
+        given(repository.searchProduct(any())).willReturn(Single.just(ProductList.EMPTY_PRODUCT_LIST))
         val errorObserver = viewModel.observeErrors().test()
         // When
         val observer = viewModel.observeProductList(category).test()

@@ -1,0 +1,76 @@
+package com.intermarche.moninter.domain.account
+
+import com.intermarche.moninter.domain.account.Account.Corporation
+import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.Account.Optins
+import org.junit.Assert
+import org.junit.Test
+
+class AccountRequestTest {
+
+
+    @Test
+    fun test_account_request_builder() {
+
+        // Given
+        val account = AccountRequestBuilder.createAccount {
+            lastName = "RED"
+            firstName = "ALAIN"
+            birthDate = "01/01/1970"
+            loyaltyCardNumber = "123456789"
+            isPro = true
+            email = "alain@red.com"
+            password = "123456"
+            gender = Gender(1, "Madame")
+            phone = "0123456789"
+            cellPhone = "0612345678"
+            address = "30 rue du Chemin Vert"
+            building = "A"
+            sublocality = ""
+            city = "Paris"
+            postCode = "75011"
+            country = Country("251", "FRANCE")
+            optins {
+                mail = true
+                sms = true
+                email = true
+                shareDetails = true
+            }
+            corporation {
+                companyName = "RED"
+                siren = "1234567890"
+            }
+            storeId = "012345"
+            loyaltyStoreId = "012345"
+            loyaltyCardStatus = 1
+            isCreatingLoyaltyCard = false
+        }
+
+        // Then
+        Assert.assertEquals(account, expectedAccountRequest)
+    }
+}
+
+private val expectedAccountRequest = AccountRequest(isPro = true,
+                                                    email = "alain@red.com",
+                                                    password = "123456",
+                                                    firstName = "ALAIN",
+                                                    lastName = "RED",
+                                                    birthDate = "01/01/1970",
+                                                    gender = Gender(1, "Madame"),
+                                                    phone = "0123456789",
+                                                    cellPhone = "0612345678",
+                                                    address = "30 rue du Chemin Vert",
+                                                    building = "A",
+                                                    sublocality = "",
+                                                    city = "Paris",
+                                                    postCode = "75011",
+                                                    country = Country("251", "FRANCE"),
+                                                    corporation = Corporation("RED", "1234567890"),
+                                                    optins = Optins(true, true, true, true),
+                                                    storeId = "012345",
+                                                    loyaltyCardNumber = "123456789",
+                                                    loyaltyStoreId = "012345",
+                                                    loyaltyCardStatus = 1,
+                                                    isCreatingLoyaltyCard = false)

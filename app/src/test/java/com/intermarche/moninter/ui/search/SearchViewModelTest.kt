@@ -367,15 +367,15 @@ class SearchViewModelTest {
         // Then
         errors.assertValueCount(0)
         products.assertValueCount(3)
-                .assertValueAt(0) { it.models.map {it.product} == listOf(product1)}
-                .assertValueAt(1) { it.models.map {it.product} == listOf(product1, product2) }
-                .assertValueAt(2) { it.models.map {it.product} == listOf(product1, product2, product3) }
+                .assertValueAt(0) { it.models.map { it.product } == listOf(product1) }
+                .assertValueAt(1) { it.models.map { it.product } == listOf(product1, product2) }
+                .assertValueAt(2) { it.models.map { it.product } == listOf(product1, product2, product3) }
 
 
     }
 
     private fun mockedStore(id: String) = Store(id = id,
-                                                address = Address(address = null,
+                                                address = Address(address = "",
                                                                   additionalAddress = null,
                                                                   latLon = LatLon(0.0, 0.0),
                                                                   postCode = null,

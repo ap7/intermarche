@@ -18,7 +18,7 @@ class FooterCartView(private val view: ViewGroup,
     private val cartSummaryView = view.findViewById<Group>(R.id.footer_cart_summary)
 
     init {
-        if (isDisplayingCartSummary) showCartSummary() else hideCartSummary()
+        if (isDisplayingCartSummary) cartSummaryView.show() else cartSummaryView.hide()
     }
 
     private val button = view.findViewById<LoadingButton>(R.id.footer_button).apply {
@@ -41,10 +41,6 @@ class FooterCartView(private val view: ViewGroup,
     fun show() {
         view.show(animated = true)
     }
-
-    fun hideCartSummary() = cartSummaryView.hide()
-
-    fun showCartSummary() = cartSummaryView.show()
 
     fun update(price: String, count: String) {
         itemCountView.text = count

@@ -52,12 +52,12 @@ class UiFeeTest {
     }
 
     @Test
-    fun should_amount_be_zero_without_suffix() {
+    fun should_amount_be_zero_without_prefix() {
         Truth.assertThat(Amount(0.0, isFree = false).toLabel(stringResource, hasPlusPrefix = false, locale = locale)).isEqualTo("0,00 €")
     }
 
     @Test
-    fun should_amount_be_non_zero_without_suffix() {
+    fun should_amount_be_non_zero_without_prefix() {
         Truth.assertThat(Amount(2.2, isFree = false).toLabel(stringResource, hasPlusPrefix = false, locale = locale)).isEqualTo("2,20 €")
     }
 

@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data
 
-import com.intermarche.moninter.data.network.account.SignInService
+import com.intermarche.moninter.data.network.account.signin.SignInService
 import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession

@@ -1,0 +1,322 @@
+package com.intermarche.moninter.data.network.loyalty
+
+import com.google.gson.Gson
+import com.intermarche.moninter.data.network.HttpApiFactory
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.loyalty.LoyaltyException
+import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.utils.MockServer
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.then
+import io.reactivex.Completable
+import io.reactivex.Single
+import io.reactivex.observers.TestObserver
+import okhttp3.mockwebserver.MockResponse
+import org.hamcrest.CoreMatchers.equalTo
+import org.hamcrest.CoreMatchers.notNullValue
+import org.hamcrest.CoreMatchers.nullValue
+import org.hamcrest.MatcherAssert.assertThat
+import org.junit.After
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnitRunner
+import org.threeten.bp.LocalDate
+import org.threeten.bp.ZonedDateTime
+import org.threeten.bp.format.DateTimeFormatter
+import retrofit2.Response
+
+@RunWith(MockitoJUnitRunner::class)
+class NetworkLoyaltyRepositoryTest {
+
+    @Rule @JvmField val mockServer = MockServer()
+
+    private lateinit var loyaltyApi: LoyaltyApi
+    private lateinit var httpApiFactory: HttpApiFactory
+
+    @Mock lateinit var onlinePreferences: OnlinePreferences
+    @Mock lateinit var accountService: AccountService
+
+    @Before
+    fun before() {
+        httpApiFactory = HttpApiFactory(mockServer.baseUrl)
+        loyaltyApi = HttpApiFactory(mockServer.baseUrl).createHttpAPi()
+    }
+
+    @After
+    fun after() {
+        httpApiFactory.clearCache()
+    }
+
+    @Test
+    fun should_parse_get_loyalty_infos_body() {
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(200).setBody(
+                    """{
+                            "num" : "1234567890123456789",
+                            "nbVisitesEnCours" : "2",
+                            "tauxBonusEnCours" : "2500",
+                            "bonusEnCours" : "420",
+                            "bonusObtenuPrecedent" : "0",
+                            "tauxBonusPrecedent" : "3200",
+                            "solde" : "374",
+                            "numPdv" : "12345",
+                            "dateHeure" : "2017-01-01T11:59:59+01:00",
+                            "soldeRaz" : "825",
+                            "nbVisitesPourBonus" : "4",
+                            "statut" : "OPE",
+                            "flagRAZ": "false",
+                            "nbVisitesPrecedent" : "3"
+                    }"""
+            )
+        }
+
+
+        val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, Gson(), accountService, onlinePreferences)
+
+        val observer = TestObserver<LoyaltyState>()
+        loyaltyRepository.getLoyaltyInfos("", "", "", ZonedDateTime.now()).subscribe(observer)
+
+        observer.assertValue(LoyaltyState(
+                status = LoyaltyState.Status.OK,
+                infos = LoyaltyState.Infos(loyaltyNumber = "1234567890123456789",
+                                           storeId = "12345",
+                                           visitsInProgress = 2,
+                                           minVisitsForBonus = 4,
+                                           dateTime = ZonedDateTime.parse("2017-01-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                                           currentBonusRate = 2500,
+                                           currentBonus = 420,
+                                           balance = 374)
+        ))
+        observer.assertComplete()
+        observer.assertNoErrors()
+    }
+
+    @Test
+    fun should_parse_get_loyalty_infos_canceled_error_body() {
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(400).setBody(
+                    """{
+                        "fidErrors": [
+                            {
+                             "code" : "3",
+                             "msg" : "Carte Résiliée"
+                            }
+                        ]
+                    }"""
+            )
+        }
+
+        val loyaltyApi = HttpApiFactory(mockServer.baseUrl).createHttpAPi<LoyaltyApi>()
+        val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, Gson(), accountService, onlinePreferences)
+
+        val observer = TestObserver<LoyaltyState>()
+        loyaltyRepository.getLoyaltyInfos("", "", "", ZonedDateTime.now()).subscribe(observer)
+        observer.assertError { error -> error is LoyaltyException && error.type == LoyaltyException.Type.CANCELED }
+    }
+
+    @Test
+    fun should_parse_get_loyalty_infos_bad_matching_error_body() {
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(400).setBody(
+                    """{
+                        "fidErrors": [
+                            {
+                             "code" : "4",
+                             "msg" : "Le nom/prénom (ou date de naissance si renseignée) ne correspond pas au porteur de la carte"
+                            }
+                        ]
+                    }"""
+            )
+        }
+
+        val loyaltyApi = HttpApiFactory(mockServer.baseUrl).createHttpAPi<LoyaltyApi>()
+        val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, Gson(), accountService, onlinePreferences)
+
+        val observer = TestObserver<LoyaltyState>()
+        loyaltyRepository.getLoyaltyInfos("", "", "", ZonedDateTime.now()).subscribe(observer)
+        observer.assertError { error -> error is LoyaltyException && error.type == LoyaltyException.Type.BAD_MATCHING }
+    }
+
+    @Test
+    fun should_transform_obtain_balanceReset_when_reset_fields_are_provided_for_get_loyalty_infos() {
+        /* GIVEN */
+        val loyaltyApi: LoyaltyApi = mock()
+        val gson: Gson = mock()
+        val accountService: AccountService = mock()
+
+        val repository = NetworkLoyaltyRepository(
+                loyaltyApi = loyaltyApi,
+                gson = gson,
+                accountService = accountService,
+                onlinePreferences = onlinePreferences
+        )
+        val response = LoyaltyResponseJson(
+                loyaltyNumber = "loyaltyNumber",
+                visitsInProgress = 1,
+                minVisitsForBonus = 1,
+                currentBonusRate = 1,
+                currentBonus = 1,
+                balance = 1,
+                storeId = "storeId",
+                dateTime = "2018-01-05T13:18:00+01:00",
+                isResetPeriod = true,
+                resetBalance = 125,
+                resetBalanceMeasuredDate = "05/01/2018",
+                resetEndDate = "07/01/2018"
+        )
+        given(loyaltyApi.getLoyaltyInfos(any())).willReturn(Single.just(Response.success(response)))
+
+        /* WHEN */
+        val loyaltyInfos = repository.getLoyaltyInfos("number", "firstname", "lastname").blockingGet()
+
+        /* THEN */
+        assertThat(loyaltyInfos.infos, notNullValue())
+        val info = loyaltyInfos.infos!!
+        assertThat(info, notNullValue())
+        assertThat(info.balanceReset, notNullValue())
+        assertThat(info.balanceReset!!.amount, equalTo(125))
+        assertThat(info.balanceReset!!.lastUpdateDate, equalTo(LocalDate.of(2018, 1, 5)))
+        assertThat(info.balanceReset!!.endDate, equalTo(LocalDate.of(2018, 1, 7)))
+
+    }
+
+    @Test
+    fun should_transform_get_null_balanceReset_when_reset_parameter_is_missing() {
+        /* GIVEN */
+        val loyaltyApi: LoyaltyApi = mock()
+        val gson: Gson = mock()
+        val accountService: AccountService = mock()
+
+        val repository = NetworkLoyaltyRepository(
+                loyaltyApi = loyaltyApi,
+                gson = gson,
+                accountService = accountService,
+                onlinePreferences = onlinePreferences
+        )
+        val response = LoyaltyResponseJson(
+                loyaltyNumber = "loyaltyNumber",
+                visitsInProgress = 1,
+                minVisitsForBonus = 1,
+                currentBonusRate = 1,
+                currentBonus = 1,
+                balance = 1,
+                storeId = "storeId",
+                dateTime = "2018-01-05T13:18:00+01:00",
+                isResetPeriod = true,// vvv Won't help as below params are empty vvv
+                resetBalance = null,
+                resetBalanceMeasuredDate = null,
+                resetEndDate = null
+        )
+        given(loyaltyApi.getLoyaltyInfos(any())).willReturn(Single.just(Response.success(response)))
+
+        /* WHEN */
+        val loyaltyInfos = repository.getLoyaltyInfos("number", "firstname", "lastname").blockingGet()
+
+        /* THEN */
+        assertThat(loyaltyInfos.infos, notNullValue())
+        val info = loyaltyInfos.infos!!
+        assertThat(info, notNullValue())
+        assertThat(info.balanceReset, nullValue())
+    }
+
+    @Test
+    fun should_transform_get_null_balanceReset_when_all_parameters_are_present_but_flag_is_false() {
+        /* GIVEN */
+        val loyaltyApi: LoyaltyApi = mock()
+        val gson: Gson = mock()
+        val accountService: AccountService = mock()
+
+        val repository = NetworkLoyaltyRepository(
+                loyaltyApi = loyaltyApi,
+                gson = gson,
+                accountService = accountService,
+                onlinePreferences = onlinePreferences
+        )
+        val response = LoyaltyResponseJson(
+                loyaltyNumber = "loyaltyNumber",
+                visitsInProgress = 1,
+                minVisitsForBonus = 1,
+                currentBonusRate = 1,
+                currentBonus = 1,
+                balance = 1,
+                storeId = "storeId",
+                dateTime = "2018-01-05T13:18:00+01:00",
+                resetBalance = 120,
+                isResetPeriod = false,
+                resetBalanceMeasuredDate = "05/01/2018",
+                resetEndDate = "13/01/2018"
+        )
+        given(loyaltyApi.getLoyaltyInfos(any())).willReturn(Single.just(Response.success(response)))
+
+        /* WHEN */
+        val loyaltyInfos = repository.getLoyaltyInfos("number", "firstname", "lastname").blockingGet()
+
+        /* THEN */
+        assertThat(loyaltyInfos.infos, notNullValue())
+        val info = loyaltyInfos.infos!!
+        assertThat(info, notNullValue())
+        assertThat(info.balanceReset, nullValue())
+    }
+
+    @Test
+    fun should_not_crash_when_reset_date_formats_are_not_as_expected_in_specs() {
+        /* GIVEN */
+        val loyaltyApi: LoyaltyApi = mock()
+        val gson: Gson = mock()
+        val accountService: AccountService = mock()
+
+        val repository = NetworkLoyaltyRepository(
+                loyaltyApi = loyaltyApi,
+                gson = gson,
+                accountService = accountService,
+                onlinePreferences = onlinePreferences
+        )
+        val response = LoyaltyResponseJson(
+                loyaltyNumber = "loyaltyNumber",
+                visitsInProgress = 1,
+                minVisitsForBonus = 1,
+                currentBonusRate = 1,
+                currentBonus = 1,
+                balance = 1,
+                storeId = "storeId",
+                dateTime = "2018-01-05T13:18:00+01:00",
+                isResetPeriod = true,
+                resetBalance = 125,
+                resetBalanceMeasuredDate = "2018-01-05T13:18:00+01:00",// Unexpected format
+                resetEndDate = "2018-01-05T13:18:00+01:00"// Unexpected format
+        )
+        given(loyaltyApi.getLoyaltyInfos(any())).willReturn(Single.just(Response.success(response)))
+
+        /* WHEN */
+        val loyaltyInfos = repository.getLoyaltyInfos("number", "firstname", "lastname").blockingGet()
+
+        /* THEN */
+        assertThat(loyaltyInfos.infos, notNullValue())
+        val info = loyaltyInfos.infos!!
+        assertThat(info, notNullValue())
+        assertThat(info.balanceReset, nullValue())
+    }
+
+    @Test
+    fun should_delete_loyalty_card() {
+        // Given
+        val account: Account = mock()
+        given(accountService.updateAccount(any(), any())).willReturn(Completable.complete())
+        given(accountService.getAccount(any())).willReturn(Single.just(account))
+        val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, Gson(), accountService, onlinePreferences)
+        // When
+        loyaltyRepository.deleteLoyaltyCard("").test()
+        // Then
+        then(accountService).should(once()).updateAccount(any(), any())
+        then(accountService).should(once()).getAccount(any())
+        then(onlinePreferences).should(once()).saveAccount(any())
+    }
+}

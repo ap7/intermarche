@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.computePrice
 
 interface ShoppingCart : Iterable<Item> {
     val totalPrice: Double

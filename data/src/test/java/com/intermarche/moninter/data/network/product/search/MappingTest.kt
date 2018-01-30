@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product.search
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import org.junit.Test
 
@@ -61,6 +62,11 @@ class MappingTest {
         Truth.assertThat(4.toFilterType()).isEqualTo(Query.Filter.Type.CATEGORY)
     }
 
+    @Test(expected = IllegalArgumentException::class)
+    fun should_map_fancy_int_to_filter_category() {
+        5.toFilterType()
+    }
+
     @Test
     fun should_map_filter_brand_to_json() {
         Truth.assertThat(Query.Filter.Type.BRAND.toJson()).isEqualTo(1)
@@ -83,14 +89,34 @@ class MappingTest {
 
     @Test
     fun should_map_filter_to_json() {
-        Truth.assertThat(filter.toJson()).isEqualTo(filterJson)
+        // Given
+        val data = Data()
+        // Then
+        Truth.assertThat(data.domain.filter.toJson()).isEqualTo(data.json.filter)
     }
 
     @Test
     fun should_map_json_to_filter() {
-        Truth.assertThat(filterJson.toFilter()).isEqualTo(filter)
+        // Given
+        val data = Data()
+        // Then
+        Truth.assertThat(data.json.filter.toFilter()).isEqualTo(data.domain.filter)
+    }
+
+    @Test
+    fun should_map_response_to_product_list() {
+        // Given
+        val data = Data()
+        // Then
+        Truth.assertThat(data.json.response.toProductList()).isEqualTo(data.domain.productList)
+    }
+
+
+    @Test
+    fun should_map_query_to_json() {
+        // Given
+        val data = Data()
+        // Then
+        Truth.assertThat(data.domain.query.toJson()).isEqualTo(data.json.query)
     }
 }
-
-private val filter = Query.Filter(3, Query.Filter.Type.BRAND, "name", 2)
-private val filterJson = ProductSearchFilterJson(3, 1, "name", 2)

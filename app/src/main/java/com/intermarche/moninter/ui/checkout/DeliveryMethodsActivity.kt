@@ -39,7 +39,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
 
     override fun onSupportNavigateUp(): Boolean {
         injector.releaseCheckoutComponent()
-        return super.onSupportNavigateUp()
+        return finish().let { true }
     }
 
     override fun onBackPressed() {
@@ -49,7 +49,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
 
     private fun validateDeliveryMethod() {
         val accessMode = viewModel.sortedAccessModeList[layoutManager.activeTabIndex]
-        val validationResult = viewModel.validate(accessMode)
+        val validationResult = viewModel.validateDeliveryMethod(accessMode)
         if (validationResult.value) {
             viewModel.pickDeliveryMethod(viewModel.deliveryMethods[accessMode]!!)
             goTo(CheckoutInstructionsActivity.createIntent(this@DeliveryMethodsActivity))

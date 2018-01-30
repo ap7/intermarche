@@ -12,7 +12,7 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
 
     abstract var viewModel: CheckoutViewModel
 
-    protected lateinit var footerView: FooterCartView
+    protected var footerView: FooterCartView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,10 +29,9 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
 
     override fun onResume() {
         super.onResume()
-        if (footerView.isDisplayingCartSummary)
-            viewModel.shoppingCartSummary.apply {
-                footerView.update(priceLabel,
-                                  resources.getQuantityString(R.plurals.shopping_cart_footer_item_count, itemCount, itemCount))
+        if (footerView?.isDisplayingCartSummary == true)
+            viewModel.cartFooter().apply {
+                footerView!!.update(priceLabel, itemCountLabel)
             }
     }
 

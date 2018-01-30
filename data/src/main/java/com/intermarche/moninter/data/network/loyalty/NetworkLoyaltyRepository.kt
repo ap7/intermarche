@@ -1,25 +1,15 @@
 package com.intermarche.moninter.data.network.loyalty
 
 import com.google.gson.Gson
-import com.intermarche.moninter.data.network.account.AccountRequestBuilder
-import com.intermarche.moninter.data.network.account.AccountService
-import com.intermarche.moninter.data.network.loyalty.LoyaltyApi.Query
-import com.intermarche.moninter.data.network.loyalty.LoyaltyApi.Query.ClientIdentification
-import com.intermarche.moninter.data.network.loyalty.LoyaltyApi.Query.Header
-import com.intermarche.moninter.data.network.loyalty.LoyaltyApi.Response
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.AccountRequestBuilder
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
-import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
-import com.intermarche.moninter.utils.DateFormatter
-import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import io.reactivex.Completable
 import io.reactivex.Single
-import org.threeten.bp.DateTimeException
 import org.threeten.bp.ZonedDateTime
-import org.threeten.bp.format.DateTimeFormatter
-import timber.log.Timber
 
 class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                                private val gson: Gson,
@@ -35,7 +25,7 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                         response.body()!!.toLoyaltyState()
                     } else {
                         val error = try {
-                            gson.fromJson(response.errorBody()!!.charStream(), LoyaltyApi.Errors::class.java).errors.first()
+                            gson.fromJson(response.errorBody()!!.charStream(), LoyaltyResponseJson.ErrorsJson::class.java).errors.first()
                         } catch (e: Exception) {
                             throw LoyaltyException(LoyaltyException.Type.UNKNOWN)
                         }
@@ -55,44 +45,5 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                 .andThen(accountService.getAccount(accountId))
                 .doOnSuccess(onlinePreferences::saveAccount)
                 .toCompletable()
-    }
-}
-
-private fun createLoyaltyQuery(loyaltyNumber: String, firstName: String, lastName: String, birthDate: String?, dateTime: ZonedDateTime): Query {
-    val parisDateTime = dateTime.withZoneSameInstant(ZONE_ID_PARIS)
-    return Query(Header(requestDate = parisDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd")),
-                        requestTime = parisDateTime.format(DateTimeFormatter.ofPattern("HHmmss")),
-                        loyaltyCode = "IF",
-                        channel = "WEB",
-                        lang = "FR",
-                        processType = "3"),
-                 ClientIdentification(loyaltyNumber, lastName, firstName, birthDate))
-}
-
-fun LoyaltyApi.Response.toLoyaltyState(): LoyaltyState = LoyaltyState(
-        infos = LoyaltyState.Infos(loyaltyNumber = loyaltyNumber,
-                                   visitsInProgress = visitsInProgress,
-                                   minVisitsForBonus = minVisitsForBonus,
-                                   currentBonusRate = currentBonusRate,
-                                   currentBonus = currentBonus,
-                                   balance = balance,
-                                   storeId = storeId,
-                                   dateTime = ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-                                   balanceReset = getBalanceReset()),
-        status = LoyaltyState.Status.OK
-)
-
-private fun Response.getBalanceReset(): BalanceReset? {
-    if (!isResetPeriod || resetBalance == null || resetBalanceMeasuredDate == null || resetEndDate == null) return null
-
-    return try {
-        BalanceReset(
-                amount = resetBalance,
-                lastUpdateDate = DateFormatter.parse(resetBalanceMeasuredDate),
-                endDate = DateFormatter.parse(resetEndDate)
-        )
-    } catch (e: DateTimeException) {
-        Timber.e("Wrong date format for update or end date : ${this}", e)
-        null
     }
 }

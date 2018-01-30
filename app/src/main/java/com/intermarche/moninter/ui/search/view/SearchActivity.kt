@@ -122,15 +122,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                         else -> R.string.error_unexpected
                     }
                     productListViewManager.onError(getString(message))
-
-                    displaySnackbar(view = contentView,
-                                    messageResId = message,
-                                    actionResId = R.string.search_snackbar_cta_retry,
-                                    duration = Snackbar.LENGTH_INDEFINITE) { snackbar ->
-                        snackbar.dismiss()
-                        viewModel.retrySearch()
-                        productListViewManager.onLoading()
-                    }
                 }
 
         disposables += viewModel.observeShoppingCart()

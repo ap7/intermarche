@@ -14,6 +14,7 @@ fun SQLiteMigration.toRoomMigration(): Migration {
         override fun toString(): String = this@toRoomMigration.toString()
     }
 }
+
 fun provideSQLiteMigrations(): Array<SQLiteMigration> {
     return arrayOf(ItmMigration_1_2())
 }

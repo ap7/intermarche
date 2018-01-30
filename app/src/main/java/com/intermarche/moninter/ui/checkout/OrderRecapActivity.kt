@@ -1,0 +1,66 @@
+package com.intermarche.moninter.ui.checkout
+
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import android.widget.TextView
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.home.view.HomeActivity
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import javax.inject.Inject
+
+class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
+    @Inject override lateinit var viewModel: CheckoutViewModel
+
+    companion object {
+        fun createIntent(source: Context) = source.intentFor<OrderRecapActivity>()
+    }
+
+    private val orderNumberView by bindView<TextView>(R.id.order_recap_num)
+    private val cartAmountView by bindView<TextView>(R.id.order_recap_total)
+    private val cartCountView by bindView<TextView>(R.id.order_recap_count)
+    private val slotLabelView by bindView<TextView>(R.id.order_recap_slot)
+    private val accessModeView by bindView<TextView>(R.id.order_recap_access_mode)
+    private val storeLabelView by bindView<TextView>(R.id.order_recap_store_label)
+    private val storeAddressView by bindView<TextView>(R.id.order_recap_store_address)
+    private val paymentMethodView by bindView<TextView>(R.id.order_recap_payment)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        injector.checkoutComponent().inject(this)
+        super.onCreate(savedInstanceState)
+        supportActionBar?.apply {
+            setDisplayHomeAsUpEnabled(true)
+            setDisplayShowTitleEnabled(false)
+        }
+        initViews()
+    }
+
+    private fun initViews() {
+        viewModel.orderSummary()?.apply {
+            orderNumberView.text = orderNumber
+            cartAmountView.text = totalPayableLabel
+            cartCountView.text = cartItemCountLabel
+            slotLabelView.text = slotLabel
+            accessModeView.text = accesModeLabel
+            storeLabelView.text = storeLabel
+            storeAddressView.text = storeAddressLabel
+            paymentMethodView.text = paymentOptionLabel
+
+        }
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        gotToHomeActivity()
+        return true
+    }
+
+    override fun onBackPressed() = gotToHomeActivity()
+
+    private fun gotToHomeActivity() {
+        injector.releaseCheckoutComponent()
+        goTo(HomeActivity.createIntent(this).apply { addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP) })
+    }
+}

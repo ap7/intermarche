@@ -102,7 +102,7 @@
     <string name="delivery_fragment_validation_err_address">Veuillez préciser votre adresse de livraison</string>
     <string name="delivery_fragment_validation_err_address_and_slot">Merci de préciser votre adresse de livraison et le créneau souhaité</string>
     <string name="delivery_fragment_validation_err_dialog_ok">@string/ok</string>
-    <string name="delivery_fragment_validation_err_dialog_title">Pas si vite !</string>
+    <string name="delivery_fragment_validation_err_dialog_title">Pas si vite\u00a0!</string>
     <string name="delivery_fragment_validation_err_slot">Veuillez sélectionner un créneau</string>
     <string name="delivery_methods_fee_delivery_label">Livraison</string>
     <string name="delivery_methods_fee_expand_description_open">Affiche la description</string>
@@ -141,9 +141,10 @@
     <string name="home_action_search">Rechercher</string>
     <string name="home_change_store">Changer de magasin</string>
     <string name="home_pick_store">Sélectionner un magasin</string>
-    <string name="home_prospectus_title">Catalogues des promotions</string>
+    <string name="home_prospectus_title">Prospectus</string>
     <string name="home_prospectus_list_item_validity">Du %1$s au %2$s</string>
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
+    <string name="home_store_menu_change">Changer de magasin</string>
 
 
     <string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
@@ -163,7 +164,7 @@
     <string name="loyalty_delete_1">Vous êtes sur le point de supprimer la Carte Intermarché associée à votre compte Intermarché.</string>
     <string name="loyalty_delete_2">La suppression de votre Carte Intermarché de votre compte ne la résiliera pas en magasin. Par conséquent vous continuerez à bénéficier de ses avantages et à recevoir les offres et informations liées à votre Carte Intermarché.</string>
     <string name="loyalty_delete_3">Si vous le souhaitez, vous pouvez exercer vos droits d\'accès, de modification, de rectification et de suppression des informations vous concernant des manières suivantes :\n\n- par courrier\nService Carte de fidélité Intermarché\nCS 61704\n35617 Cession Sévigné Cedex\n\n- ou par email\ncartefidelite@mousquetaires.com\n\n- ou en magasin\nEn remplissant un nouveau bulletin d\'adhésion disponible à l\'accueil du magasin qui vous a délivré votre carte de fidélité</string>
-    <string name="loyalty_delete_4">Êtes vous sûr de vouloir supprimer votre numéro de carte de fidélité ?</string>
+    <string name="loyalty_delete_4">Êtes vous sûr de vouloir supprimer votre numéro de carte de fidélité\u00a0?</string>
     <string name="loyalty_delete_action">Supprimer ma carte</string>
     <string name="loyalty_delete_title">Supprimer ma carte</string>
     <string name="loyalty_barcode_rationale_msg">L\'application a besoin d\'accéder à la caméra</string>
@@ -179,7 +180,7 @@
     <string name="loyalty_linking_content_msg">Vos nom, prénom et date de naissance seront uniquement modifiables dans le magasin qui vous a délivré votre carte.</string>
     <string name="loyalty_linking_content_title">Saisissez les informations telles qu\'enregistrées initialement.</string>
     <string name="loyalty_linking_title">Associer ma carte</string>
-    <string name="loyalty_no_card_question">Pas encore de carte ?</string>
+    <string name="loyalty_no_card_question">Pas encore de carte\u00a0?</string>
     <string name="loyalty_pending_msg">Vous recevrez un email de confirmation à l’adresse %s dès qu’elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
     <string name="loyalty_pending_title">Votre carte est en cours de création.</string>
     <string name="loyalty_reminder">Rappel</string>
@@ -214,13 +215,18 @@
     <string name="nav_bar_shelves">Rayons</string>
     <string name="nav_bar_store">Magasin</string>
 
+    <!-- Order -->
+    <string name="order_recap_title">Félicitations\u00a0!</string>
+    <string name="order_recap_msg">Votre commande est validée.</string>
+    <string name="order_recap_number">N°%s</string>
+
     <!-- Payment -->
     <string name="payment_fees_shipping">Frais de livraison</string>
     <string name="payment_fees_shipping_free">Offert</string>
     <string name="payment_fees_liquid">Frais de liquide</string>
     <string name="payment_fees_floor">Frais d\'étage</string>
     <string name="payment_fees_preparation">Frais de préparation</string>
-    <string name="payment_footer_action">Confirmer la commande</string>
+    <string name="payment_footer_action">Finaliser ma commande</string>
     <string name="payment_method_title">Moyen de paiement</string>
     <string name="payment_method_desc">Sélectionnez un mode de paiement</string>
     <string name="payment_title">Paiement</string>
@@ -231,6 +237,9 @@
     <string name="payment_type_online">Paiement en ligne</string>
     <string name="payment_type_pickup">Paiement à la réception</string>
     <string name="payment_type_delivery">Paiement à la livraison</string>
+    <string name="payment_validation_error_msg">Le paiement en ligne n\’est pas encore disponible dans la version que vous testez. Nous vous invitons à choisir une autre modalité de paiement ou changer de magasin.</string>
+    <string name="payment_validation_error_ok">@string/ok</string>
+    <string name="payment_validation_error_title">Fonctionnalité en cours de création</string>
 
     <plurals name="product_list_header_results_nbr">
         <item quantity="zero">%d produit</item>
@@ -288,7 +297,7 @@
     <string name="signin_email_error_dialog_bad_credentials_title">Email ou mot de passe incorrect</string>
     <string name="signin_email_error_dialog_unknown_msg">L\'authentification a échoué, veuillez réessayer</string>
     <string name="signin_email_error_dialog_unknown_title">@string/error_ws</string>
-    <string name="signin_new_client_question">Nouveau client ?</string>
+    <string name="signin_new_client_question">Nouveau client\u00a0?</string>
     <string name="signin_next_button">@string/next</string>
     <string name="signin_prompt_email">Email</string>
     <string name="signin_prompt_password">Mot de passe</string>
@@ -416,7 +425,7 @@
 
     <string name="welcome_action_go_ime">Se connecter</string>
     <string name="welcome_signin_cta">Se connecter</string>
-    <string name="welcome_signin_title">Déjà enregistré ?</string>
+    <string name="welcome_signin_title">Déjà enregistré\u00a0?</string>
     <string name="welcome_start_shopping_cta">Entrer dans un magasin</string>
     <string name="welcome_start_shopping_description">En premier temps choisissez un magasin. Vous pourrez créer un compte par la suite.</string>
     <string name="welcome_start_shopping_title">Commencer vos courses</string>
@@ -445,6 +454,7 @@
     <string name="shopping_cart_no_options_warning_dialog_msg">Pas d\'options de livraison disponibles</string>
     <string name="shopping_cart_validation_warning_dialog_ok">@string/ok</string>
     <plurals name="shopping_cart_footer_item_count">
+        <item quantity="zero">%d article</item>
         <item quantity="one">%d article</item>
         <item quantity="other">%d articles</item>
     </plurals>

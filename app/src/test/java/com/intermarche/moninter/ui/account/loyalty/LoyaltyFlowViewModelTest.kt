@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.data.IntermarcheUserProfile
-import com.intermarche.moninter.data.network.account.AccountService
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile

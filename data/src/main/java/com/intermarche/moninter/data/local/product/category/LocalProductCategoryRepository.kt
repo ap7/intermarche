@@ -1,8 +1,8 @@
 package com.intermarche.moninter.data.local.product.category
 
-import com.intermarche.moninter.data.local.Transaction
 import com.intermarche.moninter.data.local.config.ConfigurationKey
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
+import com.intermarche.moninter.data.local.sqlite.Transaction
 import com.intermarche.moninter.data.network.product.category.ProductCategoryJson
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import io.reactivex.Observable

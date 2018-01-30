@@ -10,27 +10,28 @@ import timber.log.Timber
 import java.util.concurrent.atomic.AtomicReference
 
 
-class AuthStateManager (private val preferencesStorage: PreferencesStorage) {
+class AuthStateManager(private val preferencesStorage: PreferencesStorage) {
 
     private var currentAuthState: AtomicReference<AuthState> = AtomicReference()
 
     val currentState: AuthState
-    get() {
-        if (currentAuthState.get() != null) {
-            return currentAuthState.get()
-        }
+        get() {
+            if (currentAuthState.get() != null) {
+                return currentAuthState.get()
+            }
 
-        val state = readState()
-        return if (currentAuthState.compareAndSet(null, state)) {
-            state!!
-        } else {
-            currentAuthState.get()
+            val state = readState()
+            return if (currentAuthState.compareAndSet(null, state)) {
+                state!!
+            } else {
+                currentAuthState.get()
+            }
         }
-    }
 
     init {
 
     }
+
     fun replace(state: AuthState): AuthState {
         writeState(state)
         currentAuthState.set(state)

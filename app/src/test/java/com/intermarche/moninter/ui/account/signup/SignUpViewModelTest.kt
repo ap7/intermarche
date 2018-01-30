@@ -3,9 +3,9 @@ package com.intermarche.moninter.ui.account.signup
 import com.google.gson.Gson
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.domain.PreferencesStorage
-import com.intermarche.moninter.data.network.account.AccountService
-import com.intermarche.moninter.data.network.account.NetworkAccountService.FieldError
-import com.intermarche.moninter.data.network.account.NetworkAccountService.FieldValidationException
+import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldErrorJson
+import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel.SignUpFormModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
@@ -53,7 +53,7 @@ class SignUpViewModelTest {
 
     @Test
     fun should_fail_if_email_already_exists() {
-        val expectedError = FieldError("erreur.email.unique", "message")
+        val expectedError = FieldErrorJson("erreur.email.unique", "message")
         given(mockedAccountService.validateFields(any())).willReturn(
                 Completable.error(FieldValidationException(errors = listOf(expectedError)))
         )
@@ -64,7 +64,7 @@ class SignUpViewModelTest {
 
     @Test
     fun should_fail_if_account_is_inactive() {
-        val expectedError = FieldError("erreur.compte.inactif", "message")
+        val expectedError = FieldErrorJson("erreur.compte.inactif", "message")
         given(mockedAccountService.validateFields(any())).willReturn(
                 Completable.error(FieldValidationException(errors = listOf(expectedError)))
         )
@@ -77,8 +77,8 @@ class SignUpViewModelTest {
     fun should_concat_all_error_messages_when_unhandled_field_error() {
         given(mockedAccountService.validateFields(any())).willReturn(
                 Completable.error(FieldValidationException(errors = listOf(
-                        FieldError("erreur1", "message1"),
-                        FieldError("erreur2", "message2"))))
+                        FieldErrorJson("erreur1", "message1"),
+                        FieldErrorJson("erreur2", "message2"))))
         )
         val observer = TestObserver<Unit>()
         viewModel.validateCredentials().subscribe(observer)

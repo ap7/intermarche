@@ -98,9 +98,9 @@
                 android:layout_marginEnd="@dimen/form_horizontal_margin"
                 android:layout_marginStart="@dimen/form_horizontal_margin"
                 android:layout_marginTop="33dp"
+                app:hasStarSuffix="false"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-                app:isRequired="true"
-                app:star_suffix="false">
+                app:isRequired="true">
 
                 <android.support.design.widget.TextInputEditText
                     android:id="@+id/signup_email"
@@ -120,10 +120,10 @@
                 android:layout_marginEnd="@dimen/form_horizontal_margin"
                 android:layout_marginStart="@dimen/form_horizontal_margin"
                 android:layout_marginTop="18dp"
+                app:hasStarSuffix="false"
                 app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true"
-                app:passwordToggleEnabled="true"
-                app:star_suffix="false">
+                app:passwordToggleEnabled="true">
 
                 <android.support.design.widget.TextInputEditText
                     android:id="@+id/signup_password"
@@ -149,13 +149,13 @@
 
             <Button
                 android:id="@+id/signup_email_later_button"
+                style="@style/AppTheme.Button.Borderless"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/form_horizontal_margin"
                 android:layout_marginStart="@dimen/form_horizontal_margin"
                 android:layout_marginTop="16dp"
-                android:text="@string/signup_action_later"
-                style="@style/AppTheme.Button.Borderless"/>
+                android:text="@string/signup_action_later"/>
 
         </LinearLayout>
     </ScrollView>

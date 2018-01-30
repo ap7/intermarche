@@ -117,13 +117,10 @@
                   android:windowSoftInputMode="adjustPan"/>
 
         <activity android:name=".ui.checkout.DeliveryMethodsActivity"
-                  android:label="@string/checkout_delivery_methods_title"
-                  android:launchMode="singleTop"
-                  android:parentActivityName=".ui.cart.ShoppingCartActivity"/>
+                  android:label="@string/checkout_delivery_methods_title"/>
 
         <activity android:name=".ui.checkout.DeliverySlotPickerActivity"
                   android:label="@string/checkout_delivery_slot_picker_title"
-                  android:parentActivityName=".ui.checkout.DeliveryMethodsActivity"
                   android:theme="@style/AppTheme.Modal"/>
 
         <activity android:name=".ui.checkout.PaymentActivity"
@@ -173,6 +170,8 @@
 
         <activity android:name=".ui.account.loyalty.LoyaltyAuthenticationActivity"
                   android:label="@string/loyalty_title"/>
+        <activity android:name=".ui.checkout.OrderRecapActivity"
+                  android:theme="@style/AppTheme.Modal"/>
 
         <meta-data
             android:name="io.fabric.ApiKey"

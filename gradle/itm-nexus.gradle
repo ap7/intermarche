@@ -1,5 +1,9 @@
 def properties = new Properties()
-properties.load(project.file('local.properties').newDataInputStream())
+try{
+    properties.load(project.file('local.properties').newDataInputStream())
+} catch (ignored) {
+    logger.warn("WARNING : Could no load local.properties. This configuration is required to enable jacoco coverage.")
+}
 
 def mavenUsername = properties.getProperty('itm.nexus.username')
 def mavenPassword = properties.getProperty('itm.nexus.password')

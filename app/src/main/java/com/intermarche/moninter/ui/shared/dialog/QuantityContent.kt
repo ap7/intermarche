@@ -13,6 +13,8 @@ object QuantityContent {
     @Parcel(Parcel.Serialization.BEAN)
     class Item @ParcelConstructor constructor(val units: Int, val label: String) {
 
+        val isDelete = units == 0
+
         override fun toString(): String {
             return label
         }
@@ -27,7 +29,7 @@ object QuantityContent {
 
     private fun populateItems(product: Product, max: Int, locale: Locale): MutableList<Item> {
         val items: MutableList<Item> = mutableListOf()
-        items.add(Item(0, "0"))
+        items.add(Item(units = 0, label = "0"))
         return (product.minQuantity..max step product.quantityInterval).mapIndexedTo(items) { i, quantity ->
             when (product.type) {
                 PVI ->

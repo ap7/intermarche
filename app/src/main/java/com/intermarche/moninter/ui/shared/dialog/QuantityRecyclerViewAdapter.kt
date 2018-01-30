@@ -39,7 +39,13 @@ class QuantityRecyclerViewAdapter(private val context: Context, private val item
 
             if (item.units != -1) {
                 unitView.apply {
-                    text = items[position].label
+                    if (item.isDelete) {
+                        setText(R.string.delete)
+                        setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_trash, 0)
+                    } else {
+                        text = item.label
+                        setCompoundDrawablesWithIntrinsicBounds(0,0,0,0)
+                    }
 
                     if (itemSelected != position) {
                         itemView.isSelected = false

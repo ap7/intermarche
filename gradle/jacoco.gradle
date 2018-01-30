@@ -1,5 +1,14 @@
 apply plugin: 'jacoco'
 
+if (nexusIsConfigured) {
+    jacoco {
+        toolVersion = "0.8.1-kotlin-patch-itm"
+    }
+} else {
+    logger.warn('=================================================================')
+    logger.warn('!!! Nexus not configured. Fallback to standard jacoco version !!!')
+    logger.warn('=================================================================')
+}
 
 android {
     testOptions {

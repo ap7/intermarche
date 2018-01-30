@@ -4,7 +4,9 @@ import com.intermarche.moninter.domain.store.Store
 import java.util.TreeMap
 
 
-class StoreServiceFilter(private val algorithm: FilterAlgorithm<StoreCellLayout.Model>) {
+class StoreServiceFilter {
+
+    private val algorithm = FilterAlgorithm<StoreCellLayout.Model>()
 
     fun add(model: StoreCellLayout.Model) {
         algorithm.add(StoreService.from(model.store), model)
@@ -57,7 +59,7 @@ class StoreServiceFilter(private val algorithm: FilterAlgorithm<StoreCellLayout.
                  val activatedFilters: Int)
 }
 
-class FilterAlgorithm<T> {
+private class FilterAlgorithm<T> {
 
     private val tree = TreeMap<Int, MutableList<T>>()
 

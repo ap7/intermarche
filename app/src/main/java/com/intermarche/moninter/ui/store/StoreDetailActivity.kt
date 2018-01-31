@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.support.v4.content.ContextCompat
 import android.support.v7.widget.Toolbar
+import android.view.MenuItem
 import android.widget.Toast
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
@@ -62,6 +63,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         super.onCreate(savedInstanceState)
         val toolbar = findViewById<Toolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
+        supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         injector.appComponent().inject(this)
         store = Parcels.unwrap(intent.getParcelableExtra(EXTRA_STORE))
         storeType = StoreType.fromInt(intent.getIntExtra(StoreLocatorActivity.EXTRA_STORE_TYPE, StoreType.DRIVE.value))!!
@@ -140,5 +142,12 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         super.onPause()
         compositeDisposable.clear()
         storeMapManager.clearMap()
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            android.R.id.home -> onBackPressed().also { return true }
+        }
+        return super.onOptionsItemSelected(item)
     }
 }

@@ -12,6 +12,8 @@ import com.intermarche.moninter.core.getOpeningHoursMsg
 import com.intermarche.moninter.core.getTimeSlotsMsg
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.Store.ECommerceService
+import com.intermarche.moninter.domain.store.Store.Service
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.tint
@@ -38,69 +40,70 @@ class StoreDetailLayoutManager(private val rootView: View) {
     }
 
     fun bind(store: Store, isMyStore: Boolean) {
-        store.let {
-            val tel = it.contact?.tel
-            val address = it.address
-            rootView.apply {
-                findViewById<TextView>(R.id.store_label).setText(context.getString(R.string.store_detail_label, it.modelLabel, it.tradeNameLabel, it.address.townLabel))
-                findViewById<TextView>(R.id.store_address).setText(it.address.toString())
-                findViewById<TextView>(R.id.store_tel).setText(tel)
-                findViewById<Button>(R.id.store_cta_call).apply {
-                    if (tel != null && tel.isNotEmpty()) {
-                        visibility = View.VISIBLE
-                        compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
+        val tel = store.contact?.tel
+        val address = store.address
+        rootView.apply {
+            findViewById<TextView>(R.id.store_label).setText(context.getString(R.string.store_detail_label, store.modelLabel, store.tradeNameLabel, store.address.townLabel))
+            findViewById<TextView>(R.id.store_address).setText(store.address.toString())
+            findViewById<Button>(R.id.store_tel).apply {
+                if (tel != null && tel.isNotEmpty()) {
+                    text = tel
+                    visibility = View.VISIBLE
 
-                        setOnClickListener {
-                            onCtaClickListener?.onCallClick(tel)
-                        }
-                    } else {
-                        visibility = View.GONE
-                    }
-                }
-                findViewById<Button>(R.id.store_cta_choose).apply {
-                    if (isMyStore) {
-                        compoundDrawables[1].tint(context.getColorCompat(R.color.grey_border))
-                        setTextColor(context.getColorCompat(R.color.grey_border))
-                        setText(R.string.store_locator_cell_chosen_label)
-                    } else {
-                        compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
-                        setTextColor(context.getColorCompat(R.color.accent))
-                        setOnClickListener {
-                            onCtaClickListener?.onStoreChosen(store)
-                        }
-                    }
-                }
-                findViewById<Button>(R.id.store_cta_goto).apply {
-                    compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
                     setOnClickListener {
-                        onCtaClickListener?.onItineraryClick(address)
+                        onCtaClickListener?.onCallClick(tel)
+                    }
+                } else {
+                    visibility = View.GONE
+                }
+            }
+            findViewById<Button>(R.id.store_cta_choose).apply {
+                if (isMyStore) {
+                    visibility = View.GONE
+                    setOnClickListener(null)
+                } else {
+                    visibility = View.VISIBLE
+                    setOnClickListener {
+                        onCtaClickListener?.onStoreChosen(store)
                     }
                 }
+            }
+            findViewById<Button>(R.id.store_cta_goto).apply {
+                setOnClickListener {
+                    onCtaClickListener?.onItineraryClick(address)
+                }
+            }
 
-                findViewById<LinearLayout>(R.id.store_details_view).apply {
-                    val dpValue = 8
-                    val d = context.resources.displayMetrics.density
-                    val padding = (dpValue * d).toInt()
+            findViewById<LinearLayout>(R.id.store_details_extra).apply {
+                val dpValue = 8
+                val d = context.resources.displayMetrics.density
+                val padding = (dpValue * d).toInt()
 
-                    if (it.eCommerceServices != null && it.eCommerceServices!!.isNotEmpty()) {
+                store.eCommerceServices?.let {
+                    if (it.isNotEmpty()) {
                         val accessModesLayout = LinearLayout(this.context)
                         setExpandableHeaderParam(accessModesLayout, padding)
-                        setEcommerceServices(this, accessModesLayout, store)
+                        setEcommerceServices(this, accessModesLayout, it)
                     }
+                }
 
-                    if (it.openingDays != null && it.openingDays!!.isNotEmpty()) {
+                store.openingDays?.let {
+                    if (it.isNotEmpty()) {
                         val openingDaysLayout = LinearLayout(this.context)
                         setExpandableHeaderParam(openingDaysLayout, padding)
                         setOpeningDays(this, openingDaysLayout, store)
                     }
+                }
 
-                    if (it.services != null && it.services!!.isNotEmpty()) {
+                store.services?.let {
+                    if (it.isNotEmpty()) {
                         val servicesLayout = LinearLayout(this.context)
                         setExpandableHeaderParam(servicesLayout, padding)
-                        setServices(this, servicesLayout, store)
+                        setServices(this, servicesLayout, it)
                     }
                 }
             }
+
         }
     }
 
@@ -110,10 +113,10 @@ class StoreDetailLayoutManager(private val rootView: View) {
         linearlayout.setPadding(0, padding, 0, padding)
     }
 
-    private fun setEcommerceServices(parentView: LinearLayout, targetLinearlayout: LinearLayout, store: Store) {
+    private fun setEcommerceServices(parentView: LinearLayout, targetLinearlayout: LinearLayout, ecServices: List<ECommerceService>) {
         targetLinearlayout.apply {
             parentView.addView(View.inflate(rootView.context, R.layout.store_access_mode_header, null))
-            for ((first, second) in store.eCommerceServices!!) {
+            for ((first, second) in ecServices) {
                 View.inflate(rootView.context, R.layout.store_access_mode_cell, null).apply {
                     when (first) {
                         AccessMode.DRIVE -> fillView(R.drawable.ic_drive, AccessMode.DRIVE.label, second, this)
@@ -146,7 +149,7 @@ class StoreDetailLayoutManager(private val rootView: View) {
         header.collapse(targetLinearlayout)
     }
 
-    private fun setServices(parentView: LinearLayout, targetLinearlayout: LinearLayout, store: Store) {
+    private fun setServices(parentView: LinearLayout, targetLinearlayout: LinearLayout, services: List<Service>) {
         val header = View.inflate(rootView.context, R.layout.store_expandable_list_header, null)
         parentView.addView((header as StoreExpandableListHeaderLayout)
                                    .apply {
@@ -156,7 +159,7 @@ class StoreDetailLayoutManager(private val rootView: View) {
                                        }
                                    })
 
-        for ((_, serviceName) in store.services!!) {
+        for ((_, serviceName) in services) {
             View.inflate(rootView.context, R.layout.store_services_cell, null).apply {
                 findViewById<TextView>(R.id.store_services_cell_title)?.setText(serviceName)
                 targetLinearlayout.addView(this)

@@ -6,7 +6,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/white"
-    android:fitsSystemWindows="true"
     android:orientation="vertical"
     tools:context="com.intermarche.moninter.ui.store.StoreDetailActivity">
 
@@ -14,56 +13,99 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp"
-        app:layout_collapseMode="pin"
-        app:popupTheme="@style/AppTheme.PopupOverlay">
+        app:popupTheme="@style/AppTheme.PopupOverlay"
+        app:title="@string/store_detail_store_title"/>
 
-        <LinearLayout
+    <ScrollView
+        android:id="@+id/store_details_scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <android.support.constraint.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            >
+            android:background="@color/light_grey">
+
+            <fragment
+                android:id="@+id/store_map"
+                class="com.intermarche.moninter.ui.store.TouchableMapFragment"
+                android:layout_width="match_parent"
+                android:layout_height="160dp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent"/>
 
             <TextView
                 android:id="@+id/store_label"
-                android:layout_width="match_parent"
+                style="@style/AppTheme.TextAppearance.Title.Bold"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif"
-                android:lineSpacingExtra="8sp"
                 android:maxLines="2"
-                android:textColor="#de000000"
-                android:textSize="24sp"
-                android:textStyle="normal"
-                tools:text="Express Intermarché Paris"
+                tools:text="Express Intermarché Paris - Super Alim. Gare de Lyon"
+                app:layout_constraintTop_toBottomOf="@+id/store_map"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toLeftOf="@+id/store_cta_goto"
+                android:layout_marginStart="@dimen/value_12dp"
+                android:layout_marginEnd="@dimen/value_4dp"
+                android:layout_marginTop="@dimen/value_12dp"
                 />
 
             <TextView
                 android:id="@+id/store_address"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif"
-                android:lineSpacingExtra="6sp"
-                android:textColor="#8a8b8a"
-                android:textSize="14sp"
                 android:maxLines="4"
-                android:textStyle="normal"
                 tools:text="30 Rue du Chemin Vert\n75001 Paris"
+                android:layout_marginLeft="@dimen/value_16dp"
+                android:layout_marginRight="@dimen/value_16dp"
+                app:layout_constraintTop_toBottomOf="@+id/store_label"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
                 />
 
-            <TextView
+            <Button
                 android:id="@+id/store_tel"
+                style="@style/AppTheme.Button.Borderless"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/value_4dp"
+                android:drawableStart="@drawable/ic_phone"
+                tools:text="01.01.01.01.01"
+                app:layout_constraintTop_toBottomOf="@+id/store_address"
+                app:layout_constraintLeft_toLeftOf="parent"
+                />
+
+            <Button
+                android:id="@+id/store_cta_choose"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif"
-                android:lineSpacingExtra="6sp"
-                android:textColor="#8a8b8a"
-                android:textSize="14sp"
-                android:textStyle="normal"
-                tools:text="01.01.01.01.01"
-                />
-        </LinearLayout>
-    </android.support.v7.widget.Toolbar>
+                android:text="@string/store_detail_cta_choose_label"
+                app:layout_constraintTop_toBottomOf="@+id/store_tel"/>
 
-    <include layout="@layout/store_detail_content"/>
+            <Button
+                android:id="@+id/store_cta_goto"
+                style="@style/AppTheme.Button.FABWithText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/value_8dp"
+                android:drawableTop="@drawable/ic_directions"
+                android:text="@string/store_detail_cta_goto_label"
+                app:layout_constraintBottom_toBottomOf="@+id/store_map"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/store_map"/>
+
+            <LinearLayout
+                android:id="@+id/store_details_extra"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@+id/store_cta_choose"
+                android:orientation="vertical"
+                android:background="@color/white">
+                <!-- Container for store details (inflated by code)-->
+            </LinearLayout>
+        </android.support.constraint.ConstraintLayout>
+
+    </ScrollView>
 
 </LinearLayout>

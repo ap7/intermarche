@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/store_details_scrollView"
+    tools:context=".ui.store.StoreDetailActivity"
+    tools:showIn="@layout/store_detail_activity">
+
+    <LinearLayout
+        android:id="@+id/store_details_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        >
+
+        <fragment
+            android:id="@+id/store_map"
+            class="com.intermarche.moninter.ui.store.TouchableMapFragment"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="16dp"
+            >
+
+            <Button
+                android:id="@+id/store_cta_choose"
+                style="?android:attr/buttonBarButtonStyle"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="?selectableItemBackgroundBorderless"
+                android:drawablePadding="5dp"
+                android:drawableTop="@drawable/ic_check_circle"
+                android:text="@string/store_detail_cta_choose_label"
+                android:textAllCaps="true"
+                android:textColor="@color/accent"
+                android:textSize="12sp"
+                />
+
+            <Button
+                android:id="@+id/store_cta_goto"
+                style="?android:attr/buttonBarButtonStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="?selectableItemBackgroundBorderless"
+                android:drawablePadding="5dp"
+                android:drawableTop="@drawable/ic_directions"
+                android:text="@string/store_detail_cta_goto_label"
+                android:textAllCaps="true"
+                android:textColor="@color/accent"
+                android:textSize="12sp"
+                />
+
+            <Button
+                android:id="@+id/store_cta_call"
+                style="?android:attr/buttonBarButtonStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="?selectableItemBackgroundBorderless"
+                android:drawablePadding="5dp"
+                android:drawableTop="@drawable/ic_call"
+                android:text="@string/store_detail_cta_call_label"
+                android:textAllCaps="true"
+                android:textColor="@color/accent"
+                android:textSize="12sp"
+                />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

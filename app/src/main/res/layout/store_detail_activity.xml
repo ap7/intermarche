@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.design.widget.CoordinatorLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -10,160 +10,60 @@
     android:orientation="vertical"
     tools:context="com.intermarche.moninter.ui.store.StoreDetailActivity">
 
-    <android.support.v4.widget.NestedScrollView
-        android:id="@+id/store_details_scrollView"
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools"
+    <android.support.v7.widget.Toolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        tools:context=".ui.store.StoreDetailActivity"
-        tools:showIn="@layout/store_detail_activity">
+        android:padding="16dp"
+        app:layout_collapseMode="pin"
+        app:popupTheme="@style/AppTheme.PopupOverlay">
 
         <LinearLayout
-            android:id="@+id/store_details_view"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             >
 
-            <fragment
-                android:id="@+id/store_map"
-                class="com.intermarche.moninter.ui.store.TouchableMapFragment"
-                android:layout_width="match_parent"
-                android:layout_height="160dp"/>
-
-
-            <LinearLayout
+            <TextView
+                android:id="@+id/store_label"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/background_grey"
-                android:orientation="vertical"
-                >
+                android:fontFamily="sans-serif"
+                android:lineSpacingExtra="8sp"
+                android:maxLines="2"
+                android:textColor="#de000000"
+                android:textSize="24sp"
+                android:textStyle="normal"
+                tools:text="Express Intermarché Paris"
+                />
 
-                <TextView
-                    android:id="@+id/store_label"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif"
-                    android:lineSpacingExtra="8sp"
-                    android:maxLines="2"
-                    android:textColor="#de000000"
-                    android:textSize="24sp"
-                    android:textStyle="normal"
-                    tools:text="Express Intermarché Paris"
-                    />
-
-                <TextView
-                    android:id="@+id/store_address"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif"
-                    android:lineSpacingExtra="6sp"
-                    android:maxLines="4"
-                    android:textColor="#8a8b8a"
-                    android:textSize="14sp"
-                    android:textStyle="normal"
-                    tools:text="30 Rue du Chemin Vert\n75001 Paris"
-                    />
-
-                <Button
-                    android:id="@+id/store_tel"
-                    style="@style/AppTheme.Button.Borderless"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:drawablePadding="@dimen/value_8dp"
-                    android:drawableStart="@drawable/ic_phone"
-                    tools:text="0101010101"
-                    />
-            </LinearLayout>
-
-
-            <LinearLayout
+            <TextView
+                android:id="@+id/store_address"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:padding="16dp"
-                >
+                android:fontFamily="sans-serif"
+                android:lineSpacingExtra="6sp"
+                android:textColor="#8a8b8a"
+                android:textSize="14sp"
+                android:maxLines="4"
+                android:textStyle="normal"
+                tools:text="30 Rue du Chemin Vert\n75001 Paris"
+                />
 
-                <Button
-                    android:id="@+id/store_cta_choose"
-                    style="?android:attr/buttonBarButtonStyle"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:background="?selectableItemBackgroundBorderless"
-                    android:drawablePadding="5dp"
-                    android:drawableTop="@drawable/ic_check_circle"
-                    android:text="@string/store_detail_cta_choose_label"
-                    android:textAllCaps="true"
-                    android:textColor="@color/accent"
-                    android:textSize="12sp"
-                    />
-
-                <Button
-                    style="?android:attr/buttonBarButtonStyle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="?selectableItemBackgroundBorderless"
-                    android:drawablePadding="5dp"
-                    android:drawableTop="@drawable/ic_directions"
-                    android:text="@string/store_detail_cta_goto_label"
-                    android:textAllCaps="true"
-                    android:textColor="@color/accent"
-                    android:textSize="12sp"
-                    />
-
-                <Button
-                    android:id="@+id/store_cta_call"
-                    style="?android:attr/buttonBarButtonStyle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="?selectableItemBackgroundBorderless"
-                    android:drawablePadding="5dp"
-                    android:drawableTop="@drawable/ic_call"
-                    android:text="@string/store_detail_cta_call_label"
-                    android:textAllCaps="true"
-                    android:textColor="@color/accent"
-                    android:textSize="12sp"
-                    />
-
-            </LinearLayout>
-
+            <TextView
+                android:id="@+id/store_tel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif"
+                android:lineSpacingExtra="6sp"
+                android:textColor="#8a8b8a"
+                android:textSize="14sp"
+                android:textStyle="normal"
+                tools:text="01.01.01.01.01"
+                />
         </LinearLayout>
+    </android.support.v7.widget.Toolbar>
 
-    </android.support.v4.widget.NestedScrollView>
+    <include layout="@layout/store_detail_content"/>
 
-    <android.support.design.widget.AppBarLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <android.support.v7.widget.Toolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="16dp"
-            app:layout_collapseMode="pin"
-            app:layout_scrollFlags="exitUntilCollapsed|snap"
-            app:popupTheme="@style/AppTheme.PopupOverlay"
-            app:title="@string/store_detail_store_title">
-
-        </android.support.v7.widget.Toolbar>
-    </android.support.design.widget.AppBarLayout>
-
-    <Button
-        android:id="@+id/store_cta_goto"
-        style="@style/AppTheme.Button.FABWithText"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_gravity="end"
-        android:drawableTint="@color/white"
-        android:drawableTop="@drawable/ic_directions"
-        android:text="@string/store_detail_cta_goto_label"
-        app:layout_anchor="@id/store_map"
-        app:layout_anchorGravity="bottom|end"
-        />
-
-
-</android.support.design.widget.CoordinatorLayout>
+</LinearLayout>

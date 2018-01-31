@@ -392,7 +392,6 @@
     <string name="store_detail_opening_hours_title">Horaires d\'ouverture</string>
     <string name="store_detail_opening_hours_value">%1$s - %2$s</string>
     <string name="store_detail_services_title">Services</string>
-    <string name="store_detail_store_title">Mon magasin</string>
 
     <string name="store_locator_access_mode">Mode d\'accès</string>
     <string name="store_locator_cell_choose_label">Choisir</string>

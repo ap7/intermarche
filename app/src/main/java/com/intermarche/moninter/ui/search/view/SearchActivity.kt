@@ -8,7 +8,7 @@ import android.support.v7.widget.SearchView.OnQueryTextListener
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.NetworkUnavailableException
-import com.intermarche.moninter.data.network.ServiceUnavailableException
+import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.NavigableActivity
@@ -117,7 +117,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 .subscribe { error ->
                     Timber.w(error)
                     val message = when (error) {
-                        is NetworkUnavailableException, is ServiceUnavailableException -> R.string.error_service_unavailable
+                        is NetworkUnavailableException, is ServiceNotFoundException -> R.string.error_service_unavailable
                         is BusinessException -> R.string.search_error_business
                         else -> R.string.error_unexpected
                     }

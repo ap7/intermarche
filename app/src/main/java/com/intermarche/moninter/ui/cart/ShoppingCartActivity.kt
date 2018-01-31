@@ -11,7 +11,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.NetworkUnavailableException
-import com.intermarche.moninter.data.network.ServiceUnavailableException
+import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -224,7 +224,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                         val message = when (throwable) {
                                             is NetworkUnavailableException -> R.string.error_no_network
                                             is UnauthorizedException -> R.string.error_not_authorized
-                                            is ServiceUnavailableException -> R.string.error_service_unavailable
+                                            is ServiceNotFoundException -> R.string.error_service_unavailable
                                             else -> R.string.error_unexpected
                                         }
                                         displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),

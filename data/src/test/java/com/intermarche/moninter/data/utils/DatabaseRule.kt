@@ -1,4 +1,4 @@
-package com.intermarche.moninter.utils
+package com.intermarche.moninter.data.utils
 
 import android.arch.persistence.room.Room
 import android.content.Context

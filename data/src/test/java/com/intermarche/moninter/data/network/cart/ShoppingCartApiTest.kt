@@ -1,11 +1,8 @@
 package com.intermarche.moninter.data.network.cart
 
 import com.intermarche.moninter.data.network.HttpApiFactory
-import com.intermarche.moninter.data.network.cart.ShoppingCartApi
-import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRequestJson
-import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson
 import com.intermarche.moninter.data.network.product.search.ProductSearchApiTest
-import com.intermarche.moninter.utils.MockServer
+import com.intermarche.moninter.data.utils.MockServer
 import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.RecordedRequest

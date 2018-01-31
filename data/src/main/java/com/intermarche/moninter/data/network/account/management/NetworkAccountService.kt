@@ -25,17 +25,6 @@ class NetworkAccountService(private val accountApi: AccountApi,
         return accountApi.getAccount(accountId).map { it.toAccount(genders, countries) }
     }
 
-    override fun identifyCard(accountId: String, account: AccountRequest): Completable {
-        return Completable.create { emitter ->
-            try {
-                Thread.sleep(1000)
-            } catch (e: InterruptedException) {
-            } finally {
-                emitter.onComplete()
-            }
-        }
-    }
-
     override fun createAccount(account: AccountRequest): Completable {
         return accountApi.createAccount(account.toJson()).onErrorResumeNext(this::handleError)
     }

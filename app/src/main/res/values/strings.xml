@@ -173,6 +173,9 @@
     <string name="loyalty_form_create_cta">Créer carte</string>
     <string name="loyalty_form_error_card_format">Le numéro de carte fidélité doit faire 19 chiffres</string>
     <string name="loyalty_form_link_cta">Associer carte</string>
+    <string name="loyalty_form_error_dialog_verify_msg">La vérification de la carte a échoué</string>
+    <string name="loyalty_form_error_dialog_verify_msg_canceled">La carte a été résiliée</string>
+    <string name="loyalty_form_error_dialog_verify_msg_wrong_car_number">Le numéro de carte est incorrect</string>
     <string name="loyalty_form_error_dialog_unkown_msg">La création de carte a échoué</string>
     <string name="loyalty_form_error_dialog_unkown_title">@string/error_ws</string>
     <string name="loyalty_form_title">Nouvelle carte</string>

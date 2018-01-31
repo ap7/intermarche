@@ -4,7 +4,7 @@ import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceTypeJson
-import com.intermarche.moninter.utils.MockServer
+import com.intermarche.moninter.data.utils.MockServer
 import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse
 import okio.Buffer

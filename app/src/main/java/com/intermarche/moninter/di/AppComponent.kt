@@ -27,7 +27,7 @@ import dagger.Component
 import javax.inject.Singleton
 
 @Singleton
-@Component(modules = arrayOf(AppModule::class, DataModule::class, NetworkModule::class, BarcodeScannerModule::class))
+@Component(modules = arrayOf(AppModule::class, DataModule::class, NetworkModule::class, BarcodeScannerModule::class, DomainModule::class))
 interface AppComponent {
 
     fun signUpComponentBuilder(): SignUpComponent.Builder

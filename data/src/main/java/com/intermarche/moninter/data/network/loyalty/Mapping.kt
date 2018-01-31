@@ -4,12 +4,13 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.DateTimeException
+import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 
 
-internal fun createLoyaltyQuery(loyaltyNumber: String, firstName: String, lastName: String, birthDate: String?, dateTime: ZonedDateTime): LoyaltyRequestJson {
+internal fun createLoyaltyQuery(loyaltyNumber: String, firstName: String, lastName: String, birthDate: LocalDate?, dateTime: ZonedDateTime): LoyaltyRequestJson {
     val parisDateTime = dateTime.withZoneSameInstant(ZONE_ID_PARIS)
     return LoyaltyRequestJson(LoyaltyRequestJson.HeaderJson(requestDate = parisDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd")),
                                                             requestTime = parisDateTime.format(DateTimeFormatter.ofPattern("HHmmss")),
@@ -17,8 +18,11 @@ internal fun createLoyaltyQuery(loyaltyNumber: String, firstName: String, lastNa
                                                             channel = "WEB",
                                                             lang = "FR",
                                                             processType = "3"),
-                              LoyaltyRequestJson.ClientIdentificationJson(loyaltyNumber, lastName, firstName, birthDate))
+                              LoyaltyRequestJson.ClientIdentificationJson(loyaltyNumber, lastName, firstName, birthDate?.toJson()))
 }
+
+internal fun LocalDate.toJson(): String = format(BIRTH_DATE_FORMATTER)
+private val BIRTH_DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd")
 
 internal fun LoyaltyResponseJson.toLoyaltyState(): LoyaltyState = LoyaltyState(
         infos = LoyaltyState.Infos(loyaltyNumber = loyaltyNumber,

@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.loyalty
 
 import com.google.common.truth.Truth
 import org.junit.Test
+import org.threeten.bp.LocalDate
 
 class MappingTest {
 
@@ -23,6 +24,11 @@ class MappingTest {
     @Test
     fun should_balance_reset_be_null_when_reset_end_date_is_null_() {
         Truth.assertThat(loyaltyResponse.copy(resetEndDate = null).getBalanceReset()).isNull()
+    }
+
+    @Test
+    fun should_map_birth_date() {
+        Truth.assertThat(LocalDate.of(2012, 6, 12).toJson()).isEqualTo("2012-06-12")
     }
 }
 

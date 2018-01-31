@@ -2,12 +2,15 @@ package com.intermarche.moninter.data.network.loyalty
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.network.HttpApiFactory
+import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.loyalty.LoyaltyException
+import com.intermarche.moninter.domain.loyalty.BadCardNumberException
+import com.intermarche.moninter.domain.loyalty.BadMatchingException
+import com.intermarche.moninter.domain.loyalty.CanceledException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
-import com.intermarche.moninter.utils.MockServer
+import com.intermarche.moninter.domain.loyalty.Quadruplet
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -104,12 +107,8 @@ class NetworkLoyaltyRepositoryTest {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400).setBody(
                     """{
-                        "fidErrors": [
-                            {
-                             "code" : "3",
-                             "msg" : "Carte Résiliée"
-                            }
-                        ]
+                         "code" : "3",
+                         "msg" : "Carte Résiliée"
                     }"""
             )
         }
@@ -119,7 +118,7 @@ class NetworkLoyaltyRepositoryTest {
 
         val observer = TestObserver<LoyaltyState>()
         loyaltyRepository.getLoyaltyInfos("", "", "", ZonedDateTime.now()).subscribe(observer)
-        observer.assertError { error -> error is LoyaltyException && error.type == LoyaltyException.Type.CANCELED }
+        observer.assertError { error -> error is CanceledException }
     }
 
     @Test
@@ -127,12 +126,8 @@ class NetworkLoyaltyRepositoryTest {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400).setBody(
                     """{
-                        "fidErrors": [
-                            {
-                             "code" : "4",
-                             "msg" : "Le nom/prénom (ou date de naissance si renseignée) ne correspond pas au porteur de la carte"
-                            }
-                        ]
+                         "code" : "4",
+                         "msg" : "Le nom/prénom (ou date de naissance si renseignée) ne correspond pas au porteur de la carte"
                     }"""
             )
         }
@@ -142,7 +137,26 @@ class NetworkLoyaltyRepositoryTest {
 
         val observer = TestObserver<LoyaltyState>()
         loyaltyRepository.getLoyaltyInfos("", "", "", ZonedDateTime.now()).subscribe(observer)
-        observer.assertError { error -> error is LoyaltyException && error.type == LoyaltyException.Type.BAD_MATCHING }
+        observer.assertError { error -> error is BadMatchingException }
+    }
+
+    @Test
+    fun should_parse_get_loyalty_infos_bad_card_number_error_body() {
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(400).setBody(
+                    """{
+                         "code" : "1",
+                         "msg" : "Algorithme incorrect"
+                    }"""
+            )
+        }
+
+        val loyaltyApi = HttpApiFactory(mockServer.baseUrl).createHttpAPi<LoyaltyApi>()
+        val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, Gson(), accountService, onlinePreferences)
+
+        val observer = TestObserver<LoyaltyState>()
+        loyaltyRepository.getLoyaltyInfos("", "", "", ZonedDateTime.now()).subscribe(observer)
+        observer.assertError { error -> error is BadCardNumberException }
     }
 
     @Test
@@ -319,4 +333,38 @@ class NetworkLoyaltyRepositoryTest {
         then(accountService).should(once()).getAccount(any())
         then(onlinePreferences).should(once()).saveAccount(any())
     }
+
+
+    @Test
+    fun should_parse_verify_loyalty_card_body() {
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(200).setBody(
+                    """{
+                            "num" : "1234567890123456789",
+                            "nbVisitesEnCours" : "2",
+                            "tauxBonusEnCours" : "2500",
+                            "bonusEnCours" : "420",
+                            "bonusObtenuPrecedent" : "0",
+                            "tauxBonusPrecedent" : "3200",
+                            "solde" : "374",
+                            "numPdv" : "12345",
+                            "dateHeure" : "2017-01-01T11:59:59+01:00",
+                            "soldeRaz" : "825",
+                            "nbVisitesPourBonus" : "4",
+                            "statut" : "OPE",
+                            "flagRAZ": "false",
+                            "nbVisitesPrecedent" : "3"
+                    }"""
+            )
+        }
+
+
+        val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, Gson(), accountService, onlinePreferences)
+
+        loyaltyRepository.verifyLoyaltyCard(Quadruplet("", "", "", LocalDate.now()), ZonedDateTime.now())
+                .test()
+                .assertComplete()
+                .assertNoErrors()
+    }
+
 }

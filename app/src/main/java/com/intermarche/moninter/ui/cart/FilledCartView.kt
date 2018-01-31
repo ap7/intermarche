@@ -4,18 +4,18 @@ import android.support.v7.util.DiffUtil
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
+import android.support.v7.widget.RecyclerView.ViewHolder
+import android.support.v7.widget.helper.ItemTouchHelper
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.cart.FilledCartView.Header
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
-import com.intermarche.moninter.utils.UndoableCommand
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
@@ -24,7 +24,7 @@ class FilledCartView(private val view: RecyclerView,
                      modifyItemQuantity: (ShoppingCart.Item) -> Unit,
                      deleteItem: (ShoppingCart.Item) -> Unit) {
 
-    private val adapter by unsafeLazy {
+    private val cartAdapter by unsafeLazy {
         val itemViewCallbacks = object : CartItemView.Callbacks {
             override fun onQuantityClick(item: ShoppingCart.Item) = modifyItemQuantity(item)
             override fun onDeleteClick(item: ShoppingCart.Item) = deleteItem(item)
@@ -45,6 +45,7 @@ class FilledCartView(private val view: RecyclerView,
         view.apply {
             layoutManager = LinearLayoutManager(context)
             addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
+            ItemTouchHelper(ItemTouchCallbacks(cartAdapter, deleteItem)).attachToRecyclerView(this)
         }
     }
 
@@ -65,14 +66,37 @@ class FilledCartView(private val view: RecyclerView,
                         addAll(second)
                     }
                 }
-                adapter.let {
+                cartAdapter.let {
                     val diff = DiffUtil.calculateDiff(DiffUtilCallback(it.getItems(), this))
                     it.setItems(this, notifyChanges = false)
                     diff.dispatchUpdatesTo(it)
                 }
             }
         }
+    }
 
+    /* *********************************************
+     * Item Touch Helper
+     * *********************************************/
+
+    private class ItemTouchCallbacks(private val adapter: ArrayAdapter<MixedDelegate.Item>,
+                                     private val deleteItem: (ShoppingCart.Item) -> Unit) : ItemTouchHelper.Callback() {
+
+        override fun getMovementFlags(recyclerView: RecyclerView?, viewHolder: ViewHolder): Int {
+            return if (adapter.getItem(viewHolder.adapterPosition) is UiCartItem) {
+                makeMovementFlags(0, ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT)
+            } else {
+                makeMovementFlags(0, 0)
+            }
+        }
+
+        override fun onMove(recyclerView: RecyclerView?, viewHolder: ViewHolder?, target: ViewHolder?): Boolean = false // Not handled
+
+        override fun onSwiped(viewHolder: ViewHolder, direction: Int) {
+            val item = adapter.getItem(viewHolder.adapterPosition) as UiCartItem
+            deleteItem(item.cartItem)
+            adapter.removeItemAt(viewHolder.adapterPosition)
+        }
     }
 
 
@@ -91,26 +115,6 @@ class FilledCartView(private val view: RecyclerView,
         override fun bindItem(item: Header) {
             textView.text = item.text
         }
-    }
-}
-
-private class RemoveOperation(private val adapter: ArrayAdapter<Item>, private val product: Product) : UndoableCommand<Boolean> {
-    private var removedItem: Pair<Item, Int>? = null
-
-    override fun run(): Boolean {
-        val items = adapter.getItems()
-        val index = items.indexOfFirst { it is UiCartItem && it.cartItem.product == product }
-        if (index >= 0) {
-            val item = items[index]
-            adapter.removeItemAt(index)
-            removedItem = Pair(item, index)
-            return true
-        }
-        return false
-    }
-
-    override fun undo() {
-        removedItem?.let { adapter.addItemAt(it.first, it.second) }
     }
 }
 

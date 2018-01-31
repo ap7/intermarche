@@ -22,10 +22,9 @@ import com.intermarche.moninter.utils.unsafeLazy
 
 class FilledCartView(private val view: RecyclerView,
                      modifyItemQuantity: (ShoppingCart.Item) -> Unit,
-                     private val deleteItem: (ShoppingCart.Item) -> Unit) :
-        ItemTouchHelper.Callback() {
+                     deleteItem: (ShoppingCart.Item) -> Unit) {
 
-    private val adapter by unsafeLazy {
+    private val cartAdapter by unsafeLazy {
         val itemViewCallbacks = object : CartItemView.Callbacks {
             override fun onQuantityClick(item: ShoppingCart.Item) = modifyItemQuantity(item)
             override fun onDeleteClick(item: ShoppingCart.Item) = deleteItem(item)
@@ -46,7 +45,7 @@ class FilledCartView(private val view: RecyclerView,
         view.apply {
             layoutManager = LinearLayoutManager(context)
             addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
-            ItemTouchHelper(this@FilledCartView).attachToRecyclerView(view)
+            ItemTouchHelper(ItemTouchCallbacks(cartAdapter, deleteItem)).attachToRecyclerView(this)
         }
     }
 
@@ -67,7 +66,7 @@ class FilledCartView(private val view: RecyclerView,
                         addAll(second)
                     }
                 }
-                adapter.let {
+                cartAdapter.let {
                     val diff = DiffUtil.calculateDiff(DiffUtilCallback(it.getItems(), this))
                     it.setItems(this, notifyChanges = false)
                     diff.dispatchUpdatesTo(it)
@@ -79,21 +78,27 @@ class FilledCartView(private val view: RecyclerView,
     /* *********************************************
      * Item Touch Helper
      * *********************************************/
-    override fun getMovementFlags(recyclerView: RecyclerView?, viewHolder: ViewHolder): Int {
-        return if (adapter.getItem(viewHolder.adapterPosition) is UiCartItem) {
-            makeMovementFlags(0, ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT)
-        } else {
-            makeMovementFlags(0,0)
+
+    private class ItemTouchCallbacks(private val adapter: ArrayAdapter<MixedDelegate.Item>,
+                                     private val deleteItem: (ShoppingCart.Item) -> Unit) : ItemTouchHelper.Callback() {
+
+        override fun getMovementFlags(recyclerView: RecyclerView?, viewHolder: ViewHolder): Int {
+            return if (adapter.getItem(viewHolder.adapterPosition) is UiCartItem) {
+                makeMovementFlags(0, ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT)
+            } else {
+                makeMovementFlags(0, 0)
+            }
+        }
+
+        override fun onMove(recyclerView: RecyclerView?, viewHolder: ViewHolder?, target: ViewHolder?): Boolean = false // Not handled
+
+        override fun onSwiped(viewHolder: ViewHolder, direction: Int) {
+            val item = adapter.getItem(viewHolder.adapterPosition) as UiCartItem
+            deleteItem(item.cartItem)
+            adapter.removeItemAt(viewHolder.adapterPosition)
         }
     }
 
-    override fun onMove(recyclerView: RecyclerView?, viewHolder: ViewHolder?, target: ViewHolder?): Boolean = false // Not handled
-
-    override fun onSwiped(viewHolder: ViewHolder, direction: Int) {
-        val item = adapter.getItem(viewHolder.adapterPosition) as UiCartItem
-        deleteItem(item.cartItem)
-        adapter.removeItemAt(viewHolder.adapterPosition)
-    }
 
     /* ***************** */
     /*       Header      */

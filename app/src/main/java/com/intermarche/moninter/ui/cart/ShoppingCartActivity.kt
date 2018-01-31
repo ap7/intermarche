@@ -56,7 +56,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         rootView.let {
             ShoppingCartView(FilledCartView(it.findViewById(R.id.filled_view),
                                             { showQuantityPicker(it) },
-                                            this::onDeleteProduct),
+                                            ::onDeleteProduct),
                              EmptyCartView(it,
                                            { goTo(FavouriteActivity.createIntent(this)) }),
                              FooterCartView(it.findViewById(R.id.shopping_cart_footer),

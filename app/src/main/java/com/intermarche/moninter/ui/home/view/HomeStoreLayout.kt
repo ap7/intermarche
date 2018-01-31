@@ -21,9 +21,13 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
     private val homeStoreMore by bindView<View>(R.id.home_store_more)
 
 
-    fun bindStore(store: Store, onChangeStoreClickListener: () -> Unit) {
+    fun bindStore(store: Store,
+                  onChangeStoreClickListener: () -> Unit,
+                  onStoreDetailsClickListener: () -> Unit) {
         storeNameView.text = store.decorateStoreName(context)
         storeSchedulesView.text = store.computeOpenTillMessage(context, now().toEpochMilli())
+
+        setOnClickListener { onStoreDetailsClickListener() }
 
         homeStoreMore.setOnClickListener { view ->
             view.showPopupMenu(R.menu.home_store_menu) { item ->

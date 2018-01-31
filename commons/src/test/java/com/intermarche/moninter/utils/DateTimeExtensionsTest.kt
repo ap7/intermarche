@@ -10,12 +10,12 @@ import org.threeten.bp.format.DateTimeFormatter
 class DateTimeExtensionsTest {
 
     @Test
-    fun should_parse_iso_zoned_dat_time() {
+    fun should_parse_iso_zoned_date_time() {
         Truth.assertThat("2017-12-25T22:30:11+01:00".toZonedDateTime()).isEqualTo(ZonedDateTime.of(2017, 12, 25, 22, 30, 11, 0, ZoneId.of("+01:00")))
     }
 
     @Test
-    fun should_parse_fancy_zone_date_timed() {
+    fun should_parse_fancy_zoned_date_time() {
         Truth.assertThat("20171225T223011+0100".toZonedDateTime(DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmssZ"))).isEqualTo(ZonedDateTime.of(2017, 12, 25, 22, 30, 11, 0, ZoneId.of("+01:00")))
     }
 

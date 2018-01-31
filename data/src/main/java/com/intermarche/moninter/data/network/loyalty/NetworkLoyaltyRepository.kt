@@ -1,13 +1,10 @@
 package com.intermarche.moninter.data.network.loyalty
 
 import com.google.gson.Gson
+import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.loyalty.BadCardNumberException
-import com.intermarche.moninter.domain.loyalty.BadMatchingException
-import com.intermarche.moninter.domain.loyalty.CanceledException
-import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.Quadruplet
@@ -15,6 +12,8 @@ import io.reactivex.Completable
 import io.reactivex.Single
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
+import retrofit2.Response
+import java.net.HttpURLConnection.HTTP_UNAVAILABLE
 
 class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                                private val gson: Gson,
@@ -41,22 +40,13 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
         return Single.fromCallable { createLoyaltyQuery(loyaltyNumber, firstName, lastName, birthDate, dateTime) }
                 .flatMap(loyaltyApi::getLoyaltyInfos)
                 .map { response ->
-                    if (response.isSuccessful) {
-                        response.body()!!.toLoyaltyState()
-                    } else {
-                        val error = try {
-                            gson.fromJson(response.errorBody()!!.charStream(), LoyaltyResponseJson.ErrorJson::class.java)
-                        } catch (e: Exception) {
-                            throw LoyaltyException()
-                        }
-                        when (error.code) {
-                            1 -> throw BadCardNumberException()
-                            3 -> throw CanceledException()
-                            4 -> throw BadMatchingException(error.message)
-                            else -> throw LoyaltyException()
-                        }
-
+                    when {
+                        response.isSuccessful -> response.body()!!.toLoyaltyState()
+                        response.code() == HTTP_UNAVAILABLE -> throw ServiceUnavailableException()
+                        else -> throw response.parseError(gson).toException()
                     }
                 }
     }
 }
+
+internal fun Response<*>.parseError(gson: Gson) = gson.fromJson(errorBody()!!.charStream(), LoyaltyResponseJson.ErrorJson::class.java)

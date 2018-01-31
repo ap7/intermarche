@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.loyalty
 
+import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
@@ -51,3 +52,11 @@ internal fun LoyaltyResponseJson.getBalanceReset(): LoyaltyState.BalanceReset? {
         null
     }
 }
+
+internal fun LoyaltyResponseJson.ErrorJson.toException() = when (code) {
+    1, 5, 9 -> LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD)
+    3 -> LoyaltyException(LoyaltyException.Type.CANCELED)
+    4 -> LoyaltyException(LoyaltyException.Type.BAD_MATCHING)
+    else -> Exception()
+}
+

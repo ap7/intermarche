@@ -30,6 +30,13 @@ class ServiceNotFoundException : Exception {
     constructor(message: String, t: Throwable) : super(message, t)
 }
 
+class ServiceUnavailableException : Exception {
+    constructor() : super()
+    constructor(t: Throwable) : super(t)
+    constructor(message: String) : super(message)
+    constructor(message: String, t: Throwable) : super(message, t)
+}
+
 class BadRequestException(val body: ResponseBody) : Exception()
 
 class UnauthorizedException(val body: ResponseBody) : Exception()

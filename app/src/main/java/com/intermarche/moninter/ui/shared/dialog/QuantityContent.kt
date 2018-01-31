@@ -16,6 +16,10 @@ object QuantityContent {
         override fun toString(): String {
             return label
         }
+
+        companion object {
+            val DeleteItem = Item(0, "")
+        }
     }
 
     fun getItems(product: Product, footerQuantityString: String?, locale: Locale = Locale.getDefault()): List<Item> {
@@ -27,7 +31,7 @@ object QuantityContent {
 
     private fun populateItems(product: Product, max: Int, locale: Locale): MutableList<Item> {
         val items: MutableList<Item> = mutableListOf()
-        items.add(Item(0, "0"))
+        items.add(Item.DeleteItem)
         return (product.minQuantity..max step product.quantityInterval).mapIndexedTo(items) { i, quantity ->
             when (product.type) {
                 PVI ->

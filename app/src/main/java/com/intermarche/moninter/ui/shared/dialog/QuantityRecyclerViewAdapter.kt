@@ -9,6 +9,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.drawable
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.ui.shared.dialog.QuantityContent.Item
 import com.intermarche.moninter.utils.FontProvider
 import com.intermarche.moninter.utils.FontProvider.FontType
@@ -39,7 +41,7 @@ class QuantityRecyclerViewAdapter(private val context: Context, private val item
 
             if (item.units != -1) {
                 unitView.apply {
-                    text = items[position].label
+                    setItem(item)
 
                     if (itemSelected != position) {
                         itemView.isSelected = false
@@ -63,6 +65,16 @@ class QuantityRecyclerViewAdapter(private val context: Context, private val item
                 }
                 view.setOnClickListener(null)
             }
+        }
+    }
+
+    private fun TextView.setItem(item: Item) {
+        if (item === Item.DeleteItem) {
+            setText(string.delete)
+            setCompoundDrawablesWithIntrinsicBounds(0, 0, drawable.ic_trash, 0)
+        } else {
+            text = item.label
+            setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0)
         }
     }
 

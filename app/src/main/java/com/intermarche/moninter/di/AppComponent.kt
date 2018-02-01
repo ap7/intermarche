@@ -23,6 +23,7 @@ import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.timeslots.TimeSlotsActivity
 import dagger.Component
 import javax.inject.Singleton
 
@@ -56,6 +57,7 @@ interface AppComponent {
     fun inject(activity: ProductFamiliesActivity)
     fun inject(activity: FavouriteActivity)
     fun inject(fragment: ProductFamilyFragment)
+    fun inject(fragment: TimeSlotsActivity)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

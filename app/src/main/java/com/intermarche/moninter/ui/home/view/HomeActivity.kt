@@ -16,7 +16,7 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
-import com.intermarche.moninter.ui.store.StoreTimeSlotsActivity
+import com.intermarche.moninter.ui.timeslots.TimeSlotsActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -42,7 +42,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private val disposables = CompositeDisposable()
-    @Inject lateinit var viewModel: HomeViewModel
+    @Inject
+    lateinit var viewModel: HomeViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -70,7 +71,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                     homeStoreLayout.bindStore(store,
                                               onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this)) },
                                               onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, store, DRIVE)) },
-                                              onTimeSlotsClickListener = { goTo(StoreTimeSlotsActivity.createIntent(this)) })
+                                              onTimeSlotsClickListener = { goTo(TimeSlotsActivity.createIntent(this)) })
                 }
 
         disposables += viewModel.observeProspectuses()

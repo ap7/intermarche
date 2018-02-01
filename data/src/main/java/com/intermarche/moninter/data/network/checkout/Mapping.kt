@@ -19,7 +19,7 @@ import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
 
-internal fun StoreDeliveryJson.toCheckoutMethods(): CheckoutMethods {
+fun StoreDeliveryJson.toCheckoutMethods(): CheckoutMethods {
     return CheckoutMethods(
             isLoyaltyActive = isLoyaltyActive ?: false,
             isDiscountActive = isDiscountActive ?: false,

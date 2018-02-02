@@ -17,4 +17,5 @@
     <dimen name="value_104dp">104dp</dimen>
     <dimen name="value_128dp">128dp</dimen>
     <dimen name="value_168dp">168dp</dimen>
+    <dimen name="value_304dp">304dp</dimen>
 </resources>

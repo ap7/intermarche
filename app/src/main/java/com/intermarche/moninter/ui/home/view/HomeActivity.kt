@@ -34,8 +34,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val homeStoreLayout by bindView<HomeStoreLayout>(R.id.home_store_layout)
     private val prospectusesViewManager by lazy {
-        ProspectusesViewManager(findViewById<View>(R.id.home_prospectuses),
-                                { uiProspectus -> openCustomTab(uiProspectus.catalogUrl) })
+        with(findViewById<View>(R.id.home_prospectuses)) {
+            ProspectusesViewManager(findViewById<View>(R.id.home_prospectuses_list_container),
+                                    findViewById<View>(R.id.home_prospectuses_empty),
+                                    { uiProspectus -> openCustomTab(uiProspectus.catalogUrl) })
+        }
     }
 
     private val disposables = CompositeDisposable()
@@ -62,9 +65,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         disposables += viewModel.observeStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { store -> homeStoreLayout.bindStore(store,
-                                                                onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this)) },
-                                                                onStoreDetailsClickListener = {goTo(StoreDetailActivity.createIntent(this, store, DRIVE))}) }
+                .subscribe { store ->
+                    homeStoreLayout.bindStore(store,
+                                              onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this)) },
+                                              onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, store, DRIVE)) })
+                }
 
         disposables += viewModel.observeProspectuses()
                 .subscribeOn(ItmSchedulers.io())

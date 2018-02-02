@@ -9,19 +9,31 @@ import com.intermarche.moninter.ui.home.UiProspectus
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.onDetached
+import com.intermarche.moninter.utils.show
 
 class ProspectusesViewManager(view: View,
+                              private val emptyView: View,
                               private val onProspectusSelected: (UiProspectus) -> Unit) {
 
-    private val contentView by view.bindView<ViewGroup>(R.id.home_prospectuses)
+    private val listViewContainer by view.bindView<View>(R.id.home_prospectuses_list_container)
+    private val listView by view.bindView<ViewGroup>(R.id.home_prospectuses_list)
 
-    fun bindProspectuses(prospectuses: List<UiProspectus>) {
-        prospectuses.fold(contentView.apply { removeAllViews() }, { acc, prospectus ->
-            acc.apply {
-                addView(R.layout.home_prospectus_list_item).also { view -> ProspectusViewManager(view, prospectus, onProspectusSelected) }
-            }
-        })
+    fun bindProspectuses(prospectusList: List<UiProspectus>) {
+        if (prospectusList.isEmpty()) {
+            emptyView.show()
+            listViewContainer.go()
+        } else {
+            listViewContainer.show()
+            emptyView.go()
+            // Fill views
+            prospectusList.fold(listView.apply { removeAllViews() }, { acc, prospectus ->
+                acc.apply {
+                    addView(R.layout.home_prospectus_list_item).also { view -> ProspectusViewManager(view, prospectus, onProspectusSelected) }
+                }
+            })
+        }
     }
 }
 

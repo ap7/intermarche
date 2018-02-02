@@ -77,6 +77,7 @@ project.afterEvaluate {
                                            '**/com/intermarche/moninter/app/data',
                                            '**/com/intermarche/moninter/data/local/**/*Entity.class',
                                            '**/com/intermarche/moninter/data/local/**/*ProductWithQuantity.class',
+                                           '**/com/intermarche/moninter/data/memory/**/*.class',
                                            '**/com/intermarche/moninter/data/network/**/*Json.class',
                                            '**/com/intermarche/moninter/data/network/ItmInterceptor$Config.class',
                                            '**/com/intermarche/moninter/system',

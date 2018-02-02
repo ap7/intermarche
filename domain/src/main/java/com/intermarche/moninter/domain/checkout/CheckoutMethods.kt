@@ -4,6 +4,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
 import org.threeten.bp.LocalDate
+import org.threeten.bp.ZonedDateTime
 
 data class CheckoutMethods(
         val isLoyaltyActive: Boolean,
@@ -55,9 +56,8 @@ data class DeliveryMethod(
     data class Day(val date: LocalDate, val timeSlots: List<TimeSlot>)
 
     @Parcel(Parcel.Serialization.BEAN)
-    data class TimeSlot @ParcelConstructor constructor(val date: LocalDate,
-                                                       val start: String,
-                                                       val end: String,
+    data class TimeSlot @ParcelConstructor constructor(val start: ZonedDateTime,
+                                                       val end: ZonedDateTime,
                                                        val id: Int,
                                                        val fees: Double,
                                                        val type: PeriodType,

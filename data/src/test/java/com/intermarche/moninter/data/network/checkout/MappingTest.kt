@@ -7,10 +7,13 @@ import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
 import org.threeten.bp.LocalDate
+import org.threeten.bp.LocalTime
+import org.threeten.bp.ZonedDateTime
 
 class MappingTest {
 
@@ -399,8 +402,8 @@ class MappingTest {
                                                            status = "Disponible",
                                                            freeShipping = false)
 
-        Truth.assertThat(timeSlotJson.toTimeSlot(date).start).isEqualTo("00:00")
-        Truth.assertThat(timeSlotJson.toTimeSlot(date).end).isEqualTo("00:00")
+        Truth.assertThat(timeSlotJson.toTimeSlot(date).start).isEqualTo(ZonedDateTime.of(date, LocalTime.of(0, 0), ZONE_ID_PARIS))
+        Truth.assertThat(timeSlotJson.toTimeSlot(date).end).isEqualTo(ZonedDateTime.of(date, LocalTime.of(0, 0), ZONE_ID_PARIS))
     }
 
     @Test
@@ -414,9 +417,8 @@ class MappingTest {
                                                            type = null,
                                                            status = "Disponible",
                                                            freeShipping = null)
-        val expected = DeliveryMethod.TimeSlot(date = date,
-                                               start = "00:00",
-                                               end = "00:00",
+        val expected = DeliveryMethod.TimeSlot(start = ZonedDateTime.of(LocalDate.of(2018, 1, 18), LocalTime.of(0, 0), ZONE_ID_PARIS),
+                                               end = ZonedDateTime.of(LocalDate.of(2018, 1, 18), LocalTime.of(0, 0), ZONE_ID_PARIS),
                                                id = 1223,
                                                fees = 0.0,
                                                type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,

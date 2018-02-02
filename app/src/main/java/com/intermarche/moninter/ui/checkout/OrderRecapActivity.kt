@@ -3,12 +3,12 @@ package com.intermarche.moninter.ui.checkout
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.provider.CalendarContract
-import android.provider.CalendarContract.Events
 import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.ui.home.view.HomeActivity
+import com.intermarche.moninter.utils.addEventToCalendar
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -54,18 +54,13 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
             storeAddressView.text = storeAddressLabel
             paymentMethodView.text = paymentOptionLabel
 
-            addReminderButton.setOnClickListener { startActivity(createAddEventIntent()) }
         }
-    }
-
-    private fun UiOrderSummary.createAddEventIntent(): Intent {
-        return Intent(Intent.ACTION_INSERT)
-                .setData(Events.CONTENT_URI)
-                .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, viewModel.form.pickedSlot!!.toStartEpochMilli())
-                .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, viewModel.form.pickedSlot!!.toEndEpochMilli())
-                .putExtra(Events.TITLE, getString(R.string.order_recap_event_title))
-                .putExtra(Events.EVENT_LOCATION, storeAddressLabel)
-                .putExtra(Events.AVAILABILITY, Events.AVAILABILITY_BUSY)
+        addReminderButton.setOnClickListener {
+            addEventToCalendar(title = getString(R.string.order_recap_event_title),
+                               startDate = viewModel.form.pickedSlot!!.startTime,
+                               endDate = viewModel.form.pickedSlot!!.endTime,
+                               location = viewModel.form.driveStore.fullAddress)
+        }
     }
 
     override fun onSupportNavigateUp(): Boolean {

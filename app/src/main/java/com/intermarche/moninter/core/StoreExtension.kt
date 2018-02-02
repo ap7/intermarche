@@ -7,6 +7,7 @@ import android.text.style.ForegroundColorSpan
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.color
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.utils.getColorCompat
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -93,4 +94,11 @@ fun Store.computeOpenTillMessage(context: Context, now: Long): CharSequence? {
         }
     }
 
+}
+
+fun Store.AccessMode.toLabel(stringResource: StringResource): String = when (this) {
+    Store.AccessMode.DRIVE -> stringResource.getValue(R.string.delivery_access_mode_drive)
+    Store.AccessMode.DRIVE24 -> stringResource.getValue(R.string.delivery_access_mode_drive24)
+    Store.AccessMode.PICKUP -> stringResource.getValue(R.string.delivery_access_mode_pickup)
+    Store.AccessMode.SHIPPING -> stringResource.getValue(R.string.delivery_access_mode_shipping)
 }

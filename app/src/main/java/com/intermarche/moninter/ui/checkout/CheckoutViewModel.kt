@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
+import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
@@ -118,7 +119,7 @@ class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
                        totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
                        cartItemCountLabel = shoppingCartSummary.toItemCountLabel(stringResource),
                        slotLabel = form.pickedSlot!!.toLabel(locale),
-                       accesModeLabel = form.pickedSlot!!.method.label,
+                       accesModeLabel = form.pickedSlot!!.method.toLabel(stringResource),
                        storeLabel = form.driveStore.tradeNameLabel,
                        storeAddressLabel = form.driveStore.fullAddress,
                        paymentOptionLabel = form.paymentMethod!!.label)

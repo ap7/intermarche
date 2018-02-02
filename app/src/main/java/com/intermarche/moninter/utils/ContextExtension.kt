@@ -6,6 +6,7 @@ import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
+import android.provider.CalendarContract
 import android.support.design.widget.Snackbar
 import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
@@ -19,6 +20,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.ui.RouterActivity
+import org.threeten.bp.ZonedDateTime
 
 
 inline fun <reified T> Context.intentFor() = Intent(this, T::class.java)
@@ -116,3 +118,14 @@ enum class SnackbarType(val actionColorResId: Int) {
 }
 
 fun Context.toast(message: String, duration: Int = Toast.LENGTH_LONG) = Toast.makeText(this, message, duration).show()
+
+fun Context.addEventToCalendar(title: String, startDate: ZonedDateTime, endDate: ZonedDateTime, availability: Int = CalendarContract.Events.AVAILABILITY_BUSY,
+                               location: String? = null) {
+    startActivity(Intent(Intent.ACTION_INSERT)
+                          .setData(CalendarContract.Events.CONTENT_URI)
+                          .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, startDate.toEpochMilli())
+                          .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, endDate.toEpochMilli())
+                          .putExtra(CalendarContract.Events.TITLE, title)
+                          .putExtra(CalendarContract.Events.EVENT_LOCATION, location)
+                          .putExtra(CalendarContract.Events.AVAILABILITY, availability))
+}

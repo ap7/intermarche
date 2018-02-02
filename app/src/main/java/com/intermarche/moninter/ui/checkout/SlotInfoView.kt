@@ -42,7 +42,7 @@ class SlotInfoView(view: View, deliveryMethod: DeliveryMethod, onSlotRequested: 
     fun bindSlot(slot: DeliveryMethod.TimeSlot, fees: List<UiFee>) {
         firstSlotView.hide()
         pickedSlotView.text = pickedSlotView.context.getString(R.string.delivery_fragment_slots_picked_slot,
-                                                               slot.date.formatDay(),
+                                                               slot.start.formatDay(),
                                                                slot.formattedSlot)
         pickedSlotView.show()
         clearFees()

@@ -48,7 +48,7 @@ internal fun StoreJson.toStore(): Store {
                  address = address.toAddress(),
                  contact = contact?.toContact(),
                  services = services?.map { it.toService() },
-                 eCommerceServices = eCommerceServices?.filter { AccessMode.fromValue(it) != null }?.map { ECommerceService(AccessMode.fromValue(it)!!) },
+                 eCommerceServices = eCommerceServices?.filter { it.toAccessMode() != null }?.map { ECommerceService(it.toAccessMode()!!) },
                  openingDays = openingDays,
                  distance = distance)
 
@@ -66,6 +66,14 @@ private fun StoreJson.openingDaysToMap(): LinkedHashMap<String, MutableList<Time
             }
         }
     }
+}
+
+internal fun String?.toAccessMode(): AccessMode? = when (this) {
+    "D" -> AccessMode.DRIVE
+    "D24" -> AccessMode.DRIVE24
+    "DP" -> AccessMode.PICKUP
+    "LAD" -> AccessMode.SHIPPING
+    else -> null
 }
 
 internal fun StoreDetailsJson.toStore(): Store {

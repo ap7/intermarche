@@ -9,7 +9,7 @@ class Data {
     val domain by lazy { Domain() }
     val json by lazy { Json() }
 
-    class Json() {
+    class Json {
         val storeJson = StoreJson(pos = "50302",
                                   tradeNameLabel = "INTERMARCHE",
                                   modelLabel = "CONTACT",
@@ -36,9 +36,78 @@ class Data {
 
 
         )
+
+        val multipleSlotsPerDayStoreJson = StoreJson(pos = "50302",
+                                                     tradeNameLabel = "INTERMARCHE",
+                                                     modelLabel = "CONTACT",
+                                                     address = StoreJson.AddressJson(address = "AVENUE DE LORRAINE",
+                                                                                     additionalAddress = "LE REPEROUX",
+                                                                                     postCode = "87290",
+                                                                                     latitude = 46.13396,
+                                                                                     longitude = 1.27541,
+                                                                                     townLabel = "CHATEAUPONSAC",
+                                                                                     region = null),
+                                                     services = listOf(StoreJson.ServiceJson("bou", "Boucherie"),
+                                                                       StoreJson.ServiceJson("ess24", "Station service 24/24"),
+                                                                       StoreJson.ServiceJson("D", "Drive"),
+                                                                       StoreJson.ServiceJson("D24", "Drive 24")),
+                                                     contact = StoreJson.ContactJson(tel = "0555765758",
+                                                                                     mail = "PDV50302@MOUSQUETAIRES.COM",
+                                                                                     fax = "0555765900",
+                                                                                     mobile = null),
+                                                     distance = 22834,
+                                                     eCommerceServices = listOf("D", "D24"),
+                                                     openingDays = listOf(StoreJson.OpeningDayJson("monday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"), StoreJson.TimeSlotJson("14:00", "19:45"))),
+                                                                          StoreJson.OpeningDayJson("tuesday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"), StoreJson.TimeSlotJson("14:00", "19:45"))),
+                                                                          StoreJson.OpeningDayJson("wednesday", mutableListOf(StoreJson.TimeSlotJson("09:00", "20:00"))),
+                                                                          StoreJson.OpeningDayJson("thursday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"), StoreJson.TimeSlotJson("14:00", "19:45"))),
+                                                                          StoreJson.OpeningDayJson("friday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"), StoreJson.TimeSlotJson("14:00", "19:45"))),
+                                                                          StoreJson.OpeningDayJson("saturday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"), StoreJson.TimeSlotJson("14:00", "19:45"))),
+                                                                          StoreJson.OpeningDayJson("sunday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"))))
+
+
+        )
+
+        val sameDayMultipleSlotEntriesStoreJson = StoreJson(pos = "50302",
+                                  tradeNameLabel = "INTERMARCHE",
+                                  modelLabel = "CONTACT",
+                                  address = StoreJson.AddressJson(address = "AVENUE DE LORRAINE",
+                                                                  additionalAddress = "LE REPEROUX",
+                                                                  postCode = "87290",
+                                                                  latitude = 46.13396,
+                                                                  longitude = 1.27541,
+                                                                  townLabel = "CHATEAUPONSAC",
+                                                                  region = null),
+                                  services = listOf(StoreJson.ServiceJson("bou", "Boucherie"),
+                                                    StoreJson.ServiceJson("ess24", "Station service 24/24"),
+                                                    StoreJson.ServiceJson("D", "Drive"),
+                                                    StoreJson.ServiceJson("D24", "Drive 24")),
+                                  contact = StoreJson.ContactJson(tel = "0555765758",
+                                                                  mail = "PDV50302@MOUSQUETAIRES.COM",
+                                                                  fax = "0555765900",
+                                                                  mobile = null),
+                                  distance = 22834,
+                                  eCommerceServices = listOf("D", "D24"),
+                                  openingDays = listOf(StoreJson.OpeningDayJson("monday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"))),
+                                                       StoreJson.OpeningDayJson("monday", mutableListOf(StoreJson.TimeSlotJson("14:00", "19:45"))),
+                                                       StoreJson.OpeningDayJson("tuesday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"))),
+                                                       StoreJson.OpeningDayJson("tuesday", mutableListOf(StoreJson.TimeSlotJson("14:00", "19:45"))),
+                                                       StoreJson.OpeningDayJson("wednesday", mutableListOf(StoreJson.TimeSlotJson("09:00", "20:00"))),
+                                                       StoreJson.OpeningDayJson("thursday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"))),
+                                                       StoreJson.OpeningDayJson("thursday", mutableListOf(StoreJson.TimeSlotJson("14:00", "19:45"))),
+                                                       StoreJson.OpeningDayJson("friday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"))),
+                                                       StoreJson.OpeningDayJson("friday", mutableListOf(StoreJson.TimeSlotJson("14:00", "19:45"))),
+                                                       StoreJson.OpeningDayJson("saturday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"))),
+                                                       StoreJson.OpeningDayJson("saturday", mutableListOf(StoreJson.TimeSlotJson("14:00", "19:45"))),
+                                                       StoreJson.OpeningDayJson("sunday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"))))
+
+
+        )
+
+
     }
 
-    class Domain() {
+    class Domain {
         val store = Store(id = "50302",
                           tradeNameLabel = "Intermarche",
                           modelLabel = "Contact",

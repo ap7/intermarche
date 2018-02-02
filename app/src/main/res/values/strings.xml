@@ -79,16 +79,21 @@
     <string name="checkout_instructions_tel_hint">Numéro de téléphone portable</string>
     <string name="checkout_instructions_title">Mes instructions</string>
 
+    <string name="delivery_access_mode_drive">@string/store_access_mode_drive</string>
+    <string name="delivery_access_mode_drive24">Consigne 24/24</string>
+    <string name="delivery_access_mode_pickup">@string/store_access_mode_pickup</string>
+    <string name="delivery_access_mode_shipping">@string/store_access_mode_shipping</string>
+
     <string name="delivery_cart_footer_next_action">@string/next</string>
     <string name="delivery_drive_empty_state_msg">@string/delivery_empty_state_msg</string>
     <string name="delivery_drive_empty_state_title">@string/delivery_empty_state_title</string>
     <string name="delivery_drive_fragment_desc">Vos courses chargées dans le coffre de votre véhicule en moins de 5 minutes.</string>
     <string name="delivery_drive_fragment_subtitle">Le plus rapide</string>
-    <string name="delivery_drive_fragment_title">Drive</string>
+    <string name="delivery_drive_fragment_title">@string/delivery_access_mode_drive</string>
     <string name="delivery_drive_fragment_store_header">@string/delivery_fragment_store_title</string>
     <string name="delivery_drive24_empty_state_msg">@string/delivery_empty_state_msg</string>
     <string name="delivery_drive24_empty_state_title">@string/delivery_empty_state_title</string>
-    <string name="delivery_drive24_fragment_title">Consigne 24/24</string>
+    <string name="delivery_drive24_fragment_title">@string/delivery_access_mode_drive24</string>
     <string name="delivery_drive24_fragment_subtitle">À toute heure</string>
     <string name="delivery_drive24_fragment_desc">Un accès sécurisé à nos consignes et des casiers toujours à la bonne température.</string>
     <string name="delivery_empty_state_title">Le minimum de commande pour ce mode de retrait est de %s euros.</string>
@@ -117,12 +122,12 @@
     <string name="delivery_pickup_empty_state_title">@string/delivery_empty_state_title</string>
     <string name="delivery_pickup_fragment_desc">Vos courses à l’accueil de votre magasin. Et la possibilité d’y faire un tour.</string>
     <string name="delivery_pickup_fragment_subtitle">Le bon mix</string>
-    <string name="delivery_pickup_fragment_title">Retrait magasin</string>
+    <string name="delivery_pickup_fragment_title">@string/delivery_access_mode_pickup</string>
     <string name="delivery_shipping_empty_state_msg">@string/delivery_empty_state_msg</string>
     <string name="delivery_shipping_empty_state_title">@string/delivery_empty_state_title</string>
     <string name="delivery_shipping_fragment_desc">Vous courses quand vous voulez, où vous voulez. Et même au 5ème étage.</string>
     <string name="delivery_shipping_fragment_subtitle">Le plus confort</string>
-    <string name="delivery_shipping_fragment_title">Livraison</string>
+    <string name="delivery_shipping_fragment_title">@string/delivery_access_mode_shipping</string>
 
     <plurals name="delivery_slot_picker_list_header_count">
         <item quantity="one">%1$d dispo (sur %2$d)</item>
@@ -136,7 +141,6 @@
     <string name="error_not_authorized">Oups! Il semblerait que vous soyez déconnecté, essayez de vous reconnecter</string>
 
     <string name="favourite_title">Habituels</string>
-
 
     <!-- Home -->
     <string name="home_action_search">Rechercher</string>
@@ -222,6 +226,8 @@
     <string name="nav_bar_store">Magasin</string>
 
     <!-- Order -->
+    <string name="order_recap_add_reminder_button">Enregistrer dans mon agenda</string>
+    <string name="order_recap_event_title">Commande Drive Intermarché</string>
     <string name="order_recap_title">Félicitations\u00a0!</string>
     <string name="order_recap_msg">Votre commande est validée.</string>
     <string name="order_recap_number">N°%s</string>
@@ -388,6 +394,11 @@
     <string name="signup_success_header">Votre compte est en cours de création, il ne vous reste plus qu\'à l\'activer.</string>
     <string name="signup_success_title">Merci\u00a0!</string>
 
+    <string name="store_access_mode_drive">Drive</string>
+    <string name="store_access_mode_drive24">Drive 24</string>
+    <string name="store_access_mode_pickup">Drive Piéton</string>
+    <string name="store_access_mode_shipping">Livraison</string>
+
     <string name="store_detail_access_mode_title">Mode d\'accès</string>
     <string name="store_detail_cta_call_label">Appeler</string>
     <string name="store_detail_cta_choose_label">Choisir</string>
@@ -404,10 +415,10 @@
     <string name="store_locator_cell_closed_msg">Fermé</string>
     <string name="store_locator_cell_detail">%1$s • %2$s</string>
     <string name="store_locator_cell_open_till_msg">Ouvert jusqu\'à %s</string>
-    <string name="store_locator_delivery">Livraison</string>
-    <string name="store_locator_drive">Drive</string>
-    <string name="store_locator_drive_24">Drive 24/24</string>
-    <string name="store_locator_drive_pedestrian">Drive piéton</string>
+    <string name="store_locator_drive">@string/store_access_mode_drive</string>
+    <string name="store_locator_drive_24">@string/store_access_mode_drive24</string>
+    <string name="store_locator_pickup">@string/store_access_mode_pickup</string>
+    <string name="store_locator_shipping">@string/store_access_mode_shipping</string>
     <string name="store_locator_filter_label">Filtrer</string>
     <string name="store_locator_filters_header_reset">Réinitialiser</string>
     <string name="store_locator_filters_header_title">Filtres</string>

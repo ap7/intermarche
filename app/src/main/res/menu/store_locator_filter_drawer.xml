@@ -11,7 +11,7 @@
                     app:actionLayout="@layout/store_locator_filter_check_item"/>
                 <item
                     android:id="@+id/store_locator_filter_drive_pedestrian"
-                    android:title="@string/store_locator_drive_pedestrian"
+                    android:title="@string/store_locator_pickup"
                     app:actionLayout="@layout/store_locator_filter_check_item"/>
                 <item
                     android:id="@+id/store_locator_filter_drive_24"
@@ -20,7 +20,7 @@
 
                 <item
                     android:id="@+id/store_locator_filter_delivery"
-                    android:title="@string/store_locator_delivery"
+                    android:title="@string/store_locator_shipping"
                     app:actionLayout="@layout/store_locator_filter_check_item"/>
             </menu>
         </item>

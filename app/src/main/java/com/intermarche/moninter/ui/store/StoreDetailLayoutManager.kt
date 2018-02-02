@@ -28,8 +28,8 @@ class StoreDetailLayoutManager(private val rootView: View) {
 
     var onCtaClickListener: OnCtaClickListener? = null
 
-    private fun fillView(resourceId: Int, label: String, detail: String?, view: View) {
-        view.findViewById<TextView>(R.id.store_access_mode_cell_title).text = label
+    private fun fillView(resourceId: Int, label: Int, detail: String?, view: View) {
+        view.findViewById<TextView>(R.id.store_access_mode_cell_title).setText(label)
         view.findViewById<TextView>(R.id.store_access_mode_cell_detail).apply {
             if (detail.isNullOrEmpty()) visibility = View.GONE
             else text = detail
@@ -116,10 +116,10 @@ class StoreDetailLayoutManager(private val rootView: View) {
             for ((first, second) in store.eCommerceServices!!) {
                 View.inflate(rootView.context, R.layout.store_access_mode_cell, null).apply {
                     when (first) {
-                        AccessMode.DRIVE -> fillView(R.drawable.ic_drive, AccessMode.DRIVE.label, second, this)
-                        AccessMode.PICKUP -> fillView(R.drawable.ic_pickup, AccessMode.PICKUP.label, second, this)
-                        AccessMode.SHIPPING -> fillView(R.drawable.ic_shipping, AccessMode.SHIPPING.label, second, this)
-                        AccessMode.DRIVE24 -> fillView(R.drawable.ic_drive_24, AccessMode.DRIVE24.label, second, this)
+                        AccessMode.DRIVE -> fillView(R.drawable.ic_drive, R.string.store_access_mode_drive, second, this)
+                        AccessMode.PICKUP -> fillView(R.drawable.ic_pickup, R.string.store_access_mode_pickup, second, this)
+                        AccessMode.SHIPPING -> fillView(R.drawable.ic_shipping, R.string.store_access_mode_shipping, second, this)
+                        AccessMode.DRIVE24 -> fillView(R.drawable.ic_drive_24, R.string.store_access_mode_drive24, second, this)
                     }
                     addView(this)
                 }

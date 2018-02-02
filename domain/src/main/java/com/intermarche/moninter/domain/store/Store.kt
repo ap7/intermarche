@@ -15,28 +15,17 @@ data class Store @ParcelConstructor constructor(
         val openingDays: LinkedHashMap<String, MutableList<TimeSlot>>?,
         val distance: Int?) {
 
-    enum class AccessMode(val value: String, val label: String) {
-        DRIVE("D", "Drive Auto"),
-        DRIVE24("D24", "Drive 24"),
-        PICKUP("DP", "Retrait"),
-        SHIPPING("LAD", "Livraison");
+    enum class AccessMode(val value: String) {
+        DRIVE("drive"),
+        DRIVE24("drive24"),
+        PICKUP("pickup"),
+        SHIPPING("shipping");
 
         companion object {
             private val map = AccessMode.values().associateBy(AccessMode::value)
             fun fromValue(type: String) = map[type]
         }
-
-        override fun toString() = label
     }
-
-    enum class Services(val value: String, val label: String) {
-        FUEL("FUE", "Carburant"),
-        RESTAURANT("RES", "Restaurant"),
-        BAKERY("BAK", "Boulangerie");
-
-        override fun toString() = label
-    }
-
 
     @Parcel(Parcel.Serialization.BEAN)
     data class Address @ParcelConstructor constructor(val address: String,

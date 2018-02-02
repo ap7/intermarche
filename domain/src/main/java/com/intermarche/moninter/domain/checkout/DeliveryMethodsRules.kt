@@ -2,10 +2,12 @@ package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.store.Store
 import org.threeten.bp.LocalDate
+import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
 
 private var fullDateFormatter = DateTimeFormatter.ofPattern("EEEE dd MMMM yyyy")
+private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
 val DeliveryMethod.firstAvailableSlot: DeliveryMethod.TimeSlot?
     get() = dayWithAvailableSlotsList
@@ -15,18 +17,20 @@ val DeliveryMethod.dayWithAvailableSlotsList
     get() = daysList.filter { it.timeSlots.any { it.status == DeliveryMethod.TimeSlot.Status.AVAILABLE } }
 
 val DeliveryMethod.TimeSlot.formattedSlot
-    get() = "$start - $end"
+    get() = "${start.format(timeFormatter)} - ${end.format(timeFormatter)}"
 
 val DeliveryMethod.Day.availableSlots: List<DeliveryMethod.TimeSlot>
     get() = timeSlots.filter { it -> it.status == DeliveryMethod.TimeSlot.Status.AVAILABLE }
 
 fun DeliveryMethod.firstSlotFormattedDay(locale: Locale = Locale.getDefault()): String? {
-    return firstAvailableSlot?.date?.formatDay(locale)
+    return firstAvailableSlot?.start?.formatDay(locale)
 }
 
 fun DeliveryMethod.Day.format(locale: Locale = Locale.getDefault()): String {
     return date.formatDay(locale)
 }
+
+fun ZonedDateTime.formatDay(locale: Locale = Locale.getDefault()): String = toLocalDate().formatDay(locale)
 
 fun LocalDate.formatDay(locale: Locale = Locale.getDefault()): String = format(fullDateFormatter.withLocale(locale))
 

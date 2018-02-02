@@ -1,18 +1,19 @@
 <resources>
 
     <!-- General -->
+    <string name="apply">Appliquer</string>
     <string name="cancel">Annuler</string>
     <string name="confirm">Confirmer</string>
     <string name="delete">Supprimer</string>
+    <string name="free">Offert</string>
+    <string name="leave">Quitter</string>
     <string name="modify">Modifier</string>
     <string name="next">Suivant</string>
     <string name="ok">OK</string>
     <string name="replace">Remplacer</string>
+    <string name="retry">Réessayer</string>
     <string name="search">Chercher</string>
     <string name="validate">Valider</string>
-    <string name="apply">Appliquer</string>
-    <string name="retry">Réessayer</string>
-    <string name="free">Offert</string>
     <string name="error_ws">Une erreur est survenue</string>
 
     <string name="account_item_info_subtitle">Vos identifiants et vos adresses</string>
@@ -71,6 +72,7 @@
     <string name="checkout_delivery_methods_title">Retrait &amp; créneau</string>
     <string name="checkout_delivery_slot_picker_title">Mon créneau</string>
 
+    <string name="checkout_menu_leave">@string/leave</string>
     <string name="checkout_instructions_msg_desc">Faites-nous part de vos commentaires sur votre commande. Nous les prendrons en compte dans la mesure du possible.</string>
     <string name="checkout_instructions_msg_hint">Votre message</string>
     <string name="checkout_instructions_msg_title">Un message pour le préparateur ou le livreur\u00a0?</string>

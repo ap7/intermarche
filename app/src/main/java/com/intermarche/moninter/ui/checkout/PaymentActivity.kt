@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
+import android.view.Menu
 import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.NetworkUnavailableException
@@ -88,6 +89,11 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     }
 
     override fun onSupportNavigateUp() = finish().let { true }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.checkout_menu, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
 
     override fun onPause() {
         dialog?.dismiss()

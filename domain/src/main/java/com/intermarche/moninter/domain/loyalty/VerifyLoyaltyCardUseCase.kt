@@ -10,8 +10,6 @@ class VerifyLoyaltyCardUseCase(private val repository: LoyaltyRepository,
     }
 }
 
-open class LoyaltyException : Exception()
-
-class BadMatchingException(val loyaltyMessage: String) : LoyaltyException()
-class CanceledException : LoyaltyException()
-class BadCardNumberException : LoyaltyException()
+data class LoyaltyException(val type: Type) : Exception() {
+    enum class Type { CANCELED, BAD_MATCHING, UNKNOWN_CARD }
+}

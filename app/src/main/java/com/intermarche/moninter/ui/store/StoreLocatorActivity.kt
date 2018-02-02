@@ -29,7 +29,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.NetworkUnavailableException
-import com.intermarche.moninter.data.network.ServiceUnavailableException
+import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.data.network.store.NetworkStoreRepository
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
@@ -312,7 +312,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         compositeDisposable += viewModel.observeErrors().subscribe { error ->
             Timber.e(StoreLocatorActivity::class.java.canonicalName, "error happened during communication with server ", error)
             val message = when (error) {
-                is NetworkUnavailableException, is ServiceUnavailableException -> R.string.error_service_unavailable
+                is NetworkUnavailableException, is ServiceNotFoundException -> R.string.error_service_unavailable
                 is BusinessException -> R.string.search_error_business
                 else -> R.string.error_unexpected
             }

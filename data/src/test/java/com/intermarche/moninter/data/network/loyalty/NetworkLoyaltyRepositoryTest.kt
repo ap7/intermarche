@@ -2,13 +2,12 @@ package com.intermarche.moninter.data.network.loyalty
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.network.HttpApiFactory
+import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.loyalty.BadCardNumberException
-import com.intermarche.moninter.domain.loyalty.BadMatchingException
-import com.intermarche.moninter.domain.loyalty.CanceledException
+import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.Quadruplet
 import com.intermarche.moninter.utils.any
@@ -118,7 +117,21 @@ class NetworkLoyaltyRepositoryTest {
 
         val observer = TestObserver<LoyaltyState>()
         loyaltyRepository.getLoyaltyInfos("", "", "", ZonedDateTime.now()).subscribe(observer)
-        observer.assertError { error -> error is CanceledException }
+        observer.assertError { error -> error == LoyaltyException(LoyaltyException.Type.CANCELED) }
+    }
+
+    @Test
+    fun should_parse_get_loyalty_infos_service_unavailable() {
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(503).setBody("")
+        }
+
+        val loyaltyApi = HttpApiFactory(mockServer.baseUrl).createHttpAPi<LoyaltyApi>()
+        val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, Gson(), accountService, onlinePreferences)
+
+        val observer = TestObserver<LoyaltyState>()
+        loyaltyRepository.getLoyaltyInfos("", "", "", ZonedDateTime.now()).subscribe(observer)
+        observer.assertError { error -> error is ServiceUnavailableException }
     }
 
     @Test
@@ -137,7 +150,7 @@ class NetworkLoyaltyRepositoryTest {
 
         val observer = TestObserver<LoyaltyState>()
         loyaltyRepository.getLoyaltyInfos("", "", "", ZonedDateTime.now()).subscribe(observer)
-        observer.assertError { error -> error is BadMatchingException }
+        observer.assertError { error -> error == LoyaltyException(LoyaltyException.Type.BAD_MATCHING) }
     }
 
     @Test
@@ -156,7 +169,7 @@ class NetworkLoyaltyRepositoryTest {
 
         val observer = TestObserver<LoyaltyState>()
         loyaltyRepository.getLoyaltyInfos("", "", "", ZonedDateTime.now()).subscribe(observer)
-        observer.assertError { error -> error is BadCardNumberException }
+        observer.assertError { error -> error == LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD) }
     }
 
     @Test

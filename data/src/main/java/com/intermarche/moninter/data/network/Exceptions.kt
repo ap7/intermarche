@@ -24,7 +24,14 @@ open class BusinessException : Exception {
     constructor() : super()
 }
 
+class ServiceNotFoundException : Exception {
+    constructor(t: Throwable) : super(t)
+    constructor(message: String) : super(message)
+    constructor(message: String, t: Throwable) : super(message, t)
+}
+
 class ServiceUnavailableException : Exception {
+    constructor() : super()
     constructor(t: Throwable) : super(t)
     constructor(message: String) : super(message)
     constructor(message: String, t: Throwable) : super(message, t)

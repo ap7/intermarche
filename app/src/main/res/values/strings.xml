@@ -174,8 +174,10 @@
     <string name="loyalty_form_error_card_format">Le numéro de carte fidélité doit faire 19 chiffres</string>
     <string name="loyalty_form_link_cta">Associer carte</string>
     <string name="loyalty_form_error_dialog_verify_msg">La vérification de la carte a échoué</string>
-    <string name="loyalty_form_error_dialog_verify_msg_canceled">La carte a été résiliée</string>
-    <string name="loyalty_form_error_dialog_verify_msg_wrong_car_number">Le numéro de carte est incorrect</string>
+    <string name="loyalty_form_error_dialog_verify_msg_unavailable">Cette opération est momentanément indisponible. Veuillez réessayer ultérieurement.</string>
+    <string name="loyalty_form_error_dialog_verify_msg_bad_matching">Seul le titulaire de la Carte Intermarché peut utiliser ce N° pour créer un compte. Si vous êtes bien le titulaire, veuillez corriger les informations renseignées (Nom, Prénom ou date de naissance) ou contacter le service client.</string>
+    <string name="loyalty_form_error_dialog_verify_msg_canceled">Votre N° de Carte Intermarché est résilié. Veuillez-vous adresser à l\'accueil de votre magasin.</string>
+    <string name="loyalty_form_error_dialog_verify_msg_wrong_car_number">Veuillez saisir les 19 chiffres d\'une Carte Intermarché, associée à un compte de particulier, créée en ligne ou dans un magasin Intermarché France.</string>
     <string name="loyalty_form_error_dialog_unkown_msg">La création de carte a échoué</string>
     <string name="loyalty_form_error_dialog_unkown_title">@string/error_ws</string>
     <string name="loyalty_form_title">Nouvelle carte</string>

@@ -15,9 +15,8 @@ import android.widget.EditText
 import android.widget.ScrollView
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.loyalty.BadCardNumberException
-import com.intermarche.moninter.domain.loyalty.BadMatchingException
-import com.intermarche.moninter.domain.loyalty.CanceledException
+import com.intermarche.moninter.data.network.ServiceUnavailableException
+import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.Field.FirstNameField
@@ -243,9 +242,13 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     }
 }
 
-internal fun Throwable.toMessage(context: Context): String = when (this) {
-    is BadMatchingException -> loyaltyMessage
-    is CanceledException -> context.getString(R.string.loyalty_form_error_dialog_verify_msg_canceled)
-    is BadCardNumberException -> context.getString(R.string.loyalty_form_error_dialog_verify_msg_wrong_car_number)
-    else -> context.getString(R.string.loyalty_form_error_dialog_verify_msg)
-}
+internal fun Throwable.toMessage(context: Context): String
+        = context.getString(when (this) {
+                                is LoyaltyException -> when (type) {
+                                    LoyaltyException.Type.BAD_MATCHING -> R.string.loyalty_form_error_dialog_verify_msg_bad_matching
+                                    LoyaltyException.Type.CANCELED -> R.string.loyalty_form_error_dialog_verify_msg_canceled
+                                    LoyaltyException.Type.UNKNOWN_CARD -> R.string.loyalty_form_error_dialog_verify_msg_wrong_car_number
+                                }
+                                is ServiceUnavailableException -> R.string.loyalty_form_error_dialog_verify_msg_unavailable
+                                else -> R.string.loyalty_form_error_dialog_verify_msg
+                            })

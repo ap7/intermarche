@@ -12,6 +12,12 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewStub
+import android.view.animation.Animation
+import android.view.animation.Animation.AnimationListener
+import android.view.animation.Transformation
+import android.widget.ScrollView
+import android.widget.TextView
+import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.AnimationDuration.MEDIUM
 import com.intermarche.moninter.utils.AnimationDuration.VERY_SHORT
 import io.reactivex.Observable
@@ -121,6 +127,75 @@ fun View.showPopupMenu(resId: Int, onMenuItemClickListener: (MenuItem) -> Unit) 
     popup.show()
 }
 
+fun View.expand(then: (() -> Unit)? = null) {
+    val expandableHeight = getTag(R.id.tag_expandable_height) as Int?
+    val initialLayoutHeight = maxOf(height, expandableHeight ?: 0)
+    setTag(R.id.tag_expandable_height, initialLayoutHeight)
+
+    layoutParams.height = 0
+    visibility = View.VISIBLE
+    val a = object : Animation() {
+        override fun applyTransformation(interpolatedTime: Float, t: Transformation) {
+            layoutParams.height = if (interpolatedTime == 1f) {
+                android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
+            } else
+                (initialLayoutHeight * interpolatedTime).toInt()
+            requestLayout()
+        }
+
+        override fun willChangeBounds(): Boolean {
+            return true
+        }
+    }
+    a.duration = (initialLayoutHeight / context.resources.displayMetrics.density).toLong()
+    a.setAnimationListener(object : Animation.AnimationListener {
+        override fun onAnimationStart(animation: Animation?) {
+        }
+
+        override fun onAnimationRepeat(animation: Animation?) {
+        }
+
+        override fun onAnimationEnd(animation: Animation?) {
+            then?.invoke()
+        }
+    })
+    startAnimation(a)
+}
+
+fun View.collapse(then: (() -> Unit)? = null) {
+    val expandableHeight = getTag(R.id.tag_expandable_height) as Int?
+    val initialLayoutHeight = maxOf(height, expandableHeight ?: 0)
+    setTag(R.id.tag_expandable_height, initialLayoutHeight)
+
+    val a = object : Animation() {
+        override fun applyTransformation(interpolatedTime: Float, t: Transformation) {
+            if (interpolatedTime == 1f) {
+                visibility = View.GONE
+            } else {
+                layoutParams.height = initialLayoutHeight - (initialLayoutHeight * interpolatedTime).toInt()
+                requestLayout()
+            }
+        }
+
+        override fun willChangeBounds(): Boolean {
+            return true
+        }
+    }
+    a.duration = (initialLayoutHeight / context.resources.displayMetrics.density).toLong()
+    a.setAnimationListener(object : AnimationListener {
+        override fun onAnimationRepeat(animation: Animation?) {
+        }
+
+        override fun onAnimationStart(animation: Animation?) {
+        }
+
+        override fun onAnimationEnd(animation: Animation?) {
+            then?.invoke()
+        }
+    })
+    startAnimation(a)
+}
+
 // TextView
 var TextInputLayout.text: String?
     get() = editText?.text?.toString()
@@ -163,3 +238,4 @@ fun <T : View> T.observeClicks(): Observable<T> {
 // Toolbar
 
 fun Toolbar.removeNavigationOnClickListener() = setNavigationOnClickListener(null)
+

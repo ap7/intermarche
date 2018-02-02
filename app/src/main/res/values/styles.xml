@@ -110,6 +110,13 @@
         <item name="android:textColor">@color/white</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.Title.Divider">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:textColor">@color/text_normal_shade</item>
+    </style>
+
     <style name="AppTheme.TextAppearance.Checkout.Slot.Alert" parent="AppTheme.TextAppearance.Link">
         <item name="android:fontFamily">@font/opensans_regular</item>
         <item name="android:textSize">11sp</item>
@@ -139,6 +146,5 @@
         <item name="android:padding">5dp</item>
         <item name="android:outlineProvider">background</item>
     </style>
-
 
 </resources>

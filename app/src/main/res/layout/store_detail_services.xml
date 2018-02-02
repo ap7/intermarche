@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto">
+    <data>
+        <variable
+            name="services"
+            type="com.intermarche.moninter.ui.store.StoreServicesViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        visible="@{services.isShown}">
+        <Button
+            style="@style/AppTheme.Button.Borderless"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawableLeft="@drawable/ic_settings"
+            android:text="@string/store_detail_services_title"
+            app:toggleView="@{storeServices}"
+            android:textColor="@color/black"
+            />
+
+        <LinearLayout
+            android:id="@+id/store_services"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:orientation="vertical"
+            contentModels="@{services.services}"
+            contentViewLayout="@{@layout/store_services_cell}"
+            android:visibility="gone"
+            />
+
+    </LinearLayout>
+</layout>

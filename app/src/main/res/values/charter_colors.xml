@@ -5,6 +5,7 @@
     <color name="intermarche_black">#1D1D1B</color>
 
     <color name="grey_border">#D8D8D8</color>
+    <color name="grey_separator">#b3b3b3</color>
     <color name="light_grey">#F0EFEF</color>
     <color name="off_white">#F7F7F7</color>
     <color name="white">#ffffff</color>

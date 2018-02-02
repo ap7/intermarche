@@ -21,11 +21,11 @@ buildscript {
 
 ext.set("forceVersions", {
     resolutionStrategy {
-        failOnVersionConflict()
+//        failOnVersionConflict()
         force "com.android.support:support-v4:$appcompat_version"
         force "com.android.support:appcompat-v7:$appcompat_version"
         force "com.android.support:support-annotations:$appcompat_version"
-        force "com.android.suppoty:support-core-utils:$appcompat_version"
+        force "com.android.support:support-core-utils:$appcompat_version"
         force "com.android.support:support-compat:$appcompat_version"
         force "com.google.guava:guava:$guava_version"
         force "io.reactivex.rxjava2:rxjava:$rxjava_version"
@@ -36,11 +36,14 @@ ext.set("forceVersions", {
         force "com.squareup:javapoet:1.8.0"
         force "org.threeten:threetenbp:$threetenbp_version"
         force "org.bouncycastle:bcprov-jdk15on:1.52" //Conflic with Robolectric
+        force "com.android.databinding:compiler:$databinding_version"
     }
 })
 
 ext {
     android_maps_utils_version = "0.5"
+    android_arch_version = '1.1.0'
+    databinding_version = "3.0.1"
     appcompat_version = "26.1.0"
     crashlytics_version = "2.6.8"
     constraint_layout_version = "1.1.0-beta3"

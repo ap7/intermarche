@@ -1,60 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout
+<layout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:paddingBottom="2dp"
-    android:paddingTop="2dp"
-    >
+    xmlns:tools="http://schemas.android.com/tools">
+    <data>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.store.StoreOpeningDayViewModel"/>
+    </data>
 
-    <android.support.constraint.Guideline
-        android:id="@+id/store_access_mode_cell_guideline"
-        android:layout_width="wrap_content"
+    <android.support.constraint.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_begin="72dp"
-        tools:layout_editor_absoluteX="72dp"
-        tools:layout_editor_absoluteY="0dp"/>
+        android:paddingBottom="2dp"
+        android:paddingTop="2dp">
+
+        <android.support.constraint.Guideline
+            android:id="@+id/store_access_mode_cell_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="72dp"
+            tools:layout_editor_absoluteX="72dp"
+            tools:layout_editor_absoluteY="0dp"/>
 
 
-    <TextView
-        android:id="@+id/store_opening_days_cell_day"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:ellipsize="end"
-        android:lineSpacingExtra="6sp"
-        android:textColor="#1c1c1c"
-        android:textSize="14sp"
-        android:textStyle="normal"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_guideline"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_chainStyle="packed"
-        tools:text="Lundi"/>
+        <TextView
+            android:id="@+id/store_opening_days_cell_day"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:lineSpacingExtra="6sp"
+            android:textColor="#1c1c1c"
+            android:textSize="14sp"
+            android:textStyle="normal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_guideline"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:text="Lundi"
+            android:text="@{model.openingDay}"/>
 
-    <android.support.constraint.Guideline
-        android:id="@+id/store_access_mode_cell_center_guideline"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.41145834"/>
+        <android.support.constraint.Guideline
+            android:id="@+id/store_access_mode_cell_center_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.41145834"/>
 
-    <TextView
-        android:id="@+id/store_opening_days_cell_hours"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:fontFamily="sans-serif"
-        android:lineSpacingExtra="10sp"
-        android:textColor="#8a8b8a"
-        android:textSize="14sp"
-        android:textStyle="normal"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintLeft_toRightOf="@+id/store_access_mode_cell_center_guideline"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:text="09:00 - 20:00"
-        android:layout_marginLeft="-1dp"
-        android:layout_marginRight="8dp"
-        app:layout_constraintRight_toRightOf="parent"/>
-</android.support.constraint.ConstraintLayout>
+        <TextView
+            android:id="@+id/store_opening_days_cell_hours"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="-1dp"
+            android:layout_marginRight="8dp"
+            android:fontFamily="sans-serif"
+            android:lineSpacingExtra="10sp"
+            android:textColor="#8a8b8a"
+            android:textSize="14sp"
+            android:textStyle="normal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toRightOf="@+id/store_access_mode_cell_center_guideline"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="09:00 - 20:00"
+            android:text="@{model.slots}"/>
+    </android.support.constraint.ConstraintLayout>
+</layout>

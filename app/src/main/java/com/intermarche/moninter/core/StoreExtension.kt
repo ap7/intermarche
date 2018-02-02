@@ -7,6 +7,7 @@ import android.text.style.ForegroundColorSpan
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.color
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.utils.getColorCompat
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -42,7 +43,7 @@ fun Store.getOpeningHoursMsg(context: Context, now: Long): String {
 
 }
 
-fun Store.getTimeSlotsMsg(slots: List<Store.TimeSlot>): String {
+fun getTimeSlotsMsg(slots: List<TimeSlot>): String {
     return (0 until slots.size).fold(arrayListOf<String>()) { sb, index ->
         sb.apply {
             slots[index].let {

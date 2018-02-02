@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+    <data>
+        <variable
+            name="eCommerceServices"
+            type="com.intermarche.moninter.ui.store.StoreECommerceServicesViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        visible="@{eCommerceServices.isShown}">
+        <Button
+            style="@style/AppTheme.Button.Borderless"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/ic_place"
+            android:text="@string/store_detail_access_mode_title"
+            toggleView="@{storeServices}"
+            android:textColor="@color/black"
+            />
+
+        <LinearLayout
+            android:id="@+id/store_services"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:orientation="vertical"
+            contentModels="@{eCommerceServices.accessModes}"
+            contentViewLayout="@{@layout/store_access_mode_cell}"
+            android:visibility="gone"
+            />
+
+    </LinearLayout>
+</layout>

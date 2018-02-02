@@ -126,7 +126,7 @@ class StoreRulesTest {
         val store = mock<Store>()
         val timeSlots = mutableListOf(TimeSlot("08:00", "12:45"), TimeSlot("14:00", "19:45"))
         //when
-        val timeSlotsFormatted = store.getTimeSlotsMsg(timeSlots)
+        val timeSlotsFormatted = getTimeSlotsMsg(timeSlots)
         //then
         Truth.assertThat(timeSlotsFormatted).isEqualTo(expectedFormat)
     }
@@ -138,7 +138,7 @@ class StoreRulesTest {
         val store = mock<Store>()
         val timeSlots = mutableListOf(TimeSlot("08:00", "12:45"))
         //when
-        val timeSlotFormatted = store.getTimeSlotsMsg(timeSlots)
+        val timeSlotFormatted = getTimeSlotsMsg(timeSlots)
         //then
         Truth.assertThat(timeSlotFormatted).isEqualTo(expectedFormat)
     }
@@ -150,7 +150,7 @@ class StoreRulesTest {
         val store = mock<Store>()
         given(store.openingDays).willReturn(linkedMapOf("tuesday" to mutableListOf(TimeSlot("09:00", "20:00"))))
         //when
-        val message = store.getOpeningHoursMsg(context, now.timeInMillis)
+        val message = store.openingDays?.getOpeningHoursMsg(context, now.timeInMillis)
         //then
         Truth.assertThat(message).isEqualTo(context.getString(R.string.store_locator_cell_closed_msg))
     }
@@ -161,7 +161,7 @@ class StoreRulesTest {
         val now = Calendar.getInstance().apply { time = dateFormatter.parse("Tuesday 20:27 22/08/2017") }
         val store = mock<Store>()
         //when
-        val message = store.getOpeningHoursMsg(context, now.timeInMillis)
+        val message = store.openingDays?.getOpeningHoursMsg(context, now.timeInMillis)
         //then
         Truth.assertThat(message).isEqualTo(context.getString(R.string.store_locator_cell_closed_msg))
     }
@@ -173,7 +173,7 @@ class StoreRulesTest {
         val store = mock<Store>()
         given(store.openingDays).willReturn(linkedMapOf("tuesday" to mutableListOf(TimeSlot("09:00", "20:00"))))
         //when
-        val message = store.getOpeningHoursMsg(context, now.timeInMillis)
+        val message = store.openingDays?.getOpeningHoursMsg(context, now.timeInMillis)
         //then
         Truth.assertThat(message).isEqualTo(context.getString(R.string.store_locator_cell_open_till_msg, "20:00"))
     }
@@ -202,7 +202,7 @@ class StoreRulesTest {
                           eCommerceServices = null)
 
         val now = ZonedDateTime.of(LocalDateTime.of(2017, Month.DECEMBER, 21, 8, 0), ZONE_ID_PARIS)
-        Truth.assertThat(store.openTill(now.toEpochMilli())).isNull()
+        Truth.assertThat(store.openingDays?.openTill(now.toEpochMilli())).isNull()
     }
 
     @Test
@@ -230,7 +230,7 @@ class StoreRulesTest {
                           eCommerceServices = null)
 
         val now = ZonedDateTime.of(LocalDateTime.of(2017, Month.DECEMBER, 21, 10, 0), ZONE_ID_PARIS)
-        Truth.assertThat(store.openTill(now.toEpochMilli())).isNull()
+        Truth.assertThat(store.openingDays?.openTill(now.toEpochMilli())).isNull()
     }
 
 }

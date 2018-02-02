@@ -192,12 +192,6 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideStoreDetailViewModel(locationSource: LocationSource,
-                                    userPreferences: UserProfile): StoreDetailViewModel {
-        return StoreDetailViewModel(locationSource, userPreferences)
-    }
-
-    @Provides
     fun provideProductRepository(productSearchApi: ProductSearchApi): ProductSearchRepository {
         return NetworkProductSearchRepository(productSearchApi)
     }

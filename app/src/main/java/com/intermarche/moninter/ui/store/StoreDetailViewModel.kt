@@ -1,35 +1,121 @@
 package com.intermarche.moninter.ui.store
 
+import android.Manifest.permission
+import android.arch.lifecycle.ViewModel
+import android.content.Context
+import android.content.pm.PackageManager
+import android.support.v4.content.ContextCompat
+import android.view.View
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.Address
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import io.reactivex.Maybe
+import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
+import java.util.concurrent.TimeUnit
 
 class StoreDetailViewModel(private val locationSource: LocationSource,
-                           private val userProfile: UserProfile) {
+                           private val userProfile: UserProfile,
+                           private val store: Store,
+                           private val storeType: StoreType) : ViewModel() {
 
-    fun observeLastKnownLocation(): Maybe<LatLon> {
-        return locationSource.observeCurrentLocation()
+    /* *********************************************
+     * Listeners
+     * *********************************************/
+    var listener: Listener? = null
+
+    interface Listener {
+        fun onPhoneCall(phoneNumber: String)
+        fun onGotoStore(address: Address, lastKnownLocation: LatLon?)
+        fun onStoreChosen(store: Store)
     }
 
-    fun saveStore(store: Store, storeType: StoreType) {
+    /* *********************************************
+     * Private
+     * *********************************************/
+
+    private var compositeDisposables = CompositeDisposable()
+    private val userStore = when (storeType) {
+        DRIVE -> userProfile.getDriveStore()
+        LOYALTY -> userProfile.getLoyaltyStore()
+    }
+
+    /* *********************************************
+     * Exposed interfaces
+     * *********************************************/
+    fun getTitle(context: Context): CharSequence = context.getString(R.string.store_detail_label, store.modelLabel, store.tradeNameLabel, store.address.townLabel)
+
+    val address = store.address.toString()
+    val phoneNumber = store.contact?.tel
+    val hasPhoneNumber = !store.contact?.tel.isNullOrBlank()
+    val canChoose = store != userStore
+
+    val openingDays = StoreOpeningViewModel(store.openingDays)
+    val services = StoreServicesViewModel(store.services)
+    val eCommerceServices = StoreECommerceServicesViewModel(store.eCommerceServices)
+
+    /* *********************************************
+     * Hooks
+     * *********************************************/
+
+    fun onPhone(view: View) {
+        store.contact?.tel?.let {
+            listener?.onPhoneCall(it)
+        }
+    }
+
+    fun onChoose(view: View) {
+        saveStore(store, storeType)
+
+        listener?.onStoreChosen(store)
+    }
+
+    private fun saveStore(store: Store, storeType: StoreType) {
         when (storeType) {
             DRIVE -> userProfile.saveDriveStore(store)
             LOYALTY -> userProfile.saveLoyaltyStore(store)
         }
-
     }
 
-    fun getStore(storeType: StoreType): Store? {
-        return when (storeType) {
-            DRIVE -> userProfile.getDriveStore()
-            LOYALTY -> userProfile.getLoyaltyStore()
+    fun onGoto(view: View) {
+        compositeDisposables += getLastKnownLocation(view.context)
+                .doOnError { error ->
+                    Timber.w(error, "Error on location")
+                    listener?.onGotoStore(store.address, null)
+                }
+                .subscribe { lastLocation ->
+                    listener?.onGotoStore(store.address, lastLocation)
+                }
+    }
+
+    private fun getLastKnownLocation(context: Context): Maybe<LatLon> {
+        val locationGranted = when (ContextCompat.checkSelfPermission(context, permission.ACCESS_FINE_LOCATION)) {
+            PackageManager.PERMISSION_GRANTED -> true
+            PackageManager.PERMISSION_DENIED -> false
+            else -> false
+        }
+
+        return if (locationGranted && locationSource.isLocationEnabled()) {
+            locationSource.observeCurrentLocation()
+                    .timeout(1, TimeUnit.SECONDS)
+        } else {
+            Maybe.error<LatLon>(IllegalStateException("No location available"))
         }
     }
 
-    fun isLocationEnabled(): Boolean = locationSource.isLocationEnabled()
+    /* *********************************************
+     * Lifecycle
+     * *********************************************/
+
+    override fun onCleared() {
+        super.onCleared()
+        compositeDisposables.clear()
+    }
 
 }

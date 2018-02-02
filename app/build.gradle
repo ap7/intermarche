@@ -115,6 +115,10 @@ android {
             unitTests.returnDefaultValues = true
         }
     }
+
+    dataBinding {
+        enabled = true
+    }
 }
 
 configurations.all rootProject.ext.get("forceVersions")
@@ -151,6 +155,10 @@ dependencies {
     compile "com.google.dagger:dagger:$dagger_version"
     kapt "com.google.dagger:dagger-compiler:$dagger_version"
 
+    compile "android.arch.lifecycle:runtime:$android_arch_version"
+    compile "android.arch.lifecycle:extensions:$android_arch_version"
+    kapt "android.arch.lifecycle:compiler:$android_arch_version"
+    kapt "com.android.databinding:compiler:$databinding_version"
 
     compile "com.google.maps.android:android-maps-utils:$android_maps_utils_version"
     compile "com.jakewharton.rxrelay2:rxrelay:$rxrelay_version"

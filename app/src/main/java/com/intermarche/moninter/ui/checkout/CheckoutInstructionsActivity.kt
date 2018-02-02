@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
 import android.os.Bundle
+import android.view.Menu
 import android.view.ViewGroup
 import android.widget.CheckBox
 import com.intermarche.moninter.R
@@ -69,6 +70,11 @@ class CheckoutInstructionsActivity : CheckoutFlowActivity(R.layout.checkout_inst
     }
 
     override fun onSupportNavigateUp() = finish().let { true }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.checkout_menu, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
 
     private fun validateInstructions() {
         val isInstructionsValid = if (smsCheckBox.isChecked) formValidator.validateForm() else true

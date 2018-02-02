@@ -1,12 +1,15 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.content.Intent
 import android.os.Bundle
+import android.view.MenuItem
 import com.intermarche.moninter.R
 import com.intermarche.moninter.di.DaggerInjectionException
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartActivity
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
 
 abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
 
@@ -33,6 +36,22 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
             viewModel.cartFooter().apply {
                 footerView!!.update(priceLabel, itemCountLabel)
             }
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            R.id.checkout_menu_leave -> {
+                leaveFlow()
+                return true
+            }
+        }
+        return super.onOptionsItemSelected(item)
+    }
+
+    private fun leaveFlow() {
+        injector.releaseCheckoutComponent()
+        goTo(ShoppingCartActivity.createIntent(this).apply { addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP) })
+        overridePendingTransition(0, R.anim.slide_to_right)
     }
 
     protected fun initCheckoutFooter(actionNameResource: Int,

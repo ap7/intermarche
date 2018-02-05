@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.store.Store.ECommerceService
  * View Model that describes e-commerce services for a given Store
  */
 class StoreECommerceServicesViewModel(eCommerceServices: List<ECommerceService>?) {
-    val isShown = eCommerceServices?.isNotEmpty()
+    val isShown = eCommerceServices?.isNotEmpty() ?: false
     val accessModes = eCommerceServices?.map { StoreAccessModeViewModel(it) }
 }
 

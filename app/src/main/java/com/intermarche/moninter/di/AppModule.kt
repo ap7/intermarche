@@ -6,6 +6,14 @@ import com.crashlytics.android.answers.Answers
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.gson.Gson
+import com.google.gson.GsonBuilder
+import com.google.gson.JsonDeserializationContext
+import com.google.gson.JsonDeserializer
+import com.google.gson.JsonElement
+import com.google.gson.JsonNull
+import com.google.gson.JsonPrimitive
+import com.google.gson.JsonSerializationContext
+import com.google.gson.JsonSerializer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
@@ -72,11 +80,17 @@ import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.LocationProvider
 import com.intermarche.moninter.ui.store.LocationSource
-import com.intermarche.moninter.ui.store.StoreDetailViewModel
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
 import dagger.Provides
 import net.openid.appauth.AuthorizationService
+import org.threeten.bp.LocalDate
+import org.threeten.bp.LocalDateTime
+import org.threeten.bp.LocalTime
+import org.threeten.bp.ZonedDateTime
+import org.threeten.bp.format.DateTimeFormatter
+import org.threeten.bp.temporal.Temporal
+import java.lang.reflect.Type
 import java.util.Locale
 import java.util.concurrent.Executors
 import javax.inject.Singleton
@@ -95,7 +109,24 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideGson(): Gson = Gson()
+    fun provideGson(): Gson {
+
+        class TemporalSerializer<T : Temporal>(private val format: (T) -> String, private val parse: (String) -> T) :
+                JsonSerializer<T>, JsonDeserializer<T> {
+            override fun serialize(src: T?, typeOfSrc: Type?, context: JsonSerializationContext): JsonElement =
+                    src?.let { JsonPrimitive(format(it)) } ?: JsonNull.INSTANCE
+
+            override fun deserialize(json: JsonElement, typeOfT: Type?, context: JsonDeserializationContext): T =
+                    json.asString!!.let { parse(it) }
+        }
+
+        return GsonBuilder()
+                .registerTypeAdapter(ZonedDateTime::class.java, TemporalSerializer<ZonedDateTime>(DateTimeFormatter.ISO_OFFSET_DATE_TIME::format, { ZonedDateTime.parse(it, DateTimeFormatter.ISO_OFFSET_DATE_TIME) }))
+                .registerTypeAdapter(LocalDateTime::class.java, TemporalSerializer<LocalDateTime>(DateTimeFormatter.ISO_LOCAL_DATE_TIME::format, { LocalDateTime.parse(it, DateTimeFormatter.ISO_LOCAL_DATE_TIME) }))
+                .registerTypeAdapter(LocalDate::class.java, TemporalSerializer<LocalDate>(DateTimeFormatter.ISO_LOCAL_DATE::format, { LocalDate.parse(it, DateTimeFormatter.ISO_LOCAL_DATE) }))
+                .registerTypeAdapter(LocalTime::class.java, TemporalSerializer<LocalTime>(DateTimeFormatter.ISO_LOCAL_TIME::format, { LocalTime.parse(it, DateTimeFormatter.ISO_LOCAL_TIME) }))
+                .create()
+    }
 
     @Provides
     fun provideLocale(): Locale = Locale.getDefault()

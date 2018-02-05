@@ -8,18 +8,26 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.Store.Contact
+import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
+import com.intermarche.moninter.ui.store.getLatestOpeningHour
+import com.intermarche.moninter.ui.store.getOpeningHoursMsg
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.toEpochMilli
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.threeten.bp.DayOfWeek
+import org.threeten.bp.DayOfWeek.MONDAY
+import org.threeten.bp.DayOfWeek.THURSDAY
+import org.threeten.bp.DayOfWeek.TUESDAY
+import org.threeten.bp.DayOfWeek.WEDNESDAY
 import org.threeten.bp.LocalDateTime
+import org.threeten.bp.LocalTime
 import org.threeten.bp.Month
 import org.threeten.bp.ZonedDateTime
 import java.text.SimpleDateFormat
@@ -124,7 +132,7 @@ class StoreRulesTest {
         //given
         val expectedFormat = "08:00 - 12:45 / 14:00 - 19:45"
         val store = mock<Store>()
-        val timeSlots = mutableListOf(TimeSlot("08:00", "12:45"), TimeSlot("14:00", "19:45"))
+        val timeSlots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45))
         //when
         val timeSlotsFormatted = getTimeSlotsMsg(timeSlots)
         //then
@@ -135,8 +143,7 @@ class StoreRulesTest {
     fun should_format_single_time_slot() {
         //given
         val expectedFormat = "08:00 - 12:45"
-        val store = mock<Store>()
-        val timeSlots = mutableListOf(TimeSlot("08:00", "12:45"))
+        val timeSlots = mutableListOf(TimeSlot(_8_00, _12_45))
         //when
         val timeSlotFormatted = getTimeSlotsMsg(timeSlots)
         //then
@@ -148,7 +155,7 @@ class StoreRulesTest {
         //given
         val now = Calendar.getInstance().apply { time = dateFormatter.parse("Tuesday 20:27 22/08/2017") }
         val store = mock<Store>()
-        given(store.openingDays).willReturn(linkedMapOf("tuesday" to mutableListOf(TimeSlot("09:00", "20:00"))))
+        given(store.openingDays).willReturn(listOf(OpeningDay(TUESDAY, listOf(TimeSlot(_9_00, _20_00)))))
         //when
         val message = store.openingDays?.getOpeningHoursMsg(context, now.timeInMillis)
         //then
@@ -171,11 +178,11 @@ class StoreRulesTest {
         //given
         val now = Calendar.getInstance().apply { time = dateFormatter.parse("Tuesday 19:59 22/08/2017") }
         val store = mock<Store>()
-        given(store.openingDays).willReturn(linkedMapOf("tuesday" to mutableListOf(TimeSlot("09:00", "20:00"))))
+        given(store.openingDays).willReturn(listOf(OpeningDay(TUESDAY, mutableListOf(TimeSlot(LocalTime.of(9, 0), LocalTime.of(20, 0))))))
         //when
         val message = store.openingDays?.getOpeningHoursMsg(context, now.timeInMillis)
         //then
-        Truth.assertThat(message).isEqualTo(context.getString(R.string.store_locator_cell_open_till_msg, "20:00"))
+        Truth.assertThat(message).isEqualTo(context.getString(R.string.store_locator_cell_open_till_msg, _20_00))
     }
 
     @Test
@@ -195,14 +202,14 @@ class StoreRulesTest {
                                             fax = "0555765900",
                                             mobile = null),
                           distance = 22834,
-                          openingDays = linkedMapOf("monday" to mutableListOf(TimeSlot("09:00", "20:00")),
-                                                    "tuesday" to mutableListOf(TimeSlot("09:00", "20:00")),
-                                                    "wednesday" to mutableListOf(TimeSlot("09:00", "20:00"))),
+                          openingDays = listOf(OpeningDay(DayOfWeek.MONDAY, mutableListOf(TimeSlot(LocalTime.of(9, 0), LocalTime.of(20, 0)))),
+                                               OpeningDay(TUESDAY, mutableListOf(TimeSlot(LocalTime.of(9, 0), LocalTime.of(20, 0)))),
+                                               OpeningDay(WEDNESDAY, mutableListOf(TimeSlot(LocalTime.of(9, 0), LocalTime.of(20, 0))))),
                           services = null,
                           eCommerceServices = null)
 
         val now = ZonedDateTime.of(LocalDateTime.of(2017, Month.DECEMBER, 21, 8, 0), ZONE_ID_PARIS)
-        Truth.assertThat(store.openingDays?.openTill(now.toEpochMilli())).isNull()
+        Truth.assertThat(store.openingDays?.getLatestOpeningHour(now.dayOfWeek)).isNull()
     }
 
     @Test
@@ -222,15 +229,21 @@ class StoreRulesTest {
                                             fax = "0555765900",
                                             mobile = null),
                           distance = 22834,
-                          openingDays = linkedMapOf("monday" to mutableListOf(TimeSlot("09:00", "20:00")),
-                                                    "tuesday" to mutableListOf(TimeSlot("09:00", "20:00")),
-                                                    "wednesday" to mutableListOf(TimeSlot("09:00", "20:00")),
-                                                    "thursday" to mutableListOf()),
+                          openingDays = listOf(OpeningDay(MONDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
+                                               OpeningDay(TUESDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
+                                               OpeningDay(WEDNESDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
+                                               OpeningDay(THURSDAY, mutableListOf())),
                           services = null,
                           eCommerceServices = null)
 
         val now = ZonedDateTime.of(LocalDateTime.of(2017, Month.DECEMBER, 21, 10, 0), ZONE_ID_PARIS)
-        Truth.assertThat(store.openingDays?.openTill(now.toEpochMilli())).isNull()
+        Truth.assertThat(store.openingDays?.getLatestOpeningHour(now.dayOfWeek)).isNull()
     }
 
+    private val _9_00 = LocalTime.of(9, 0)
+    private val _8_00 = LocalTime.of(8, 0)
+    private val _12_45 = LocalTime.of(12, 45)
+    private val _14_00 = LocalTime.of(14, 0)
+    private val _19_45 = LocalTime.of(19, 45)
+    private val _20_00 = LocalTime.of(20, 0)
 }

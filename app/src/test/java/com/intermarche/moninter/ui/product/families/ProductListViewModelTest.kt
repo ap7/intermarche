@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.shared.views.product.filter.Data
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
@@ -33,6 +34,10 @@ import org.junit.runner.RunWith
 import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.threeten.bp.DayOfWeek.MONDAY
+import org.threeten.bp.DayOfWeek.TUESDAY
+import org.threeten.bp.DayOfWeek.WEDNESDAY
+import org.threeten.bp.LocalTime
 import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
@@ -369,9 +374,9 @@ private val store = Store(id = "50302",
                                                   mobile = null),
                           distance = 22834,
                           eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE), Store.ECommerceService(Store.AccessMode.DRIVE24)),
-                          openingDays = linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("tuesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))))
+                          openingDays = listOf(OpeningDay(MONDAY, mutableListOf(ts("09:00", "20:00"))),
+                                               OpeningDay(TUESDAY, mutableListOf(ts("09:00", "20:00"))),
+                                               OpeningDay(WEDNESDAY, mutableListOf(ts("09:00", "20:00"))))
 )
 
 private val product = Product(ean13 = "3571492480009",
@@ -394,3 +399,5 @@ private val product = Product(ean13 = "3571492480009",
                               stockFlag = false)
 
 private val monoProductList: ProductList = ProductList(1, 1, 1, listOf(product), emptyList())
+
+private fun ts(start: String, end: String) = Store.TimeSlot(LocalTime.parse(start), LocalTime.parse(end))

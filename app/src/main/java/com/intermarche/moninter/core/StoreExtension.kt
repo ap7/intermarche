@@ -8,7 +8,12 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.color
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.TimeSlot
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.toEpochMilli
+import org.threeten.bp.Instant
+import org.threeten.bp.ZonedDateTime
+import org.threeten.bp.format.DateTimeFormatter
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -28,27 +33,15 @@ val Store.fullStoreName
     get() = "$modelLabel $tradeNameLabel ${address.townLabel}"
 
 
-fun Store.getOpeningHoursMsg(context: Context, now: Long): String {
-    return openTill(now)?.let {
-        val cal = Calendar.getInstance().apply {
-            timeInMillis = now
-        }
-        val formatter = SimpleDateFormat("HH:mm", Locale.FRENCH)
-        if (cal.timeInMillis < it) {
-            context.getString(R.string.store_locator_cell_open_till_msg, formatter.format(Date(it)))
-        } else {
-            context.getString(R.string.store_locator_cell_closed_msg)
-        }
-    } ?: context.getString(R.string.store_locator_cell_closed_msg)
-
-}
+private val outTimePattern = DateTimeFormatter.ofPattern("HH:mm")
 
 fun getTimeSlotsMsg(slots: List<TimeSlot>): String {
     return (0 until slots.size).fold(arrayListOf<String>()) { sb, index ->
         sb.apply {
             slots[index].let {
-                if (it.from.isNotEmpty()
-                        && it.to.isNotEmpty()) add("${it.from} - ${it.to}")
+                val from = it.from.format(outTimePattern)
+                val to = it.to.format(outTimePattern)
+                add("$from - $to")
             }
         }
     }.joinToString(" / ")
@@ -63,24 +56,15 @@ fun Store.decorateStoreName(context: Context): SpannableString = SpannableString
 
 
 fun Store.openTill(now: Long): Long? {
-    val nowDate = Date(now)
-    val locale = Locale.ENGLISH
-    val dateFormat = SimpleDateFormat("EEEE", locale)
-    val dayOfWeek = dateFormat.format(nowDate)
-    val time = openingDays?.get(dayOfWeek.toLowerCase())?.let {
-        if (it.isNotEmpty()) it[it.lastIndex].to else null
-    } ?: return null
+    val nowDate = ZonedDateTime.ofInstant(Instant.ofEpochMilli(now), ZONE_ID_PARIS)
+    val dayOfWeek = nowDate.dayOfWeek
 
-
-    val timeformatter = SimpleDateFormat("HH:mm", locale)
-    val closingTime = Calendar.getInstance().apply { setTime(timeformatter.parse(time)) }
-    return Calendar.getInstance().apply {
-        setTime(nowDate)
-        set(Calendar.HOUR_OF_DAY, closingTime.get(Calendar.HOUR_OF_DAY))
-        set(Calendar.MINUTE, closingTime.get(Calendar.MINUTE))
-        set(Calendar.SECOND, 0)
-        set(Calendar.MILLISECOND, 0)
-    }.timeInMillis
+    val openingDay = openingDays?.firstOrNull { it.day == dayOfWeek } ?: return null
+    val latestSlot = openingDay.slots.maxBy { it.to.toSecondOfDay() } ?: return null
+    return nowDate
+            .withHour(latestSlot.to.hour)
+            .withMinute(latestSlot.to.minute)
+            .toEpochMilli()
 }
 
 fun Store.computeOpenTillMessage(context: Context, now: Long): CharSequence? {

@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.ECommerceService
+import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -20,6 +21,10 @@ import io.reactivex.Completable
 import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
+import org.threeten.bp.DayOfWeek.MONDAY
+import org.threeten.bp.DayOfWeek.TUESDAY
+import org.threeten.bp.DayOfWeek.WEDNESDAY
+import org.threeten.bp.LocalTime
 import java.util.Locale
 
 class ProductUniversesViewModelTest {
@@ -161,7 +166,12 @@ private val store = Store(id = "50302",
                                                   mobile = null),
                           distance = 22834,
                           eCommerceServices = listOf(ECommerceService(Store.AccessMode.DRIVE), ECommerceService(Store.AccessMode.DRIVE24)),
-                          openingDays = linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("tuesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))))
+                          openingDays = listOf(
+                                  OpeningDay(MONDAY, listOf(ts("09:00", "20:00"))),
+                                  OpeningDay(TUESDAY, listOf(ts("09:00", "20:00"))),
+                                  OpeningDay(WEDNESDAY, listOf(ts("09:00", "20:00")))
+                          )
 )
+
+private fun ts(start: String, end: String) = Store.TimeSlot(LocalTime.parse(start), LocalTime.parse(end))
+

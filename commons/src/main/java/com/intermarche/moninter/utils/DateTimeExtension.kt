@@ -2,6 +2,7 @@ package com.intermarche.moninter.utils
 
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalDateTime
+import org.threeten.bp.LocalTime
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
@@ -22,3 +23,6 @@ fun ZonedDateTime.format(formatter: DateTimeFormatter,
 
 fun LocalDateTime.format(formatter: DateTimeFormatter,
                          zoneId: ZoneId): String = atZone(zoneId).format(formatter)
+
+private val uiFormatter = DateTimeFormatter.ofPattern("HH:mm")
+fun LocalTime.uiFormat(): String = this.format(com.intermarche.moninter.utils.uiFormatter)

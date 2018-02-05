@@ -9,9 +9,14 @@ import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.ECommerceService
+import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.Service
 import org.junit.Before
 import org.junit.Test
+import org.threeten.bp.DayOfWeek.MONDAY
+import org.threeten.bp.DayOfWeek.TUESDAY
+import org.threeten.bp.DayOfWeek.WEDNESDAY
+import org.threeten.bp.LocalTime
 import java.text.SimpleDateFormat
 import java.util.Locale
 
@@ -75,9 +80,9 @@ class MappingTest {
                                         mobile = null),
                       distance = 22834,
                       eCommerceServices = listOf(ECommerceService(AccessMode.DRIVE), ECommerceService(AccessMode.DRIVE24)),
-                      openingDays = linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                Pair("tuesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))))
+                      openingDays = listOf(OpeningDay(MONDAY, listOf(ts("09:00", "20:00"))),
+                                           OpeningDay(TUESDAY, listOf(ts("09:00", "20:00"))),
+                                           OpeningDay(WEDNESDAY, listOf(ts("09:00", "20:00"))))
                 ))
 
     }
@@ -118,13 +123,13 @@ class MappingTest {
 
         val store = storeJson.toStore()
 
-        Truth.assertThat(store.openingDays).isEqualTo(linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("tuesday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                                  Pair("thursday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("friday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("saturday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("sunday", mutableListOf(Store.TimeSlot("08:00", "12:45")))))
+        Truth.assertThat(store.openingDays).isEqualTo(linkedMapOf(Pair("monday", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                                  Pair("tuesday", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                                  Pair("wednesday", mutableListOf(ts("09:00", "20:00"))),
+                                                                  Pair("thursday", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                                  Pair("friday", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                                  Pair("saturday", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                                  Pair("sunday", mutableListOf(ts("08:00", "12:45")))))
     }
 
     @Test
@@ -168,58 +173,20 @@ class MappingTest {
 
         val store = storeJson.toStore()
 
-        Truth.assertThat(store.openingDays).isEqualTo(linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("tuesday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                                  Pair("thursday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("friday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("saturday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("sunday", mutableListOf(Store.TimeSlot("08:00", "12:45")))))
+        Truth.assertThat(store.openingDays).isEqualTo(linkedMapOf(Pair("monday", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                                  Pair("tuesday", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                                  Pair("wednesday", mutableListOf(ts("09:00", "20:00"))),
+                                                                  Pair("thursday", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                                  Pair("friday", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                                  Pair("saturday", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                                  Pair("sunday", mutableListOf(ts("08:00", "12:45")))))
 
 
     }
 
 }
 
-/*private val storeDetailsJson = StoreDetailsJson(id = "50302",
-                                                tel = "0555765758",
-                                                fax = "0555765900",
-                                                email = "PDV50302@MOUSQUETAIRES.COM",
-                                                address1 = "AVENUE DE LORRAINE",
-                                                address2 = "LE REPEROUX",
-                                                city = "CHATEAUPONSAC",
-                                                zipCode = "87290",
-                                                region = "Paris",
-                                             lat=46.13396,
-                                               long=1.27541,
-                                                enseigne = "INTERMARCHE",
-                                                vocation="",
-                                                schedules: Map<String, ScheduleJson>?)*/
-
-private val storeJson = StoreJson(pos = "50302",
-                                  tradeNameLabel = "INTERMARCHE",
-                                  modelLabel = "CONTACT",
-                                  address = StoreJson.AddressJson(address = "AVENUE DE LORRAINE",
-                                                                  additionalAddress = "LE REPEROUX",
-                                                                  postCode = "87290",
-                                                                  latitude = 46.13396,
-                                                                  longitude = 1.27541,
-                                                                  townLabel = "CHATEAUPONSAC",
-                                                                  region = "Paris"),
-                                  services = listOf(StoreJson.ServiceJson("bou", "Boucherie"),
-                                                    StoreJson.ServiceJson("ess24", "Station service 24/24"),
-                                                    StoreJson.ServiceJson("D", "Drive"),
-                                                    StoreJson.ServiceJson("D24", "Drive 24")),
-                                  contact = StoreJson.ContactJson(tel = "0555765758",
-                                                                  mail = "PDV50302@MOUSQUETAIRES.COM",
-                                                                  fax = "0555765900",
-                                                                  mobile = null),
-                                  distance = 22834,
-                                  eCommerceServices = listOf("D", "D24"),
-                                  openingDays = listOf(OpeningDayJson("monday", mutableListOf(TimeSlotJson("09:00", "20:00"))),
-                                                       OpeningDayJson("tuesday", mutableListOf(TimeSlotJson("09:00", "20:00"))),
-                                                       OpeningDayJson("wednesday", mutableListOf(TimeSlotJson("09:00", "20:00"))))
-)
+private fun ts(start: String, end: String) = Store.TimeSlot(LocalTime.parse(start), LocalTime.parse(end))
 
 private val store = Store(id = "50302",
                           tradeNameLabel = "Intermarche",
@@ -240,7 +207,7 @@ private val store = Store(id = "50302",
                                             mobile = null),
                           distance = 22834,
                           eCommerceServices = listOf(ECommerceService(AccessMode.DRIVE), ECommerceService(AccessMode.DRIVE24)),
-                          openingDays = linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("tuesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))))
+                          openingDays = listOf(OpeningDay(MONDAY, listOf(ts("09:00", "20:00"))),
+                                               OpeningDay(TUESDAY, listOf(ts("09:00", "20:00"))),
+                                               OpeningDay(WEDNESDAY, listOf(ts("09:00", "20:00"))))
 )

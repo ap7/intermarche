@@ -1,0 +1,23 @@
+package com.intermarche.moninter.ui.timeslots
+
+import android.view.View
+import android.widget.TextView
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.utils.show
+
+class TimeSlotItemView(override val view: View) : ViewHolderDelegate<UiTimeSlotItem> {
+
+    private val timeSlotView = view.findViewById<TextView>(R.id.delivery_slot_picker_time)
+    private val timeSlotFeesView = view.findViewById<TextView>(R.id.delivery_slot_picker_fees)
+
+    override fun bindItem(item: UiTimeSlotItem) {
+        timeSlotView.text = item.label
+        if (item.slot.fees > 0) {
+            timeSlotFeesView.apply {
+                text = item.fees
+                show()
+            }
+        }
+    }
+}

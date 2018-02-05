@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.checkout
 
 import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.network.cart.toJson
+import com.intermarche.moninter.data.network.delivery.toCheckoutMethods
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPlacement

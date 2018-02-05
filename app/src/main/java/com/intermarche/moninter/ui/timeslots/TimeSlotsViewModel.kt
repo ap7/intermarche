@@ -1,11 +1,10 @@
 package com.intermarche.moninter.ui.timeslots
 
-import com.intermarche.moninter.data.network.checkout.toCheckoutMethods
+import com.intermarche.moninter.data.network.delivery.toCheckoutMethods
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.checkout.CheckoutMethods
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
-import com.intermarche.moninter.domain.checkout.Fee
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import io.reactivex.Single
@@ -19,16 +18,10 @@ class TimeSlotsViewModel(private val storeApi: StoreApi,
 
     var isSingleMode = false
 
-    var fees: List<Fee> = listOf()
-
     var driveDeliveryMethod: DeliveryMethod? = null
     var drive24DeliveryMethod: DeliveryMethod? = null
     var pickupDeliveryMethod: DeliveryMethod? = null
     var shippingDeliveryMethod: DeliveryMethod? = null
-
-    fun observeDriveStore(): Single<Store> {
-        return Single.create { emitter -> emitter.onSuccess(userProfile.getDriveStore()!!) }
-    }
 
     fun observeTimeSlots(): Single<CheckoutMethods> {
         return storeApi.storeTimeSlots(userProfile.getDriveStore()!!.id).map {

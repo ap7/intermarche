@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.timeslots
 
 import android.content.Context
 import android.os.Bundle
-import android.support.v7.app.AlertDialog
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.BaseActivity
@@ -13,7 +12,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 
-class TimeSlotsActivity : BaseActivity(R.layout.store_time_slots_activity) {
+class TimeSlotsActivity : BaseActivity(R.layout.time_slots_activity) {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<TimeSlotsActivity>()
@@ -22,7 +21,6 @@ class TimeSlotsActivity : BaseActivity(R.layout.store_time_slots_activity) {
     @Inject lateinit var viewModel: TimeSlotsViewModel
 
     private lateinit var layoutManager: TimeSlotsViewManager
-    private var dialog: AlertDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
@@ -34,8 +32,7 @@ class TimeSlotsActivity : BaseActivity(R.layout.store_time_slots_activity) {
                 .subscribe({
                                layoutManager = TimeSlotsViewManager(rootView,
                                                                     supportFragmentManager,
-                                                                    viewModel.sortedAccessModeList,
-                                                                    viewModel.isSingleMode)
+                                                                    viewModel)
                            },
                            { t ->
                                Timber.e(t)
@@ -45,10 +42,5 @@ class TimeSlotsActivity : BaseActivity(R.layout.store_time_slots_activity) {
 
     override fun onSupportNavigateUp(): Boolean {
         return finish().let { true }
-    }
-
-    override fun onPause() {
-        dialog?.dismiss()
-        super.onPause()
     }
 }

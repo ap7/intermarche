@@ -38,7 +38,7 @@ class NetworkCheckoutRepositoryTest {
             BehaviorSubject.createDefault(synchronizedItems)
         }
         given(checkoutApi.getDeliveryMethods(CheckoutRequestJson(ShoppingCartJson(synchronizedItems.toJson(), listOf()), "storeId"))).willAnswer {
-            Single.create<CheckoutResponseJson> {
+            Single.create<StoreDeliveryJson> {
                 it.onSuccess(data.json.responseCheckout)
             }
         }
@@ -78,7 +78,7 @@ class NetworkCheckoutRepositoryTest {
             BehaviorSubject.createDefault(synchronizedItems)
         }
         given(checkoutApi.getDeliveryMethods(CheckoutRequestJson(ShoppingCartJson(synchronizedItems.toJson(), listOf()), "storeId"))).willAnswer {
-            Single.create<CheckoutResponseJson> {
+            Single.create<StoreDeliveryJson> {
                 it.onError(Exception())
             }
         }

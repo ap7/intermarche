@@ -148,6 +148,7 @@ project.afterEvaluate {
                                            '**/ShoppingCartSyncer$ShoppingCartEvent.class',
                                            '**/ShoppingCart$Item.class',
                                            '**/DefaultNow.class',
+                                           '**/TimeSlotsView$Header.class'
 
 
                                 ])

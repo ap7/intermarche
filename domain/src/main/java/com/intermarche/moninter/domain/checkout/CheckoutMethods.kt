@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.checkout
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
+import org.parceler.ParcelProperty
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 
@@ -12,7 +13,8 @@ data class CheckoutMethods(
         val deliveryMethods: Map<AccessMode, DeliveryMethod>
 )
 
-data class DeliveryMethod(
+@Parcel(Parcel.Serialization.BEAN)
+data class DeliveryMethod @ParcelConstructor constructor(
         val accessMode: AccessMode,
         val serviceStatus: String?,
         val volumeFees: Double,
@@ -39,21 +41,25 @@ data class DeliveryMethod(
         val paymentsList: List<PaymentOption>,
         val hasMobileParking: Boolean) {
 
-
-    data class PaymentOption(val method: Method,
-                             val type: Type,
-                             val isBlockingOrderAmount: Boolean,
-                             val maxOrderAmount: Double,
-                             val isBlockingFirstOrderAmount: Boolean,
-                             val maxFirstOrderAmount: Double,
-                             val isBlockingAlcoholOrderAmount: Boolean,
-                             val maxAlcoholOrderAmount: Double,
-                             val paymentCardList: List<String>) {
+    @Parcel(Parcel.Serialization.BEAN)
+    data class PaymentOption @ParcelConstructor constructor(val method: Method,
+                                                            val type: Type,
+                                                            @ParcelProperty("blockingOrderAmount")
+                                                            val isBlockingOrderAmount: Boolean,
+                                                            val maxOrderAmount: Double,
+                                                            @ParcelProperty("blockingFirstOrderAmount")
+                                                            val isBlockingFirstOrderAmount: Boolean,
+                                                            val maxFirstOrderAmount: Double,
+                                                            @ParcelProperty("blockingAlcoholOrderAmount")
+                                                            val isBlockingAlcoholOrderAmount: Boolean,
+                                                            val maxAlcoholOrderAmount: Double,
+                                                            val paymentCardList: List<String>) {
         enum class Type { TERMINAL, ONLINE, PICKUP, DELIVERY }
         enum class Method { CARD, CHECK }
     }
 
-    data class Day(val date: LocalDate, val timeSlots: List<TimeSlot>)
+    @Parcel(Parcel.Serialization.BEAN)
+    data class Day @ParcelConstructor constructor(val date: LocalDate, val timeSlots: List<TimeSlot>)
 
     @Parcel(Parcel.Serialization.BEAN)
     data class TimeSlot @ParcelConstructor constructor(val start: ZonedDateTime,

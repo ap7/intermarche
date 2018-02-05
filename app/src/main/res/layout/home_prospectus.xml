@@ -39,22 +39,24 @@
                android:layout_height="67dp"
                android:layout_marginTop="@dimen/value_56dp"
                android:contentDescription="@null"
-               app:srcCompat="@drawable/ic_prospectus_empty"/>
+               app:srcCompat="@drawable/ic_prospectus_empty"
+               android:visibility="gone"/>
 
     <TextView android:id="@+id/home_prospectuses_empty_text"
               android:layout_width="wrap_content"
               android:layout_height="wrap_content"
-              android:padding="@dimen/value_16dp"
               android:gravity="center_horizontal"
+              android:padding="@dimen/value_16dp"
+              android:text="@string/home_prospectus_empty"
               android:textColor="@color/text_strong_shade"
-              android:text="@string/home_prospectus_empty"/>
+              android:visibility="gone"/>
 
-    <!-- Groups -->
-    <android.support.constraint.Group android:id="@+id/home_prospectuses_empty"
-                                      android:layout_width="wrap_content"
-                                      android:layout_height="wrap_content"
-                                      android:visibility="gone"
-                                      app:constraint_referenced_ids="home_prospectuses_empty_image, home_prospectuses_empty_text"
-                                      tools:visibility="visible"/>
-
+    <!-- Loading -->
+    <ProgressBar android:id="@+id/home_prospectuses_loading"
+                 android:layout_width="wrap_content"
+                 android:layout_height="wrap_content"
+                 android:layout_marginTop="@dimen/value_96dp"
+                 android:indeterminate="true"
+                 android:layout_gravity="center"
+                 android:visibility="gone"/>
 </LinearLayout>

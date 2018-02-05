@@ -12,21 +12,25 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.onDetached
 import com.intermarche.moninter.utils.show
+import timber.log.Timber
 
 class ProspectusesViewManager(view: View,
-                              private val emptyView: View,
                               private val onProspectusSelected: (UiProspectus) -> Unit) {
 
     private val listViewContainer by view.bindView<View>(R.id.home_prospectuses_list_container)
     private val listView by view.bindView<ViewGroup>(R.id.home_prospectuses_list)
+    private val emptyImageView by view.bindView<View>(R.id.home_prospectuses_empty_image)
+    private val emptyTextView by view.bindView<View>(R.id.home_prospectuses_empty_text)
+    private val loadingView by view.bindView<View>(R.id.home_prospectuses_loading)
+    private val allViews by lazy { listOf(emptyImageView, emptyTextView, listViewContainer, loadingView) }
 
     fun bindProspectuses(prospectusList: List<UiProspectus>) {
+        allViews.hide()
         if (prospectusList.isEmpty()) {
-            emptyView.show()
-            listViewContainer.go()
+            emptyImageView.show()
+            emptyTextView.show()
         } else {
             listViewContainer.show()
-            emptyView.go()
             // Fill views
             prospectusList.fold(listView.apply { removeAllViews() }, { acc, prospectus ->
                 acc.apply {
@@ -34,6 +38,16 @@ class ProspectusesViewManager(view: View,
                 }
             })
         }
+    }
+
+    fun onLoading() {
+        allViews.hide()
+        loadingView.show()
+    }
+
+    fun onError() {
+        allViews.hide()
+        Timber.d("ProspectusesViewManager.onError")
     }
 }
 
@@ -53,4 +67,6 @@ private class ProspectusViewManager(view: View, uiProspectus: UiProspectus,
         view.setOnClickListener { onProspectusSelected(uiProspectus) }
     }
 }
+
+private fun Iterable<View>.hide() = forEach { it.go() }
 

@@ -1,0 +1,23 @@
+package com.intermarche.moninter.utils.databinding
+
+import android.databinding.BindingAdapter
+import android.graphics.Typeface
+import android.support.annotation.DrawableRes
+import android.support.annotation.StringRes
+import android.widget.TextView
+
+@BindingAdapter("bold")
+fun setBold(view: TextView, bold: Boolean) {
+    val typeface = view.typeface
+    view.setTypeface(typeface, if (bold) Typeface.BOLD else Typeface.NORMAL)
+}
+
+@BindingAdapter("textRes")
+fun setTextResource(view: TextView, @StringRes stringRes: Int) {
+    view.setText(stringRes)
+}
+
+@BindingAdapter("drawableLeftRes", "drawableTopRes", "drawableRightRes", "drawableBottomRes", requireAll = false)
+fun drawableRes(view: TextView, @DrawableRes left: Int, @DrawableRes top: Int, @DrawableRes right: Int, @DrawableRes bottom: Int) {
+    view.setCompoundDrawablesWithIntrinsicBounds(left, top, right, bottom)
+}

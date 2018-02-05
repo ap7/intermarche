@@ -15,7 +15,7 @@ val ZONE_ID_PARIS: ZoneId = ZoneId.of("Europe/Paris")
 val defaultZone: ZoneId
     get() = ZoneId.systemDefault()
 
-fun now(): ZonedDateTime = ZonedDateTime.now()
+fun now(): ZonedDateTime = ZonedDateTime.now(ZONE_ID_PARIS)
 fun ZonedDateTime.toEpochMilli(): Long = toInstant().toEpochMilli()
 
 fun ZonedDateTime.format(formatter: DateTimeFormatter,

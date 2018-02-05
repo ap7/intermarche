@@ -3,6 +3,7 @@ package com.intermarche.moninter.utils
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.content.res.TypedArray
+import android.graphics.Rect
 import android.support.design.widget.TextInputLayout
 import android.support.v7.widget.PopupMenu
 import android.support.v7.widget.Toolbar
@@ -147,7 +148,7 @@ fun View.expand(then: (() -> Unit)? = null) {
             return true
         }
     }
-    a.duration = (initialLayoutHeight / context.resources.displayMetrics.density).toLong()
+    a.duration = 300
     a.setAnimationListener(object : Animation.AnimationListener {
         override fun onAnimationStart(animation: Animation?) {
         }
@@ -181,7 +182,7 @@ fun View.collapse(then: (() -> Unit)? = null) {
             return true
         }
     }
-    a.duration = (initialLayoutHeight / context.resources.displayMetrics.density).toLong()
+    a.duration = 300
     a.setAnimationListener(object : AnimationListener {
         override fun onAnimationRepeat(animation: Animation?) {
         }

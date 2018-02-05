@@ -43,6 +43,14 @@
                     layout="@layout/store_detail_header_and_map"
                     bind:model="@{model}"/>
 
+                <include
+                    layout="@layout/store_detail_type"
+                    bind:model="@{model}"/>
+
+                <include
+                    layout="@layout/store_detail_ecommerce"
+                    bind:eCommerceServices="@{model.eCommerceServices}"/>
+
                 <TextView
                     style="@style/AppTheme.TextAppearance.Title.Divider"
                     android:layout_width="match_parent"
@@ -58,10 +66,6 @@
                 <include
                     layout="@layout/store_detail_services"
                     bind:services="@{model.services}"/>
-
-                <include
-                    layout="@layout/store_detail_ecommerce"
-                    bind:eCommerceServices="@{model.eCommerceServices}"/>
 
             </LinearLayout>
 

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.utils.databinding
 
 import android.databinding.BindingAdapter
+import android.graphics.Rect
 import android.support.annotation.DrawableRes
 import android.view.View
 import android.widget.Button
@@ -23,7 +24,15 @@ fun addToggleFeature(button: Button, targetView: View) {
                     targetView.collapse { setDrawableRight(R.drawable.ic_keyboard_arrow_down) }
                 }
                 View.GONE -> {
-                    targetView.expand { setDrawableRight(R.drawable.ic_keyboard_arrow_up) }
+                    targetView.expand {
+                        setDrawableRight(R.drawable.ic_keyboard_arrow_up)
+                        val buttonRect = Rect()
+                        button.getDrawingRect(buttonRect)
+                        val targetRect = Rect()
+                        targetView.getDrawingRect(targetRect)
+                        targetRect.union(buttonRect)
+                        button.requestRectangleOnScreen(targetRect)
+                    }
                 }
             }
         }

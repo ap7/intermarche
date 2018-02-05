@@ -38,10 +38,10 @@
 
         <TextView
             android:id="@+id/store_access_mode_cell_title"
+            style="@style/AppTheme.TextAppearance.Title.Bold"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:ellipsize="end"
-            android:textColor="#1c1c1c"
             app:layout_constraintBottom_toTopOf="@+id/store_access_mode_cell_detail"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintRight_toRightOf="parent"

@@ -11,6 +11,8 @@ import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import org.junit.Test
 import org.threeten.bp.DayOfWeek
+import org.threeten.bp.DayOfWeek.TUESDAY
+import org.threeten.bp.DayOfWeek.WEDNESDAY
 import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 
@@ -65,5 +67,32 @@ class StoreOpeningViewModelTest {
         // Then
         assertThat(viewModel.isShown).isTrue()
         assertThat(viewModel.getCurrentOpenings(context)).isEqualTo("Closed now sentence")
+    }
+
+
+    @Test
+    fun should_be_today_when_provided_opening_matches_currentDay() {
+        // Given
+        val openingDay = OpeningDay(TUESDAY, listOf(TimeSlot(LocalTime.of(12, 0), LocalTime.of(18, 0))))
+        val today = TUESDAY
+
+        // When
+        val viewModel = StoreOpeningDayViewModel(openingDay, today)
+
+        // Then
+        assertThat(viewModel.isToday).isTrue()
+    }
+
+    @Test
+    fun should_not_be_today_when_provided_opening_does_not_match_currentDay() {
+        // Given
+        val openingDay = OpeningDay(WEDNESDAY, listOf(TimeSlot(LocalTime.of(12, 0), LocalTime.of(18, 0))))
+        val today = TUESDAY
+
+        // When
+        val viewModel = StoreOpeningDayViewModel(openingDay, today)
+
+        // Then
+        assertThat(viewModel.isToday).isFalse()
     }
 }

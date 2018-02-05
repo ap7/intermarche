@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools">
+    <data>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.store.StoreDetailViewModel"/>
+    </data>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="@color/white">
+        <TextView
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            tools:drawableLeft="@drawable/ic_online_store"
+            tools:text="Courses en magasin et en ligne"
+            textRes="@{model.storeCategory.labelRes}"
+            drawableLeftRes="@{model.storeCategory.drawableRes}"
+            android:drawablePadding="@dimen/value_8dp"
+            android:layout_margin="@dimen/value_8dp"
+            android:gravity="start|center_vertical"
+            />
+
+        <TextView
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/ic_cart"
+            android:text="@string/store_detail_my_fidelity_store"
+            android:drawablePadding="@dimen/value_8dp"
+            android:layout_margin="@dimen/value_8dp"
+            visible="@{model.isMyFidelityStore}"
+            android:gravity="start|center_vertical"
+            />
+    </LinearLayout>
+</layout>

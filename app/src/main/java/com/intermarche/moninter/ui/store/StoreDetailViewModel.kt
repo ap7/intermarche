@@ -4,9 +4,13 @@ import android.Manifest.permission
 import android.arch.lifecycle.ViewModel
 import android.content.Context
 import android.content.pm.PackageManager
+import android.support.annotation.DrawableRes
+import android.support.annotation.StringRes
 import android.support.v4.content.ContextCompat
 import android.view.View
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.isECommerce
+import com.intermarche.moninter.core.isPhysical
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
@@ -15,6 +19,9 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
+import com.intermarche.moninter.ui.store.UIStoreType.BOTH
+import com.intermarche.moninter.ui.store.UIStoreType.ECOMMERCE
+import com.intermarche.moninter.ui.store.UIStoreType.PHYSICAL
 import io.reactivex.Maybe
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
@@ -60,6 +67,14 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
     val openingDays = StoreOpeningViewModel(store.openingDays)
     val services = StoreServicesViewModel(store.services)
     val eCommerceServices = StoreECommerceServicesViewModel(store.eCommerceServices)
+
+    val isMyFidelityStore = userProfile.getLoyaltyStore()?.id == store.id
+
+    val storeCategory = when {
+        store.isECommerce() && store.isPhysical() -> BOTH
+        store.isECommerce() -> ECOMMERCE
+        else -> PHYSICAL
+    }
 
     /* *********************************************
      * Hooks
@@ -119,4 +134,10 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
         compositeDisposables.clear()
     }
 
+}
+
+enum class UIStoreType(@StringRes val labelRes: Int, @DrawableRes val drawableRes: Int) {
+    PHYSICAL(R.string.store_detail_physical_only, R.drawable.ic_store),
+    ECOMMERCE(R.string.store_detail_ecommerce_only, R.drawable.ic_online_store),
+    BOTH(R.string.store_detail_ecommerce_and_physical, R.drawable.ic_online_store);
 }

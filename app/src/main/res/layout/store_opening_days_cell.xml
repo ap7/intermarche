@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
     <data>
         <variable
@@ -9,61 +8,34 @@
             type="com.intermarche.moninter.ui.store.StoreOpeningDayViewModel"/>
     </data>
 
-    <android.support.constraint.ConstraintLayout
+    <LinearLayout
+        android:orientation="horizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="2dp"
-        android:paddingTop="2dp">
-
-        <android.support.constraint.Guideline
-            android:id="@+id/store_access_mode_cell_guideline"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_begin="72dp"
-            tools:layout_editor_absoluteX="72dp"
-            tools:layout_editor_absoluteY="0dp"/>
-
+        android:weightSum="12"
+        android:paddingRight="@dimen/value_8dp"
+        android:paddingLeft="@dimen/value_8dp">
 
         <TextView
             android:id="@+id/store_opening_days_cell_day"
+            style="@style/AppTheme.TextAppearance.OpeningDay"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="4"
             android:ellipsize="end"
-            android:lineSpacingExtra="6sp"
-            android:textColor="#1c1c1c"
-            android:textSize="14sp"
-            android:textStyle="normal"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_guideline"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_chainStyle="packed"
             tools:text="Lundi"
+            bold="@{model.isToday}"
             android:text="@{model.openingDay}"/>
-
-        <android.support.constraint.Guideline
-            android:id="@+id/store_access_mode_cell_center_guideline"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.41145834"/>
 
         <TextView
             android:id="@+id/store_opening_days_cell_hours"
+            style="@style/AppTheme.TextAppearance.OpeningDay"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="-1dp"
-            android:layout_marginRight="8dp"
-            android:fontFamily="sans-serif"
+            android:layout_weight="8"
             android:lineSpacingExtra="10sp"
-            android:textColor="#8a8b8a"
-            android:textSize="14sp"
-            android:textStyle="normal"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintLeft_toRightOf="@+id/store_access_mode_cell_center_guideline"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
             tools:text="09:00 - 20:00"
+            bold="@{model.isToday}"
             android:text="@{model.slots}"/>
-    </android.support.constraint.ConstraintLayout>
+    </LinearLayout>
 </layout>

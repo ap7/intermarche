@@ -4,6 +4,7 @@ import android.content.Context
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.uiFormat
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.Instant
@@ -21,7 +22,7 @@ class StoreOpeningViewModel(private val openings: List<OpeningDay>?) {
 
     val isShown = openings?.isNotEmpty() ?: false
 
-    val slots = openings?.map { StoreOpeningDayViewModel(it) }
+    val slots = openings?.map { StoreOpeningDayViewModel(it, now().dayOfWeek) }
 }
 
 /* *********************************************
@@ -57,10 +58,11 @@ fun List<OpeningDay>?.getOpeningHoursMsg(context: Context, now: Long): String {
 /**
  * Representation of an opening day
  */
-class StoreOpeningDayViewModel(day: OpeningDay) {
+class StoreOpeningDayViewModel(day: OpeningDay, currentDayOfWeek: DayOfWeek) {
     val openingDay = day.day.getDisplayName(FULL_STANDALONE, Locale.getDefault())
     val slots = day.slots.joinToString(
             separator = ", ",
             transform = { "${it.from.uiFormat()} - ${it.to.uiFormat()}" }
     )
+    val isToday: Boolean = currentDayOfWeek == day.day
 }

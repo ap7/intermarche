@@ -4,9 +4,14 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.Store.Contact
+import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
+import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.Companion
+import com.intermarche.moninter.ui.store.UIStoreType.BOTH
+import com.intermarche.moninter.ui.store.UIStoreType.PHYSICAL
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.inOrder
@@ -114,4 +119,40 @@ class StoreDetailViewModelTest {
         }
     }
 
+    @Test
+    fun should_be_my_fidelity_store_when_id_matches_my_fidelity_store() {
+        // Given
+        given(userProfile.getLoyaltyStore()).willReturn(store)
+        val viewModel = StoreDetailViewModel(locationSource, userProfile, store, StoreType.DRIVE)
+
+        // When
+        val isFidStore = viewModel.isMyFidelityStore
+
+        // Then
+        Truth.assertThat(isFidStore).isTrue()
+    }
+
+    @Test
+    fun should_get_type_BOTH_when_store_has_both_ecommerce_and_physical() {
+        // Given
+        val viewModel = StoreDetailViewModel(locationSource, userProfile, store.copy(eCommerceServices = listOf(ECommerceService(DRIVE24))), StoreType.DRIVE)
+
+        // When
+        val storeCategory = viewModel.storeCategory
+
+        // Then
+        Truth.assertThat(storeCategory).isEqualTo(BOTH)
+    }
+
+    @Test
+    fun should_get_type_PHYSICAL_when_store_has_no_ecommerce() {
+        // Given
+        val viewModel = StoreDetailViewModel(locationSource, userProfile, store.copy(eCommerceServices = emptyList()), StoreType.DRIVE)
+
+        // When
+        val storeCategory = viewModel.storeCategory
+
+        // Then
+        Truth.assertThat(storeCategory).isEqualTo(PHYSICAL)
+    }
 }

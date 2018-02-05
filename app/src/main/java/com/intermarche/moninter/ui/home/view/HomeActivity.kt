@@ -8,6 +8,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.safeSubscribe
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -34,11 +35,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val homeStoreLayout by bindView<HomeStoreLayout>(R.id.home_store_layout)
     private val prospectusesViewManager by lazy {
-        with(findViewById<View>(R.id.home_prospectuses)) {
-            ProspectusesViewManager(findViewById<View>(R.id.home_prospectuses_list_container),
-                                    findViewById<View>(R.id.home_prospectuses_empty),
-                                    { uiProspectus -> openCustomTab(uiProspectus.catalogUrl) })
-        }
+        ProspectusesViewManager(findViewById<View>(R.id.home_prospectuses),
+                                { uiProspectus -> openCustomTab(uiProspectus.catalogUrl) })
     }
 
     private val disposables = CompositeDisposable()
@@ -74,7 +72,13 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         disposables += viewModel.observeProspectuses()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ prospectuses -> prospectusesViewManager.bindProspectuses(prospectuses) },
+                .subscribe({ state ->
+                               when {
+                                   state.success -> prospectusesViewManager.bindProspectuses(state.asSuccess().data)
+                                   state.loading -> prospectusesViewManager.onLoading()
+                                   state.error -> prospectusesViewManager.onError()
+                               }
+                           },
                            { error -> Timber.w(error) })
     }
 

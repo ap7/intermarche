@@ -136,10 +136,10 @@ class IntermarcheOnlinePreferencesTest {
                                                                   townLabel = ""),
                                                 contact = null,
                                                 distance = 1234,
-                                                eCommerceServices = null,
+                                                eCommerceServices = emptyList(),
                                                 modelLabel = "",
                                                 openingDays = null,
-                                                services = null,
+                                                services = emptyList(),
                                                 tradeNameLabel = "")
 
 

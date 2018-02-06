@@ -201,8 +201,8 @@ class StoreExtensionTest {
                           openingDays = linkedMapOf("monday" to mutableListOf(TimeSlot("09:00", "20:00")),
                                                     "tuesday" to mutableListOf(TimeSlot("09:00", "20:00")),
                                                     "wednesday" to mutableListOf(TimeSlot("09:00", "20:00"))),
-                          services = null,
-                          eCommerceServices = null)
+                          services = emptyList(),
+                          eCommerceServices = emptyList())
 
         val now = ZonedDateTime.of(LocalDateTime.of(2017, Month.DECEMBER, 21, 8, 0), ZONE_ID_PARIS)
         Truth.assertThat(store.openTill(now.toEpochMilli())).isNull()
@@ -229,8 +229,8 @@ class StoreExtensionTest {
                                                     "tuesday" to mutableListOf(TimeSlot("09:00", "20:00")),
                                                     "wednesday" to mutableListOf(TimeSlot("09:00", "20:00")),
                                                     "thursday" to mutableListOf()),
-                          services = null,
-                          eCommerceServices = null)
+                          services = emptyList(),
+                          eCommerceServices = emptyList())
 
         val now = ZonedDateTime.of(LocalDateTime.of(2017, Month.DECEMBER, 21, 10, 0), ZONE_ID_PARIS)
         Truth.assertThat(store.openTill(now.toEpochMilli())).isNull()

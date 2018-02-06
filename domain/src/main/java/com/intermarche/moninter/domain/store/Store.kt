@@ -10,8 +10,8 @@ data class Store @ParcelConstructor constructor(
         val modelLabel: String,
         val contact: Contact?,
         val address: Address,
-        val services: List<Service>?,
-        val eCommerceServices: List<ECommerceService>?,
+        val services: List<Service>,
+        val eCommerceServices: List<ECommerceService>,
         val openingDays: LinkedHashMap<String, MutableList<TimeSlot>>?,
         val distance: Int?) {
 

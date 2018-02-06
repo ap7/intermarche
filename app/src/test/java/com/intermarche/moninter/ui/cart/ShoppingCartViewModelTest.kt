@@ -79,10 +79,10 @@ class ShoppingCartViewModelTest {
                                                 townLabel = ""),
                               contact = null,
                               distance = 1234,
-                              eCommerceServices = null,
+                              eCommerceServices = emptyList(),
                               modelLabel = "",
                               openingDays = null,
-                              services = null,
+                              services = emptyList(),
                               tradeNameLabel = "")
 
     private fun deliveryMethod(minAmount: Double) = DeliveryMethod(accessMode = AccessMode.SHIPPING,

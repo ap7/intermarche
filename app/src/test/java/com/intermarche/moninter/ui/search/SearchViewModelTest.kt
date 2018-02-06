@@ -383,10 +383,10 @@ class SearchViewModelTest {
                                                                   townLabel = ""),
                                                 contact = null,
                                                 distance = 1234,
-                                                eCommerceServices = null,
+                                                eCommerceServices = emptyList(),
                                                 modelLabel = "",
                                                 openingDays = null,
-                                                services = null,
+                                                services = emptyList(),
                                                 tradeNameLabel = "")
 
     private fun mockedRandomProductFixedEan(int: Int): Product {

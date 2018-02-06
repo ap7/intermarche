@@ -7,20 +7,24 @@ import org.junit.Test
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.LocalTime
+import org.threeten.bp.OffsetDateTime
+import org.threeten.bp.ZoneOffset
 import org.threeten.bp.ZonedDateTime
 
 class AppModuleGsonTest {
 
     @Test
-    fun should_read_zoned_date_time_correctly_when_format_matches() {
+    fun should_read_zoned_and_offset_date_time_correctly_when_format_matches() {
         // Given
         val gson = AppModule(mock()).provideGson()
 
         // When
         val zonedDateTime = gson.fromJson("\"2018-02-05T10:56:00+01:00\"", ZonedDateTime::class.java)
+        val offsetDateTime = gson.fromJson("\"2018-02-05T10:56:00+01:00\"", OffsetDateTime::class.java)
 
         // Then
         Truth.assertThat(zonedDateTime.toInstant()).isEqualTo(ZonedDateTime.of(2018, 2, 5, 10, 56, 0, 0, ZONE_ID_PARIS).toInstant())
+        Truth.assertThat(offsetDateTime).isEqualTo(OffsetDateTime.of(2018, 2, 5, 10, 56, 0, 0, ZoneOffset.ofHours(1)))
     }
 
     @Test
@@ -61,15 +65,17 @@ class AppModuleGsonTest {
     }
 
     @Test
-    fun should_format_zonedDateTime_as_offset_time_when_non_null_date_provided() {
+    fun should_format_offset_and_zonedDateTime_as_offset_time_when_non_null_date_provided() {
         // Given
         val gson = AppModule(mock()).provideGson()
 
         // When
-        val formatted = gson.toJson(ZonedDateTime.of(2018, 2, 5, 11, 36, 0, 0, ZONE_ID_PARIS))
+        val zoneFormatted = gson.toJson(ZonedDateTime.of(2018, 2, 5, 11, 36, 0, 0, ZONE_ID_PARIS))
+        val offsetFormatted = gson.toJson(OffsetDateTime.of(2018, 2, 5, 11, 36, 0, 0, ZoneOffset.ofHours(1)))
 
         // Then
-        Truth.assertThat(formatted).isEqualTo("\"2018-02-05T11:36:00+01:00\"")
+        Truth.assertThat(zoneFormatted).isEqualTo("\"2018-02-05T11:36:00+01:00\"")
+        Truth.assertThat(offsetFormatted).isEqualTo("\"2018-02-05T11:36:00+01:00\"")
     }
 
     @Test

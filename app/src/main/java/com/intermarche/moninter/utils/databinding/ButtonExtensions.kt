@@ -9,9 +9,16 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.collapse
 import com.intermarche.moninter.utils.expand
+import com.intermarche.moninter.utils.setDrawableRight
 
 /**
  * Expand or collapse target view on button click.
+ * Use it inside XML by simply adding :
+ * ```
+ *     toggleView="@{refOfMyView}"
+ * ```
+ * ...where `refOfMyView` is the R.id name of the referenced view in camelCase. In case of doubt, use AndroidStudio
+ * completion.
  */
 @BindingAdapter("toggleView")
 fun addToggleFeature(button: Button, targetView: View) {
@@ -38,9 +45,4 @@ fun addToggleFeature(button: Button, targetView: View) {
         }
     }
 
-}
-
-private fun TextView.setDrawableRight(@DrawableRes drawableRes: Int) {
-    val compoundDrawables = compoundDrawables
-    setCompoundDrawablesWithIntrinsicBounds(compoundDrawables[0], compoundDrawables[1], context.getDrawable(drawableRes), compoundDrawables[3])
 }

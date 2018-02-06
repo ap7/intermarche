@@ -2,9 +2,37 @@
 <com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary android:id="@id/toolbar_shopping_cart_summary"
                                                                      xmlns:android="http://schemas.android.com/apk/res/android"
                                                                      xmlns:tools="http://schemas.android.com/tools"
-                                                                     android:layout_width="wrap_content"
-                                                                     android:layout_height="@dimen/value_40dp"
-                                                                     android:layout_gravity="center"
-                                                                     android:padding="@dimen/value_8dp"
-                                                                     android:textSize="16sp"
-                                                                     tools:text="167,99 €"/>
+                                                                     android:layout_width="76dp"
+                                                                     android:layout_height="@dimen/value_56dp"
+                                                                     android:background="?colorAccent"
+                                                                     android:foreground="?selectableItemBackground"
+                                                                     tools:context=".ui.home.view.HomeActivity">
+
+    <TextView android:id="@+id/cart_summary_price"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_gravity="center"
+              android:drawablePadding="2dp"
+              android:drawableTop="@drawable/ic_cart_summary"
+              android:fontFamily="@font/intermarche_bold"
+              android:gravity="center_horizontal"
+              android:textColor="@color/white"
+              android:textSize="12sp"
+              android:textStyle="bold"
+              tools:text="167,99 €"/>
+
+    <TextView android:id="@+id/cart_summary_item_count"
+              android:layout_width="20dp"
+              android:layout_height="20dp"
+              android:layout_gravity="end"
+              android:layout_marginEnd="18dp"
+              android:layout_marginTop="4dp"
+              android:background="@drawable/bg_cart_item_count"
+              android:fontFamily="@font/intermarche_bold"
+              android:gravity="center"
+              android:textColor="?colorAccent"
+              android:textSize="10sp"
+              android:textStyle="bold"
+              tools:text="99"/>
+
+</com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary>

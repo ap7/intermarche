@@ -16,7 +16,6 @@
             android:layout_height="match_parent"
             android:gravity="end"
             android:orientation="horizontal"
-            android:paddingEnd="16dp"
             android:paddingStart="16dp">
 
             <ImageView

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.timeslots
+package com.intermarche.moninter.ui.store.delivery
 
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
@@ -6,9 +6,9 @@ import android.support.v7.widget.RecyclerView
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.checkout.DeliveryMethod
-import com.intermarche.moninter.domain.checkout.availableSlots
-import com.intermarche.moninter.domain.checkout.format
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.availableSlots
+import com.intermarche.moninter.domain.store.delivery.format
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
@@ -22,8 +22,8 @@ class TimeSlotsView(private val view: RecyclerView,
     private val adapter by unsafeLazy {
         ArrayAdapter<Item>(MixedDelegate(
                 Binder<Item, UiTimeSlotItem>(R.id.type_delivery_slot_item,
-                                                 R.layout.delivery_slot_list_item,
-                                                 { view -> TimeSlotItemView(view) }
+                                             R.layout.delivery_slot_list_item,
+                                             { view -> TimeSlotItemView(view) }
                 ),
                 Binder<Item, Header>(R.id.type_delivery_slot_header,
                                      R.layout.delivery_slot_list_header,
@@ -47,17 +47,16 @@ class TimeSlotsView(private val view: RecyclerView,
                 day.availableSlots.takeIf { it.isNotEmpty() }?.forEach { slot -> add(UiTimeSlotItem(slot)) }
             }
         }
-        adapter.setItems(listItems, notifyChanges = false)
+        adapter.setItems(listItems)
     }
 
     /* ***************** */
     /*       Header      */
     /* ***************** */
 
-    private fun computeHeaderCount(availableSlotsCount: Int, totalSlotsCount: Int): String {
-        if (availableSlotsCount == 0) return view.context.getString(R.string.delivery_slot_picker_list_header_full)
-        return view.context.resources.getQuantityString(R.plurals.delivery_slot_picker_list_header_count, availableSlotsCount, availableSlotsCount, totalSlotsCount)
-    }
+    private fun computeHeaderCount(availableSlotsCount: Int, totalSlotsCount: Int) =
+            if (availableSlotsCount == 0) view.context.getString(R.string.delivery_slot_picker_list_header_full)
+            else view.context.resources.getQuantityString(R.plurals.delivery_slot_picker_list_header_count, availableSlotsCount, availableSlotsCount, totalSlotsCount)
 
     data class Header(val day: CharSequence, val count: CharSequence) : Item {
         override val viewType = R.id.type_delivery_slot_header

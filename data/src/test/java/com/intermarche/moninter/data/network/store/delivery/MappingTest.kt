@@ -1,9 +1,9 @@
-package com.intermarche.moninter.data.network.delivery
+package com.intermarche.moninter.data.network.store.delivery
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.checkout.Data
-import com.intermarche.moninter.domain.checkout.CheckoutMethods
-import com.intermarche.moninter.domain.checkout.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
@@ -30,7 +30,7 @@ class MappingTest {
         val checkoutMethods = data.json.responseCheckout.toCheckoutMethods()
 
         Truth.assertThat(checkoutMethods).isEqualTo(
-                CheckoutMethods(isDiscountActive = true,
+                DeliveryMethods(isDiscountActive = true,
                                 isLoyaltyActive = true,
                                 deliveryMethods = mapOf(DRIVE24 to data.domain.drive24Option,
                                                         SHIPPING to data.domain.shippingOption))
@@ -44,7 +44,7 @@ class MappingTest {
                                                               drive24 = data.json.responseDrive24,
                                                               drive = data.json.responseDrive24,
                                                               pickup = data.json.responseShipping)
-        val expected = CheckoutMethods(isDiscountActive = true,
+        val expected = DeliveryMethods(isDiscountActive = true,
                                        isLoyaltyActive = true,
                                        deliveryMethods = mapOf(DRIVE24 to data.domain.drive24Option,
                                                                SHIPPING to data.domain.shippingOption,
@@ -71,7 +71,7 @@ class MappingTest {
                                                        drive = null,
                                                        drive24 = null,
                                                        pickup = null)
-        val expected = CheckoutMethods(isDiscountActive = false,
+        val expected = DeliveryMethods(isDiscountActive = false,
                                        isLoyaltyActive = false,
                                        deliveryMethods = mapOf())
         // Then

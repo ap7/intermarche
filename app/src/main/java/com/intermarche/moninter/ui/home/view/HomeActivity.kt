@@ -16,7 +16,7 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
-import com.intermarche.moninter.ui.timeslots.TimeSlotsActivity
+import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector

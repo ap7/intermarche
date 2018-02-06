@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.checkout
 
 import com.intermarche.moninter.data.network.HttpApiFactory
-import com.intermarche.moninter.data.network.delivery.StoreDeliveryJson
+import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
 
 import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.utils.mock

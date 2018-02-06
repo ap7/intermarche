@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.checkout
 
-import com.intermarche.moninter.data.network.delivery.OrderResponseJson
-import com.intermarche.moninter.data.network.delivery.StoreDeliveryJson
+import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
+import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
 import io.reactivex.Single
 import retrofit2.http.Body
 import retrofit2.http.POST

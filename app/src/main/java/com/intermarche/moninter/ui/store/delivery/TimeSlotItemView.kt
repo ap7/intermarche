@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.timeslots
+package com.intermarche.moninter.ui.store.delivery
 
 import android.view.View
 import android.widget.TextView

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 
 data class OrderPlacement(val storeId: String,
                           val usedCreditNote: Boolean = false,

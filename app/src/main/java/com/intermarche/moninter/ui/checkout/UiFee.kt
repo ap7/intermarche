@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.checkout
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.domain.checkout.Amount
-import com.intermarche.moninter.domain.checkout.Fee
+import com.intermarche.moninter.domain.store.delivery.Amount
+import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale

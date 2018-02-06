@@ -27,7 +27,7 @@
             android:id="@+id/time_slots_tablayout"
             style="@style/AppTheme.TabLayout"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/value_48dp"
+            android:layout_height="@dimen/min_touch"
             app:tabMode="fixed">
 
         </android.support.design.widget.TabLayout>

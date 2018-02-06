@@ -2,8 +2,12 @@ package com.intermarche.moninter.ui.checkout
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.checkout.Amount
-import com.intermarche.moninter.domain.checkout.Fee
+import com.intermarche.moninter.domain.store.delivery.Amount
+import com.intermarche.moninter.domain.store.delivery.Fee
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
 import com.intermarche.moninter.system.StringResource
 import org.junit.Before
 import org.junit.Test
@@ -64,7 +68,7 @@ class UiFeeTest {
     @Test
     fun should_be_delivery_fee() {
         // Given
-        val fee = Fee(Fee.Type.DELIVERY, Amount(1.0))
+        val fee = Fee(DELIVERY, Amount(1.0))
         val expected = UiFee("Livraison", "+1,00 €")
         //Then
         Truth.assertThat(fee.toUiFee(stringResource, locale)).isEqualTo(expected)
@@ -73,7 +77,7 @@ class UiFeeTest {
     @Test
     fun should_be_volume_fee() {
         // Given
-        val fee = Fee(Fee.Type.VOLUME, Amount(1.0))
+        val fee = Fee(VOLUME, Amount(1.0))
         val expected = UiFee("Liquides lourds", "+1,00 €", "Parce que plus une commande est lourde, plus on met de temps à la livrer.")
         //Then
         Truth.assertThat(fee.toUiFee(stringResource, locale)).isEqualTo(expected)
@@ -82,7 +86,7 @@ class UiFeeTest {
     @Test
     fun should_be_preparation_fee() {
         // Given
-        val fee = Fee(Fee.Type.PREPARATION, Amount(1.0, isFree = true))
+        val fee = Fee(PREPARATION, Amount(1.0, isFree = true))
         val expected = UiFee("Préparation", "Offert")
         //Then
         Truth.assertThat(fee.toUiFee(stringResource, locale)).isEqualTo(expected)
@@ -91,7 +95,7 @@ class UiFeeTest {
     @Test
     fun should_be_location_fee() {
         // Given
-        val fee = Fee(Fee.Type.LOCATION, Amount(1.0))
+        val fee = Fee(LOCATION, Amount(1.0))
         val expected = UiFee("Étages", "+1,00 €", "Parce que nos livreurs sont à la hauteur, même sans ascenseur.")
         //Then
         Truth.assertThat(fee.toUiFee(stringResource, locale)).isEqualTo(expected)
@@ -100,7 +104,7 @@ class UiFeeTest {
     @Test
     fun should_be_delivery_payment_fee() {
         // Given
-        val fee = Fee(Fee.Type.DELIVERY, Amount(1.0))
+        val fee = Fee(DELIVERY, Amount(1.0))
         val expected = UiPaymentFee(fee.type, "1,00 €")
         //Then
         Truth.assertThat(fee.toUiPaymentFee(stringResource, locale)).isEqualTo(expected)
@@ -109,7 +113,7 @@ class UiFeeTest {
     @Test
     fun should_be_volume_payment_fee() {
         // Given
-        val fee = Fee(Fee.Type.VOLUME, Amount(21.0))
+        val fee = Fee(VOLUME, Amount(21.0))
         val expected = UiPaymentFee(fee.type, "21,00 €")
         //Then
         Truth.assertThat(fee.toUiPaymentFee(stringResource, locale)).isEqualTo(expected)
@@ -118,7 +122,7 @@ class UiFeeTest {
     @Test
     fun should_be_preparation_payment_fee() {
         // Given
-        val fee = Fee(Fee.Type.PREPARATION, Amount(1.0, isFree = true))
+        val fee = Fee(PREPARATION, Amount(1.0, isFree = true))
         val expected = UiPaymentFee(fee.type, "Offert")
         //Then
         Truth.assertThat(fee.toUiPaymentFee(stringResource, locale)).isEqualTo(expected)
@@ -127,7 +131,7 @@ class UiFeeTest {
     @Test
     fun should_be_location_payment_fee() {
         // Given
-        val fee = Fee(Fee.Type.LOCATION, Amount(1.0))
+        val fee = Fee(LOCATION, Amount(1.0))
         val expected = UiPaymentFee(fee.type, "1,00 €")
         //Then
         Truth.assertThat(fee.toUiPaymentFee(stringResource, locale)).isEqualTo(expected)

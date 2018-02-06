@@ -2,10 +2,10 @@ package com.intermarche.moninter.data.network.checkout
 
 import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.network.cart.toJson
-import com.intermarche.moninter.data.network.delivery.OrderResponseJson
-import com.intermarche.moninter.data.network.delivery.StoreDeliveryJson
+import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
+import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.utils.given
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
@@ -62,7 +62,7 @@ class NetworkCheckoutRepositoryTest {
             }
         }
         //when
-        val observer = TestObserver<CheckoutMethods>()
+        val observer = TestObserver<DeliveryMethods>()
         checkoutStoreRepository.getDeliveryMethods("storeId").subscribe(observer)
         //then
         observer.assertValueCount(1)

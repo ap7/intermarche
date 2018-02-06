@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data.network.store
 
-import com.intermarche.moninter.data.network.delivery.StoreDeliveryJson
+import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
 import io.reactivex.Single
 import retrofit2.Response
 import retrofit2.http.GET

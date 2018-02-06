@@ -73,7 +73,7 @@ import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.LocationProvider
 import com.intermarche.moninter.ui.store.LocationSource
 import com.intermarche.moninter.ui.store.StoreDetailViewModel
-import com.intermarche.moninter.ui.timeslots.TimeSlotsViewModel
+import com.intermarche.moninter.ui.store.delivery.TimeSlotsViewModel
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
 import dagger.Provides

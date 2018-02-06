@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.checkout
 
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.checkout.DeliveryMethod.PaymentOption
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
 import com.intermarche.moninter.system.StringResource
 
 data class UiPaymentOption(val label: String, val value: PaymentOption) {

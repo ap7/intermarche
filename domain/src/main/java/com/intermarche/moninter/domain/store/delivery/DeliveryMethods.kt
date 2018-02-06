@@ -1,4 +1,4 @@
-package com.intermarche.moninter.domain.checkout
+package com.intermarche.moninter.domain.store.delivery
 
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import org.parceler.Parcel
@@ -7,7 +7,7 @@ import org.parceler.ParcelProperty
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 
-data class CheckoutMethods(
+data class DeliveryMethods(
         val isLoyaltyActive: Boolean,
         val isDiscountActive: Boolean,
         val deliveryMethods: Map<AccessMode, DeliveryMethod>

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.network.delivery
+package com.intermarche.moninter.data.network.store.delivery
 
 import com.google.gson.annotations.SerializedName
 

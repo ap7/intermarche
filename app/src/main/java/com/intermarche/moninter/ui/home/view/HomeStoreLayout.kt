@@ -9,6 +9,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.computeOpenTillMessage
 import com.intermarche.moninter.core.decorateStoreName
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.showPopupMenu
@@ -32,7 +33,8 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
         setOnClickListener { onStoreDetailsClickListener() }
 
         homeStoreMore.setOnClickListener { view ->
-            view.showPopupMenu(R.menu.home_store_menu) { item ->
+            val menu = if (store.eCommerceIsAvailable()) R.menu.home_store_menu else R.menu.home_store_no_ecommerce_menu
+            view.showPopupMenu(menu) { item ->
                 when (item.itemId) {
                     R.id.home_store_menu_change -> onChangeStoreClickListener()
                     R.id.home_store_menu_time_slots -> onTimeSlotsClickListener()

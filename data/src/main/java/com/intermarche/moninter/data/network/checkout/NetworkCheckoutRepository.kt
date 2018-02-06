@@ -2,8 +2,8 @@ package com.intermarche.moninter.data.network.checkout
 
 import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.network.cart.toJson
-import com.intermarche.moninter.data.network.delivery.toCheckoutMethods
-import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
@@ -20,7 +20,7 @@ class NetworkCheckoutRepository(private val checkoutApi: CheckoutApi, private va
                 }
     }
 
-    override fun getDeliveryMethods(storeId: String): Single<CheckoutMethods> {
+    override fun getDeliveryMethods(storeId: String): Single<DeliveryMethods> {
         return cartSyncer.observeLastSynchronizationResult()
                 .firstOrError()
                 .flatMap { cartSnapshot ->

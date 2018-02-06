@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.asObservable
-import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
@@ -41,16 +41,16 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
         shoppingCart.clear()
     }
 
-    fun observeDeliverySlots(): Single<CheckoutMethods> {
+    fun observeDeliverySlots(): Single<DeliveryMethods> {
         return checkoutRepository.getDeliveryMethods(userProfile.getDriveStore()!!.id)
                 .map { validateCart(it) }
     }
 
     fun isUserLoggedIn() = userProfile.containsAccount()
 
-    private fun validateCart(checkoutMethods: CheckoutMethods): CheckoutMethods {
-        val minAmount = checkoutMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount ?: throw NoDeliveryOptionsException()
-        return if (minAmount <= shoppingCart.totalPrice) checkoutMethods else throw MinimumOrderAmountNotReachedException(PriceFormatter.format(locale, currency, minAmount))
+    private fun validateCart(deliveryMethods: DeliveryMethods): DeliveryMethods {
+        val minAmount = deliveryMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount ?: throw NoDeliveryOptionsException()
+        return if (minAmount <= shoppingCart.totalPrice) deliveryMethods else throw MinimumOrderAmountNotReachedException(PriceFormatter.format(locale, currency, minAmount))
     }
 
     fun getCartSummary(): ShoppingCartSummary {

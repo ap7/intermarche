@@ -1,22 +1,13 @@
 package com.intermarche.moninter.data.network.checkout
 
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
-import com.intermarche.moninter.data.network.delivery.DeliveryMethodJson
-import com.intermarche.moninter.data.network.delivery.OrderResponseJson
-import com.intermarche.moninter.data.network.delivery.StoreDeliveryJson
-import com.intermarche.moninter.domain.checkout.CheckoutMethods
-import com.intermarche.moninter.domain.checkout.DeliveryMethod
-import com.intermarche.moninter.domain.checkout.DeliveryMethod.PaymentOption.Type
+import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
-import com.intermarche.moninter.utils.ZONE_ID_PARIS
-import com.intermarche.moninter.utils.defaultZone
-import org.threeten.bp.LocalDate
-import org.threeten.bp.LocalTime
-import org.threeten.bp.ZonedDateTime
-import org.threeten.bp.format.DateTimeFormatter
 
 
 internal fun OrderPlacement.toJson(shoppingCart: LastSynchronizedShoppingCartJson) = OrderRequestJson(

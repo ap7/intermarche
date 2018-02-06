@@ -23,7 +23,7 @@ import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
-import com.intermarche.moninter.ui.timeslots.TimeSlotsActivity
+import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import dagger.Component
 import javax.inject.Singleton
 

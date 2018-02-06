@@ -1,11 +1,13 @@
 package com.intermarche.moninter.data.network.checkout
 
-import com.intermarche.moninter.data.network.delivery.DeliveryMethodJson
-import com.intermarche.moninter.data.network.delivery.OrderResponseJson
-import com.intermarche.moninter.data.network.delivery.StoreDeliveryJson
-import com.intermarche.moninter.domain.checkout.DeliveryMethod
+import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson
+import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
+import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
@@ -180,7 +182,7 @@ class Data {
                                     freeShipping = false)
         }
 
-        val drive24Option = DeliveryMethod(accessMode = Store.AccessMode.DRIVE24,
+        val drive24Option = DeliveryMethod(accessMode = DRIVE24,
                                            serviceStatus = "Actif",
                                            volumeFees = 0.0,
                                            locationFees = 0.0,
@@ -205,7 +207,7 @@ class Data {
                                            daysList = listOf(day1, day2),
                                            paymentsList = listOf(payment),
                                            hasMobileParking = false)
-        val shippingOption = DeliveryMethod(accessMode = Store.AccessMode.SHIPPING,
+        val shippingOption = DeliveryMethod(accessMode = SHIPPING,
                                             serviceStatus = "Actif",
                                             volumeFees = 0.0,
                                             locationFees = 0.0,

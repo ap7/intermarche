@@ -2,20 +2,14 @@ package com.intermarche.moninter.data.network.checkout
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
-import com.intermarche.moninter.data.network.delivery.DeliveryMethodJson
-import com.intermarche.moninter.data.network.delivery.OrderResponseJson
-import com.intermarche.moninter.domain.checkout.CheckoutMethods
-import com.intermarche.moninter.domain.checkout.DeliveryMethod
+import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
-import org.threeten.bp.LocalDate
-import org.threeten.bp.LocalTime
-import org.threeten.bp.ZonedDateTime
 
 class MappingTest {
 

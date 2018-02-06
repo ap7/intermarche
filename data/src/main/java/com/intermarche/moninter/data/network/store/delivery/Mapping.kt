@@ -1,7 +1,7 @@
-package com.intermarche.moninter.data.network.delivery
+package com.intermarche.moninter.data.network.store.delivery
 
-import com.intermarche.moninter.domain.checkout.CheckoutMethods
-import com.intermarche.moninter.domain.checkout.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
@@ -14,8 +14,8 @@ import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
 
-fun StoreDeliveryJson.toCheckoutMethods(): CheckoutMethods {
-    return CheckoutMethods(
+fun StoreDeliveryJson.toCheckoutMethods(): DeliveryMethods {
+    return DeliveryMethods(
             isLoyaltyActive = isLoyaltyActive ?: false,
             isDiscountActive = isDiscountActive ?: false,
             deliveryMethods = mutableMapOf<AccessMode, DeliveryMethod>().apply {

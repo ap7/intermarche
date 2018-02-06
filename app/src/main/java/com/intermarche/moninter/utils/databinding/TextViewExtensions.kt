@@ -18,6 +18,6 @@ fun setTextResource(view: TextView, @StringRes stringRes: Int) {
 }
 
 @BindingAdapter("drawableLeftRes", "drawableTopRes", "drawableRightRes", "drawableBottomRes", requireAll = false)
-fun drawableRes(view: TextView, @DrawableRes left: Int, @DrawableRes top: Int, @DrawableRes right: Int, @DrawableRes bottom: Int) {
-    view.setCompoundDrawablesWithIntrinsicBounds(left, top, right, bottom)
+fun drawableRes(view: TextView, @DrawableRes left: Int?, @DrawableRes top: Int?, @DrawableRes right: Int?, @DrawableRes bottom: Int?) {
+    view.setCompoundDrawablesWithIntrinsicBounds(left ?: 0, top ?: 0, right ?: 0, bottom ?: 0)
 }

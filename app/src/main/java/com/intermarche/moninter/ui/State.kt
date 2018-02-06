@@ -1,5 +1,8 @@
 package com.intermarche.moninter.ui
 
+import io.reactivex.Observable
+import timber.log.Timber
+
 sealed class State<T>(val loading: Boolean = false,
                       val success: Boolean = false,
                       val error: Boolean = false) {
@@ -10,10 +13,26 @@ sealed class State<T>(val loading: Boolean = false,
 }
 
 // Factory helper methods
-fun <T> T.toSuccess() = State.Success(this)
+fun <T> T.toState(): State<T> = State.Success(this)
 
-fun <T> Throwable.toError() = State.Error<T>(this)
-fun <T> loading() = State.Loading<T>()
+fun <T> Throwable.toState(): State<T> = State.Error<T>(this)
+fun <T> loading(): State<T> = State.Loading<T>()
+
+fun <T> Observable<T>.mapState(): Observable<State<T>> = map { item -> item.toState() }
+        .startWith(loading())
+        .onErrorResumeNext { throwable: Throwable ->
+            Timber.w(throwable)
+            Observable.just(throwable.toState())
+        }
+
+fun <T> Observable<T>.mapStateWithRetry(retry: Observable<*>): Observable<State<T>> = map { item -> item.toState() }
+        .startWith(loading())
+        .onErrorResumeNext { throwable: Throwable ->
+            Timber.w(throwable)
+            Observable.just<State<T>>(throwable.toState())
+                    .concatWith(Observable.error(throwable))
+        }
+        .retryWhen { retry }
 
 // Cast helper methods
 fun <T> State<T>.asSuccess() = this as State.Success

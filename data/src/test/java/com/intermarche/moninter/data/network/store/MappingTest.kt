@@ -13,7 +13,11 @@ import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.Service
 import org.junit.Before
 import org.junit.Test
+import org.threeten.bp.DayOfWeek.FRIDAY
 import org.threeten.bp.DayOfWeek.MONDAY
+import org.threeten.bp.DayOfWeek.SATURDAY
+import org.threeten.bp.DayOfWeek.SUNDAY
+import org.threeten.bp.DayOfWeek.THURSDAY
 import org.threeten.bp.DayOfWeek.TUESDAY
 import org.threeten.bp.DayOfWeek.WEDNESDAY
 import org.threeten.bp.LocalTime
@@ -123,13 +127,13 @@ class MappingTest {
 
         val store = storeJson.toStore()
 
-        Truth.assertThat(store.openingDays).isEqualTo(linkedMapOf(Pair("MONDAY", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
-                                                                  Pair("TUESDAY", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
-                                                                  Pair("WEDNESDAY", mutableListOf(ts("09:00", "20:00"))),
-                                                                  Pair("THURSDAY", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
-                                                                  Pair("FRIDAY", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
-                                                                  Pair("SATURDAY", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
-                                                                  Pair("SUNDAY", mutableListOf(ts("08:00", "12:45")))))
+        Truth.assertThat(store.openingDays).isEqualTo(listOf(OpeningDay(MONDAY, mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                             OpeningDay(TUESDAY, mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                             OpeningDay(WEDNESDAY, mutableListOf(ts("09:00", "20:00"))),
+                                                             OpeningDay(THURSDAY, mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                             OpeningDay(FRIDAY, mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                             OpeningDay(SATURDAY, mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                             OpeningDay(SUNDAY, mutableListOf(ts("08:00", "12:45")))))
     }
 
     @Test
@@ -173,13 +177,13 @@ class MappingTest {
 
         val store = storeJson.toStore()
 
-        Truth.assertThat(store.openingDays).isEqualTo(linkedMapOf(Pair("MONDAY", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
-                                                                  Pair("TUESDAY", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
-                                                                  Pair("WEDNESDAY", mutableListOf(ts("09:00", "20:00"))),
-                                                                  Pair("THURSDAY", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
-                                                                  Pair("FRIDAY", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
-                                                                  Pair("SATURDAY", mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
-                                                                  Pair("SUNDAY", mutableListOf(ts("08:00", "12:45")))))
+        Truth.assertThat(store.openingDays).isEqualTo(listOf(OpeningDay(MONDAY, mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                             OpeningDay(TUESDAY, mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                             OpeningDay(WEDNESDAY, mutableListOf(ts("09:00", "20:00"))),
+                                                             OpeningDay(THURSDAY, mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                             OpeningDay(FRIDAY, mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                             OpeningDay(SATURDAY, mutableListOf(ts("08:00", "12:45"), ts("14:00", "19:45"))),
+                                                             OpeningDay(SUNDAY, mutableListOf(ts("08:00", "12:45")))))
 
 
     }

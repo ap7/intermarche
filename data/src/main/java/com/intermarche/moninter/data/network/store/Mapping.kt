@@ -14,12 +14,6 @@ import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.Service
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import org.threeten.bp.DayOfWeek
-import org.threeten.bp.DayOfWeek.FRIDAY
-import org.threeten.bp.DayOfWeek.MONDAY
-import org.threeten.bp.DayOfWeek.SATURDAY
-import org.threeten.bp.DayOfWeek.SUNDAY
-import org.threeten.bp.DayOfWeek.THURSDAY
-import org.threeten.bp.DayOfWeek.TUESDAY
 import org.threeten.bp.LocalTime
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
@@ -60,9 +54,13 @@ internal fun StoreJson.toStore(): Store {
 }
 
 private fun List<OpeningDayJson>?.toModel(): List<OpeningDay>? =
-        this?.map { json ->
-            OpeningDay(DayOfWeek.valueOf(json.day), json.slots.map { it.toTimeSlot() })
-        }
+        this
+                ?.groupBy { it.day }
+                ?.map { (jsonDay, openingDaysJson) ->
+                    OpeningDay(jsonDay.toDayOfWeek(), openingDaysJson.flatMap { it.slots }.map { it.toTimeSlot() })
+                }
+
+private fun String.toDayOfWeek(): DayOfWeek = DayOfWeek.valueOf(this.toUpperCase())
 
 internal fun StoreDetailsJson.toStore(): Store {
     val openingDays = schedules?.let { schedule ->

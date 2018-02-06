@@ -479,8 +479,6 @@
         <item quantity="other">%d articles</item>
     </plurals>
 
-    <string name="shopping_cart_price_format">%1$s (%2$d)</string>
-
 
     <!-- Splash -->
     <string name="splash_dialog_update_ok">Redirection</string>

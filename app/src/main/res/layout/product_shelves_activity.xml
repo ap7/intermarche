@@ -9,11 +9,11 @@
     <android.support.v7.widget.Toolbar
         android:id="@id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize">
+        android:layout_height="@dimen/toolbar_shopping_cart_summary_height">
 
         <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_gravity="center_vertical|right"
             android:orientation="horizontal">
 
@@ -32,8 +32,8 @@
                 app:layout_constraintTop_toTopOf="parent"/>
 
             <include layout="@layout/toolbar_shopping_cart_summary"
-                     android:layout_width="wrap_content"
-                     android:layout_height="@dimen/value_40dp"
+                     android:layout_width="@dimen/toolbar_shopping_cart_summary_width"
+                     android:layout_height="match_parent"
                      app:layout_constraintBottom_toBottomOf="parent"
                      app:layout_constraintRight_toRightOf="parent"
                      app:layout_constraintTop_toTopOf="parent"/>

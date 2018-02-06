@@ -22,4 +22,7 @@
     <dimen name="nav_bar_view_height">56dp</dimen>
     <dimen name="spinner_arrow_size">6dp</dimen>
     <dimen name="shopping_cart_empty_margin_horizontal">@dimen/value_40dp</dimen>
+
+    <dimen name="toolbar_shopping_cart_summary_height">@dimen/value_56dp</dimen>
+    <dimen name="toolbar_shopping_cart_summary_width">76dp</dimen>
 </resources>

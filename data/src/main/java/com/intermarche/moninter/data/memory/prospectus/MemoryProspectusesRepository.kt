@@ -8,18 +8,32 @@ import java.lang.Thread.sleep
 
 class MemoryProspectusRepository() : ProspectusRepository {
 
-    override fun getProspectuses(storeId: String): Single<List<Prospectus>> = loading()
+    private var counter = 0
+
+    override fun getProspectuses(storeId: String): Single<List<Prospectus>> = alternateSuccessAndError()
+
+    private fun alternateSuccessAndError() = if (++counter % 2 == 0) {
+        filledList()
+    } else {
+        error()
+    }
 
     private fun emptyList() = Single.create<List<Prospectus>> { emitter -> emitter.onSuccess(listOf<Prospectus>()) }
 
-
     private fun loading() = Single.create<List<Prospectus>> { emitter ->
-        sleep(5000)
+        sleep(6000)
         emitter.onSuccess(prospectuses())
     }
 
-    private fun filledList() = Single.create<List<Prospectus>> { emitter -> emitter.onSuccess(prospectuses()) }
-    private fun error() = Single.error<Exception>(Exception())
+    private fun filledList() = Single.create<List<Prospectus>> { emitter ->
+        sleep(2000)
+        emitter.onSuccess(prospectuses())
+    }
+
+    private fun error() = Single.create<List<Prospectus>> { emitter ->
+        sleep(2000)
+        emitter.onError(Exception("Fake exception"))
+    }
 }
 
 private fun prospectuses() = (1..5).map { prospectus() }

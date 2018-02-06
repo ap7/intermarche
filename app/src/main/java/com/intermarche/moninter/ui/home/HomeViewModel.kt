@@ -6,15 +6,14 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.loading
-import com.intermarche.moninter.ui.toError
-import com.intermarche.moninter.ui.toSuccess
+import com.intermarche.moninter.ui.mapStateWithRetry
 import com.intermarche.moninter.utils.PriceFormatter
+import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Single
-import timber.log.Timber
 import java.util.Locale
 
 class HomeViewModel(private val shoppingCart: ShoppingCart,
@@ -22,6 +21,8 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val userPreferences: LocalPreferences,
                     private val prospectusRepository: ProspectusRepository,
                     private val stringResource: StringResource) {
+
+    private val retry = PublishRelay.create<Unit>()
 
     fun observeShoppingCart(): Observable<Pair<String, Int>> {
         return shoppingCart.asObservable().map { (price, count, _) -> Pair(PriceFormatter.format(locale, currency, price), count) }
@@ -35,15 +36,14 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
             .flatMap { store ->
                 prospectusRepository.getProspectuses(store.id)
                         .toObservable()
+                        .subscribeOn(ItmSchedulers.io())
                         .map { list -> list.map { prospectus -> prospectus.toUiProspectus(stringResource) } }
-                        .flatMap { uiList -> Observable.just<State<List<UiProspectus>>>(uiList.toSuccess()) }
-                        .onErrorResumeNext { throwable: Throwable ->
-                            Timber.w(throwable)
-                            Observable.just(throwable.toError())
-                        }
             }
-            .startWith(loading())
+            .mapStateWithRetry(retry)
+
+    fun retry(): Unit = retry.accept(Unit)
 
     class NoStoreSelectedException : Exception()
 }
+
 

@@ -11,21 +11,25 @@ import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.onDetached
+import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.show
-import timber.log.Timber
 
-class ProspectusesViewManager(view: View,
-                              private val onProspectusSelected: (UiProspectus) -> Unit) {
+class ProspectusesViewManager(private val view: View,
+                              private val onProspectusSelected: (UiProspectus) -> Unit,
+                              private val onRetrySelected: () -> Unit) {
 
     private val listViewContainer by view.bindView<View>(R.id.home_prospectuses_list_container)
     private val listView by view.bindView<ViewGroup>(R.id.home_prospectuses_list)
     private val emptyImageView by view.bindView<View>(R.id.home_prospectuses_empty_image)
     private val emptyTextView by view.bindView<View>(R.id.home_prospectuses_empty_text)
+    private val errorImageView by view.bindView<View>(R.id.home_prospectuses_error_image)
+    private val errorTextView by view.bindView<View>(R.id.home_prospectuses_error_text)
+    private val errorRetryView by view.bindView<View>(R.id.home_prospectuses_error_retry)
     private val loadingView by view.bindView<View>(R.id.home_prospectuses_loading)
-    private val allViews by lazy { listOf(emptyImageView, emptyTextView, listViewContainer, loadingView) }
+    private val allViews by lazy { listOf(emptyImageView, emptyTextView, listViewContainer, errorImageView, errorTextView, errorRetryView, loadingView) }
 
     fun bindProspectuses(prospectusList: List<UiProspectus>) {
-        allViews.hide()
+        reset()
         if (prospectusList.isEmpty()) {
             emptyImageView.show()
             emptyTextView.show()
@@ -41,13 +45,29 @@ class ProspectusesViewManager(view: View,
     }
 
     fun onLoading() {
-        allViews.hide()
+        reset()
         loadingView.show()
     }
 
     fun onError() {
-        allViews.hide()
-        Timber.d("ProspectusesViewManager.onError")
+        reset()
+        view.apply {
+            setOnClickListener { onRetrySelected() }
+            isClickable = true
+            isFocusable = true
+        }
+        errorImageView.show()
+        errorTextView.show()
+        errorRetryView.show()
+    }
+
+    private fun reset() {
+        allViews.forEach { it.go() }
+        view.apply {
+            removeOnClickListener()
+            isClickable = false
+            isFocusable = false
+        }
     }
 }
 
@@ -68,5 +88,4 @@ private class ProspectusViewManager(view: View, uiProspectus: UiProspectus,
     }
 }
 
-private fun Iterable<View>.hide() = forEach { it.go() }
 

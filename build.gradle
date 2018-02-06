@@ -21,7 +21,7 @@ buildscript {
 
 ext.set("forceVersions", {
     resolutionStrategy {
-//        failOnVersionConflict()
+        failOnVersionConflict()
         force "com.android.support:support-v4:$appcompat_version"
         force "com.android.support:appcompat-v7:$appcompat_version"
         force "com.android.support:support-annotations:$appcompat_version"
@@ -37,6 +37,10 @@ ext.set("forceVersions", {
         force "org.threeten:threetenbp:$threetenbp_version"
         force "org.bouncycastle:bcprov-jdk15on:1.52" //Conflic with Robolectric
         force "com.android.databinding:compiler:$databinding_version"
+        force "com.android.databinding:baseLibrary:$databinding_version"
+        force "com.android.databinding:library:1.3" // Don't like this...
+        force "android.arch.lifecycle:runtime:$android_arch_version"
+        force "android.arch.core:runtime:$android_arch_version"
     }
 })
 

@@ -3,7 +3,6 @@ package com.intermarche.moninter.utils
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.content.res.TypedArray
-import android.graphics.Rect
 import android.support.design.widget.TextInputLayout
 import android.support.v7.widget.PopupMenu
 import android.support.v7.widget.Toolbar
@@ -16,9 +15,6 @@ import android.view.ViewStub
 import android.view.animation.Animation
 import android.view.animation.Animation.AnimationListener
 import android.view.animation.Transformation
-import android.widget.ScrollView
-import android.widget.TextView
-import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.AnimationDuration.MEDIUM
 import com.intermarche.moninter.utils.AnimationDuration.VERY_SHORT
 import io.reactivex.Observable
@@ -129,12 +125,11 @@ fun View.showPopupMenu(resId: Int, onMenuItemClickListener: (MenuItem) -> Unit) 
 }
 
 fun View.expand(then: (() -> Unit)? = null) {
-    val expandableHeight = getTag(R.id.tag_expandable_height) as Int?
-    val initialLayoutHeight = maxOf(height, expandableHeight ?: 0)
-    setTag(R.id.tag_expandable_height, initialLayoutHeight)
+    visibility = View.VISIBLE
+    measure(layoutParams.width, layoutParams.height)
+    val initialLayoutHeight = measuredHeight
 
     layoutParams.height = 0
-    visibility = View.VISIBLE
     val a = object : Animation() {
         override fun applyTransformation(interpolatedTime: Float, t: Transformation) {
             layoutParams.height = if (interpolatedTime == 1f) {
@@ -164,9 +159,7 @@ fun View.expand(then: (() -> Unit)? = null) {
 }
 
 fun View.collapse(then: (() -> Unit)? = null) {
-    val expandableHeight = getTag(R.id.tag_expandable_height) as Int?
-    val initialLayoutHeight = maxOf(height, expandableHeight ?: 0)
-    setTag(R.id.tag_expandable_height, initialLayoutHeight)
+    val initialLayoutHeight = measuredHeight
 
     val a = object : Animation() {
         override fun applyTransformation(interpolatedTime: Float, t: Transformation) {

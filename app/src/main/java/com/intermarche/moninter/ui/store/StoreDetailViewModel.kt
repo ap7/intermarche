@@ -137,7 +137,7 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
 }
 
 enum class UIStoreType(@StringRes val labelRes: Int, @DrawableRes val drawableRes: Int) {
-    PHYSICAL(R.string.store_detail_physical_only, R.drawable.ic_store),
+    PHYSICAL(R.string.store_detail_physical_only, R.drawable.ic_store_physical),
     ECOMMERCE(R.string.store_detail_ecommerce_only, R.drawable.ic_online_store),
-    BOTH(R.string.store_detail_ecommerce_and_physical, R.drawable.ic_online_store);
+    BOTH(R.string.store_detail_ecommerce_and_physical, R.drawable.ic_store_cadis);
 }

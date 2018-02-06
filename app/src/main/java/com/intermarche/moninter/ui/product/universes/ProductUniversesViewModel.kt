@@ -1,13 +1,10 @@
 package com.intermarche.moninter.ui.product.universes
 
-import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
-import com.intermarche.moninter.ui.ShoppingCartInfos
 import com.intermarche.moninter.ui.product.universes.view.UiCategory
-import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import io.reactivex.Observable
 import java.util.Locale
 
@@ -34,6 +31,5 @@ class ProductUniversesViewModel(private val repository: ProductCategoryRepositor
                 }
             }
 
-    fun observeShoppingCart(): Observable<ShoppingCartInfos> = shoppingCart.asObservable()
-            .map { (price, count, _) -> ShoppingCartInfos(PriceFormatter.format(locale, currency, price), count) }
+    fun observeShoppingCart() = observeShoppingCartForToolbar(localPreferences, shoppingCart)
 }

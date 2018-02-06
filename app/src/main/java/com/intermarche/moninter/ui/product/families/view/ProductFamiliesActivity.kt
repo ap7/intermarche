@@ -24,6 +24,7 @@ import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
+import timber.log.Timber
 import javax.inject.Inject
 
 class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_activity, Type.SHELVES),
@@ -76,7 +77,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos.priceLabel, shoppingCartInfos.itemCount) }
+                .subscribe({ shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
+                           { error -> Timber.w(error) })
     }
 
     override fun onPause() {

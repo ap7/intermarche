@@ -9,6 +9,9 @@ import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartActivity
 import com.intermarche.moninter.utils.activityContext
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.setCompoundDrawables
+import com.intermarche.moninter.utils.show
 
 class ToolbarShoppingCartSummary : FrameLayout {
 
@@ -25,8 +28,47 @@ class ToolbarShoppingCartSummary : FrameLayout {
         }
     }
 
-    fun update(price: String, count: Int) {
-        itemCountView.text = "$count"
-        priceView.text = price
+    fun update(model: Model) {
+        when (model) {
+            is Model.FilledCart -> displayFilledCart(model.price, model.productCount)
+            is Model.UnavailableCart -> displayUnavailableCart()
+            is Model.EmptyCart -> displayEmptyCart()
+        }
+    }
+
+    private fun displayFilledCart(price: String, count: Int) {
+        itemCountView.apply {
+            text = "$count"
+            show()
+        }
+        priceView.apply {
+            text = price
+            setCompoundDrawables(top = R.drawable.ic_cart_summary)
+            show()
+        }
+    }
+
+    private fun displayUnavailableCart() {
+        itemCountView.hide()
+        priceView.apply {
+            setText(R.string.shopping_cart_summary_empty)
+            setCompoundDrawables(top = R.drawable.ic_cart_summary_unavailable)
+            show()
+        }
+    }
+
+    private fun displayEmptyCart() {
+        itemCountView.hide()
+        priceView.apply {
+            setText(R.string.shopping_cart_summary_empty)
+            setCompoundDrawables(top = R.drawable.ic_cart_summary)
+            show()
+        }
+    }
+
+    sealed class Model {
+        class EmptyCart : Model()
+        class UnavailableCart : Model()
+        class FilledCart(val price: String, val productCount: Int) : Model()
     }
 }

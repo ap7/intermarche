@@ -126,9 +126,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread()).subscribe { (price, count) ->
-            shoppingCartView.update(price, count)
-        }
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
+                           { error -> Timber.w(error) })
     }
 
     override fun onPause() {

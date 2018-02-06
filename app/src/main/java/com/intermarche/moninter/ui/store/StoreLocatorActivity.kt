@@ -24,17 +24,15 @@ import com.google.android.gms.common.api.GoogleApiClient
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.places.Places
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.BusinessException
-import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.ServiceNotFoundException
-import com.intermarche.moninter.data.network.store.NetworkStoreRepository
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
@@ -96,6 +94,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     @Inject lateinit var userProfile: UserProfile
     @Inject lateinit var accountService: AccountService
 
+    @Inject lateinit var networkStoreRepository: StoreRepository
+
     private val viewModel by unsafeLazy {
         StoreLocatorViewModel(
                 locationSource = AndroidLocationSource(this,
@@ -107,7 +107,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                                         .build(),
                                                 Geocoder(this, Locale.getDefault())),
                 accountService = accountService,
-                storeRepository = NetworkStoreRepository(HttpApiFactory(BuildConfig.STORE_API_BASE_URL).createHttpAPi()),
+                storeRepository = networkStoreRepository,
                 userProfile = userProfile,
                 locale = Locale.getDefault()
         )

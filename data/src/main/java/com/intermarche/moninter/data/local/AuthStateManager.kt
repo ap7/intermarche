@@ -16,26 +16,18 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage) {
 
     val currentState: AuthState
         get() {
-            if (currentAuthState.get() != null) {
-                return currentAuthState.get()
-            }
-
-            val state = readState()
-            return if (currentAuthState.compareAndSet(null, state)) {
-                state!!
-            } else {
-                currentAuthState.get()
-            }
+            return currentAuthState.get() ?: readState().also { currentAuthState.set(it) }
         }
-
-    init {
-
-    }
 
     fun replace(state: AuthState): AuthState {
         writeState(state)
         currentAuthState.set(state)
         return state
+    }
+
+    fun removeAuthState() {
+        currentAuthState.set(null)
+        removeState()
     }
 
     fun updateAfterAuthorization(response: AuthorizationResponse?, ex: AuthorizationException?): AuthState {
@@ -60,17 +52,21 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage) {
         return replace(current)
     }
 
-    private fun readState(): AuthState? {
+    private fun readState(): AuthState {
         return synchronized(this) {
             try {
                 val authStateJson = preferencesStorage.get(KEY_STATE)
-                authStateJson?.let {
-                    AuthState.jsonDeserialize(authStateJson)
-                }
+                authStateJson?.let { AuthState.jsonDeserialize(authStateJson) } ?: AuthState()
             } catch (e: Exception) {
                 Timber.w(TAG, "Failed to deserialize stored auth state - discarding")
                 return AuthState()
             }
+        }
+    }
+
+    private fun removeState() {
+        return synchronized(this) {
+            preferencesStorage.remove(KEY_STATE)
         }
     }
 

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data
 
+import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.account.signin.SignInService
 import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -9,6 +10,7 @@ import io.reactivex.Completable
 
 class ItmUserSession(private val signInService: SignInService,
                      private val onlinePreferences: OnlinePreferences,
+                     private val authStateManager: AuthStateManager,
                      private val syncer: NetworkShoppingCartSyncer,
                      private val shoppingCart: ShoppingCart) : UserSession {
 
@@ -27,6 +29,7 @@ class ItmUserSession(private val signInService: SignInService,
             removeAuthProfile()
             removeLoyaltyStore()
         }
+        authStateManager.removeAuthState()
         shoppingCart.setItems(listOf())
         syncer.flush()
     }

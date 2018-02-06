@@ -19,7 +19,7 @@ interface AccountApi {
     @GET("gestiondecompte/api/moncompte/{accountId}")
     fun getAccount(@Path("accountId") accountId: String): Single<AccountJson>
 
-    @PUT("gestiondecompte/api/moncompte/{accountId}")
+    @PUT("gestiondecompte/v1/moncompte/{accountId}")
     fun updateAccount(@Path("accountId") accountId: String, @Body account: AccountJson): Completable
 }
 

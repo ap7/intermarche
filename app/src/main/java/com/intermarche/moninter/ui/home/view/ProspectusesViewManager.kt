@@ -9,19 +9,65 @@ import com.intermarche.moninter.ui.home.UiProspectus
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.onDetached
+import com.intermarche.moninter.utils.removeOnClickListener
+import com.intermarche.moninter.utils.show
 
-class ProspectusesViewManager(view: View,
-                              private val onProspectusSelected: (UiProspectus) -> Unit) {
+class ProspectusesViewManager(private val view: View,
+                              private val onProspectusSelected: (UiProspectus) -> Unit,
+                              private val onRetrySelected: () -> Unit) {
 
-    private val contentView by view.bindView<ViewGroup>(R.id.home_prospectuses)
+    private val listViewContainer by view.bindView<View>(R.id.home_prospectuses_list_container)
+    private val listView by view.bindView<ViewGroup>(R.id.home_prospectuses_list)
+    private val emptyImageView by view.bindView<View>(R.id.home_prospectuses_empty_image)
+    private val emptyTextView by view.bindView<View>(R.id.home_prospectuses_empty_text)
+    private val errorImageView by view.bindView<View>(R.id.home_prospectuses_error_image)
+    private val errorTextView by view.bindView<View>(R.id.home_prospectuses_error_text)
+    private val errorRetryView by view.bindView<View>(R.id.home_prospectuses_error_retry)
+    private val loadingView by view.bindView<View>(R.id.home_prospectuses_loading)
+    private val allViews by lazy { listOf(emptyImageView, emptyTextView, listViewContainer, errorImageView, errorTextView, errorRetryView, loadingView) }
 
-    fun bindProspectuses(prospectuses: List<UiProspectus>) {
-        prospectuses.fold(contentView.apply { removeAllViews() }, { acc, prospectus ->
-            acc.apply {
-                addView(R.layout.home_prospectus_list_item).also { view -> ProspectusViewManager(view, prospectus, onProspectusSelected) }
-            }
-        })
+    fun bindProspectuses(prospectusList: List<UiProspectus>) {
+        reset()
+        if (prospectusList.isEmpty()) {
+            emptyImageView.show()
+            emptyTextView.show()
+        } else {
+            listViewContainer.show()
+            // Fill views
+            prospectusList.fold(listView.apply { removeAllViews() }, { acc, prospectus ->
+                acc.apply {
+                    addView(R.layout.home_prospectus_list_item).also { view -> ProspectusViewManager(view, prospectus, onProspectusSelected) }
+                }
+            })
+        }
+    }
+
+    fun onLoading() {
+        reset()
+        loadingView.show()
+    }
+
+    fun onError() {
+        reset()
+        view.apply {
+            setOnClickListener { onRetrySelected() }
+            isClickable = true
+            isFocusable = true
+        }
+        errorImageView.show()
+        errorTextView.show()
+        errorRetryView.show()
+    }
+
+    private fun reset() {
+        allViews.forEach { it.go() }
+        view.apply {
+            removeOnClickListener()
+            isClickable = false
+            isFocusable = false
+        }
     }
 }
 
@@ -41,4 +87,5 @@ private class ProspectusViewManager(view: View, uiProspectus: UiProspectus,
         view.setOnClickListener { onProspectusSelected(uiProspectus) }
     }
 }
+
 

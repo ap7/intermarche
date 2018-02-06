@@ -4,10 +4,11 @@ import android.content.Context
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
+import android.view.Menu
 import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.NetworkUnavailableException
-import com.intermarche.moninter.data.network.ServiceUnavailableException
+import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.FormValidator
@@ -62,7 +63,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                         { throwable ->
                             val message = when (throwable) {
                                 is NetworkUnavailableException -> R.string.error_no_network
-                                is ServiceUnavailableException -> R.string.error_service_unavailable
+                                is ServiceNotFoundException -> R.string.error_service_unavailable
                                 else -> R.string.error_unexpected
                             }
                             displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
@@ -88,6 +89,11 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     }
 
     override fun onSupportNavigateUp() = finish().let { true }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.checkout_menu, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
 
     override fun onPause() {
         dialog?.dismiss()

@@ -47,7 +47,7 @@ internal fun StoreJson.toStore(): Store {
                  address = address.toAddress(),
                  contact = contact?.toContact(),
                  services = services?.map { it.toService() },
-                 eCommerceServices = eCommerceServices?.filter { AccessMode.fromValue(it) != null }?.map { ECommerceService(AccessMode.fromValue(it)!!) },
+                 eCommerceServices = eCommerceServices?.filter { it.toAccessMode() != null }?.map { ECommerceService(it.toAccessMode()!!) },
                  openingDays = openingDays,
                  distance = distance)
 
@@ -61,6 +61,14 @@ private fun List<OpeningDayJson>?.toModel(): List<OpeningDay>? =
                 }
 
 private fun String.toDayOfWeek(): DayOfWeek = DayOfWeek.valueOf(this.toUpperCase())
+
+internal fun String?.toAccessMode(): AccessMode? = when (this) {
+    "D" -> AccessMode.DRIVE
+    "D24" -> AccessMode.DRIVE24
+    "DP" -> AccessMode.PICKUP
+    "LAD" -> AccessMode.SHIPPING
+    else -> null
+}
 
 internal fun StoreDetailsJson.toStore(): Store {
     val openingDays = schedules?.let { schedule ->

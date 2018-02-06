@@ -10,6 +10,8 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
@@ -18,6 +20,7 @@ import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import org.junit.Before
 import org.junit.Test
+import org.mockito.Mockito.`when`
 import java.util.Currency
 import java.util.Locale
 
@@ -54,6 +57,7 @@ class HomeViewModelTest {
         userPreferences = mock()
         prospectusRepository = mock()
         viewModel = HomeViewModel(shoppingCart, locale, userPreferences, prospectusRepository, mock())
+        ItmSchedulers.initForTests()
     }
 
     @Test
@@ -94,13 +98,14 @@ class HomeViewModelTest {
     @Test
     fun should_observe_prospectuses_with_error() {
         // Given
-        given(prospectusRepository.getProspectuses(any())).willReturn(Single.create { emitter -> emitter.onSuccess(mock()) })
+        given(prospectusRepository.getProspectuses(any())).willReturn(Single.create { emitter -> emitter.onError(Exception()) })
         // Then
         viewModel.observeProspectuses()
                 .test()
-                .assertNoValues()
-                .assertNotComplete()
-                .assertError(Throwable::class.java)
+                .assertNoErrors()
+                .assertValueCount(2)
+                .assertValueAt(0) { value -> value.loading == true }
+                .assertValueAt(1) { value -> value.error == true }
     }
 
     @Test
@@ -111,9 +116,30 @@ class HomeViewModelTest {
         // Then
         viewModel.observeProspectuses()
                 .test()
-                .assertValueCount(1)
-                .assertComplete()
                 .assertNoErrors()
+                .assertValueCount(2)
+                .assertValueAt(0) { value -> value.loading == true }
+                .assertValueAt(1) { value -> value.success == true }
+    }
+
+    @Test
+    fun should_retry_prospectuses() {
+        // Given
+        `when`(prospectusRepository.getProspectuses(any()))
+                .thenReturn(Single.create { emitter -> emitter.onError(Exception()) })
+                .thenReturn(Single.create { emitter -> emitter.onSuccess(listOf()) })
+        given(userPreferences.getDriveStore()).willReturn(store)
+        val observable = viewModel.observeProspectuses().test()
+        // When
+        viewModel.retry()
+        // Then
+        observable.assertNoErrors()
+                .assertValueCount(4)
+                .assertValueAt(0) { value -> value.loading == true }
+                .assertValueAt(1) { value -> value.error == true }
+                .assertValueAt(2) { value -> value.loading == true }
+                .assertValueAt(3) { value -> value.success == true }
+
     }
 }
 

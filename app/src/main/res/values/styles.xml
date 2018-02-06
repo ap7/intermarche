@@ -1,5 +1,9 @@
 <resources>
 
+    <style name="AppTheme.Checkout" parent="AppTheme">
+        <item name="android:actionMenuTextColor">@color/accent</item>
+    </style>
+
     <style name="AppTheme.TextAppearance.StoreFilter" parent="AppTheme.TextAppearance.Button">
         <item name="android:textColor">@drawable/filter_label_color</item>
     </style>

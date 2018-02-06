@@ -6,8 +6,12 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.StringResource
+import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.mapStateWithRetry
 import com.intermarche.moninter.utils.PriceFormatter
+import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Single
 import java.util.Locale
@@ -18,6 +22,8 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val prospectusRepository: ProspectusRepository,
                     private val stringResource: StringResource) {
 
+    private val retry = PublishRelay.create<Unit>()
+
     fun observeShoppingCart(): Observable<Pair<String, Int>> {
         return shoppingCart.asObservable().map { (price, count, _) -> Pair(PriceFormatter.format(locale, currency, price), count) }
     }
@@ -26,10 +32,18 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
         return Single.create<Store> { emitter -> userPreferences.getDriveStore()?.let(emitter::onSuccess) ?: emitter.onError(NoStoreSelectedException()) }
     }
 
-    fun observeProspectuses(): Single<List<UiProspectus>> = observeStore().flatMap { store ->
-        prospectusRepository.getProspectuses(store.id)
-                .map { list -> list.map { prospectus -> prospectus.toUiProspectus(stringResource) } }
-    }
+    fun observeProspectuses(): Observable<State<List<UiProspectus>>> = observeStore().toObservable()
+            .flatMap { store ->
+                prospectusRepository.getProspectuses(store.id)
+                        .toObservable()
+                        .subscribeOn(ItmSchedulers.io())
+                        .map { list -> list.map { prospectus -> prospectus.toUiProspectus(stringResource) } }
+            }
+            .mapStateWithRetry(retry)
+
+    fun retry(): Unit = retry.accept(Unit)
 
     class NoStoreSelectedException : Exception()
 }
+
+

@@ -7,7 +7,9 @@ import android.widget.ImageView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.safeSubscribe
+import com.intermarche.moninter.tools.log.reportException
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -21,7 +23,6 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
 import javax.inject.Inject
 
 
@@ -35,7 +36,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private val homeStoreLayout by bindView<HomeStoreLayout>(R.id.home_store_layout)
     private val prospectusesViewManager by lazy {
         ProspectusesViewManager(findViewById<View>(R.id.home_prospectuses),
-                                { uiProspectus -> openCustomTab(uiProspectus.catalogUrl) })
+                                { uiProspectus -> openCustomTab(uiProspectus.catalogUrl) },
+                                { viewModel.retry() })
     }
 
     private val disposables = CompositeDisposable()
@@ -62,15 +64,26 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         disposables += viewModel.observeStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { store -> homeStoreLayout.bindStore(store,
-                                                                onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this)) },
-                                                                onStoreDetailsClickListener = {goTo(StoreDetailActivity.createIntent(this, store, DRIVE))}) }
+                .subscribe { store ->
+                    homeStoreLayout.bindStore(store,
+                                              onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this)) },
+                                              onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, store, DRIVE)) })
+                }
 
         disposables += viewModel.observeProspectuses()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ prospectuses -> prospectusesViewManager.bindProspectuses(prospectuses) },
-                           { error -> Timber.w(error) })
+                .subscribe({ state ->
+                               when {
+                                   state.success -> prospectusesViewManager.bindProspectuses(state.asSuccess().data)
+                                   state.loading -> prospectusesViewManager.onLoading()
+                                   state.error -> prospectusesViewManager.onError()
+                               }
+                           },
+                           { error ->
+                               prospectusesViewManager.onError()
+                               reportException(error)
+                           })
     }
 
     override fun onPause() {

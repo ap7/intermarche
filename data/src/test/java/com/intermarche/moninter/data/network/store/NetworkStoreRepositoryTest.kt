@@ -1,11 +1,11 @@
 package com.intermarche.moninter.data.network.store
 
 import com.intermarche.moninter.data.network.HttpApiFactory
+import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository.Query
-import com.intermarche.moninter.utils.MockServer
 import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse
 import okio.Buffer

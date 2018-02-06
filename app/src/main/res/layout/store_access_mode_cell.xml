@@ -29,12 +29,13 @@
             android:paddingBottom="16dp"
             android:paddingTop="16dp"
             android:textSize="14sp"
+            tools:src="@drawable/ic_drive"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/store_access_mode_cell_guideline"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:imageResource="@{model.accessModeDrawable}"
-            tools:layout_editor_absoluteX="29dp"/>
+            android:importantForAccessibility="no"/>
 
         <TextView
             android:id="@+id/store_access_mode_cell_title"
@@ -49,7 +50,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_chainStyle="packed"
             tools:text="Drive Auto"
-            android:text="@{model.accessModeLabel}"/>
+            android:text="@{model.getAccessModeLabel(context)}"/>
 
         <TextView
             android:id="@+id/store_access_mode_cell_detail"

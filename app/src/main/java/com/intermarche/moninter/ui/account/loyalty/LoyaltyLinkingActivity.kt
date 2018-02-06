@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.loyalty
 import android.app.Activity
 import android.app.DatePickerDialog
 import android.app.DatePickerDialog.OnDateSetListener
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
@@ -14,6 +15,8 @@ import android.widget.EditText
 import android.widget.ScrollView
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.network.ServiceUnavailableException
+import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.Field.FirstNameField
@@ -125,7 +128,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
     private fun attemptIdentification() {
         if (formValidator.validateForm()) {
-            compositeDisposable += viewModel.identifyCard()
+            compositeDisposable += viewModel.verifyLoyaltyCard()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .doOnSubscribe { button.post { button.startAnimation() } }
@@ -138,11 +141,11 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                                     goTo(LoyaltyTosActivity.createIntent(this))
                                 }
                             },
-                            { t ->
-                                Timber.e(t)
+                            { error ->
+                                Timber.e(error)
                                 alertDialog = showAlertDialog {
                                     setTitle(R.string.loyalty_form_error_dialog_unkown_title)
-                                    setMessage(R.string.loyalty_form_error_dialog_unkown_msg)
+                                    setMessage(error.toMessage(this@LoyaltyLinkingActivity))
                                     setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
                                 }
                             }
@@ -238,3 +241,14 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
         }
     }
 }
+
+internal fun Throwable.toMessage(context: Context): String
+        = context.getString(when (this) {
+                                is LoyaltyException -> when (type) {
+                                    LoyaltyException.Type.BAD_MATCHING -> R.string.loyalty_form_error_dialog_verify_msg_bad_matching
+                                    LoyaltyException.Type.CANCELED -> R.string.loyalty_form_error_dialog_verify_msg_canceled
+                                    LoyaltyException.Type.UNKNOWN_CARD -> R.string.loyalty_form_error_dialog_verify_msg_wrong_car_number
+                                }
+                                is ServiceUnavailableException -> R.string.loyalty_form_error_dialog_verify_msg_unavailable
+                                else -> R.string.loyalty_form_error_dialog_verify_msg
+                            })

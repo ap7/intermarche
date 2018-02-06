@@ -8,7 +8,11 @@ import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.defaultZone
 import org.threeten.bp.LocalDate
+import org.threeten.bp.LocalTime
+import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
 
@@ -75,6 +79,7 @@ internal fun DeliveryMethodJson.PaymentOptionJson.toPaymentOption() = DeliveryMe
         maxAlcoholOrderAmount = maxAlcoholOrderAmount ?: 0.0,
         paymentCardList = paymentCardList ?: listOf())
 
+private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
 internal fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): DeliveryMethod.TimeSlot {
     var startSlot = start
@@ -86,9 +91,8 @@ internal fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): Delive
         slotStatus = DeliveryMethod.TimeSlot.Status.UNAVAILABLE
     }
     return DeliveryMethod.TimeSlot(
-            date = date,
-            start = startSlot!!,
-            end = endSlot!!,
+            start = ZonedDateTime.of(date, LocalTime.parse(startSlot, timeFormatter), ZONE_ID_PARIS),
+            end = ZonedDateTime.of(date, LocalTime.parse(endSlot, timeFormatter), ZONE_ID_PARIS),
             id = id,
             fees = fees ?: 0.0,
             type = type.toSlotType(),

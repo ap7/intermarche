@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.ui.store.getLatestOpeningHour
 import com.intermarche.moninter.ui.store.getOpeningHoursMsg
+import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.given
@@ -37,11 +38,13 @@ import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
-class StoreRulesTest {
+class StoreExtensionTest {
 
     private val dateFormatter = SimpleDateFormat("EEEE HH:mm dd/MM/yyyy", Locale.ENGLISH)
     private val context: Context
         get() = RuntimeEnvironment.application
+
+    private val stringResource = StringResource(context)
 
     @Test
     fun should_format_post_code_city_properly() {
@@ -305,10 +308,32 @@ class StoreRulesTest {
         Truth.assertThat(isECommerce).isFalse()
     }
 
+    @Test
+    fun should_map_drive_delivery_mode_label() {
+        Truth.assertThat(Store.AccessMode.DRIVE.toLabel(stringResource)).isEqualTo("Drive")
+    }
+
+    @Test
+    fun should_map_drive24_delivery_mode_label() {
+        Truth.assertThat(Store.AccessMode.DRIVE24.toLabel(stringResource)).isEqualTo("Consigne 24/24")
+    }
+
+    @Test
+    fun should_map_pickup_delivery_mode_label() {
+        Truth.assertThat(Store.AccessMode.PICKUP.toLabel(stringResource)).isEqualTo("Drive Piéton")
+    }
+
+    @Test
+    fun should_map_shipping_delivery_mode_label() {
+        Truth.assertThat(Store.AccessMode.SHIPPING.toLabel(stringResource)).isEqualTo("Livraison")
+    }
+
+
     private val _9_00 = LocalTime.of(9, 0)
     private val _8_00 = LocalTime.of(8, 0)
     private val _12_45 = LocalTime.of(12, 45)
     private val _14_00 = LocalTime.of(14, 0)
     private val _19_45 = LocalTime.of(19, 45)
     private val _20_00 = LocalTime.of(20, 0)
+
 }

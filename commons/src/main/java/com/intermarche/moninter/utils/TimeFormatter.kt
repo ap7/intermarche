@@ -6,10 +6,10 @@ import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
 
 object TimeFormatter {
-    private const val DATE_PATTERN = "HH'h'mm"
+    private const val TIME_PATTERN = "HH'h'mm"
 
     private var currentLocale: Locale = Locale.getDefault()
-    private var formatter = DateTimeFormatter.ofPattern(DATE_PATTERN, currentLocale)
+    private var formatter = DateTimeFormatter.ofPattern(TIME_PATTERN, currentLocale)
 
 
     fun format(dateTime: ZonedDateTime, locale: Locale, targetZoneId: ZoneId = ZoneId.systemDefault()): String {

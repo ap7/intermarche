@@ -3,12 +3,13 @@ package com.intermarche.moninter.di
 import android.content.Context
 import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.france
+import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel
 import com.intermarche.moninter.ui.account.management.AccountAddressesViewModel
 import com.intermarche.moninter.ui.account.management.AccountCompleteFormViewModel
@@ -53,13 +54,14 @@ class SignUpModule {
     @SignUpScope
     @Provides
     fun provideLoyaltyViewModel(accountService: AccountService,
+                                verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase,
                                 userProfile: UserProfile,
                                 barCodeEmitter: PublishSubject<Barcode>,
                                 countries: List<Country>,
                                 genders: List<Gender>,
                                 optinValues: List<CompleteFormModel.OptinValue>): LoyaltyFlowViewModel {
         val form = CompleteFormModel(defaultCountry = countries.france)
-        return LoyaltyFlowViewModel(accountService, userProfile, form, barCodeEmitter, countries, genders, optinValues, true)
+        return LoyaltyFlowViewModel(accountService, verifyLoyaltyCardUseCase, userProfile, form, barCodeEmitter, countries, genders, optinValues, true)
     }
 
     @SignUpScope

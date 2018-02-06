@@ -1,0 +1,32 @@
+package com.intermarche.moninter.domain.loyalty
+
+import org.threeten.bp.LocalDate
+import org.threeten.bp.ZonedDateTime
+
+data class LoyaltyState(val infos: Infos?,
+                        val status: Status) {
+
+    data class Infos(val loyaltyNumber: String,
+                     val visitsInProgress: Int,
+                     val minVisitsForBonus: Int,
+                     val currentBonusRate: Int,
+                     val currentBonus: Int,
+                     val balance: Long,
+                     val storeId: String,
+                     val dateTime: ZonedDateTime,
+                     val balanceReset: BalanceReset? = null)
+
+    /**
+     * Information about balance reset. A balance reset is when the fidelized user loses what he had gained.
+     * Referenced information contains the lost amount, and dates when this happens.
+     */
+    data class BalanceReset(
+            val amount: Int,
+            val lastUpdateDate: LocalDate,
+            val endDate: LocalDate
+    )
+
+    enum class Status {
+        OK, CANCELED
+    }
+}

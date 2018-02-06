@@ -1,8 +1,8 @@
 package com.intermarche.moninter.data.network
 
 import com.intermarche.moninter.data.network.ItmInterceptor.Config
+import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.auth.AuthProfile
-import com.intermarche.moninter.utils.MockServer
 import com.intermarche.moninter.utils.given
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertNull
@@ -67,7 +67,7 @@ class ItmInterceptorTest {
     @Test
     fun should_add_header_authorization_to_request() {
 
-        given(tokenProvider.getAccessToken()).willAnswer{"fakeAccessToken"}
+        given(tokenProvider.getAccessToken()).willAnswer { "fakeAccessToken" }
         val mockAuthProfile = AuthProfile("fakeAccessToken", "fakeAccountId")
 
         okHttpClient.newCall(Request.Builder().url(mockServer.baseUrl).build()).execute()

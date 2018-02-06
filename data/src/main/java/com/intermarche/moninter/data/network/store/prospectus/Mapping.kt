@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
-import com.intermarche.moninter.data.utils.toZonedDateTime
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
+import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
 internal fun ProspectusResponseJson.ProspectusJson.toProspectus() = Prospectus(name = name,

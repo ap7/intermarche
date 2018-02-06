@@ -1,12 +1,12 @@
 package com.intermarche.moninter.data.network.checkout
 
-import com.intermarche.moninter.data.network.checkout.CheckoutResponseJson
-import com.intermarche.moninter.data.network.checkout.DeliveryMethodJson
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson
 import com.intermarche.moninter.domain.checkout.DeliveryMethod
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.LocalDate
+import org.threeten.bp.LocalTime
+import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
 class Data {
@@ -42,69 +42,63 @@ class Data {
         }
 
         val slot11 by lazy {
-            DeliveryMethod.TimeSlot(start = "08:30",
-                                    end = "10:30",
+            DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date1, LocalTime.of(8, 30), ZONE_ID_PARIS),
+                                    end = ZonedDateTime.of(date1, LocalTime.of(10, 30), ZONE_ID_PARIS),
                                     id = 40010,
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
-                                    freeShipping = true,
-                                    date = date1)
+                                    freeShipping = true)
         }
 
         val slot12 by lazy {
-            DeliveryMethod.TimeSlot(start = "10:30",
-                                    end = "12:30",
+            DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date1, LocalTime.of(10, 30), ZONE_ID_PARIS),
+                                    end = ZonedDateTime.of(date1, LocalTime.of(12, 30), ZONE_ID_PARIS),
                                     id = 40011,
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.FULL,
-                                    freeShipping = true,
-                                    date = date1)
+                                    freeShipping = true)
         }
 
         val slot13 by lazy {
-            DeliveryMethod.TimeSlot(start = "12:30",
-                                    end = "14:30",
+            DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date1, LocalTime.of(12, 30), ZONE_ID_PARIS),
+                                    end = ZonedDateTime.of(date1, LocalTime.of(14, 30), ZONE_ID_PARIS),
                                     id = 40012,
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                                    freeShipping = true,
-                                    date = date1)
+                                    freeShipping = true)
         }
 
         val slot21 by lazy {
-            DeliveryMethod.TimeSlot(start = "08:30",
-                                    end = "10:30",
+            DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date2, LocalTime.of(8, 30), ZONE_ID_PARIS),
+                                    end = ZonedDateTime.of(date2, LocalTime.of(10, 30), ZONE_ID_PARIS),
                                     id = 40056,
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                                    freeShipping = true,
-                                    date = date2)
+                                    freeShipping = true)
         }
 
         val slot22 by lazy {
-            DeliveryMethod.TimeSlot(start = "10:30",
-                                    end = "12:30",
+            DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date2, LocalTime.of(10, 30), ZONE_ID_PARIS),
+                                    end = ZonedDateTime.of(date2, LocalTime.of(12, 30), ZONE_ID_PARIS),
                                     id = 40057,
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                                    freeShipping = true,
-                                    date = date2)
+                                    freeShipping = true)
         }
 
         val slot23 by lazy {
-            DeliveryMethod.TimeSlot(start = "12:30",
-                                    end = "14:30",
+            DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date2, LocalTime.of(12, 30), ZONE_ID_PARIS),
+                                    end = ZonedDateTime.of(date2, LocalTime.of(14, 30), ZONE_ID_PARIS),
                                     id = 40058,
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                                    freeShipping = true,
-                                    date = date2)
+                                    freeShipping = true)
         }
 
         val day3 by lazy {
@@ -118,76 +112,69 @@ class Data {
         }
 
         val slot31 by lazy {
-            DeliveryMethod.TimeSlot(start = "09:30",
-                                    end = "11:30",
+            DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date1, LocalTime.of(9, 30), ZONE_ID_PARIS),
+                                    end = ZonedDateTime.of(date1, LocalTime.of(11, 30), ZONE_ID_PARIS),
                                     id = 23008784,
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
-                                    freeShipping = false,
-                                    date = date1)
+                                    freeShipping = false)
         }
         val slot32 by lazy {
-            DeliveryMethod.TimeSlot(start = "11:30",
-                                    end = "13:30",
+            DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date1, LocalTime.of(11, 30), ZONE_ID_PARIS),
+                                    end = ZonedDateTime.of(date1, LocalTime.of(13, 30), ZONE_ID_PARIS),
                                     id = 23008251,
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.FULL,
-                                    freeShipping = false,
-                                    date = date1)
+                                    freeShipping = false)
         }
         val slot33 by lazy {
-            DeliveryMethod.TimeSlot(start = "13:30",
-                                    end = "15:30",
+            DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date1, LocalTime.of(13, 30), ZONE_ID_PARIS),
+                                    end = ZonedDateTime.of(date1, LocalTime.of(15, 30), ZONE_ID_PARIS),
                                     id = 23008252,
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.FULL,
-                                    freeShipping = false,
-                                    date = date1)
+                                    freeShipping = false)
         }
 
         val slot34 by lazy {
-            DeliveryMethod.TimeSlot(start = "15:30",
-                                    end = "17:30",
+            DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date1, LocalTime.of(15, 30), ZONE_ID_PARIS),
+                                    end = ZonedDateTime.of(date1, LocalTime.of(17, 30), ZONE_ID_PARIS),
                                     id = 23008253,
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                                    freeShipping = false,
-                                    date = date1)
+                                    freeShipping = false)
         }
 
         val slot41 by lazy {
-            DeliveryMethod.TimeSlot(start = "09:30",
-                                    end = "11:30",
+            DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date2, LocalTime.of(9, 30), ZONE_ID_PARIS),
+                                    end = ZonedDateTime.of(date2, LocalTime.of(11, 30), ZONE_ID_PARIS),
                                     id = 23024370,
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                                    freeShipping = false,
-                                    date = date2)
+                                    freeShipping = false)
         }
         val slot42 by lazy {
-            DeliveryMethod.TimeSlot(start = "11:30",
-                                    end = "13:30",
+            DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date2, LocalTime.of(11, 30), ZONE_ID_PARIS),
+                                    end = ZonedDateTime.of(date2, LocalTime.of(13, 30), ZONE_ID_PARIS),
                                     id = 23023840,
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                                    freeShipping = false,
-                                    date = date2)
+                                    freeShipping = false)
         }
         val slot43 by lazy {
-            DeliveryMethod.TimeSlot(start = "13:30",
-                                    end = "15:30",
+            DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date2, LocalTime.of(13, 30), ZONE_ID_PARIS),
+                                    end = ZonedDateTime.of(date2, LocalTime.of(15, 30), ZONE_ID_PARIS),
                                     id = 23023841,
                                     fees = 0.0,
                                     type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
-                                    freeShipping = false,
-                                    date = date2)
+                                    freeShipping = false)
         }
 
         val drive24Option = DeliveryMethod(accessMode = Store.AccessMode.DRIVE24,

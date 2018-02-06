@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.utils.Either
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.fullMock
 import com.intermarche.moninter.utils.given
@@ -29,7 +30,8 @@ import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import org.threeten.bp.LocalDate
+import org.threeten.bp.LocalDateTime
+import org.threeten.bp.ZonedDateTime
 import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
@@ -613,7 +615,7 @@ class CheckoutViewModelTest {
                                       "45,00 €",
                                       "14 articles",
                                       "Jeudi 18/01 à 11:00",
-                                      "Drive Auto",
+                                      "Drive",
                                       "Intermarché Bastille",
                                       "33 rue du chemin pourpre, Paris",
                                       "Paiement à la borne")
@@ -626,8 +628,7 @@ class CheckoutViewModelTest {
          * Slot
          */
         given(formModel.pickedSlot?.method).willAnswer { Store.AccessMode.DRIVE }
-        given(formModel.pickedSlot?.timeSlot?.date).willAnswer { LocalDate.of(2018, 1, 18) }
-        given(formModel.pickedSlot?.timeSlot?.start).willAnswer { "11:00" }
+        given(formModel.pickedSlot?.timeSlot?.start).willAnswer { ZonedDateTime.of(LocalDateTime.of(2018, 1, 18, 11, 0), ZONE_ID_PARIS) }
         /**
          * Drive
          */

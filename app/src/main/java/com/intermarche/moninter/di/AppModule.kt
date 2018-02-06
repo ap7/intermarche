@@ -242,10 +242,12 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideUserSession(signInService: SignInService,
                            onlinePreferences: OnlinePreferences,
+                           authStateManager: AuthStateManager,
                            syncer: NetworkShoppingCartSyncer,
                            shoppingCart: ShoppingCart): UserSession {
         return ItmUserSession(signInService = signInService,
                               onlinePreferences = onlinePreferences,
+                              authStateManager = authStateManager,
                               syncer = syncer,
                               shoppingCart = shoppingCart)
     }
@@ -270,6 +272,7 @@ class AppModule(private val application: Application) {
     fun provideItmConnectService(onlinePreferences: OnlinePreferences,
                                  gson: Gson,
                                  accountService: AccountService,
+                                 syncer: NetworkShoppingCartSyncer,
                                  storeApi: StoreApi,
                                  authStateManager: AuthStateManager,
                                  userProfile: UserProfile): ItmConnectService {
@@ -277,6 +280,7 @@ class AppModule(private val application: Application) {
         return ItmConnectService(accountService = accountService,
                                  storeApi = storeApi,
                                  onlinePreferences = onlinePreferences,
+                                 syncer = syncer,
                                  userProfile = userProfile,
                                  authStateManager = authStateManager,
                                  gson = gson)

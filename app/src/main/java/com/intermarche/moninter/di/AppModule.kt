@@ -80,6 +80,7 @@ import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.LocationProvider
 import com.intermarche.moninter.ui.store.LocationSource
+import com.intermarche.moninter.utils.buildGson
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
 import dagger.Provides
@@ -109,32 +110,9 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideApplication(): Application = application
 
-    /**
-     * Provides a java.time capable Gson. This JSON parser can read and write ISO-8601 dateTimes, using standard formats
-     * for Local Dates, Times and DateTimes, and using offset-only transport for ZonedDateTimes (because using zones is
-     * not always supported on server-side)
-     */
     @Provides
     @Singleton
-    fun provideGson(): Gson {
-
-        class TemporalSerializer<T : Temporal>(private val formatter: DateTimeFormatter, private val parse: (String, DateTimeFormatter) -> T) :
-                JsonSerializer<T>, JsonDeserializer<T> {
-            override fun serialize(src: T?, typeOfSrc: Type?, context: JsonSerializationContext): JsonElement =
-                    src?.let { JsonPrimitive(formatter.format(it)) } ?: JsonNull.INSTANCE
-
-            override fun deserialize(json: JsonElement, typeOfT: Type?, context: JsonDeserializationContext): T =
-                    json.asString!!.let { parse(it, formatter) }
-        }
-
-        return GsonBuilder()
-                .registerTypeAdapter(ZonedDateTime::class.java, TemporalSerializer<ZonedDateTime>(ISO_OFFSET_DATE_TIME, ZonedDateTime::parse))
-                .registerTypeAdapter(OffsetDateTime::class.java, TemporalSerializer<OffsetDateTime>(ISO_OFFSET_DATE_TIME, OffsetDateTime::parse))
-                .registerTypeAdapter(LocalDateTime::class.java, TemporalSerializer<LocalDateTime>(ISO_LOCAL_DATE_TIME, LocalDateTime::parse))
-                .registerTypeAdapter(LocalDate::class.java, TemporalSerializer<LocalDate>(ISO_LOCAL_DATE, LocalDate::parse))
-                .registerTypeAdapter(LocalTime::class.java, TemporalSerializer<LocalTime>(ISO_LOCAL_TIME, LocalTime::parse))
-                .create()
-    }
+    fun provideGson(): Gson = buildGson()
 
     @Provides
     fun provideLocale(): Locale = Locale.getDefault()

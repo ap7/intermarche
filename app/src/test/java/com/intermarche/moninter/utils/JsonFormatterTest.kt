@@ -1,22 +1,15 @@
-package com.intermarche.moninter.di
+package com.intermarche.moninter.utils
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.utils.ZONE_ID_PARIS
-import com.intermarche.moninter.utils.mock
 import org.junit.Test
-import org.threeten.bp.LocalDate
-import org.threeten.bp.LocalDateTime
-import org.threeten.bp.LocalTime
-import org.threeten.bp.OffsetDateTime
-import org.threeten.bp.ZoneOffset
-import org.threeten.bp.ZonedDateTime
+import org.threeten.bp.*
 
-class AppModuleGsonTest {
+class JsonFormatterTest {
 
     @Test
     fun should_read_zoned_and_offset_date_time_correctly_when_format_matches() {
         // Given
-        val gson = AppModule(mock()).provideGson()
+        val gson = buildGson()
 
         // When
         val zonedDateTime = gson.fromJson("\"2018-02-05T10:56:00+01:00\"", ZonedDateTime::class.java)
@@ -30,7 +23,7 @@ class AppModuleGsonTest {
     @Test
     fun should_read_local_date_time_correctly_when_format_matches() {
         // Given
-        val gson = AppModule(mock()).provideGson()
+        val gson = buildGson()
 
         // When
         val localDateTime = gson.fromJson("\"2018-02-05T10:56:00\"", LocalDateTime::class.java)
@@ -42,7 +35,7 @@ class AppModuleGsonTest {
     @Test
     fun should_read_local_date_correctly_when_format_matches() {
         // Given
-        val gson = AppModule(mock()).provideGson()
+        val gson = buildGson()
 
         // When
         val localDate = gson.fromJson("\"2018-02-05\"", LocalDate::class.java)
@@ -54,7 +47,7 @@ class AppModuleGsonTest {
     @Test
     fun should_read_local_time_correctly_when_format_matches() {
         // Given
-        val gson = AppModule(mock()).provideGson()
+        val gson = buildGson()
 
         // When
         val localTime = gson.fromJson("\"10:56:00\"", LocalTime::class.java)
@@ -67,7 +60,7 @@ class AppModuleGsonTest {
     @Test
     fun should_format_offset_and_zonedDateTime_as_offset_time_when_non_null_date_provided() {
         // Given
-        val gson = AppModule(mock()).provideGson()
+        val gson = buildGson()
 
         // When
         val zoneFormatted = gson.toJson(ZonedDateTime.of(2018, 2, 5, 11, 36, 0, 0, ZONE_ID_PARIS))
@@ -81,7 +74,7 @@ class AppModuleGsonTest {
     @Test
     fun should_format_localDateTime_correctly_when_non_null_date_provided() {
         // Given
-        val gson = AppModule(mock()).provideGson()
+        val gson = buildGson()
 
         // When
         val formatted = gson.toJson(LocalDateTime.of(2018, 2, 5, 11, 36, 0))
@@ -93,7 +86,7 @@ class AppModuleGsonTest {
     @Test
     fun should_format_localDate_correctly_when_non_null_date_provided() {
         // Given
-        val gson = AppModule(mock()).provideGson()
+        val gson = buildGson()
 
         // When
         val formatted = gson.toJson(LocalDate.of(2018, 2, 5))
@@ -105,7 +98,7 @@ class AppModuleGsonTest {
     @Test
     fun should_format_localTime_correctly_when_non_null_date_provided() {
         // Given
-        val gson = AppModule(mock()).provideGson()
+        val gson = buildGson()
 
         // When
         val formatted = gson.toJson(LocalTime.of(11, 36, 0))

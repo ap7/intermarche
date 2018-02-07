@@ -310,13 +310,12 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 .subscribe(searchLayoutManager::setPredictions)
 
         compositeDisposable += viewModel.observeErrors().subscribe { error ->
-            Timber.e(StoreLocatorActivity::class.java.canonicalName, "error happened during communication with server ", error)
+            Timber.e(error, "error happened during communication with server ")
             val message = when (error) {
                 is NetworkUnavailableException, is ServiceNotFoundException -> R.string.error_service_unavailable
                 is BusinessException -> R.string.search_error_business
                 else -> R.string.error_unexpected
             }
-            Timber.w(error)
             displaySnackbar(message, R.string.search_snackbar_cta_ok, Snackbar.LENGTH_INDEFINITE) { snackbar -> snackbar.dismiss() }
         }
 

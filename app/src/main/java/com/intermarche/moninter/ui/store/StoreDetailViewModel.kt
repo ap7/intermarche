@@ -39,7 +39,7 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
 
     interface Listener {
         fun onPhoneCall(phoneNumber: String)
-        fun onGotoStore(address: Address, lastKnownLocation: LatLon?)
+        fun onGoToStore(address: Address, lastKnownLocation: LatLon?)
         fun onStoreChosen(store: Store)
     }
 
@@ -103,10 +103,10 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
         compositeDisposables += getLastKnownLocation(view.context)
                 .doOnError { error ->
                     Timber.w(error, "Error on location")
-                    listener?.onGotoStore(store.address, null)
+                    listener?.onGoToStore(store.address, null)
                 }
                 .subscribe { lastLocation ->
-                    listener?.onGotoStore(store.address, lastLocation)
+                    listener?.onGoToStore(store.address, lastLocation)
                 }
     }
 

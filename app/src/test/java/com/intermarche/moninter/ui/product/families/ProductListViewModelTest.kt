@@ -374,9 +374,9 @@ private val store = Store(id = "50302",
                                                   mobile = null),
                           distance = 22834,
                           eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE), Store.ECommerceService(Store.AccessMode.DRIVE24)),
-                          openingDays = listOf(OpeningDay(MONDAY, mutableListOf(ts("09:00", "20:00"))),
-                                               OpeningDay(TUESDAY, mutableListOf(ts("09:00", "20:00"))),
-                                               OpeningDay(WEDNESDAY, mutableListOf(ts("09:00", "20:00"))))
+                          openingDays = listOf(OpeningDay(MONDAY, mutableListOf(timeSlot("09:00", "20:00"))),
+                                               OpeningDay(TUESDAY, mutableListOf(timeSlot("09:00", "20:00"))),
+                                               OpeningDay(WEDNESDAY, mutableListOf(timeSlot("09:00", "20:00"))))
 )
 
 private val product = Product(ean13 = "3571492480009",
@@ -400,4 +400,4 @@ private val product = Product(ean13 = "3571492480009",
 
 private val monoProductList: ProductList = ProductList(1, 1, 1, listOf(product), emptyList())
 
-private fun ts(start: String, end: String) = Store.TimeSlot(LocalTime.parse(start), LocalTime.parse(end))
+private fun timeSlot(start: String, end: String) = Store.TimeSlot(LocalTime.parse(start), LocalTime.parse(end))

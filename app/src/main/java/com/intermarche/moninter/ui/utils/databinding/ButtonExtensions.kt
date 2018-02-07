@@ -1,11 +1,9 @@
-package com.intermarche.moninter.utils.databinding
+package com.intermarche.moninter.ui.utils.databinding
 
 import android.databinding.BindingAdapter
 import android.graphics.Rect
-import android.support.annotation.DrawableRes
 import android.view.View
 import android.widget.Button
-import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.collapse
 import com.intermarche.moninter.utils.expand

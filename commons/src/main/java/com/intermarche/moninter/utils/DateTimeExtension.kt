@@ -28,4 +28,4 @@ fun String.toZonedDateTime(formatter: DateTimeFormatter = DateTimeFormatter.ISO_
 fun String.toLocalDate(formatter: DateTimeFormatter = DateTimeFormatter.ISO_LOCAL_DATE): LocalDate = LocalDate.parse(this, formatter)
 
 private val uiFormatter = DateTimeFormatter.ofPattern("HH:mm")
-fun LocalTime.uiFormat(): String = this.format(com.intermarche.moninter.utils.uiFormatter)
+fun LocalTime.uiFormat(): String = this.format(uiFormatter)

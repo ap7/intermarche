@@ -145,15 +145,15 @@
 
     <style name="AppTheme.Button.FABWithText">
         <item name="android:background">@drawable/round_background</item>
-        <item name="android:minHeight">@dimen/value_52dp</item>
-        <item name="android:minWidth">@dimen/value_52dp</item>
+        <item name="android:minHeight">@dimen/value_56dp</item>
+        <item name="android:minWidth">@dimen/value_56dp</item>
         <item name="android:textSize">10sp</item>
         <item name="android:drawablePadding">0dp</item>
         <item name="android:elevation">@dimen/cardview_default_elevation</item>
         <item name="android:fontFamily">@font/intermarche_regular</item>
         <item name="android:gravity">top|center_horizontal</item>
         <item name="android:foreground">?selectableItemBackgroundBorderless</item>
-        <item name="android:padding">5dp</item>
+        <item name="android:padding">@dimen/value_4dp</item>
         <item name="android:outlineProvider">background</item>
     </style>
 

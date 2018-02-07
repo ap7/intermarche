@@ -1,4 +1,4 @@
-package com.intermarche.moninter.utils.databinding
+package com.intermarche.moninter.ui.utils.databinding
 
 import android.databinding.BindingAdapter
 import android.view.View

@@ -53,7 +53,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
     @Inject lateinit var locationSource: LocationSource
     @Inject lateinit var userProfile: UserProfile
 
-    lateinit var store: Store
+    private lateinit var store: Store
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -81,7 +81,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
             startActivity(createDialerIntent(phoneNumber))
         }
 
-        override fun onGotoStore(address: Address, lastKnownLocation: LatLon?) {
+        override fun onGoToStore(address: Address, lastKnownLocation: LatLon?) {
             if (lastKnownLocation != null) {
                 val uri = String.format(Locale.ENGLISH, "http://maps.google.com/maps?saddr=%f,%f&daddr=%f,%f (%s)",
                                         lastKnownLocation.latitude, lastKnownLocation.longitude, address.latLon.latitude, address.latLon.longitude, address.address)

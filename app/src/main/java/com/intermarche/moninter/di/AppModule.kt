@@ -6,14 +6,6 @@ import com.crashlytics.android.answers.Answers
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.gson.Gson
-import com.google.gson.GsonBuilder
-import com.google.gson.JsonDeserializationContext
-import com.google.gson.JsonDeserializer
-import com.google.gson.JsonElement
-import com.google.gson.JsonNull
-import com.google.gson.JsonPrimitive
-import com.google.gson.JsonSerializationContext
-import com.google.gson.JsonSerializer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
@@ -40,21 +32,11 @@ import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
 import com.intermarche.moninter.data.network.product.search.NetworkProductSearchRepository
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.store.StoreApi
-import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.NetworkInfoSource
-import com.intermarche.moninter.domain.NetworkInfoStream
-import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.PreferencesStorage
-import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.*
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.cart.MemoryShoppingCart
-import com.intermarche.moninter.domain.cart.ObservableShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
-import com.intermarche.moninter.domain.cart.SyncedShoppingCart
+import com.intermarche.moninter.domain.cart.*
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -85,16 +67,7 @@ import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
 import dagger.Provides
 import net.openid.appauth.AuthorizationService
-import org.threeten.bp.LocalDate
-import org.threeten.bp.LocalDateTime
-import org.threeten.bp.LocalTime
-import org.threeten.bp.OffsetDateTime
-import org.threeten.bp.ZonedDateTime
-import org.threeten.bp.format.DateTimeFormatter
-import org.threeten.bp.format.DateTimeFormatter.*
-import org.threeten.bp.temporal.Temporal
-import java.lang.reflect.Type
-import java.util.Locale
+import java.util.*
 import java.util.concurrent.Executors
 import javax.inject.Singleton
 
@@ -231,9 +204,9 @@ class AppModule(private val application: Application) {
     fun provideShoppingCartViewModel(shoppingCart: ShoppingCart, shoppingCartSyncer: NetworkShoppingCartSyncer, checkoutRepository: CheckoutRepository,
                                      userProfile: UserProfile, locale: Locale): ShoppingCartViewModel {
         return ShoppingCartViewModel(shoppingCart = shoppingCart, shoppingCartSyncer = shoppingCartSyncer,
-                                     checkoutRepository = checkoutRepository,
-                                     userProfile = userProfile,
-                                     locale = locale)
+                checkoutRepository = checkoutRepository,
+                userProfile = userProfile,
+                locale = locale)
     }
 
     @Provides
@@ -256,9 +229,9 @@ class AppModule(private val application: Application) {
                            syncer: NetworkShoppingCartSyncer,
                            shoppingCart: ShoppingCart): UserSession {
         return ItmUserSession(signInService = signInService,
-                              onlinePreferences = onlinePreferences,
-                              syncer = syncer,
-                              shoppingCart = shoppingCart)
+                onlinePreferences = onlinePreferences,
+                syncer = syncer,
+                shoppingCart = shoppingCart)
     }
 
     @Provides
@@ -270,11 +243,11 @@ class AppModule(private val application: Application) {
                              userProfile: UserProfile): SignInService {
 
         return DirectAccessSignInService(signInApi = signInApi,
-                                         accountService = accountService,
-                                         storeApi = storeApi,
-                                         onlinePreferences = onlinePreferences,
-                                         userProfile = userProfile,
-                                         gson = gson)
+                accountService = accountService,
+                storeApi = storeApi,
+                onlinePreferences = onlinePreferences,
+                userProfile = userProfile,
+                gson = gson)
     }
 
     @Provides
@@ -286,11 +259,11 @@ class AppModule(private val application: Application) {
                                  userProfile: UserProfile): ItmConnectService {
 
         return ItmConnectService(accountService = accountService,
-                                 storeApi = storeApi,
-                                 onlinePreferences = onlinePreferences,
-                                 userProfile = userProfile,
-                                 authStateManager = authStateManager,
-                                 gson = gson)
+                storeApi = storeApi,
+                onlinePreferences = onlinePreferences,
+                userProfile = userProfile,
+                authStateManager = authStateManager,
+                gson = gson)
     }
 
 

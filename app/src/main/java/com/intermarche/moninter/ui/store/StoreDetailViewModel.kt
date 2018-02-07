@@ -64,9 +64,9 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
 
     val canChoose = store != userStore
 
-    val openingDays = StoreOpeningViewModel(store.openingDays)
-    val services = StoreServicesViewModel(store.services)
-    val eCommerceServices = StoreECommerceServicesViewModel(store.eCommerceServices)
+    val openingsViewModel = StoreOpeningViewModel(store.openingDays)
+    val servicesViewModel = StoreServicesViewModel(store.services)
+    val eCommerceViewModel = StoreECommerceServicesViewModel(store.eCommerceServices)
 
     val isMyFidelityStore = userProfile.getLoyaltyStore()?.id == store.id
 

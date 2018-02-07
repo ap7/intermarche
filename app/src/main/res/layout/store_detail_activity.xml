@@ -49,7 +49,7 @@
 
                 <include
                     layout="@layout/store_detail_ecommerce"
-                    bind:eCommerceServices="@{model.eCommerceServices}"/>
+                    bind:eCommerceServices="@{model.eCommerceViewModel}"/>
 
                 <TextView
                     style="@style/AppTheme.TextAppearance.Title.Divider"
@@ -61,11 +61,11 @@
 
                 <include
                     layout="@layout/store_detail_openings"
-                    bind:openingDays="@{model.openingDays}"/>
+                    bind:openingDays="@{model.openingsViewModel}"/>
 
                 <include
                     layout="@layout/store_detail_services"
-                    bind:services="@{model.services}"/>
+                    bind:services="@{model.servicesViewModel}"/>
 
             </LinearLayout>
 

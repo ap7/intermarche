@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.search
 
-import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.product.ProductQueryParameters
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.update
@@ -8,15 +7,14 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
-import com.intermarche.moninter.utils.PriceFormatter
 import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
@@ -30,7 +28,7 @@ import java.util.Locale
 class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       private val productSearchRepository: ProductSearchRepository,
                       private val shoppingCart: ShoppingCart,
-                      localPreferences: LocalPreferences,
+                      private val localPreferences: LocalPreferences,
                       private val locale: Locale) {
 
     private val searchRelay = BehaviorRelay.create<String>()
@@ -59,7 +57,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                                 .doOnError { errorsRelay.accept(it) }
                                 .retryWhen { retry }
                     }
-                    .scan(ProductList.EMPTY_PRODUCT_LIST, {old, new ->
+                    .scan(ProductList.EMPTY_PRODUCT_LIST, { old, new ->
                         val oldPage = old.lastPageIndex
                         val newPage = new.lastPageIndex
 
@@ -91,11 +89,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 
     fun addOrUpdateShoppingCart(product: Product, newQuantity: Int): Unit = shoppingCart.update(product, newQuantity)
 
-    fun observeShoppingCart(): Observable<Triple<String, Int, Collection<ShoppingCart.Item>>> {
-        return shoppingCart.asObservable().
-                doOnNext { Timber.i("New ShoppingCart -> ${it.third}") }
-                .map { (price, count, items) -> Triple(PriceFormatter.format(locale, currency, price), count, items) }
-    }
+    fun observeShoppingCart() = observeShoppingCartForToolbar(localPreferences, shoppingCart)
 
     fun nextPage() {
         val currentParams = queryParams.value

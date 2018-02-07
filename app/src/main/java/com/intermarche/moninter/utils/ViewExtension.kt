@@ -12,6 +12,7 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewStub
+import android.widget.TextView
 import com.intermarche.moninter.utils.AnimationDuration.MEDIUM
 import com.intermarche.moninter.utils.AnimationDuration.VERY_SHORT
 import io.reactivex.Observable
@@ -131,6 +132,10 @@ var TextInputLayout.text: String?
 fun Editable.set(text: CharSequence) {
     clear()
     insert(0, text)
+}
+
+fun TextView.setCompoundDrawables(left: Int = 0, top: Int = 0, right: Int = 0, bottom: Int = 0) {
+    setCompoundDrawablesWithIntrinsicBounds(left, top, right, bottom)
 }
 
 inline fun TypedArray.use(f: TypedArray.() -> Unit) {

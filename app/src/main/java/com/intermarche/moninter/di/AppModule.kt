@@ -304,15 +304,17 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideProductShelvesViewModel(productCategoryRepository: ProductCategoryRepository,
                                        shoppingCart: ShoppingCart,
+                                       localPreferences: LocalPreferences,
                                        locale: Locale): ProductShelvesViewModel {
-        return ProductShelvesViewModel(productCategoryRepository, shoppingCart, locale)
+        return ProductShelvesViewModel(productCategoryRepository, shoppingCart, localPreferences, locale)
     }
 
     @Provides
     fun provideProductFamiliesViewModel(productCategoryRepository: ProductCategoryRepository,
                                         shoppingCart: ShoppingCart,
+                                        localPreferences: LocalPreferences,
                                         locale: Locale): ProductFamiliesViewModel {
-        return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, locale)
+        return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, localPreferences, locale)
     }
 
     @Provides

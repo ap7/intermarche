@@ -4,12 +4,8 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
-import com.intermarche.moninter.domain.store.LatLon
-import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -21,6 +17,8 @@ import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
 import java.util.Locale
+import com.intermarche.moninter.ui.product.Data as productData
+import com.intermarche.moninter.ui.store.Data as storeData
 
 class ProductUniversesViewModelTest {
 
@@ -29,9 +27,13 @@ class ProductUniversesViewModelTest {
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var locale: Locale
     private lateinit var viewModel: ProductUniversesViewModel
+    private lateinit var productData: productData
+    private lateinit var storeData: storeData
 
     @Before
     fun before() {
+        productData = productData()
+        storeData = storeData()
         repository = mock()
         localPreferences = mock()
         locale = Locale.FRANCE
@@ -42,6 +44,9 @@ class ProductUniversesViewModelTest {
     @Test
     fun should_observe_shopping_cart() {
         // Given
+        val product = productData.domain.product
+        val store = storeData.domain.store
+        given(localPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
         val observer = viewModel.observeShoppingCart().test()
         // When
         shoppingCart.add(product)
@@ -86,6 +91,7 @@ class ProductUniversesViewModelTest {
     @Test
     fun should_refresh_catalog_when_no_universes() {
         // Given
+        val store = storeData.domain.store
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(repository.observeUniverses()).willReturn(observable)
         given(repository.refresh(any())).willReturn(Completable.complete())
@@ -102,10 +108,10 @@ class ProductUniversesViewModelTest {
         then(repository).should(once()).refresh(any())
     }
 
-
     @Test
     fun should_return_empty_list_when_refresh_fails() {
         // Given
+        val store = storeData.domain.store
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(repository.observeUniverses()).willReturn(observable)
         given(repository.refresh(any())).willReturn(Completable.error(Exception()))
@@ -122,46 +128,4 @@ class ProductUniversesViewModelTest {
     }
 }
 
-
-private val product = Product(ean13 = "3571492480009",
-                              volume = 130,
-                              brand = "labeyrie",
-                              label = "Saumon fumé BIO",
-                              conditioning = "La barquette de 4 tranches ",
-                              priceOrigin = null,
-                              price = 7.43,
-                              minQuantity = 1,
-                              maxQuantity = 99,
-                              stock = 500,
-                              quantityInterval = 1,
-                              measureUnit = "g",
-                              measureUnitCalculated = Product.MeasureUnitCalculated(label = "€/Kilo",
-                                                                                    ratio = 1000,
-                                                                                    price = 57.15),
-                              type = Product.ProductType.PU,
-                              imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                              stockFlag = false)
 private val category = ProductCategory(2, "name", "url", 2, false)
-
-private val store = Store(id = "50302",
-                          tradeNameLabel = "Intermarche",
-                          modelLabel = "Contact",
-                          address = Store.Address(address = "Avenue de lorraine",
-                                                  additionalAddress = "Le reperoux",
-                                                  postCode = "87290",
-                                                  latLon = LatLon(46.13396, 1.27541),
-                                                  townLabel = "Chateauponsac"),
-                          services = listOf(Store.Service("bou", "Boucherie"),
-                                            Store.Service("ess24", "Station service 24/24"),
-                                            Store.Service("D", "Drive"),
-                                            Store.Service("D24", "Drive 24")),
-                          contact = Store.Contact(tel = "0555765758",
-                                                  mail = "PDV50302@MOUSQUETAIRES.COM",
-                                                  fax = "0555765900",
-                                                  mobile = null),
-                          distance = 22834,
-                          eCommerceServices = listOf(ECommerceService(Store.AccessMode.DRIVE), ECommerceService(Store.AccessMode.DRIVE24)),
-                          openingDays = linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("tuesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))))
-)

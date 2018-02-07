@@ -82,7 +82,7 @@ class StoreDetailLayoutManager(private val rootView: View) {
                     val d = context.resources.displayMetrics.density
                     val padding = (dpValue * d).toInt()
 
-                    if (it.eCommerceServices != null && it.eCommerceServices!!.isNotEmpty()) {
+                    if (it.eCommerceServices.isNotEmpty()) {
                         val accessModesLayout = LinearLayout(this.context)
                         setExpandableHeaderParam(accessModesLayout, padding)
                         setEcommerceServices(this, accessModesLayout, store)
@@ -94,7 +94,7 @@ class StoreDetailLayoutManager(private val rootView: View) {
                         setOpeningDays(this, openingDaysLayout, store)
                     }
 
-                    if (it.services != null && it.services!!.isNotEmpty()) {
+                    if (it.services.isNotEmpty()) {
                         val servicesLayout = LinearLayout(this.context)
                         setExpandableHeaderParam(servicesLayout, padding)
                         setServices(this, servicesLayout, store)
@@ -113,7 +113,7 @@ class StoreDetailLayoutManager(private val rootView: View) {
     private fun setEcommerceServices(parentView: LinearLayout, targetLinearlayout: LinearLayout, store: Store) {
         targetLinearlayout.apply {
             parentView.addView(View.inflate(rootView.context, R.layout.store_access_mode_header, null))
-            for ((first, second) in store.eCommerceServices!!) {
+            for ((first, second) in store.eCommerceServices) {
                 View.inflate(rootView.context, R.layout.store_access_mode_cell, null).apply {
                     when (first) {
                         AccessMode.DRIVE -> fillView(R.drawable.ic_drive, R.string.store_access_mode_drive, second, this)
@@ -156,7 +156,7 @@ class StoreDetailLayoutManager(private val rootView: View) {
                                        }
                                    })
 
-        for ((_, serviceName) in store.services!!) {
+        for ((_, serviceName) in store.services) {
             View.inflate(rootView.context, R.layout.store_services_cell, null).apply {
                 findViewById<TextView>(R.id.store_services_cell_title)?.setText(serviceName)
                 targetLinearlayout.addView(this)

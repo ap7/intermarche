@@ -47,8 +47,8 @@ internal fun StoreJson.toStore(): Store {
                  modelLabel = modelLabel.toLowerCase().capitalize(),
                  address = address.toAddress(),
                  contact = contact?.toContact(),
-                 services = services?.map { it.toService() },
-                 eCommerceServices = eCommerceServices?.filter { it.toAccessMode() != null }?.map { ECommerceService(it.toAccessMode()!!) },
+                 services = services?.map { it.toService() } ?: emptyList(),
+                 eCommerceServices = eCommerceServices?.filter { it.toAccessMode() != null }?.map { ECommerceService(it.toAccessMode()!!) } ?: emptyList(),
                  openingDays = openingDays,
                  distance = distance)
 
@@ -96,9 +96,9 @@ internal fun StoreDetailsJson.toStore(): Store {
             tradeNameLabel = enseigne,
             modelLabel = vocation.toLowerCase().capitalize(),
             address = Address(address1, address2, LatLon(lat, long), zipCode, city, region),
-            services = null,
+            services = emptyList(),
             contact = Contact(tel = tel, mail = email, fax = fax, mobile = null),
-            eCommerceServices = null,
+            eCommerceServices = emptyList(),
             openingDays = openingDays,
             distance = null)
 }

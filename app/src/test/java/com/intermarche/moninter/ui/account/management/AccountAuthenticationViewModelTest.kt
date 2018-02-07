@@ -9,7 +9,6 @@ import com.intermarche.moninter.utils.given
 import io.reactivex.Observable
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -46,23 +45,23 @@ class AccountAuthenticationViewModelTest {
     }
 
     private fun getStore(id: String) = Store(id = id,
-                                   tradeNameLabel = "INTERMARCHE",
-                                   modelLabel = "CONTACT",
-                                   address = Store.Address(address = "AVENUE DE LORRAINE",
-                                                           additionalAddress = "LE REPEROUX",
-                                                           postCode = "87290",
-                                                           latLon = LatLon(46.13396, 1.27541),
-                                                           townLabel = "CHATEAUPONSAC",
-                                                           region = null),
-                                   contact = Contact(tel = "0555765758",
-                                                     mail = "PDV50302@MOUSQUETAIRES.COM",
-                                                     fax = "0555765900",
-                                                     mobile = null),
-                                   distance = 22834,
-                                   openingDays = linkedMapOf("monday" to mutableListOf(TimeSlot("09:00", "20:00")),
-                                                             "tuesday" to mutableListOf(TimeSlot("09:00", "20:00")),
-                                                             "wednesday" to mutableListOf(TimeSlot("09:00", "20:00")),
-                                                             "thursday" to mutableListOf()),
-                                   services = null,
-                                   eCommerceServices = null)
+                                             tradeNameLabel = "INTERMARCHE",
+                                             modelLabel = "CONTACT",
+                                             address = Store.Address(address = "AVENUE DE LORRAINE",
+                                                                     additionalAddress = "LE REPEROUX",
+                                                                     postCode = "87290",
+                                                                     latLon = LatLon(46.13396, 1.27541),
+                                                                     townLabel = "CHATEAUPONSAC",
+                                                                     region = null),
+                                             contact = Contact(tel = "0555765758",
+                                                               mail = "PDV50302@MOUSQUETAIRES.COM",
+                                                               fax = "0555765900",
+                                                               mobile = null),
+                                             distance = 22834,
+                                             openingDays = linkedMapOf("monday" to mutableListOf(TimeSlot("09:00", "20:00")),
+                                                                       "tuesday" to mutableListOf(TimeSlot("09:00", "20:00")),
+                                                                       "wednesday" to mutableListOf(TimeSlot("09:00", "20:00")),
+                                                                       "thursday" to mutableListOf()),
+                                             services = emptyList(),
+                                             eCommerceServices = emptyList())
 }

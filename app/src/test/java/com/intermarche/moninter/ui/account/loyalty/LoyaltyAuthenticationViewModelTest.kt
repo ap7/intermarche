@@ -63,6 +63,6 @@ class LoyaltyAuthenticationViewModelTest {
                                                                        "tuesday" to mutableListOf(TimeSlot("09:00", "20:00")),
                                                                        "wednesday" to mutableListOf(TimeSlot("09:00", "20:00")),
                                                                        "thursday" to mutableListOf()),
-                                             services = null,
-                                             eCommerceServices = null)
+                                             services = emptyList(),
+                                             eCommerceServices = emptyList())
 }

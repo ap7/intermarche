@@ -7,7 +7,6 @@ import android.databinding.DataBindingUtil
 import android.net.Uri
 import android.os.Bundle
 import android.view.MenuItem
-import android.widget.Toast
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.databinding.StoreDetailActivityBinding
@@ -96,7 +95,6 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         }
 
         override fun onStoreChosen(store: Store) {
-            Toast.makeText(this@StoreDetailActivity, R.string.store_locator_store_update_toast, Toast.LENGTH_SHORT).show()
             setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, Parcels.wrap(store)) })
             finish()
         }

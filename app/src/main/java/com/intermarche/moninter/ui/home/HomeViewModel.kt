@@ -8,6 +8,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
+import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
@@ -23,6 +24,8 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     private val retry = PublishRelay.create<Unit>()
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(userPreferences, shoppingCart)
+
+    fun observeSearchAvailability() = observeSearchAvailability(userPreferences)
 
     fun observeStore(): Single<Store> {
         return Single.create<Store> { emitter -> userPreferences.getDriveStore()?.let(emitter::onSuccess) ?: emitter.onError(NoStoreSelectedException()) }

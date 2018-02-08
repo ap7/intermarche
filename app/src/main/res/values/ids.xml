@@ -2,6 +2,7 @@
 <resources>
     <item name="toolbar" type="id"/>
     <item name="toolbar_shopping_cart_summary" type="id"/>
+    <item name="toolbar_search" type="id"/>
 
     <item name="bottom_bar_store" type="id"/>
     <item name="bottom_bar_shelves" type="id"/>

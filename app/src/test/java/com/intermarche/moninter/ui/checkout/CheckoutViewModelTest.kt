@@ -5,14 +5,17 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.checkout.Amount
-import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.domain.store.delivery.Amount
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
-import com.intermarche.moninter.domain.checkout.DeliveryMethod
-import com.intermarche.moninter.domain.checkout.Fee
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
 import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
@@ -51,9 +54,9 @@ class CheckoutViewModelTest {
     private val stringResource = StringResource(RuntimeEnvironment.application)
     val formModel = CheckoutViewModel.CheckoutFormModel(deepMock(), null, country = mock())
 
-    private fun checkoutMethods(deliveryMethod: Map<Store.AccessMode, DeliveryMethod>) = CheckoutMethods(isDiscountActive = false,
-                                                                                                         isLoyaltyActive = false,
-                                                                                                         deliveryMethods = deliveryMethod)
+    private fun checkoutMethods(deliveryMethod: Map<Store.AccessMode, DeliveryMethod>) = DeliveryMethods(isDiscountActive = false,
+                                                                                                                                                                                                       isLoyaltyActive = false,
+                                                                                                                                                                                                       deliveryMethods = deliveryMethod)
 
     @Before
     fun before() {
@@ -573,9 +576,9 @@ class CheckoutViewModelTest {
         val selectedDeliveryMethod = fullMock<DeliveryMethod>()
         given(shoppingCartSummary.price).willAnswer { 45.0 }
         val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, userProfile, mock(), true, fullMock())
-        viewModel.fees = listOf(Fee(Fee.Type.PREPARATION, Amount(2.0, false)),
-                                Fee(Fee.Type.VOLUME, Amount(1.9, false)),
-                                Fee(Fee.Type.LOCATION, Amount(2.1, false)))
+        viewModel.fees = listOf(Fee(PREPARATION, Amount(2.0, false)),
+                                Fee(VOLUME, Amount(1.9, false)),
+                                Fee(LOCATION, Amount(2.1, false)))
         //when
         viewModel.pickDeliveryMethod(selectedDeliveryMethod)
         //then

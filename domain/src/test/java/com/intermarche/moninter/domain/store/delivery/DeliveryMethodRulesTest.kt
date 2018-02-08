@@ -1,14 +1,19 @@
-package com.intermarche.moninter.domain.checkout
+package com.intermarche.moninter.domain.store.delivery
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
 import org.threeten.bp.LocalDate
-import org.threeten.bp.LocalDateTime
 import org.threeten.bp.LocalTime
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
@@ -272,8 +277,8 @@ class DeliveryMethodRulesTest {
     @Test
     fun should_only_have_delivery_fee() {
         //Given
-        val deliveryMethod = createDeliveryMethod(Store.AccessMode.SHIPPING)
-        val expected = listOf(Fee(Fee.Type.DELIVERY, Amount(0.0, isFree = true)))
+        val deliveryMethod = createDeliveryMethod(SHIPPING)
+        val expected = listOf(Fee(DELIVERY, Amount(0.0, isFree = true)))
         //Then
         Truth.assertThat(deliveryMethod.getFees(fullSlot1)).isEqualTo(expected)
     }
@@ -281,8 +286,8 @@ class DeliveryMethodRulesTest {
     @Test
     fun should_only_have_preparation_fee() {
         //Given
-        val deliveryMethod = createDeliveryMethod(Store.AccessMode.DRIVE)
-        val expected = listOf(Fee(Fee.Type.PREPARATION, Amount(0.0, isFree = true)))
+        val deliveryMethod = createDeliveryMethod(DRIVE)
+        val expected = listOf(Fee(PREPARATION, Amount(0.0, isFree = true)))
         //Then
         Truth.assertThat(deliveryMethod.getFees(fullSlot1)).isEqualTo(expected)
     }
@@ -290,8 +295,8 @@ class DeliveryMethodRulesTest {
     @Test
     fun should_have_free_delivery() {
         //Given
-        val deliveryMethod = createDeliveryMethod(Store.AccessMode.SHIPPING)
-        val expected = listOf(Fee(Fee.Type.DELIVERY, Amount(3.0, isFree = true)))
+        val deliveryMethod = createDeliveryMethod(SHIPPING)
+        val expected = listOf(Fee(DELIVERY, Amount(3.0, isFree = true)))
         //Then
         Truth.assertThat(deliveryMethod.getFees(availableSlot1)).isEqualTo(expected)
     }
@@ -299,8 +304,8 @@ class DeliveryMethodRulesTest {
     @Test
     fun should_have_not_free_delivery() {
         //Given
-        val deliveryMethod = createDeliveryMethod(Store.AccessMode.SHIPPING)
-        val expected = listOf(Fee(Fee.Type.DELIVERY, Amount(5.0, isFree = false)))
+        val deliveryMethod = createDeliveryMethod(SHIPPING)
+        val expected = listOf(Fee(DELIVERY, Amount(5.0, isFree = false)))
         //Then
         Truth.assertThat(deliveryMethod.getFees(fullSlot6)).isEqualTo(expected)
     }
@@ -308,9 +313,9 @@ class DeliveryMethodRulesTest {
     @Test
     fun should_have_volume_fee() {
         //Given
-        val deliveryMethod = createDeliveryMethod(Store.AccessMode.SHIPPING, volumeFees = 2.0)
-        val expected = listOf(Fee(Fee.Type.DELIVERY, Amount(5.0, isFree = false)),
-                              Fee(Fee.Type.VOLUME, Amount(2.0)))
+        val deliveryMethod = createDeliveryMethod(SHIPPING, volumeFees = 2.0)
+        val expected = listOf(Fee(DELIVERY, Amount(5.0, isFree = false)),
+                              Fee(VOLUME, Amount(2.0)))
         //Then
         Truth.assertThat(deliveryMethod.getFees(fullSlot6)).isEqualTo(expected)
     }
@@ -318,9 +323,9 @@ class DeliveryMethodRulesTest {
     @Test
     fun should_have_location_fee() {
         //Given
-        val deliveryMethod = createDeliveryMethod(Store.AccessMode.SHIPPING, locationFees = 2.0)
-        val expected = listOf(Fee(Fee.Type.DELIVERY, Amount(5.0, isFree = false)),
-                              Fee(Fee.Type.LOCATION, Amount(2.0)))
+        val deliveryMethod = createDeliveryMethod(SHIPPING, locationFees = 2.0)
+        val expected = listOf(Fee(DELIVERY, Amount(5.0, isFree = false)),
+                              Fee(LOCATION, Amount(2.0)))
         //Then
         Truth.assertThat(deliveryMethod.getFees(fullSlot6)).isEqualTo(expected)
     }
@@ -350,27 +355,27 @@ class DeliveryMethodRulesTest {
 private fun createDeliveryMethod(accessMode: Store.AccessMode,
                                  volumeFees: Double = 0.0,
                                  locationFees: Double = 0.0) = DeliveryMethod(accessMode = accessMode,
-                                                                              serviceStatus = null,
-                                                                              volumeFees = volumeFees,
-                                                                              locationFees = locationFees,
-                                                                              minAmount = 0.0,
-                                                                              firstDeliveryMsg = null,
-                                                                              smallCartThreshold = 0,
-                                                                              bigCartThreshold = 0,
-                                                                              smallCartNormalPricing = 0.0,
-                                                                              normalCartNormalPricing = 0.0,
-                                                                              bigCartNormalPricing = 0.0,
-                                                                              smallCartIncreasedPricing = 0.0,
-                                                                              normalCartIncreasedPricing = 0.0,
-                                                                              bigCartIncreasedPricing = 0.0,
-                                                                              smallCartPromoPricing = 0.0,
-                                                                              normalCartPromoPricing = 0.0,
-                                                                              bigCartPromoPricing = 0.0,
-                                                                              hasLocationExtraCost = false,
-                                                                              locationExtraCostAmount = 0.0,
-                                                                              floorType = null,
-                                                                              hasVolumeExtraCost = false,
-                                                                              volumeExtraCostAmount = 0.0,
-                                                                              daysList = listOf(),
-                                                                              paymentsList = listOf(),
-                                                                              hasMobileParking = false)
+                                                                                                                             serviceStatus = null,
+                                                                                                                             volumeFees = volumeFees,
+                                                                                                                             locationFees = locationFees,
+                                                                                                                             minAmount = 0.0,
+                                                                                                                             firstDeliveryMsg = null,
+                                                                                                                             smallCartThreshold = 0,
+                                                                                                                             bigCartThreshold = 0,
+                                                                                                                             smallCartNormalPricing = 0.0,
+                                                                                                                             normalCartNormalPricing = 0.0,
+                                                                                                                             bigCartNormalPricing = 0.0,
+                                                                                                                             smallCartIncreasedPricing = 0.0,
+                                                                                                                             normalCartIncreasedPricing = 0.0,
+                                                                                                                             bigCartIncreasedPricing = 0.0,
+                                                                                                                             smallCartPromoPricing = 0.0,
+                                                                                                                             normalCartPromoPricing = 0.0,
+                                                                                                                             bigCartPromoPricing = 0.0,
+                                                                                                                             hasLocationExtraCost = false,
+                                                                                                                             locationExtraCostAmount = 0.0,
+                                                                                                                             floorType = null,
+                                                                                                                             hasVolumeExtraCost = false,
+                                                                                                                             volumeExtraCostAmount = 0.0,
+                                                                                                                             daysList = listOf(),
+                                                                                                                             paymentsList = listOf(),
+                                                                                                                             hasMobileParking = false)

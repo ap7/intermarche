@@ -4,7 +4,7 @@ import android.support.constraint.Group
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.checkout.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.utils.go

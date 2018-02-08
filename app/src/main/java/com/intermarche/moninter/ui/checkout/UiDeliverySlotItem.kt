@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.checkout
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.domain.checkout.DeliveryMethod.TimeSlot
-import com.intermarche.moninter.domain.checkout.formattedSlot
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
+import com.intermarche.moninter.domain.store.delivery.formattedSlot
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale

@@ -4,11 +4,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.checkout.DeliveryMethod
-import com.intermarche.moninter.domain.checkout.firstAvailableSlot
-import com.intermarche.moninter.domain.checkout.firstSlotFormattedDay
-import com.intermarche.moninter.domain.checkout.formatDay
-import com.intermarche.moninter.domain.checkout.formattedSlot
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.firstAvailableSlot
+import com.intermarche.moninter.domain.store.delivery.firstSlotFormattedDay
+import com.intermarche.moninter.domain.store.delivery.formatDay
+import com.intermarche.moninter.domain.store.delivery.formattedSlot
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.go

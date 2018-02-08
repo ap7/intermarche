@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.checkout
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.domain.checkout.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.given

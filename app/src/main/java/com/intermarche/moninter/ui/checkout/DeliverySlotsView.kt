@@ -6,9 +6,9 @@ import android.support.v7.widget.RecyclerView
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.checkout.DeliveryMethod
-import com.intermarche.moninter.domain.checkout.availableSlots
-import com.intermarche.moninter.domain.checkout.format
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.availableSlots
+import com.intermarche.moninter.domain.store.delivery.format
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate

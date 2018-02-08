@@ -1,6 +1,6 @@
 package com.intermarche.moninter.di
 
-import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ui.checkout.CheckoutInstructionsActivity
 import com.intermarche.moninter.ui.checkout.DeliveryDrive24Fragment
 import com.intermarche.moninter.ui.checkout.DeliveryDriveFragment
@@ -32,7 +32,7 @@ interface CheckoutComponent {
     @dagger.Subcomponent.Builder
     interface Builder {
         @BindsInstance
-        fun checkoutMethods(checkoutMethods: CheckoutMethods): Builder
+        fun checkoutMethods(deliveryMethods: DeliveryMethods): Builder
 
         @BindsInstance
         fun cartSummary(cartSummary: ShoppingCartSummary): Builder

@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.checkout
 
-import com.intermarche.moninter.domain.checkout.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale

@@ -12,15 +12,16 @@ import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.add
-import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
-import com.intermarche.moninter.domain.checkout.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
@@ -43,11 +44,12 @@ class ShoppingCartViewModelTest {
     private lateinit var viewModel: ShoppingCartViewModel
     private lateinit var userProfile: UserProfile
     private val locale = Locale.FRANCE
+    
     @Mock lateinit var sharedPreferencesStorage: PreferencesStorage
     @Mock lateinit var checkoutRepository: CheckoutRepository
     @Mock lateinit var shoppingCartSyncer: ShoppingCartSyncer
 
-    private fun checkoutMethods(deliveryMethod: Map<AccessMode, DeliveryMethod>) = CheckoutMethods(isDiscountActive = false,
+    private fun checkoutMethods(deliveryMethod: Map<AccessMode, DeliveryMethod>) = DeliveryMethods(isDiscountActive = false,
                                                                                                    isLoyaltyActive = false,
                                                                                                    deliveryMethods = deliveryMethod)
 
@@ -85,7 +87,7 @@ class ShoppingCartViewModelTest {
                               services = emptyList(),
                               tradeNameLabel = "")
 
-    private fun deliveryMethod(minAmount: Double) = DeliveryMethod(accessMode = AccessMode.SHIPPING,
+    private fun deliveryMethod(minAmount: Double) = DeliveryMethod(accessMode = SHIPPING,
                                                                    serviceStatus = null,
                                                                    volumeFees = 0.0,
                                                                    locationFees = 0.0,
@@ -131,10 +133,10 @@ class ShoppingCartViewModelTest {
         val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
         given(sharedPreferencesStorage.get(any())).willReturn(Gson().toJson(store))
         given(checkoutRepository.getDeliveryMethods(any())).will {
-            Single.create<CheckoutMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
+            Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
         shoppingCart.add(product(productPrice))
-        val observer = TestObserver<CheckoutMethods>()
+        val observer = TestObserver<DeliveryMethods>()
 
         //when
         viewModel.observeDeliverySlots().subscribe(observer)
@@ -158,10 +160,10 @@ class ShoppingCartViewModelTest {
 
         given(sharedPreferencesStorage.get(any())).willReturn(Gson().toJson(store))
         given(checkoutRepository.getDeliveryMethods(any())).will {
-            Single.create<CheckoutMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
+            Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
         shoppingCart.add(product(productPrice))
-        val observer = TestObserver<CheckoutMethods>()
+        val observer = TestObserver<DeliveryMethods>()
 
         //when
         viewModel.observeDeliverySlots().subscribe(observer)
@@ -180,10 +182,10 @@ class ShoppingCartViewModelTest {
         val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
         given(sharedPreferencesStorage.get(any())).willReturn(Gson().toJson(store))
         given(checkoutRepository.getDeliveryMethods(any())).will {
-            Single.create<CheckoutMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
+            Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
         shoppingCart.add(product(productPrice))
-        val observer = TestObserver<CheckoutMethods>()
+        val observer = TestObserver<DeliveryMethods>()
 
         //when
         viewModel.observeDeliverySlots().subscribe(observer)
@@ -203,10 +205,10 @@ class ShoppingCartViewModelTest {
         val checkoutMethods = checkoutMethods(mutableMapOf())
         given(sharedPreferencesStorage.get(any())).willReturn(Gson().toJson(store))
         given(checkoutRepository.getDeliveryMethods(any())).will {
-            Single.create<CheckoutMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
+            Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
         shoppingCart.add(product(productPrice))
-        val observer = TestObserver<CheckoutMethods>()
+        val observer = TestObserver<DeliveryMethods>()
 
         //when
         viewModel.observeDeliverySlots().subscribe(observer)

@@ -3,7 +3,7 @@ package com.intermarche.moninter.di
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.france
-import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
@@ -17,7 +17,7 @@ class CheckoutModule {
 
     @CheckoutScope
     @Provides
-    fun provideCheckoutViewModel(checkoutMethods: CheckoutMethods,
+    fun provideCheckoutViewModel(deliveryMethods: DeliveryMethods,
                                  userProfile: UserProfile,
                                  checkoutRepository: CheckoutRepository,
                                  shoppingCartSummary: ShoppingCartSummary,
@@ -26,7 +26,7 @@ class CheckoutModule {
         val form = CheckoutFormModel(driveStore = userProfile.getDriveStore()!!,
                                      orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
                                      country = countries.france)
-        return CheckoutViewModel(checkoutMethods = checkoutMethods,
+        return CheckoutViewModel(checkoutMethods = deliveryMethods,
                                  shoppingCartSummary = shoppingCartSummary,
                                  checkoutRepository = checkoutRepository,
                                  userProfile = userProfile,

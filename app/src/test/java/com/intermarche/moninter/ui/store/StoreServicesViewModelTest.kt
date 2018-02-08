@@ -19,14 +19,14 @@ class StoreServicesViewModelTest {
         // Then
         assertThat(isShown).isTrue()
         assertThat(services).isNotNull()
-        assertThat(services!!).hasSize(1)
+        assertThat(services).hasSize(1)
         assertThat(services[0].serviceName).isEqualTo("serviceName")
     }
 
     @Test
     fun should_ui_not_be_shown_when_services_do_not_exist() {
         // Given
-        val viewModel = StoreServicesViewModel(null)
+        val viewModel = StoreServicesViewModel(emptyList())
 
         // When
         val isShown = viewModel.isShown
@@ -34,6 +34,5 @@ class StoreServicesViewModelTest {
 
         // Then
         assertThat(isShown).isFalse()
-        assertThat(services).isNull()
     }
 }

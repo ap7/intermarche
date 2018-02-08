@@ -5,9 +5,9 @@ import com.intermarche.moninter.domain.store.Store.Service
 /**
  * View Model describing a store service
  */
-class StoreServicesViewModel(modelServices: List<Service>?) {
-    val isShown = modelServices?.isNotEmpty() ?: false
-    val services = modelServices?.map { StoreServiceViewModel(it) }
+class StoreServicesViewModel(modelServices: List<Service>) {
+    val isShown = modelServices.isNotEmpty()
+    val services = modelServices.map { StoreServiceViewModel(it) }
 }
 
 

@@ -3,11 +3,8 @@ package com.intermarche.moninter.ui.store
 import android.content.Context
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.ECommerceService
-import com.intermarche.moninter.system.StringResource
-import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -22,11 +19,10 @@ class StoreECommerceServicesViewModelTest {
         // No service
 
         // When
-        val viewModel = StoreECommerceServicesViewModel(null)
+        val viewModel = StoreECommerceServicesViewModel(emptyList())
 
         // Then
         assertThat(viewModel.isShown).isFalse()
-        assertThat(viewModel.accessModes).isNull()
     }
 
     @Test
@@ -42,8 +38,8 @@ class StoreECommerceServicesViewModelTest {
         // Then
         assertThat(viewModel.isShown).isTrue()
         assertThat(viewModel.accessModes).hasSize(1)
-        assertThat(viewModel.accessModes!![0].accessModeDrawable).isEqualTo(R.drawable.ic_shipping)
-        assertThat(viewModel.accessModes!![0].getAccessModeLabel(context)).isEqualTo("shippingLabel")
-        assertThat(viewModel.accessModes!![0].accessModeSlot).isEqualTo("nextSlot")
+        assertThat(viewModel.accessModes[0].accessModeDrawable).isEqualTo(R.drawable.ic_shipping)
+        assertThat(viewModel.accessModes[0].getAccessModeLabel(context)).isEqualTo("shippingLabel")
+        assertThat(viewModel.accessModes[0].accessModeSlot).isEqualTo("nextSlot")
     }
 }

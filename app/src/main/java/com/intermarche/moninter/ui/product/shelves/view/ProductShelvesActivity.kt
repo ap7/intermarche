@@ -13,10 +13,12 @@ import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
+import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import org.parceler.Parcels
@@ -39,6 +41,11 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
                                   { uiCategory -> goTo(ProductFamiliesActivity.createIntent(this, uiCategory.category)) })
     }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
+    private val searchView by lazy {
+        findViewById<View>(R.id.toolbar_search).apply {
+            setOnClickListener { goTo(SearchActivity.createIntent(this@ProductShelvesActivity)) }
+        }
+    }
 
     private val disposables = CompositeDisposable()
     private lateinit var parentCategory: ProductCategory
@@ -52,9 +59,6 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         parentCategory = Parcels.unwrap(intent.extras.getParcelable(ARG_CATEGORY))
-        findViewById<View>(R.id.shelves_searchview).setOnClickListener {
-            goTo(SearchActivity.createIntent(this))
-        }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = parentCategory.name
     }
@@ -70,6 +74,12 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
+                           { error -> Timber.w(error) })
+
+        disposables += viewModel.observeSearchAvailability()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ isAvailable -> searchView.apply { if (isAvailable) show() else go() } },
                            { error -> Timber.w(error) })
     }
 

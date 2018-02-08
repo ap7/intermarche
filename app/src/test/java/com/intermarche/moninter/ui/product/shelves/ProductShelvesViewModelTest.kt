@@ -68,6 +68,30 @@ class ProductShelvesViewModelTest {
                 .assertValueCount(1)
         then(repository).should(never()).refresh(any())
     }
+
+    @Test
+    fun should_observe_true_when_store_is_ecommerce() {
+        // Given
+        val store = storeData.domain.store
+        given(localPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
+        // Then
+        viewModel.observeSearchAvailability()
+                .test()
+                .assertValueCount(1)
+                .assertValue(true)
+    }
+
+    @Test
+    fun should_observe_false_when_store_is_not_ecommerce() {
+        // Given
+        val store = storeData.domain.store
+        given(localPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = emptyList()))
+        // Then
+        viewModel.observeSearchAvailability()
+                .test()
+                .assertValueCount(1)
+                .assertValue(false)
+    }
 }
 
 private val category2 = ProductCategory(2, "name", "url", 2, false)

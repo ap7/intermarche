@@ -46,19 +46,19 @@ internal fun StoreJson.toStore(): Store {
                  modelLabel = modelLabel.toLowerCase().capitalize(),
                  address = address.toAddress(),
                  contact = contact?.toContact(),
-                 services = services?.map { it.toService() },
-                 eCommerceServices = eCommerceServices?.filter { it.toAccessMode() != null }?.map { ECommerceService(it.toAccessMode()!!) },
+                 services = services?.map { it.toService() } ?: emptyList(),
+                 eCommerceServices = eCommerceServices?.filter { it.toAccessMode() != null }?.map { ECommerceService(it.toAccessMode()!!) } ?: emptyList(),
                  openingDays = openingDays,
                  distance = distance)
 
 }
 
-private fun List<OpeningDayJson>?.toModel(): List<OpeningDay>? =
+private fun List<OpeningDayJson>?.toModel(): List<OpeningDay> =
         this
                 ?.groupBy { it.day }
                 ?.map { (jsonDay, openingDaysJson) ->
                     OpeningDay(jsonDay.toDayOfWeek(), openingDaysJson.flatMap { it.slots }.map { it.toTimeSlot() })
-                }
+                }.orEmpty()
 
 private fun String.toDayOfWeek(): DayOfWeek = DayOfWeek.valueOf(this.toUpperCase())
 
@@ -77,16 +77,16 @@ internal fun StoreDetailsJson.toStore(): Store {
                 .map { (dayStr, dayOfWeek) ->
                     OpeningDay(dayOfWeek, schedule[dayStr].toTimeSlots())
                 }
-    }
+    }.orEmpty()
 
     return Store(
             id = id,
             tradeNameLabel = enseigne,
             modelLabel = vocation.toLowerCase().capitalize(),
             address = Address(address1, address2, LatLon(lat, long), zipCode, city, region),
-            services = null,
+            services = emptyList(),
             contact = Contact(tel = tel, mail = email, fax = fax, mobile = null),
-            eCommerceServices = null,
+            eCommerceServices = emptyList(),
             openingDays = openingDays,
             distance = null)
 }

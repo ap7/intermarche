@@ -9,7 +9,6 @@ import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
-import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.Companion
 import com.intermarche.moninter.ui.store.UIStoreType.BOTH
 import com.intermarche.moninter.ui.store.UIStoreType.PHYSICAL
 import com.intermarche.moninter.utils.eq
@@ -34,10 +33,10 @@ class StoreDetailViewModelTest {
             modelLabel = "model",
             contact = Contact("tel", "mail", "fax", "mobile"),
             address = Address("address", null, LatLon(1.0, 1.0), "postCode", "town", "region"),
-            services = null,
-            eCommerceServices = null,
+            services = emptyList(),
+            eCommerceServices = emptyList(),
             distance = 0,
-            openingDays = null)
+            openingDays = emptyList())
 
     @Test
     fun should_store_not_be_chooseable_when_store_already_is_drive_store() {

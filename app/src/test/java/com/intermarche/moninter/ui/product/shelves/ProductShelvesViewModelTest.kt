@@ -1,11 +1,12 @@
 package com.intermarche.moninter.ui.product.shelves
 
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -15,6 +16,8 @@ import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
 import java.util.Locale
+import com.intermarche.moninter.ui.product.Data as productData
+import com.intermarche.moninter.ui.store.Data as storeData
 
 class ProductShelvesViewModelTest {
 
@@ -22,24 +25,32 @@ class ProductShelvesViewModelTest {
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var repository: ProductCategoryRepository
     private lateinit var viewModel: ProductShelvesViewModel
+    private lateinit var localPreferences: LocalPreferences
+    private lateinit var productData: productData
+    private lateinit var storeData: storeData
 
     @Before
     fun before() {
+        productData = productData()
+        storeData = storeData()
         repository = mock()
         locale = Locale.FRANCE
         shoppingCart = MemoryShoppingCart(listOf())
-        viewModel = ProductShelvesViewModel(repository, shoppingCart, locale)
+        localPreferences = mock()
+        viewModel = ProductShelvesViewModel(repository, shoppingCart, localPreferences, locale)
     }
 
     @Test
     fun should_observe_shopping_cart() {
         // Given
+        val product = productData.domain.product
+        val store = storeData.domain.store
+        given(localPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
         val observer = viewModel.observeShoppingCart().test()
         // When
         shoppingCart.add(product)
         // Then
-        observer.assertNotComplete()
-                .assertValueCount(2)
+        observer.assertValueCount(2)
                 .assertNoErrors()
     }
 
@@ -58,26 +69,6 @@ class ProductShelvesViewModelTest {
         then(repository).should(never()).refresh(any())
     }
 }
-
-private val product = Product(ean13 = "3571492480009",
-                              volume = 130,
-                              brand = "labeyrie",
-                              label = "Saumon fumé BIO",
-                              conditioning = "La barquette de 4 tranches ",
-                              priceOrigin = null,
-                              price = 7.43,
-                              minQuantity = 1,
-                              maxQuantity = 99,
-                              stock = 500,
-                              quantityInterval = 1,
-                              measureUnit = "g",
-                              measureUnitCalculated = Product.MeasureUnitCalculated(label = "€/Kilo",
-                                                                                    ratio = 1000,
-                                                                                    price = 57.15),
-                              type = Product.ProductType.PU,
-                              imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                              stockFlag = false)
-
 
 private val category2 = ProductCategory(2, "name", "url", 2, false)
 private val category1 = ProductCategory(1, "name", "url", 0, false)

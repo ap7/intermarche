@@ -53,4 +53,4 @@ class ProductCategoryRefreshStrategyTest {
 
 
 private val storeAddress = Store.Address("", null, LatLon(1.0, 1.0), null, "", null)
-private val store = Store("storeId", "", "", null, storeAddress, null, null, null, null)
+private val store = Store("storeId", "", "", null, storeAddress, emptyList(), emptyList(), emptyList(), null)

@@ -488,6 +488,7 @@
         <item quantity="one">%d article</item>
         <item quantity="other">%d articles</item>
     </plurals>
+    <string name="shopping_cart_summary_empty">Panier</string>
 
 
     <!-- Splash -->

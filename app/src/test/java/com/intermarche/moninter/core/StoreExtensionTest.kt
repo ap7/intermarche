@@ -11,9 +11,9 @@ import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
+import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.ui.store.getLatestOpeningHour
 import com.intermarche.moninter.ui.store.getOpeningHoursMsg
-import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.given
@@ -135,7 +135,6 @@ class StoreExtensionTest {
     fun should_format_time_slots_slash_separated() {
         //given
         val expectedFormat = "08:00 - 12:45 / 14:00 - 19:45"
-        val store = mock<Store>()
         val timeSlots = mutableListOf(TimeSlot(_8_00, _12_45), TimeSlot(_14_00, _19_45))
         //when
         val timeSlotsFormatted = getTimeSlotsMsg(timeSlots)
@@ -161,7 +160,7 @@ class StoreExtensionTest {
         val store = mock<Store>()
         given(store.openingDays).willReturn(listOf(OpeningDay(TUESDAY, listOf(TimeSlot(_9_00, _20_00)))))
         //when
-        val message = store.openingDays?.getOpeningHoursMsg(context, now.timeInMillis)
+        val message = store.openingDays.getOpeningHoursMsg(context, now.timeInMillis)
         //then
         Truth.assertThat(message).isEqualTo(context.getString(R.string.store_locator_cell_closed_msg))
     }
@@ -172,7 +171,7 @@ class StoreExtensionTest {
         val now = Calendar.getInstance().apply { time = dateFormatter.parse("Tuesday 20:27 22/08/2017") }
         val store = mock<Store>()
         //when
-        val message = store.openingDays?.getOpeningHoursMsg(context, now.timeInMillis)
+        val message = store.openingDays.getOpeningHoursMsg(context, now.timeInMillis)
         //then
         Truth.assertThat(message).isEqualTo(context.getString(R.string.store_locator_cell_closed_msg))
     }
@@ -184,7 +183,7 @@ class StoreExtensionTest {
         val store = mock<Store>()
         given(store.openingDays).willReturn(listOf(OpeningDay(TUESDAY, mutableListOf(TimeSlot(LocalTime.of(9, 0), LocalTime.of(20, 0))))))
         //when
-        val message = store.openingDays?.getOpeningHoursMsg(context, now.timeInMillis)
+        val message = store.openingDays.getOpeningHoursMsg(context, now.timeInMillis)
         //then
         Truth.assertThat(message).isEqualTo(context.getString(R.string.store_locator_cell_open_till_msg, _20_00))
     }
@@ -209,11 +208,11 @@ class StoreExtensionTest {
                           openingDays = listOf(OpeningDay(DayOfWeek.MONDAY, mutableListOf(TimeSlot(LocalTime.of(9, 0), LocalTime.of(20, 0)))),
                                                OpeningDay(TUESDAY, mutableListOf(TimeSlot(LocalTime.of(9, 0), LocalTime.of(20, 0)))),
                                                OpeningDay(WEDNESDAY, mutableListOf(TimeSlot(LocalTime.of(9, 0), LocalTime.of(20, 0))))),
-                          services = null,
-                          eCommerceServices = null)
+                          services = emptyList(),
+                          eCommerceServices = emptyList())
 
         val now = ZonedDateTime.of(LocalDateTime.of(2017, Month.DECEMBER, 21, 8, 0), ZONE_ID_PARIS)
-        Truth.assertThat(store.openingDays?.getLatestOpeningHour(now.dayOfWeek)).isNull()
+        Truth.assertThat(store.openingDays.getLatestOpeningHour(now.dayOfWeek)).isNull()
     }
 
     @Test
@@ -237,11 +236,11 @@ class StoreExtensionTest {
                                                OpeningDay(TUESDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
                                                OpeningDay(WEDNESDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
                                                OpeningDay(THURSDAY, mutableListOf())),
-                          services = null,
-                          eCommerceServices = null)
+                          services = emptyList(),
+                          eCommerceServices = emptyList())
 
         val now = ZonedDateTime.of(LocalDateTime.of(2017, Month.DECEMBER, 21, 10, 0), ZONE_ID_PARIS)
-        Truth.assertThat(store.openingDays?.getLatestOpeningHour(now.dayOfWeek)).isNull()
+        Truth.assertThat(store.openingDays.getLatestOpeningHour(now.dayOfWeek)).isNull()
     }
 
 
@@ -266,7 +265,7 @@ class StoreExtensionTest {
                                                OpeningDay(TUESDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
                                                OpeningDay(WEDNESDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
                                                OpeningDay(THURSDAY, mutableListOf())),
-                          services = null,
+                          services = emptyList(),
                           eCommerceServices = listOf(ECommerceService(Store.AccessMode.DRIVE24)))
 
         // When
@@ -297,7 +296,7 @@ class StoreExtensionTest {
                                                OpeningDay(TUESDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
                                                OpeningDay(WEDNESDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
                                                OpeningDay(THURSDAY, mutableListOf())),
-                          services = null,
+                          services = emptyList(),
                           eCommerceServices = emptyList()
         )
 

@@ -204,6 +204,10 @@ fun Editable.set(text: CharSequence) {
     insert(0, text)
 }
 
+fun TextView.setCompoundDrawables(left: Int = 0, top: Int = 0, right: Int = 0, bottom: Int = 0) {
+    setCompoundDrawablesWithIntrinsicBounds(left, top, right, bottom)
+}
+
 inline fun TypedArray.use(f: TypedArray.() -> Unit) {
     try {
         f()

@@ -23,14 +23,13 @@ class StoreOpeningViewModelTest {
     @Test
     fun should_get_null_when_no_store_openings() {
         // Given
-        // openings is null
+        val openings = emptyList<OpeningDay>()
 
         // When
-        val viewModel = StoreOpeningViewModel(null)
+        val viewModel = StoreOpeningViewModel(openings)
 
         // Then
         assertThat(viewModel.isShown).isFalse()
-        assertThat(viewModel.getCurrentOpenings(context)).isNull()
     }
 
     @Test

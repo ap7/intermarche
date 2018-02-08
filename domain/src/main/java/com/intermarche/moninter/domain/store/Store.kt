@@ -12,9 +12,9 @@ data class Store @ParcelConstructor constructor(
         val modelLabel: String,
         val contact: Contact?,
         val address: Address,
-        val services: List<Service>?,
-        val eCommerceServices: List<ECommerceService>?,
-        val openingDays: List<OpeningDay>?,
+        val services: List<Service>,
+        val eCommerceServices: List<ECommerceService>,
+        val openingDays: List<OpeningDay>,
         val distance: Int?) {
 
     enum class AccessMode(val value: String) {

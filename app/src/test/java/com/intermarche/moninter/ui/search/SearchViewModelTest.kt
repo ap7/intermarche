@@ -15,11 +15,9 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.domain.store.LatLon
-import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import io.reactivex.Observable
@@ -36,9 +34,10 @@ import org.mockito.MockitoAnnotations
 import org.mockito.junit.MockitoJUnit
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.util.Currency
 import java.util.Locale
 import java.util.Random
+import com.intermarche.moninter.ui.product.Data as productData
+import com.intermarche.moninter.ui.store.Data as storeData
 import io.reactivex.schedulers.Schedulers as RxScheduler
 
 @RunWith(RobolectricTestRunner::class)
@@ -52,43 +51,25 @@ class SearchViewModelTest {
     @Mock lateinit var networkInfoStream: NetworkInfoStream
     @Mock lateinit var productSearchRepository: ProductSearchRepository
     @Mock lateinit var prefs: LocalPreferences
-
-    private val product = Product(ean13 = "3571492480009",
-                                  volume = 130,
-                                  brand = "labeyrie",
-                                  label = "Saumon fumé BIO",
-                                  conditioning = "La barquette de 4 tranches ",
-                                  priceOrigin = null,
-                                  price = 7.43,
-                                  minQuantity = 1,
-                                  maxQuantity = 99,
-                                  stock = 500,
-                                  quantityInterval = 1,
-                                  measureUnit = "g",
-                                  measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo",
-                                                                                ratio = 1000,
-                                                                                price = 57.15),
-                                  type = PU,
-                                  imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                                  stockFlag = false)
-
+    private lateinit var productData: productData
+    private lateinit var storeData: storeData
     private lateinit var searchViewModel: SearchViewModel
     private lateinit var shoppingCart: ShoppingCart
-    private val locale = Locale.FRANCE
+
     @Before
     fun before() {
-        ItmSchedulers.init(computation = RxScheduler.trampoline(),
-                           io = RxScheduler.trampoline())
-
+        ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(SearchViewModelTest::class.java)
+        productData = productData()
+        storeData = storeData()
         shoppingCart = MemoryShoppingCart(listOf())
-        given(prefs.getDriveStore()).willReturn(mockedStore("pdvId"))
+        given(prefs.getDriveStore()).willReturn(storeData.domain.store.copy(id = "pdvId"))
 
         searchViewModel = SearchViewModel(networkInfoStream,
                                           productSearchRepository,
                                           shoppingCart,
                                           prefs,
-                                          locale)
+                                          Locale.FRANCE)
     }
 
     fun after() {
@@ -278,37 +259,31 @@ class SearchViewModelTest {
 
     @Test
     fun should_observe_shopping_cart_change_when_add_product() {
-        val observer = TestObserver<Triple<String, Int, Collection<ShoppingCart.Item>>>()
-        searchViewModel.observeShoppingCart().subscribe(observer)
-        shoppingCart.add(product)
-        shoppingCart.add(product)
+        // Given
+        val product = productData.domain.product
+        val observer = searchViewModel.observeShoppingCart().test()
+        // When
+        shoppingCart.add(product.copy(ean13 = "1"))
+        shoppingCart.add(product.copy(ean13 = "2"))
+        // Then
         observer.assertValueCount(3)
-        observer.assertValueAt(1) { (formattedPrice, count) ->
-            formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), product.price)
-                    && count == 1
-        }
-        observer.assertValueAt(2) { (formattedPrice, count) ->
-            formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), 2 * product.price)
-                    && count == 1
-        }
+        observer.assertValueAt(1) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
+        observer.assertValueAt(2) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
     }
 
 
     @Test
     fun should_observe_shopping_cart_change_when_remove_product() {
-        val observer = TestObserver<Triple<String, Int, Collection<ShoppingCart.Item>>>()
-        searchViewModel.observeShoppingCart().subscribe(observer)
+        // Given
+        val product = productData.domain.product
+        val observer = searchViewModel.observeShoppingCart().test()
+        // When
         shoppingCart.add(product)
         shoppingCart.delete(product)
+        // Then
         observer.assertValueCount(3)
-        observer.assertValueAt(1) { (formattedPrice, count) ->
-            formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), product.price)
-                    && count == 1
-        }
-        observer.assertValueAt(2) { (formattedPrice, count) ->
-            formattedPrice == PriceFormatter.format(locale, Currency.getInstance("EUR"), 0.0)
-                    && count == 0
-        }
+        observer.assertValueAt(1) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
+        observer.assertValueAt(2) { infos -> infos is ToolbarShoppingCartSummary.Model.EmptyCart }
     }
 
     @Test
@@ -335,9 +310,8 @@ class SearchViewModelTest {
             Single.create<List<Product>> { emitter -> emitter.onSuccess(listOf()) }
         }
         searchViewModel.setSearchQuery("Any Query")
-        val observer = TestObserver<Triple<String, Int, Collection<ShoppingCart.Item>>>()
         // When
-        searchViewModel.observeShoppingCart().subscribe(observer)
+        val observer = searchViewModel.observeShoppingCart().test()
         // Then
         observer.assertValueCount(1)
         observer.assertNotComplete()
@@ -346,6 +320,7 @@ class SearchViewModelTest {
     @Test
     fun should_get_next_pages_when_requesting_next_page() {
         // Given
+        val product = productData.domain.product
         val product1 = product.copy(ean13 = "firstProduct")
         val product2 = product.copy(ean13 = "secondProduct")
         val product3 = product.copy(ean13 = "thirdProduct")
@@ -370,24 +345,7 @@ class SearchViewModelTest {
                 .assertValueAt(0) { it.models.map { it.product } == listOf(product1) }
                 .assertValueAt(1) { it.models.map { it.product } == listOf(product1, product2) }
                 .assertValueAt(2) { it.models.map { it.product } == listOf(product1, product2, product3) }
-
-
     }
-
-    private fun mockedStore(id: String) = Store(id = id,
-                                                address = Address(address = "",
-                                                                  additionalAddress = null,
-                                                                  latLon = LatLon(0.0, 0.0),
-                                                                  postCode = null,
-                                                                  region = null,
-                                                                  townLabel = ""),
-                                                contact = null,
-                                                distance = 1234,
-                                                eCommerceServices = null,
-                                                modelLabel = "",
-                                                openingDays = null,
-                                                services = null,
-                                                tradeNameLabel = "")
 
     private fun mockedRandomProductFixedEan(int: Int): Product {
         val random = Random()

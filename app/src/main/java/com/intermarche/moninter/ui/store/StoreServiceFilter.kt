@@ -37,7 +37,7 @@ class StoreServiceFilter {
         companion object {
             fun from(store: Store): Int {
                 var mask = 0
-                store.eCommerceServices?.forEach {
+                store.eCommerceServices.forEach {
                     mask = when (it.accessMode) {
 
                         Store.AccessMode.DRIVE -> mask or StoreService.DRIVE.value
@@ -46,7 +46,7 @@ class StoreServiceFilter {
                         Store.AccessMode.SHIPPING -> mask or StoreService.DELIVERY.value
                     }
                 }
-                store.services?.let {
+                store.services.let {
                     mask = mask or if (it.find { it.serviceCode == StoreService.FUEL.code } != null) StoreService.FUEL.value else 0
                 }
                 return mask

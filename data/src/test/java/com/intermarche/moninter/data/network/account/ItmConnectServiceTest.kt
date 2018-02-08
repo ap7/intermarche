@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.account
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.local.AuthStateManager
+import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.StoreDetailsJson
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -30,6 +31,7 @@ class ItmConnectServiceTest {
     @Mock lateinit var userProfile: UserProfile
     @Mock lateinit var authStateManager: AuthStateManager
     @Mock lateinit var currentState: AuthState
+    @Mock lateinit var syncer: NetworkShoppingCartSyncer
     val gson = Gson()
 
     lateinit var itmConnectService: ItmConnectService
@@ -56,40 +58,123 @@ class ItmConnectServiceTest {
 
         given(authStateManager.currentState).willReturn(currentState)
         given(currentState.accessToken).willReturn(ACCESS_TOKEN)
-        given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(StoreDetailsJson("123", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null)) })
-
 
         itmConnectService = ItmConnectService(accountService = accountService,
                                               storeApi = storeApi,
                                               onlinePreferences = onlinePreferences,
                                               userProfile = userProfile,
+                                              syncer = syncer,
                                               authStateManager = authStateManager,
                                               gson = gson)
     }
 
     @Test
     fun should_sign_in_complete() {
+        //given
         given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.create { emitter -> emitter.onSuccess(account) })
-
+        given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(StoreDetailsJson("123", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null)) })
+        //then
         itmConnectService.loadUserInfo().test()
                 .assertComplete()
+    }
 
+    @Test
+    fun should_get_account_when_load_user_info() {
+        //given
+        given(accountService.getAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
+        //when
+        itmConnectService.loadUserInfo().test()
+        //then
         Mockito.verify(accountService, once()).getAccount(any())
+    }
+
+
+    @Test
+    fun should_save_account_when_get_account_success() {
+        //given
+        given(accountService.getAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
+        //when
+        itmConnectService.loadUserInfo().test()
+        //then
         Mockito.verify(onlinePreferences, once()).saveAccount(any())
+    }
+
+    @Test
+    fun should_save_auth_profile_when_get_account_success() {
+        //given
+        given(accountService.getAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
+        //when
+        itmConnectService.loadUserInfo().test()
+        //then
         Mockito.verify(onlinePreferences, once()).saveAuthProfile(any())
-        Mockito.verify(storeApi, once()).storeDetails(any())
-        Mockito.verify(userProfile, once()).saveDriveStore(any())
 
     }
 
     @Test
+    fun should_trigger_sync_when_get_account_success() {
+        //given
+        given(accountService.getAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
+        //when
+        itmConnectService.loadUserInfo().test()
+        //then
+        Mockito.verify(syncer, once()).sync()
+    }
+
+    @Test
+    fun should_request_store_details_when_get_account_success() {
+        //given
+        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.create { emitter -> emitter.onSuccess(account) })
+        //when
+        itmConnectService.loadUserInfo().test()
+        //then
+        Mockito.verify(storeApi, once()).storeDetails(any())
+    }
+
+    @Test
+    fun should_save_store_details_when_store_details_success() {
+        //given
+        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.create { emitter -> emitter.onSuccess(account) })
+        given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(StoreDetailsJson("123", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null)) })
+        //when
+        itmConnectService.loadUserInfo().test()
+        //then
+        Mockito.verify(userProfile, once()).saveDriveStore(any())
+    }
+
+
+    @Test
     fun should_sign_in_fail() {
-        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(Throwable("")))
+        val throwable = Throwable("")
+        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
         itmConnectService.loadUserInfo().test()
                 .assertNotComplete()
+                .assertError(throwable)
 
+    }
+
+    @Test
+    fun should_remove_auth_profile_when_sign_in_fail() {
+        val throwable = Throwable("")
+        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
+
+        itmConnectService.loadUserInfo().test()
+                .assertNotComplete()
+                .assertError(throwable)
         Mockito.verify(onlinePreferences, once()).removeAuthProfile()
+    }
+
+    @Test
+    fun should_remove_auth_state_when_sign_in_fail() {
+        val throwable = Throwable("")
+        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
+
+        itmConnectService.loadUserInfo().test()
+                .assertNotComplete()
+                .assertError(throwable)
+
+        Mockito.verify(authStateManager, once()).removeAuthState()
+
     }
 }
 

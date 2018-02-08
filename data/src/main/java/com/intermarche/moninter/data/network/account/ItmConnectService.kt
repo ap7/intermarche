@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.account
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.local.AuthStateManager
+import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.toStore
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -13,6 +14,7 @@ import io.reactivex.Completable
 class ItmConnectService(private val accountService: AccountService,
                         private val storeApi: StoreApi,
                         private val onlinePreferences: OnlinePreferences,
+                        private val syncer: NetworkShoppingCartSyncer,
                         private val userProfile: UserProfile,
                         private val gson: Gson,
                         private val authStateManager: AuthStateManager) {
@@ -23,10 +25,14 @@ class ItmConnectService(private val accountService: AccountService,
                 .doOnSuccess { account ->
                     onlinePreferences.saveAccount(account)
                     onlinePreferences.saveAuthProfile(AuthProfile(authStateManager.currentState.accessToken!!, accountId))
+                    syncer.sync()
                 }
                 .flatMap { onlineAccount -> storeApi.storeDetails(onlineAccount.storeId!!).map { it.toStore() } }
                 .doOnSuccess { store -> userProfile.saveDriveStore(store) }
-                .doOnError { onlinePreferences.removeAuthProfile() }
+                .doOnError {
+                    onlinePreferences.removeAuthProfile()
+                    authStateManager.removeAuthState()
+                }
                 .toCompletable()
     }
 }

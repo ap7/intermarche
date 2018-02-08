@@ -7,8 +7,8 @@ import android.text.style.ForegroundColorSpan
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.color
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.domain.store.Store.TimeSlot
+import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.isNullOrEmpty
@@ -61,7 +61,7 @@ fun Store.openTill(now: Long): Long? {
     val nowDate = ZonedDateTime.ofInstant(Instant.ofEpochMilli(now), ZONE_ID_PARIS)
     val dayOfWeek = nowDate.dayOfWeek
 
-    val openingDay = openingDays?.firstOrNull { it.day == dayOfWeek } ?: return null
+    val openingDay = openingDays.firstOrNull { it.day == dayOfWeek } ?: return null
     val latestSlot = openingDay.slots.maxBy { it.to.toSecondOfDay() } ?: return null
     return nowDate
             .withHour(latestSlot.to.hour)

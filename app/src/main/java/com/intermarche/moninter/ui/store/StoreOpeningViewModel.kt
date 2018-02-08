@@ -16,13 +16,13 @@ import java.util.Locale
 /**
  * ViewModel for a store opening
  */
-class StoreOpeningViewModel(private val openings: List<OpeningDay>?) {
+class StoreOpeningViewModel(private val openings: List<OpeningDay>) {
 
-    fun getCurrentOpenings(context: Context) = openings?.getOpeningHoursMsg(context, System.currentTimeMillis())
+    fun getCurrentOpenings(context: Context) = openings.getOpeningHoursMsg(context, System.currentTimeMillis())
 
-    val isShown = openings?.isNotEmpty() ?: false
+    val isShown = openings.isNotEmpty()
 
-    val slots = openings?.map { StoreOpeningDayViewModel(it, now().dayOfWeek) }
+    val slots = openings.map { StoreOpeningDayViewModel(it, now().dayOfWeek) }
 }
 
 /* *********************************************
@@ -39,7 +39,7 @@ fun List<OpeningDay>?.getLatestOpeningHour(today: DayOfWeek): LocalTime? =
                 ?.map { it.to }
                 ?.max()
 
-fun List<OpeningDay>?.getOpeningHoursMsg(context: Context, now: Long): String {
+fun List<OpeningDay>.getOpeningHoursMsg(context: Context, now: Long): String {
     val nowInParis = ZonedDateTime.ofInstant(Instant.ofEpochMilli(now), ZONE_ID_PARIS)
     val latestOpeningHourThisDay = getLatestOpeningHour(DayOfWeek.from(nowInParis))
 
@@ -59,7 +59,7 @@ fun List<OpeningDay>?.getOpeningHoursMsg(context: Context, now: Long): String {
  * Representation of an opening day
  */
 class StoreOpeningDayViewModel(day: OpeningDay, currentDayOfWeek: DayOfWeek) {
-    val openingDay = day.day.getDisplayName(FULL_STANDALONE, Locale.getDefault())
+    val openingDay: String = day.day.getDisplayName(FULL_STANDALONE, Locale.getDefault())
     val slots = day.slots.joinToString(
             separator = ", ",
             transform = { "${it.from.uiFormat()} - ${it.to.uiFormat()}" }

@@ -32,11 +32,21 @@ import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
 import com.intermarche.moninter.data.network.product.search.NetworkProductSearchRepository
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.store.StoreApi
-import com.intermarche.moninter.domain.*
+import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.NetworkInfoSource
+import com.intermarche.moninter.domain.NetworkInfoStream
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.cart.*
+import com.intermarche.moninter.domain.cart.MemoryShoppingCart
+import com.intermarche.moninter.domain.cart.ObservableShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
+import com.intermarche.moninter.domain.cart.SyncedShoppingCart
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -67,7 +77,7 @@ import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
 import dagger.Provides
 import net.openid.appauth.AuthorizationService
-import java.util.*
+import java.util.Locale
 import java.util.concurrent.Executors
 import javax.inject.Singleton
 
@@ -226,12 +236,13 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideUserSession(signInService: SignInService,
                            onlinePreferences: OnlinePreferences,
+                           authStateManager: AuthStateManager,
                            syncer: NetworkShoppingCartSyncer,
                            shoppingCart: ShoppingCart): UserSession {
         return ItmUserSession(signInService = signInService,
-                onlinePreferences = onlinePreferences,
-                syncer = syncer,
-                shoppingCart = shoppingCart)
+                              onlinePreferences = onlinePreferences,
+                              authStateManager = authStateManager, syncer = syncer,
+                              shoppingCart = shoppingCart)
     }
 
     @Provides
@@ -254,16 +265,17 @@ class AppModule(private val application: Application) {
     fun provideItmConnectService(onlinePreferences: OnlinePreferences,
                                  gson: Gson,
                                  accountService: AccountService,
+                                 syncer: NetworkShoppingCartSyncer,
                                  storeApi: StoreApi,
                                  authStateManager: AuthStateManager,
                                  userProfile: UserProfile): ItmConnectService {
 
         return ItmConnectService(accountService = accountService,
-                storeApi = storeApi,
-                onlinePreferences = onlinePreferences,
-                userProfile = userProfile,
-                authStateManager = authStateManager,
-                gson = gson)
+                                 storeApi = storeApi,
+                                 onlinePreferences = onlinePreferences,
+                                 syncer = syncer, userProfile = userProfile,
+                                 authStateManager = authStateManager,
+                                 gson = gson)
     }
 
 
@@ -284,15 +296,17 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideProductShelvesViewModel(productCategoryRepository: ProductCategoryRepository,
                                        shoppingCart: ShoppingCart,
+                                       localPreferences: LocalPreferences,
                                        locale: Locale): ProductShelvesViewModel {
-        return ProductShelvesViewModel(productCategoryRepository, shoppingCart, locale)
+        return ProductShelvesViewModel(productCategoryRepository, shoppingCart, localPreferences, locale)
     }
 
     @Provides
     fun provideProductFamiliesViewModel(productCategoryRepository: ProductCategoryRepository,
                                         shoppingCart: ShoppingCart,
+                                        localPreferences: LocalPreferences,
                                         locale: Locale): ProductFamiliesViewModel {
-        return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, locale)
+        return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, localPreferences, locale)
     }
 
     @Provides

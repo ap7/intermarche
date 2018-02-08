@@ -2,6 +2,7 @@ package com.intermarche.moninter
 
 import com.google.common.truth.Expect
 import com.intermarche.moninter.data.ItmUserSession
+import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.account.signin.SignInService
 import com.intermarche.moninter.data.network.cart.MemoryShoppingCartEventRepository
 import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
@@ -10,7 +11,7 @@ import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRespons
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson
 import com.intermarche.moninter.data.network.cart.toJson
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
@@ -28,10 +29,12 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.network.CurrentThreadExecutor
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import io.reactivex.schedulers.Schedulers
+import net.openid.appauth.AuthState
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -43,18 +46,19 @@ import org.threeten.bp.LocalDateTime
 @RunWith(MockitoJUnitRunner::class)
 class ItmUserSessionTest {
 
-    @Mock lateinit private var signInService: SignInService
-    lateinit private var onlinePreferences: MemoryOnlinePreferences
-    lateinit private var shoppingCart: ShoppingCart
-    @Mock lateinit var api: ShoppingCartApi
-    lateinit private var syncer: NetworkShoppingCartSyncer
-    lateinit private var userSession: UserSession
-    lateinit private var eventRepository: ShoppingCartEventRepository
-    lateinit private var synchronizedItems: ShoppingCartSyncer.SynchronizedItems
+    @Mock private lateinit var signInService: SignInService
+    @Mock private lateinit var api: ShoppingCartApi
+    private lateinit var authStateManager: AuthStateManager
+    private lateinit var onlinePreferences: MemoryOnlinePreferences
+    private lateinit var shoppingCart: ShoppingCart
+    private lateinit var syncer: NetworkShoppingCartSyncer
+    private lateinit var userSession: ItmUserSession
+    private lateinit var eventRepository: ShoppingCartEventRepository
+    private lateinit var synchronizedItems: ShoppingCartSyncer.SynchronizedItems
 
     @Rule
     @JvmField
-    val expect = Expect.create()
+    val expect: Expect = Expect.create()
 
     companion object {
         private val event1 = Event("id1", "privateData1", 1)
@@ -98,15 +102,18 @@ class ItmUserSessionTest {
     }
 
 
+    private val preferencesStorage = MemoryPreferencesStorage()
     @Before
     fun before() {
         ItmSchedulers.init(Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline())
+        authStateManager = AuthStateManager(preferencesStorage)
         eventRepository = MemoryShoppingCartEventRepository()
         syncer = NetworkShoppingCartSyncer(api, eventRepository, CurrentThreadExecutor())
         onlinePreferences = MemoryOnlinePreferences()
         shoppingCart = MemoryShoppingCart(listOf())
         userSession = ItmUserSession(signInService,
                                      onlinePreferences,
+                                     authStateManager,
                                      syncer,
                                      shoppingCart)
 
@@ -185,6 +192,20 @@ class ItmUserSessionTest {
     }
 
     @Test
+    fun should_clear_auth_state_when_sign_out() {
+        //given
+        val mockState = mock<AuthState>()
+        given(mockState.jsonSerializeString()).willReturn("mockedJson")
+        authStateManager.replace(mockState)
+
+        //when
+        userSession.signOut()
+
+        //then
+        expect.that(authStateManager.containsState()).isFalse()
+    }
+
+    @Test
     fun should_trigger_sync_event_on_sign_in() {
 
         //given
@@ -257,6 +278,27 @@ class ItmUserSessionTest {
             return hasLoyaltyStore
         }
 
+    }
+
+    open class MemoryPreferencesStorage : PreferencesStorage {
+
+        private var memoryStorageMap: MutableMap<String, String> = mutableMapOf()
+
+        override fun contains(key: String): Boolean {
+            return memoryStorageMap.containsKey(key)
+        }
+
+        override fun get(key: String): String? {
+            return memoryStorageMap.get(key)
+        }
+
+        override fun save(key: String, value: String) {
+            memoryStorageMap.put(key, value)
+        }
+
+        override fun remove(key: String) {
+            memoryStorageMap.remove(key)
+        }
     }
 
 }

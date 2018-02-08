@@ -6,7 +6,6 @@ import android.view.View
 import android.widget.ImageView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.safeSubscribe
 import com.intermarche.moninter.tools.log.reportException
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.asSuccess
@@ -23,6 +22,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import timber.log.Timber
 import javax.inject.Inject
 
 
@@ -59,7 +59,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .safeSubscribe { (price, count) -> shoppingCartView.update(price, count) }
+                .subscribe({ shoppintCartInfos -> shoppingCartView.update(shoppintCartInfos) },
+                           { error -> Timber.w(error) })
 
         disposables += viewModel.observeStore()
                 .subscribeOn(ItmSchedulers.io())

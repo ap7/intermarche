@@ -67,8 +67,8 @@ class LoyaltyAuthenticationViewModelTest {
                                                                   OpeningDay(TUESDAY, mutableListOf(ts("09:00", "20:00"))),
                                                                   OpeningDay(WEDNESDAY, mutableListOf(ts("09:00", "20:00"))),
                                                                   OpeningDay(THURSDAY, mutableListOf())),
-                                             services = null,
-                                             eCommerceServices = null)
+                                             services = emptyList(),
+                                             eCommerceServices = emptyList())
 }
 
 private fun ts(start: String, end: String) = Store.TimeSlot(LocalTime.parse(start), LocalTime.parse(end))

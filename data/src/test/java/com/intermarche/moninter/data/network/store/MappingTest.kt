@@ -16,21 +16,22 @@ class MappingTest {
 
     @Test
     fun should_map_storejson_to_store() {
-
         val storeJson = data.json.storeJson
-
         val store = storeJson.toStore()
+        Truth.assertThat(store).isEqualTo(data.domain.store)
+    }
 
+    @Test
+    fun should_map_multiple_words_name_storejson_to_store() {
+        val storeJson = data.json.storeJson.copy(tradeNameLabel = "INTERMARCHE HYPER", modelLabel = "CONTACT BOUCHERIE")
+        val store = storeJson.toStore()
         Truth.assertThat(store).isEqualTo(data.domain.store)
     }
 
     @Test
     fun should_parse_opening_hours_when_multiple_time_slots() {
-
         val storeJson = data.json.multipleSlotsPerDayStoreJson
-
         val store = storeJson.toStore()
-
         Truth.assertThat(store.openingDays).isEqualTo(linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
                                                                   Pair("tuesday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
                                                                   Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
@@ -42,11 +43,8 @@ class MappingTest {
 
     @Test
     fun should_parse_opening_hours_when_same_day_time_slots_split() {
-
         val storeJson = data.json.sameDayMultipleSlotEntriesStoreJson
-
         val store = storeJson.toStore()
-
         Truth.assertThat(store.openingDays).isEqualTo(linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
                                                                   Pair("tuesday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
                                                                   Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),

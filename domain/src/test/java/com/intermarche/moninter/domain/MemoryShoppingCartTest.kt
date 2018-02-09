@@ -4,7 +4,7 @@ import com.google.common.truth.Expect
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.ShoppingCartModel
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Product
@@ -250,7 +250,7 @@ class MemoryShoppingCartTest {
 
     @Test
     fun should_observe_shopping_cart_update_when_remove_product() {
-        val observer = TestObserver<Triple<Double, Int, Collection<Item>>>()
+        val observer = TestObserver<ShoppingCartModel>()
         shoppingCart.add(puProduct)
         shoppingCart.add(puProduct)
         shoppingCart.asObservable().subscribe(observer)

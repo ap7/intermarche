@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.cart
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -19,6 +20,7 @@ import java.util.Locale
 class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                             private val checkoutRepository: CheckoutRepository,
                             private val userProfile: UserProfile,
+                            private val userSession: UserSession,
                             private val locale: Locale,
                             shoppingCartSyncer: ShoppingCartSyncer) {
 
@@ -26,8 +28,8 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
         shoppingCartSyncer.sync()
     }
 
-    fun observeShoppingCart(): Observable<Triple<String, Int, Collection<Item>>> = shoppingCart.asObservable()
-            .map { (price, count, items) -> Triple(PriceFormatter.format(locale, currency, price), count, items) }
+    fun observeShoppingCart(): Observable<ShoppingCartModel> = shoppingCart.asObservable()
+            .map { (price, count, items) -> ShoppingCartModel(PriceFormatter.format(locale, currency, price), count, items) }
 
     fun deleteFromShoppingCart(product: Product) {
         shoppingCart.delete(product)
@@ -46,7 +48,8 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                 .map { validateCart(it) }
     }
 
-    fun isUserLoggedIn() = userProfile.containsAccount()
+    fun isSignedIn() = userSession.isSignedIn()
+    fun signOut() = userSession.signOut()
 
     private fun validateCart(deliveryMethods: DeliveryMethods): DeliveryMethods {
         val minAmount = deliveryMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount ?: throw NoDeliveryOptionsException()
@@ -57,6 +60,8 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
         return ShoppingCartSummary(shoppingCart.totalPrice,
                                    shoppingCart.countTotal)
     }
+
+    data class ShoppingCartModel(val priceLabel: String, val itemCount: Int, val products: Collection<Item>)
 
     class MinimumOrderAmountNotReachedException(minDeliveryAmount: String) : BusinessException(minDeliveryAmount)
     class NoDeliveryOptionsException : BusinessException()

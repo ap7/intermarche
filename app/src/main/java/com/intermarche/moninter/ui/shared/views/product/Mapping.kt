@@ -18,7 +18,7 @@ import java.text.DecimalFormatSymbols
 import java.util.Locale
 
 fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Locale): Observable<List<ProductCellLayout.Model>> {
-    val shoppingCartObservable = shoppingCart.asObservable().map { it.third.associateBy { it.product.ean13 } }
+    val shoppingCartObservable = shoppingCart.asObservable().map { it.products.associateBy { it.product.ean13 } }
             .doOnNext { Timber.i("New ShoppingCart ") }
     return Observables.combineLatest(shoppingCartObservable, Observable.just(this))
             .flatMap { (shoppingCart, products) ->

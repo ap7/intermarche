@@ -13,7 +13,6 @@ class AccountAuthenticationViewModel(localPreferences: LocalPreferences) {
         observeStore(localPreferences)
     }
 
-
     private fun observeStore(localPreferences: LocalPreferences) {
         localPreferences.observeStore()
                 .safeSubscribe { store ->

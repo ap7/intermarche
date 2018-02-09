@@ -19,7 +19,7 @@ class ItmUserSession(private val signInService: SignInService,
                 .doOnComplete { syncer.sync() }
     }
 
-    override fun isLoggedIn(): Boolean {
+    override fun isSignedIn(): Boolean {
         return onlinePreferences.containsAccount()
     }
 

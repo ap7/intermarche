@@ -13,6 +13,7 @@ import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartActivity
+import com.intermarche.moninter.ui.checkout.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
@@ -28,7 +29,7 @@ import dagger.Component
 import javax.inject.Singleton
 
 @Singleton
-@Component(modules = arrayOf(AppModule::class, DataModule::class, NetworkModule::class, BarcodeScannerModule::class, DomainModule::class))
+@Component(modules = [AppModule::class, DataModule::class, NetworkModule::class, BarcodeScannerModule::class, DomainModule::class])
 interface AppComponent {
 
     fun signUpComponentBuilder(): SignUpComponent.Builder
@@ -56,6 +57,7 @@ interface AppComponent {
     fun inject(activity: ProductShelvesActivity)
     fun inject(activity: ProductFamiliesActivity)
     fun inject(activity: FavouriteActivity)
+    fun inject(activity: CheckoutAuthenticationActivity)
     fun inject(fragment: ProductFamilyFragment)
     fun inject(fragment: TimeSlotsActivity)
 

@@ -150,7 +150,7 @@ class ItmUserSessionTest {
 
         //then
         expect.that(onlinePreferences.containsAccount()).isFalse()
-        expect.that(userSession.isLoggedIn()).isFalse()
+        expect.that(userSession.isSignedIn()).isFalse()
     }
 
     @Test

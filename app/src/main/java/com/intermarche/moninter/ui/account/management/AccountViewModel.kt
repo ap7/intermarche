@@ -4,8 +4,6 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.store.Store
-import io.reactivex.Observable
 
 class AccountViewModel(private val userSession: UserSession,
                        private val userProfile: UserProfile,
@@ -16,7 +14,4 @@ class AccountViewModel(private val userSession: UserSession,
     }
 
     fun getAccount(): Account? = userProfile.getAccount()
-
-    fun observeStore(): Observable<Store> = localPreferences.observeStore()
-
 }

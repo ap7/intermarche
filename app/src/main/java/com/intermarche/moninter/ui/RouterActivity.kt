@@ -55,7 +55,7 @@ class RouterActivity : BaseActivity() {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
         val isActivityDestinationSecured = securedActivities.contains(targetActivity.component.className)
-        if (!userSession.isLoggedIn() && isActivityDestinationSecured) {
+        if (!userSession.isSignedIn() && isActivityDestinationSecured) {
             val titleResource: Int
             val descResource: Int
             when (targetActivity.component.className) {

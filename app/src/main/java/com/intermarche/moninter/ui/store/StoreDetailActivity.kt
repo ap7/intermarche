@@ -54,6 +54,11 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
 
     private lateinit var store: Store
 
+
+    /* *********************************************
+     * Lifecycle
+     * *********************************************/
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
@@ -71,6 +76,32 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
 
         manageMap()
     }
+
+    override fun onResume() {
+        super.onResume()
+        compositeDisposable += storeMapManager.map.toMaybe()
+                .subscribe {
+                    store.let {
+                        storeMapManager.showMap(it.address.latLon)
+                        storeMapManager.addMarker(it.address.latLon)
+                    }
+                }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        compositeDisposable.clear()
+        storeMapManager.clearMap()
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        finish()
+        return true
+    }
+
+    /* *********************************************
+     * UI hooks
+     * *********************************************/
 
     /**
      * Listeners for ViewModel's calls to action.
@@ -100,6 +131,10 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         }
     }
 
+    /* *********************************************
+     * Map
+     * *********************************************/
+
     private fun manageMap() {
         val mapFragment = supportFragmentManager.findFragmentById(id.store_map) as TouchableMapFragment
         storeMapManager = StoreMapManager(mapFragment).apply {
@@ -115,33 +150,4 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         }
     }
 
-    /* *********************************************
-     * Lifecycle
-     * *********************************************/
-    override fun onResume() {
-        super.onResume()
-        compositeDisposable += storeMapManager.map.toMaybe()
-                .subscribe {
-                    store.let {
-                        storeMapManager.showMap(it.address.latLon)
-                        storeMapManager.addMarker(it.address.latLon)
-                    }
-                }
-    }
-
-    override fun onPause() {
-        super.onPause()
-        compositeDisposable.clear()
-        storeMapManager.clearMap()
-    }
-
-    /* *********************************************
-     * Menu
-     * *********************************************/
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            android.R.id.home -> onBackPressed().also { return true }
-        }
-        return super.onOptionsItemSelected(item)
-    }
 }

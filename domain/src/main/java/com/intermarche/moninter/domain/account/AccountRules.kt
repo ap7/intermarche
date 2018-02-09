@@ -16,3 +16,6 @@ private val mobilePhonePattern = Pattern.compile("^0[67][0-9]{8}\$")
 // Country
 val Collection<Account.Country>.france: Account.Country
     get() = find { it.code == Account.Country.FRANCE_CODE }!!
+
+val Account.isMinimal: Boolean
+    get() = address == null

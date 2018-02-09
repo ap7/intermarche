@@ -11,7 +11,8 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center"
-        android:background="@color/white">
+        android:background="@color/white"
+        android:minHeight="@dimen/value_48dp">
         <TextView
             android:layout_weight="1"
             android:layout_width="0dp"

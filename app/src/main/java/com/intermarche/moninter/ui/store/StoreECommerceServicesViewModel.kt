@@ -28,6 +28,6 @@ class StoreAccessModeViewModel(ecService: ECommerceService) {
 
     fun getAccessModeLabel(context: Context) = accessMode.toLabel(StringResource(context))
 
-    val accessModeSlot = ecService.nextSlot
+    val accessModeSlot = ecService.nextSlot ?: "---"
 
 }

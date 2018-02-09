@@ -78,6 +78,8 @@
               android:background="@null"
               android:gravity="center_horizontal"
               android:text="@string/home_prospectus_error_retry"
+              android:clickable="false"
+              android:focusable="false"
               android:visibility="gone"/>
 
     <!-- Loading -->

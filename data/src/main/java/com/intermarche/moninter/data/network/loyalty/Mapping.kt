@@ -2,7 +2,6 @@ package com.intermarche.moninter.data.network.loyalty
 
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
-import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.DateTimeException
 import org.threeten.bp.LocalDate
@@ -44,8 +43,8 @@ internal fun LoyaltyResponseJson.getBalanceReset(): LoyaltyState.BalanceReset? {
     return try {
         LoyaltyState.BalanceReset(
                 amount = resetBalance,
-                lastUpdateDate = DateFormatter.parse(resetBalanceMeasuredDate),
-                endDate = DateFormatter.parse(resetEndDate)
+                lastUpdateDate = LocalDate.parse(resetBalanceMeasuredDate, DateTimeFormatter.ISO_DATE),
+                endDate = LocalDate.parse(resetEndDate, DateTimeFormatter.ISO_DATE)
         )
     } catch (e: DateTimeException) {
         Timber.e("Wrong date format for update or end date : ${this}", e)

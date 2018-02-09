@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.home.view
 
 import android.app.Activity
 import android.os.Bundle
+import android.support.design.widget.Snackbar
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -18,6 +19,7 @@ import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -76,12 +78,22 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         disposables += viewModel.observeStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { store ->
-                    homeStoreLayout.bindStore(store,
-                                              onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this)) },
-                                              onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, store, DRIVE)) },
-                                              onTimeSlotsClickListener = { goTo(TimeSlotsActivity.createIntent(this)) })
-                }
+                .subscribe(
+                        { store ->
+                            homeStoreLayout.bindStore(store,
+                                                      onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this)) },
+                                                      onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, store, DRIVE)) },
+                                                      onTimeSlotsClickListener = { goTo(TimeSlotsActivity.createIntent(this)) })
+                        },
+                        {
+                            displaySnackbar(
+                                    messageResId = R.string.home_store_selected_not_found,
+                                    actionResId = R.string.store_locator_cell_choose_label,
+                                    duration = Snackbar.LENGTH_INDEFINITE,
+                                    action = { goTo(StoreLocatorActivity.createIntent(this)) }
+                            )
+                        }
+                )
 
         disposables += viewModel.observeProspectuses()
                 .subscribeOn(ItmSchedulers.io())

@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.checkout
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.checkout.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock

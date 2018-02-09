@@ -149,7 +149,9 @@ project.afterEvaluate {
                                            '**/ShoppingCartSyncer$ShoppingCartEvent.class',
                                            '**/ShoppingCart$Item.class',
                                            '**/DefaultNow.class',
-
+                                           '**/DeliverySlotsView$Header.class',
+                                           '**/TimeSlotsView$Header.class',
+                                           '**/TimeSlotInfo.class',
                                 ])
 
                 sourceDirectories = files(["src/main/java",

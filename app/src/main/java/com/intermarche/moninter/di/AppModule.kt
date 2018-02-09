@@ -73,6 +73,8 @@ import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.LocationProvider
 import com.intermarche.moninter.ui.store.LocationSource
 import com.intermarche.moninter.utils.buildGson
+import com.intermarche.moninter.ui.store.StoreDetailViewModel
+import com.intermarche.moninter.ui.store.delivery.TimeSlotsViewModel
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
 import dagger.Provides
@@ -359,5 +361,10 @@ class AppModule(private val application: Application) {
                                userSession: UserSession,
                                remoteLogger: RemoteLogger): SplashViewModel {
         return SplashViewModel(repository, applicationInfos, localPreferences, userSession, remoteLogger)
+    }
+
+    @Provides
+    fun provideTimeSlotsViewModel(storeApi: StoreApi, userProfile: UserProfile, stringResource: StringResource): TimeSlotsViewModel {
+        return TimeSlotsViewModel(storeApi, userProfile)
     }
 }

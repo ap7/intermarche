@@ -42,8 +42,8 @@ internal fun ContactJson.toContact() = Contact(tel = tel,
 internal fun StoreJson.toStore(): Store {
     val openingDays = openingDays.toModel()
     return Store(id = pos,
-                 tradeNameLabel = tradeNameLabel.toLowerCase().capitalize(),
-                 modelLabel = modelLabel.toLowerCase().capitalize(),
+                 tradeNameLabel = tradeNameLabel.firstWord().toLowerCase().capitalize(),
+                 modelLabel = modelLabel.firstWord().toLowerCase().capitalize(),
                  address = address.toAddress(),
                  contact = contact?.toContact(),
                  services = services?.map { it.toService() } ?: emptyList(),
@@ -69,6 +69,8 @@ internal fun String?.toAccessMode(): AccessMode? = when (this) {
     "LAD" -> AccessMode.SHIPPING
     else -> null
 }
+
+internal fun String.firstWord() = split(" ")[0]
 
 internal fun StoreDetailsJson.toStore(): Store {
     val openingDays = schedules?.let { schedule ->

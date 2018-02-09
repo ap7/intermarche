@@ -2,10 +2,11 @@ package com.intermarche.moninter.ui.home.view
 
 import android.app.Activity
 import android.os.Bundle
+import android.support.design.widget.Snackbar
 import android.view.View
-import android.widget.ImageView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.log.reportException
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.asSuccess
@@ -16,12 +17,15 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
+import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -33,6 +37,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
+    private val searchView by lazy {
+        findViewById<View>(R.id.toolbar_search).apply {
+            setOnClickListener { goTo(SearchActivity.createIntent(this@HomeActivity)) }
+        }
+    }
     private val homeStoreLayout by bindView<HomeStoreLayout>(R.id.home_store_layout)
     private val prospectusesViewManager by lazy {
         ProspectusesViewManager(findViewById<View>(R.id.home_prospectuses),
@@ -41,7 +50,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private val disposables = CompositeDisposable()
-    @Inject lateinit var viewModel: HomeViewModel
+    @Inject
+    lateinit var viewModel: HomeViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,9 +62,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     override fun onResume() {
         super.onResume()
-        findViewById<ImageView>(R.id.home_toolbar_searchview).setOnClickListener {
-            goTo(SearchActivity.createIntent(this))
-        }
 
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
@@ -62,14 +69,31 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribe({ shoppintCartInfos -> shoppingCartView.update(shoppintCartInfos) },
                            { error -> Timber.w(error) })
 
+        disposables += viewModel.observeSearchAvailability()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ isAvailable -> searchView.apply { if (isAvailable) show() else go() } },
+                           { error -> Timber.w(error) })
+
         disposables += viewModel.observeStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { store ->
-                    homeStoreLayout.bindStore(store,
-                                              onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this)) },
-                                              onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, store, DRIVE)) })
-                }
+                .subscribe(
+                        { store ->
+                            homeStoreLayout.bindStore(store,
+                                                      onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this)) },
+                                                      onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, store, DRIVE)) },
+                                                      onTimeSlotsClickListener = { goTo(TimeSlotsActivity.createIntent(this)) })
+                        },
+                        {
+                            displaySnackbar(
+                                    messageResId = R.string.home_store_selected_not_found,
+                                    actionResId = R.string.store_locator_cell_choose_label,
+                                    duration = Snackbar.LENGTH_INDEFINITE,
+                                    action = { goTo(StoreLocatorActivity.createIntent(this)) }
+                            )
+                        }
+                )
 
         disposables += viewModel.observeProspectuses()
                 .subscribeOn(ItmSchedulers.io())

@@ -1,0 +1,65 @@
+package com.intermarche.moninter.domain.store.delivery
+
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.Day
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.Status.AVAILABLE
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
+import org.threeten.bp.LocalDate
+import org.threeten.bp.ZonedDateTime
+import org.threeten.bp.format.DateTimeFormatter
+import java.util.Locale
+
+private var fullDateFormatter = DateTimeFormatter.ofPattern("EEEE dd MMMM yyyy")
+private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
+
+val DeliveryMethod.firstAvailableSlot: TimeSlot?
+    get() = dayWithAvailableSlotsList
+            .takeIf { it.isNotEmpty() }?.flatMap { it.timeSlots }?.first { it.status == AVAILABLE }
+
+val DeliveryMethod.dayWithAvailableSlotsList
+    get() = daysList.filter { it.timeSlots.any { it.status == AVAILABLE } }
+
+val DeliveryMethods.isSingleMode: Boolean
+    get () = deliveryMethods.size == 1
+
+fun DeliveryMethods.sortedAccessModeList() : List<AccessMode> {
+    val sortedAccessModeList = mutableListOf<AccessMode>()
+    deliveryMethods.apply {
+        if (containsKey(AccessMode.DRIVE)) sortedAccessModeList.add(AccessMode.DRIVE)
+        if (containsKey(AccessMode.PICKUP)) sortedAccessModeList.add(AccessMode.PICKUP)
+        if (containsKey(AccessMode.DRIVE24)) sortedAccessModeList.add(AccessMode.DRIVE24)
+        if (containsKey(AccessMode.SHIPPING)) sortedAccessModeList.add(AccessMode.SHIPPING)
+    }
+    return sortedAccessModeList
+}
+
+val TimeSlot.formattedSlot
+    get() = "${start.format(timeFormatter)} - ${end.format(timeFormatter)}"
+
+val Day.availableSlots: List<TimeSlot>
+    get() = timeSlots.filter { it -> it.status == AVAILABLE }
+
+fun DeliveryMethod.firstSlotFormattedDay(locale: Locale = Locale.getDefault()): String? {
+    return firstAvailableSlot?.start?.formatDay(locale)
+}
+
+fun Day.format(locale: Locale = Locale.getDefault()): String {
+    return date.formatDay(locale)
+}
+
+fun ZonedDateTime.formatDay(locale: Locale = Locale.getDefault()): String = toLocalDate().formatDay(locale)
+
+fun LocalDate.formatDay(locale: Locale = Locale.getDefault()): String = format(fullDateFormatter.withLocale(locale))
+
+fun DeliveryMethod.getFees(timeSlot: TimeSlot): List<Fee> = mutableListOf<Fee>().apply {
+    this += Fee(accessMode.toFeeType(), Amount(timeSlot.fees, timeSlot.freeShipping))
+    volumeFees.let { if (it > 0.0) this += Fee(VOLUME, Amount(it)) }
+    locationFees.let { if (it > 0.0) this += Fee(LOCATION, Amount(it)) }
+}.toList()
+
+fun Store.AccessMode.toFeeType() = if (this == Store.AccessMode.SHIPPING) DELIVERY else PREPARATION

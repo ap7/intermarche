@@ -155,6 +155,7 @@
     <string name="home_prospectus_title">Prospectus</string>
     <string name="home_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
     <string name="home_store_menu_change">Changer de magasin</string>
+    <string name="home_store_menu_time_slots">Voir les créneaux</string>
 
 
     <!-- Loyalty -->
@@ -571,6 +572,9 @@
     <!--  Universes -->
     <string name="universes_empty">Aucun Résultat</string>
 
+
+    <!-- Time Slots -->
+    <string name="time_slots_title">Créneaux disponibles</string>
 
     <string-array name="months">
         <item>Janvier</item>

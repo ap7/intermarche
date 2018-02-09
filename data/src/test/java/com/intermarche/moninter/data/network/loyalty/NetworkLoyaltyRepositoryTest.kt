@@ -196,8 +196,8 @@ class NetworkLoyaltyRepositoryTest {
                 dateTime = "2018-01-05T13:18:00+01:00",
                 isResetPeriod = true,
                 resetBalance = 125,
-                resetBalanceMeasuredDate = "05/01/2018",
-                resetEndDate = "07/01/2018"
+                resetBalanceMeasuredDate = "2018-01-05",
+                resetEndDate = "2018-01-07"
         )
         given(loyaltyApi.getLoyaltyInfos(any())).willReturn(Single.just(Response.success(response)))
 
@@ -317,8 +317,8 @@ class NetworkLoyaltyRepositoryTest {
                 dateTime = "2018-01-05T13:18:00+01:00",
                 isResetPeriod = true,
                 resetBalance = 125,
-                resetBalanceMeasuredDate = "2018-01-05T13:18:00+01:00",// Unexpected format
-                resetEndDate = "2018-01-05T13:18:00+01:00"// Unexpected format
+                resetBalanceMeasuredDate = "05/01/2018",// Unexpected format
+                resetEndDate = "05/01/2018"// Unexpected format
         )
         given(loyaltyApi.getLoyaltyInfos(any())).willReturn(Single.just(Response.success(response)))
 

@@ -6,13 +6,13 @@ import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
-import com.intermarche.moninter.domain.checkout.DeliveryMethod
-import com.intermarche.moninter.domain.checkout.Fee
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
-import com.intermarche.moninter.domain.checkout.getFees
+import com.intermarche.moninter.domain.store.delivery.getFees
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.system.StringResource
@@ -24,7 +24,7 @@ import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import java.util.Locale
 
-class CheckoutViewModel(private val checkoutMethods: CheckoutMethods,
+class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                         private val checkoutRepository: CheckoutRepository,
                         private val shoppingCartSummary: ShoppingCartSummary,
                         private val userProfile: UserProfile,

@@ -52,8 +52,8 @@ class HomeViewModelTest {
         shoppingCart.add(product)
         // Then
         observer.assertValueCount(3)
-        observer.assertValueAt(1) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
-        observer.assertValueAt(2) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
+                .assertValueAt(1) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
+                .assertValueAt(2) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
     }
 
     @Test
@@ -68,8 +68,8 @@ class HomeViewModelTest {
         shoppingCart.delete(product)
         // Then
         observer.assertValueCount(3)
-        observer.assertValueAt(1) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
-        observer.assertValueAt(2) { infos -> infos is ToolbarShoppingCartSummary.Model.EmptyCart }
+                .assertValueAt(1) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
+                .assertValueAt(2) { infos -> infos is ToolbarShoppingCartSummary.Model.EmptyCart }
     }
 
     @Test
@@ -122,6 +122,30 @@ class HomeViewModelTest {
                 .assertValueAt(2) { value -> value.loading == true }
                 .assertValueAt(3) { value -> value.success == true }
 
+    }
+
+    @Test
+    fun should_observe_true_when_store_is_ecommerce() {
+        // Given
+        val store = storeData.domain.store
+        given(userPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
+        // Then
+        viewModel.observeSearchAvailability()
+                .test()
+                .assertValueCount(1)
+                .assertValue(true)
+    }
+
+    @Test
+    fun should_observe_false_when_store_is_not_ecommerce() {
+        // Given
+        val store = storeData.domain.store
+        given(userPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = emptyList()))
+        // Then
+        viewModel.observeSearchAvailability()
+                .test()
+                .assertValueCount(1)
+                .assertValue(false)
     }
 }
 

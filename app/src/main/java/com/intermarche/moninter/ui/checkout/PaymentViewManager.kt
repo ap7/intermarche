@@ -5,7 +5,7 @@ import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.checkout.Fee
+import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.utils.bindView

@@ -2,15 +2,10 @@ package com.intermarche.moninter.data.network.checkout
 
 import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.network.cart.toJson
-import com.intermarche.moninter.data.network.checkout.CheckoutApi
-import com.intermarche.moninter.data.network.checkout.CheckoutRequestJson
-import com.intermarche.moninter.data.network.checkout.CheckoutResponseJson
-import com.intermarche.moninter.data.network.checkout.NetworkCheckoutRepository
-import com.intermarche.moninter.data.network.checkout.OrderResponseJson
-import com.intermarche.moninter.data.network.checkout.ShoppingCartJson
-import com.intermarche.moninter.data.network.checkout.toJson
+import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
+import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.domain.checkout.CheckoutMethods
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.utils.given
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
@@ -43,7 +38,7 @@ class NetworkCheckoutRepositoryTest {
             BehaviorSubject.createDefault(synchronizedItems)
         }
         given(checkoutApi.getDeliveryMethods(CheckoutRequestJson(ShoppingCartJson(synchronizedItems.toJson(), listOf()), "storeId"))).willAnswer {
-            Single.create<CheckoutResponseJson> {
+            Single.create<StoreDeliveryJson> {
                 it.onSuccess(data.json.responseCheckout)
             }
         }
@@ -62,12 +57,12 @@ class NetworkCheckoutRepositoryTest {
             BehaviorSubject.createDefault(synchronizedItems)
         }
         given(checkoutApi.getDeliveryMethods(CheckoutRequestJson(ShoppingCartJson(synchronizedItems.toJson(), listOf()), "storeId"))).willAnswer {
-            Single.create<CheckoutResponseJson> {
+            Single.create<StoreDeliveryJson> {
                 it.onSuccess(data.json.responseCheckout)
             }
         }
         //when
-        val observer = TestObserver<CheckoutMethods>()
+        val observer = TestObserver<DeliveryMethods>()
         checkoutStoreRepository.getDeliveryMethods("storeId").subscribe(observer)
         //then
         observer.assertValueCount(1)
@@ -83,7 +78,7 @@ class NetworkCheckoutRepositoryTest {
             BehaviorSubject.createDefault(synchronizedItems)
         }
         given(checkoutApi.getDeliveryMethods(CheckoutRequestJson(ShoppingCartJson(synchronizedItems.toJson(), listOf()), "storeId"))).willAnswer {
-            Single.create<CheckoutResponseJson> {
+            Single.create<StoreDeliveryJson> {
                 it.onError(Exception())
             }
         }

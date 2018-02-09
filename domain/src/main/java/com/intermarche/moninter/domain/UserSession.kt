@@ -6,7 +6,7 @@ interface UserSession {
 
     fun signIn(email: String, password: String): Completable
 
-    fun isLoggedIn(): Boolean
+    fun isSignedIn(): Boolean
 
     fun signOut()
 }

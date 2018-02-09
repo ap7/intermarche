@@ -1,0 +1,89 @@
+package com.intermarche.moninter.ui.checkout
+
+import com.intermarche.moninter.core.StoreUpdatesTracker
+import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
+import io.reactivex.Observable
+import io.reactivex.schedulers.Schedulers
+import io.reactivex.subjects.BehaviorSubject
+import org.junit.Before
+import org.junit.Test
+import org.mockito.Mock
+import org.mockito.MockitoAnnotations
+
+class StoreUpdatesTrackerTest {
+
+    @Mock private lateinit var localPreferences: IntermarcheLocalPreferences
+    @Mock private lateinit var initialStore: Store
+    private lateinit var storeUpdatesTracker: StoreUpdatesTracker
+    private lateinit var storeSubject: BehaviorSubject<Store>
+
+    @Before
+    fun before() {
+        MockitoAnnotations.initMocks(this)
+        ItmSchedulers.init(Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline())
+
+        storeSubject = BehaviorSubject.createDefault<Store>(initialStore)
+        given(localPreferences.observeStore()).willAnswer { storeSubject }
+        storeUpdatesTracker = StoreUpdatesTracker(localPreferences)
+    }
+
+    @Test
+    fun should_observe_store_updates() {
+        //when
+        storeUpdatesTracker.observeUpdatesSubject()
+                .test()
+                //then
+                .assertNotComplete()
+    }
+
+    @Test
+    fun should_updated_store_be_initialized_to_false() {
+        //given
+        given(localPreferences.observeStore()).willAnswer {
+            Observable.create<Store> { emitter ->
+                emitter.onComplete()
+            }
+        }
+        val storeUpdatesTracker = StoreUpdatesTracker(localPreferences)
+        //when
+        storeUpdatesTracker.observeUpdatesSubject().test()
+                //then
+                .assertValueCount(1)
+                .assertValueAt(0) { storeHasBeenUpdated -> !storeHasBeenUpdated }
+                .assertNotComplete()
+    }
+
+    @Test
+    fun should_updated_store_be_true() {
+        //given
+        val differentStore = mock<Store>()
+        val observer = storeUpdatesTracker.observeUpdatesSubject()
+                .test()
+        //when
+        storeSubject.onNext(differentStore)
+
+        //then
+        observer.assertValueCount(2) //Initial + onNext values
+                .assertValueAt(0) { storeHasBeenUpdated -> !storeHasBeenUpdated } //StoreUpdated on initial value = false
+                .assertValueAt(1) { storeHasBeenUpdated -> storeHasBeenUpdated } //StoreUpdated onNext value = true
+    }
+
+    @Test
+    fun should_updated_store_be_false() {
+        //given
+        val sameStore = initialStore
+        val observer = storeUpdatesTracker.observeUpdatesSubject()
+                .test()
+        //when
+        storeSubject.onNext(sameStore)
+
+        //then
+        observer.assertValueCount(2) //Initial + onNext values
+                .assertValueAt(0) { storeHasBeenUpdated -> !storeHasBeenUpdated } //StoreUpdated on initial value = false
+                .assertValueAt(1) { storeHasBeenUpdated -> !storeHasBeenUpdated } //StoreUpdated onNext value = false (same store)
+    }
+}

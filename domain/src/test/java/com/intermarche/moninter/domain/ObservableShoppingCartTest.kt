@@ -2,7 +2,7 @@ package com.intermarche.moninter.domain
 
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ObservableShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.ShoppingCartModel
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Product
@@ -41,7 +41,7 @@ class ObservableShoppingCartTest {
 
     @Test
     fun should_observe_emit_first_initial_value() {
-        val observer = TestObserver<Triple<Double, Int, Collection<Item>>>()
+        val observer = TestObserver<ShoppingCartModel>()
         shoppingCart.asObservable().subscribe(observer)
         observer.assertValue { (price, count, items) ->
             price == shoppingCart.totalPrice
@@ -53,7 +53,7 @@ class ObservableShoppingCartTest {
 
     @Test
     fun should_observe_shopping_cart_update_when_add_product() {
-        val observer = TestObserver<Triple<Double, Int, Collection<Item>>>()
+        val observer = TestObserver<ShoppingCartModel>()
         shoppingCart.observe().subscribe(observer)
         shoppingCart.add(puProduct)
         observer.assertValueCount(2)
@@ -67,7 +67,7 @@ class ObservableShoppingCartTest {
 
     @Test
     fun should_observe_shopping_cart_update_when_remove_product() {
-        val observer = TestObserver<Triple<Double, Int, Collection<Item>>>()
+        val observer = TestObserver<ShoppingCartModel>()
         shoppingCart.add(puProduct)
         shoppingCart.add(puProduct)
         shoppingCart.observe().subscribe(observer)

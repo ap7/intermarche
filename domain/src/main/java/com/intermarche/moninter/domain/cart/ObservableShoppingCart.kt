@@ -1,19 +1,19 @@
 package com.intermarche.moninter.domain.cart
 
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCart.OnShoppingCartChangeListener
+import com.intermarche.moninter.domain.product.Product
 import io.reactivex.Observable
 import io.reactivex.ObservableEmitter
 
 class ObservableShoppingCart(private val shoppingCart: ShoppingCart) : ShoppingCart by shoppingCart {
 
-    private fun emitNewState(emitter: ObservableEmitter<Triple<Double, Int, Collection<Item>>>) {
-        if (!emitter.isDisposed) emitter.onNext(Triple(totalPrice, countUnique, getItems()))
+    private fun emitNewState(emitter: ObservableEmitter<ShoppingCartModel>) {
+        if (!emitter.isDisposed) emitter.onNext(ShoppingCartModel(totalPrice, countUnique, getItems()))
     }
 
-    fun observe(): Observable<Triple<Double, Int, Collection<Item>>> {
-        return Observable.create<Triple<Double, Int, Collection<Item>>> { emitter ->
+    fun observe(): Observable<ShoppingCartModel> {
+        return Observable.create<ShoppingCartModel> { emitter ->
             val listener = object : OnShoppingCartChangeListener {
                 override fun onProductAdded(product: Product) = emitNewState(emitter)
                 override fun onProductUpdated(product: Product, previousQuantity: Int, newQuantity: Int) = emitNewState(emitter)
@@ -31,3 +31,5 @@ fun ShoppingCart.asObservable() = when (this) {
     is ObservableShoppingCart -> this
     else -> ObservableShoppingCart(this)
 }.observe()
+
+data class ShoppingCartModel(val price: Double, val itemCount: Int, val products: Collection<Item>)

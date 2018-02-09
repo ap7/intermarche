@@ -8,6 +8,7 @@ import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -28,6 +29,8 @@ import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsE
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.then
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import org.junit.Before
@@ -46,6 +49,7 @@ class ShoppingCartViewModelTest {
     private val locale = Locale.FRANCE
     
     @Mock lateinit var sharedPreferencesStorage: PreferencesStorage
+    @Mock lateinit var userSession: UserSession
     @Mock lateinit var checkoutRepository: CheckoutRepository
     @Mock lateinit var shoppingCartSyncer: ShoppingCartSyncer
 
@@ -121,6 +125,7 @@ class ShoppingCartViewModelTest {
         viewModel = ShoppingCartViewModel(shoppingCart = shoppingCart,
                                           locale = locale,
                                           userProfile = userProfile,
+                                          userSession = userSession,
                                           checkoutRepository = checkoutRepository,
                                           shoppingCartSyncer = shoppingCartSyncer)
     }
@@ -218,23 +223,31 @@ class ShoppingCartViewModelTest {
     }
 
     @Test
-    fun should_user_not_be_logged_in() {
+    fun should_user_not_be_signed_in() {
         //given
-        given(sharedPreferencesStorage.contains(any())).willReturn(false)
+        given(userSession.isSignedIn()).willReturn(false)
         //when
-        val isLoggedIn = viewModel.isUserLoggedIn()
+        val isLoggedIn = viewModel.isSignedIn()
         //then
         Truth.assertThat(isLoggedIn).isFalse()
     }
 
     @Test
-    fun should_user_be_logged_in() {
+    fun should_user_be_signed_in() {
         //given
-        given(sharedPreferencesStorage.contains(any())).willReturn(true)
+        given(userSession.isSignedIn()).willReturn(true)
         //when
-        val isLoggedIn = viewModel.isUserLoggedIn()
+        val isLoggedIn = viewModel.isSignedIn()
         //then
         Truth.assertThat(isLoggedIn).isTrue()
+    }
+
+    @Test
+    fun should_sign_out() {
+        //when
+        viewModel.signOut()
+        //then
+        then(userSession).should(once()).signOut()
     }
 
 }

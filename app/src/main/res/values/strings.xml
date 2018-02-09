@@ -69,6 +69,9 @@
     <string name="associate_loyalty_card_title">Associer ma carte</string>
 
     <!-- Checkout -->
+    <string name="checkout_authentication_title">Connexion</string>
+    <string name="checkout_authentication_sign_in_description">Connectez-vous à votre compte pour retrouver vos adresses favorites, utiliser votre solde Fidélité et vos bons d\'achat.</string>
+    <string name="checkout_authentication_sign_up_description">Enregistrez-vous pour poursuivre votre commande. Et avec notre fonction «produits habituels», gagnez du temps sur vos prochains paniers.</string>
     <string name="checkout_delivery_methods_title">Retrait &amp; créneau</string>
     <string name="checkout_delivery_slot_picker_title">Mon créneau</string>
 
@@ -249,7 +252,7 @@
     <string name="payment_method_title">Moyen de paiement</string>
     <string name="payment_method_desc">Sélectionnez un mode de paiement</string>
     <string name="payment_title">Paiement</string>
-    <string name="payment_tos">En confirmant mon paiment, j\’accepte les conditions générales d\’utilisation du service.</string>
+    <string name="payment_tos">En confirmant mon paiement, j\’accepte les conditions générales d\’utilisation du service.</string>
     <string name="payment_total_cart">Total panier</string>
     <string name="payment_total_payable">Total à payer</string>
     <string name="payment_type_terminal">Paiement à la borne</string>
@@ -457,6 +460,9 @@
 
 
     <!-- Shopping Cart -->
+    <string name="shopping_cart_authentication_failed">L\'authentification a échoué, réessayer\u00a0?</string>
+    <string name="shopping_cart_authentication_store_changed">Vous êtes maintenant identifié, vous avez changé de magasin et votre panier a été recalculé. Bonnes courses\u00a0!</string>
+    <string name="shopping_cart_authentication_store_changed_title">Information</string>
     <string name="shopping_cart_title">Panier</string>
     <string name="shopping_cart_menu_empty">Vider le Panier</string>
     <string name="shopping_cart_empty_title">Votre panier est vide</string>
@@ -476,7 +482,6 @@
     <string name="shopping_cart_validation_warning_dialog_title">Avertissement</string>
     <string name="shopping_cart_validation_warning_dialog_msg">Attention, vous n\'avez pas atteint le minimum de commande de %s</string>
     <string name="shopping_cart_no_options_warning_dialog_msg">Pas d\'options de livraison disponibles</string>
-    <string name="shopping_cart_validation_warning_dialog_ok">@string/ok</string>
     <plurals name="shopping_cart_footer_item_count">
         <item quantity="zero">%d article</item>
         <item quantity="one">%d article</item>

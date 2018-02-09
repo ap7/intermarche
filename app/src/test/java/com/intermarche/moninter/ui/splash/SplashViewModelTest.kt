@@ -79,7 +79,7 @@ class SplashViewModelTest {
     @Test
     fun should_not_be_fresh_visitor_when_signed_in() {
         // Given
-        given(userSession.isLoggedIn()).willReturn(true)
+        given(userSession.isSignedIn()).willReturn(true)
         given(localPreferences.containsDriveStore()).willReturn(false)
         // Then
         Truth.assertThat(viewModel.isFreshVisitor).isFalse()
@@ -88,7 +88,7 @@ class SplashViewModelTest {
     @Test
     fun should_not_be_fresh_visitor_when_contains_store() {
         // Given
-        given(userSession.isLoggedIn()).willReturn(false)
+        given(userSession.isSignedIn()).willReturn(false)
         given(localPreferences.containsDriveStore()).willReturn(true)
         // Then
         Truth.assertThat(viewModel.isFreshVisitor).isFalse()
@@ -97,7 +97,7 @@ class SplashViewModelTest {
     @Test
     fun should_be_fresh_visitor_otherwise() {
         // Given
-        given(userSession.isLoggedIn()).willReturn(false)
+        given(userSession.isSignedIn()).willReturn(false)
         given(localPreferences.containsDriveStore()).willReturn(false)
         // Then
         Truth.assertThat(viewModel.isFreshVisitor).isTrue()

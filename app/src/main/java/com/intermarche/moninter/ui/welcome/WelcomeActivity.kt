@@ -38,7 +38,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
     //================================================
 
     private val startShoppingButton by bindView<Button>(R.id.welcome_store_button)
-    private val signInButton by bindView<LoadingButton>(R.id.login_button)
+    private val signInButton by bindView<LoadingButton>(R.id.sign_in_button)
 
     private val disposable = CompositeDisposable()
 

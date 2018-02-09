@@ -1,12 +1,6 @@
 package com.intermarche.moninter.data.network.cart
 
-import com.intermarche.moninter.data.network.cart.MemoryShoppingCartEventRepository
-import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
-import com.intermarche.moninter.data.network.cart.ShoppingCartApi
-import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeRequestJson
-import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson
-import com.intermarche.moninter.data.network.cart.toJson
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer

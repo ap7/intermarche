@@ -8,7 +8,7 @@
     android:layout_weight="1"
     android:gravity="center_vertical"
     android:background="@color/off_white"
-    tools:showIn="@layout/account_authentication">
+    tools:showIn="@layout/authentication">
 
     <TextView
         android:id="@+id/welcome_store_title"

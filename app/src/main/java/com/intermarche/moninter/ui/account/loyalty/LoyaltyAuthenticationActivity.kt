@@ -20,7 +20,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 
-class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authentication, Type.LOYALTY) {
+class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.authentication, Type.LOYALTY) {
 
     //================================================
     // Companion object
@@ -28,7 +28,6 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authent
 
     companion object {
         const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
-
         fun start(source: Activity, titleId: Int, requestCode: Int) {
             val intent = source.intentFor<LoyaltyAuthenticationActivity>().apply {
                 putExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, titleId)
@@ -45,12 +44,12 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authent
     // Fields
     //================================================
 
-    private val loginButton by bindView<LoadingButton>(R.id.login_button)
-    private val registerButton by bindView<LoadingButton>(R.id.register_button)
+    @Inject lateinit var viewModel: LoyaltyAuthenticationViewModel
+
+    private val loginButton by bindView<LoadingButton>(R.id.sign_in_button)
+    private val registerButton by bindView<LoadingButton>(R.id.sign_up_button)
 
     private val isItmConnectActivated = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)
-
-    @Inject lateinit var viewModel: LoyaltyAuthenticationViewModel
 
     //================================================
     // Lifecycle
@@ -101,10 +100,10 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.account_authent
                 SignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, OLD_SIGNIN_REQUEST_CODE)
             }
         }
-        registerButton.setOnClickListener({
-                                              goTo(SignUpEmailActivity.createIntent(this))
-                                              finish()
-                                          })
+        registerButton.setOnClickListener {
+            goTo(SignUpEmailActivity.createIntent(this))
+            finish()
+        }
     }
 
 }

@@ -9,13 +9,12 @@ import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.add
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
@@ -24,11 +23,14 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.Address
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.then
 import io.reactivex.Single
@@ -47,7 +49,7 @@ class ShoppingCartViewModelTest {
     private lateinit var viewModel: ShoppingCartViewModel
     private lateinit var userProfile: UserProfile
     private val locale = Locale.FRANCE
-    
+
     @Mock lateinit var sharedPreferencesStorage: PreferencesStorage
     @Mock lateinit var userSession: UserSession
     @Mock lateinit var checkoutRepository: CheckoutRepository
@@ -248,6 +250,27 @@ class ShoppingCartViewModelTest {
         viewModel.signOut()
         //then
         then(userSession).should(once()).signOut()
+    }
+
+    @Test
+    fun should_observe_account() {
+        //given
+        val userProfile = mock<IntermarcheUserProfile>()
+        val account = mock<Account>()
+        given(userProfile.getAccount()).willReturn(account)
+
+        val viewModel = ShoppingCartViewModel(shoppingCart = shoppingCart,
+                                              locale = locale,
+                                              userProfile = userProfile,
+                                              userSession = userSession,
+                                              checkoutRepository = checkoutRepository,
+                                              shoppingCartSyncer = shoppingCartSyncer)
+        //when
+        viewModel.observeAccount().test()
+                //then
+                .assertNotComplete()
+                .assertValueCount(1)
+                .assertValueAt(0) { it == account }
     }
 
 }

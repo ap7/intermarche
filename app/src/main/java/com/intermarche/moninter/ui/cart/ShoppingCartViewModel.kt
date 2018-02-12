@@ -4,13 +4,14 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.asObservable
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Observable
@@ -23,7 +24,6 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                             private val userSession: UserSession,
                             private val locale: Locale,
                             shoppingCartSyncer: ShoppingCartSyncer) {
-
     init {
         shoppingCartSyncer.sync()
     }
@@ -52,7 +52,8 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     fun signOut() = userSession.signOut()
 
     private fun validateCart(deliveryMethods: DeliveryMethods): DeliveryMethods {
-        val minAmount = deliveryMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount ?: throw NoDeliveryOptionsException()
+        val minAmount = deliveryMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount
+                ?: throw NoDeliveryOptionsException()
         return if (minAmount <= shoppingCart.totalPrice) deliveryMethods else throw MinimumOrderAmountNotReachedException(PriceFormatter.format(locale, currency, minAmount))
     }
 
@@ -65,4 +66,8 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
 
     class MinimumOrderAmountNotReachedException(minDeliveryAmount: String) : BusinessException(minDeliveryAmount)
     class NoDeliveryOptionsException : BusinessException()
+
+    fun observeAccount(): Observable<Account> {
+        return Observable.create<Account> { emitter -> emitter.onNext(userProfile.getAccount()!!) }
+    }
 }

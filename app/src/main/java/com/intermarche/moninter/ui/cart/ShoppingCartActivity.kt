@@ -14,6 +14,7 @@ import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.data.network.UnauthorizedException
+import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -22,6 +23,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MOCK_PRODUCT_AVAILABILITY
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.AccountCompleteFormActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.checkout.CheckoutAuthenticationActivity
@@ -62,7 +64,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                            { goTo(FavouriteActivity.createIntent(this)) }),
                              FooterCartView(it.findViewById(R.id.shopping_cart_footer),
                                             actionNameResource = R.string.shopping_cart_footer_validate_action)
-                             { validateCart() },
+                             { validateUserStatus() },
                              onStateChange = { invalidateOptionsMenu() })
         }
     }
@@ -85,15 +87,26 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (requestCode == AUTH_REQUEST_CODE) {
-            if (resultCode == Activity.RESULT_OK) {
-                if (data!!.getBooleanExtra(CheckoutAuthenticationActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
-                    showStoreChangedDialog()
-            } else {
-                showAuthenticationFailedSnackBar()
+        when (requestCode) {
+            AUTH_REQUEST_CODE ->
+                if (resultCode == Activity.RESULT_OK) {
+                    if (data!!.getBooleanExtra(CheckoutAuthenticationActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
+                        showStoreChangedDialog()
+                } else {
+                    showAuthenticationFailedSnackBar()
+                }
+
+            COMPLETE_FORM_REQUEST_CODE -> {
+                if (resultCode == Activity.RESULT_OK) {
+                    displaySnackbar(R.string.complete_form_submit_success_message,
+                                    Snackbar.LENGTH_LONG,
+                                    rootView.findViewById(R.id.shopping_cart_snackbar_container))
+                    validateCart()
+                } else {
+                    showAccountCompletionFailedSnackBar()
+                }
             }
         }
-
     }
 
     override fun onResume() {
@@ -171,11 +184,29 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         }
     }
 
+    private fun showAccountCompletionDialog() {
+        dialog = showAlertDialog {
+            setTitle(R.string.shopping_cart_account_completion_title)
+            setMessage(R.string.shopping_cart_account_completion_message)
+            setPositiveButton(R.string.ok) { dialog, _ ->
+                startAccountCompletionFlow()
+                dialog.dismiss()
+            }
+        }
+    }
+
     private fun showAuthenticationFailedSnackBar() {
         displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
                         messageResId = R.string.shopping_cart_authentication_failed,
                         actionResId = R.string.retry,
                         duration = Snackbar.LENGTH_LONG) { attemptLogin() }
+    }
+
+    private fun showAccountCompletionFailedSnackBar() {
+        displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
+                        messageResId = R.string.shopping_cart_account_completion_failed,
+                        actionResId = R.string.retry,
+                        duration = Snackbar.LENGTH_LONG) { startAccountCompletionFlow() }
     }
 
     /* ******************* */
@@ -215,23 +246,34 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     /*       Validate      */
     /* ******************* */
 
-    private fun validateCart() {
+    private fun validateUserStatus() {
         if (viewModel.isSignedIn()) {
-            disposables += viewModel.observeDeliverySlots()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .doOnSubscribe { view.startLoading() }
-                    .doFinally { view.stopLoading() }
-                    .subscribe(
-                            {
-                                injector.checkoutComponent(it, viewModel.getCartSummary())
-                                goTo(DeliveryMethodsActivity.createIntent(this))
-                            },
-                            { throwable -> handleError(throwable) }
-                    )
+            disposables += viewModel.observeAccount()
+                    .subscribe { account ->
+                        if (account.isMinimal) showAccountCompletionDialog() else validateCart()
+                    }
         } else {
             attemptLogin()
         }
+    }
+
+    private fun validateCart() {
+        disposables += viewModel.observeDeliverySlots()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe { view.startLoading() }
+                .doFinally { view.stopLoading() }
+                .subscribe(
+                        {
+                            injector.checkoutComponent(it, viewModel.getCartSummary())
+                            goTo(DeliveryMethodsActivity.createIntent(this))
+                        },
+                        { throwable -> handleError(throwable) }
+                )
+    }
+
+    private fun startAccountCompletionFlow() {
+        goTo(AccountCompleteFormActivity.createIntent(this), COMPLETE_FORM_REQUEST_CODE)
     }
 
     private fun handleError(throwable: Throwable) {
@@ -281,3 +323,4 @@ private fun Collection<Item>.toMockedUiItems(locale: Locale, currency: Currency)
 }
 
 private const val AUTH_REQUEST_CODE = 150
+private const val COMPLETE_FORM_REQUEST_CODE = 15

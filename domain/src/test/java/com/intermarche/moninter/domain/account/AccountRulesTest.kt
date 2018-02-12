@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.account
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.utils.fullMock
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import org.junit.Test
@@ -38,6 +39,23 @@ class AccountRulesTest {
         Truth.assertThat("061111111".isMobilePhone(FRANCE)).isFalse()
         Truth.assertThat("06111111111".isMobilePhone(FRANCE)).isFalse()
         Truth.assertThat("0111111111".isMobilePhone(FRANCE)).isFalse()
+    }
+
+    @Test
+    fun should_account_be_minimal() {
+        // Given
+        val account = mock<Account>()
+        given(account.address).willAnswer { null }
+        // Then
+        Truth.assertThat(account.isMinimal).isTrue()
+    }
+
+    @Test
+    fun should_account_be_complete() {
+        // Given
+        val account = fullMock<Account>()
+        // Then
+        Truth.assertThat(account.isMinimal).isFalse()
     }
 }
 

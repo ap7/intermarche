@@ -460,6 +460,9 @@
 
 
     <!-- Shopping Cart -->
+    <string name="shopping_cart_account_completion_failed">La mise à jour de votre compte a échoué, réessayer\u00a0?</string>
+    <string name="shopping_cart_account_completion_message">Merci de compléter votre compte pour finaliser votre commande</string>
+    <string name="shopping_cart_account_completion_title">Information</string>
     <string name="shopping_cart_authentication_failed">L\'authentification a échoué, réessayer\u00a0?</string>
     <string name="shopping_cart_authentication_store_changed">Vous êtes maintenant identifié, vous avez changé de magasin et votre panier a été recalculé. Bonnes courses\u00a0!</string>
     <string name="shopping_cart_authentication_store_changed_title">Information</string>

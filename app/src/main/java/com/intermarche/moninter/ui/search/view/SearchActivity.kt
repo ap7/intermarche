@@ -81,7 +81,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         })
 
         navigationDrawerContentView.addView(R.layout.search_sort)
-        sortOrderDrawerManager = SortOrderDrawerManager(drawerLayout).apply {
+        sortOrderDrawerManager = SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
             onSortChangedListener = {
                 productListViewManager.onLoading()
                 viewModel.setSort(it)

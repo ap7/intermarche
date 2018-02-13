@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.ServiceNotFoundException
@@ -78,8 +79,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
                                                         view.findViewById(R.id.product_list_emptyview),
                                                         view.findViewById(R.id.product_list_header),
                                                         view.findViewById(R.id.product_list_progressbar),
-                                                        this,
-                                                        sortOrderEnabled = false).apply { onLoading() }
+                                                        this).apply { onLoading() }
     }
 
     override fun onResume() {
@@ -125,7 +125,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     }
 
     override fun onSortClick() {
-        // TODO Not implemented yet
+        delegate!!.showSort()
     }
 
     override fun onFilterClick() {
@@ -149,6 +149,14 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
         viewModel.setFilters(filters)
     }
 
+    /* *********************************************
+     * Sort
+     * *********************************************/
+
+    fun applySort(sort: Sort) {
+        productListViewManager.onLoading()
+        viewModel.setSort(sort)
+    }
 
     /* ***************** */
     /*      Delegate     */
@@ -157,5 +165,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     interface Delegate {
         fun showQuantityPicker(product: Product)
         fun showFilters(filters: List<UiFilterGroup>)
+        fun showSort()
     }
+
 }

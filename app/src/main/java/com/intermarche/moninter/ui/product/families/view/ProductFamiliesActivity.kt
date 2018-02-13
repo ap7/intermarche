@@ -15,7 +15,7 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
-import com.intermarche.moninter.utils.addView
+import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
@@ -50,14 +50,19 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         }
     }
     private val filterDrawerManager by unsafeLazy {
-        navigationDrawerContentView.addView(R.layout.search_filter)
         FilterDrawerManager(drawerLayout,
+                            navigationDrawerContentView,
                             onFiltersSelectionUpdate = { viewManager.currentFragment?.applyFilters(it) })
+    }
+
+    private val sortDrawerManager by lazy {
+        SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
+            onSortChangedListener = { sort -> viewManager.currentFragment?.applySort(sort) }
+        }
     }
 
     private val disposables = CompositeDisposable()
     private lateinit var parentCategory: ProductCategory
-
 
     /* ***************** */
     /*     Life cycle    */
@@ -123,4 +128,9 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     override fun showFilters(filters: List<UiFilterGroup>) {
         filterDrawerManager.setFilters(filters)
     }
+
+    override fun showSort() {
+        sortDrawerManager.openDrawer()
+    }
+
 }

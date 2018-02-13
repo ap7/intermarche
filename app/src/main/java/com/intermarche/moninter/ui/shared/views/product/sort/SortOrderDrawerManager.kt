@@ -4,6 +4,7 @@ import android.content.Context
 import android.support.v4.widget.DrawerLayout
 import android.support.v4.widget.TextViewCompat
 import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
@@ -14,11 +15,11 @@ import com.intermarche.moninter.R.id
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.utils.inflate
 
-class SortOrderDrawerManager(private val sortDrawer: DrawerLayout) {
+class SortOrderDrawerManager(private val sortDrawer: DrawerLayout, private val contentView: ViewGroup) {
 
     var onSortChangedListener: ((Sort) -> Unit)? = null
 
-    private val itemListView = sortDrawer.findViewById<ListView>(id.search_sort)
+    private val itemListView = LayoutInflater.from(contentView.context).inflate(R.layout.search_sort, contentView, false) as ListView
     private val adapter = SortOrderAdapter(sortDrawer.context)
 
     init {
@@ -41,6 +42,8 @@ class SortOrderDrawerManager(private val sortDrawer: DrawerLayout) {
     fun isDrawerOpen(): Boolean = sortDrawer.isDrawerOpen(Gravity.END)
 
     fun openDrawer() {
+        contentView.removeAllViews()
+        contentView.addView(itemListView)
         sortDrawer.openDrawer(Gravity.END)
     }
 

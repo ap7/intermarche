@@ -55,7 +55,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
                             onFiltersSelectionUpdate = { viewManager.currentFragment?.applyFilters(it) })
     }
 
-    private val sortDrawerManager by lazy {
+    private val sortDrawerManager by unsafeLazy {
         SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
             onSortChangedListener = { sort -> viewManager.currentFragment?.applySort(sort) }
         }

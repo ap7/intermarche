@@ -85,6 +85,7 @@ project.afterEvaluate {
                                            '**/com/intermarche/moninter/ui/widget',
                                            '**/com/intermarche/moninter/ui/splash/view',
                                            '**/com/intermarche/moninter/ui/*.class',
+                                           '**/com/intermarche/moninter/databinding/*.class',
                                            '**/com/intermarche/moninter/di',
                                            '**/com/intermarche/moninter/ext',
                                            '**/com/intermarche/moninter/tools/featureflipping',
@@ -151,7 +152,6 @@ project.afterEvaluate {
                                            '**/DeliverySlotsView$Header.class',
                                            '**/TimeSlotsView$Header.class',
                                            '**/TimeSlotInfo.class',
-
                                 ])
 
                 sourceDirectories = files(["src/main/java",

@@ -1,10 +1,19 @@
 package com.intermarche.moninter.data.network.store
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.Store.OpeningDay
+import com.intermarche.moninter.domain.store.Store.TimeSlot
 import org.junit.Before
 import org.junit.Test
+import org.threeten.bp.DayOfWeek.FRIDAY
+import org.threeten.bp.DayOfWeek.MONDAY
+import org.threeten.bp.DayOfWeek.SATURDAY
+import org.threeten.bp.DayOfWeek.SUNDAY
+import org.threeten.bp.DayOfWeek.THURSDAY
+import org.threeten.bp.DayOfWeek.TUESDAY
+import org.threeten.bp.DayOfWeek.WEDNESDAY
+import org.threeten.bp.LocalTime
 
 class MappingTest {
     private lateinit var data: Data
@@ -32,26 +41,26 @@ class MappingTest {
     fun should_parse_opening_hours_when_multiple_time_slots() {
         val storeJson = data.json.multipleSlotsPerDayStoreJson
         val store = storeJson.toStore()
-        Truth.assertThat(store.openingDays).isEqualTo(linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("tuesday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                                  Pair("thursday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("friday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("saturday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("sunday", mutableListOf(Store.TimeSlot("08:00", "12:45")))))
+        Truth.assertThat(store.openingDays).isEqualTo(listOf(OpeningDay(MONDAY, mutableListOf(TimeSlot("08:00", "12:45"), TimeSlot("14:00", "19:45"))),
+                                                             OpeningDay(TUESDAY, mutableListOf(TimeSlot("08:00", "12:45"), TimeSlot("14:00", "19:45"))),
+                                                             OpeningDay(WEDNESDAY, mutableListOf(TimeSlot("09:00", "20:00"))),
+                                                             OpeningDay(THURSDAY, mutableListOf(TimeSlot("08:00", "12:45"), TimeSlot("14:00", "19:45"))),
+                                                             OpeningDay(FRIDAY, mutableListOf(TimeSlot("08:00", "12:45"), TimeSlot("14:00", "19:45"))),
+                                                             OpeningDay(SATURDAY, mutableListOf(TimeSlot("08:00", "12:45"), TimeSlot("14:00", "19:45"))),
+                                                             OpeningDay(SUNDAY, mutableListOf(TimeSlot("08:00", "12:45")))))
     }
 
     @Test
     fun should_parse_opening_hours_when_same_day_time_slots_split() {
         val storeJson = data.json.sameDayMultipleSlotEntriesStoreJson
         val store = storeJson.toStore()
-        Truth.assertThat(store.openingDays).isEqualTo(linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("tuesday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                                  Pair("thursday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("friday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("saturday", mutableListOf(Store.TimeSlot("08:00", "12:45"), Store.TimeSlot("14:00", "19:45"))),
-                                                                  Pair("sunday", mutableListOf(Store.TimeSlot("08:00", "12:45")))))
+        Truth.assertThat(store.openingDays).isEqualTo(listOf(OpeningDay(MONDAY, mutableListOf(TimeSlot("08:00", "12:45"), TimeSlot("14:00", "19:45"))),
+                                                             OpeningDay(TUESDAY, mutableListOf(TimeSlot("08:00", "12:45"), TimeSlot("14:00", "19:45"))),
+                                                             OpeningDay(WEDNESDAY, mutableListOf(TimeSlot("09:00", "20:00"))),
+                                                             OpeningDay(THURSDAY, mutableListOf(TimeSlot("08:00", "12:45"), TimeSlot("14:00", "19:45"))),
+                                                             OpeningDay(FRIDAY, mutableListOf(TimeSlot("08:00", "12:45"), TimeSlot("14:00", "19:45"))),
+                                                             OpeningDay(SATURDAY, mutableListOf(TimeSlot("08:00", "12:45"), TimeSlot("14:00", "19:45"))),
+                                                             OpeningDay(SUNDAY, mutableListOf(TimeSlot("08:00", "12:45")))))
 
     }
 
@@ -85,4 +94,8 @@ class MappingTest {
         val nullAccessModeJson: String? = null
         Truth.assertThat(nullAccessModeJson.toAccessMode()).isNull()
     }
+}
+
+private fun TimeSlot(from: String, to: String): TimeSlot {
+    return TimeSlot(LocalTime.parse(from), LocalTime.parse(to))
 }

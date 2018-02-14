@@ -14,50 +14,38 @@ import com.intermarche.moninter.tools.featureflipping.Feature
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.inflate
-import com.intermarche.moninter.utils.unsafeLazy
 
 
 abstract class BuildTypeActivity : AppCompatActivity() {
 
-    private val debugNavigationView by unsafeLazy { findViewById<NavigationView>(R.id.debug_drawer_navigation) }
-
     override fun setContentView(view: View?) {
-        super.setContentView(view)
-        initializeDebugDrawer()
+        super.setContentView(initializeDebugDrawer(view))
     }
 
     override fun setContentView(view: View?, params: ViewGroup.LayoutParams?) {
-        super.setContentView(view, params)
-        initializeDebugDrawer()
+        super.setContentView(initializeDebugDrawer(view), params)
     }
 
     override fun setContentView(layoutResID: Int) {
-        super.setContentView(layoutResID)
-        initializeDebugDrawer()
+        super.setContentView(initializeDebugDrawer(inflate(layoutResID)))
     }
 
-    private fun initializeDebugDrawer() {
-        injectDebugDrawerInViewHierarchy()
-        initializeFeatureToggleSection()
+    private fun initializeDebugDrawer(nestedView: View?) = injectDebugDrawerInViewHierarchy(nestedView)
 
-    }
-
-    private fun injectDebugDrawerInViewHierarchy() {
-        val rootView = findViewById<ViewGroup>(android.R.id.content)
-        val contentView = rootView.getChildAt(0)
-        val debugContainerView = inflate(R.layout.debug_drawer_layout, rootView, false)
+    private fun injectDebugDrawerInViewHierarchy(nestedView: View?): View {
+        val debugContainerView = inflate(R.layout.debug_drawer_layout, null, false)
         val debugContentView = debugContainerView.findViewById<FrameLayout>(R.id.debug_content_view)
 
-        rootView.removeAllViews()
-        rootView.addView(debugContainerView, ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT))
-        debugContentView.addView(contentView, ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        nestedView?.let { debugContentView.addView(it, ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)) }
+        initializeFeatureToggleSection(debugContainerView)
+        return debugContainerView
     }
 
 
-    private fun initializeFeatureToggleSection() {
+    private fun initializeFeatureToggleSection(debugContainerView:View) {
         var i = 0
+        val debugNavigationView = debugContainerView.findViewById<NavigationView>(R.id.debug_drawer_navigation)
         while (i < debugNavigationView.menu.size()) {
             val menuItem = debugNavigationView.menu.getItem(i)
 
@@ -70,8 +58,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
 
                 // Display toggled features as checked in the menu
                 menuItemSwitchView.isChecked = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.fromFeatureId(menuItem.itemId)!!)
-            }
-            else {
+            } else {
                 menuItem.setOnMenuItemClickListener { _ ->
                     StoreLocatorActivity.startForResult(this, 10)
                     true

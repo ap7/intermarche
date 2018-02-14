@@ -34,5 +34,5 @@ private val store = Store(id = "storeId",
                                                   "region"),
                           services = listOf(Store.Service("serviceCode", "serviceName")),
                           eCommerceServices = emptyList(),
-                          openingDays = null,
+                          openingDays = emptyList(),
                           distance = 1)

@@ -27,6 +27,7 @@ import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.NetworkUnavailableException
+import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
@@ -93,7 +94,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     @Inject lateinit var userProfile: UserProfile
     @Inject lateinit var accountService: AccountService
-
     @Inject lateinit var networkStoreRepository: StoreRepository
 
     private val viewModel by unsafeLazy {
@@ -310,7 +310,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 .subscribe(searchLayoutManager::setPredictions)
 
         compositeDisposable += viewModel.observeErrors().subscribe { error ->
-            Timber.e(StoreLocatorActivity::class.java.canonicalName, "error happened during communication with server ", error)
+            Timber.e(error, "error happened during communication with server ")
             val message = when (error) {
                 is NetworkUnavailableException, is ServiceNotFoundException -> R.string.error_service_unavailable
                 is BusinessException -> R.string.search_error_business

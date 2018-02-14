@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.store.StoreDetailViewModel"/>
+    </data>
+
+    <android.support.constraint.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/light_grey"
+        tools:showIn="@layout/store_detail_activity">
+
+        <fragment
+            android:id="@+id/store_map"
+            class="com.intermarche.moninter.ui.store.TouchableMapFragment"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <TextView
+            android:id="@+id/store_label"
+            style="@style/AppTheme.TextAppearance.Title.Bold"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_4dp"
+            android:layout_marginStart="@dimen/value_12dp"
+            android:layout_marginTop="@dimen/value_12dp"
+            android:fontFamily="sans-serif"
+            android:maxLines="2"
+            android:text="@{model.getTitle(context)}"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toLeftOf="@+id/store_cta_goto"
+            app:layout_constraintTop_toBottomOf="@+id/store_map"
+            tools:text="Express Intermarché Paris - Super Alim. Gare de Lyon"
+            />
+
+        <TextView
+            android:id="@+id/store_address"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/value_16dp"
+            android:layout_marginRight="@dimen/value_16dp"
+            android:maxLines="4"
+            android:text="@{model.address}"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/store_label"
+            tools:text="30 Rue du Chemin Vert\n75001 Paris"
+            />
+
+        <Button
+            android:id="@+id/store_tel"
+            style="@style/AppTheme.Button.Borderless"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/value_4dp"
+            android:drawableStart="@drawable/ic_phone"
+            android:onClick="@{model::onPhone}"
+            android:text="@{model.phoneNumber}"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/store_address"
+            visible="@{model.hasPhoneNumber}"
+            tools:text="0101010101"
+            />
+
+        <Button
+            android:id="@+id/store_cta_choose"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{model::onChoose}"
+            android:text="@string/store_detail_cta_choose_label"
+            app:layout_constraintTop_toBottomOf="@+id/store_tel"
+            visible="@{model.canChoose}"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:layout_marginEnd="@dimen/value_8dp"
+            />
+
+        <Button
+            android:id="@+id/store_cta_goto"
+            style="@style/AppTheme.Button.FABWithText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_8dp"
+            android:padding="@dimen/value_8dp"
+            android:drawableTop="@drawable/ic_directions"
+            android:onClick="@{model::onGoto}"
+            android:text="@string/store_detail_cta_goto_label"
+            app:layout_constraintBottom_toBottomOf="@+id/store_map"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/store_map"/>
+    </android.support.constraint.ConstraintLayout>
+
+</layout>

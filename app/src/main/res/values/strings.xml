@@ -410,14 +410,21 @@
     <string name="store_access_mode_shipping">Livraison</string>
 
     <string name="store_detail_access_mode_title">Mode d\'accès</string>
+    <string name="store_detail_ecommerce_and_physical">Courses en magasin et en ligne</string>
+    <string name="store_detail_ecommerce_only">Courses en ligne uniquement</string>
     <string name="store_detail_cta_call_label">Appeler</string>
-    <string name="store_detail_cta_choose_label">Choisir</string>
+    <string name="store_detail_cta_choose_label">Choisir ce magasin</string>
     <string name="store_detail_cta_goto_label">Aller</string>
     <string name="store_detail_cta_goto_msg">Choisissez votre application</string>
     <string name="store_detail_label">%1$s %2$s %3$s</string>
+    <string name="store_detail_my_fidelity_store">Mon magasin fidélité</string>
+    <string name="store_detail_next_slots">Prochains créneaux disponibles</string>
     <string name="store_detail_opening_hours_title">Horaires d\'ouverture</string>
     <string name="store_detail_opening_hours_value">%1$s - %2$s</string>
+    <string name="store_detail_practical_information">Infos pratiques</string>
+    <string name="store_detail_physical_only">Courses en magasin uniquement</string>
     <string name="store_detail_services_title">Services</string>
+    <string name="store_detail_store_title">Mon magasin</string>
 
     <string name="store_locator_access_mode">Mode d\'accès</string>
     <string name="store_locator_cell_choose_label">Choisir</string>

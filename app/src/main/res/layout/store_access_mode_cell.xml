@@ -1,57 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout
+<layout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    >
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <android.support.constraint.Guideline
-        android:id="@+id/store_access_mode_cell_guideline"
-        android:layout_width="wrap_content"
+    <data>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.store.StoreAccessModeViewModel"/>
+    </data>
+
+    <android.support.constraint.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_begin="72dp"/>
+        android:paddingTop="@dimen/value_8dp"
+        android:paddingBottom="@dimen/value_8dp">
 
-    <ImageView
-        android:id="@+id/store_access_mode_cell_icon"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:contentDescription="@null"
-        android:paddingBottom="16dp"
-        android:paddingTop="16dp"
-        android:textSize="14sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/store_access_mode_cell_guideline"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/ic_place"
-        tools:layout_editor_absoluteX="29dp"/>
+        <ImageView
+            android:id="@+id/store_access_mode_cell_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:layout_marginEnd="@dimen/value_16dp"
+            tools:src="@drawable/ic_drive"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:imageResource="@{model.accessModeDrawable}"
+            android:importantForAccessibility="no"/>
 
-    <TextView
-        android:id="@+id/store_access_mode_cell_title"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:ellipsize="end"
-        android:textColor="#1c1c1c"
-        app:layout_constraintBottom_toTopOf="@+id/store_access_mode_cell_detail"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_guideline"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_chainStyle="packed"
-        tools:text="Mode d'accès"/>
+        <TextView
+            android:id="@+id/store_access_mode_cell_title"
+            style="@style/AppTheme.TextAppearance.Title.Bold"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            app:layout_constraintBottom_toTopOf="@+id/store_access_mode_cell_detail"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_icon"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="packed"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:layout_marginEnd="@dimen/value_16dp"
+            tools:text="Drive Auto"
+            android:text="@{model.getAccessModeLabel(context)}"/>
 
-    <TextView
-        android:id="@+id/store_access_mode_cell_detail"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_guideline"
-        app:layout_constraintTop_toBottomOf="@+id/store_access_mode_cell_title"
-        tools:text="Prochain créneau: Lundi 03 Juillet, 09:00"/>
+        <TextView
+            android:id="@+id/store_access_mode_cell_detail"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_icon"
+            app:layout_constraintTop_toBottomOf="@+id/store_access_mode_cell_title"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:layout_marginEnd="@dimen/value_16dp"
+            tools:text="Lundi 03 Juillet, 09:00 - 18:00"
+            android:text="@{model.accessModeSlot}"/>
 
-</android.support.constraint.ConstraintLayout>
+    </android.support.constraint.ConstraintLayout>
+</layout>

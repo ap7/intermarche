@@ -2,6 +2,11 @@ package com.intermarche.moninter.data.network.store
 
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.OpeningDay
+import org.threeten.bp.DayOfWeek.MONDAY
+import org.threeten.bp.DayOfWeek.TUESDAY
+import org.threeten.bp.DayOfWeek.WEDNESDAY
+import org.threeten.bp.LocalTime
 import com.intermarche.moninter.data.network.product.Data as productData
 
 class Data {
@@ -126,9 +131,9 @@ class Data {
                                                   mobile = null),
                           distance = 22834,
                           eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE), Store.ECommerceService(Store.AccessMode.DRIVE24)),
-                          openingDays = linkedMapOf(Pair("monday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("tuesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))),
-                                                    Pair("wednesday", mutableListOf(Store.TimeSlot("09:00", "20:00"))))
+                          openingDays = listOf(OpeningDay(MONDAY, mutableListOf(Store.TimeSlot(LocalTime.parse("09:00"), LocalTime.parse("20:00")))),
+                                               OpeningDay(TUESDAY, mutableListOf(Store.TimeSlot(LocalTime.parse("09:00"), LocalTime.parse("20:00")))),
+                                               OpeningDay(WEDNESDAY, mutableListOf(Store.TimeSlot(LocalTime.parse("09:00"), LocalTime.parse("20:00")))))
         )
     }
 }

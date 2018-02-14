@@ -89,7 +89,7 @@ class ShoppingCartViewModelTest {
                               distance = 1234,
                               eCommerceServices = emptyList(),
                               modelLabel = "",
-                              openingDays = null,
+                              openingDays = emptyList(),
                               services = emptyList(),
                               tradeNameLabel = "")
 

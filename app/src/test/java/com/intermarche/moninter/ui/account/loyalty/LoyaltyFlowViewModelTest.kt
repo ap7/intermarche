@@ -221,7 +221,7 @@ val fakeStore = Store("storeId",
                                     "region"),
                       listOf(Store.Service("serviceCode", "serviceName")),
                       emptyList(),
-                      null,
+                      emptyList(),
                       1)
 
 private val fakeOnlineAccount = Account(

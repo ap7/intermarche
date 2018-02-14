@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="openingDays"
+            type="com.intermarche.moninter.ui.store.StoreOpeningViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        visible="@{openingDays.isShown}">
+
+        <Button
+            style="@style/AppTheme.Button.Borderless.Toggler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/ic_access_time"
+            android:text="@{openingDays.getCurrentOpenings(context)}"
+            toggleView="@{storeOpeningDays}"
+            tools:text="Ouvert jusqu'à 22:00"
+            />
+
+        <LinearLayout
+            android:id="@+id/store_opening_days"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:orientation="vertical"
+            contentModels="@{openingDays.slots}"
+            contentViewLayout="@{@layout/store_opening_days_cell}"
+            app:layout_constraintTop_toBottomOf="@+id/store_cta_choose"
+            android:visibility="gone"
+            android:showDividers="middle"
+            android:divider="@drawable/divider_vertical_transparent_8dp"
+            />
+    </LinearLayout>
+
+</layout>

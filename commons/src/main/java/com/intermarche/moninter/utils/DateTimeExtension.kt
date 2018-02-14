@@ -2,6 +2,7 @@ package com.intermarche.moninter.utils
 
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalDateTime
+import org.threeten.bp.LocalTime
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
@@ -14,7 +15,7 @@ val ZONE_ID_PARIS: ZoneId = ZoneId.of("Europe/Paris")
 val defaultZone: ZoneId
     get() = ZoneId.systemDefault()
 
-fun now(): ZonedDateTime = ZonedDateTime.now()
+fun now(): ZonedDateTime = ZonedDateTime.now(ZONE_ID_PARIS)
 fun ZonedDateTime.toEpochMilli(): Long = toInstant().toEpochMilli()
 
 fun ZonedDateTime.format(formatter: DateTimeFormatter,
@@ -25,3 +26,6 @@ fun LocalDateTime.format(formatter: DateTimeFormatter,
 
 fun String.toZonedDateTime(formatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME): ZonedDateTime = ZonedDateTime.parse(this, formatter)
 fun String.toLocalDate(formatter: DateTimeFormatter = DateTimeFormatter.ISO_LOCAL_DATE): LocalDate = LocalDate.parse(this, formatter)
+
+private val uiFormatter = DateTimeFormatter.ofPattern("HH:mm")
+fun LocalTime.uiFormat(): String = this.format(uiFormatter)

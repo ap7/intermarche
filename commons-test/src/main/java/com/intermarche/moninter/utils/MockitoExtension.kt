@@ -4,6 +4,7 @@ import com.google.gson.internal.ConstructorConstructor
 import com.google.gson.reflect.TypeToken
 import org.mockito.ArgumentCaptor
 import org.mockito.BDDMockito
+import org.mockito.InOrder
 import org.mockito.Mockito
 import org.mockito.invocation.InvocationOnMock
 import org.mockito.stubbing.Answer
@@ -14,6 +15,7 @@ inline fun <reified T> ArgumentCaptor<T>.doCapture(): T = capture() ?: fakeInsta
 
 fun <T> given(methodCall: T) = BDDMockito.given(methodCall)
 fun inOrder(vararg mocks: Any) = BDDMockito.inOrder(*mocks)
+fun inOrder(vararg mocks: Any, closure: InOrder.() -> Unit) = BDDMockito.inOrder(*mocks).apply(closure)
 fun atLeast(minNumberOfInvocations: Int) = BDDMockito.atLeast(minNumberOfInvocations)
 fun ignore() = BDDMockito.atLeast(0)
 fun times(wantedNumberOfInvocations: Int) = BDDMockito.times(wantedNumberOfInvocations)

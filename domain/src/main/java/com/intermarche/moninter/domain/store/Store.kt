@@ -2,6 +2,8 @@ package com.intermarche.moninter.domain.store
 
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
+import org.threeten.bp.DayOfWeek
+import org.threeten.bp.LocalTime
 
 @Parcel(Parcel.Serialization.BEAN)
 data class Store @ParcelConstructor constructor(
@@ -12,7 +14,7 @@ data class Store @ParcelConstructor constructor(
         val address: Address,
         val services: List<Service>,
         val eCommerceServices: List<ECommerceService>,
-        val openingDays: LinkedHashMap<String, MutableList<TimeSlot>>?,
+        val openingDays: List<OpeningDay>,
         val distance: Int?) {
 
     enum class AccessMode(val value: String) {
@@ -53,10 +55,10 @@ data class Store @ParcelConstructor constructor(
     data class ECommerceService @ParcelConstructor constructor(val accessMode: AccessMode, val nextSlot: String? = null)
 
     @Parcel(Parcel.Serialization.BEAN)
-    data class OpeningDay @ParcelConstructor constructor(val day: String,
+    data class OpeningDay @ParcelConstructor constructor(val day: DayOfWeek,
                                                          val slots: List<TimeSlot>)
 
     @Parcel(Parcel.Serialization.BEAN)
-    data class TimeSlot @ParcelConstructor constructor(val from: String,
-                                                       val to: String)
+    data class TimeSlot @ParcelConstructor constructor(val from: LocalTime,
+                                                       val to: LocalTime)
 }

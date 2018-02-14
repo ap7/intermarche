@@ -1,49 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout
+<layout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    >
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <android.support.constraint.Guideline
-        android:id="@+id/store_services_cell_guideline"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_begin="72dp"
-        tools:layout_editor_absoluteX="72dp"
-        tools:layout_editor_absoluteY="0dp"/>
+    <data>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.store.StoreServiceViewModel"/>
+    </data>
 
-    <ImageView
-        android:id="@+id/store_services_cell_icon"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:contentDescription="@null"
-        android:paddingBottom="8dp"
-        android:paddingTop="8dp"
-        android:src="@drawable/ic_settings"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/store_services_cell_guideline"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:visibility="gone"/>
+    <android.support.constraint.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
-    <TextView
-        android:id="@+id/store_services_cell_title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:ellipsize="end"
-        android:lineSpacingExtra="6sp"
-        android:paddingBottom="8dp"
-        android:paddingTop="8dp"
-        android:textColor="#232323"
-        android:textSize="14sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHorizontal_weight="1"
-        app:layout_constraintLeft_toLeftOf="@+id/store_services_cell_guideline"
-        app:layout_constraintStart_toEndOf="@+id/store_services_cell_guideline"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:text="Carburant"/>
+        <android.support.constraint.Guideline
+            android:id="@+id/store_services_cell_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="72dp"
+            tools:layout_editor_absoluteX="72dp"
+            tools:layout_editor_absoluteY="0dp"/>
 
-</android.support.constraint.ConstraintLayout>
+        <ImageView
+            android:id="@+id/store_services_cell_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@null"
+            android:paddingBottom="8dp"
+            android:paddingTop="8dp"
+            android:src="@drawable/ic_settings"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/store_services_cell_guideline"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <TextView
+            android:id="@+id/store_services_cell_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:lineSpacingExtra="6sp"
+            android:paddingBottom="8dp"
+            android:paddingTop="8dp"
+            android:textColor="#232323"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintLeft_toLeftOf="@+id/store_services_cell_guideline"
+            app:layout_constraintStart_toEndOf="@+id/store_services_cell_guideline"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Carburant"
+            android:text="@{model.serviceName}"/>
+
+    </android.support.constraint.ConstraintLayout>
+</layout>

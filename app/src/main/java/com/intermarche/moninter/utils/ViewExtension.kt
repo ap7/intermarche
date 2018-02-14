@@ -3,6 +3,7 @@ package com.intermarche.moninter.utils
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.content.res.TypedArray
+import android.support.annotation.DrawableRes
 import android.support.design.widget.TextInputLayout
 import android.support.v7.widget.PopupMenu
 import android.support.v7.widget.Toolbar
@@ -12,6 +13,9 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewStub
+import android.view.animation.Animation
+import android.view.animation.Animation.AnimationListener
+import android.view.animation.Transformation
 import android.widget.TextView
 import com.intermarche.moninter.utils.AnimationDuration.MEDIUM
 import com.intermarche.moninter.utils.AnimationDuration.VERY_SHORT
@@ -122,6 +126,72 @@ fun View.showPopupMenu(resId: Int, onMenuItemClickListener: (MenuItem) -> Unit) 
     popup.show()
 }
 
+fun View.expand(then: (() -> Unit)? = null) {
+    visibility = View.VISIBLE
+    measure(layoutParams.width, layoutParams.height)
+    val initialLayoutHeight = measuredHeight
+
+    layoutParams.height = 0
+    val a = object : Animation() {
+        override fun applyTransformation(interpolatedTime: Float, t: Transformation) {
+            layoutParams.height = if (interpolatedTime == 1f) {
+                android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
+            } else
+                (initialLayoutHeight * interpolatedTime).toInt()
+            requestLayout()
+        }
+
+        override fun willChangeBounds(): Boolean {
+            return true
+        }
+    }
+    a.duration = 300
+    a.setAnimationListener(object : Animation.AnimationListener {
+        override fun onAnimationStart(animation: Animation?) {
+        }
+
+        override fun onAnimationRepeat(animation: Animation?) {
+        }
+
+        override fun onAnimationEnd(animation: Animation?) {
+            then?.invoke()
+        }
+    })
+    startAnimation(a)
+}
+
+fun View.collapse(then: (() -> Unit)? = null) {
+    val initialLayoutHeight = measuredHeight
+
+    val a = object : Animation() {
+        override fun applyTransformation(interpolatedTime: Float, t: Transformation) {
+            if (interpolatedTime == 1f) {
+                visibility = View.GONE
+            } else {
+                layoutParams.height = initialLayoutHeight - (initialLayoutHeight * interpolatedTime).toInt()
+                requestLayout()
+            }
+        }
+
+        override fun willChangeBounds(): Boolean {
+            return true
+        }
+    }
+    a.duration = 300
+    a.setAnimationListener(object : AnimationListener {
+        override fun onAnimationRepeat(animation: Animation?) {
+        }
+
+        override fun onAnimationStart(animation: Animation?) {
+        }
+
+        override fun onAnimationEnd(animation: Animation?) {
+            then?.invoke()
+        }
+    })
+    startAnimation(a)
+}
+
 // TextView
 var TextInputLayout.text: String?
     get() = editText?.text?.toString()
@@ -168,3 +238,24 @@ fun <T : View> T.observeClicks(): Observable<T> {
 // Toolbar
 
 fun Toolbar.removeNavigationOnClickListener() = setNavigationOnClickListener(null)
+
+// TextView
+fun TextView.setDrawableLeft(@DrawableRes drawableRes: Int) {
+    val compoundDrawables = compoundDrawables
+    setCompoundDrawablesWithIntrinsicBounds(context.getDrawable(drawableRes), compoundDrawables[1], compoundDrawables[2], compoundDrawables[3])
+}
+
+fun TextView.setDrawableTop(@DrawableRes drawableRes: Int) {
+    val compoundDrawables = compoundDrawables
+    setCompoundDrawablesWithIntrinsicBounds(compoundDrawables[0], context.getDrawable(drawableRes), compoundDrawables[2], compoundDrawables[3])
+}
+
+fun TextView.setDrawableRight(@DrawableRes drawableRes: Int) {
+    val compoundDrawables = compoundDrawables
+    setCompoundDrawablesWithIntrinsicBounds(compoundDrawables[0], compoundDrawables[1], context.getDrawable(drawableRes), compoundDrawables[3])
+}
+
+fun TextView.setDrawableBottom(@DrawableRes drawableRes: Int) {
+    val compoundDrawables = compoundDrawables
+    setCompoundDrawablesWithIntrinsicBounds(compoundDrawables[0], compoundDrawables[1],  compoundDrawables[2], context.getDrawable(drawableRes))
+}

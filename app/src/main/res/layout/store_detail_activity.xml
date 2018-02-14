@@ -1,69 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<layout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@android:color/white"
-    android:fitsSystemWindows="true"
-    android:orientation="vertical"
-    tools:context="com.intermarche.moninter.ui.store.StoreDetailActivity">
+    xmlns:bind="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <android.support.v7.widget.Toolbar
-        android:id="@+id/toolbar"
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.store.StoreDetailViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:id="@+id/store_details"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="16dp"
-        app:layout_collapseMode="pin"
-        app:popupTheme="@style/AppTheme.PopupOverlay">
+        android:layout_height="match_parent"
+        android:background="@android:color/white"
+        android:orientation="vertical"
+        tools:context="com.intermarche.moninter.ui.store.StoreDetailActivity">
 
-        <LinearLayout
+        <android.support.v7.widget.Toolbar
+            android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            >
+            app:popupTheme="@style/AppTheme.PopupOverlay"
+            app:title="@string/store_detail_store_title"/>
 
-            <TextView
-                android:id="@+id/store_label"
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif"
-                android:lineSpacingExtra="8sp"
-                android:maxLines="2"
-                android:textColor="#de000000"
-                android:textSize="24sp"
-                android:textStyle="normal"
-                tools:text="Express Intermarché Paris"
-                />
+                android:divider="@drawable/divider_grey"
+                android:orientation="vertical"
+                android:showDividers="middle|end">
 
-            <TextView
-                android:id="@+id/store_address"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="sans-serif"
-                android:lineSpacingExtra="6sp"
-                android:textColor="#8a8b8a"
-                android:textSize="14sp"
-                android:maxLines="4"
-                android:textStyle="normal"
-                tools:text="30 Rue du Chemin Vert\n75001 Paris"
-                />
+                <include
+                    layout="@layout/store_detail_header_and_map"
+                    bind:model="@{model}"/>
 
-            <TextView
-                android:id="@+id/store_tel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="sans-serif"
-                android:lineSpacingExtra="6sp"
-                android:textColor="#8a8b8a"
-                android:textSize="14sp"
-                android:textStyle="normal"
-                tools:text="01.01.01.01.01"
-                />
-        </LinearLayout>
-    </android.support.v7.widget.Toolbar>
+                <include
+                    layout="@layout/store_detail_type"
+                    bind:model="@{model}"/>
 
-    <include layout="@layout/store_detail_content"/>
+                <include
+                    layout="@layout/store_detail_ecommerce"
+                    bind:eCommerceServices="@{model.eCommerceViewModel}"/>
 
-</LinearLayout>
+                <TextView
+                    style="@style/AppTheme.TextAppearance.Title.Divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/background_grey"
+                    android:padding="@dimen/value_12dp"
+                    android:text="@string/store_detail_practical_information"/>
+
+                <include
+                    layout="@layout/store_detail_openings"
+                    bind:openingDays="@{model.openingsViewModel}"/>
+
+                <include
+                    layout="@layout/store_detail_services"
+                    bind:services="@{model.servicesViewModel}"/>
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </LinearLayout>
+</layout>

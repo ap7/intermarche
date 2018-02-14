@@ -1,35 +1,143 @@
 package com.intermarche.moninter.ui.store
 
+import android.Manifest.permission
+import android.arch.lifecycle.ViewModel
+import android.content.Context
+import android.content.pm.PackageManager
+import android.support.annotation.DrawableRes
+import android.support.annotation.StringRes
+import android.support.v4.content.ContextCompat
+import android.view.View
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.Address
+import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.isPhysical
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
+import com.intermarche.moninter.ui.store.UIStoreType.BOTH
+import com.intermarche.moninter.ui.store.UIStoreType.ECOMMERCE
+import com.intermarche.moninter.ui.store.UIStoreType.PHYSICAL
 import io.reactivex.Maybe
+import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
+import java.util.concurrent.TimeUnit
 
 class StoreDetailViewModel(private val locationSource: LocationSource,
-                           private val userProfile: UserProfile) {
+                           private val userProfile: UserProfile,
+                           private val store: Store,
+                           private val storeType: StoreType) : ViewModel() {
 
-    fun observeLastKnownLocation(): Maybe<LatLon> {
-        return locationSource.observeCurrentLocation()
+    /* *********************************************
+     * Listeners
+     * *********************************************/
+    var listener: Listener? = null
+
+    interface Listener {
+        fun onPhoneCall(phoneNumber: String)
+        fun onGoToStore(address: Address, lastKnownLocation: LatLon?)
+        fun onStoreChosen(store: Store)
     }
 
-    fun saveStore(store: Store, storeType: StoreType) {
+    /* *********************************************
+     * Private
+     * *********************************************/
+
+    private var compositeDisposables = CompositeDisposable()
+    private val userStore = when (storeType) {
+        DRIVE -> userProfile.getDriveStore()
+        LOYALTY -> userProfile.getLoyaltyStore()
+    }
+
+    /* *********************************************
+     * Exposed interfaces
+     * *********************************************/
+    fun getTitle(context: Context): CharSequence = context.getString(R.string.store_detail_label, store.modelLabel, store.tradeNameLabel, store.address.townLabel)
+
+    val address = store.address.toString()
+    val phoneNumber = store.contact?.tel
+    val hasPhoneNumber = !store.contact?.tel.isNullOrBlank()
+
+    val canChoose = store != userStore
+
+    val openingsViewModel = StoreOpeningViewModel(store.openingDays)
+    val servicesViewModel = StoreServicesViewModel(store.services)
+    val eCommerceViewModel = StoreECommerceServicesViewModel(store.eCommerceServices)
+
+    val isMyFidelityStore = userProfile.getLoyaltyStore()?.id == store.id
+
+    val storeCategory = when {
+        store.eCommerceIsAvailable() && store.isPhysical() -> BOTH
+        store.eCommerceIsAvailable() -> ECOMMERCE
+        else -> PHYSICAL
+    }
+
+    /* *********************************************
+     * Hooks
+     * *********************************************/
+
+    fun onPhone(view: View) {
+        store.contact?.tel?.let {
+            listener?.onPhoneCall(it)
+        }
+    }
+
+    fun onChoose(view: View) {
+        saveStore(store, storeType)
+
+        listener?.onStoreChosen(store)
+    }
+
+    private fun saveStore(store: Store, storeType: StoreType) {
         when (storeType) {
             DRIVE -> userProfile.saveDriveStore(store)
             LOYALTY -> userProfile.saveLoyaltyStore(store)
         }
-
     }
 
-    fun getStore(storeType: StoreType): Store? {
-        return when (storeType) {
-            DRIVE -> userProfile.getDriveStore()
-            LOYALTY -> userProfile.getLoyaltyStore()
+    fun onGoto(view: View) {
+        compositeDisposables += getLastKnownLocation(view.context)
+                .doOnError { error ->
+                    Timber.w(error, "Error on location")
+                    listener?.onGoToStore(store.address, null)
+                }
+                .subscribe { lastLocation ->
+                    listener?.onGoToStore(store.address, lastLocation)
+                }
+    }
+
+    private fun getLastKnownLocation(context: Context): Maybe<LatLon> {
+        val locationGranted = when (ContextCompat.checkSelfPermission(context, permission.ACCESS_FINE_LOCATION)) {
+            PackageManager.PERMISSION_GRANTED -> true
+            PackageManager.PERMISSION_DENIED -> false
+            else -> false
+        }
+
+        return if (locationGranted && locationSource.isLocationEnabled()) {
+            locationSource.observeCurrentLocation()
+                    .timeout(1, TimeUnit.SECONDS)
+        } else {
+            Maybe.error<LatLon>(IllegalStateException("No location available"))
         }
     }
 
-    fun isLocationEnabled(): Boolean = locationSource.isLocationEnabled()
+    /* *********************************************
+     * Lifecycle
+     * *********************************************/
 
+    override fun onCleared() {
+        super.onCleared()
+        compositeDisposables.clear()
+    }
+
+}
+
+enum class UIStoreType(@StringRes val labelRes: Int, @DrawableRes val drawableRes: Int) {
+    PHYSICAL(R.string.store_detail_physical_only, R.drawable.ic_store_physical),
+    ECOMMERCE(R.string.store_detail_ecommerce_only, R.drawable.ic_online_store),
+    BOTH(R.string.store_detail_ecommerce_and_physical, R.drawable.ic_store_cadis);
 }

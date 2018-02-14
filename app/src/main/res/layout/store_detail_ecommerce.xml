@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+        <variable
+            name="eCommerceServices"
+            type="com.intermarche.moninter.ui.store.StoreECommerceServicesViewModel"/>
+    </data>
+
+    <LinearLayout
+        visible="@{eCommerceServices.isShown}"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="@drawable/divider_grey"
+        android:orientation="vertical"
+        android:showDividers="middle">
+
+        <TextView
+            style="@style/AppTheme.TextAppearance.Title.Divider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/background_grey"
+            android:padding="@dimen/value_12dp"
+            android:text="@string/store_detail_next_slots"/>
+
+        <LinearLayout
+            android:id="@+id/store_services"
+            contentModels="@{eCommerceServices.accessModes}"
+            contentViewLayout="@{@layout/store_access_mode_cell}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:divider="@drawable/divider_grey"
+            android:orientation="vertical"
+            android:showDividers="middle"
+            />
+
+    </LinearLayout>
+</layout>

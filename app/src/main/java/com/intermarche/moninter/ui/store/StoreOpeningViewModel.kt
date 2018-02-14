@@ -1,0 +1,68 @@
+package com.intermarche.moninter.ui.store
+
+import android.content.Context
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.store.Store.OpeningDay
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.now
+import com.intermarche.moninter.utils.uiFormat
+import org.threeten.bp.DayOfWeek
+import org.threeten.bp.Instant
+import org.threeten.bp.LocalTime
+import org.threeten.bp.ZonedDateTime
+import org.threeten.bp.format.TextStyle.FULL_STANDALONE
+import java.util.Locale
+
+/**
+ * ViewModel for a store opening
+ */
+class StoreOpeningViewModel(private val openings: List<OpeningDay>) {
+
+    fun getCurrentOpenings(context: Context) = openings.getOpeningHoursMsg(context, System.currentTimeMillis())
+
+    val isShown = openings.isNotEmpty()
+
+    val slots = openings.map { StoreOpeningDayViewModel(it, now().dayOfWeek) }
+}
+
+/* *********************************************
+ * Extensions
+ * *********************************************/
+
+/**
+ * Get the latest end of timeslot, which will be the latest time when the store closes at the provided date.
+ */
+fun List<OpeningDay>?.getLatestOpeningHour(today: DayOfWeek): LocalTime? =
+        this
+                ?.firstOrNull { it.day == today }
+                ?.slots
+                ?.map { it.to }
+                ?.max()
+
+fun List<OpeningDay>.getOpeningHoursMsg(context: Context, now: Long): String {
+    val nowInParis = ZonedDateTime.ofInstant(Instant.ofEpochMilli(now), ZONE_ID_PARIS)
+    val latestOpeningHourThisDay = getLatestOpeningHour(DayOfWeek.from(nowInParis))
+
+    return if (latestOpeningHourThisDay == null || latestOpeningHourThisDay < nowInParis.toLocalTime()) {
+        context.getString(R.string.store_locator_cell_closed_msg)
+    } else {
+        context.getString(R.string.store_locator_cell_open_till_msg, latestOpeningHourThisDay.uiFormat())
+    }
+}
+
+
+/* *********************************************
+ * Opening Day
+ * *********************************************/
+
+/**
+ * Representation of an opening day
+ */
+class StoreOpeningDayViewModel(day: OpeningDay, currentDayOfWeek: DayOfWeek) {
+    val openingDay: String = day.day.getDisplayName(FULL_STANDALONE, Locale.getDefault()).capitalize()
+    val slots = day.slots.joinToString(
+            separator = ", ",
+            transform = { "${it.from.uiFormat()} - ${it.to.uiFormat()}" }
+    )
+    val isToday: Boolean = currentDayOfWeek == day.day
+}

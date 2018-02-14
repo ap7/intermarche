@@ -12,7 +12,9 @@
         android:orientation="horizontal"
         android:gravity="center"
         android:background="@color/white"
-        android:minHeight="@dimen/value_48dp">
+        android:minHeight="@dimen/value_48dp"
+        android:padding="@dimen/value_16dp"
+        >
         <TextView
             android:layout_weight="1"
             android:layout_width="0dp"
@@ -22,8 +24,13 @@
             textRes="@{model.storeCategory.labelRes}"
             drawableLeftRes="@{model.storeCategory.drawableRes}"
             android:drawablePadding="@dimen/value_8dp"
-            android:layout_margin="@dimen/value_8dp"
             android:gravity="start|center_vertical"
+            />
+
+        <android.support.v4.widget.Space
+            android:layout_width="@dimen/value_16dp"
+            android:layout_height="wrap_content"
+            visible="@{model.isMyFidelityStore}"
             />
 
         <TextView
@@ -33,7 +40,6 @@
             android:drawableStart="@drawable/ic_store_fidelity"
             android:text="@string/store_detail_my_fidelity_store"
             android:drawablePadding="@dimen/value_8dp"
-            android:layout_margin="@dimen/value_8dp"
             visible="@{model.isMyFidelityStore}"
             android:gravity="start|center_vertical"
             />

@@ -12,26 +12,17 @@
 
     <android.support.constraint.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <android.support.constraint.Guideline
-            android:id="@+id/store_access_mode_cell_guideline"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_begin="72dp"/>
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/value_8dp"
+        android:paddingBottom="@dimen/value_8dp">
 
         <ImageView
             android:id="@+id/store_access_mode_cell_icon"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:contentDescription="@null"
-            android:paddingBottom="16dp"
-            android:paddingTop="16dp"
-            android:textSize="14sp"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:layout_marginEnd="@dimen/value_16dp"
             tools:src="@drawable/ic_drive"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/store_access_mode_cell_guideline"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:imageResource="@{model.accessModeDrawable}"
@@ -46,9 +37,11 @@
             app:layout_constraintBottom_toTopOf="@+id/store_access_mode_cell_detail"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_guideline"
+            app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_icon"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_chainStyle="packed"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:layout_marginEnd="@dimen/value_16dp"
             tools:text="Drive Auto"
             android:text="@{model.getAccessModeLabel(context)}"/>
 
@@ -59,8 +52,10 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_guideline"
+            app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_icon"
             app:layout_constraintTop_toBottomOf="@+id/store_access_mode_cell_title"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:layout_marginEnd="@dimen/value_16dp"
             tools:text="Lundi 03 Juillet, 09:00 - 18:00"
             android:text="@{model.accessModeSlot}"/>
 

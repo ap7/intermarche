@@ -59,7 +59,7 @@ fun List<OpeningDay>.getOpeningHoursMsg(context: Context, now: Long): String {
  * Representation of an opening day
  */
 class StoreOpeningDayViewModel(day: OpeningDay, currentDayOfWeek: DayOfWeek) {
-    val openingDay: String = day.day.getDisplayName(FULL_STANDALONE, Locale.getDefault())
+    val openingDay: String = day.day.getDisplayName(FULL_STANDALONE, Locale.getDefault()).capitalize()
     val slots = day.slots.joinToString(
             separator = ", ",
             transform = { "${it.from.uiFormat()} - ${it.to.uiFormat()}" }

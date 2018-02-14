@@ -68,8 +68,8 @@
             android:text="@{model.phoneNumber}"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/store_address"
-            app:visible="@{model.hasPhoneNumber}"
-            tools:text="01.01.01.01.01"
+            visible="@{model.hasPhoneNumber}"
+            tools:text="0101010101"
             />
 
         <Button
@@ -79,7 +79,9 @@
             android:onClick="@{model::onChoose}"
             android:text="@string/store_detail_cta_choose_label"
             app:layout_constraintTop_toBottomOf="@+id/store_tel"
-            app:visible="@{model.canChoose}"
+            visible="@{model.canChoose}"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:layout_marginEnd="@dimen/value_8dp"
             />
 
         <Button

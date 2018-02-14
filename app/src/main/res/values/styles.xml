@@ -160,7 +160,7 @@
     <style name="AppTheme.Button.Borderless.Toggler">
         <item name="android:gravity">start|center_vertical</item>
         <item name="android:textColor">@color/black</item>
-        <item name="android:drawablePadding">@dimen/value_12dp</item>
+        <item name="android:drawablePadding">@dimen/value_16dp</item>
     </style>
 
 </resources>

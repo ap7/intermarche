@@ -17,6 +17,7 @@ import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.toEpochMilli
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -178,11 +179,11 @@ class StoreExtensionTest {
     @Test
     fun should_display_open_msg() {
         //given
-        val now = Calendar.getInstance().apply { time = dateFormatter.parse("Tuesday 19:59 22/08/2017") }
+        val now = ZonedDateTime.of(2017, 8, 22, 19, 59, 0, 0, ZONE_ID_PARIS)
         val store = mock<Store>()
         given(store.openingDays).willReturn(listOf(OpeningDay(TUESDAY, mutableListOf(TimeSlot(LocalTime.of(9, 0), LocalTime.of(20, 0))))))
         //when
-        val message = store.openingDays.getOpeningHoursMsg(context, now.timeInMillis)
+        val message = store.openingDays.getOpeningHoursMsg(context, now.toEpochMilli())
         //then
         Truth.assertThat(message).isEqualTo(context.getString(R.string.store_locator_cell_open_till_msg, _20_00))
     }

@@ -72,7 +72,7 @@ class ItmConnectServiceTest {
     fun should_sign_in_complete() {
         //given
         given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.create { emitter -> emitter.onSuccess(account) })
-        given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(StoreDetailsJson("123", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null)) })
+        given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(StoreDetailsJson("123", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null, null, null)) })
         //then
         itmConnectService.loadUserInfo().test()
                 .assertComplete()
@@ -134,7 +134,7 @@ class ItmConnectServiceTest {
     fun should_save_store_details_when_store_details_success() {
         //given
         given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.create { emitter -> emitter.onSuccess(account) })
-        given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(StoreDetailsJson("123", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null)) })
+        given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(StoreDetailsJson("123", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null, null, null)) })
         //when
         itmConnectService.loadUserInfo().test()
         //then

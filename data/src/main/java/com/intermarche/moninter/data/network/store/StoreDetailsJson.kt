@@ -17,7 +17,15 @@ data class StoreDetailsJson(
         @SerializedName("longitude") val long: Double, //2.43621
         @SerializedName("enseigne") val enseigne: String, //Intermarché Express
         @SerializedName("vocation") val vocation: String, //Express
-        @SerializedName("horaires") val schedules: Map<String, ScheduleJson>?) {
+        @SerializedName("horaires") val schedules: Map<String, ScheduleJson>?,
+        @SerializedName("services") val services: List<StoreDetailsServiceJson>?,
+        @SerializedName("typeLivraisonOuvert") val activeDeliveryMethods: List<String>? // [ "DRIVE", "A_DOMICILE" ]
+) {
+
+    data class StoreDetailsServiceJson(
+            @SerializedName("code") val code: String,
+            @SerializedName("libelle") val label: String?,
+            @SerializedName("description") val description: String?)
 
     data class ScheduleJson(@SerializedName("debutMatin") val morningStart: String,
                             @SerializedName("finMatin") val morningEnd: String,

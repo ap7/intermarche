@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.store
 
 import com.intermarche.moninter.data.network.store.StoreDetailsJson.ScheduleJson
+import com.intermarche.moninter.data.network.store.StoreDetailsJson.StoreDetailsServiceJson
 import com.intermarche.moninter.data.network.store.StoreJson.ContactJson
 import com.intermarche.moninter.data.network.store.StoreJson.OpeningDayJson
 import com.intermarche.moninter.data.network.store.StoreJson.ServiceJson
@@ -16,6 +17,7 @@ import com.intermarche.moninter.domain.store.Store.TimeSlot
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalTime
 import org.threeten.bp.format.DateTimeFormatter
+import timber.log.Timber
 import java.util.Locale
 
 
@@ -86,12 +88,30 @@ internal fun StoreDetailsJson.toStore(): Store {
             tradeNameLabel = enseigne,
             modelLabel = vocation.toLowerCase().capitalize(),
             address = Address(address1, address2, LatLon(lat, long), zipCode, city, region),
-            services = emptyList(),
+            services = services.toServices(),
             contact = Contact(tel = tel, mail = email, fax = fax, mobile = null),
-            eCommerceServices = emptyList(),
+            eCommerceServices = activeDeliveryMethods.toEcommerceServices(),
             openingDays = openingDays,
             distance = null)
 }
+
+private fun List<String>?.toEcommerceServices(): List<ECommerceService> = this?.mapNotNull {
+    val accessMode = when (it) {
+        "DRIVE" -> AccessMode.DRIVE
+        "DRIVE_24" -> AccessMode.DRIVE24
+        "DRIVE_PIETON" -> AccessMode.PICKUP
+        "A_DOMICILE" -> AccessMode.SHIPPING
+        else -> {
+            Timber.w("Unknown access mode '$it' could not be mapped.")
+            null
+        }
+    }
+    accessMode?.let { ECommerceService(it) }
+}.orEmpty()
+
+private fun List<StoreDetailsServiceJson>?.toServices(): List<Service> = this
+        ?.map { Service(it.code, it.label ?: "") }
+        .orEmpty()
 
 val scheduleSourceTimeParser = DateTimeFormatter.ofPattern("HH'h'mm", Locale.FRANCE)
 

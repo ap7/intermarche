@@ -62,7 +62,7 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
     val phoneNumber = store.contact?.tel
     val hasPhoneNumber = !store.contact?.tel.isNullOrBlank()
 
-    val canChoose = store != userStore
+    val canChoose = store.id != userStore?.id
 
     val openingsViewModel = StoreOpeningViewModel(store.openingDays)
     val servicesViewModel = StoreServicesViewModel(store.services)

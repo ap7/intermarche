@@ -3,7 +3,7 @@
 buildscript {
     apply from: 'gradle/itm-nexus.gradle' // Load user (or CI) config for nexus
 
-    ext.kotlin_version = '1.2.0'
+    ext.kotlin_version = '1.2.21'
     repositories {
         google()
         jcenter()
@@ -27,6 +27,7 @@ ext.set("forceVersions", {
         force "com.android.support:support-annotations:$appcompat_version"
         force "com.android.support:support-core-utils:$appcompat_version"
         force "com.android.support:support-compat:$appcompat_version"
+        force "com.android.support:customtabs:$appcompat_version"
         force "com.google.guava:guava:$guava_version"
         force "io.reactivex.rxjava2:rxjava:$rxjava_version"
         force "junit:junit:$junit_version"
@@ -50,7 +51,7 @@ ext {
     databinding_version = "3.0.1"
     appcompat_version = "26.1.0"
     crashlytics_version = "2.6.8"
-    constraint_layout_version = "1.1.0-beta3"
+    constraint_layout_version = "1.1.0-beta5"
     dagger_version = "2.11"
     glide_version = "4.0.0"
     gson_version = "2.7"
@@ -61,7 +62,7 @@ ext {
     mockito_version = "2.8.9"
     okhttp_version = "3.8.0"
     parceler_version = "1.1.8"
-    play_services_version = "11.6.2"
+    play_services_version = "11.8.0"
     plexus_utils_version = "1.5.15"
     retrofit_version = "2.3.0"
     robolectric_version = "3.5.1"

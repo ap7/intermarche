@@ -81,7 +81,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         })
 
         navigationDrawerContentView.addView(R.layout.search_sort)
-        sortOrderDrawerManager = SortOrderDrawerManager(drawerLayout).apply {
+        sortOrderDrawerManager = SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
             onSortChangedListener = {
                 productListViewManager.onLoading()
                 viewModel.setSort(it)
@@ -127,8 +127,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
-                           { error -> Timber.w(error) })
+            .subscribe({ shoppingCartInfos ->shoppingCartView.update(shoppingCartInfos)},
+        { error -> Timber.w(error)})
     }
 
     override fun onPause() {

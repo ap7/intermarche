@@ -112,6 +112,9 @@
         <activity android:name=".ui.account.signup.SignUpSuccessActivity"
                   android:label="@string/signup_success_title"/>
 
+        <activity android:name=".ui.checkout.CheckoutAuthenticationActivity"
+                  android:label="@string/checkout_authentication_title"/>
+
         <activity android:name=".ui.checkout.CheckoutInstructionsActivity"
                   android:label="@string/checkout_instructions_title"
                   android:theme="@style/AppTheme.Checkout"

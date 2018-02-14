@@ -9,6 +9,7 @@ import com.google.gson.Gson
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
+import com.intermarche.moninter.core.StoreUpdatesTracker
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
@@ -214,11 +215,11 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideShoppingCartViewModel(shoppingCart: ShoppingCart, shoppingCartSyncer: NetworkShoppingCartSyncer, checkoutRepository: CheckoutRepository,
-                                     userProfile: UserProfile, locale: Locale): ShoppingCartViewModel {
+                                     userProfile: UserProfile, userSession: UserSession, locale: Locale): ShoppingCartViewModel {
         return ShoppingCartViewModel(shoppingCart = shoppingCart, shoppingCartSyncer = shoppingCartSyncer,
-                checkoutRepository = checkoutRepository,
-                userProfile = userProfile,
-                locale = locale)
+                                     checkoutRepository = checkoutRepository,
+                                     userProfile = userProfile,
+                                     userSession = userSession,locale = locale)
     }
 
     @Provides
@@ -347,6 +348,11 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideAccountAuthenticationViewModel(localPreferences: LocalPreferences): AccountAuthenticationViewModel {
         return AccountAuthenticationViewModel(localPreferences)
+    }
+
+    @Provides
+    fun provideStoreUpdatesTracker(localPreferences: LocalPreferences): StoreUpdatesTracker {
+        return StoreUpdatesTracker(localPreferences)
     }
 
     @Provides

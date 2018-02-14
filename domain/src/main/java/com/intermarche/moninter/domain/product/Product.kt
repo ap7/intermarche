@@ -1,10 +1,5 @@
 package com.intermarche.moninter.domain.product
 
-import com.intermarche.moninter.domain.product.Product.ProductType.PPV
-import com.intermarche.moninter.domain.product.Product.ProductType.PU
-import com.intermarche.moninter.domain.product.Product.ProductType.PUP
-import com.intermarche.moninter.domain.product.Product.ProductType.PUV
-import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import org.parceler.Parcel
 import org.parceler.ParcelConstructor
 

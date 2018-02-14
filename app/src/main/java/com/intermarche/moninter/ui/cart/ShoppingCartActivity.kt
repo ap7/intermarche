@@ -12,8 +12,9 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.ServiceNotFoundException
+import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.data.network.UnauthorizedException
-import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
@@ -22,9 +23,10 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MOCK_PRODUCT_AVAILABILITY
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.management.ItmConnectActivity
+import com.intermarche.moninter.ui.account.management.AccountCompleteFormActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
+import com.intermarche.moninter.ui.checkout.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -36,8 +38,10 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
+import com.intermarche.moninter.utils.toast
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
 import java.util.Currency
 import java.util.Locale
 import javax.inject.Inject
@@ -50,7 +54,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     @Inject lateinit var viewModel: ShoppingCartViewModel
     @Inject lateinit var locale: Locale
-    @Inject lateinit var userProfile: UserProfile
 
     private val view by unsafeLazy {
         rootView.let {
@@ -61,7 +64,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                            { goTo(FavouriteActivity.createIntent(this)) }),
                              FooterCartView(it.findViewById(R.id.shopping_cart_footer),
                                             actionNameResource = R.string.shopping_cart_footer_validate_action)
-                             { validateCart() },
+                             { validateUserStatus() },
                              onStateChange = { invalidateOptionsMenu() })
         }
     }
@@ -84,14 +87,26 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (requestCode == AUTH_REQUEST_CODE) {
-            view.stopLoading()
-            if (resultCode == Activity.RESULT_OK) validateCart()
-            else displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
-                                 messageResId = R.string.error_unexpected,
-                                 duration = Snackbar.LENGTH_SHORT)
-        }
+        when (requestCode) {
+            AUTH_REQUEST_CODE ->
+                if (resultCode == Activity.RESULT_OK) {
+                    if (data!!.getBooleanExtra(CheckoutAuthenticationActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
+                        showStoreChangedDialog()
+                } else {
+                    showAuthenticationFailedSnackBar()
+                }
 
+            COMPLETE_FORM_REQUEST_CODE -> {
+                if (resultCode == Activity.RESULT_OK) {
+                    displaySnackbar(R.string.complete_form_submit_success_message,
+                                    Snackbar.LENGTH_LONG,
+                                    rootView.findViewById(R.id.shopping_cart_snackbar_container))
+                    validateCart()
+                } else {
+                    showAccountCompletionFailedSnackBar()
+                }
+            }
+        }
     }
 
     override fun onResume() {
@@ -107,13 +122,11 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 }
     }
 
-
     override fun onPause() {
         dialog?.dismiss()
         disposables.clear()
         super.onPause()
     }
-
 
     /* ******************* */
     /*        Menu         */
@@ -137,10 +150,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         else -> super.onOptionsItemSelected(item)
     }
 
-
-    /* ******************* */
-    /*        Dialog       */
-    /* ******************* */
+    /* ********************** */
+    /*  Dialogs & SnackBars  */
+    /* ********************* */
 
     private fun showConfirmDialog() {
         dialog = showAlertDialog {
@@ -155,6 +167,47 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         }
     }
 
+    private fun showBusinessExceptionDialog(message: String) {
+        dialog = showAlertDialog {
+            setTitle(R.string.shopping_cart_validation_warning_dialog_title)
+            setIcon(R.drawable.img_warning)
+            setMessage(message)
+            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+        }
+    }
+
+    private fun showStoreChangedDialog() {
+        dialog = showAlertDialog {
+            setTitle(R.string.shopping_cart_authentication_store_changed_title)
+            setMessage(R.string.shopping_cart_authentication_store_changed)
+            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+        }
+    }
+
+    private fun showAccountCompletionDialog() {
+        dialog = showAlertDialog {
+            setTitle(R.string.shopping_cart_account_completion_title)
+            setMessage(R.string.shopping_cart_account_completion_message)
+            setPositiveButton(R.string.ok) { dialog, _ ->
+                startAccountCompletionFlow()
+                dialog.dismiss()
+            }
+        }
+    }
+
+    private fun showAuthenticationFailedSnackBar() {
+        displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
+                        messageResId = R.string.shopping_cart_authentication_failed,
+                        actionResId = R.string.retry,
+                        duration = Snackbar.LENGTH_LONG) { attemptLogin() }
+    }
+
+    private fun showAccountCompletionFailedSnackBar() {
+        displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
+                        messageResId = R.string.shopping_cart_account_completion_failed,
+                        actionResId = R.string.retry,
+                        duration = Snackbar.LENGTH_LONG) { startAccountCompletionFlow() }
+    }
 
     /* ******************* */
     /*   Quantity Picker   */
@@ -193,56 +246,76 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     /*       Validate      */
     /* ******************* */
 
-    private fun validateCart() {
-        if (userProfile.containsAccount()) {
-            disposables += viewModel.observeDeliverySlots()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .doOnSubscribe { view.startLoading() }
-                    .doFinally { view.stopLoading() }
-                    .subscribe(
-                            {
-                                injector.checkoutComponent(it, viewModel.getCartSummary())
-                                goTo(DeliveryMethodsActivity.createIntent(this))
-                            },
-                            { throwable ->
-                                when (throwable) {
-                                    is BusinessException -> {
-                                        val message: String = when (throwable) {
-                                            is MinimumOrderAmountNotReachedException -> getString(R.string.shopping_cart_validation_warning_dialog_msg, throwable.message)
-                                            is ShoppingCartViewModel.NoDeliveryOptionsException -> getString(R.string.shopping_cart_no_options_warning_dialog_msg)
-                                            else -> getString(R.string.error_unexpected)
-                                        }
-                                        dialog = showAlertDialog {
-                                            setTitle(R.string.shopping_cart_validation_warning_dialog_title)
-                                            setIcon(R.drawable.img_warning)
-                                            setMessage(message)
-                                            setPositiveButton(R.string.shopping_cart_validation_warning_dialog_ok) { dialog, _ -> dialog.dismiss() }
-                                        }
-                                    }
-                                    else -> {
-                                        val message = when (throwable) {
-                                            is NetworkUnavailableException -> R.string.error_no_network
-                                            is UnauthorizedException -> R.string.error_not_authorized
-                                            is ServiceNotFoundException -> R.string.error_service_unavailable
-                                            else -> R.string.error_unexpected
-                                        }
-                                        displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
-                                                        messageResId = message,
-                                                        duration = Snackbar.LENGTH_SHORT)
-                                    }
-                                }
-
-                            }
-                    )
+    private fun validateUserStatus() {
+        if (viewModel.isSignedIn()) {
+            disposables += viewModel.observeAccount()
+                    .subscribe { account ->
+                        if (account.isMinimal) showAccountCompletionDialog() else validateCart()
+                    }
         } else {
-            view.startLoading()
-            ItmConnectActivity.start(this, AUTH_REQUEST_CODE)
+            attemptLogin()
         }
     }
 
-}
+    private fun validateCart() {
+        disposables += viewModel.observeDeliverySlots()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe { view.startLoading() }
+                .doFinally { view.stopLoading() }
+                .subscribe(
+                        {
+                            injector.checkoutComponent(it, viewModel.getCartSummary())
+                            goTo(DeliveryMethodsActivity.createIntent(this))
+                        },
+                        { throwable -> handleError(throwable) }
+                )
+    }
 
+    private fun startAccountCompletionFlow() {
+        goTo(AccountCompleteFormActivity.createIntent(this), COMPLETE_FORM_REQUEST_CODE)
+    }
+
+    private fun handleError(throwable: Throwable) {
+        if (throwable is UnauthorizedException) {
+            Timber.d("Token refresh failed, user will be logged out")
+            tokenRefreshFailedLogOutUser()
+            return
+        }
+        when (throwable) {
+            is BusinessException -> {
+                val message: String = when (throwable) {
+                    is MinimumOrderAmountNotReachedException -> getString(R.string.shopping_cart_validation_warning_dialog_msg, throwable.message)
+                    is ShoppingCartViewModel.NoDeliveryOptionsException -> getString(R.string.shopping_cart_no_options_warning_dialog_msg)
+                    else -> getString(R.string.error_unexpected)
+                }
+                showBusinessExceptionDialog(message)
+            }
+            else -> {
+                val message: Int = when (throwable) {
+                    is NetworkUnavailableException -> R.string.error_no_network
+                    is ServiceUnavailableException -> R.string.error_service_unavailable
+                    is ServiceNotFoundException -> R.string.error_service_unavailable
+                    else -> R.string.error_unexpected
+                }
+                displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
+                                messageResId = message,
+                                duration = Snackbar.LENGTH_SHORT)
+            }
+        }
+    }
+
+    private fun tokenRefreshFailedLogOutUser() {
+        toast(R.string.error_not_authorized)
+        viewModel.signOut()
+        finish()
+    }
+
+    private fun attemptLogin() {
+        CheckoutAuthenticationActivity.start(this, AUTH_REQUEST_CODE)
+    }
+
+}
 
 private fun Collection<Item>.toUiItems(locale: Locale, currency: Currency) = map { UiCartItem(it, locale, currency) }
 private fun Collection<Item>.toMockedUiItems(locale: Locale, currency: Currency) = mapIndexed { index, item ->
@@ -250,3 +323,4 @@ private fun Collection<Item>.toMockedUiItems(locale: Locale, currency: Currency)
 }
 
 private const val AUTH_REQUEST_CODE = 150
+private const val COMPLETE_FORM_REQUEST_CODE = 15

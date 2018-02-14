@@ -11,7 +11,6 @@ import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.getColorCompat
-import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.toEpochMilli
 import org.threeten.bp.Instant
 import org.threeten.bp.ZonedDateTime
@@ -80,10 +79,6 @@ fun Store.computeOpenTillMessage(context: Context, now: Long): CharSequence? {
         }
     }
 }
-
-fun Store.isECommerce() : Boolean = !eCommerceServices.isNullOrEmpty() // TODO fix this when better information is available on API call
-
-fun Store.isPhysical(): Boolean = true // TODO fix this when information are available on API call
 
 fun Store.AccessMode.toLabel(stringResource: StringResource): String = when (this) {
     Store.AccessMode.DRIVE -> stringResource.getValue(R.string.delivery_access_mode_drive)

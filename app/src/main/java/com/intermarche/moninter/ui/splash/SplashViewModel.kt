@@ -16,7 +16,7 @@ class SplashViewModel(private val repository: AppVersioningRepository,
                       private val remoteLogger: RemoteLogger) {
 
     val isFreshVisitor: Boolean
-        get() = !userSession.isLoggedIn() && !localPreferences.containsDriveStore()
+        get() = !userSession.isSignedIn() && !localPreferences.containsDriveStore()
 
     fun observeAppVersionInfos(): Single<AppVersionInfos> = repository.getVersionInfos(applicationInfos.versionName)
             .doOnSuccess { appInfos -> if (appInfos.status == AppVersionInfos.Status.NOT_FOUND) remoteLogger.logAppVersionNotFound() }

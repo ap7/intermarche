@@ -9,12 +9,12 @@ import android.support.annotation.StringRes
 import android.support.v4.content.ContextCompat
 import android.view.View
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.isECommerce
-import com.intermarche.moninter.core.isPhysical
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
+import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.isPhysical
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
@@ -71,8 +71,8 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
     val isMyFidelityStore = userProfile.getLoyaltyStore()?.id == store.id
 
     val storeCategory = when {
-        store.isECommerce() && store.isPhysical() -> BOTH
-        store.isECommerce() -> ECOMMERCE
+        store.eCommerceIsAvailable() && store.isPhysical() -> BOTH
+        store.eCommerceIsAvailable() -> ECOMMERCE
         else -> PHYSICAL
     }
 

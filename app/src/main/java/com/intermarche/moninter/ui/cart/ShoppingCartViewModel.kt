@@ -3,13 +3,15 @@ package com.intermarche.moninter.ui.cart
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.asObservable
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Observable
@@ -19,15 +21,15 @@ import java.util.Locale
 class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                             private val checkoutRepository: CheckoutRepository,
                             private val userProfile: UserProfile,
+                            private val userSession: UserSession,
                             private val locale: Locale,
                             shoppingCartSyncer: ShoppingCartSyncer) {
-
     init {
         shoppingCartSyncer.sync()
     }
 
-    fun observeShoppingCart(): Observable<Triple<String, Int, Collection<Item>>> = shoppingCart.asObservable()
-            .map { (price, count, items) -> Triple(PriceFormatter.format(locale, currency, price), count, items) }
+    fun observeShoppingCart(): Observable<ShoppingCartModel> = shoppingCart.asObservable()
+            .map { (price, count, items) -> ShoppingCartModel(PriceFormatter.format(locale, currency, price), count, items) }
 
     fun deleteFromShoppingCart(product: Product) {
         shoppingCart.delete(product)
@@ -46,10 +48,12 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                 .map { validateCart(it) }
     }
 
-    fun isUserLoggedIn() = userProfile.containsAccount()
+    fun isSignedIn() = userSession.isSignedIn()
+    fun signOut() = userSession.signOut()
 
     private fun validateCart(deliveryMethods: DeliveryMethods): DeliveryMethods {
-        val minAmount = deliveryMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount ?: throw NoDeliveryOptionsException()
+        val minAmount = deliveryMethods.deliveryMethods.values.minBy { it.minAmount }?.minAmount
+                ?: throw NoDeliveryOptionsException()
         return if (minAmount <= shoppingCart.totalPrice) deliveryMethods else throw MinimumOrderAmountNotReachedException(PriceFormatter.format(locale, currency, minAmount))
     }
 
@@ -58,6 +62,12 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                                    shoppingCart.countTotal)
     }
 
+    data class ShoppingCartModel(val priceLabel: String, val itemCount: Int, val products: Collection<Item>)
+
     class MinimumOrderAmountNotReachedException(minDeliveryAmount: String) : BusinessException(minDeliveryAmount)
     class NoDeliveryOptionsException : BusinessException()
+
+    fun observeAccount(): Observable<Account> {
+        return Observable.create<Account> { emitter -> emitter.onNext(userProfile.getAccount()!!) }
+    }
 }

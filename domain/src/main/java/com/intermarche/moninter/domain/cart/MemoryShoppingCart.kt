@@ -15,7 +15,6 @@ import kotlin.concurrent.read
 import kotlin.concurrent.write
 
 class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
-
     private val listeners = CopyOnWriteArrayList<OnShoppingCartChangeListener>()
 
     private val items = ConcurrentHashMap<String, Item>()
@@ -54,7 +53,6 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
         } else {
             listeners.forEach { it.onProductUpdated(product, oldItem.units, newItem.units) }
         }
-
         return newItem
     }
 

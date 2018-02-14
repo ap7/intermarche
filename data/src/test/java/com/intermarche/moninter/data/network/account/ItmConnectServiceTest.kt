@@ -176,6 +176,19 @@ class ItmConnectServiceTest {
         Mockito.verify(authStateManager, once()).removeAuthState()
 
     }
+
+    @Test
+    fun should_remove_account_when_sign_in_fail() {
+        val throwable = Throwable("")
+        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
+
+        itmConnectService.loadUserInfo().test()
+                .assertNotComplete()
+                .assertError(throwable)
+
+        Mockito.verify(onlinePreferences, once()).removeAccount()
+
+    }
 }
 
 private const val ACCESS_TOKEN = "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJSUFQ2ZF82QmJ6eWJ6Yks0OEZBWHZueDFYYk8z" +

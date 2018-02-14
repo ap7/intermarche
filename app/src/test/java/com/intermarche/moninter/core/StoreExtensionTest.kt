@@ -8,7 +8,6 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.Store.Contact
-import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.system.StringResource
@@ -241,70 +240,6 @@ class StoreExtensionTest {
 
         val now = ZonedDateTime.of(LocalDateTime.of(2017, Month.DECEMBER, 21, 10, 0), ZONE_ID_PARIS)
         Truth.assertThat(store.openingDays.getLatestOpeningHour(now.dayOfWeek)).isNull()
-    }
-
-
-    @Test
-    fun should_store_be_ecommerce_when_ecommerces_bloc_is_available() {
-        // Given
-        val store = Store(id = "50302",
-                          tradeNameLabel = "INTERMARCHE",
-                          modelLabel = "CONTACT",
-                          address = Address(address = "AVENUE DE LORRAINE",
-                                            additionalAddress = "LE REPEROUX",
-                                            postCode = "87290",
-                                            latLon = LatLon(46.13396, 1.27541),
-                                            townLabel = "CHATEAUPONSAC",
-                                            region = null),
-                          contact = Contact(tel = "0555765758",
-                                            mail = "PDV50302@MOUSQUETAIRES.COM",
-                                            fax = "0555765900",
-                                            mobile = null),
-                          distance = 22834,
-                          openingDays = listOf(OpeningDay(MONDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
-                                               OpeningDay(TUESDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
-                                               OpeningDay(WEDNESDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
-                                               OpeningDay(THURSDAY, mutableListOf())),
-                          services = emptyList(),
-                          eCommerceServices = listOf(ECommerceService(Store.AccessMode.DRIVE24)))
-
-        // When
-        val isECommerce = store.isECommerce()
-
-        // Then
-        Truth.assertThat(isECommerce).isTrue()
-    }
-
-    @Test
-    fun should_store_not_be_ecommerce_when_ecommerces_bloc_is_empty() {
-        // Given
-        val store = Store(id = "50302",
-                          tradeNameLabel = "INTERMARCHE",
-                          modelLabel = "CONTACT",
-                          address = Address(address = "AVENUE DE LORRAINE",
-                                            additionalAddress = "LE REPEROUX",
-                                            postCode = "87290",
-                                            latLon = LatLon(46.13396, 1.27541),
-                                            townLabel = "CHATEAUPONSAC",
-                                            region = null),
-                          contact = Contact(tel = "0555765758",
-                                            mail = "PDV50302@MOUSQUETAIRES.COM",
-                                            fax = "0555765900",
-                                            mobile = null),
-                          distance = 22834,
-                          openingDays = listOf(OpeningDay(MONDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
-                                               OpeningDay(TUESDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
-                                               OpeningDay(WEDNESDAY, mutableListOf(TimeSlot(_9_00, _20_00))),
-                                               OpeningDay(THURSDAY, mutableListOf())),
-                          services = emptyList(),
-                          eCommerceServices = emptyList()
-        )
-
-        // When
-        val isECommerce = store.isECommerce()
-
-        // Then
-        Truth.assertThat(isECommerce).isFalse()
     }
 
     @Test

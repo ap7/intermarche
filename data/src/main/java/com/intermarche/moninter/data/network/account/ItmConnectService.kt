@@ -31,6 +31,7 @@ class ItmConnectService(private val accountService: AccountService,
                 .doOnSuccess { store -> userProfile.saveDriveStore(store) }
                 .doOnError {
                     onlinePreferences.removeAuthProfile()
+                    onlinePreferences.removeAccount()
                     authStateManager.removeAuthState()
                 }
                 .toCompletable()

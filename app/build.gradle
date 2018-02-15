@@ -34,7 +34,9 @@ android {
         vectorDrawables.useSupportLibrary = true
 
         buildConfigField "String", "PLATFORM_ID", "\"red_app_android\""
-        def base_url = "\"http://api-int-red.mousquetaires.com/\""
+        def base_int_url = "\"http://api-int-red.mousquetaires.com/\""
+        def base_qa_url = "\"http://qa-api-red.mousquetaires.com/\""
+        def base_url = base_qa_url
         buildConfigField "String", "ACCOUNT_API_BASE_URL", base_url
         buildConfigField "String", "PRODUCT_API_BASE_URL", base_url
         buildConfigField "String", "STORE_API_BASE_URL", base_url

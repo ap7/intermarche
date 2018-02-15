@@ -1,7 +1,10 @@
 package com.intermarche.moninter.data.network.store
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.data.network.store.StoreDetailsJson.StoreDetailsServiceJson
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import org.junit.Before
@@ -93,6 +96,38 @@ class MappingTest {
     fun should_map_null_store_access_mode_to_null() {
         val nullAccessModeJson: String? = null
         Truth.assertThat(nullAccessModeJson.toAccessMode()).isNull()
+    }
+
+    @Test
+    fun should_map_services_from_detailsJson_when_services_is_present() {
+        // Given
+        val servicesJson = listOf(StoreDetailsServiceJson("fid", "fidelite", "description"))
+        val deliveryMethods = listOf("DRIVE", "A_DOMICILE")
+        val storeDetailsJson = StoreDetailsJson("id", "tel", "fax", "email", "address", "address2", "city", "zipcode", "region", 0.0, 0.0, "enseigne", "vocation", null, servicesJson, deliveryMethods)
+
+        // When
+        val store = storeDetailsJson.toStore()
+
+        // Then
+        Truth.assertThat(store.eCommerceServices).contains(ECommerceService(Store.AccessMode.DRIVE))
+        Truth.assertThat(store.eCommerceServices).contains(ECommerceService(Store.AccessMode.SHIPPING))
+
+        Truth.assertThat(store.services).contains(Store.Service("fid", "fidelite"))
+    }
+
+    @Test
+    fun should_map_empty_lists_from_detailsJson_when_services_is_absent_from_ws() {
+        // Given
+        val servicesJson = null // Possible outcome from webservices
+        val deliveryMethods = null
+        val storeDetailsJson = StoreDetailsJson("id", "tel", "fax", "email", "address", "address2", "city", "zipcode", "region", 0.0, 0.0, "enseigne", "vocation", null, servicesJson, deliveryMethods)
+
+        // When
+        val store = storeDetailsJson.toStore()
+
+        // Then
+        Truth.assertThat(store.eCommerceServices).isEmpty()
+        Truth.assertThat(store.services).isEmpty()
     }
 }
 

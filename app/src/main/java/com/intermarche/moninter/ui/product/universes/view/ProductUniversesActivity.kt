@@ -2,16 +2,20 @@ package com.intermarche.moninter.ui.product.universes.view
 
 import android.app.Activity
 import android.os.Bundle
+import android.support.design.widget.Snackbar
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
+import com.intermarche.moninter.ui.product.universes.NotECommerceStoreException
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -47,8 +51,9 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        viewManager = ProductUniversesViewManager(rootView,
-                                                  { uiCategory -> goTo(ProductShelvesActivity.createIntent(this, uiCategory.category)) })
+        viewManager = ProductUniversesViewManager(view = rootView,
+                                                  onCategoryClick = { uiCategory -> goTo(ProductShelvesActivity.createIntent(this, uiCategory.category)) },
+                                                  onChangeStore = { goTo(StoreLocatorActivity.createIntent(this)) })
     }
 
     override fun onResume() {
@@ -56,7 +61,13 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
         disposables += viewModel.observeCategories()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { categories -> viewManager.setData(categories) }
+                .subscribe(
+                        { categories -> viewManager.setData(categories) },
+                        { error -> when(error) {
+                            is NotECommerceStoreException -> viewManager.setNotECommerce()
+                            else -> displaySnackbar(R.string.error_unexpected, Snackbar.LENGTH_LONG).also { Timber.e(error) }
+                        }}
+                )
 
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())

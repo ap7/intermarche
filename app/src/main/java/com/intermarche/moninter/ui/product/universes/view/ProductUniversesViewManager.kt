@@ -2,6 +2,8 @@ package com.intermarche.moninter.ui.product.universes.view
 
 import android.support.v7.widget.LinearLayoutManager
 import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
@@ -13,10 +15,11 @@ import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.inflateStub
 import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.unsafeLazy
 
-class ProductUniversesViewManager(view: View, onCategoryClick: (UiCategory) -> Unit) {
+class ProductUniversesViewManager(view: View, onCategoryClick: (UiCategory) -> Unit, private val onChangeStore: () -> Unit) {
 
     private val listView by unsafeLazy {
         view.findViewById<EmptyRecyclerView>(R.id.universe_list).apply {
@@ -30,15 +33,32 @@ class ProductUniversesViewManager(view: View, onCategoryClick: (UiCategory) -> U
     }
     private val loadingView by unsafeLazy { view.findViewById<View>(R.id.universe_loading) }
     private val emptyView by unsafeLazy { view.findViewById<View>(R.id.universe_empty_view) }
+    private val noStoreView by unsafeLazy {
+        view.inflateStub<ViewGroup>(R.id.universe_not_ecommerce_stub).apply {
+            findViewById<Button>(R.id.universe_change_store).setOnClickListener { this@ProductUniversesViewManager.onChangeStore() }
+        }
+    }
 
     init {
         listView.emptyView = loadingView
     }
 
     fun setData(items: List<UiCategory>) {
-        loadingView.hide()
+        resetState()
         listView.emptyView = emptyView
         adapter.setItems(items)
+    }
+
+    fun setNotECommerce() {
+        resetState()
+        listView.emptyView = noStoreView
+        adapter.setItems(emptyList())
+    }
+
+    private fun resetState() {
+        loadingView.hide()
+        emptyView.hide()
+        noStoreView.hide()
     }
 
 
@@ -64,5 +84,6 @@ class ProductUniversesViewManager(view: View, onCategoryClick: (UiCategory) -> U
             view.removeOnClickListener()
         }
     }
+
 }
 

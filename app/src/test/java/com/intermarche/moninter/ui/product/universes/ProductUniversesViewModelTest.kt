@@ -13,6 +13,7 @@ import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.then
 import io.reactivex.Completable
+import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
@@ -61,6 +62,7 @@ class ProductUniversesViewModelTest {
         // Given
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(repository.observeUniverses()).willReturn(observable)
+        given(localPreferences.getDriveStore()).willReturn(storeData.domain.store.copy(eCommerceServices = listOf(mock())))
         val observer = viewModel.observeCategories().test()
         // When
         observable.onNext(listOf(category))
@@ -81,10 +83,7 @@ class ProductUniversesViewModelTest {
         // When
         observable.onNext(listOf())
         // Then
-        observer.assertNoErrors()
-                .assertNotComplete()
-                .assertValueCount(1)
-                .assertValue(listOf())
+        observer.assertError { it is NotECommerceStoreException }
         then(repository).should(never()).refresh(any())
     }
 
@@ -147,6 +146,53 @@ class ProductUniversesViewModelTest {
         // Then
         viewModel.observeSearchAvailability()
                 .test()
+                .assertValueCount(1)
+                .assertValue(false)
+    }
+
+    @Test
+    fun should_observe_categories_throw_error_when_store_is_not_ecommerce() {
+        // Given
+        val store = storeData.domain.store
+        val observableUniverses = Single.just(listOf(category)).toObservable()
+        given(localPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = emptyList()))
+        given(repository.observeUniverses()).willReturn(observableUniverses)
+
+        // When
+        val result = viewModel.observeCategories().test()
+
+        // Then
+        result.assertValueCount(0)
+                .assertError { it is NotECommerceStoreException }
+
+    }
+
+    @Test
+    fun should_have_ecommerce_when_store_has_ecommerce() {
+        // Given
+        val store = storeData.domain.store
+        given(localPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
+
+        // When
+        val test = viewModel.observeSearchAvailability().test()
+
+        // Then
+        test
+                .assertValueCount(1)
+                .assertValue(true)
+    }
+
+    @Test
+    fun should_not_have_ecommerce_when_store_has_no_ecommerce() {
+        // Given
+        val store = storeData.domain.store
+        given(localPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = emptyList()))
+
+        // When
+        val test = viewModel.observeSearchAvailability().test()
+
+        // Then
+        test
                 .assertValueCount(1)
                 .assertValue(false)
     }

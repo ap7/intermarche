@@ -6,7 +6,7 @@ import io.reactivex.Observable
 import timber.log.Timber
 
 
-fun observeSearchAvailability(userPreferences: LocalPreferences): Observable<Boolean> = Observable.create<Boolean> { emitter ->
+fun observeECommerceAvailability(userPreferences: LocalPreferences): Observable<Boolean> = Observable.create<Boolean> { emitter ->
     try {
         userPreferences.getDriveStore()?.eCommerceIsAvailable() ?: false
     } catch (throwable: Throwable) {
@@ -14,3 +14,5 @@ fun observeSearchAvailability(userPreferences: LocalPreferences): Observable<Boo
         false
     }.let(emitter::onNext)
 }
+
+fun observeSearchAvailability(userPreferences: LocalPreferences): Observable<Boolean> = observeECommerceAvailability(userPreferences)

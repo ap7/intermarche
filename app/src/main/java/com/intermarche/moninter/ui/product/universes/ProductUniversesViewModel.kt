@@ -4,6 +4,7 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.ui.product.universes.view.UiCategory
+import com.intermarche.moninter.ui.shared.logic.observeECommerceAvailability
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import io.reactivex.Observable
@@ -14,7 +15,10 @@ class ProductUniversesViewModel(private val repository: ProductCategoryRepositor
                                 private val shoppingCart: ShoppingCart,
                                 private val locale: Locale) {
 
-    fun observeCategories(): Observable<List<UiCategory>> = repository.observeUniverses()
+    fun observeCategories(): Observable<List<UiCategory>> = observeECommerceAvailability(localPreferences)
+            .flatMap { availability ->
+                if (availability) repository.observeUniverses() else Observable.error(NotECommerceStoreException())
+            }
             .flatMap { categories ->
                 if (categories.isEmpty()) {
                     // No root categories, we try to download catalog
@@ -36,3 +40,5 @@ class ProductUniversesViewModel(private val repository: ProductCategoryRepositor
 
     fun observeSearchAvailability() = observeSearchAvailability(localPreferences)
 }
+
+class NotECommerceStoreException : Exception("This store is not an ECommerce store")

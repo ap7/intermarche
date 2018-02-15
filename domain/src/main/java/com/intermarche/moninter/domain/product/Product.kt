@@ -1,10 +1,10 @@
 package com.intermarche.moninter.domain.product
 
-import org.parceler.Parcel
-import org.parceler.ParcelConstructor
+import android.os.Parcelable
+import kotlinx.android.parcel.Parcelize
 
-@Parcel(Parcel.Serialization.BEAN)
-data class Product @ParcelConstructor constructor(
+@Parcelize
+data class Product(
         val ean13: String,
         val brand: String?,
         val label: String,
@@ -22,7 +22,7 @@ data class Product @ParcelConstructor constructor(
         val countdownDiscount: Long? = null,
         val imageUrl: String?,
         val privateData: String? = null,
-        val stockFlag: Boolean) {
+        val stockFlag: Boolean) : Parcelable {
 
     enum class ProductType {
         /**Product sold by piece*/
@@ -37,14 +37,13 @@ data class Product @ParcelConstructor constructor(
         PPV
     }
 
-    @Parcel(Parcel.Serialization.BEAN)
-    data class MeasureUnitCalculated @ParcelConstructor constructor(
+    @Parcelize
+    data class MeasureUnitCalculated(
             val label: String,
             val ratio: Int,
-            val price: Double
-    )
+            val price: Double) : Parcelable
 
-    @Parcel(Parcel.Serialization.BEAN)
-    data class CountdownDiscount @ParcelConstructor constructor(val countdown: Int,
-                                                                val type: String)
+    @Parcelize
+    data class CountdownDiscount(val countdown: Int,
+                                 val type: String) : Parcelable
 }

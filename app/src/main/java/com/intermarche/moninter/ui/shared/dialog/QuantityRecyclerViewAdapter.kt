@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.shared.dialog
 
 import android.content.Context
 import android.graphics.Typeface
-import android.os.Parcelable
 import android.support.v7.widget.RecyclerView
 import android.support.v7.widget.RecyclerView.ViewHolder
 import android.view.View
@@ -16,7 +15,6 @@ import com.intermarche.moninter.utils.FontProvider
 import com.intermarche.moninter.utils.FontProvider.FontType
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inflate
-import org.parceler.Parcels
 
 class QuantityRecyclerViewAdapter(private val context: Context, private val itemSelected: Int) : RecyclerView.Adapter<ViewHolder>() {
 
@@ -92,8 +90,8 @@ class QuantityRecyclerViewAdapter(private val context: Context, private val item
         notifyDataSetChanged()
     }
 
-    fun onSaveInstanceState(): Parcelable = Parcels.wrap(items)
-    fun onRestoreInstanceState(state: Parcelable) = setData(Parcels.unwrap(state))
+    fun onSaveInstanceState(): List<Item> = items
+    fun onRestoreInstanceState(state: List<Item>) = setData(state)
 
     class CellViewHolder(val view: View) : RecyclerView.ViewHolder(view) {
         val unitView: TextView = view.findViewById<TextView>(R.id.search_quantity_picker_unit)

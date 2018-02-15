@@ -1,12 +1,12 @@
 package com.intermarche.moninter.domain.store
 
-import org.parceler.Parcel
-import org.parceler.ParcelConstructor
+import android.os.Parcelable
+import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalTime
 
-@Parcel(Parcel.Serialization.BEAN)
-data class Store @ParcelConstructor constructor(
+@Parcelize
+data class Store(
         val id: String,
         val tradeNameLabel: String,
         val modelLabel: String,
@@ -15,7 +15,7 @@ data class Store @ParcelConstructor constructor(
         val services: List<Service>,
         val eCommerceServices: List<ECommerceService>,
         val openingDays: List<OpeningDay>,
-        val distance: Int?) {
+        val distance: Int?) : Parcelable {
 
     enum class AccessMode(val value: String) {
         DRIVE("drive"),
@@ -29,36 +29,37 @@ data class Store @ParcelConstructor constructor(
         }
     }
 
-    @Parcel(Parcel.Serialization.BEAN)
-    data class Address @ParcelConstructor constructor(val address: String,
-                                                      val additionalAddress: String? = null,
-                                                      val latLon: LatLon,
-                                                      val postCode: String?,
-                                                      val townLabel: String,
-                                                      val region: String? = null) {
+    @Parcelize
+    data class Address(val address: String,
+                       val additionalAddress: String? = null,
+                       val latLon: LatLon,
+                       val postCode: String?,
+                       val townLabel: String,
+                       val region: String? = null) : Parcelable {
 
         override fun toString() = "$address ${additionalAddress ?: ""}\n$postCode  $townLabel"
 
     }
 
-    @Parcel(Parcel.Serialization.BEAN)
-    data class Contact @ParcelConstructor constructor(val tel: String?,
-                                                      val mail: String?,
-                                                      val fax: String?,
-                                                      val mobile: String?)
+    @Parcelize
+    data class Contact(val tel: String?,
+                       val mail: String?,
+                       val fax: String?,
+                       val mobile: String?) : Parcelable
 
-    @Parcel(Parcel.Serialization.BEAN)
-    data class Service @ParcelConstructor constructor(val serviceCode: String,
-                                                      val serviceName: String)
+    @Parcelize
+    data class Service(val serviceCode: String,
+                       val serviceName: String) : Parcelable
 
-    @Parcel(Parcel.Serialization.BEAN)
-    data class ECommerceService @ParcelConstructor constructor(val accessMode: AccessMode, val nextSlot: String? = null)
+    @Parcelize
+    data class ECommerceService(val accessMode: AccessMode, val nextSlot: String? = null) : Parcelable
 
-    @Parcel(Parcel.Serialization.BEAN)
-    data class OpeningDay @ParcelConstructor constructor(val day: DayOfWeek,
-                                                         val slots: List<TimeSlot>)
+    @Parcelize
+    data class OpeningDay(val day: DayOfWeek,
+                          val slots: List<TimeSlot>) : Parcelable
 
-    @Parcel(Parcel.Serialization.BEAN)
-    data class TimeSlot @ParcelConstructor constructor(val from: LocalTime,
-                                                       val to: LocalTime)
+    @Parcelize
+    data class TimeSlot(val from: LocalTime,
+                        val to: LocalTime) : Parcelable
 }
+

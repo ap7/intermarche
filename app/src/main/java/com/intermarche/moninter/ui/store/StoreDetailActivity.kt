@@ -21,7 +21,6 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
-import org.parceler.Parcels
 import java.util.Locale
 import javax.inject.Inject
 
@@ -35,7 +34,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         fun createIntent(source: Context, store: Store, storeType: StoreType): Intent {
             return source.intentFor<StoreDetailActivity>().apply {
                 putExtra(EXTRA_STORE_TYPE, storeType.value)
-                putExtra(EXTRA_STORE, Parcels.wrap(store))
+                putExtra(EXTRA_STORE, store)
             }
         }
 
@@ -63,7 +62,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         injector.appComponent().inject(this)
 
-        store = Parcels.unwrap(intent.getParcelableExtra(EXTRA_STORE))
+        store = intent.getParcelableExtra(EXTRA_STORE)
         val storeType = StoreType.fromInt(intent.getIntExtra(StoreLocatorActivity.EXTRA_STORE_TYPE, StoreType.DRIVE.value))!!
 
         val viewModel: StoreDetailViewModel = getViewModel { StoreDetailViewModel(locationSource, userProfile, store, storeType) }
@@ -125,7 +124,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         }
 
         override fun onStoreChosen(store: Store) {
-            setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, Parcels.wrap(store)) })
+            setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, store) })
             finish()
         }
     }

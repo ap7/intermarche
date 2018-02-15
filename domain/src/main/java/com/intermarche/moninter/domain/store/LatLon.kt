@@ -1,13 +1,13 @@
 package com.intermarche.moninter.domain.store
 
-import org.parceler.Parcel
-import org.parceler.ParcelConstructor
+import android.os.Parcelable
+import kotlinx.android.parcel.Parcelize
 import java.lang.Math.cos
 import java.lang.Math.toDegrees
 import java.lang.Math.toRadians
 
-@Parcel(Parcel.Serialization.BEAN)
-data class LatLon @ParcelConstructor constructor(val latitude: Double, val longitude: Double) {
+@Parcelize
+data class LatLon(val latitude: Double, val longitude: Double) : Parcelable {
     override fun toString() = "$latitude,$longitude"
 }
 

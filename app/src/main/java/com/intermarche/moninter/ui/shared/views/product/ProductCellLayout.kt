@@ -20,12 +20,8 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.utils.CapacityFormatter
-import com.intermarche.moninter.utils.CharSequenceParcelConverter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
-import org.parceler.Parcel
-import org.parceler.ParcelConstructor
-import org.parceler.ParcelPropertyConverter
 import java.util.Locale
 import kotlin.properties.Delegates
 
@@ -200,19 +196,13 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         fun onShoppingCartQuantityClick(view: ProductCellLayout, model: Model)
     }
 
-
-    @Parcel(Parcel.Serialization.BEAN)
-    data class Model @ParcelConstructor constructor(val product: Product,
-                                                    val quantity: Int,
-                                                    val quantityLabel: String,
-                                                    @ParcelPropertyConverter(CharSequenceParcelConverter::class)
-                                                    val description: CharSequence,
-                                                    @ParcelPropertyConverter(CharSequenceParcelConverter::class)
-                                                    val price: CharSequence,
-                                                    @ParcelPropertyConverter(CharSequenceParcelConverter::class)
-                                                    val priceOrigin: CharSequence?,
-                                                    @ParcelPropertyConverter(CharSequenceParcelConverter::class)
-                                                    val unitMeasurePrice: CharSequence) {
+    data class Model(val product: Product,
+                     val quantity: Int,
+                     val quantityLabel: String,
+                     val description: CharSequence,
+                     val price: CharSequence,
+                     val priceOrigin: CharSequence?,
+                     val unitMeasurePrice: CharSequence) {
 
         override fun equals(other: Any?): Boolean {
             if (other == null || other !is Model) return false

@@ -7,15 +7,14 @@ import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import org.parceler.Parcels
 
 class TimeSlotsFragment : Fragment() {
 
     companion object {
         private const val DELIVERY_METHOD_ARG = "DELIVERY_METHOD_ARG"
-        fun newInstance(deliveryMethod: DeliveryMethod?) : TimeSlotsFragment {
+        fun newInstance(deliveryMethod: DeliveryMethod?): TimeSlotsFragment {
             val bundle = Bundle()
-            bundle.putParcelable(DELIVERY_METHOD_ARG, Parcels.wrap(deliveryMethod))
+            bundle.putParcelable(DELIVERY_METHOD_ARG, deliveryMethod)
             return TimeSlotsFragment().apply { arguments = bundle }
         }
     }
@@ -26,7 +25,7 @@ class TimeSlotsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val deliveryMethod: DeliveryMethod = Parcels.unwrap(arguments.getParcelable(DELIVERY_METHOD_ARG))
+        val deliveryMethod: DeliveryMethod = arguments.getParcelable(DELIVERY_METHOD_ARG)
         TimeSlotsView(view.findViewById(R.id.time_slot_picker_list),
                       deliveryMethod.daysList)
     }

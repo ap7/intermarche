@@ -20,7 +20,6 @@ import com.intermarche.moninter.ui.welcome.WelcomeActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
-import org.parceler.Parcels
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -146,7 +145,7 @@ class MandatoryUpdateDialog : DialogFragment() {
 
         fun newInstance(message: AppVersionInfos.Message, updateUrl: String) = MandatoryUpdateDialog().apply {
             arguments = Bundle().apply {
-                putParcelable(ARG_MESSAGE, Parcels.wrap(message))
+                putParcelable(ARG_MESSAGE, message)
                 putString(ARG_UPDATE_URL, updateUrl)
             }
             isCancelable = false
@@ -156,7 +155,7 @@ class MandatoryUpdateDialog : DialogFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        message = Parcels.unwrap<AppVersionInfos.Message>(arguments.getParcelable(ARG_MESSAGE))
+        message = arguments.getParcelable<AppVersionInfos.Message>(ARG_MESSAGE)
         updateUrl = arguments.getString(ARG_UPDATE_URL)
     }
 

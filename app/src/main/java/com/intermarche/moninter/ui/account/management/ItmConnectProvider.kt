@@ -14,6 +14,7 @@ import net.openid.appauth.AuthorizationService
 import net.openid.appauth.AuthorizationServiceConfiguration
 import net.openid.appauth.ResponseTypeValues
 
+
 class ItmConnectProvider(val authStateManager: AuthStateManager,
                          val authorizationService: AuthorizationService,
                          private val itmConnectService: ItmConnectService) {
@@ -23,7 +24,6 @@ class ItmConnectProvider(val authStateManager: AuthStateManager,
     //================================================
 
     private lateinit var authServiceConfig: AuthorizationServiceConfiguration
-
 
     //================================================
     // Token request
@@ -45,6 +45,8 @@ class ItmConnectProvider(val authStateManager: AuthStateManager,
                     { serviceConfiguration, authorizationException ->
                         if ((authorizationException == null)) {
                             authServiceConfig = serviceConfiguration!!
+                            val endSessionUrl = authServiceConfig.discoveryDoc!!.docJson["end_session_endpoint"].toString()
+                            authStateManager.saveEndSessionUrl(endSessionUrl)
                             authStateManager.replace(AuthState(authServiceConfig))
                             emitter.onComplete()
                         } else {

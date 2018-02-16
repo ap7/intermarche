@@ -1,7 +1,14 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
+import android.content.ComponentName
+import android.net.Uri
 import android.os.Bundle
+import android.support.customtabs.CustomTabsCallback
+import android.support.customtabs.CustomTabsClient
+import android.support.customtabs.CustomTabsIntent.Builder
+import android.support.customtabs.CustomTabsServiceConnection
+import android.support.customtabs.CustomTabsSession
 import android.support.v7.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
@@ -16,6 +23,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
 import javax.inject.Inject
 
 class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUNT, true) {
@@ -45,7 +53,10 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
     private val disposable = CompositeDisposable()
 
-    @Inject lateinit var viewModel: AccountViewModel
+    @Inject
+    lateinit var viewModel: AccountViewModel
+
+    private lateinit var customTabsLogoutHelper: CustomTabsLogoutHelper
 
     //================================================
     // Lifecycle
@@ -56,6 +67,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         injector.appComponent().inject(this)
 
         initViews()
+        initCustomTabsForLogout()
 
         val needStoreUpdateNotification = intent.getBooleanExtra(NEED_STORE_UPDATED_NOTIFICATION, false)
         if (needStoreUpdateNotification && savedInstanceState == null) showStoreUpdatedDialog()
@@ -93,15 +105,23 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         helpView.setOnClickListener { goTo(AccountHelpActivity.createIntent(this)) }
     }
 
+    private fun initCustomTabsForLogout() {
+        customTabsLogoutHelper = CustomTabsLogoutHelper(this,
+                                                        viewModel.getEndSessionUrl(),
+                                                        {
+                                                            viewModel.signOut()
+                                                            goTo(createIntent(this@AccountActivity, false))
+                                                        })
+    }
+
     private fun showLogoutDialog() {
         alertDialog = showAlertDialog {
             setTitle(R.string.account_signout_title)
             setMessage(R.string.account_signout_msg)
             setCancelable(false)
             setPositiveButton(R.string.confirm) { dialog, _ ->
-                viewModel.signOut()
-                goTo(createIntent(this@AccountActivity, false))
                 dialog.dismiss()
+                customTabsLogoutHelper.startCustomTabsForLogout()
                 finish()
             }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
@@ -113,5 +133,74 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
             setTitle(R.string.account_profile_store_updated)
             setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
+    }
+}
+
+class CustomTabsLogoutHelper(val activity: Activity,
+                             private val endSessionUrl: String?,
+                             val onSuccessCallback: () -> Unit) {
+
+
+    private lateinit var customTabsServiceConnection: CustomTabsServiceConnection
+    private lateinit var customTabsSession: CustomTabsSession
+    private lateinit var customTabsClient: CustomTabsClient
+    private var customTabsOk: Boolean = false
+
+
+    init {
+        customTabsOk = connectAndInitializeCustomTabs()
+    }
+
+
+    private fun connectAndInitializeCustomTabs(): Boolean {
+
+        val packageName = CustomTabsClient.getPackageName(activity, null) ?: return false
+        val applicationContext = activity.applicationContext
+        customTabsServiceConnection = object : CustomTabsServiceConnection() {
+            override fun onCustomTabsServiceConnected(name: ComponentName, client: CustomTabsClient) {
+                client.warmup(0)
+                customTabsClient = client
+                customTabsSession = client.newSession(null)
+            }
+
+            override fun onServiceDisconnected(componentName: ComponentName) {
+                applicationContext.unbindService(this)
+            }
+        }
+        return try {
+            CustomTabsClient.bindCustomTabsService(applicationContext, packageName, customTabsServiceConnection)
+        } catch (e: SecurityException) {
+            Timber.e(e.stackTrace.toString())
+            false
+        }
+    }
+
+
+    fun startCustomTabsForLogout() {
+
+        if (endSessionUrl == null || !customTabsOk) return
+
+        val session = customTabsClient.newSession(object : CustomTabsCallback() {
+            override fun onNavigationEvent(navigationEvent: Int, extras: Bundle?) {
+                when (navigationEvent) {
+                    NAVIGATION_STARTED -> {
+                        Timber.d("Navigation Started")
+                    }
+                    NAVIGATION_FINISHED -> {
+                        Timber.d("Navigation Finished")
+                        onSuccessCallback()
+                    }
+                    NAVIGATION_FAILED -> {
+                        Timber.d("Navigation Failed")
+                    }
+                    NAVIGATION_ABORTED -> {
+                        Timber.d("Navigation Aborted")
+                    }
+                }
+            }
+        })
+
+        val customTabsIntent = Builder(session).build()
+        customTabsIntent.launchUrl(activity, Uri.parse(endSessionUrl))
     }
 }

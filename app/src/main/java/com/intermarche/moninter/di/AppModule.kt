@@ -232,8 +232,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideAccountViewModel(userSession: UserSession, userProfile: UserProfile, localPreferences: LocalPreferences): AccountViewModel {
-        return AccountViewModel(userSession, userProfile, localPreferences)
+    fun provideAccountViewModel(userSession: UserSession, userProfile: UserProfile, itmConnectProvider: ItmConnectProvider): AccountViewModel {
+        return AccountViewModel(userSession, userProfile, itmConnectProvider)
     }
 
     @Provides

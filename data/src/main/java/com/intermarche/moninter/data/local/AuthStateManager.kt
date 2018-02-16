@@ -81,8 +81,20 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage) {
             return preferencesStorage.contains(KEY_STATE)
         }
     }
+
+    fun saveEndSessionUrl(url: String) {
+        synchronized(this) {
+            preferencesStorage.save(END_SESSION_URL, url)
+        }
+    }
+
+    fun getEndSessionUrl(): String? {
+        synchronized(this) {
+                return preferencesStorage.get(END_SESSION_URL)
+        }
+    }
 }
 
-private const val STORE_NAME = "AuthState"
 private const val KEY_STATE = "state"
+private const val END_SESSION_URL = "endSessionUrl"
 private const val TAG = "AuthStateManager"

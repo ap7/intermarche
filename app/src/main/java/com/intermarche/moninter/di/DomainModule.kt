@@ -1,11 +1,16 @@
 package com.intermarche.moninter.di
 
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
+import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
+import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.utils.DefaultNow
 import com.intermarche.moninter.domain.utils.Now
 import dagger.Module
 import dagger.Provides
+import javax.inject.Singleton
 
 
 @Module
@@ -23,5 +28,19 @@ class DomainModule {
     fun provideVerifyLoyaltyCardUseCase(repository: LoyaltyRepository,
                                         now: Now): VerifyLoyaltyCardUseCase {
         return VerifyLoyaltyCardUseCase(repository, now)
+    }
+
+    @Provides
+    @Singleton
+    fun provideSaveUserDriveStoreInteractor(userProfile: UserProfile, accountService: AccountService)
+            : SaveUserDriveStoreInteractor {
+        return SaveUserDriveStoreInteractor(userProfile, accountService)
+    }
+
+    @Provides
+    @Singleton
+    fun provideSaveLoyaltyDriveStoreInteractor(userProfile: UserProfile)
+            : SaveUserLoyaltyStoreInteractor {
+        return SaveUserLoyaltyStoreInteractor(userProfile)
     }
 }

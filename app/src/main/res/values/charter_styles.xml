@@ -68,11 +68,14 @@
     <style name="AppTheme.TextAppearance.Title.H4">
         <item name="android:textSize">13sp</item>
         <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Title.H4.Regular">
         <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:textStyle">normal</item>
     </style>
+
 
     <style name="AppTheme.TextAppearance.Title.H5">
         <item name="android:fontFamily">@font/opensans_bold</item>

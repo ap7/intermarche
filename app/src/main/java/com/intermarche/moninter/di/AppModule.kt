@@ -52,6 +52,8 @@ import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
+import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.system.ApplicationInfos
@@ -73,9 +75,9 @@ import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
 import com.intermarche.moninter.ui.store.LocationProvider
 import com.intermarche.moninter.ui.store.LocationSource
-import com.intermarche.moninter.utils.buildGson
-import com.intermarche.moninter.ui.store.StoreDetailViewModel
+import com.intermarche.moninter.ui.store.StoreDetailViewModelFactory
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsViewModel
+import com.intermarche.moninter.utils.buildGson
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
 import dagger.Provides
@@ -219,7 +221,7 @@ class AppModule(private val application: Application) {
         return ShoppingCartViewModel(shoppingCart = shoppingCart, shoppingCartSyncer = shoppingCartSyncer,
                                      checkoutRepository = checkoutRepository,
                                      userProfile = userProfile,
-                                     userSession = userSession,locale = locale)
+                                     userSession = userSession, locale = locale)
     }
 
     @Provides
@@ -257,11 +259,11 @@ class AppModule(private val application: Application) {
                              userProfile: UserProfile): SignInService {
 
         return DirectAccessSignInService(signInApi = signInApi,
-                accountService = accountService,
-                storeApi = storeApi,
-                onlinePreferences = onlinePreferences,
-                userProfile = userProfile,
-                gson = gson)
+                                         accountService = accountService,
+                                         storeApi = storeApi,
+                                         onlinePreferences = onlinePreferences,
+                                         userProfile = userProfile,
+                                         gson = gson)
     }
 
     @Provides
@@ -372,5 +374,13 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideTimeSlotsViewModel(storeApi: StoreApi, userProfile: UserProfile, stringResource: StringResource): TimeSlotsViewModel {
         return TimeSlotsViewModel(storeApi, userProfile)
+    }
+
+
+    @Provides
+    @Singleton
+    fun provideStoreDetailViewModelSupplier(locationSource: LocationSource, userProfile: UserProfile, saveDriveStore: SaveUserDriveStoreInteractor, saveLoyaltyStore: SaveUserLoyaltyStoreInteractor)
+            : StoreDetailViewModelFactory {
+        return StoreDetailViewModelFactory(locationSource, userProfile, saveDriveStore, saveLoyaltyStore)
     }
 }

@@ -1,0 +1,86 @@
+package com.intermarche.moninter.domain.store
+
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.argThat
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.inOrder
+import com.intermarche.moninter.utils.never
+import io.reactivex.Completable
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.Mockito.verify
+import org.mockito.Mockito.verifyZeroInteractions
+import org.mockito.junit.MockitoJUnitRunner
+
+@RunWith(MockitoJUnitRunner::class)
+class SaveUserDriveStoreInteractorTest {
+
+    @Mock lateinit var userProfile: UserProfile
+    @Mock lateinit var accountService: AccountService
+
+    lateinit var interactor: SaveUserDriveStoreInteractor
+
+    @Before
+    fun setUp() {
+        interactor = SaveUserDriveStoreInteractor(userProfile, accountService)
+    }
+
+    @Test
+    fun should_simply_save_to_local_preferences_when_user_is_not_authenticated() {
+        // Given
+        given(userProfile.getAuthProfile()).willReturn(null)
+
+        // When
+        val test = interactor.execute(Data.store).test()
+
+        // Then
+        test.assertComplete()
+        verify(userProfile).saveDriveStore(eq(Data.store))
+        verifyZeroInteractions(accountService)
+    }
+
+    @Test
+    fun should_save_to_cloud_then_to_local_store_when_user_has_auth_profile() {
+        // Given
+        given(userProfile.getAuthProfile()).willReturn(authProfile)
+        given(accountService.updateAccount(any(), any())).willReturn(Completable.complete())
+
+        // When
+        val test = interactor.execute(Data.store).test()
+
+        // Then
+        test.assertComplete()
+        inOrder(userProfile, accountService) {
+            verify(accountService).updateAccount(eq(authProfile.accountId), argThat { it.storeId == Data.store.id })
+            verify(userProfile).saveDriveStore(eq(Data.store))
+            verifyNoMoreInteractions()
+        }
+    }
+
+    @Test
+    fun should_trigger_error_and_not_do_local_save_when_web_sync_failed() {
+        // Given
+        given(userProfile.getAuthProfile()).willReturn(authProfile)
+        given(accountService.updateAccount(any(), any())).willReturn(Completable.error(RuntimeException("Test failure")))
+
+        // When
+        val test = interactor.execute(Data.store).test()
+
+        // Then
+        test.assertFailure(RuntimeException::class.java)
+        inOrder(userProfile, accountService) {
+            verify(accountService).updateAccount(eq(authProfile.accountId), argThat { it.storeId == Data.store.id })
+            verify(userProfile, never()).saveDriveStore(any())
+            verifyNoMoreInteractions()
+        }
+    }
+}
+
+
+val authProfile = AuthProfile("accessToken", "accountId")

@@ -132,4 +132,15 @@ class LoadingButton : AppCompatButton {
         var text: String? = null
         var drawables: Array<Drawable>? = null
     }
+
+    /* *********************************************
+     * Databinding
+     * *********************************************/
+    fun setLoading(newValue: Boolean) {
+        when {
+            newValue && state != State.PROGRESS -> startAnimation()
+            !newValue && state == State.PROGRESS -> revertAnimation()
+            // other cases correspond to setLoading(true) when already in_progress, and setLoading(false) when IDLE/STOPPED
+        }
+    }
 }

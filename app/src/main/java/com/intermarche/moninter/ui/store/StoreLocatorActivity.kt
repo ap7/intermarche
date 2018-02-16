@@ -27,11 +27,12 @@ import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.NetworkUnavailableException
-import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
+import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -94,6 +95,9 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     @Inject lateinit var userProfile: UserProfile
     @Inject lateinit var accountService: AccountService
     @Inject lateinit var networkStoreRepository: StoreRepository
+    @Inject lateinit var saveLoyaltyStore: SaveUserLoyaltyStoreInteractor
+    @Inject lateinit var saveDriveStore: SaveUserDriveStoreInteractor
+
 
     private val viewModel by unsafeLazy {
         StoreLocatorViewModel(
@@ -105,10 +109,11 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                                         .enableAutoManage(this, this)
                                                         .build(),
                                                 Geocoder(this, Locale.getDefault())),
-                accountService = accountService,
                 storeRepository = networkStoreRepository,
                 userProfile = userProfile,
-                locale = Locale.getDefault()
+                locale = Locale.getDefault(),
+                saveUserDriveStoreInteractor = saveDriveStore,
+                saveUserLoyaltyStoreInteractor = saveLoyaltyStore
         )
     }
 

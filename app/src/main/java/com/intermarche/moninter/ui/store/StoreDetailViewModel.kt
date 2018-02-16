@@ -4,6 +4,7 @@ import android.Manifest.permission
 import android.arch.lifecycle.ViewModel
 import android.content.Context
 import android.content.pm.PackageManager
+import android.databinding.ObservableBoolean
 import android.support.annotation.DrawableRes
 import android.support.annotation.StringRes
 import android.support.v4.content.ContextCompat
@@ -11,10 +12,14 @@ import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
+import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.isPhysical
+import com.intermarche.moninter.ext.rx.ItmSchedulers.io
+import com.intermarche.moninter.ext.rx.ItmSchedulers.mainThread
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
@@ -22,13 +27,29 @@ import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import com.intermarche.moninter.ui.store.UIStoreType.BOTH
 import com.intermarche.moninter.ui.store.UIStoreType.ECOMMERCE
 import com.intermarche.moninter.ui.store.UIStoreType.PHYSICAL
+import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import java.util.concurrent.TimeUnit
 
+/**
+ * Factory to provide dagger-context aware view models, where injected class only provides context-dependent params
+ */
+class StoreDetailViewModelFactory(private val locationSource: LocationSource,
+                                  private val userProfile: UserProfile,
+                                  private val saveDriveStore: SaveUserDriveStoreInteractor,
+                                  private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor) {
+    fun supply(store: Store, storeType: StoreType) = StoreDetailViewModel(locationSource, userProfile, saveDriveStore, saveLoyaltyStore, store, storeType)
+}
+
+/**
+ * ViewModel that describes a [Store] in details
+ */
 class StoreDetailViewModel(private val locationSource: LocationSource,
-                           private val userProfile: UserProfile,
+                           userProfile: UserProfile,
+                           private val saveDriveStore: SaveUserDriveStoreInteractor,
+                           private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
                            private val store: Store,
                            private val storeType: StoreType) : ViewModel() {
 
@@ -41,6 +62,7 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
         fun onPhoneCall(phoneNumber: String)
         fun onGoToStore(address: Address, lastKnownLocation: LatLon?)
         fun onStoreChosen(store: Store)
+        fun onSaveUserStoreError(error: Throwable)
     }
 
     /* *********************************************
@@ -56,6 +78,8 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
     /* *********************************************
      * Exposed interfaces
      * *********************************************/
+    fun getScreenTitle(context: Context): CharSequence = context.getString(if (canChoose) R.string.store_detail_choose_title else R.string.store_detail_store_title)
+
     fun getTitle(context: Context): CharSequence = context.getString(R.string.store_detail_label, store.modelLabel, store.tradeNameLabel, store.address.townLabel)
 
     val address = store.address.toString()
@@ -69,6 +93,8 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
     val eCommerceViewModel = StoreECommerceServicesViewModel(store.eCommerceServices)
 
     val isMyFidelityStore = userProfile.getLoyaltyStore()?.id == store.id
+
+    val saveInProgress = ObservableBoolean(false)
 
     val storeCategory = when {
         store.eCommerceIsAvailable() && store.isPhysical() -> BOTH
@@ -87,17 +113,26 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
     }
 
     fun onChoose(view: View) {
-        saveStore(store, storeType)
-
-        listener?.onStoreChosen(store)
+        compositeDisposables += saveStore(store, storeType)
+                .subscribe(
+                        {
+                            listener?.onStoreChosen(store)
+                        },
+                        { error ->
+                            listener?.onSaveUserStoreError(error)
+                        }
+                )
     }
 
-    private fun saveStore(store: Store, storeType: StoreType) {
-        when (storeType) {
-            DRIVE -> userProfile.saveDriveStore(store)
-            LOYALTY -> userProfile.saveLoyaltyStore(store)
-        }
-    }
+    private fun saveStore(store: Store, storeType: StoreType): Completable =
+            when (storeType) {
+                DRIVE -> saveDriveStore.execute(store)
+                LOYALTY -> saveLoyaltyStore.execute(store)
+            }.subscribeOn(io())
+                    .observeOn(mainThread())
+                    .doOnSubscribe { saveInProgress.set(true) }
+                    .doFinally { saveInProgress.set(false) }
+
 
     fun onGoto(view: View) {
         compositeDisposables += getLastKnownLocation(view.context)

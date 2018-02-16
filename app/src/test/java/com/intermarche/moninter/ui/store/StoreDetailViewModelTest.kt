@@ -3,18 +3,25 @@ package com.intermarche.moninter.ui.store
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
+import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.ECommerceService
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.UIStoreType.BOTH
 import com.intermarche.moninter.ui.store.UIStoreType.PHYSICAL
+import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.inOrder
 import com.intermarche.moninter.utils.mock
+import io.reactivex.Completable
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -26,6 +33,9 @@ class StoreDetailViewModelTest {
     @Mock lateinit var listener: StoreDetailViewModel.Listener
     @Mock lateinit var locationSource: LocationSource
     @Mock lateinit var userProfile: UserProfile
+    @Mock lateinit var saveUserDrive: SaveUserDriveStoreInteractor
+    @Mock lateinit var saveUserLoyalty: SaveUserLoyaltyStoreInteractor
+
 
     val store = Store(
             id = "id",
@@ -38,13 +48,18 @@ class StoreDetailViewModelTest {
             distance = 0,
             openingDays = emptyList())
 
+    @Before
+    fun setUp() {
+        ItmSchedulers.initForTests()
+    }
+
     @Test
     fun should_store_not_be_chooseable_when_store_already_is_drive_store() {
         // Given
         given(userProfile.getDriveStore()).willReturn(store)
 
         // When
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, store, StoreType.DRIVE)
+        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, store, StoreType.DRIVE)
 
         // Then
         Truth.assertThat(viewModel.canChoose).isEqualTo(false)
@@ -56,7 +71,7 @@ class StoreDetailViewModelTest {
         given(userProfile.getLoyaltyStore()).willReturn(store)
 
         // When
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, store, StoreType.LOYALTY)
+        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, store, StoreType.LOYALTY)
 
         // Then
         Truth.assertThat(viewModel.canChoose).isEqualTo(false)
@@ -68,7 +83,7 @@ class StoreDetailViewModelTest {
         given(userProfile.getLoyaltyStore()).willReturn(store.copy(id = "someOtherId"))
 
         // When
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, store, StoreType.LOYALTY)
+        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, store, StoreType.LOYALTY)
 
         // Then
         Truth.assertThat(viewModel.canChoose).isEqualTo(true)
@@ -80,7 +95,7 @@ class StoreDetailViewModelTest {
         given(userProfile.getDriveStore()).willReturn(store.copy(id = "someOtherId"))
 
         // When
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, store, StoreType.DRIVE)
+        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, store, StoreType.DRIVE)
 
         // Then
         Truth.assertThat(viewModel.canChoose).isEqualTo(true)
@@ -89,15 +104,33 @@ class StoreDetailViewModelTest {
     @Test
     fun should_invoke_save_then_invoke_listener_when_user_requested_save() {
         // Given
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, store, StoreType.DRIVE)
+        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, store, StoreType.DRIVE)
         viewModel.listener = listener
+        given(saveUserDrive.execute(any())).willReturn(Completable.complete())
 
         // When
         viewModel.onChoose(mock())
 
         // Then
-        inOrder(userProfile, listener) {
-            verify(userProfile).saveDriveStore(eq(store))
+        inOrder(saveUserDrive, listener) {
+            verify(saveUserDrive).execute(eq(store))
+            verify(listener).onStoreChosen(eq(store))
+        }
+    }
+
+    @Test
+    fun should_invoke_save_then_invoke_listener_when_user_requested_save_with_loyalty() {
+        // Given
+        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, store, StoreType.LOYALTY)
+        viewModel.listener = listener
+        given(saveUserLoyalty.execute(any())).willReturn(Completable.complete())
+
+        // When
+        viewModel.onChoose(mock())
+
+        // Then
+        inOrder(saveUserLoyalty, listener) {
+            verify(saveUserLoyalty).execute(eq(store))
             verify(listener).onStoreChosen(eq(store))
         }
     }
@@ -105,15 +138,16 @@ class StoreDetailViewModelTest {
     @Test
     fun should_not_crash_when_user_requested_save_but_no_listener_present() {
         // Given
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, store, StoreType.DRIVE)
+        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, store, StoreType.DRIVE)
         viewModel.listener = listener
+        given(saveUserDrive.execute(any())).willReturn(Completable.complete())
 
         // When
         viewModel.onChoose(mock())
 
         // Then
-        inOrder(userProfile, listener) {
-            verify(userProfile).saveDriveStore(eq(store))
+        inOrder(saveUserDrive, listener) {
+            verify(saveUserDrive).execute(eq(store))
             verify(listener).onStoreChosen(eq(store))
         }
     }
@@ -122,7 +156,7 @@ class StoreDetailViewModelTest {
     fun should_be_my_fidelity_store_when_id_matches_my_fidelity_store() {
         // Given
         given(userProfile.getLoyaltyStore()).willReturn(store)
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, store, StoreType.DRIVE)
+        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, store, StoreType.DRIVE)
 
         // When
         val isFidStore = viewModel.isMyFidelityStore
@@ -134,7 +168,7 @@ class StoreDetailViewModelTest {
     @Test
     fun should_get_type_BOTH_when_store_has_both_ecommerce_and_physical() {
         // Given
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, store.copy(eCommerceServices = listOf(ECommerceService(DRIVE24))), StoreType.DRIVE)
+        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, store.copy(eCommerceServices = listOf(ECommerceService(DRIVE24))), StoreType.DRIVE)
 
         // When
         val storeCategory = viewModel.storeCategory
@@ -146,12 +180,29 @@ class StoreDetailViewModelTest {
     @Test
     fun should_get_type_PHYSICAL_when_store_has_no_ecommerce() {
         // Given
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, store.copy(eCommerceServices = emptyList()), StoreType.DRIVE)
+        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, store.copy(eCommerceServices = emptyList()), StoreType.DRIVE)
 
         // When
         val storeCategory = viewModel.storeCategory
 
         // Then
         Truth.assertThat(storeCategory).isEqualTo(PHYSICAL)
+    }
+
+    @Test
+    fun should_obtain_an_error_when_save_store_failed() {
+        // Given
+        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, store, StoreType.DRIVE)
+        viewModel.listener = listener
+        given(saveUserDrive.execute(eq(store))).willReturn(Completable.error(RuntimeException("Test error")))
+
+        // When
+        viewModel.onChoose(mock())
+
+        // Then
+        inOrder(saveUserDrive, listener) {
+            verify(saveUserDrive).execute(eq(store))
+            verify(listener).onSaveUserStoreError(any())
+        }
     }
 }

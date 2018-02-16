@@ -6,10 +6,10 @@ import android.content.Intent
 import android.databinding.DataBindingUtil
 import android.net.Uri
 import android.os.Bundle
+import android.support.design.widget.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.databinding.StoreDetailActivityBinding
-import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
@@ -17,6 +17,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -45,10 +46,9 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
 
     private val compositeDisposable = CompositeDisposable()
 
-    private lateinit var storeMapManager: StoreMapManager
+    @Inject lateinit var storeDetailViewModelFactory: StoreDetailViewModelFactory
 
-    @Inject lateinit var locationSource: LocationSource
-    @Inject lateinit var userProfile: UserProfile
+    private lateinit var storeMapManager: StoreMapManager
 
     private lateinit var store: Store
 
@@ -65,7 +65,9 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         store = intent.getParcelableExtra(EXTRA_STORE)
         val storeType = StoreType.fromInt(intent.getIntExtra(StoreLocatorActivity.EXTRA_STORE_TYPE, StoreType.DRIVE.value))!!
 
-        val viewModel: StoreDetailViewModel = getViewModel { StoreDetailViewModel(locationSource, userProfile, store, storeType) }
+        val viewModel: StoreDetailViewModel = getViewModel {
+            storeDetailViewModelFactory.supply(store, storeType)
+        }
         viewModel.listener = ctaListeners
 
         DataBindingUtil.bind<StoreDetailActivityBinding>(findViewById(R.id.store_details)).apply {
@@ -126,6 +128,10 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         override fun onStoreChosen(store: Store) {
             setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, store) })
             finish()
+        }
+
+        override fun onSaveUserStoreError(error: Throwable) {
+            displaySnackbar(R.string.error_unexpected, Snackbar.LENGTH_LONG)
         }
     }
 

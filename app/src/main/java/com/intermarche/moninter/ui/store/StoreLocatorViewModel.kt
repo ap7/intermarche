@@ -5,10 +5,10 @@ import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.AccountRequestBuilder
-import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
+import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
+import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.StoreRepository.Query
@@ -30,10 +30,11 @@ import java.util.Locale
 
 class StoreLocatorViewModel(private val locationSource: LocationSource,
                             private val placeSearch: PlaceSearch,
-                            private val accountService: AccountService,
                             private val storeRepository: StoreRepository,
+                            private val locale: Locale,
                             private val userProfile: UserProfile,
-                            private val locale: Locale) {
+                            private val saveUserDriveStoreInteractor: SaveUserDriveStoreInteractor,
+                            private val saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor) {
 
     private val DEFAULT_BOUNDARIES = LatLonBounds(northEast = LatLon(49.668785, 5.217207),
                                                   southWest = LatLon(43.322318, -1.588831))
@@ -127,26 +128,9 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
     }
 
     fun saveStore(store: Store, storeType: StoreType): Completable {
-        when (storeType) {
-            DRIVE -> {
-                return userProfile.getAuthProfile()?.let {
-                    accountService.updateAccount(it.accountId, AccountRequestBuilder.createAccount {
-                        storeId = store.id
-                    }).doOnComplete {
-                        userProfile.saveDriveStore(store)
-                    }
-                } ?: Completable.create { emitter ->
-                    userProfile.saveDriveStore(store)
-                    emitter.onComplete()
-                }
-
-            }
-            LOYALTY -> {
-                return Completable.create { emitter ->
-                    userProfile.saveLoyaltyStore(store)
-                    emitter.onComplete()
-                }
-            }
+        return when (storeType) {
+            DRIVE -> saveUserDriveStoreInteractor.execute(store)
+            LOYALTY -> saveUserLoyaltyStoreInteractor.execute(store)
         }
     }
 

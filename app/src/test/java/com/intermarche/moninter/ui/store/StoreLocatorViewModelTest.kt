@@ -2,10 +2,11 @@ package com.intermarche.moninter.ui.store
 
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
+import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
+import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.StoreRepository
@@ -35,7 +36,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito
 import org.mockito.Mockito
-import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -49,14 +49,15 @@ class StoreLocatorViewModelTest {
 
     private var locationSource: LocationSource = mock()
     private var placeSearch: PlaceSearch = mock()
-    private var accountService: AccountService = mock()
     private var storeRepository: StoreRepository = mock()
     private var userProfilePref: UserProfile = mock()
+    private var saveUserDrive: SaveUserDriveStoreInteractor = mock()
+    private var saveUserLoyalty: SaveUserLoyaltyStoreInteractor = mock()
     private val locale = Locale.FRANCE
 
     @Before
     fun before() {
-        viewModel = StoreLocatorViewModel(locationSource, placeSearch, accountService, storeRepository, userProfilePref, locale)
+        viewModel = StoreLocatorViewModel(locationSource, placeSearch, storeRepository, locale, userProfilePref, saveUserDrive, saveUserLoyalty)
         ItmSchedulers.initForTests()
     }
 
@@ -148,7 +149,7 @@ class StoreLocatorViewModelTest {
     fun should_save_drive_store() {
         // Given
         given(userProfilePref.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
-        given(accountService.updateAccount(any(), any())).willReturn(Completable.complete())
+        given(saveUserDrive.execute(eq(store))).willReturn(Completable.complete())
 
         // When
         viewModel.saveStore(store, DRIVE)
@@ -156,7 +157,7 @@ class StoreLocatorViewModelTest {
                 .assertComplete()
 
         // Then
-        verify(userProfilePref, once()).saveDriveStore(any())
+        verify(saveUserDrive, once()).execute(eq(store))
     }
 
     @Test
@@ -244,12 +245,13 @@ class StoreLocatorViewModelTest {
         // Given
         val store = storeDrive24
         val type = StoreType.DRIVE
+        given(saveUserDrive.execute(eq(store))).willReturn(Completable.complete())
 
         // When
-        viewModel.saveStore(store, type).blockingGet()
+        viewModel.saveStore(store, type).test()
 
         // Then
-        verify(userProfilePref).saveDriveStore(eq(store))
+        verify(saveUserDrive).execute(eq(store))
 
     }
 
@@ -258,12 +260,13 @@ class StoreLocatorViewModelTest {
         // Given
         val store = storeDrive24
         val type = StoreType.LOYALTY
+        given(saveUserLoyalty.execute(eq(store))).willReturn(Completable.complete())
 
         // When
-        viewModel.saveStore(store, type).blockingGet()
+        viewModel.saveStore(store, type).test()
 
         // Then
-        verify(userProfilePref).saveLoyaltyStore(eq(store))
+        verify(saveUserLoyalty).execute(eq(store))
 
     }
 
@@ -286,7 +289,7 @@ class StoreLocatorViewModelTest {
     fun should_save_loyalty_store() {
         // Given
         given(userProfilePref.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
-        given(accountService.updateAccount(any(), any())).willReturn(Completable.complete())
+        given(saveUserLoyalty.execute(eq(store))).willReturn(Completable.complete())
 
         // When
         viewModel.saveStore(store, LOYALTY)
@@ -294,23 +297,9 @@ class StoreLocatorViewModelTest {
                 .assertComplete()
 
         // Then
-        verify(userProfilePref, once()).saveLoyaltyStore(any())
+        verify(saveUserLoyalty, once()).execute(eq(store))
     }
 
-    @Test
-    fun should_save_drive_store_locally() {
-        // Given
-        given(userProfilePref.getAuthProfile()).willReturn(null)
-
-        // When
-        viewModel.saveStore(store, DRIVE)
-                .test()
-                .assertComplete()
-
-        // Then
-        verify(userProfilePref, once()).saveDriveStore(any())
-        verify(accountService, never()).updateAccount(any(), any())
-    }
 }
 
 private val mockAddress = Store.Address("address", "additional", LatLon(0.0, 0.0), "postCode", "townLabel")

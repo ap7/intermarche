@@ -410,6 +410,7 @@
     <string name="store_access_mode_shipping">Livraison</string>
 
     <string name="store_detail_access_mode_title">Mode d\'accès</string>
+    <string name="store_detail_choose_title">Choisir mon magasin</string>
     <string name="store_detail_ecommerce_and_physical">Courses en magasin et en ligne</string>
     <string name="store_detail_ecommerce_only">Courses en ligne uniquement</string>
     <string name="store_detail_cta_call_label">Appeler</string>

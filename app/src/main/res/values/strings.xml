@@ -581,7 +581,7 @@
     <!--  Universes -->
     <string name="universes_empty">Aucun Résultat</string>
     <string name="universes_not_an_ecommerce_explain">Rendez-vous dans votre Intermarché, ou sélectionnez un magasin qui propose ce service.</string>
-    <string name="universes_not_an_ecommerce_store">Ce magasin ne propose pas les courses en ligne.</string>
+    <string name="universes_not_an_ecommerce_store">Ce magasin ne propose pas les courses en ligne</string>
 
     <!-- Time Slots -->
     <string name="time_slots_title">Créneaux disponibles</string>

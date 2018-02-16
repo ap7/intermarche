@@ -148,6 +148,7 @@ project.afterEvaluate {
                                            '**/ShoppingCartEventRepository$Event.class',
                                            '**/ShoppingCartSyncer$ShoppingCartEvent.class',
                                            '**/ShoppingCart$Item.class',
+                                           '**/StoreServiceIconsKt.class',
                                            '**/DefaultNow.class',
                                            '**/DeliverySlotsView$Header.class',
                                            '**/TimeSlotsView$Header.class',

@@ -13,5 +13,6 @@ class StoreServicesViewModel(modelServices: List<Service>) {
 
 class StoreServiceViewModel(service: Service) {
     val serviceName = service.serviceName
+    val icon = service.getIcon()
 }
 

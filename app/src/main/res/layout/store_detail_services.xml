@@ -11,7 +11,9 @@
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        visible="@{services.isShown}">
+        visible="@{services.isShown}"
+        android:showDividers="middle"
+        android:divider="@drawable/divider_grey">
         <Button
             style="@style/AppTheme.Button.Borderless.Toggler"
             android:layout_width="match_parent"

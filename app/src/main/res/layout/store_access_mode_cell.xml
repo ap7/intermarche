@@ -30,7 +30,7 @@
 
         <TextView
             android:id="@+id/store_access_mode_cell_title"
-            style="@style/AppTheme.TextAppearance.Title.Bold"
+            style="@style/AppTheme.TextAppearance.Title.H4"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:ellipsize="end"

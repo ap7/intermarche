@@ -112,17 +112,14 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         }
 
         override fun onGoToStore(address: Address, lastKnownLocation: LatLon?) {
-            if (lastKnownLocation != null) {
-                val uri = String.format(Locale.ENGLISH, "http://maps.google.com/maps?saddr=%f,%f&daddr=%f,%f (%s)",
-                                        lastKnownLocation.latitude, lastKnownLocation.longitude, address.latLon.latitude, address.latLon.longitude, address.address)
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
-                startActivity(intent)
+            val uri = if (lastKnownLocation != null) {
+                String.format(Locale.ENGLISH, "http://maps.google.com/maps?saddr=%f,%f&daddr=%f,%f (%s)",
+                              lastKnownLocation.latitude, lastKnownLocation.longitude, address.latLon.latitude, address.latLon.longitude, address.address)
             } else {
-                val uri = String.format(Locale.ENGLISH, "http://maps.google.com/maps?daddr=%f,%f (%s)",
-                                        address.latLon.latitude, address.latLon.longitude, address.address)
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
-                startActivity(intent)
+                String.format(Locale.ENGLISH, "http://maps.google.com/maps?daddr=%f,%f (%s)",
+                              address.latLon.latitude, address.latLon.longitude, address.address)
             }
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)))
         }
 
         override fun onStoreChosen(store: Store) {

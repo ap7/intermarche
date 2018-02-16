@@ -28,7 +28,7 @@
 
         <TextView
             android:id="@+id/store_label"
-            style="@style/AppTheme.TextAppearance.Title.H4.Bold"
+            style="@style/AppTheme.TextAppearance.Title.H4"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/value_4dp"
@@ -83,6 +83,8 @@
             android:layout_marginStart="@dimen/value_8dp"
             android:layout_marginEnd="@dimen/value_8dp"
             loading="@{model.saveInProgress}"
+            android:layout_marginBottom="@dimen/value_16dp"
+            app:layout_constraintBottom_toBottomOf="parent"
             />
 
         <Button

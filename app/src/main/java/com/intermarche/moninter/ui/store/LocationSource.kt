@@ -7,6 +7,7 @@ import android.provider.Settings.SettingNotFoundException
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.utils.isPermissionGranted
 import io.reactivex.Maybe
+import timber.log.Timber
 
 
 interface LocationSource {
@@ -22,7 +23,7 @@ class AndroidLocationSource(private val context: Context,
         try {
             locationMode = Settings.Secure.getInt(context.contentResolver, Settings.Secure.LOCATION_MODE)
         } catch (e: SettingNotFoundException) {
-            e.printStackTrace()
+            Timber.e(e)
             return false
         }
         return locationMode != Settings.Secure.LOCATION_MODE_OFF

@@ -136,13 +136,15 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
 
     fun onGoto(view: View) {
         compositeDisposables += getLastKnownLocation(view.context)
-                .doOnError { error ->
-                    Timber.w(error, "Error on location")
-                    listener?.onGoToStore(store.address, null)
-                }
-                .subscribe { lastLocation ->
-                    listener?.onGoToStore(store.address, lastLocation)
-                }
+                .subscribe(
+                        { lastLocation ->
+                            listener?.onGoToStore(store.address, lastLocation)
+                        },
+                        { error ->
+                            Timber.w(error, "Error on location")
+                            listener?.onGoToStore(store.address, null)
+                        }
+                )
     }
 
     private fun getLastKnownLocation(context: Context): Maybe<LatLon> {

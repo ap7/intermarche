@@ -1,17 +1,17 @@
 package com.intermarche.moninter.ui.shared.dialog
 
 
+import android.os.Parcelable
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.utils.QuantityFormatter
-import org.parceler.Parcel
-import org.parceler.ParcelConstructor
+import kotlinx.android.parcel.Parcelize
 import java.util.Locale
 
 object QuantityContent {
 
-    @Parcel(Parcel.Serialization.BEAN)
-    class Item @ParcelConstructor constructor(val units: Int, val label: String) {
+    @Parcelize
+    class Item(val units: Int, val label: String) : Parcelable {
 
         override fun toString(): String {
             return label

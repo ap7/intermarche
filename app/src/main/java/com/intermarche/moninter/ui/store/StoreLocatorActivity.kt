@@ -55,7 +55,6 @@ import com.intermarche.moninter.utils.tint
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
-import org.parceler.Parcels
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
@@ -141,7 +140,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                             .observeOn(ItmSchedulers.mainThread())
                             .subscribe({
                                            Timber.i("Store updated")
-                                           setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, Parcels.wrap(store)) })
+                                           setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, store) })
                                            finish()
                                        },
                                        { throwable ->

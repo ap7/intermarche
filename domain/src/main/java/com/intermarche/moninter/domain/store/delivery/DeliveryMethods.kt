@@ -1,9 +1,8 @@
 package com.intermarche.moninter.domain.store.delivery
 
+import android.os.Parcelable
 import com.intermarche.moninter.domain.store.Store.AccessMode
-import org.parceler.Parcel
-import org.parceler.ParcelConstructor
-import org.parceler.ParcelProperty
+import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 
@@ -13,8 +12,8 @@ data class DeliveryMethods(
         val deliveryMethods: Map<AccessMode, DeliveryMethod>
 )
 
-@Parcel(Parcel.Serialization.BEAN)
-data class DeliveryMethod @ParcelConstructor constructor(
+@Parcelize
+data class DeliveryMethod(
         val accessMode: AccessMode,
         val serviceStatus: String?,
         val volumeFees: Double,
@@ -39,36 +38,33 @@ data class DeliveryMethod @ParcelConstructor constructor(
         val volumeExtraCostAmount: Double,
         val daysList: List<Day>,
         val paymentsList: List<PaymentOption>,
-        val hasMobileParking: Boolean) {
+        val hasMobileParking: Boolean) : Parcelable {
 
-    @Parcel(Parcel.Serialization.BEAN)
-    data class PaymentOption @ParcelConstructor constructor(val method: Method,
-                                                            val type: Type,
-                                                            @ParcelProperty("blockingOrderAmount")
-                                                            val isBlockingOrderAmount: Boolean,
-                                                            val maxOrderAmount: Double,
-                                                            @ParcelProperty("blockingFirstOrderAmount")
-                                                            val isBlockingFirstOrderAmount: Boolean,
-                                                            val maxFirstOrderAmount: Double,
-                                                            @ParcelProperty("blockingAlcoholOrderAmount")
-                                                            val isBlockingAlcoholOrderAmount: Boolean,
-                                                            val maxAlcoholOrderAmount: Double,
-                                                            val paymentCardList: List<String>) {
+    @Parcelize
+    data class PaymentOption(val method: Method,
+                             val type: Type,
+                             val isBlockingOrderAmount: Boolean,
+                             val maxOrderAmount: Double,
+                             val isBlockingFirstOrderAmount: Boolean,
+                             val maxFirstOrderAmount: Double,
+                             val isBlockingAlcoholOrderAmount: Boolean,
+                             val maxAlcoholOrderAmount: Double,
+                             val paymentCardList: List<String>) : Parcelable {
         enum class Type { TERMINAL, ONLINE, PICKUP, DELIVERY }
         enum class Method { CARD, CHECK }
     }
 
-    @Parcel(Parcel.Serialization.BEAN)
-    data class Day @ParcelConstructor constructor(val date: LocalDate, val timeSlots: List<TimeSlot>)
+    @Parcelize
+    data class Day(val date: LocalDate, val timeSlots: List<TimeSlot>) : Parcelable
 
-    @Parcel(Parcel.Serialization.BEAN)
-    data class TimeSlot @ParcelConstructor constructor(val start: ZonedDateTime,
-                                                       val end: ZonedDateTime,
-                                                       val id: Int,
-                                                       val fees: Double,
-                                                       val type: PeriodType,
-                                                       val status: Status,
-                                                       val freeShipping: Boolean) {
+    @Parcelize
+    data class TimeSlot(val start: ZonedDateTime,
+                        val end: ZonedDateTime,
+                        val id: Int,
+                        val fees: Double,
+                        val type: PeriodType,
+                        val status: Status,
+                        val freeShipping: Boolean) : Parcelable {
         enum class PeriodType { NORMAL, INCREASED, PROMO }
         enum class Status { AVAILABLE, UNAVAILABLE, FULL, HOLIDAY }
     }

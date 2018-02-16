@@ -9,7 +9,6 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
-import org.parceler.Parcels
 import javax.inject.Inject
 
 class DeliverySlotPickerActivity : BaseActivity(R.layout.delivery_slot_picker_activity) {
@@ -42,7 +41,7 @@ class DeliverySlotPickerActivity : BaseActivity(R.layout.delivery_slot_picker_ac
     }
 
     private fun deliverySlotSelected(item: UiDeliverySlotItem) {
-        setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_RESULT_SLOT, Parcels.wrap(item.slot)) })
+        setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_RESULT_SLOT, item.slot) })
         finish()
     }
 

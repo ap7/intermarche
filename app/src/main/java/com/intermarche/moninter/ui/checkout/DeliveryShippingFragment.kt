@@ -9,13 +9,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
-import org.parceler.Parcels
 import javax.inject.Inject
 
 class DeliveryShippingFragment : Fragment() {
@@ -83,7 +82,7 @@ class DeliveryShippingFragment : Fragment() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (SLOT_PICKER_REQUEST_CODE == requestCode && Activity.RESULT_OK == resultCode) {
-            val pickedTimeSlot = Parcels.unwrap<DeliveryMethod.TimeSlot>(data?.getParcelableExtra(DeliverySlotPickerActivity.EXTRA_RESULT_SLOT))
+            val pickedTimeSlot = data!!.getParcelableExtra<DeliveryMethod.TimeSlot>(DeliverySlotPickerActivity.EXTRA_RESULT_SLOT)
             viewModel.updateSlot(Store.AccessMode.SHIPPING, pickedTimeSlot)
         }
     }

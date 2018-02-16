@@ -21,8 +21,8 @@ import com.intermarche.moninter.ui.shared.views.SmoothScrollLinearLayoutManager
 import com.intermarche.moninter.utils.FontProvider
 import com.intermarche.moninter.utils.FontProvider.FontType
 import com.intermarche.moninter.utils.inflate
+import com.intermarche.moninter.utils.toJavaArrayList
 import com.intermarche.moninter.utils.unsafeLazy
-import org.parceler.Parcels
 
 
 class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
@@ -51,7 +51,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             val fragment = QuantityPickerDialog()
 
             fragment.arguments = Bundle().apply {
-                putParcelable(ARG_PRODUCT, Parcels.wrap(product))
+                putParcelable(ARG_PRODUCT, product)
                 putInt(ARG_PRODUCT_QUANTITY_SELECTED, quantity ?: 0)
             }
             return fragment
@@ -77,7 +77,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         super.onCreate(savedInstanceState)
 
         if (arguments != null) {
-            product = Parcels.unwrap(arguments.getParcelable(ARG_PRODUCT))
+            product = arguments.getParcelable(ARG_PRODUCT)
             itemSelected = arguments.getInt(ARG_PRODUCT_QUANTITY_SELECTED)
 
         }
@@ -140,13 +140,13 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putParcelable(STATE_RECYCLERVIEW, recyclerView.layoutManager.onSaveInstanceState())
-        outState.putParcelable(STATE_ADAPTER, adapter.onSaveInstanceState())
+        outState.putParcelableArrayList(STATE_ADAPTER, adapter.onSaveInstanceState().toJavaArrayList())
     }
 
     override fun onViewStateRestored(savedInstanceState: Bundle?) {
         super.onViewStateRestored(savedInstanceState)
         if (savedInstanceState != null) {
-            adapter.onRestoreInstanceState(savedInstanceState.getParcelable(STATE_ADAPTER))
+            adapter.onRestoreInstanceState(savedInstanceState.getParcelableArrayList<Item>(STATE_ADAPTER))
             recyclerView.layoutManager.onRestoreInstanceState(savedInstanceState.getParcelable(STATE_RECYCLERVIEW))
         }
     }

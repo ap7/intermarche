@@ -21,7 +21,6 @@ import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
-import org.parceler.Parcels
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -31,7 +30,7 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
         private val ARG_CATEGORY = "x-category"
 
         fun createIntent(source: Activity, category: ProductCategory) = source.intentFor<ProductShelvesActivity>().apply {
-            putExtra(ARG_CATEGORY, Parcels.wrap(category))
+            putExtra(ARG_CATEGORY, category)
         }
     }
 
@@ -58,7 +57,7 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        parentCategory = Parcels.unwrap(intent.extras.getParcelable(ARG_CATEGORY))
+        parentCategory = intent.extras.getParcelable(ARG_CATEGORY)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = parentCategory.name
     }

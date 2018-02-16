@@ -22,7 +22,6 @@ import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import org.parceler.Parcels
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -32,7 +31,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
         private val ARG_CATEGORY = "x-category"
 
         fun newInstance(category: ProductCategory) = ProductFamilyFragment().apply {
-            arguments = Bundle().apply { putParcelable(ARG_CATEGORY, Parcels.wrap(category)) }
+            arguments = Bundle().apply { putParcelable(ARG_CATEGORY, category) }
         }
     }
 
@@ -55,7 +54,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        parentCategory = Parcels.unwrap(arguments.getParcelable(ARG_CATEGORY))
+        parentCategory = arguments.getParcelable(ARG_CATEGORY)
     }
 
     override fun onAttach(context: Context?) {

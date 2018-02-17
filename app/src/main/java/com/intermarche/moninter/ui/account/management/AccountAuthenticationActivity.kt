@@ -8,7 +8,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.signin.SignInActivity
+import com.intermarche.moninter.ui.account.signin.LegacySignInActivity
 import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
@@ -88,7 +88,7 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
                 loginButton.startAnimation()
                 ItmConnectActivity.start(this, AUTH_REQUEST_CODE)
             } else {
-                SignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, OLD_SIGNIN_REQUEST_CODE)
+                LegacySignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, OLD_SIGNIN_REQUEST_CODE)
             }
         }
         registerButton.setOnClickListener { goTo(SignUpEmailActivity.createIntent(this)) }

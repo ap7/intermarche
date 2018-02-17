@@ -31,6 +31,9 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
     override var countTotal: Int = 0
         private set
 
+    override var hasContentChanged: Boolean = false
+        private set
+
     init {
         setItems(items)
     }
@@ -66,7 +69,8 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
 
     override fun setItems(items: Collection<Item>) {
         lock.write {
-            reset()
+            val previousItems = reset()
+            hasContentChanged = !previousItems.isEqualTo(items)
             items.forEach { item -> addOrUpdateProduct(item.product, item.units) }
             listeners.forEach { it.onReset(items) }
         }

@@ -3,21 +3,16 @@ package com.intermarche.moninter
 import com.google.common.truth.Expect
 import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.local.AuthStateManager
-import com.intermarche.moninter.data.network.account.signin.SignInService
+import com.intermarche.moninter.data.network.account.signin.LegacySignInService
 import com.intermarche.moninter.data.network.cart.MemoryShoppingCartEventRepository
-import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
-import com.intermarche.moninter.data.network.cart.ShoppingCartApi
-import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson
-import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson
-import com.intermarche.moninter.data.network.cart.toJson
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
-import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.Product
@@ -26,14 +21,10 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.network.CurrentThreadExecutor
-import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import io.reactivex.Completable
-import io.reactivex.Single
-import io.reactivex.observers.TestObserver
 import io.reactivex.schedulers.Schedulers
+import io.reactivex.subjects.BehaviorSubject
 import net.openid.appauth.AuthState
 import org.junit.Before
 import org.junit.Rule
@@ -46,12 +37,11 @@ import org.threeten.bp.LocalDateTime
 @RunWith(MockitoJUnitRunner::class)
 class ItmUserSessionTest {
 
-    @Mock private lateinit var signInService: SignInService
-    @Mock private lateinit var api: ShoppingCartApi
+    @Mock private lateinit var signInService: LegacySignInService
+    @Mock private lateinit var lifecycleSyncer: AppLifecycleSyncer
     private lateinit var authStateManager: AuthStateManager
     private lateinit var onlinePreferences: MemoryOnlinePreferences
     private lateinit var shoppingCart: ShoppingCart
-    private lateinit var syncer: NetworkShoppingCartSyncer
     private lateinit var userSession: ItmUserSession
     private lateinit var eventRepository: ShoppingCartEventRepository
     private lateinit var synchronizedItems: ShoppingCartSyncer.SynchronizedItems
@@ -61,9 +51,6 @@ class ItmUserSessionTest {
     val expect: Expect = Expect.create()
 
     companion object {
-        private val event1 = Event("id1", "privateData1", 1)
-        private val event2 = Event("id2", "privateData2", 2)
-
         private val puProduct = Product(ean13 = "3571492480009",
                                         volume = 130,
                                         brand = "labeyrie",
@@ -106,23 +93,18 @@ class ItmUserSessionTest {
     @Before
     fun before() {
         ItmSchedulers.init(Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline())
+        given(lifecycleSyncer.observeLifecycleEventResult()).willReturn(BehaviorSubject.create { emitter -> emitter.onNext(AppLifecycleSyncer.Event.SignOut(true)) })
         authStateManager = AuthStateManager(preferencesStorage)
         eventRepository = MemoryShoppingCartEventRepository()
-        syncer = NetworkShoppingCartSyncer(api, eventRepository, CurrentThreadExecutor())
         onlinePreferences = MemoryOnlinePreferences()
         shoppingCart = MemoryShoppingCart(listOf())
         userSession = ItmUserSession(signInService,
                                      onlinePreferences,
                                      authStateManager,
-                                     syncer,
+                                     lifecycleSyncer,
                                      shoppingCart)
 
         synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
-        given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> {
-                it.onSuccess(ShoppingCartJson((synchronizedItems as ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems).lastSynchronizedDateTime.toJson(), listOf()))
-            }
-        }
     }
 
     @Test
@@ -134,7 +116,7 @@ class ItmUserSessionTest {
         expect.that(shoppingCart).isNotEmpty()
 
         //when
-        userSession.signOut()
+        userSession.signOut().test()
 
         //then
         expect.that(shoppingCart).isEmpty()
@@ -146,7 +128,7 @@ class ItmUserSessionTest {
         onlinePreferences.hasAccount = true
 
         //when
-        userSession.signOut()
+        userSession.signOut().test()
 
         //then
         expect.that(onlinePreferences.containsAccount()).isFalse()
@@ -159,7 +141,7 @@ class ItmUserSessionTest {
         onlinePreferences.hasAuthProfile = true
 
         //when
-        userSession.signOut()
+        userSession.signOut().test()
 
         //then
         expect.that(onlinePreferences.containsAuthProfile()).isFalse()
@@ -171,24 +153,10 @@ class ItmUserSessionTest {
         onlinePreferences.hasLoyaltyStore = true
 
         //when
-        userSession.signOut()
+        userSession.signOut().test()
 
         //then
         expect.that(onlinePreferences.containsLoyaltyStore()).isFalse()
-    }
-
-    @Test
-    fun should_clear_events_when_sign_out() {
-        //given
-        eventRepository.newEvent(event1)
-        eventRepository.newEvent(event2)
-
-        //when
-        userSession.signOut()
-
-        //then
-        val events = eventRepository.observePendingEvents().blockingFirst()
-        expect.that(events).isEmpty()
     }
 
     @Test
@@ -199,30 +167,10 @@ class ItmUserSessionTest {
         authStateManager.replace(mockState)
 
         //when
-        userSession.signOut()
+        userSession.signOut().test()
 
         //then
         expect.that(authStateManager.containsState()).isFalse()
-    }
-
-    @Test
-    fun should_trigger_sync_event_on_sign_in() {
-
-        //given
-        val observer = TestObserver<ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems>()
-        syncer.observeSynchronizedItems().subscribe(observer)
-        given(signInService.signIn(any(), any())).willReturn(Completable.complete())
-
-        //when
-        val observerSignIn = TestObserver<Unit>()
-        userSession.signIn("user", "psw").subscribe(observerSignIn)
-        observerSignIn.assertComplete()
-        observerSignIn.assertNoErrors()
-
-        //then
-        observer.assertValueCount(2)
-        observer.assertNotComplete()
-        observer.assertNoErrors()
     }
 
     class MemoryOnlinePreferences : OnlinePreferences {

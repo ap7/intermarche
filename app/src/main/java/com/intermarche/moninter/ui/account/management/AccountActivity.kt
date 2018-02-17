@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
 import android.content.ComponentName
+import android.content.DialogInterface
 import android.net.Uri
 import android.os.Bundle
 import android.support.customtabs.CustomTabsCallback
@@ -16,6 +17,8 @@ import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.fullName
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
@@ -53,8 +56,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
     private val disposable = CompositeDisposable()
 
-    @Inject
-    lateinit var viewModel: AccountViewModel
+    @Inject lateinit var viewModel: AccountViewModel
 
     private lateinit var customTabsLogoutHelper: CustomTabsLogoutHelper
 
@@ -80,7 +82,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.account_menu_signout -> showLogoutDialog()
+            R.id.account_menu_signout -> showSignOutDialog()
         }
         return super.onOptionsItemSelected(item)
     }
@@ -91,7 +93,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     }
 
     override fun onDestroy() {
-        disposable.dispose()
+        disposable.clear()
         super.onDestroy()
     }
 
@@ -108,31 +110,40 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     private fun initCustomTabsForLogout() {
         customTabsLogoutHelper = CustomTabsLogoutHelper(this,
                                                         viewModel.getEndSessionUrl(),
-                                                        {
-                                                            viewModel.signOut()
-                                                            goTo(createIntent(this@AccountActivity, false))
-                                                        })
+                                                        { goTo(createIntent(this@AccountActivity, false)) })
     }
 
-    private fun showLogoutDialog() {
+    private fun showSignOutDialog() {
         alertDialog = showAlertDialog {
             setTitle(R.string.account_signout_title)
             setMessage(R.string.account_signout_msg)
             setCancelable(false)
-            setPositiveButton(R.string.confirm) { dialog, _ ->
-                dialog.dismiss()
-                customTabsLogoutHelper.startCustomTabsForLogout()
-                finish()
-            }
+            setPositiveButton(R.string.confirm) { dialog, _ -> signOut(dialog) }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
         }
     }
 
     private fun showStoreUpdatedDialog() {
         alertDialog = showAlertDialog {
-            setTitle(R.string.account_profile_store_updated)
+            setTitle(R.string.account_profile_store_updated_dialog_title)
+            setMessage(R.string.account_profile_store_updated_dialog_msg)
             setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
+    }
+
+    private fun signOut(dialog: DialogInterface) {
+        disposable += viewModel.signOut()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doFinally { dialog.dismiss() }
+                .subscribe({
+                               customTabsLogoutHelper.startCustomTabsForLogout()
+                               finish()
+                           },
+                           { error ->
+                               Timber.w(error)
+                               finish()
+                           })
     }
 }
 

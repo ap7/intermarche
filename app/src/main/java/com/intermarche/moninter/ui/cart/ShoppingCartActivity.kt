@@ -26,8 +26,8 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountCompleteFormActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
-import com.intermarche.moninter.ui.checkout.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
+import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
@@ -90,8 +90,17 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         when (requestCode) {
             AUTH_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
-                    if (data!!.getBooleanExtra(CheckoutAuthenticationActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
-                        showStoreChangedDialog()
+                    data!!.let {
+                        val hasStoreChanged = it.getBooleanExtra(CheckoutAuthenticationActivity.NEED_STORE_UPDATED_NOTIFICATION, false)
+                        val hasCartContentChanged = it.getBooleanExtra(CheckoutAuthenticationActivity.NEED_CART_CONTENT_CHANGED_NOTIFICATION, false)
+                        if (hasStoreChanged) {
+                            showStoreChangedDialog()
+                        } else {
+                            if (hasCartContentChanged) showCartChangedDialog() else validateCart()
+                        }
+
+                    }
+
                 } else {
                     showAuthenticationFailedSnackBar()
                 }
@@ -179,7 +188,15 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     private fun showStoreChangedDialog() {
         dialog = showAlertDialog {
             setTitle(R.string.shopping_cart_authentication_store_changed_title)
-            setMessage(R.string.shopping_cart_authentication_store_changed)
+            setMessage(R.string.shopping_cart_authentication_store_changed_msg)
+            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+        }
+    }
+
+    private fun showCartChangedDialog() {
+        dialog = showAlertDialog {
+            setTitle(R.string.shopping_cart_authentication_cart_changed_title)
+            setMessage(R.string.shopping_cart_authentication_cart_changed_msg)
             setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
     }
@@ -247,7 +264,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     /* ******************* */
 
     private fun validateUserStatus() {
-        if (viewModel.isSignedIn()) {
+        if (viewModel.isUserSignedIn()) {
             disposables += viewModel.observeAccount()
                     .subscribe { account ->
                         if (account.isMinimal) showAccountCompletionDialog() else validateCart()
@@ -307,8 +324,14 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun tokenRefreshFailedLogOutUser() {
         toast(R.string.error_not_authorized)
-        viewModel.signOut()
-        finish()
+        viewModel.signOut().subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ finish() },
+                           { error ->
+                               Timber.w(error)
+                               finish()
+                           })
+
     }
 
     private fun attemptLogin() {

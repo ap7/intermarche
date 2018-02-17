@@ -65,7 +65,7 @@ class LoadingButton : AppCompatButton {
     override fun setText(text: CharSequence?, type: BufferType?) {
         super.setText(text, type)
         if (!text.isNullOrBlank()) {
-            params?.text = text.toString()
+            params.text = text.toString()
         }
     }
 
@@ -140,7 +140,7 @@ class LoadingButton : AppCompatButton {
         when {
             newValue && state != State.PROGRESS -> startAnimation()
             !newValue && state == State.PROGRESS -> revertAnimation()
-            // other cases correspond to setLoading(true) when already in_progress, and setLoading(false) when IDLE/STOPPED
+        // other cases correspond to setLoading(true) when already in_progress, and setLoading(false) when IDLE/STOPPED
         }
     }
 }

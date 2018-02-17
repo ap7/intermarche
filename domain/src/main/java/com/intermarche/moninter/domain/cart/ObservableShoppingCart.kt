@@ -9,7 +9,7 @@ import io.reactivex.ObservableEmitter
 class ObservableShoppingCart(private val shoppingCart: ShoppingCart) : ShoppingCart by shoppingCart {
 
     private fun emitNewState(emitter: ObservableEmitter<ShoppingCartModel>) {
-        if (!emitter.isDisposed) emitter.onNext(ShoppingCartModel(totalPrice, countUnique, getItems()))
+        if (!emitter.isDisposed) emitter.onNext(ShoppingCartModel(totalPrice, countUnique, getItems(), hasContentChanged))
     }
 
     fun observe(): Observable<ShoppingCartModel> {
@@ -32,4 +32,4 @@ fun ShoppingCart.asObservable() = when (this) {
     else -> ObservableShoppingCart(this)
 }.observe()
 
-data class ShoppingCartModel(val price: Double, val itemCount: Int, val products: Collection<Item>)
+data class ShoppingCartModel(val price: Double, val itemCount: Int, val products: Collection<Item>, val hasProductsChanged: Boolean)

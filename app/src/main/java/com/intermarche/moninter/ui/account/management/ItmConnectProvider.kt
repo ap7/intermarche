@@ -5,6 +5,7 @@ import android.net.Uri
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.account.ItmConnectService
+import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.internal.operators.single.SingleCreate
@@ -17,7 +18,8 @@ import net.openid.appauth.ResponseTypeValues
 
 class ItmConnectProvider(val authStateManager: AuthStateManager,
                          val authorizationService: AuthorizationService,
-                         private val itmConnectService: ItmConnectService) {
+                         private val itmConnectService: ItmConnectService,
+                         private val lifecycleSyncer: AppLifecycleSyncer) {
 
     //================================================
     // Fields
@@ -73,9 +75,10 @@ class ItmConnectProvider(val authStateManager: AuthStateManager,
         return authorizationService.getAuthorizationRequestIntent(authRequestBuilder.build(), builder.build())
     }
 
-    fun loadUserInfo() = itmConnectService.loadUserInfo()
+    fun loadUserInfo(): Completable = itmConnectService.loadUserInfo()
+            .doOnComplete { lifecycleSyncer.processLifecycleEvent(AppLifecycleSyncer.Event.SignIn()) }
 
 }
 
-const private val AUTH_CLIENT_ID = "red-mobile"
-const private val AUTH_REDIRECT_URI = "com.intermarche.moninter://oauth2callback"
+private const val AUTH_CLIENT_ID = "red-mobile"
+private const val AUTH_REDIRECT_URI = "com.intermarche.moninter://oauth2callback"

@@ -95,7 +95,7 @@
                   android:launchMode="singleTop"
                   android:parentActivityName=".ui.account.loyalty.LoyaltyFormActivity"/>
 
-        <activity android:name=".ui.account.signin.SignInActivity"/>
+        <activity android:name=".ui.account.signin.LegacySignInActivity"/>
 
         <activity android:name=".ui.account.signup.SignUpEmailActivity"
                   android:label="@string/signup_email_title"
@@ -112,7 +112,7 @@
         <activity android:name=".ui.account.signup.SignUpSuccessActivity"
                   android:label="@string/signup_success_title"/>
 
-        <activity android:name=".ui.checkout.CheckoutAuthenticationActivity"
+        <activity android:name=".ui.checkout.auth.CheckoutAuthenticationActivity"
                   android:label="@string/checkout_authentication_title"/>
 
         <activity android:name=".ui.checkout.CheckoutInstructionsActivity"

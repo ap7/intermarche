@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.auth
 
 import android.app.Activity
 import android.content.Intent
@@ -8,14 +8,13 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.StoreUpdatesTracker
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
-import com.intermarche.moninter.ui.account.signin.SignInActivity
+import com.intermarche.moninter.ui.account.signin.LegacySignInActivity
 import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
@@ -35,6 +34,7 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
 
     companion object {
         const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
+        const val NEED_CART_CONTENT_CHANGED_NOTIFICATION = "NEED_CART_CONTENT_CHANGED_NOTIFICATION"
 
         fun start(source: Activity, requestCode: Int) {
             source.startActivityForResult(source.intentFor<CheckoutAuthenticationActivity>(), requestCode)
@@ -54,7 +54,7 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
 
     private val isItmConnectActivated = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)
 
-    @Inject lateinit var storeUpdatesTracker: StoreUpdatesTracker
+    @Inject lateinit var viewModel: CheckoutAuthenticationViewModel
 
     var disposables = CompositeDisposable()
 
@@ -75,34 +75,23 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        signInButton.revertAnimation()
         when (requestCode) {
             AUTH_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
-                    finishAfterSuccessfulSignIn()
+                    checkForStoreAndCartUpdates()
                 } else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
+                    signInButton.revertAnimation()
                     displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
                 }
             OLD_SIGNIN_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) {
-                finishAfterSuccessfulSignIn()
+                checkForStoreAndCartUpdates()
             }
             else -> super.onActivityResult(requestCode, resultCode, data)
         }
     }
 
-    private fun finishAfterSuccessfulSignIn() {
-        disposables += storeUpdatesTracker.observeUpdatesSubject()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe { isStoreUpdated ->
-                    setResult(RESULT_OK, Intent().apply { putExtra(NEED_STORE_UPDATED_NOTIFICATION, isStoreUpdated) })
-                    finish()
-                }
-    }
-
     override fun onDestroy() {
         disposables.clear()
-        storeUpdatesTracker.release()
         super.onDestroy()
     }
 
@@ -121,7 +110,7 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
                 signInButton.startAnimation()
                 ItmConnectActivity.start(this, AUTH_REQUEST_CODE)
             } else {
-                SignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, OLD_SIGNIN_REQUEST_CODE)
+                LegacySignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, OLD_SIGNIN_REQUEST_CODE)
             }
         }
         signUpButton.setOnClickListener {
@@ -129,6 +118,25 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
             finish()
         }
     }
+
+    private fun checkForStoreAndCartUpdates() {
+        disposables += viewModel.observeStoreOrCartUpdates()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { (hasContentChanged, hasStoreBeenUpdated) ->
+                    finishAfterSuccessfulSignIn(hasStoreBeenUpdated, hasContentChanged)
+                }
+    }
+
+    private fun finishAfterSuccessfulSignIn(hasStoreBeenUpdated: Boolean, hasContentChanged: Boolean) {
+        signInButton.revertAnimation()
+        setResult(RESULT_OK, Intent().apply {
+            putExtra(NEED_STORE_UPDATED_NOTIFICATION, hasStoreBeenUpdated)
+            putExtra(NEED_CART_CONTENT_CHANGED_NOTIFICATION, hasContentChanged)
+        })
+        finish()
+    }
+
 
 }
 

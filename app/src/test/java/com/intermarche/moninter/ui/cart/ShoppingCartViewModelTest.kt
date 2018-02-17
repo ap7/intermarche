@@ -10,9 +10,9 @@ import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.product.Product
@@ -31,6 +31,7 @@ import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.then
 import io.reactivex.Single
@@ -53,7 +54,7 @@ class ShoppingCartViewModelTest {
     @Mock lateinit var sharedPreferencesStorage: PreferencesStorage
     @Mock lateinit var userSession: UserSession
     @Mock lateinit var checkoutRepository: CheckoutRepository
-    @Mock lateinit var shoppingCartSyncer: ShoppingCartSyncer
+    @Mock lateinit var appLifecycleSyncer: AppLifecycleSyncer
 
     private fun checkoutMethods(deliveryMethod: Map<AccessMode, DeliveryMethod>) = DeliveryMethods(isDiscountActive = false,
                                                                                                    isLoyaltyActive = false,
@@ -129,7 +130,37 @@ class ShoppingCartViewModelTest {
                                           userProfile = userProfile,
                                           userSession = userSession,
                                           checkoutRepository = checkoutRepository,
-                                          shoppingCartSyncer = shoppingCartSyncer)
+                                          appLifecycleSyncer = appLifecycleSyncer)
+    }
+
+    @Test
+    fun should_instantiating_trigger_shopping_cart_opening_event_when_user_signed_in() {
+        //given
+        given(userSession.isSignedIn()).willAnswer { true }
+        //when
+        ShoppingCartViewModel(shoppingCart = mock(),
+                              locale = mock(),
+                              userProfile = mock(),
+                              userSession = userSession,
+                              checkoutRepository = mock(),
+                              appLifecycleSyncer = appLifecycleSyncer)
+        //then
+        then(appLifecycleSyncer).should(once()).processLifecycleEvent(any(AppLifecycleSyncer.Event.ShoppingCartOpening()))
+    }
+
+    @Test
+    fun should_instantiating_not_trigger_shopping_cart_opening_event_when_user_signed_out() {
+        //given
+        given(userSession.isSignedIn()).willAnswer { false }
+        //when
+        ShoppingCartViewModel(shoppingCart = mock(),
+                              locale = mock(),
+                              userProfile = mock(),
+                              userSession = userSession,
+                              checkoutRepository = mock(),
+                              appLifecycleSyncer = appLifecycleSyncer)
+        //then
+        then(appLifecycleSyncer).should(never()).processLifecycleEvent(any(AppLifecycleSyncer.Event.ShoppingCartOpening()))
     }
 
     @Test
@@ -229,7 +260,7 @@ class ShoppingCartViewModelTest {
         //given
         given(userSession.isSignedIn()).willReturn(false)
         //when
-        val isLoggedIn = viewModel.isSignedIn()
+        val isLoggedIn = viewModel.isUserSignedIn()
         //then
         Truth.assertThat(isLoggedIn).isFalse()
     }
@@ -239,7 +270,7 @@ class ShoppingCartViewModelTest {
         //given
         given(userSession.isSignedIn()).willReturn(true)
         //when
-        val isLoggedIn = viewModel.isSignedIn()
+        val isLoggedIn = viewModel.isUserSignedIn()
         //then
         Truth.assertThat(isLoggedIn).isTrue()
     }
@@ -264,7 +295,7 @@ class ShoppingCartViewModelTest {
                                               userProfile = userProfile,
                                               userSession = userSession,
                                               checkoutRepository = checkoutRepository,
-                                              shoppingCartSyncer = shoppingCartSyncer)
+                                              appLifecycleSyncer = appLifecycleSyncer)
         //when
         viewModel.observeAccount().test()
                 //then

@@ -1,28 +1,18 @@
 package com.intermarche.moninter.ui.account.signin
 
-import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.core.StoreUpdatesTracker
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.ext.rx.safeSubscribe
-import io.reactivex.Completable
+import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
+import io.reactivex.Single
 
-class SignInViewModel(private val userSession: UserSession, localPreferences: LocalPreferences) {
-
-    private var localStore = localPreferences.getDriveStore()
-    var storeUpdated = false
-
-    init {
-        observeStore(localPreferences)
-    }
+class SignInViewModel(private val userSession: UserSession,
+                      private val appLifecycleSyncer: AppLifecycleSyncer,
+                      private val storeUpdatesTracker: StoreUpdatesTracker) {
 
 
-    private fun observeStore(localPreferences: LocalPreferences) {
-        localPreferences.observeStore()
-                .safeSubscribe { store ->
-                    storeUpdated = store != localStore
-                }
-    }
-
-    fun signIn(email: String, password: String): Completable {
+    fun signIn(email: String, password: String): Single<Boolean> {
         return userSession.signIn(email, password)
+                .doOnComplete { appLifecycleSyncer.processLifecycleEvent(AppLifecycleSyncer.Event.SignIn()) }
+                .andThen(storeUpdatesTracker.observeUpdatesSubject().firstOrError())
     }
 }

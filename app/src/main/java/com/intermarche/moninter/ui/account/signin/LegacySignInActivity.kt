@@ -15,7 +15,6 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.Field
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
-import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -29,7 +28,7 @@ import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
 
-class SignInActivity : BaseActivity(R.layout.signin_activity) {
+class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
 
     companion object {
         const val EXTRA_TITLE_RESOURCE = "EXTRA_TITLE_RESOURCE"
@@ -38,7 +37,7 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
 
 
         fun createIntent(source: Activity, titleId: Int = R.string.signin_default_title, descId: Int = R.string.signin_default_desc): Intent {
-            return source.intentFor<SignInActivity>().apply {
+            return source.intentFor<LegacySignInActivity>().apply {
                 putExtra(EXTRA_TITLE_RESOURCE, titleId)
                 putExtra(EXTRA_DESC_RESOURCE, descId)
             }
@@ -104,8 +103,8 @@ class SignInActivity : BaseActivity(R.layout.signin_activity) {
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe { signInNextButton.startAnimation() }
                 .doFinally { signInNextButton.revertAnimation() }
-                .subscribe({
-                               setResult(RESULT_OK, Intent().apply { putExtra(NEED_STORE_UPDATED_NOTIFICATION, viewModel.storeUpdated) })
+                .subscribe({ hasStoreBeenUpdated ->
+                               setResult(RESULT_OK, Intent().apply { putExtra(NEED_STORE_UPDATED_NOTIFICATION, hasStoreBeenUpdated) })
                                finish()
                            },
                            { t ->

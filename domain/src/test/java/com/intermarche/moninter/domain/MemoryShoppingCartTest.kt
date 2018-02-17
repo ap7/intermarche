@@ -7,10 +7,12 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartModel
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.cart.asObservable
+import com.intermarche.moninter.domain.cart.isEqualTo
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
+import com.intermarche.moninter.utils.fullMock
 import io.reactivex.observers.TestObserver
 import org.junit.Before
 import org.junit.Rule
@@ -20,7 +22,7 @@ class MemoryShoppingCartTest {
 
     @Rule
     @JvmField
-    val expect = Expect.create()
+    val expect: Expect = Expect.create()
 
     private lateinit var shoppingCart: ShoppingCart
     private val puProduct = Product(ean13 = "3571492480009",
@@ -262,5 +264,110 @@ class MemoryShoppingCartTest {
                     && items.toList() == shoppingCart.toList()
         }
         observer.assertNotComplete()
+    }
+
+    @Test
+    fun should_prodcut_is_equal_be_true() {
+
+        val isEqual = puProduct.isEqualTo(Product(ean13 = "3571492480009",
+                                                  volume = 130,
+                                                  brand = "",
+                                                  label = "",
+                                                  conditioning = "",
+                                                  price = 0.0,
+                                                  minQuantity = 0,
+                                                  maxQuantity = 0,
+                                                  stock = 0,
+                                                  quantityInterval = 0,
+                                                  measureUnit = "",
+                                                  measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 57.15),
+                                                  type = PU,
+                                                  imageUrl = "",
+                                                  stockFlag = false))
+        expect.that(isEqual).isTrue()
+    }
+
+    @Test
+    fun should_prodcut_is_equal_be_false_when_ean13_is_different() {
+
+        val isEqual = puProduct.isEqualTo(Product(ean13 = "DifferentEan13",
+                                                  volume = 130,
+                                                  brand = "",
+                                                  label = "",
+                                                  conditioning = "",
+                                                  price = 0.0,
+                                                  minQuantity = 0,
+                                                  maxQuantity = 0,
+                                                  stock = 0,
+                                                  quantityInterval = 0,
+                                                  measureUnit = "",
+                                                  measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 57.15),
+                                                  type = PU,
+                                                  imageUrl = "",
+                                                  stockFlag = false))
+        expect.that(isEqual).isFalse()
+    }
+
+    @Test
+    fun should_item_is_equal_be_true() {
+        val isEqual = ShoppingCart.Item(puProduct, 2, 2.0, 5)
+                .isEqualTo(ShoppingCart.Item(puProduct, 2, 2.0, 5))
+        expect.that(isEqual).isTrue()
+    }
+
+    @Test
+    fun should_item_is_equal_be_false_when_price_is_different() {
+        val isEqual = ShoppingCart.Item(puProduct, 2, 2.0, 5)
+                .isEqualTo(ShoppingCart.Item(puProduct, 2, 4.0, 5))
+        expect.that(isEqual).isFalse()
+    }
+
+    @Test
+    fun should_item_is_equal_be_false_when_quantity_is_different() {
+        val isEqual = ShoppingCart.Item(puProduct, 2, 2.0, 5)
+                .isEqualTo(ShoppingCart.Item(puProduct, 6, 2.0, 5))
+        expect.that(isEqual).isFalse()
+    }
+
+    @Test
+    fun should_item_is_equal_be_false_when_units_is_different() {
+        val isEqual = ShoppingCart.Item(puProduct, 2, 2.0, 5)
+                .isEqualTo(ShoppingCart.Item(puProduct, 2, 2.0, 10))
+        expect.that(isEqual).isFalse()
+    }
+
+    @Test
+    fun should_items_be_equal_when_empty() {
+        val isEqual = listOf<ShoppingCart.Item>()
+                .isEqualTo(listOf<ShoppingCart.Item>())
+        expect.that(isEqual).isTrue()
+    }
+
+    @Test
+    fun should_items_be_equal_when_same() {
+        val product1 = fullMock<ShoppingCart.Item>()
+        val isEqual = listOf<ShoppingCart.Item>(product1)
+                .isEqualTo(listOf<ShoppingCart.Item>(product1))
+        expect.that(isEqual).isTrue()
+    }
+
+    @Test
+    fun should_items_be_equal_when_same_but_not_in_same_order() {
+        val product1 = fullMock<ShoppingCart.Item>()
+        val product2 = fullMock<ShoppingCart.Item>()
+        val product3 = fullMock<ShoppingCart.Item>()
+        val isEqual = listOf<ShoppingCart.Item>(product1, product2, product3)
+                .isEqualTo(listOf<ShoppingCart.Item>(product3, product2, product1))
+        expect.that(isEqual).isTrue()
+    }
+
+    @Test
+    fun should_items_not_be_equal_when_size_different() {
+        val product1 = fullMock<ShoppingCart.Item>()
+        val product2 = fullMock<ShoppingCart.Item>()
+        val product3 = fullMock<ShoppingCart.Item>()
+        val isEqual = listOf<ShoppingCart.Item>(product1, product2, product3)
+                .isEqualTo(listOf<ShoppingCart.Item>(product3, product2))
+        expect.that(isEqual).isFalse()
     }
 }

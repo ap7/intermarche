@@ -15,7 +15,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationActivity
 import com.intermarche.moninter.ui.account.management.AccountProfileActivity
-import com.intermarche.moninter.ui.account.signin.SignInActivity
+import com.intermarche.moninter.ui.account.signin.LegacySignInActivity
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
@@ -65,7 +65,7 @@ class RouterActivity : BaseActivity() {
                     if (isItmConnectActivated) {
                         LoyaltyAuthenticationActivity.start(this, titleResource, SIGNIN_REQUEST_CODE)
                     } else {
-                        SignInActivity.start(this, titleResource, descResource, SIGNIN_REQUEST_CODE)
+                        LegacySignInActivity.start(this, titleResource, descResource, SIGNIN_REQUEST_CODE)
                     }
                 }
                 LoyaltyLinkingActivity::class.java.name -> {
@@ -74,7 +74,7 @@ class RouterActivity : BaseActivity() {
                     if (isItmConnectActivated) {
                         LoyaltyAuthenticationActivity.start(this, titleResource, SIGNIN_REQUEST_CODE)
                     } else {
-                        SignInActivity.start(this, titleResource, descResource, SIGNIN_REQUEST_CODE)
+                        LegacySignInActivity.start(this, titleResource, descResource, SIGNIN_REQUEST_CODE)
                     }
                 }
                 LoyaltyActivity::class.java.name -> {
@@ -103,9 +103,9 @@ class RouterActivity : BaseActivity() {
         if (requestCode == SIGNIN_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
             val targetClassName = targetActivity.component.className
             when (targetClassName) {
-                LoyaltyActivity::class.java.name -> targetActivity.putExtra(LoyaltyActivity.NEED_STORE_UPDATED_NOTIFICATION, data?.getBooleanExtra(SignInActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
+                LoyaltyActivity::class.java.name -> targetActivity.putExtra(LoyaltyActivity.NEED_STORE_UPDATED_NOTIFICATION, data?.getBooleanExtra(LegacySignInActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
 
-                LoyaltyLinkingActivity::class.java.name -> targetActivity.putExtra(LoyaltyLinkingActivity.NEED_STORE_UPDATED_NOTIFICATION, data?.getBooleanExtra(SignInActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
+                LoyaltyLinkingActivity::class.java.name -> targetActivity.putExtra(LoyaltyLinkingActivity.NEED_STORE_UPDATED_NOTIFICATION, data?.getBooleanExtra(LegacySignInActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
 
             }
             startActivity(targetActivity)

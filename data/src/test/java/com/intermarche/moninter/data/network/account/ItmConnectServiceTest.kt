@@ -2,11 +2,10 @@ package com.intermarche.moninter.data.network.account
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.local.AuthStateManager
-import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.StoreDetailsJson
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.utils.any
@@ -28,10 +27,9 @@ class ItmConnectServiceTest {
     @Mock lateinit var accountService: AccountService
     @Mock lateinit var storeApi: StoreApi
     @Mock lateinit var onlinePreferences: OnlinePreferences
-    @Mock lateinit var userProfile: UserProfile
+    @Mock lateinit var localPreferences: LocalPreferences
     @Mock lateinit var authStateManager: AuthStateManager
     @Mock lateinit var currentState: AuthState
-    @Mock lateinit var syncer: NetworkShoppingCartSyncer
     val gson = Gson()
 
     lateinit var itmConnectService: ItmConnectService
@@ -62,8 +60,7 @@ class ItmConnectServiceTest {
         itmConnectService = ItmConnectService(accountService = accountService,
                                               storeApi = storeApi,
                                               onlinePreferences = onlinePreferences,
-                                              userProfile = userProfile,
-                                              syncer = syncer,
+                                              localPreferences = localPreferences,
                                               authStateManager = authStateManager,
                                               gson = gson)
     }
@@ -111,16 +108,6 @@ class ItmConnectServiceTest {
     }
 
     @Test
-    fun should_trigger_sync_when_get_account_success() {
-        //given
-        given(accountService.getAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
-        //when
-        itmConnectService.loadUserInfo().test()
-        //then
-        Mockito.verify(syncer, once()).sync()
-    }
-
-    @Test
     fun should_request_store_details_when_get_account_success() {
         //given
         given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.create { emitter -> emitter.onSuccess(account) })
@@ -138,7 +125,7 @@ class ItmConnectServiceTest {
         //when
         itmConnectService.loadUserInfo().test()
         //then
-        Mockito.verify(userProfile, once()).saveDriveStore(any())
+        Mockito.verify(localPreferences, once()).saveDriveStore(any())
     }
 
 

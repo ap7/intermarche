@@ -9,12 +9,13 @@ import com.intermarche.moninter.domain.product.Product
 
 class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
                          networkInfoStream: NetworkInfoStream,
-                         private val syncer: ShoppingCartSyncer) : ShoppingCart by shoppingCart, OnShoppingCartChangeListener {
+                         private val syncer: ShoppingCartSyncer,
+                         private val lifecycleSyncer: AppLifecycleSyncer) : ShoppingCart by shoppingCart, OnShoppingCartChangeListener {
 
 
     init {
         shoppingCart.addListener(this)
-        networkInfoStream.observeNetworkInfo().filter { it.isConnected }.subscribe { syncer.sync() }
+        networkInfoStream.observeNetworkInfo().filter { it.isConnected }.subscribe { lifecycleSyncer.processLifecycleEvent(AppLifecycleSyncer.Event.NetworkIsBack()) }
         syncer.observeSynchronizedItems().map { it.items }.subscribe(this::setItems)
     }
 

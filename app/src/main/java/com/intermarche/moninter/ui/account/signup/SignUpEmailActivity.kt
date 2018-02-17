@@ -16,7 +16,7 @@ import com.intermarche.moninter.ui.Field.EmailField
 import com.intermarche.moninter.ui.Field.PasswordField
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
-import com.intermarche.moninter.ui.account.signin.SignInActivity
+import com.intermarche.moninter.ui.account.signin.LegacySignInActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.showAlertDialog
@@ -133,7 +133,7 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
                                             setMessage(R.string.signup_email_error_dialog_already_exist_message)
                                             setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ ->
                                                 dialog.dismiss()
-                                                goTo(SignInActivity.createIntent(this@SignUpEmailActivity), LOGIN_REQUEST_CODE)
+                                                goTo(LegacySignInActivity.createIntent(this@SignUpEmailActivity), LOGIN_REQUEST_CODE)
                                             }
                                         }
                                     }

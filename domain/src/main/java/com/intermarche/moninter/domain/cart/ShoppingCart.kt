@@ -8,6 +8,7 @@ interface ShoppingCart : Iterable<Item> {
     val totalPrice: Double
     val countUnique: Int
     val countTotal: Int
+    val hasContentChanged: Boolean
 
     fun clear()
 
@@ -54,4 +55,29 @@ interface ShoppingCart : Iterable<Item> {
 fun ShoppingCart.add(product: Product): Item {
     val existingUnits = get(product.ean13)?.units ?: 0
     return addOrUpdate(product, existingUnits + 1)
+}
+
+fun Item.isEqualTo(other: Item): Boolean {
+    if (price != other.price || quantity != other.quantity || units != other.units) return false
+    if (!product.isEqualTo(other.product)) return false
+    return true
+
+}
+
+fun Product.isEqualTo(other: Product): Boolean {
+    if (ean13 != other.ean13) return false
+    return true
+}
+
+fun Collection<Item>.isEqualTo(other: Collection<Item>): Boolean {
+    if (size != other.size) return false
+    if (size == 0) return true
+    var isEqual: Boolean
+    var i = 0
+    do {
+        isEqual = other.find { elementAt(i).isEqualTo(it) } != null
+        i += 1
+        if (i >= size) break
+    } while (isEqual)
+    return isEqual
 }

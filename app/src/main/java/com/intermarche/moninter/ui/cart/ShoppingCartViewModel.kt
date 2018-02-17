@@ -5,9 +5,10 @@ import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
+import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.ShoppingCartOpening
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.product.Product
@@ -23,9 +24,9 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                             private val userProfile: UserProfile,
                             private val userSession: UserSession,
                             private val locale: Locale,
-                            shoppingCartSyncer: ShoppingCartSyncer) {
+                            appLifecycleSyncer: AppLifecycleSyncer) {
     init {
-        shoppingCartSyncer.sync()
+        if (isUserSignedIn()) appLifecycleSyncer.processLifecycleEvent(ShoppingCartOpening())
     }
 
     fun observeShoppingCart(): Observable<ShoppingCartModel> = shoppingCart.asObservable()
@@ -48,7 +49,7 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                 .map { validateCart(it) }
     }
 
-    fun isSignedIn() = userSession.isSignedIn()
+    fun isUserSignedIn() = userSession.isSignedIn()
     fun signOut() = userSession.signOut()
 
     private fun validateCart(deliveryMethods: DeliveryMethods): DeliveryMethods {

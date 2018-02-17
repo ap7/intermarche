@@ -1,7 +1,8 @@
 package com.intermarche.moninter.di
 
-import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.core.StoreUpdatesTracker
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.ui.account.signin.SignInViewModel
 import dagger.Module
 import dagger.Provides
@@ -11,7 +12,10 @@ class SignInModule {
 
     @SignInScope
     @Provides
-    fun provideSignInViewModel(userSession: UserSession, localPreferences: LocalPreferences): SignInViewModel =
-            SignInViewModel(userSession = userSession, localPreferences = localPreferences)
+    fun provideSignInViewModel(userSession: UserSession,
+                               storeUpdatesTracker: StoreUpdatesTracker,
+                               appLifecycleSyncer: AppLifecycleSyncer): SignInViewModel {
+        return SignInViewModel(userSession = userSession, appLifecycleSyncer = appLifecycleSyncer, storeUpdatesTracker = storeUpdatesTracker)
+    }
 
 }

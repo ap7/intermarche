@@ -129,7 +129,8 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     private fun showStoreUpdatedDialog() {
         alertDialog = showAlertDialog {
-            setTitle(R.string.account_profile_store_updated)
+            setTitle(R.string.account_profile_store_updated_dialog_title)
+            setMessage(R.string.account_profile_store_updated_dialog_msg)
             setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
     }

@@ -15,7 +15,7 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.ui.account.management.CompleteFormModel
+import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -33,6 +33,7 @@ import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnit
 import org.mockito.junit.MockitoJUnitRunner
+import org.mockito.junit.MockitoRule
 
 @RunWith(MockitoJUnitRunner::class)
 class LoyaltyFlowViewModelTest {
@@ -41,32 +42,29 @@ class LoyaltyFlowViewModelTest {
 
     @Mock lateinit var localPreferences: LocalPreferences
 
-    @Mock lateinit var onlinePreferences: OnlinePreferences
-    lateinit var userProfile: UserProfile
-    val barcodeEmitter = PublishSubject.create<Barcode>()
+    @Mock private lateinit var onlinePreferences: OnlinePreferences
+    private lateinit var userProfile: UserProfile
+    private val barcodeEmitter = PublishSubject.create<Barcode>()
 
     @Rule
     @JvmField
-    val mockitoRule = MockitoJUnit.rule()
+    val mockitoRule: MockitoRule = MockitoJUnit.rule()
 
     private lateinit var viewModel: LoyaltyFlowViewModel
     private lateinit var verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase
-    private lateinit var form: CompleteFormModel
+    private lateinit var form: FullFormModel
 
     @Before
     fun before() {
         ItmSchedulers.initForTests()
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
         verifyLoyaltyCardUseCase = mock()
-        form = CompleteFormModel(null)
+        form = FullFormModel(null, listOf(), listOf(), listOf())
         viewModel = LoyaltyFlowViewModel(mockedAccountService,
                                          verifyLoyaltyCardUseCase,
                                          userProfile,
                                          form = form,
                                          barcodeEmitter = barcodeEmitter,
-                                         countries = listOf(),
-                                         genders = listOf(),
-                                         optinValues = listOf(),
                                          shouldResetLoyaltyFlow = true)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
     }
@@ -94,11 +92,11 @@ class LoyaltyFlowViewModelTest {
         given(onlinePreferences.getAccount()).willReturn(fakeOnlineAccount)
         given(onlinePreferences.containsLoyaltyStore()).willReturn(true)
         given(onlinePreferences.getLoyaltyStore()).willReturn(fakeStore)
-        val formModel = CompleteFormModel(null)
+        val formModel = FullFormModel(null, listOf(), listOf(), listOf())
         val loyaltyStore = viewModel.observeLoyaltyStore().test()
 
         // When
-        val viewModel = LoyaltyFlowViewModel(mockedAccountService, verifyLoyaltyCardUseCase, userProfile, formModel, barcodeEmitter, listOf(country), listOf(gender), emptyList(), false)
+        val viewModel = LoyaltyFlowViewModel(mockedAccountService, verifyLoyaltyCardUseCase, userProfile, formModel, barcodeEmitter, false)
 
         // Then
         assertThat(formModel.lastName, equalTo(fakeOnlineAccount.lastName))
@@ -197,10 +195,10 @@ class LoyaltyFlowViewModelTest {
     }
 }
 
-private fun CompleteFormModel.configure(loyaltyCardNumber: String? = "1234567890123456789",
-                                        firstName: String? = "first name",
-                                        lastName: String? = "last name",
-                                        birthDate: String? = "11/11/1970") = let {
+private fun FullFormModel.configure(loyaltyCardNumber: String? = "1234567890123456789",
+                                    firstName: String? = "first name",
+                                    lastName: String? = "last name",
+                                    birthDate: String? = "11/11/1970") = let {
     this.loyaltyCardNumber = loyaltyCardNumber
     this.firstName = firstName
     this.lastName = lastName
@@ -241,7 +239,3 @@ private val fakeOnlineAccount = Account(
         phone = "phone",
         storeId = "storeId"
 )
-
-private val fakeAuthProfile = AuthProfile(accessToken = "accessToken", accountId = "accountId")
-
-

@@ -4,32 +4,24 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".ui.account.signup.SignUpEmailActivity">
+    tools:context=".ui.account.signup.SignUpCredentialsBaseActivity">
 
     <android.support.design.widget.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
         <android.support.v7.widget.Toolbar
-            android:id="@+id/signup_identity_toolbar"
+            android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:elevation="0dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/signup_part_pro_title"
-                style="@style/AppTheme.TextAppearance.Title.H3"/>
-
-        </android.support.v7.widget.Toolbar>
+            android:elevation="0dp"/>
 
         <android.support.design.widget.TabLayout
             android:id="@+id/signup_identity_tablayout"
             style="@style/AppTheme.TabLayout"
             android:layout_width="match_parent"
-            app:tabMode="fixed"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            app:tabMode="fixed">
 
         </android.support.design.widget.TabLayout>
     </android.support.design.widget.AppBarLayout>

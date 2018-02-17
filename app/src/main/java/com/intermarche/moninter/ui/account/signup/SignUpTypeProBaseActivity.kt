@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.account.signup
 
-import android.content.Context
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.widget.ArrayAdapter
@@ -26,20 +25,16 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 
-class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
+abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_type_pro_activity) {
 
-    companion object {
-        fun createIntent(source: Context) = source.intentFor<SignUpProActivity>()
-    }
+    abstract val onSuccessValidation: () -> Unit
 
     private val scrollView by bindView<ScrollView>(R.id.signup_pro_scrollview)
     private val genderSpinner by bindView<AutoCompleteSpinner>(R.id.signup_pro_gender_autocomplete)
@@ -75,19 +70,17 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
         injector.signUpComponent().inject(this)
         super.onCreate(savedInstanceState)
 
-        setSupportActionBar(findViewById(R.id.signup_pro_toolbar))
-        supportActionBar?.setDisplayShowTitleEnabled(false)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         formValidator.setFormRootView(scrollView)
 
-        val genderAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.genders)
+        val genderAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.form.genders)
         genderSpinner.setAdapter(genderAdapter)
         genderSpinner.setOnItemClickListener { _, _, position, _ -> viewModel.form.gender = genderAdapter.getItem(position) }
         viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
 
-        optinSmsInput.validator = SmsOptinField(viewModel.optinValues.find { it.value }!!.label, { viewModel.form.country }, { viewModel.form.phone })::validate
-        val optinSmsAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.optinValues)
+        optinSmsInput.validator = SmsOptinField(viewModel.form.optinValues.find { it.value }!!.label, { viewModel.form.country }, { viewModel.form.phone })::validate
+        val optinSmsAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.form.optinValues)
         optinSms.setAdapter(optinSmsAdapter)
         optinSms.setOnItemClickListener { _, _, position, _ ->
             viewModel.form.optinSms = optinSmsAdapter.getItem(position)
@@ -95,23 +88,23 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
         }
         viewModel.form.optinSms?.let { optinSms.text.set(it.toString()) }
 
-        val optinEmailAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.optinValues)
+        val optinEmailAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.form.optinValues)
         optinEmail.setAdapter(optinEmailAdapter)
         optinEmail.setOnItemClickListener { _, _, position, _ -> viewModel.form.optinEmail = optinEmailAdapter.getItem(position) }
         viewModel.form.optinEmail?.let { optinEmail.text.set(it.toString()) }
 
-        val optinMailAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.optinValues)
+        val optinMailAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.form.optinValues)
         optinMail.setAdapter(optinMailAdapter)
         optinMail.setOnItemClickListener { _, _, position, _ -> viewModel.form.optinMail = optinMailAdapter.getItem(position) }
         viewModel.form.optinMail?.let { optinMail.text.set(it.toString()) }
 
-        val optinShareDetailsAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.optinValues)
+        val optinShareDetailsAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.form.optinValues)
         optinShareDetails.setAdapter(optinShareDetailsAdapter)
         optinShareDetails.setOnItemClickListener { _, _, position, _ -> viewModel.form.optinShareDetails = optinShareDetailsAdapter.getItem(position) }
         viewModel.form.optinShareDetails?.let { optinShareDetails.text.set(it.toString()) }
 
 
-        val countriesAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.countries)
+        val countriesAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.form.countries)
         countrySpinner.setAdapter(countriesAdapter)
         countrySpinner.setOnItemClickListener { _, _, position, _ ->
             val country = countriesAdapter.getItem(position)
@@ -199,13 +192,7 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
     override fun onResume() {
         super.onResume()
         button.setOnClickListener {
-            if (!formValidator.validateForm()) {
-                alertDialog = showAlertDialog {
-                    setTitle(R.string.signup_form_alert_title)
-                    setMessage(R.string.signup_form_alert_body)
-                    setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
-                }
-            } else {
+            if (formValidator.validateForm()) {
                 disposable += viewModel.createAccount()
                         .subscribeOn(ItmSchedulers.io())
                         .observeOn(ItmSchedulers.mainThread())
@@ -213,8 +200,8 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
                         .doFinally { button.revertAnimation() }
                         .subscribe(
                                 {
-                                    goTo(SignUpSuccessActivity.createIntent(this, viewModel.form.email!!))
                                     injector.releaseSignUpComponent()
+                                    onSuccessValidation()
                                 },
                                 { t ->
                                     when (t) {
@@ -242,6 +229,12 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
                                     }
                                 }
                         )
+            } else {
+                alertDialog = showAlertDialog {
+                    setTitle(R.string.signup_form_alert_title)
+                    setMessage(R.string.signup_form_alert_body)
+                    setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+                }
             }
         }
     }
@@ -256,4 +249,6 @@ class SignUpProActivity : SignUpFlowActivity(R.layout.signup_pro_activity) {
         super.onDestroy()
         button.dispose()
     }
+
+    override fun onSupportNavigateUp() = finish().let { true }
 }

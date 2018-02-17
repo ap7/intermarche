@@ -1,14 +1,11 @@
 package com.intermarche.moninter.ui.account.signup
 
-import com.intermarche.moninter.domain.account.AccountRequestBuilder
-import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.AccountRequestBuilder
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.ui.account.signup.SignUpViewModel.SignUpFormModel.OptinValue
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.internal.operators.completable.CompletableError
@@ -16,10 +13,7 @@ import io.reactivex.internal.operators.completable.CompletableError
 
 class SignUpViewModel(private val accountService: AccountService,
                       private val userPreferences: LocalPreferences,
-                      val form: SignUpFormModel,
-                      val countries: List<Country>,
-                      val genders: List<Gender>,
-                      val optinValues: List<OptinValue>,
+                      val form: FullFormModel,
                       var shouldResetSignUpFlow: Boolean) {
 
 
@@ -89,36 +83,6 @@ class SignUpViewModel(private val accountService: AccountService,
                 }
             }
             else -> CompletableError(UnexpectedAccountException())
-        }
-    }
-
-    class SignUpFormModel(private val defaultCountry: Country?) {
-        var storeId: String? = null
-        var isPro: Boolean = false
-        var gender: Gender? = null
-        var firstName: String? = null
-        var lastName: String? = null
-        var email: String? = null
-        var password: String? = null
-        var companyName: String? = null
-        var siren: String? = null
-        var address: String? = null
-        var sublocality: String? = null
-        var building: String? = null
-        var postCode: String? = null
-        var city: String? = null
-        var country: Country? = defaultCountry
-            set(value) {
-                field = value ?: defaultCountry
-            }
-        var phone: String? = null
-        var optinEmail: OptinValue? = null
-        var optinSms: OptinValue? = null
-        var optinMail: OptinValue? = null
-        var optinShareDetails: OptinValue? = null
-
-        data class OptinValue(val value: Boolean, val label: String) {
-            override fun toString() = label
         }
     }
 }

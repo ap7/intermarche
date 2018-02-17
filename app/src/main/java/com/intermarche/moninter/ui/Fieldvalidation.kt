@@ -24,8 +24,7 @@ sealed class Field<T> {
                 }
             }
             else -> {
-                value?.let { f(it) } ?:
-                        if (required) Either(false, R.string.signup_error_field_required) else Either.OK
+                value?.let { f(it) } ?: if (required) Either(false, R.string.signup_error_field_required) else Either.OK
             }
         }
     }
@@ -118,7 +117,7 @@ sealed class Field<T> {
     object SirenField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (Pattern.matches("\\d{9,35}", it)) {
+                if (Pattern.matches("\\d{9}", it)) {
                     Either.OK
                 } else {
                     Either(false, R.string.signup_error_siren)

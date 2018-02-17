@@ -15,7 +15,7 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.Field
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
-import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
+import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
@@ -78,7 +78,7 @@ class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
         formValidator.setFormRootView(formContainer)
 
         signInNextButton.setOnClickListener { attemptSignIn() }
-        createSignUpCta.setOnClickListener { goTo(SignUpEmailActivity.createIntent(this)) }
+        createSignUpCta.setOnClickListener { goTo(SignUpCredentialsActivity.createIntent(this)) }
 
         emailInputLayout.validator = Field.EmailField::validate
 

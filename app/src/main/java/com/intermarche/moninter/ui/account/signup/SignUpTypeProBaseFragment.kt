@@ -19,14 +19,15 @@ import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 import javax.inject.Inject
 
-class SignUpIdentityFormProFragment : Fragment() {
+abstract class SignUpTypeProBaseFragment : Fragment() {
+
+    abstract val onSuccessValidation: () -> Unit
 
     private val genderSpinner by bindView<AutoCompleteSpinner>(R.id.signup_identity_form_pro_gender_autocomplete)
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_pro_textinput_lastname)
@@ -39,10 +40,6 @@ class SignUpIdentityFormProFragment : Fragment() {
     private val formValidator = FormValidator()
 
     @Inject lateinit var viewModel: SignUpViewModel
-
-    companion object {
-        fun newInstance() = SignUpIdentityFormProFragment()
-    }
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)
@@ -57,7 +54,7 @@ class SignUpIdentityFormProFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         formValidator.setFormRootView(view as ViewGroup)
 
-        val genderAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.genders)
+        val genderAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.form.genders)
         genderSpinner.setAdapter(genderAdapter)
         genderSpinner.setOnItemClickListener { _, _, position, _ -> viewModel.form.gender = genderAdapter.getItem(position) }
         viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
@@ -90,14 +87,14 @@ class SignUpIdentityFormProFragment : Fragment() {
 
 
     private fun attemptSubmit() {
-        if (!formValidator.validateForm()) {
+        if (formValidator.validateForm()) {
+            onSuccessValidation()
+        } else {
             alertDialog = activity.showAlertDialog {
                 setTitle(R.string.signup_form_alert_title)
                 setMessage(R.string.signup_form_alert_body)
                 setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
             }
-        } else {
-            activity.goTo(SignUpProActivity.createIntent(activity))
         }
     }
 

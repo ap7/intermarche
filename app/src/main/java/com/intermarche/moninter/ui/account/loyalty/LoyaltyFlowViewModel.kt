@@ -2,8 +2,6 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.isMobilePhone
@@ -12,7 +10,7 @@ import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
-import com.intermarche.moninter.ui.account.management.CompleteFormModel
+import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.utils.toLocalDate
 import io.reactivex.Completable
 import io.reactivex.Observable
@@ -25,11 +23,8 @@ import org.threeten.bp.format.DateTimeFormatter
 class LoyaltyFlowViewModel(private val accountService: AccountService,
                            private val verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase,
                            private val userProfile: UserProfile,
-                           val form: CompleteFormModel,
+                           val form: FullFormModel,
                            val barcodeEmitter: PublishSubject<Barcode>,
-                           val countries: List<Country>,
-                           val genders: List<Gender>,
-                           val optinValues: List<CompleteFormModel.OptinValue>,
                            var shouldResetLoyaltyFlow: Boolean) {
 
     enum class FlowType {
@@ -147,7 +142,7 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
 
 private val BIRTH_DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
-internal fun quadruplet(form: CompleteFormModel) = Quadruplet(form.loyaltyCardNumber!!,
-                                                              form.firstName!!,
-                                                              form.lastName!!,
-                                                              form.birthDate!!.toLocalDate(BIRTH_DATE_FORMATTER))
+internal fun quadruplet(form: FullFormModel) = Quadruplet(form.loyaltyCardNumber!!,
+                                                          form.firstName!!,
+                                                          form.lastName!!,
+                                                          form.birthDate!!.toLocalDate(BIRTH_DATE_FORMATTER))

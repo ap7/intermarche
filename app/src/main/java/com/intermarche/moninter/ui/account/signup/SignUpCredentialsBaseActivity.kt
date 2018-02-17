@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.account.signup
 
 import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
@@ -27,20 +26,19 @@ import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.tint
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 
-class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
-
+abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<SignUpEmailActivity>()
         private const val LOGIN_REQUEST_CODE = 1001
     }
+
+    abstract val onValidationCallback: () -> Unit
 
     private val storeChange by bindView<TextView>(R.id.signup_email_selectedstore_change)
 
@@ -55,6 +53,10 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
     private val formValidator = FormValidator()
 
     @Inject override lateinit var viewModel: SignUpViewModel
+
+    //================================================
+    // Lifecycle
+    //================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
@@ -95,13 +97,8 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
         }
         storeChange.apply {
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
-            setOnClickListener { StoreLocatorActivity.startForResult(this@SignUpEmailActivity, 1) }
+            setOnClickListener { StoreLocatorActivity.startForResult(this@SignUpCredentialsBaseActivity, 1) }
         }
-    }
-
-    private fun storeObtained(store: Store) {
-        viewModel.form.storeId = store.id
-        storeViewManager.bindStore(store)
     }
 
     override fun onStart() {
@@ -113,62 +110,20 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
                 .subscribe(this::storeObtained)
     }
 
-    private fun attemptSubmit() {
-
-        if (formValidator.validateForm()) {
-            disposable += viewModel.validateCredentials()
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .doOnSubscribe { progressButton.startAnimation() }
-                    .doFinally { progressButton.revertAnimation() }
-                    .subscribe(
-                            {
-                                goTo(SignUpIdentityActivity.createIntent(this@SignUpEmailActivity))
-                            },
-                            { t ->
-                                when (t) {
-                                    is EmailAlreadyExistException -> {
-                                        alertDialog = showAlertDialog {
-                                            setTitle(R.string.signup_email_error_dialog_already_exist_title)
-                                            setMessage(R.string.signup_email_error_dialog_already_exist_message)
-                                            setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ ->
-                                                dialog.dismiss()
-                                                goTo(LegacySignInActivity.createIntent(this@SignUpEmailActivity), LOGIN_REQUEST_CODE)
-                                            }
-                                        }
-                                    }
-                                    is InactiveAccountException -> {
-                                        alertDialog = showAlertDialog {
-                                            setTitle(R.string.signup_email_error_dialog_inactive_account_title)
-                                            setMessage(R.string.signup_email_error_dialog_inactive_account_message)
-                                            setPositiveButton(R.string.signup_email_error_dialog_inactive_account_action) { dialog, _ -> dialog.dismiss() }
-                                        }
-                                    }
-                                    else -> {
-                                        alertDialog = showAlertDialog {
-                                            setTitle(R.string.signup_email_error_dialog_unkown_title)
-                                            t.message?.let { setMessage(it) }
-                                            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
-                                        }
-                                    }
-                                }
-                            }
-                    )
-        }
-    }
-
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (requestCode == LOGIN_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
             injector.releaseSignUpComponent()
-            goTo(HomeActivity.createIntent(this@SignUpEmailActivity))
+            goTo(HomeActivity.createIntent(this@SignUpCredentialsBaseActivity))
             finish()
         }
     }
 
     override fun onBackPressed() {
-        super.onBackPressed()
         injector.releaseSignUpComponent()
+        super.onBackPressed()
     }
+
+    override fun onSupportNavigateUp() = finish().let { true }
 
     override fun onPause() {
         super.onPause()
@@ -183,5 +138,54 @@ class SignUpEmailActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
     override fun onDestroy() {
         super.onDestroy()
         progressButton.dispose()
+    }
+
+    //================================================
+    // Methods
+    //================================================
+
+    private fun storeObtained(store: Store) {
+        viewModel.form.storeId = store.id
+        storeViewManager.bindStore(store)
+    }
+
+    private fun attemptSubmit() {
+        if (formValidator.validateForm()) {
+            disposable += viewModel.validateCredentials()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .doOnSubscribe { progressButton.startAnimation() }
+                    .doFinally { progressButton.revertAnimation() }
+                    .subscribe({ onValidationCallback() }, { error -> handleError(error) })
+        }
+    }
+
+    private fun handleError(t: Throwable) {
+        when (t) {
+            is EmailAlreadyExistException -> {
+                alertDialog = showAlertDialog {
+                    setTitle(R.string.signup_email_error_dialog_already_exist_title)
+                    setMessage(R.string.signup_email_error_dialog_already_exist_message)
+                    setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ ->
+                        dialog.dismiss()
+                        goTo(LegacySignInActivity.createIntent(this@SignUpCredentialsBaseActivity), LOGIN_REQUEST_CODE)
+                    }
+                }
+            }
+            is InactiveAccountException -> {
+                alertDialog = showAlertDialog {
+                    setTitle(R.string.signup_email_error_dialog_inactive_account_title)
+                    setMessage(R.string.signup_email_error_dialog_inactive_account_message)
+                    setPositiveButton(R.string.signup_email_error_dialog_inactive_account_action) { dialog, _ -> dialog.dismiss() }
+                }
+            }
+            else -> {
+                alertDialog = showAlertDialog {
+                    setTitle(R.string.signup_email_error_dialog_unkown_title)
+                    t.message?.let { setMessage(it) }
+                    setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+                }
+            }
+        }
     }
 }

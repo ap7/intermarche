@@ -37,35 +37,33 @@
     <string name="account_title">Mon compte</string>
     <string name="account_welcome_msg">Bonjour et bienvenue</string>
 
-    <string name="complete_form_title">Mon compte</string>
-    <string name="complete_form_cta">Mettre à jour</string>
-    <string name="complete_form_field_address">Adresse</string>
-    <string name="complete_form_field_birthdate">Date de naissance</string>
-    <string name="complete_form_field_building">Bât, résidence, immeuble</string>
-    <string name="complete_form_field_city">Ville</string>
-    <string name="complete_form_field_country">Pays</string>
-    <string name="complete_form_field_firstname">Prénom</string>
-    <string name="complete_form_field_gender">Civilité</string>
-    <string name="complete_form_field_lastname">Nom</string>
-    <string name="complete_form_field_locality">Lieu-dit ou boîte postale</string>
-    <string name="complete_form_field_optin_email">Recevoir les promotions et news par email</string>
-    <string name="complete_form_field_optin_sms">Recevoir les promotions et news par SMS</string>
-    <string name="complete_form_field_phone">Téléphone (de préférence portable)</string>
-    <string name="complete_form_field_postcode">Code postal</string>
-    <string name="complete_form_optin_body">Recevoir les informations d’Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
-    <string name="complete_form_optin_email">Par email</string>
-    <string name="complete_form_optin_mail">Par courrier</string>
-    <string name="complete_form_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.</string>
-    <string name="complete_form_optin_sms">Par sms</string>
-    <string name="complete_form_optin_spinner_hint">Sélectionner</string>
-    <string name="complete_form_optin_title">Recevoir les promotions et actualités</string>
-    <string name="complete_form_prompt_email">Email</string>
-    <string name="complete_form_terms_of_service">En créant mon compte, je confirme avoir plus de 18 ans et j\'accepte <a
-        href="https://www.intermarche.com/home/conditions-generales.html">les conditions générales d\'utilisation</a> du service.</string>
-
-    <string name="complete_form_submit_error_message">@string/error_ws</string>
-    <string name="complete_form_submit_error_retry">@string/retry</string>
-    <string name="complete_form_submit_success_message">Vos modifications ont bien été prises en compte</string>
+    <string name="full_form_title">Mon compte</string>
+    <string name="full_form_cta">@string/signup_create_account_cta</string>
+    <string name="full_form_field_address">Adresse</string>
+    <string name="full_form_field_birthdate">Date de naissance</string>
+    <string name="full_form_field_building">Bât, résidence, immeuble</string>
+    <string name="full_form_field_city">Ville</string>
+    <string name="full_form_field_country">Pays</string>
+    <string name="full_form_field_firstname">Prénom</string>
+    <string name="full_form_field_gender">Civilité</string>
+    <string name="full_form_field_lastname">Nom</string>
+    <string name="full_form_field_locality">Lieu-dit ou boîte postale</string>
+    <string name="full_form_field_optin_email">Recevoir les promotions et news par email</string>
+    <string name="full_form_field_optin_sms">Recevoir les promotions et news par SMS</string>
+    <string name="full_form_field_phone">Téléphone (de préférence portable)</string>
+    <string name="full_form_field_postcode">Code postal</string>
+    <string name="full_form_optin_body">Recevoir les informations d’Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
+    <string name="full_form_optin_email">Par email</string>
+    <string name="full_form_optin_mail">Par courrier</string>
+    <string name="full_form_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.</string>
+    <string name="full_form_optin_sms">Par sms</string>
+    <string name="full_form_optin_spinner_hint">Sélectionner</string>
+    <string name="full_form_optin_title">Recevoir les promotions et actualités</string>
+    <string name="full_form_prompt_email">Email</string>
+    <string name="full_form_terms_of_service">@string/signup_terms_of_service</string>
+    <string name="full_form_submit_error_message">@string/error_ws</string>
+    <string name="full_form_submit_error_retry">@string/retry</string>
+    <string name="full_form_submit_success_message">Vos modifications ont bien été prises en compte</string>
 
     <string name="associate_loyalty_card_title">Associer ma carte</string>
 
@@ -84,6 +82,9 @@
     <string name="checkout_instructions_sms_title">Être alerté par SMS</string>
     <string name="checkout_instructions_tel_hint">Numéro de téléphone portable</string>
     <string name="checkout_instructions_title">Mes instructions</string>
+
+    <string name="checkout_sign_up_success_action">Finaliser ma commande</string>
+    <string name="checkout_sign_up_success_message">Une fois votre compte activé vous pourrez finaliser votre commande</string>
 
     <string name="delivery_access_mode_drive">@string/store_access_mode_drive</string>
     <string name="delivery_access_mode_drive24">Consigne 24/24</string>
@@ -186,7 +187,7 @@
     <string name="loyalty_barcode_rationale_msg">L\'application a besoin d\'accéder à la caméra</string>
     <string name="loyalty_cta_create_card">Créer ma carte</string>
     <string name="loyalty_form_create_cta">Créer carte</string>
-    <string name="loyalty_form_error_card_format">Le numéro de carte fidélité doit faire 19 chiffres</string>
+    <string name="loyalty_form_error_card_format">Le numéro de carte fidélité doit contenir 19 chiffres</string>
     <string name="loyalty_form_link_cta">Associer carte</string>
     <string name="loyalty_form_error_dialog_verify_msg">La vérification de la carte a échoué</string>
     <string name="loyalty_form_error_dialog_verify_msg_unavailable">Cette opération est momentanément indisponible. Veuillez réessayer ultérieurement.</string>
@@ -310,7 +311,7 @@
     <string name="signin_action_go_ime">Se connecter</string>
     <string name="signin_action_next">@string/next</string>
     <string name="signin_action_next_ime">@string/next</string>
-    <string name="signin_cta_signup">Créer un compte</string>
+    <string name="signin_cta_signup">@string/signup_create_account_cta</string>
     <string name="signin_default_desc">Vous devez être authentifié</string>
     <string name="signin_default_title">Authentification</string>
     <string name="signin_desc_title">Identifiez-vous</string>
@@ -323,6 +324,11 @@
     <string name="signin_next_button">@string/next</string>
     <string name="signin_prompt_email">Email</string>
     <string name="signin_prompt_password">Mot de passe</string>
+
+    <string name="signup_create_account_cta">Créer un compte</string>
+    <string name="signup_terms_of_service">En créant mon compte, je confirme avoir plus de 18 ans et j\'accepte &lt;a
+        href="https://www.intermarche.com/home/conditions-generales.html">les conditions générales d\'utilisation&lt;/a> du service.</string>
+
     <string name="signup_account_creation_header">Pour créer votre compte, choisissez vos informations de connexion</string>
     <string name="signup_action_later">Plus tard</string>
     <string name="signup_action_next">@string/next</string>
@@ -352,13 +358,11 @@
     <string name="signup_error_password_too_short">Le mot de passe doit faire au moins 8 caractères</string>
     <string name="signup_error_postcode_french">Le code postal ne peut contenir que 5 chiffres</string>
     <string name="signup_error_postcode_international">Le code postal ne peut contenir que 10 caractères</string>
-    <string name="signup_error_siren">Le numero de siren doit contenir entre 9 et 35 chiffres</string>
+    <string name="signup_error_siren">Le numéro de siren doit contenir 9 chiffres</string>
     <string name="signup_error_sublocality">Ce champ doit contenir 38 caractères alphanumériques maximum</string>
-    <string name="signup_form_terms_of_service">En créant mon compte, je confirme avoir plus de 18 ans et j\'accepte &lt;a
-        href="https://www.intermarche.com/home/conditions-generales.html">les conditions générales d\'utilisation&lt;/a> du service.</string>
     <string name="signup_identity_form_part_title">PARTICULIER</string>
     <string name="signup_identity_form_pro_title">PROFESSIONNEL</string>
-    <string name="signup_identity_part_cta">Créer un compte</string>
+    <string name="signup_identity_part_cta">@string/signup_create_account_cta</string>
     <string name="signup_identity_part_field_firstname">Prénom</string>
     <string name="signup_identity_part_field_gender">Civilité</string>
     <string name="signup_identity_part_field_lastname">Nom</string>
@@ -370,7 +374,6 @@
     <string name="signup_identity_pro_field_gender">Civilité</string>
     <string name="signup_identity_pro_field_lastname">Nom du contact</string>
     <string name="signup_optin_spinner_hint">Sélectionner</string>
-    <string name="signup_part_pro_title">Mon identité</string>
     <string name="signup_form_alert_title">Il manque quelques informations</string>
     <string name="signup_form_alert_body">Veuillez renseigner les champs obligatoires ou corriger les champs en erreur</string>
     <string name="signup_pro_cta">Créer mon compte</string>
@@ -400,9 +403,11 @@
     <string name="signup_selectedstore_title">MAGASIN SÉLECTIONNÉ</string>
     <string name="signup_success_body">Vous allez recevoir un email à l\'adresse %1$s, veuillez cliquer dans le lien contenu dans cet email pour finaliser la création de votre compte.\n\nCe lien n\'est valable que pour une durée de 7 jours. Passé ce délai, vos informations seront effacées.</string>
     <string name="signup_success_cta">Commencer mes courses</string>
-    <string name="signup_success_footer">Une fois votre compte activé vous pourrez associer ou créer une  carte de fidélité</string>
+    <string name="signup_success_loyalty_message">Une fois votre compte activé vous pourrez associer ou créer une  carte de fidélité</string>
     <string name="signup_success_header">Votre compte est en cours de création, il ne vous reste plus qu\'à l\'activer.</string>
     <string name="signup_success_title">Merci\u00a0!</string>
+
+    <string name="signup_type_title">Mon identité</string>
 
     <string name="store_access_mode_drive">Drive</string>
     <string name="store_access_mode_drive24">Drive 24</string>
@@ -579,6 +584,8 @@
     <string name="account_credentials_password_fail">Le service est actuellement indisponible, nous vous invitons à réessayer ultérieurement.</string>
     <string name="account_credentials_password_current">Mot de passe actuel</string>
     <string name="account_credentials_password_new">Nouveau mot de passe</string>
+
+    <string name="account_completion_cta">Mettre à jour</string>
 
 
     <!--  Universes -->

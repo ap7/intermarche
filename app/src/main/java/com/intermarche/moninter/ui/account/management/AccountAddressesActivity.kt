@@ -34,7 +34,7 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        findViewById<Button>(R.id.account_addresses_empty_button).setOnClickListener { goTo(AccountCompleteFormActivity.createIntent(this), COMPLETE_FORM_REQUEST_CODE) }
+        findViewById<Button>(R.id.account_addresses_empty_button).setOnClickListener { goTo(AccountCompletionActivity.createIntent(this), COMPLETE_FORM_REQUEST_CODE) }
     }
 
     override fun onResume() {
@@ -44,7 +44,7 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (requestCode == COMPLETE_FORM_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            displaySnackbar(R.string.complete_form_submit_success_message, Snackbar.LENGTH_LONG)
+            displaySnackbar(R.string.full_form_submit_success_message, Snackbar.LENGTH_LONG)
         }
     }
 }

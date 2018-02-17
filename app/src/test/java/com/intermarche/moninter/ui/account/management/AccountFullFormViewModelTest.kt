@@ -1,11 +1,12 @@
 package com.intermarche.moninter.ui.account.management
 
 import com.intermarche.moninter.data.IntermarcheUserProfile
-import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -18,31 +19,29 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnit
 import org.mockito.junit.MockitoJUnitRunner
+import org.mockito.junit.MockitoRule
 
 @RunWith(MockitoJUnitRunner::class)
-class AccountCompleteFormViewModelTest {
+class AccountFullFormViewModelTest {
 
     private val mockedAccountService = mock<AccountService>()
 
     @Mock lateinit var localPreferences: LocalPreferences
 
-    @Mock lateinit var onlinePreferences: OnlinePreferences
-    lateinit var userProfile: UserProfile
+    @Mock private lateinit var onlinePreferences: OnlinePreferences
+    private lateinit var userProfile: UserProfile
 
     @Rule
     @JvmField
-    val mockitoRule = MockitoJUnit.rule()
+    val mockitoRule: MockitoRule = MockitoJUnit.rule()
 
-    private lateinit var viewModel: AccountCompleteFormViewModel
+    private lateinit var viewModel: AccountCompletionViewModel
     @Before
     fun before() {
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
-        viewModel = AccountCompleteFormViewModel(mockedAccountService,
-                                                 userProfile,
-                                                 form = CompleteFormModel(null),
-                                                 countries = listOf(),
-                                                 genders = listOf(),
-                                                 optinValues = listOf())
+        viewModel = AccountCompletionViewModel(mockedAccountService,
+                                               userProfile,
+                                               form = FullFormModel(null, listOf(), listOf(), listOf()))
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
     }
 

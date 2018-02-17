@@ -4,8 +4,6 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
-import android.view.View
-import android.widget.LinearLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -15,7 +13,7 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signin.LegacySignInActivity
-import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
+import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpCredentialsActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
@@ -68,8 +66,6 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
         injector.appComponent().inject(this)
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        //Sign up case is to be handled in an another US
-        bindView<LinearLayout>(R.id.new_client_id).value.visibility = View.INVISIBLE
 
         initViews()
     }
@@ -114,8 +110,7 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
             }
         }
         signUpButton.setOnClickListener {
-            goTo(SignUpEmailActivity.createIntent(this))
-            finish()
+            goTo(CheckoutSignUpCredentialsActivity.createIntent(this))
         }
     }
 
@@ -136,8 +131,6 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
         })
         finish()
     }
-
-
 }
 
 private const val EXTRA_TOOLBAR_TITLE_RESOURCE = "EXTRA_TOOLBAR_TITLE_RESOURCE"

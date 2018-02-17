@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".ui.account.signup.SignUpEmailActivity">
+    tools:context=".ui.account.signup.SignUpCredentialsBaseActivity">
 
     <include layout="@layout/toolbar"/>
 

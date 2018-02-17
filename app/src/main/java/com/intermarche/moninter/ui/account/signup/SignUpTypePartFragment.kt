@@ -36,7 +36,7 @@ import timber.log.Timber
 import javax.inject.Inject
 
 
-class SignUpIdentityFormPartFragment : Fragment() {
+class SignUpTypePartFragment : Fragment() {
 
     private val genderSpinner by bindView<AutoCompleteSpinner>(R.id.signup_identity_form_gender_autocomplete)
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_textinput_lastname)
@@ -53,7 +53,7 @@ class SignUpIdentityFormPartFragment : Fragment() {
     @Inject lateinit var viewModel: SignUpViewModel
 
     companion object {
-        fun newInstance() = SignUpIdentityFormPartFragment()
+        fun newInstance() = SignUpTypePartFragment()
     }
 
     override fun onAttach(context: Context?) {
@@ -70,20 +70,20 @@ class SignUpIdentityFormPartFragment : Fragment() {
 
         formValidator.setFormRootView(view as ViewGroup)
 
-        val termsOfServiceSpannable = Html.fromHtml(resources.getString(R.string.signup_form_terms_of_service)) as Spannable
+        val termsOfServiceSpannable = Html.fromHtml(resources.getString(R.string.signup_terms_of_service)) as Spannable
         for (urlSpan in termsOfServiceSpannable.getSpans(0, termsOfServiceSpannable.length, URLSpan::class.java)) {
             termsOfServiceSpannable.setSpan(ItmLinkSpan(), termsOfServiceSpannable.getSpanStart(urlSpan), termsOfServiceSpannable.getSpanEnd(urlSpan), 0)
         }
         termsOfService.movementMethod = LinkMovementMethod.getInstance()
         termsOfService.text = termsOfServiceSpannable
 
-        val genderAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.genders)
+        val genderAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.form.genders)
         genderSpinner.setAdapter(genderAdapter)
         genderSpinner.setOnItemClickListener { _, _, position, _ -> viewModel.form.gender = genderAdapter.getItem(position) }
         viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
 
-        optinSmsInput.validator = SmsOptinField(viewModel.optinValues.find { it.value }!!.label, { viewModel.countries.france }, { viewModel.form.phone })::validate
-        val optinSmsAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.optinValues)
+        optinSmsInput.validator = SmsOptinField(viewModel.form.optinValues.find { it.value }!!.label, { viewModel.form.countries.france }, { viewModel.form.phone })::validate
+        val optinSmsAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.form.optinValues)
         optinSmsAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         optinSms.setAdapter(optinSmsAdapter)
         optinSms.setOnItemClickListener { _, _, position, _ ->
@@ -92,14 +92,14 @@ class SignUpIdentityFormPartFragment : Fragment() {
         }
         viewModel.form.optinSms?.let { optinSms.text.set(it.toString()) }
 
-        val optinEmailAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.optinValues)
+        val optinEmailAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.form.optinValues)
         optinEmailAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         optinEmail.setAdapter(optinEmailAdapter)
         optinEmail.setOnItemClickListener { _, _, position, _ -> viewModel.form.optinEmail = optinEmailAdapter.getItem(position) }
         viewModel.form.optinEmail?.let { optinEmail.text.set(it.toString()) }
 
         phoneInput.apply {
-            validator = { value, required -> PhoneField(false, { viewModel.countries.france }).validate(value, required) }
+            validator = { value, required -> PhoneField(false, { viewModel.form.countries.france }).validate(value, required) }
             text = viewModel.form.phone
             textChangeListener = {
                 viewModel.form.phone = it
@@ -130,13 +130,7 @@ class SignUpIdentityFormPartFragment : Fragment() {
     }
 
     private fun attemptSubmit() {
-        if (!formValidator.validateForm()) {
-            alertDialog = activity.showAlertDialog {
-                setTitle(R.string.signup_form_alert_title)
-                setMessage(R.string.signup_form_alert_body)
-                setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
-            }
-        } else {
+        if (formValidator.validateForm()) {
             viewModel.createAccount()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
@@ -144,8 +138,8 @@ class SignUpIdentityFormPartFragment : Fragment() {
                     .doFinally { button.revertAnimation() }
                     .subscribe(
                             {
-                                activity.injector.releaseSignUpComponent()
                                 activity.goTo(SignUpSuccessActivity.createIntent(activity, viewModel.form.email!!))
+                                activity.injector.releaseSignUpComponent()
                             },
                             { t ->
                                 Timber.w(t)
@@ -156,6 +150,12 @@ class SignUpIdentityFormPartFragment : Fragment() {
                                 }
                             }
                     )
+        } else {
+            alertDialog = activity.showAlertDialog {
+                setTitle(R.string.signup_form_alert_title)
+                setMessage(R.string.signup_form_alert_body)
+                setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+            }
         }
     }
 

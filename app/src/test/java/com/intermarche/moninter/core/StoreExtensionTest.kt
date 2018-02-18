@@ -10,7 +10,7 @@ import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
-import com.intermarche.moninter.system.StringResource
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.store.getLatestOpeningHour
 import com.intermarche.moninter.ui.store.getOpeningHoursMsg
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
@@ -44,7 +44,7 @@ class StoreExtensionTest {
     private val context: Context
         get() = RuntimeEnvironment.application
 
-    private val stringResource = StringResource(context)
+    private val stringResource = AndroidResources(context)
 
     @Test
     fun should_format_post_code_city_properly() {

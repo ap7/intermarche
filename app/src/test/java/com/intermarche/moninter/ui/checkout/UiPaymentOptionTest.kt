@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.checkout
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.system.StringResource
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
@@ -18,12 +18,12 @@ import java.util.Locale
 @Config(application = TestApplication::class)
 class UiPaymentOptionTest {
 
-    private lateinit var stringResource: StringResource
+    private lateinit var androidResources: AndroidResources
     lateinit var locale: Locale
 
     @Before
     fun before() {
-        stringResource = StringResource(RuntimeEnvironment.application)
+        androidResources = AndroidResources(RuntimeEnvironment.application)
         locale = Locale.FRANCE
     }
 
@@ -33,7 +33,7 @@ class UiPaymentOptionTest {
         given(paymentOption.type).willAnswer { DeliveryMethod.PaymentOption.Type.TERMINAL }
 
         //when
-        val model = paymentOption.toUiPaymentOption(stringResource)
+        val model = paymentOption.toUiPaymentOption(androidResources)
 
         //then
         Truth.assertThat(model.value).isEqualTo(paymentOption)
@@ -46,7 +46,7 @@ class UiPaymentOptionTest {
         given(paymentOption.type).willAnswer { DeliveryMethod.PaymentOption.Type.ONLINE }
 
         //when
-        val model = paymentOption.toUiPaymentOption(stringResource)
+        val model = paymentOption.toUiPaymentOption(androidResources)
 
         //then
         Truth.assertThat(model.value).isEqualTo(paymentOption)
@@ -59,7 +59,7 @@ class UiPaymentOptionTest {
         given(paymentOption.type).willAnswer { DeliveryMethod.PaymentOption.Type.PICKUP }
 
         //when
-        val model = paymentOption.toUiPaymentOption(stringResource)
+        val model = paymentOption.toUiPaymentOption(androidResources)
 
         //then
         Truth.assertThat(model.value).isEqualTo(paymentOption)
@@ -72,7 +72,7 @@ class UiPaymentOptionTest {
         given(paymentOption.type).willAnswer { DeliveryMethod.PaymentOption.Type.DELIVERY }
 
         //when
-        val model = paymentOption.toUiPaymentOption(stringResource)
+        val model = paymentOption.toUiPaymentOption(androidResources)
 
         //then
         Truth.assertThat(model.value).isEqualTo(paymentOption)

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.intermarche.moninter.ui.shared.views.benefit.BenefitView style="@style/AppTheme.Benefit"
+                                                              xmlns:android="http://schemas.android.com/apk/res/android"
+                                                              android:layout_width="match_parent"
+                                                              android:layout_height="match_parent"
+                                                              android:orientation="horizontal">
+
+    <TextView android:id="@+id/benefit_left"
+              style="@style/AppTheme.Benefit.Text.Left"
+        />
+
+    <TextView android:id="@+id/benefit_right"
+              style="@style/AppTheme.Benefit.Text.Right"/>
+
+</com.intermarche.moninter.ui.shared.views.benefit.BenefitView>

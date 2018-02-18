@@ -19,4 +19,7 @@
 
 
     <color name="home_prospectuses_validity">#999999</color>
+
+    <!-- Benefits -->
+    <color name="benefit_immediate_reduction">#e30613</color>
 </resources>

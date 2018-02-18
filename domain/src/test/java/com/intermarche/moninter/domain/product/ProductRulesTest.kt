@@ -32,18 +32,6 @@ class ProductRulesTest {
     }
 
     @Test
-    fun should_be_available_when_stock_is_null_and_managed() {
-        // Given
-        val product = mock<Product>()
-        given(product.stock).willAnswer { null }
-        given(product.stockFlag).willAnswer { true }
-        // When
-        val isAvailable = product.isAvailable
-        // Then
-        Truth.assertThat(isAvailable).isTrue()
-    }
-
-    @Test
     fun should_be_available_when_stock_is_zero_and_not_managed() {
         // Given
         val product = mock<Product>()

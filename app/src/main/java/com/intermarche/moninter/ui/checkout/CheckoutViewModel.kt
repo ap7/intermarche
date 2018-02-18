@@ -6,16 +6,16 @@ import com.intermarche.moninter.core.fullAddress
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
-import com.intermarche.moninter.domain.store.delivery.getFees
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
-import com.intermarche.moninter.system.StringResource
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.store.delivery.Fee
+import com.intermarche.moninter.domain.store.delivery.getFees
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Completable
@@ -30,7 +30,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                         private val userProfile: UserProfile,
                         val form: CheckoutFormModel,
                         var shouldResetCheckoutFlow: Boolean,
-                        private val stringResource: StringResource) {
+                        private val androidResources: AndroidResources) {
 
     val sortedAccessModeList: List<AccessMode> = mutableListOf<AccessMode>().apply {
         checkoutMethods.deliveryMethods.apply {
@@ -72,7 +72,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
 
     fun updateSlot(method: AccessMode, timeSlot: DeliveryMethod.TimeSlot) {
         fees = deliveryMethods[method]!!.getFees(timeSlot)
-        TimeSlotInfo(method, timeSlot, fees.map { it.toUiFee(stringResource) }).let {
+        TimeSlotInfo(method, timeSlot, fees.map { it.toUiFee(androidResources) }).let {
             form.pickedSlot = it
             deliverySlotObservable.onNext(it)
         }
@@ -111,21 +111,21 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
 
     fun paymentSummary(locale: Locale = Locale.getDefault()): UiPaymentSummary = UiPaymentSummary(totalCartLabel = shoppingCartSummary.toPriceLabel(locale),
                                                                                                   totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
-                                                                                                  fees = fees.map { it.toUiPaymentFee(stringResource) },
-                                                                                                  paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(stringResource) })
+                                                                                                  fees = fees.map { it.toUiPaymentFee(androidResources) },
+                                                                                                  paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(androidResources) })
 
     fun orderSummary(locale: Locale = Locale.getDefault()): UiOrderSummary? = orderRecap?.let {
-        UiOrderSummary(orderNumber = stringResource.getValue(R.string.order_recap_number, it.orderNumber),
+        UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, it.orderNumber),
                        totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
-                       cartItemCountLabel = shoppingCartSummary.toItemCountLabel(stringResource),
+                       cartItemCountLabel = shoppingCartSummary.toItemCountLabel(androidResources),
                        slotLabel = form.pickedSlot!!.toLabel(locale),
-                       accesModeLabel = form.pickedSlot!!.method.toLabel(stringResource),
+                       accesModeLabel = form.pickedSlot!!.method.toLabel(androidResources),
                        storeLabel = form.driveStore.tradeNameLabel,
                        storeAddressLabel = form.driveStore.fullAddress,
                        paymentOptionLabel = form.paymentMethod!!.label)
     }
 
-    fun cartFooter(locale: Locale = Locale.getDefault()): UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(stringResource, locale)
+    fun cartFooter(locale: Locale = Locale.getDefault()): UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
 
     /**
      * Online payment not supported in MVP1

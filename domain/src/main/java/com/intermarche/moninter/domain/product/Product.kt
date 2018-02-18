@@ -1,6 +1,11 @@
 package com.intermarche.moninter.domain.product
 
 import android.os.Parcelable
+import com.intermarche.moninter.domain.product.Product.ProductType.PPV
+import com.intermarche.moninter.domain.product.Product.ProductType.PU
+import com.intermarche.moninter.domain.product.Product.ProductType.PUP
+import com.intermarche.moninter.domain.product.Product.ProductType.PUV
+import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import kotlinx.android.parcel.Parcelize
 
 @Parcelize
@@ -9,20 +14,30 @@ data class Product(
         val brand: String?,
         val label: String,
         val conditioning: String,
-        val volume: Int?,
-        val price: Double,
-        val priceOrigin: Double? = null,
+        val volume: Int,
+        val initialPrice: Double,
         val minQuantity: Int,
         val maxQuantity: Int,
         val quantityInterval: Int = 1,
-        val stock: Int?,
+        val stock: Int,
         val type: ProductType,
-        val measureUnit: String?,
-        val measureUnitCalculated: MeasureUnitCalculated,
-        val countdownDiscount: Long? = null,
+        val priceUnitLabel: String,
+        val unitRatio: Int,
         val imageUrl: String?,
-        val privateData: String? = null,
-        val stockFlag: Boolean) : Parcelable {
+        val privateData: String?,
+        val benefits: List<Benefit>) : Parcelable {
+
+    @Transient
+    val measureUnitCalculated: MeasureUnitCalculated = {
+        val roundedMeasureUnitPrice = when (type) {
+            PU -> Math.round(100.0 * price) / 100.0
+            PVI, PUP, PUV, PPV -> Math.round(100.0 * (price * unitRatio / volume)) / 100.0
+        }
+        MeasureUnitCalculated(priceUnitLabel, unitRatio, roundedMeasureUnitPrice)
+    }.invoke()
+
+    @Transient
+    val stockFlag: Boolean = true
 
     enum class ProductType {
         /**Product sold by piece*/

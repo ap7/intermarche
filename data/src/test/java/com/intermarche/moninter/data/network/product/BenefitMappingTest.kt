@@ -1,0 +1,36 @@
+package com.intermarche.moninter.data.network.product
+
+import com.google.common.truth.Truth
+import org.junit.Before
+import org.junit.Test
+
+class BenefitMappingTest {
+
+    private lateinit var data: Data
+
+    @Before
+    fun before() {
+        data = Data()
+    }
+
+    @Test
+    fun should_map_immediate_reduction_with_amount() {
+        Truth.assertThat(data.json.amountImmediateReduction.toBenefit(data.productPrice)).isEqualTo(data.domain.amountImmediateReduction)
+    }
+
+    @Test
+    fun should_map_immediate_reduction_with_percentage() {
+        Truth.assertThat(data.json.percentageImmediateReduction.toBenefit(data.productPrice)).isEqualTo(data.domain.percentageImmediateReduction)
+    }
+
+    @Test(expected = Exception::class)
+    fun should_throw_exception_when_mapping_immediate_reduction_with_unknown_type() {
+        data.json.unkownTypeBenefit.toBenefit(data.productPrice)
+    }
+
+    @Test(expected = Exception::class)
+    fun should_throw_exception_when_mapping_benefit_with_unknown_category() {
+        data.json.unkownCategoryBenefit.toBenefit(data.productPrice)
+    }
+
+}

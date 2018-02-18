@@ -3,9 +3,9 @@ package com.intermarche.moninter.di
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.france
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
-import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel.CheckoutFormModel
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
@@ -22,7 +22,7 @@ class CheckoutModule {
                                  checkoutRepository: CheckoutRepository,
                                  shoppingCartSummary: ShoppingCartSummary,
                                  countries: List<Account.Country>,
-                                 stringResource: StringResource): CheckoutViewModel {
+                                 androidResources: AndroidResources): CheckoutViewModel {
         val form = CheckoutFormModel(driveStore = userProfile.getDriveStore()!!,
                                      orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
                                      country = countries.france)
@@ -32,6 +32,6 @@ class CheckoutModule {
                                  userProfile = userProfile,
                                  form = form,
                                  shouldResetCheckoutFlow = true,
-                                 stringResource = stringResource)
+                                 androidResources = androidResources)
     }
 }

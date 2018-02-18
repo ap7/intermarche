@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.store
 
 import android.content.Context
+import android.content.res.Resources
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
@@ -30,7 +31,9 @@ class StoreECommerceServicesViewModelTest {
         // Given
         val shipping = ECommerceService(SHIPPING, "nextSlot")
         val context = mock<Context>()
-        given(context.getString(eq(R.string.delivery_access_mode_shipping))).willReturn("shippingLabel")
+        val resources = mock<Resources>()
+        given(context.resources).willReturn(resources)
+        given(resources.getString(eq(R.string.delivery_access_mode_shipping))).willReturn("shippingLabel")
 
         // When
         val viewModel = StoreECommerceServicesViewModel(listOf(shipping))

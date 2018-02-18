@@ -12,22 +12,22 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
-class StringResourceTest {
+class AndroidResourcesTest {
 
-    lateinit var stringResource: StringResource
+    lateinit var androidResources: AndroidResources
 
     @Before
     fun before() {
-        stringResource = StringResource(RuntimeEnvironment.application)
+        androidResources = AndroidResources(RuntimeEnvironment.application)
     }
 
     @Test
     fun should_get_string() {
-        Truth.assertThat(stringResource.getValue(R.string.ok)).isEqualTo("OK")
+        Truth.assertThat(androidResources.getString(R.string.ok)).isEqualTo("OK")
     }
 
     @Test
     fun should_get_string_formatted() {
-        Truth.assertThat(stringResource.getValue(R.string.delivery_fragment_full_title, "value1", "value2")).isEqualTo("value1 - value2")
+        Truth.assertThat(androidResources.getString(R.string.delivery_fragment_full_title, "value1", "value2")).isEqualTo("value1 - value2")
     }
 }

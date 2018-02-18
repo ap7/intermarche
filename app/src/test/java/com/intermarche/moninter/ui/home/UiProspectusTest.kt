@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.home
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
-import com.intermarche.moninter.system.StringResource
+import com.intermarche.moninter.system.AndroidResources
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -17,11 +17,11 @@ import org.threeten.bp.ZonedDateTime
 @Config(application = TestApplication::class)
 class UiProspectusTest {
 
-    lateinit var stringResource: StringResource
+    lateinit var androidResources: AndroidResources
 
     @Before
     fun before() {
-        stringResource = StringResource(RuntimeEnvironment.application)
+        androidResources = AndroidResources(RuntimeEnvironment.application)
     }
 
     @Test
@@ -39,6 +39,6 @@ class UiProspectusTest {
                                     catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01"
         )
         // Then
-        Truth.assertThat(prospectus.toUiProspectus(stringResource, ZoneId.of("+01:00"))).isEqualTo(expected)
+        Truth.assertThat(prospectus.toUiProspectus(androidResources, ZoneId.of("+01:00"))).isEqualTo(expected)
     }
 }

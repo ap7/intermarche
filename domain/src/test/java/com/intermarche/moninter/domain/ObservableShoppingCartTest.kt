@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCartModel
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import io.reactivex.observers.TestObserver
 import org.junit.Before
@@ -22,17 +21,17 @@ class ObservableShoppingCartTest {
                                     brand = "labeyrie",
                                     label = "Saumon fumé BIO",
                                     conditioning = "La barquette de 4 tranches ",
-                                    price = 7.43,
-                                    priceOrigin = null,
+                                    initialPrice = 7.43,
                                     minQuantity = 1,
                                     maxQuantity = 99,
                                     stock = 500,
                                     quantityInterval = 1,
-                                    measureUnit = "g",
-                                    measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 57.15),
+                                    priceUnitLabel = "€/Kilo",
+                                    unitRatio = 1000,
                                     type = PU,
                                     imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                                    stockFlag = false)
+                                    benefits = emptyList(),
+                                    privateData = "private data")
 
     @Before
     fun before() {

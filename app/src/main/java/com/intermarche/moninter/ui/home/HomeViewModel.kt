@@ -5,7 +5,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.system.StringResource
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
@@ -19,7 +19,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val locale: Locale,
                     private val userPreferences: LocalPreferences,
                     private val prospectusRepository: ProspectusRepository,
-                    private val stringResource: StringResource) {
+                    private val androidResources: AndroidResources) {
 
     private val retry = PublishRelay.create<Unit>()
 
@@ -36,7 +36,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                 prospectusRepository.getProspectuses(store.id)
                         .toObservable()
                         .subscribeOn(ItmSchedulers.io())
-                        .map { list -> list.map { prospectus -> prospectus.toUiProspectus(stringResource) } }
+                        .map { list -> list.map { prospectus -> prospectus.toUiProspectus(androidResources) } }
             }
             .mapStateWithRetry(retry)
 

@@ -6,24 +6,22 @@ import com.intermarche.moninter.domain.product.Product
 
 // Product
 internal fun ShoppingCartItemDao.ProductWithQuantity.toPair(): Pair<Product, Int> {
-    return Product(ean13,
-                   brand,
-                   label,
-                   conditioning,
-                   volume,
-                   price,
-                   priceOrigin,
-                   minQuantity,
-                   maxQuantity,
-                   quantityInterval,
-                   stock,
-                   Product.ProductType.valueOf(type),
-                   measureUnit,
-                   Product.MeasureUnitCalculated(measureUnitCalculatedLabel, measureUnitCalculatedRatio, measureUnitCalculatedPrice),
-                   countdownDiscount,
-                   imageUrl,
-                   privateData,
-                   stockFlag) to shoppingCartQuantity
+    return Product(ean13 = ean13,
+                   brand = brand,
+                   label = label,
+                   conditioning = conditioning,
+                   volume = volume,
+                   initialPrice = initialPrice,
+                   minQuantity = minQuantity,
+                   maxQuantity = maxQuantity,
+                   quantityInterval = quantityInterval,
+                   stock = stock,
+                   type = Product.ProductType.valueOf(type),
+                   priceUnitLabel = priceUnitLabel,
+                   unitRatio = unitRatio,
+                   imageUrl = imageUrl,
+                   privateData = privateData,
+                   benefits = listOf()) to shoppingCartQuantity
 }
 
 // ShoppingCart.Item

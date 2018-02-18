@@ -5,7 +5,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.ECommerceService
-import com.intermarche.moninter.system.StringResource
+import com.intermarche.moninter.system.AndroidResources
 
 /**
  * View Model that describes e-commerce services for a given Store
@@ -26,7 +26,7 @@ class StoreAccessModeViewModel(ecService: ECommerceService) {
 
     private val accessMode = ecService.accessMode
 
-    fun getAccessModeLabel(context: Context) = accessMode.toLabel(StringResource(context))
+    fun getAccessModeLabel(context: Context) = accessMode.toLabel(AndroidResources(context))
 
     val accessModeSlot = ecService.nextSlot ?: "---"
 

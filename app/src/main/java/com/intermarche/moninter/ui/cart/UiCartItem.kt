@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.isAvailable
+import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.CapacityFormatter
 import com.intermarche.moninter.utils.PriceFormatter
@@ -53,9 +54,9 @@ data class UiCartItem(val cartItem: Item,
     }
 
     val volume: String? = with(cartItem.product) {
-        if (type != PU && volume != null && volume != 0) {
+        if (type != PU && volume != 0) {
             CapacityFormatter.formatCapacity(locale,
-                                             volume!!,
+                                             volume,
                                              1000,
                                              if (type == PUV) "ml" else "g",
                                              if (type == PUV) "l" else "kg")

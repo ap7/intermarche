@@ -10,13 +10,13 @@ import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
-import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
@@ -33,6 +33,7 @@ import org.mockito.Mockito
 import org.mockito.MockitoAnnotations
 import org.mockito.junit.MockitoJUnit
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.util.Locale
 import java.util.Random
@@ -55,6 +56,7 @@ class SearchViewModelTest {
     private lateinit var storeData: storeData
     private lateinit var searchViewModel: SearchViewModel
     private lateinit var shoppingCart: ShoppingCart
+    private lateinit var resources:AndroidResources
 
     @Before
     fun before() {
@@ -64,12 +66,13 @@ class SearchViewModelTest {
         storeData = storeData()
         shoppingCart = MemoryShoppingCart(listOf())
         given(prefs.getDriveStore()).willReturn(storeData.domain.store.copy(id = "pdvId"))
-
+        resources = AndroidResources(RuntimeEnvironment.application)
         searchViewModel = SearchViewModel(networkInfoStream,
                                           productSearchRepository,
                                           shoppingCart,
                                           prefs,
-                                          Locale.FRANCE)
+                                          Locale.FRANCE,
+                                          resources)
     }
 
     fun after() {
@@ -172,28 +175,19 @@ class SearchViewModelTest {
 
     @Test
     fun should_format_search_results() {
-
+        val product = Data().domain.product.copy(brand = "labeyrie",
+                                                 label = "Saumon fumé BIO",
+                                                 initialPrice = 7.43,
+                                                 priceUnitLabel = "€/Kilo",
+                                                 unitRatio = 1000,
+                                                 type = Product.ProductType.PU,
+                                                 benefits = emptyList())
         given(productSearchRepository.searchProduct(any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 1,
                                               lastPageIndex = 1,
                                               totalPageCount = 1,
-                                              products = listOf(Product(ean13 = "3571492480009",
-                                                                        volume = 130,
-                                                                        brand = "labeyrie",
-                                                                        label = "Saumon fumé BIO",
-                                                                        conditioning = "La barquette de 4 tranches ",
-                                                                        priceOrigin = null,
-                                                                        price = 7.43,
-                                                                        measureUnit = "g",
-                                                                        measureUnitCalculated = MeasureUnitCalculated("€/Kilo", 1000, 57.15),
-                                                                        minQuantity = 1,
-                                                                        maxQuantity = 99,
-                                                                        stock = 500,
-                                                                        quantityInterval = 1,
-                                                                        type = PU,
-                                                                        imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                                                                        stockFlag = false)),
+                                              products = listOf(product),
                                               filters = listOf()))
             }
         }
@@ -206,7 +200,7 @@ class SearchViewModelTest {
             value[0].run {
                 description.toString() == "labeyrie - Saumon fumé BIO"
                         && price.toString() == "7,43 €"
-                        && unitMeasurePrice == "57,15 €/Kilo"
+                        && unitMeasurePrice == "7,43 €/Kilo"
             }
         }
         observer.assertNotComplete()
@@ -349,10 +343,10 @@ class SearchViewModelTest {
 
     private fun mockedRandomProductFixedEan(int: Int): Product {
         val random = Random()
-        return Product("${int}", "Brand" + "${random.nextInt(100)}",
-                       "Label" + "${random.nextInt(100)}", "Conditionning" + "${random.nextInt(100)}",
-                       null, random.nextDouble(), null, 1, 99, 1, null, PU, "Kg",
-                       MeasureUnitCalculated("Kg", 1, random.nextDouble()), null, null, null,
-                       stockFlag = false)
+        return Data().domain.product.copy(ean13 = "${int}",
+                                          brand = "Brand" + "${random.nextInt(100)}",
+                                          label = "Label" + "${random.nextInt(100)}",
+                                          conditioning = "Conditionning" + "${random.nextInt(100)}",
+                                          initialPrice = random.nextDouble())
     }
 }

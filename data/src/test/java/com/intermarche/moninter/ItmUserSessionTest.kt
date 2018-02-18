@@ -16,7 +16,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.domain.store.Store
@@ -56,21 +55,20 @@ class ItmUserSessionTest {
                                         brand = "labeyrie",
                                         label = "Saumon fumé BIO",
                                         conditioning = "La barquette de 4 tranches ",
-                                        price = 7.43,
-                                        priceOrigin = null,
+                                        initialPrice = 7.43,
                                         minQuantity = 1,
                                         maxQuantity = 99,
                                         stock = 500,
                                         quantityInterval = 1,
-                                        measureUnit = "g",
-                                        measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 57.15),
+                                        priceUnitLabel = "€/Kilo",
+                                        unitRatio = 1000,
                                         type = PU,
                                         imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                                        stockFlag = false)
+                                        benefits = emptyList(),
+                                        privateData = "private data")
 
         private val pviProduct = Product(ean13 = "3571492480010",
-                                         priceOrigin = null,
-                                         price = 3.99,
+                                         initialPrice = 3.99,
                                          brand = null,
                                          type = PVI,
                                          stock = 50000,
@@ -80,16 +78,16 @@ class ItmUserSessionTest {
                                          maxQuantity = 5000,
                                          minQuantity = 500,
                                          quantityInterval = 200,
-                                         measureUnit = "g",
-                                         measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 7.98),
-                                         volume = null,
-                                         stockFlag = false)
-
-
+                                         priceUnitLabel = "€/Kilo",
+                                         unitRatio = 1000,
+                                         volume = 1,
+                                         benefits = emptyList(),
+                                         privateData = "private data")
     }
 
 
     private val preferencesStorage = MemoryPreferencesStorage()
+
     @Before
     fun before() {
         ItmSchedulers.init(Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline())

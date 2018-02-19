@@ -65,7 +65,7 @@ class LoadingButton : AppCompatButton {
     override fun setText(text: CharSequence?, type: BufferType?) {
         super.setText(text, type)
         if (!text.isNullOrBlank()) {
-            params.text = text.toString()
+            params?.text = text.toString()
         }
     }
 

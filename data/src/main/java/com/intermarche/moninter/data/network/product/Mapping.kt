@@ -1,50 +1,58 @@
 package com.intermarche.moninter.data.network.product
 
+import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
-import com.intermarche.moninter.domain.product.Product.ProductType
 import com.intermarche.moninter.domain.product.Product.ProductType.PPV
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUP
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.utils.nullIfEmpty
-import java.text.SimpleDateFormat
-import java.util.Locale
 
 
-fun ProductJson.toProduct(): Product {
-    val type = ProductType.valueOf(type.code)
-    val unitRatio: Int = (unitRatio ?: 0).let { if (it == 0) 1000 else it }
-    val minAmount = minAmount ?: 0
-    val roundedMeasureUnitPrice: Double = when (type) {
-        PU -> Math.round(100.0 * price) / 100.0
-        PVI, PUP, PUV, PPV -> Math.round(100.0 * (price * unitRatio / weightVolume)) / 100.0
-    }
-    val dateFormat = SimpleDateFormat("YYYY-MM-dd", Locale.FRENCH)
-    return Product(ean13 = ean13,
-                   brand = brand.nullIfEmpty(),
-                   label = label,
-                   conditioning = packaging,
-                   volume = weightVolume,
-                   price = price,
-                   priceOrigin = null,
-                   minQuantity = if (minAmount == 0) pviIncrement else minAmount,
+internal fun ProductJson.toProduct() = Product(ean13 = ean13,
+                                               brand = brand.nullIfEmpty(),
+                                               label = label,
+                                               conditioning = packaging,
+                                               volume = weightVolume ?: 1,
+                                               initialPrice = price,
+                                               minQuantity = if (minAmount == 0) pviIncrement else minAmount ?: 0,
+                                               maxQuantity = maxAmount,
+                                               quantityInterval = pviIncrement,
+                                               stock = stock,
+                                               type = type.toType(),
+                                               priceUnitLabel = unitSalesPriceType.value,
+                                               unitRatio = (unitRatio ?: 0).let { if (it == 0) 1000 else it },
+                                               imageUrl = imageUrls?.first(),
+                                               privateData = privateData,
+                                               benefits = benefits?.map { it.toBenefit(price) } ?: emptyList())
 
-                   maxQuantity = maxAmount,
-                   quantityInterval = pviIncrement,
-                   stock = stock,
-                   type = type,
-                   measureUnit = measureUnit ?: when (type) {
-                       PU -> null
-                       PVI, PUP, PPV -> "g"
-                       PUV -> "ml"
-                   },
-                   measureUnitCalculated = MeasureUnitCalculated(unitSalesPriceType.value, unitRatio, roundedMeasureUnitPrice),
-                   countdownDiscount = null,
-                   imageUrl = imageUrls?.first(),
-                   privateData = privateData,
-                   stockFlag = stockFlag ?: false
-    )
+internal fun ProductJson.ProductTypeJson.toType() = when (code) {
+    "PU" -> PU
+    "PUP" -> PUP
+    "PUV" -> PUV
+    "PVI" -> PVI
+    "PPV" -> PPV
+    else -> throw IllegalArgumentException("Product type code not known $code")
 }
+
+internal fun ProductJson.BenefitJson.toBenefit(productPrice: Double) = when (category) {
+    BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> toImmediateReduction(productPrice)
+    else -> throw IllegalArgumentException("Benefit type not known $this")
+}
+
+private fun ProductJson.BenefitJson.toImmediateReduction(productPrice: Double) = ImmediateReduction(type = type.toType(),
+                                                                                                    value = value,
+                                                                                                    initialPrice = productPrice,
+                                                                                                    discount = discount)
+
+private fun String.toType() = when (this) {
+    BENEFIT_TYPE_AMOUNT -> ImmediateReduction.Type.AMOUNT
+    BENEFIT_TYPE_PERCENTAGE -> ImmediateReduction.Type.PERCENTAGE
+    else -> throw IllegalArgumentException("Benefit type not known $this")
+}
+
+private const val BENEFIT_CATEGORY_IMMEDIATE_REDUCTION = "RI"
+private const val BENEFIT_TYPE_PERCENTAGE = "PCT"
+private const val BENEFIT_TYPE_AMOUNT = "DEVISE"
 

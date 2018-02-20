@@ -95,7 +95,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     override fun onCreateView(inflater: LayoutInflater?, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
         val view = activity.inflate(R.layout.search_quantiy_picker_dialog, container, false)
-        product.stock?.let {
+        product.stock.let {
             if (it < 10) {
                 val msg = resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, it, it)
                 view.findViewById<TextView>(R.id.search_quantity_picker_msg)?.apply {
@@ -115,7 +115,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         view.findViewById<RecyclerView>(R.id.search_quantity_picker_recylcerview)?.apply {
             val context = this.context
             recyclerView = this
-            val footerQuantityString = product.stock?.let { resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, it, it) }
+            val footerQuantityString = product.stock.let { resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, it, it) }
             val items = QuantityContent.getItems(product, footerQuantityString)
             this@QuantityPickerDialog.adapter.setData(items)
 

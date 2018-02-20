@@ -57,8 +57,8 @@ import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.ApplicationInfos
-import com.intermarche.moninter.system.StringResource
 import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationViewModel
@@ -113,7 +113,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideStringResource(context: Context): StringResource = StringResource(context)
+    fun provideStringResource(context: Context): AndroidResources = AndroidResources(context)
 
     @Provides
     fun provideFormCountries(context: Context): List<Country> {
@@ -219,8 +219,9 @@ class AppModule(private val application: Application) {
                                productSearchRepository: ProductSearchRepository,
                                shoppingCart: ShoppingCart,
                                localPreferences: LocalPreferences,
-                               locale: Locale): SearchViewModel {
-        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, localPreferences, locale)
+                               locale: Locale,
+                               resources: AndroidResources): SearchViewModel {
+        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, localPreferences, locale, resources)
     }
 
     @Provides
@@ -237,8 +238,8 @@ class AppModule(private val application: Application) {
                              locale: Locale,
                              localPreferences: LocalPreferences,
                              prospectusRepository: ProspectusRepository,
-                             stringResource: StringResource): HomeViewModel {
-        return HomeViewModel(shoppingCart, locale, localPreferences, prospectusRepository, stringResource)
+                             androidResources: AndroidResources): HomeViewModel {
+        return HomeViewModel(shoppingCart, locale, localPreferences, prospectusRepository, androidResources)
     }
 
     @Provides
@@ -335,8 +336,9 @@ class AppModule(private val application: Application) {
     fun provideFamilyProductListViewModel(productSearchRepository: ProductSearchRepository,
                                           shoppingCart: ShoppingCart,
                                           localPreferences: LocalPreferences,
-                                          locale: Locale): ProductListViewModel {
-        return ProductListViewModel(productSearchRepository, shoppingCart, localPreferences, locale)
+                                          locale: Locale,
+                                          resources: AndroidResources): ProductListViewModel {
+        return ProductListViewModel(productSearchRepository, shoppingCart, localPreferences, locale, resources)
     }
 
     @Singleton

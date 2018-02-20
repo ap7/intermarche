@@ -14,6 +14,6 @@ interface ProductEntityDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertOrUpdate(entities: Collection<ProductEntity>)
 
-    @Query("SELECT * FROM pro_product")
+    @Query("SELECT * FROM product")
     fun getAll(): List<ProductEntity>
 }

@@ -10,6 +10,11 @@ import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.benefit
+import com.intermarche.moninter.domain.product.discount
+import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables
@@ -17,7 +22,7 @@ import timber.log.Timber
 import java.text.DecimalFormatSymbols
 import java.util.Locale
 
-fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Locale): Observable<List<ProductCellLayout.Model>> {
+fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Locale, resources: AndroidResources): Observable<List<ProductCellLayout.Model>> {
     val shoppingCartObservable = shoppingCart.asObservable().map { it.products.associateBy { it.product.ean13 } }
             .doOnNext { Timber.i("New ShoppingCart ") }
     return Observables.combineLatest(shoppingCartObservable, Observable.just(this))
@@ -30,15 +35,15 @@ fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Lo
                         setSpan(StyleSpan(Typeface.BOLD), 0, product.brand?.let { it.length + 2 } ?: 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
                     }
                     val priceString = PriceFormatter.format(locale, currency, product.price)
-                    val originPrice = product.priceOrigin?.let {
-                        PriceFormatter.format(locale, currency, it) as CharSequence
-                    }
+                    val initialPrice = product.discount?.let { PriceFormatter.format(locale, currency, product.initialPrice) }
                     val floatIndex = priceString.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
                     val price = SpannableStringBuilder(priceString).apply {
                         setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
                     }
                     val unitMeasurePrice = "${PriceFormatter.format(locale, product.measureUnitCalculated.price)} ${product.measureUnitCalculated.label}"
-                    ProductCellLayout.Model(product, quantity, quantityLabel, description, price, originPrice, unitMeasurePrice)
+                    val benefit = product.benefit?.toUiBenefit(resources, locale)
+
+                    ProductCellLayout.Model(product, quantity, quantityLabel, description, price, initialPrice, unitMeasurePrice, benefit)
                 }
                 Observable.just(models)
             }

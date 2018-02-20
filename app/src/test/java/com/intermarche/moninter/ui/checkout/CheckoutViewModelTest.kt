@@ -5,18 +5,18 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.store.delivery.Amount
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.delivery.Amount
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
-import com.intermarche.moninter.system.StringResource
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.deepMock
@@ -51,12 +51,12 @@ class CheckoutViewModelTest {
     @Mock private lateinit var userAccount: Account
     @Mock lateinit var checkoutRepository: CheckoutRepository
 
-    private val stringResource = StringResource(RuntimeEnvironment.application)
+    private val stringResource = AndroidResources(RuntimeEnvironment.application)
     val formModel = CheckoutViewModel.CheckoutFormModel(deepMock(), null, country = mock())
 
     private fun checkoutMethods(deliveryMethod: Map<Store.AccessMode, DeliveryMethod>) = DeliveryMethods(isDiscountActive = false,
-                                                                                                                                                                                                       isLoyaltyActive = false,
-                                                                                                                                                                                                       deliveryMethods = deliveryMethod)
+                                                                                                         isLoyaltyActive = false,
+                                                                                                         deliveryMethods = deliveryMethod)
 
     @Before
     fun before() {

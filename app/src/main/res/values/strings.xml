@@ -293,7 +293,6 @@
     <string name="search_filter_group_all">Tout</string>
     <string name="search_product_see_details">Voir plus de détails</string>
     <string name="search_product_unavailable">Bientôt disponible</string>
-    <string name="search_product_unavailable_flash">Victime de son succès</string>
     <string name="search_product_volume">%1$d%2$s</string>
     <string name="search_query_hint">Rechercher un article</string>
     <string name="search_snackbar_cta_ok">@string/ok</string>
@@ -604,4 +603,9 @@
         <item>Novembre</item>
         <item>Décembre</item>
     </string-array>
+
+    <!-- Benefits -->
+    <string name="benefit_immediate_reduction_percentage_format">"%s%%"</string>
+    <string name="benefit_immediate_reduction_message">de remise\nimmédiate</string>
+
 </resources>

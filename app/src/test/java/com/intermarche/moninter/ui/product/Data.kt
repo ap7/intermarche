@@ -13,19 +13,17 @@ class Data {
                               brand = "labeyrie",
                               label = "Saumon fumé BIO",
                               conditioning = "La barquette de 4 tranches ",
-                              priceOrigin = null,
-                              price = 7.43,
+                              initialPrice = 7.43,
                               minQuantity = 1,
                               maxQuantity = 99,
                               stock = 500,
                               quantityInterval = 1,
-                              measureUnit = "g",
-                              measureUnitCalculated = Product.MeasureUnitCalculated(label = "€/Kilo",
-                                                                                    ratio = 1000,
-                                                                                    price = 57.15),
+                              priceUnitLabel = "€/Kilo",
+                              unitRatio = 1000,
                               type = Product.ProductType.PU,
                               imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                              stockFlag = false)
+                              privateData = "private data",
+                              benefits = emptyList())
     }
 
 }

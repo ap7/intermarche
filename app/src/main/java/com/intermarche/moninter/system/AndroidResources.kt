@@ -1,0 +1,13 @@
+package com.intermarche.moninter.system
+
+import android.content.Context
+import android.support.v4.content.ContextCompat
+
+class AndroidResources(private val context: Context) {
+    private val resources = context.resources
+    fun getString(resId: Int): String = resources.getString(resId)
+    fun getString(resId: Int, vararg args: Any): String = resources.getString(resId, *args)
+    fun getString(resId: Int, quantity: Int): String = resources.getQuantityString(resId, quantity)
+    fun getString(resId: Int, quantity: Int, vararg args: Any): String = resources.getQuantityString(resId, quantity, *args)
+    fun getColor(resId: Int): Int = ContextCompat.getColor(context, resId)
+}

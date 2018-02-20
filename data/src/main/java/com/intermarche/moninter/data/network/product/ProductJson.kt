@@ -12,18 +12,16 @@ data class ProductJson(
         @SerializedName("prix") val price: Double,
         @SerializedName("minAmount") val minAmount: Int?, // TODO
         @SerializedName("qteMaxPanier") val maxAmount: Int,
-        @SerializedName("capacite") val weightVolume: Int,
+        @SerializedName("capacite") val weightVolume: Int?,
         @SerializedName("pviIncrement") val pviIncrement: Int,
         @SerializedName("unitMeasure") val measureUnit: String?, // Obsolete ?
         @SerializedName("typeProduit") val type: ProductTypeJson,
         @SerializedName("unitePrixVente") val unitSalesPriceType: UnitSalesPriceTypeJson,
-        @SerializedName("dateFinPromo") val promotionEndDate: String? = null,
         @SerializedName("images") val imageUrls: List<String>?,
-        @SerializedName("stock") val stock: Int?,
-        @SerializedName("baseUnit") val unitRatio: Int?, // Obsolete ?
-        @SerializedName("PRIXTTC_ORIGINE") val priceOrigin: Double? = null, // Obsolete ?
+        @SerializedName("stock") val stock: Int,
+        @SerializedName("baseUnit") val unitRatio: Int?,
         @SerializedName("privateData") val privateData: String? = null,
-        @SerializedName("flagStock") val stockFlag: Boolean? = null) {
+        @SerializedName("avantages") val benefits: List<BenefitJson>?) {
 
     data class ProductTypeJson(val code: String, val value: String)
     data class UnitSalesPriceTypeJson(val code: String? = null, val value: String)
@@ -31,4 +29,8 @@ data class ProductJson(
     data class CountdownDiscountJson(@SerializedName("time_remaining") val countdown: Int, @SerializedName("type_ct_discount") val type: String)
     data class LabelJson(@SerializedName("id") val id: String, @SerializedName("label") val label: String)
     data class InfoJson(@SerializedName("id") val id: String, @SerializedName("picture") val picture: String)
+    data class BenefitJson(@SerializedName("categorie") val category: String,
+                           @SerializedName("type") val type: String,
+                           @SerializedName("value") val value: Double,
+                           @SerializedName("remise") val discount: Double)
 }

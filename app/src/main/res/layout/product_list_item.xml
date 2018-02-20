@@ -22,9 +22,9 @@
         android:paddingStart="8dp"
         android:paddingTop="8dp"
         android:scaleType="center"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:visibility="gone"
         app:srcCompat="@drawable/ic_close"/>
 
     <ImageView
@@ -102,6 +102,14 @@
               android:text="@string/search_product_see_details"
               app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
               app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"/>
+
+
+    <include android:id="@+id/search_result_cell_benefit"
+             style="@style/AppTheme.Benefit"
+             layout="@layout/benefit_view"
+             android:visibility="invisible"
+             app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
+             app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"/>
 
 
     <TextView

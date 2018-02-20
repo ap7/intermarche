@@ -36,7 +36,7 @@ class ProductSearchApiTest {
         mockServer.setDispatcher { request ->
             when {
                 request.path.startsWith("/rechercheproduits/v2/pdvs/pdvId/products/byKeywordAndCategory") -> {
-                    ProductSearchApiTest::class.java.classLoader.getResourceAsStream("search.json").use { stream ->
+                    ProductSearchApiTest::class.java.classLoader.getResourceAsStream("product_search.json").use { stream ->
                         MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
                     }
                 }
@@ -62,7 +62,6 @@ class ProductSearchApiTest {
                                              brand = "Bio Planteur des Tropiques",
                                              label = "Dosettes café BIO d'Amérique Centrale",
                                              packaging = "les 18 dosettes de 7 Gr",
-                                             priceOrigin = null,
                                              price = 1.95,
                                              stock = 999999,
                                              privateData = "{\"nfProductId\":39512}",
@@ -70,7 +69,7 @@ class ProductSearchApiTest {
                                                      "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/E40EB69A4A04D12619C366068D966ACD.jpg",
                                                      "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/8E527070109DEF4C54388C4DE1192AB9.jpg"
                                              ),
-                                             promotionEndDate = "")
+                                             benefits = emptyList())
         }
         observer.assertComplete()
     }

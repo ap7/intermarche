@@ -9,7 +9,6 @@ import com.intermarche.moninter.data.local.product.toProduct
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import org.junit.After
 import org.junit.Before
@@ -124,9 +123,20 @@ class PersistedShoppingCartTest {
 
 private fun newProduct(ean: Int): Product {
     val random = Random()
-    return Product("$ean", "Brand ${random.nextInt(100)}",
-                   "Label ${random.nextInt(100)}", "Conditionning ${random.nextInt(100)}",
-                   null, random.nextDouble(), null, 1, 99, 1, null, PU, "Kg",
-                   MeasureUnitCalculated("Kg", 1, random.nextDouble()), null, null, null,
-                   stockFlag = false)
+    return Product(ean13 = "$ean",
+                   brand = "Brand ${random.nextInt(100)}",
+                   label = "Label ${random.nextInt(100)}",
+                   conditioning = "Conditionning ${random.nextInt(100)}",
+                   volume = 1,
+                   initialPrice = random.nextDouble(),
+                   minQuantity = 1,
+                   maxQuantity = 99,
+                   quantityInterval = 1,
+                   stock = 5000,
+                   type = PU,
+                   priceUnitLabel = "€/Kilo",
+                   unitRatio = 1000,
+                   imageUrl = null,
+                   privateData = null,
+                   benefits = emptyList())
 }

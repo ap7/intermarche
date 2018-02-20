@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.shared.dialog
 
 
 import android.os.Parcelable
+import com.intermarche.moninter.core.measureUnit
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.utils.QuantityFormatter
@@ -48,9 +49,9 @@ object QuantityContent {
     private fun computeMaxItemsAndFooterIfNecessary(product: Product, footerQuantityString: String?): Pair<Int, Item?> {
         val max: Int
         var footer: Item? = null
-        if (product.stock != null && product.stock!! * product.quantityInterval < product.maxQuantity) {
-            max = product.stock!! * product.quantityInterval
-            if (product.stock!! >= 10) footer = Item(-1, footerQuantityString!!)
+        if (product.stock * product.quantityInterval < product.maxQuantity) {
+            max = product.stock * product.quantityInterval
+            if (product.stock >= 10) footer = Item(-1, footerQuantityString!!)
         } else
             max = product.maxQuantity * product.quantityInterval
         return max to footer

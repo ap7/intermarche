@@ -18,10 +18,14 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ui.shared.views.ImageOption
+import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
+import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.utils.CapacityFormatter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.show
 import java.util.Locale
 import kotlin.properties.Delegates
 
@@ -44,6 +48,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private val imageVerGuideline by bindView<Guideline>(R.id.search_result_cell_image_ver_guideline)
     private val imageHorGuideline by bindView<Guideline>(R.id.search_result_cell_image_hor_guideline)
     private val quickViewPromoLabel by bindView<Space>(R.id.space_quickview_promo_label)
+    private val benefitView by bindView<BenefitView>(R.id.search_result_cell_benefit)
 
     private var listener: ProductClickListener? = null
 
@@ -118,9 +123,9 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             conditioningTextView.text = product.conditioning
             priceTextView.text = price
             volumePriceTextView.text = unitMeasurePrice
-            if (product.type != PU && product.volume != null && product.volume != 0) {
+            if (product.type != PU && product.volume != 0) {
                 volumeTextView.text = CapacityFormatter.formatCapacity(Locale.getDefault(),
-                                                                       product.volume!!,
+                                                                       product.volume,
                                                                        1000,
                                                                        if (product.type == PUV) "ml" else "g",
                                                                        if (product.type == PUV) "l" else "kg")
@@ -152,7 +157,14 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     //TODO Open product details
                 }
             }
-
+            benefitView.apply {
+                if (benefit == null) {
+                    hide()
+                } else {
+                    bindBenefit(benefit)
+                    show()
+                }
+            }
         }
 
     }
@@ -178,10 +190,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             drawable.setStroke(1, context.getColorCompat(R.color.text_light))
             shoppingCartView.setOnClickListener(null)
             quantityTextView.setOnClickListener(null)
-            unavailableProductTextView.text = if (model.product.countdownDiscount != null)
-                context.getString(R.string.search_product_unavailable_flash)
-            else
-                context.getString(R.string.search_product_unavailable)
+            unavailableProductTextView.text = context.getString(R.string.search_product_unavailable)
         }
     }
 
@@ -202,7 +211,8 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                      val description: CharSequence,
                      val price: CharSequence,
                      val priceOrigin: CharSequence?,
-                     val unitMeasurePrice: CharSequence) {
+                     val unitMeasurePrice: CharSequence,
+                     val benefit: UiBenefit?) {
 
         override fun equals(other: Any?): Boolean {
             if (other == null || other !is Model) return false

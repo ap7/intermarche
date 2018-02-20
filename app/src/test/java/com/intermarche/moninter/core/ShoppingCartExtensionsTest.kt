@@ -4,16 +4,19 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.ui.product.Data
 import org.junit.Before
 import org.junit.Test
 
 class ShoppingCartExtensionsTest {
 
     private lateinit var shoppingCart: ShoppingCart
+    private lateinit var product: Product
 
     @Before
     fun before() {
         shoppingCart = MemoryShoppingCart(listOf())
+        product = Data().domain.product.copy(ean13 = "3571492480009")
     }
 
     @Test
@@ -53,22 +56,3 @@ class ShoppingCartExtensionsTest {
         Truth.assertThat(shoppingCart["3571492480009"]).isNull()
     }
 }
-
-private val product = Product(ean13 = "3571492480009",
-                              volume = 130,
-                              brand = "labeyrie",
-                              label = "Saumon fumé BIO",
-                              conditioning = "La barquette de 4 tranches ",
-                              priceOrigin = null,
-                              price = 1.0,
-                              minQuantity = 1,
-                              maxQuantity = 99,
-                              stock = 500,
-                              quantityInterval = 1,
-                              measureUnit = "g",
-                              measureUnitCalculated = Product.MeasureUnitCalculated(label = "€/Kilo",
-                                                                                    ratio = 1000,
-                                                                                    price = 57.15),
-                              type = Product.ProductType.PU,
-                              imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                              stockFlag = false)

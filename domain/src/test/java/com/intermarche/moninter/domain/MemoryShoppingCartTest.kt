@@ -9,9 +9,9 @@ import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.cart.isEqualTo
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
+import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.utils.fullMock
 import io.reactivex.observers.TestObserver
 import org.junit.Before
@@ -30,21 +30,20 @@ class MemoryShoppingCartTest {
                                     brand = "labeyrie",
                                     label = "Saumon fumé BIO",
                                     conditioning = "La barquette de 4 tranches ",
-                                    price = 7.43,
-                                    priceOrigin = null,
+                                    initialPrice = 7.43,
                                     minQuantity = 1,
                                     maxQuantity = 99,
                                     stock = 500,
                                     quantityInterval = 1,
-                                    measureUnit = "g",
-                                    measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 57.15),
+                                    priceUnitLabel = "€/Kilo",
+                                    unitRatio = 1000,
                                     type = PU,
                                     imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                                    stockFlag = false)
+                                    benefits = emptyList(),
+                                    privateData = "private data")
 
     private val pviProduct = Product(ean13 = "3571492480010",
-                                     priceOrigin = null,
-                                     price = 3.99,
+                                     initialPrice = 3.99,
                                      brand = null,
                                      type = PVI,
                                      stock = 50000,
@@ -54,10 +53,11 @@ class MemoryShoppingCartTest {
                                      maxQuantity = 5000,
                                      minQuantity = 500,
                                      quantityInterval = 200,
-                                     measureUnit = "g",
-                                     measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 7.98),
-                                     volume = null,
-                                     stockFlag = false)
+                                     priceUnitLabel = "€/Kilo",
+                                     unitRatio = 1000,
+                                     volume = 500,
+                                     benefits = emptyList(),
+                                     privateData = "private data")
 
     @Before
     fun before() {
@@ -127,13 +127,13 @@ class MemoryShoppingCartTest {
     }
 
     @Test
-    fun should_increase_total_count_when_add_pup_product_that_does_not_exist() {
+    fun should_increase_total_count_when_add_pvi_product_that_does_not_exist() {
         shoppingCart.add(pviProduct)
         Truth.assertThat(shoppingCart.countTotal).isEqualTo(1)
     }
 
     @Test
-    fun should_decrease_total_count_when_remove_pup_product_that_does_not_exist_anymore() {
+    fun should_decrease_total_count_when_remove_pvi_product_that_does_not_exist_anymore() {
         shoppingCart.add(pviProduct)
         shoppingCart.delete(pviProduct)
 
@@ -141,7 +141,7 @@ class MemoryShoppingCartTest {
     }
 
     @Test
-    fun should_not_decrease_total_count_when_remove_pup_product_that_still_exists() {
+    fun should_not_decrease_total_count_when_remove_pvi_product_that_still_exists() {
         shoppingCart.add(pviProduct)
         shoppingCart.add(pviProduct)
         shoppingCart.addOrUpdate(pviProduct, 1)
@@ -150,7 +150,7 @@ class MemoryShoppingCartTest {
     }
 
     @Test
-    fun should_not_increase_total_count_when_add_pup_product_that_already_exists() {
+    fun should_not_increase_total_count_when_add_pvi_product_that_already_exists() {
         (1..3).forEach { shoppingCart.add(pviProduct) }
         Truth.assertThat(shoppingCart.countTotal).isEqualTo(1)
     }
@@ -202,7 +202,7 @@ class MemoryShoppingCartTest {
     }
 
     @Test
-    fun should_update_price_when_remove_pup_product() {
+    fun should_update_price_when_remove_pvi_product() {
         (1..10).forEach { shoppingCart.add(pviProduct) }
         shoppingCart.addOrUpdate(pviProduct, 9)
         Truth.assertThat(shoppingCart.totalPrice).isEqualTo(16.76)
@@ -267,45 +267,26 @@ class MemoryShoppingCartTest {
     }
 
     @Test
-    fun should_prodcut_is_equal_be_true() {
-
-        val isEqual = puProduct.isEqualTo(Product(ean13 = "3571492480009",
-                                                  volume = 130,
-                                                  brand = "",
-                                                  label = "",
-                                                  conditioning = "",
-                                                  price = 0.0,
-                                                  minQuantity = 0,
-                                                  maxQuantity = 0,
-                                                  stock = 0,
-                                                  quantityInterval = 0,
-                                                  measureUnit = "",
-                                                  measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 57.15),
-                                                  type = PU,
-                                                  imageUrl = "",
-                                                  stockFlag = false))
-        expect.that(isEqual).isTrue()
+    fun should_products_are_equal_when_ean_are_equal() {
+        // Given
+        val firstProduct = puProduct
+        val secondProduct = puProduct.copy(ean13 = "3571492480009",
+                                           stock = 34)
+        // When
+        val areEqual = firstProduct.isEqualTo(secondProduct)
+        // Then
+        expect.that(areEqual).isTrue()
     }
 
     @Test
-    fun should_prodcut_is_equal_be_false_when_ean13_is_different() {
-
-        val isEqual = puProduct.isEqualTo(Product(ean13 = "DifferentEan13",
-                                                  volume = 130,
-                                                  brand = "",
-                                                  label = "",
-                                                  conditioning = "",
-                                                  price = 0.0,
-                                                  minQuantity = 0,
-                                                  maxQuantity = 0,
-                                                  stock = 0,
-                                                  quantityInterval = 0,
-                                                  measureUnit = "",
-                                                  measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo", ratio = 1000, price = 57.15),
-                                                  type = PU,
-                                                  imageUrl = "",
-                                                  stockFlag = false))
-        expect.that(isEqual).isFalse()
+    fun should_product_are_not_equal_when_ean13_are_different() {
+        // Given
+        val firstProduct = puProduct
+        val secondProduct = puProduct.copy(ean13 = "fancy ean13")
+        // When
+        val areEqual = firstProduct.isEqualTo(secondProduct)
+        // Then
+        expect.that(areEqual).isFalse()
     }
 
     @Test

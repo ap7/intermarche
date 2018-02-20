@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.product
 
+import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.Product
 
 class Data {
@@ -7,7 +8,14 @@ class Data {
     val domain by lazy { Domain() }
     val json by lazy { Json() }
 
+    val productPrice = PRODUCT_PRICE
+
     class Json {
+        val unkownCategoryBenefit = ProductJson.BenefitJson("unknown", "DEVISE", 2.50, 1.0)
+        val unkownTypeBenefit = ProductJson.BenefitJson("RI", "unknown", 2.5, 1.0)
+        val amountImmediateReduction = ProductJson.BenefitJson("RI", "DEVISE", 2.50, 1.0)
+        val percentageImmediateReduction = ProductJson.BenefitJson("RI", "PCT", 60.0, 1.0)
+
         val product = ProductJson(ean13 = "3571492480009",
                                   productId = "3571492480009",
                                   itm8 = "3571492480009",
@@ -15,8 +23,7 @@ class Data {
                                   brand = "labeyrie",
                                   label = "Saumon fumé BIO",
                                   packaging = "La barquette de 4 tranches ",
-                                  priceOrigin = null,
-                                  price = 7.43,
+                                  price = PRODUCT_PRICE,
                                   unitSalesPriceType = ProductJson.UnitSalesPriceTypeJson("P", "€/Kilo"),
                                   minAmount = 1,
                                   maxAmount = 99,
@@ -26,28 +33,31 @@ class Data {
                                   measureUnit = "g",
                                   pviIncrement = 1,
                                   imageUrls = listOf("http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg"),
-                                  privateData = "private data")
+                                  privateData = "private data",
+                                  benefits = listOf(amountImmediateReduction))
     }
 
     class Domain {
+        val amountImmediateReduction = ImmediateReduction(ImmediateReduction.Type.AMOUNT, 2.5, PRODUCT_PRICE, 1.0)
+        val percentageImmediateReduction = ImmediateReduction(ImmediateReduction.Type.PERCENTAGE, 60.0, PRODUCT_PRICE, 1.0)
+
         val product = Product(ean13 = "3571492480009",
                               volume = 130,
                               brand = "labeyrie",
                               label = "Saumon fumé BIO",
                               conditioning = "La barquette de 4 tranches ",
-                              priceOrigin = null,
-                              price = 7.43,
+                              initialPrice = PRODUCT_PRICE,
                               minQuantity = 1,
                               maxQuantity = 99,
                               stock = 500,
                               quantityInterval = 1,
-                              measureUnit = "g",
-                              measureUnitCalculated = Product.MeasureUnitCalculated(label = "€/Kilo",
-                                                                                    ratio = 1000,
-                                                                                    price = 57.15),
+                              priceUnitLabel = "€/Kilo",
+                              unitRatio = 1000,
                               type = Product.ProductType.PUP,
                               imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
                               privateData = "private data",
-                              stockFlag = false)
+                              benefits = listOf(amountImmediateReduction))
     }
 }
+
+private val PRODUCT_PRICE = 7.43

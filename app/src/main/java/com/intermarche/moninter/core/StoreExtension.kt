@@ -8,7 +8,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.color
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.TimeSlot
-import com.intermarche.moninter.system.StringResource
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.toEpochMilli
@@ -80,9 +80,9 @@ fun Store.computeOpenTillMessage(context: Context, now: Long): CharSequence? {
     }
 }
 
-fun Store.AccessMode.toLabel(stringResource: StringResource): String = when (this) {
-    Store.AccessMode.DRIVE -> stringResource.getValue(R.string.delivery_access_mode_drive)
-    Store.AccessMode.DRIVE24 -> stringResource.getValue(R.string.delivery_access_mode_drive24)
-    Store.AccessMode.PICKUP -> stringResource.getValue(R.string.delivery_access_mode_pickup)
-    Store.AccessMode.SHIPPING -> stringResource.getValue(R.string.delivery_access_mode_shipping)
+fun Store.AccessMode.toLabel(androidResources: AndroidResources): String = when (this) {
+    Store.AccessMode.DRIVE -> androidResources.getString(R.string.delivery_access_mode_drive)
+    Store.AccessMode.DRIVE24 -> androidResources.getString(R.string.delivery_access_mode_drive24)
+    Store.AccessMode.PICKUP -> androidResources.getString(R.string.delivery_access_mode_pickup)
+    Store.AccessMode.SHIPPING -> androidResources.getString(R.string.delivery_access_mode_shipping)
 }

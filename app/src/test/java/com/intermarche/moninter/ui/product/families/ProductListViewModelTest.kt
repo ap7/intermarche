@@ -7,7 +7,6 @@ import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -15,6 +14,7 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.product.filter.Data
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilter
@@ -33,6 +33,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.threeten.bp.DayOfWeek.MONDAY
 import org.threeten.bp.DayOfWeek.TUESDAY
@@ -49,6 +50,7 @@ class ProductListViewModelTest {
     private lateinit var repository: ProductSearchRepository
     private lateinit var localPreferences: LocalPreferences
     private lateinit var viewModel: ProductListViewModel
+    private lateinit var resources: AndroidResources
 
     @Before
     fun before() {
@@ -60,7 +62,8 @@ class ProductListViewModelTest {
         repository = mock()
         locale = Locale.FRANCE
         shoppingCart = MemoryShoppingCart(listOf())
-        viewModel = ProductListViewModel(repository, shoppingCart, localPreferences, locale)
+        resources = AndroidResources(RuntimeEnvironment.application)
+        viewModel = ProductListViewModel(repository, shoppingCart, localPreferences, locale, resources)
     }
 
     @Test
@@ -379,24 +382,7 @@ private val store = Store(id = "50302",
                                                OpeningDay(WEDNESDAY, mutableListOf(timeSlot("09:00", "20:00"))))
 )
 
-private val product = Product(ean13 = "3571492480009",
-                              volume = 130,
-                              brand = "labeyrie",
-                              label = "Saumon fumé BIO",
-                              conditioning = "La barquette de 4 tranches ",
-                              priceOrigin = null,
-                              price = 7.43,
-                              minQuantity = 1,
-                              maxQuantity = 99,
-                              stock = 500,
-                              quantityInterval = 1,
-                              measureUnit = "g",
-                              measureUnitCalculated = Product.MeasureUnitCalculated(label = "€/Kilo",
-                                                                                    ratio = 1000,
-                                                                                    price = 57.15),
-                              type = Product.ProductType.PU,
-                              imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                              stockFlag = false)
+private val product = com.intermarche.moninter.ui.product.Data().domain.product
 
 private val monoProductList: ProductList = ProductList(1, 1, 1, listOf(product), emptyList())
 

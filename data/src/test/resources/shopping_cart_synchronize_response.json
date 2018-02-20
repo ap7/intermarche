@@ -5,6 +5,7 @@
       "product": {
         "idProduit": "3410280026190",
         "privateData": "{\"nfProductId\": 2302}",
+        "avantages": [],
         "produitEan13": "3410280026190",
         "typeProduit": {
           "code": "PUP",
@@ -20,6 +21,7 @@
         "libelle": "Pommes rissolées",
         "conditionnement": "le sachet de 1 kg",
         "prix": 0.79,
+        "stock": 4000,
         "images": [
           "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/CDC468EC5CD0ED83B4A164FCAC6D9A27.jpg"
         ]
@@ -30,6 +32,7 @@
       "product": {
         "idProduit": "3410280026190",
         "privateData": "{\"nfProductId\": 3462}",
+        "avantages": [],
         "produitEan13": "3256540010864",
         "typeProduit": {
           "code": "PUP",
@@ -45,6 +48,7 @@
         "libelle": "Pitch - Beignets pomme",
         "conditionnement": "les 8 beignets de 43,75 g",
         "prix": 2,
+        "stock": 344,
         "images": [
           "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/B148ADF4D74D395AE3F3ACF20B05F394.jpg"
         ]

@@ -15,9 +15,6 @@ import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
-import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.Product.MeasureUnitCalculated
-import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -27,6 +24,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
+import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
@@ -60,24 +58,7 @@ class ShoppingCartViewModelTest {
                                                                                                    isLoyaltyActive = false,
                                                                                                    deliveryMethods = deliveryMethod)
 
-    private fun product(price: Double) = Product(ean13 = "3571492480009",
-                                                 volume = 130,
-                                                 brand = "labeyrie",
-                                                 label = "Saumon fumé BIO",
-                                                 conditioning = "La barquette de 4 tranches ",
-                                                 priceOrigin = null,
-                                                 price = price,
-                                                 minQuantity = 1,
-                                                 maxQuantity = 99,
-                                                 stock = 500,
-                                                 quantityInterval = 1,
-                                                 measureUnit = "g",
-                                                 measureUnitCalculated = MeasureUnitCalculated(label = "€/Kilo",
-                                                                                               ratio = 1000,
-                                                                                               price = 57.15),
-                                                 type = PU,
-                                                 imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                                                 stockFlag = false)
+    private fun product(price: Double) = Data().domain.product.copy(initialPrice = price)
 
     private val store = Store(id = "storeId",
                               address = Address(address = "",

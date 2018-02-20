@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
-import com.intermarche.moninter.system.StringResource
+import com.intermarche.moninter.system.AndroidResources
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -21,12 +21,12 @@ import java.util.Locale
 @Config(application = TestApplication::class)
 class UiFeeTest {
 
-    lateinit var stringResource: StringResource
+    lateinit var androidResources: AndroidResources
     lateinit var locale: Locale
 
     @Before
     fun before() {
-        stringResource = StringResource(RuntimeEnvironment.application)
+        androidResources = AndroidResources(RuntimeEnvironment.application)
         locale = Locale.FRANCE
     }
 
@@ -42,27 +42,27 @@ class UiFeeTest {
 
     @Test
     fun should_amount_be_free() {
-        Truth.assertThat(Amount(2.2, isFree = true).toLabel(stringResource, locale = locale)).isEqualTo("Offert")
+        Truth.assertThat(Amount(2.2, isFree = true).toLabel(androidResources, locale = locale)).isEqualTo("Offert")
     }
 
     @Test
     fun should_amount_be_zero() {
-        Truth.assertThat(Amount(0.0, isFree = false).toLabel(stringResource, locale = locale)).isEqualTo("+0,00 €")
+        Truth.assertThat(Amount(0.0, isFree = false).toLabel(androidResources, locale = locale)).isEqualTo("+0,00 €")
     }
 
     @Test
     fun should_amount_be_non_zero() {
-        Truth.assertThat(Amount(2.2, isFree = false).toLabel(stringResource, locale = locale)).isEqualTo("+2,20 €")
+        Truth.assertThat(Amount(2.2, isFree = false).toLabel(androidResources, locale = locale)).isEqualTo("+2,20 €")
     }
 
     @Test
     fun should_amount_be_zero_without_prefix() {
-        Truth.assertThat(Amount(0.0, isFree = false).toLabel(stringResource, hasPlusPrefix = false, locale = locale)).isEqualTo("0,00 €")
+        Truth.assertThat(Amount(0.0, isFree = false).toLabel(androidResources, hasPlusPrefix = false, locale = locale)).isEqualTo("0,00 €")
     }
 
     @Test
     fun should_amount_be_non_zero_without_prefix() {
-        Truth.assertThat(Amount(2.2, isFree = false).toLabel(stringResource, hasPlusPrefix = false, locale = locale)).isEqualTo("2,20 €")
+        Truth.assertThat(Amount(2.2, isFree = false).toLabel(androidResources, hasPlusPrefix = false, locale = locale)).isEqualTo("2,20 €")
     }
 
     @Test
@@ -71,7 +71,7 @@ class UiFeeTest {
         val fee = Fee(DELIVERY, Amount(1.0))
         val expected = UiFee("Livraison", "+1,00 €")
         //Then
-        Truth.assertThat(fee.toUiFee(stringResource, locale)).isEqualTo(expected)
+        Truth.assertThat(fee.toUiFee(androidResources, locale)).isEqualTo(expected)
     }
 
     @Test
@@ -80,7 +80,7 @@ class UiFeeTest {
         val fee = Fee(VOLUME, Amount(1.0))
         val expected = UiFee("Liquides lourds", "+1,00 €", "Parce que plus une commande est lourde, plus on met de temps à la livrer.")
         //Then
-        Truth.assertThat(fee.toUiFee(stringResource, locale)).isEqualTo(expected)
+        Truth.assertThat(fee.toUiFee(androidResources, locale)).isEqualTo(expected)
     }
 
     @Test
@@ -89,7 +89,7 @@ class UiFeeTest {
         val fee = Fee(PREPARATION, Amount(1.0, isFree = true))
         val expected = UiFee("Préparation", "Offert")
         //Then
-        Truth.assertThat(fee.toUiFee(stringResource, locale)).isEqualTo(expected)
+        Truth.assertThat(fee.toUiFee(androidResources, locale)).isEqualTo(expected)
     }
 
     @Test
@@ -98,7 +98,7 @@ class UiFeeTest {
         val fee = Fee(LOCATION, Amount(1.0))
         val expected = UiFee("Étages", "+1,00 €", "Parce que nos livreurs sont à la hauteur, même sans ascenseur.")
         //Then
-        Truth.assertThat(fee.toUiFee(stringResource, locale)).isEqualTo(expected)
+        Truth.assertThat(fee.toUiFee(androidResources, locale)).isEqualTo(expected)
     }
 
     @Test
@@ -107,7 +107,7 @@ class UiFeeTest {
         val fee = Fee(DELIVERY, Amount(1.0))
         val expected = UiPaymentFee(fee.type, "1,00 €")
         //Then
-        Truth.assertThat(fee.toUiPaymentFee(stringResource, locale)).isEqualTo(expected)
+        Truth.assertThat(fee.toUiPaymentFee(androidResources, locale)).isEqualTo(expected)
     }
 
     @Test
@@ -116,7 +116,7 @@ class UiFeeTest {
         val fee = Fee(VOLUME, Amount(21.0))
         val expected = UiPaymentFee(fee.type, "21,00 €")
         //Then
-        Truth.assertThat(fee.toUiPaymentFee(stringResource, locale)).isEqualTo(expected)
+        Truth.assertThat(fee.toUiPaymentFee(androidResources, locale)).isEqualTo(expected)
     }
 
     @Test
@@ -125,7 +125,7 @@ class UiFeeTest {
         val fee = Fee(PREPARATION, Amount(1.0, isFree = true))
         val expected = UiPaymentFee(fee.type, "Offert")
         //Then
-        Truth.assertThat(fee.toUiPaymentFee(stringResource, locale)).isEqualTo(expected)
+        Truth.assertThat(fee.toUiPaymentFee(androidResources, locale)).isEqualTo(expected)
     }
 
     @Test
@@ -134,6 +134,6 @@ class UiFeeTest {
         val fee = Fee(LOCATION, Amount(1.0))
         val expected = UiPaymentFee(fee.type, "1,00 €")
         //Then
-        Truth.assertThat(fee.toUiPaymentFee(stringResource, locale)).isEqualTo(expected)
+        Truth.assertThat(fee.toUiPaymentFee(androidResources, locale)).isEqualTo(expected)
     }
 }

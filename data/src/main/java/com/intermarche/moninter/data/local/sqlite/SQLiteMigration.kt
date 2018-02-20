@@ -16,5 +16,5 @@ fun SQLiteMigration.toRoomMigration(): Migration {
 }
 
 fun provideSQLiteMigrations(): Array<SQLiteMigration> {
-    return arrayOf(ItmMigration_1_2())
+    return arrayOf(ItmMigration_1_2(), ItmMigration_2_3())
 }

@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
@@ -27,7 +28,8 @@ import java.util.Locale
 class ProductListViewModel(private val productSearchRepository: ProductSearchRepository,
                            private val shoppingCart: ShoppingCart,
                            localPreferences: LocalPreferences,
-                           private val locale: Locale) {
+                           private val locale: Locale,
+                           private val resources: AndroidResources) {
 
     private val store = localPreferences.getDriveStore() ?: throw IllegalStateException("A drive store should be selected at this point !")
     private val queryParams = BehaviorRelay.createDefault<ProductQueryParameters>(ProductQueryParameters(store = store))
@@ -73,7 +75,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                     }
                     .filter { (_, products) -> products.lastPageIndex > 0 }
                     .switchMap { (currentFilters, productList) ->
-                        productList.products.combineWithShoppingCart(shoppingCart, locale)
+                        productList.products.combineWithShoppingCart(shoppingCart, locale, resources)
                                 .map { products ->
                                     ProductListResult(products = products,
                                                       filters = productList.filters.toUiModel(Mode.CATEGORY).mapWithSelections(currentFilters),

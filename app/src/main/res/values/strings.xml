@@ -613,6 +613,7 @@
 
     <!-- Benefits -->
     <string name="benefit_immediate_reduction_percentage_format">"%s%%"</string>
-    <string name="benefit_immediate_reduction_message">de remise\nimmédiate</string>
+    <string name="benefit_immediate_reduction_text">de remise\nimmédiate</string>
+    <string name="benefit_immediate_reduction_description">"Soit %1$s de remise immédiate jusqu'au %2$s. Le prix affiché tient compte de la réduction."</string>
 
 </resources>

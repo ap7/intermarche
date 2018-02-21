@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.memory.prospectus
+package com.intermarche.moninter.data.memory.store.prospectus
 
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository

@@ -13,6 +13,8 @@ import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
 import com.intermarche.moninter.data.network.product.category.NetworkProductCategoryRepository
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
+import com.intermarche.moninter.data.network.product.search.NetworkProductSearchRepository
+import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.store.NetworkStoreRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusRepository
@@ -21,6 +23,7 @@ import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
@@ -84,6 +87,11 @@ class DataModule {
     @Singleton
     fun provideStoreLocatorRepository(api: StoreApi): StoreRepository {
         return NetworkStoreRepository(api)
+    }
+
+    @Provides
+    fun provideProductRepository(productSearchApi: ProductSearchApi): ProductSearchRepository {
+        return NetworkProductSearchRepository(productSearchApi)
     }
 
 }

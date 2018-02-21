@@ -13,7 +13,7 @@ fun Benefit.toUiBenefit(resources: AndroidResources,
                         locale: Locale): UiBenefit? = when (this) {
     is ImmediateReduction -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_immediate_reduction).toColorStateList(),
                                        leftText = toLeftText(resources).toSpannable(),
-                                       rightText = resources.getString(R.string.benefit_immediate_reduction_message).toSpannable())
+                                       rightText = resources.getString(R.string.benefit_immediate_reduction_text).toSpannable())
     else -> {
         Timber.w("Unknown benefit $this")
         null

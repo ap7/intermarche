@@ -24,6 +24,7 @@ import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.utils.CapacityFormatter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 import java.util.Locale
@@ -49,6 +50,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private val imageHorGuideline by bindView<Guideline>(R.id.search_result_cell_image_hor_guideline)
     private val quickViewPromoLabel by bindView<Space>(R.id.space_quickview_promo_label)
     private val benefitView by bindView<BenefitView>(R.id.search_result_cell_benefit)
+    private val benefitDescriptionView by bindView<TextView>(R.id.search_result_cell_benefit_description)
 
     private var listener: ProductClickListener? = null
 
@@ -80,6 +82,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 (descriptionTextView.layoutParams as ConstraintLayout.LayoutParams).apply {
                     endToStart = ConstraintLayout.LayoutParams.UNSET
                     endToEnd = ConstraintLayout.LayoutParams.PARENT_ID
+                    descriptionTextView.layoutParams = this
 
                 }
                 (imageVerGuideline.layoutParams as ConstraintLayout.LayoutParams).apply {
@@ -91,6 +94,20 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     guideBegin = context.resources.getDimension(R.dimen.product_cell_image_expanded_height).toInt()
                     imageHorGuideline.layoutParams = this
                 }
+                benefitView.layoutParams = (benefitView.layoutParams as ConstraintLayout.LayoutParams).apply {
+                    topToBottom = R.id.search_result_cell_image
+                    bottomToBottom = -1
+                    startToStart = ConstraintLayout.LayoutParams.PARENT_ID
+                    topMargin = resources.getDimensionPixelSize(R.dimen.value_16dp)
+                    leftMargin = resources.getDimensionPixelSize(R.dimen.value_8dp)
+                }
+                benefitDescriptionView.apply {
+                    if (text.isNullOrEmpty()) {
+                        go()
+                    } else {
+                        show()
+                    }
+                }
             }
             false -> {
                 quickViewPromoLabel.visibility = View.GONE
@@ -100,7 +117,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 (descriptionTextView.layoutParams as ConstraintLayout.LayoutParams).apply {
                     endToStart = R.id.search_result_cell_description_guideline
                     endToEnd = ConstraintLayout.LayoutParams.UNSET
-
+                    descriptionTextView.layoutParams = this
                 }
                 (imageVerGuideline.layoutParams as ConstraintLayout.LayoutParams).apply {
                     guideBegin = context.resources.getDimension(R.dimen.product_cell_image_normal_width).toInt()
@@ -111,7 +128,14 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     guideBegin = context.resources.getDimension(R.dimen.product_cell_image_normal_height).toInt()
                     imageHorGuideline.layoutParams = this
                 }
-
+                benefitView.layoutParams = (benefitView.layoutParams as ConstraintLayout.LayoutParams).apply {
+                    topToBottom = -1
+                    bottomToBottom = R.id.search_result_cell_image_hor_guideline
+                    startToStart = R.id.search_result_cell_description
+                    topMargin = 0
+                    leftMargin = 0
+                }
+                benefitDescriptionView.go()
             }
         }
     }
@@ -165,6 +189,14 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     show()
                 }
             }
+            benefitDescriptionView.apply {
+                text = benefitDescription
+                if (benefitDescription == null || !isExpanded) {
+                    go()
+                } else {
+                    show()
+                }
+            }
         }
 
     }
@@ -212,7 +244,8 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                      val price: CharSequence,
                      val priceOrigin: CharSequence?,
                      val unitMeasurePrice: CharSequence,
-                     val benefit: UiBenefit?) {
+                     val benefit: UiBenefit?,
+                     val benefitDescription: String?) {
 
         override fun equals(other: Any?): Boolean {
             if (other == null || other !is Model) return false

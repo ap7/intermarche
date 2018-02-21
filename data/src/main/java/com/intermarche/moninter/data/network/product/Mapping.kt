@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PUP
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.utils.nullIfEmpty
+import com.intermarche.moninter.utils.toZonedDateTime
 
 
 internal fun ProductJson.toProduct() = Product(ean13 = ean13,
@@ -44,7 +45,8 @@ internal fun ProductJson.BenefitJson.toBenefit(productPrice: Double) = when (cat
 private fun ProductJson.BenefitJson.toImmediateReduction(productPrice: Double) = ImmediateReduction(type = type.toType(),
                                                                                                     value = value,
                                                                                                     initialPrice = productPrice,
-                                                                                                    discount = discount)
+                                                                                                    discount = discount,
+                                                                                                    expirationDate = endDate.toZonedDateTime())
 
 private fun String.toType() = when (this) {
     BENEFIT_TYPE_AMOUNT -> ImmediateReduction.Type.AMOUNT

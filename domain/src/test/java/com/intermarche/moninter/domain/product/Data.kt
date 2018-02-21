@@ -1,9 +1,11 @@
 package com.intermarche.moninter.domain.product
 
+import org.threeten.bp.ZonedDateTime
+
 class Data {
 
-    val amountImmediateReduction = ImmediateReduction(ImmediateReduction.Type.AMOUNT, 2.5, 6.0, 2.5)
-    val percentageImmediateReduction = ImmediateReduction(ImmediateReduction.Type.PERCENTAGE, 60.0, 8.0, 1.0)
+    val amountImmediateReduction = ImmediateReduction(ImmediateReduction.Type.AMOUNT, 2.5, 6.0, 2.5, ZonedDateTime.now())
+    val percentageImmediateReduction = ImmediateReduction(ImmediateReduction.Type.PERCENTAGE, 60.0, 8.0, 1.0, ZonedDateTime.now())
     val benefitList1 = listOf(amountImmediateReduction)
     val benefitList2 = listOf(listOf(percentageImmediateReduction))
 

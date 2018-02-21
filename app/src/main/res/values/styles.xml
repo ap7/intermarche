@@ -87,6 +87,13 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="AppTheme.TextAppearence.ProductCell.BenefitDescription" parent="">
+        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:textColor">@color/text_strong</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
     <style name="AppTheme.TextAppearence.ProductCell.MoreDetails" parent="AppTheme">
         <item name="android:textColor">@android:color/black</item>
         <item name="android:textSize">11sp</item>

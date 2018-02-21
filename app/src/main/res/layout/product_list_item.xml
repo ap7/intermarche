@@ -5,10 +5,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@android:color/white"
     android:minHeight="@dimen/product_cell_min_height"
-    android:paddingBottom="10dp">
+    android:paddingBottom="@dimen/value_8dp"
+    android:paddingStart="@dimen/value_8dp">
 
+
+    <!-- Close Quick View -->
     <ImageView
         android:id="@+id/search_result_cell_quickview_close"
         android:layout_width="32dp"
@@ -25,8 +27,13 @@
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/ic_close"/>
+        app:srcCompat="@drawable/ic_close"
+        tools:visibility="visible"/>
 
+
+    <!-- IMAGE -->
+
+    <!-- Product Image-->
     <ImageView
         android:id="@+id/search_result_cell_image"
         android:layout_width="0dp"
@@ -38,28 +45,7 @@
         app:layout_constraintTop_toBottomOf="@id/search_result_cell_quickview_close"
         app:layout_goneMarginTop="10dp"/>
 
-    <Space android:id="@+id/space_quickview_promo_label"
-           android:layout_width="100dp"
-           android:layout_height="50dp"
-           android:visibility="gone"
-           app:layout_constraintBottom_toBottomOf="parent"
-           app:layout_constraintStart_toStartOf="parent"
-           app:layout_constraintTop_toBottomOf="@+id/search_result_cell_image"/>
-
-    <android.support.constraint.Guideline
-        android:id="@+id/search_result_cell_image_ver_guideline"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_begin="@dimen/product_cell_image_normal_width"/>
-
-    <android.support.constraint.Guideline
-        android:id="@+id/search_result_cell_image_hor_guideline"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_begin="@dimen/product_cell_image_normal_height"/>
-
+    <!-- Volume -->
     <TextView
         android:id="@+id/search_result_cell_volume"
         style="@style/AppTheme.TextAppearence.ProductCell.Volume"
@@ -70,6 +56,10 @@
         app:layout_constraintEnd_toEndOf="@+id/search_result_cell_image_ver_guideline"
         tools:text="6x50cl"/>
 
+
+    <!-- DESCRIPTION -->
+
+    <!-- Description -->
     <TextView
         android:id="@+id/search_result_cell_description"
         style="@style/AppTheme.TextAppearence.ProductCell.Description"
@@ -83,6 +73,7 @@
         app:layout_constraintVertical_chainStyle="packed"
         tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette"/>
 
+    <!-- Packaging -->
     <TextView
         android:id="@+id/search_result_cell_conditioning"
         style="@style/AppTheme.TextAppearence.ProductCell.Conditioning"
@@ -94,6 +85,7 @@
         app:layout_constraintTop_toBottomOf="@+id/search_result_cell_description"
         tools:text="La barquette de 100g"/>
 
+    <!-- Voir plus... -->
     <TextView android:id="@+id/search_result_cell_more_details_cta"
               style="@style/AppTheme.TextAppearence.ProductCell.MoreDetails"
               android:layout_width="wrap_content"
@@ -103,7 +95,7 @@
               app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
               app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"/>
 
-
+    <!-- Promo -->
     <include android:id="@+id/search_result_cell_benefit"
              style="@style/AppTheme.Benefit"
              layout="@layout/benefit_view"
@@ -112,6 +104,9 @@
              app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"/>
 
 
+    <!-- PRICE -->
+
+    <!-- Initial price -->
     <TextView
         android:id="@+id/search_result_cell_origin_price"
         style="@style/AppTheme.TextAppearence.ProductCell.OriginPrice"
@@ -119,9 +114,9 @@
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="@+id/origin_price_space"
         app:layout_constraintEnd_toEndOf="@+id/search_result_cell_price"
-        tools:text="5,45 €"
-        />
+        tools:text="5,45 €"/>
 
+    <!-- Price -->
     <TextView
         android:id="@+id/search_result_cell_price"
         style="@style/AppTheme.TextAppearence.ProductCell.Price"
@@ -133,16 +128,18 @@
         app:layout_constraintEnd_toStartOf="@id/search_result_cell_description_guideline"
         tools:text="3,60 €"/>
 
+    <!-- Volume Price -->
     <TextView
         android:id="@+id/search_result_cell_volume_price"
         style="@style/AppTheme.TextAppearence.ProductCell.VolumePrice"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="end"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/search_result_cell_benefit_description"
         app:layout_constraintEnd_toEndOf="@+id/search_result_cell_price"
         tools:text="36,00 €/Kg"/>
 
+    <!-- Shopping Cart Button -->
     <ImageButton
         android:id="@+id/search_result_cell_cart_button"
         android:layout_width="50dp"
@@ -150,11 +147,11 @@
         android:background="@drawable/cart_button_shape"
         android:contentDescription="@null"
         android:foreground="?attr/selectableItemBackground"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/search_result_cell_benefit_description"
         app:layout_constraintEnd_toEndOf="parent"
         app:srcCompat="@drawable/ic_cart_add"/>
 
-
+    <!-- Shopping Cart Button / Quantity -->
     <TextView
         android:id="@+id/search_result_cell_quantity"
         style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
@@ -168,12 +165,12 @@
         android:paddingEnd="10dp"
         android:paddingStart="2dp"
         android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/search_result_cell_benefit_description"
         app:layout_constraintEnd_toEndOf="parent"
         tools:text="10"
         tools:visibility="visible"/>
 
-
+    <!-- Shopping Cart Button / Up & Down -->
     <ImageView
         android:id="@+id/search_result_cell_up_down_button"
         android:layout_width="wrap_content"
@@ -186,6 +183,9 @@
         app:layout_constraintTop_toTopOf="@+id/search_result_cell_quantity"
         app:srcCompat="@drawable/ic_up_down"
         tools:visibility="visible"/>
+
+
+    <!-- UNAVAILABLE -->
 
     <TextView
         android:id="@+id/search_result_cell_unavailable_product"
@@ -201,8 +201,52 @@
         app:layout_constraintStart_toStartOf="@id/search_result_cell_description"
         app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
         app:layout_constraintTop_toTopOf="@+id/search_result_cell_cart_button"
-        tools:visibility="gone"/>
+        tools:visibility="visible"/>
 
+
+    <!-- PROMO DESCRIPTION -->
+
+    <TextView
+        android:id="@+id/search_result_cell_benefit_description"
+        style="@style/AppTheme.TextAppearence.ProductCell.BenefitDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/value_16dp"
+        android:layout_marginStart="@dimen/value_8dp"
+        android:layout_marginEnd="@dimen/value_16dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@+id/search_result_cell_benefit"
+        tools:visibility="visible"
+        tools:text="Soit 2,55 euros de remise immédiate jusqu'au 20/04/1982. Le prix affiché tient compte de la réduction."/>
+
+    <!-- SPACES & GUIDELINES -->
+
+    <!-- Used to expand cell -->
+    <Space android:id="@+id/space_quickview_promo_label"
+           android:layout_width="100dp"
+           android:layout_height="50dp"
+           android:visibility="gone"
+           app:layout_constraintBottom_toBottomOf="parent"
+           app:layout_constraintStart_toStartOf="parent"
+           app:layout_constraintTop_toBottomOf="@+id/search_result_cell_image"/>
+
+    <!-- Used to align product Image & Volume on right -->
+    <android.support.constraint.Guideline
+        android:id="@+id/search_result_cell_image_ver_guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_begin="@dimen/product_cell_image_normal_width"/>
+
+    <!-- Used to align product Image & Volume on bottom -->
+    <android.support.constraint.Guideline
+        android:id="@+id/search_result_cell_image_hor_guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_begin="@dimen/product_cell_image_normal_height"/>
+
+    <!-- Used to align description on right -->
     <android.support.constraint.Guideline
         android:id="@+id/search_result_cell_description_guideline"
         android:layout_width="wrap_content"
@@ -210,6 +254,7 @@
         android:orientation="vertical"
         app:layout_constraintGuide_end="50dp"/>
 
+    <!-- Used to position initial price -->
     <Space
         android:id="@+id/origin_price_space"
         android:layout_width="60dp"

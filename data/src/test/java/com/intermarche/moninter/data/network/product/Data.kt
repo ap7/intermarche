@@ -2,6 +2,8 @@ package com.intermarche.moninter.data.network.product
 
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.Product
+import org.threeten.bp.ZoneId
+import org.threeten.bp.ZonedDateTime
 
 class Data {
 
@@ -11,10 +13,11 @@ class Data {
     val productPrice = PRODUCT_PRICE
 
     class Json {
-        val unkownCategoryBenefit = ProductJson.BenefitJson("unknown", "DEVISE", 2.50, 1.0)
-        val unkownTypeBenefit = ProductJson.BenefitJson("RI", "unknown", 2.5, 1.0)
-        val amountImmediateReduction = ProductJson.BenefitJson("RI", "DEVISE", 2.50, 1.0)
-        val percentageImmediateReduction = ProductJson.BenefitJson("RI", "PCT", 60.0, 1.0)
+        val expirationDate = "2018-12-03T10:15:30+01:00"
+        val unkownCategoryBenefit = ProductJson.BenefitJson("unknown", "DEVISE", 2.50, 1.0, expirationDate)
+        val unkownTypeBenefit = ProductJson.BenefitJson("RI", "unknown", 2.5, 1.0, expirationDate)
+        val amountImmediateReduction = ProductJson.BenefitJson("RI", "DEVISE", 2.50, 1.0, expirationDate)
+        val percentageImmediateReduction = ProductJson.BenefitJson("RI", "PCT", 60.0, 1.0, expirationDate)
 
         val product = ProductJson(ean13 = "3571492480009",
                                   productId = "3571492480009",
@@ -38,8 +41,9 @@ class Data {
     }
 
     class Domain {
-        val amountImmediateReduction = ImmediateReduction(ImmediateReduction.Type.AMOUNT, 2.5, PRODUCT_PRICE, 1.0)
-        val percentageImmediateReduction = ImmediateReduction(ImmediateReduction.Type.PERCENTAGE, 60.0, PRODUCT_PRICE, 1.0)
+        val expirationDate = ZonedDateTime.of(2018, 12, 3, 10, 15, 30, 0, ZoneId.of("+01:00"))
+        val amountImmediateReduction = ImmediateReduction(ImmediateReduction.Type.AMOUNT, 2.5, PRODUCT_PRICE, 1.0, expirationDate)
+        val percentageImmediateReduction = ImmediateReduction(ImmediateReduction.Type.PERCENTAGE, 60.0, PRODUCT_PRICE, 1.0, expirationDate)
 
         val product = Product(ean13 = "3571492480009",
                               volume = 130,

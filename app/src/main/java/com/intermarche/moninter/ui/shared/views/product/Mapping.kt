@@ -5,16 +5,20 @@ import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
+import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.asObservable
+import com.intermarche.moninter.domain.product.Benefit
+import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.discount
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
+import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables
@@ -42,9 +46,16 @@ fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Lo
                     }
                     val unitMeasurePrice = "${PriceFormatter.format(locale, product.measureUnitCalculated.price)} ${product.measureUnitCalculated.label}"
                     val benefit = product.benefit?.toUiBenefit(resources, locale)
-
-                    ProductCellLayout.Model(product, quantity, quantityLabel, description, price, initialPrice, unitMeasurePrice, benefit)
+                    val benefitDescription = product.benefit.toDescription(locale, resources)
+                    ProductCellLayout.Model(product, quantity, quantityLabel, description, price, initialPrice, unitMeasurePrice, benefit, benefitDescription)
                 }
                 Observable.just(models)
             }
+}
+
+private fun Benefit?.toDescription(locale: Locale, resources: AndroidResources): String? = when (this) {
+    is ImmediateReduction -> resources.getString(R.string.benefit_immediate_reduction_description,
+                                                 PriceFormatter.format(locale, currency, value),
+                                                 DateFormatter.format(expirationDate))
+    else -> null
 }

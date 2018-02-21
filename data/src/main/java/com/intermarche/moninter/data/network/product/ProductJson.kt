@@ -32,5 +32,6 @@ data class ProductJson(
     data class BenefitJson(@SerializedName("categorie") val category: String,
                            @SerializedName("type") val type: String,
                            @SerializedName("value") val value: Double,
-                           @SerializedName("remise") val discount: Double)
+                           @SerializedName("remise") val discount: Double,
+                           @SerializedName("dateFin") val endDate: String)
 }

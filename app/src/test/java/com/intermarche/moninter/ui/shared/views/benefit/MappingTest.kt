@@ -10,6 +10,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.threeten.bp.ZonedDateTime
 import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
@@ -31,7 +32,8 @@ class MappingTest {
         val reduction = ImmediateReduction(type = ImmediateReduction.Type.PERCENTAGE,
                                            value = 60.0,
                                            initialPrice = 10.0,
-                                           discount = 6.0)
+                                           discount = 6.0,
+                                           expirationDate = ZonedDateTime.now())
         val expectedLeftText = "60%"
         val expectedRightText = "de remise\nimmédiate"
         // When

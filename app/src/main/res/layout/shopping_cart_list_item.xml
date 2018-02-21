@@ -5,8 +5,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="@dimen/product_cell_min_height"
     android:background="@color/white"
+    android:minHeight="@dimen/product_cell_min_height"
     android:paddingBottom="@dimen/value_4dp"
     android:paddingStart="@dimen/value_8dp"
     android:paddingTop="@dimen/value_8dp"
@@ -57,6 +57,14 @@
                                      android:layout_height="31dp"
                                      app:layout_constraintTop_toBottomOf="@id/guideline_bottom"/>
 
+    <!-- Used to position initial price -->
+    <Space
+        android:id="@+id/origin_price_space"
+        android:layout_width="60dp"
+        android:layout_height="7dp"
+        app:layout_constraintStart_toStartOf="@id/cart_item_total_price"
+        app:layout_constraintTop_toTopOf="@+id/cart_item_total_price"/>
+
     <!-- Image -->
     <ImageView
         android:id="@+id/cart_item_image"
@@ -100,7 +108,23 @@
         app:layout_constraintTop_toBottomOf="@+id/cart_item_description"
         tools:text="La barquette de 100g"/>
 
+    <include android:id="@+id/cart_item_benefit"
+             style="@style/AppTheme.Benefit"
+             layout="@layout/benefit_view"
+             android:visibility="invisible"
+             app:layout_constraintBottom_toBottomOf="@id/guideline_bottom"
+             app:layout_constraintStart_toEndOf="@+id/guideline_vertical_description_start"/>
+
     <!-- Price -->
+    <TextView
+        android:id="@+id/cart_item_total_initial_price"
+        style="@style/AppTheme.TextAppearence.ProductCell.OriginPrice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="@+id/origin_price_space"
+        app:layout_constraintEnd_toEndOf="@+id/cart_item_total_price"
+        tools:text="5,45 €"/>
+
     <TextView
         android:id="@+id/cart_item_total_price"
         style="@style/AppTheme.TextAppearence.ProductCell.Price"
@@ -167,8 +191,8 @@
     <Button
         android:id="@+id/cart_item_unavailable_replace"
         style="@style/AppTheme.Button.Primary.Small"
-        android:minWidth="110dp"
         android:layout_marginLeft="@dimen/value_16dp"
+        android:minWidth="110dp"
         android:text="@string/shopping_cart_list_unavailable_replace"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toRightOf="@id/cart_item_unavailable_delete"/>

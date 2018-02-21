@@ -20,9 +20,11 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MOCK_PRODUCT_AVAILABILITY
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
@@ -31,7 +33,6 @@ import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.views.FooterCartView
-import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -54,6 +55,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     @Inject lateinit var viewModel: ShoppingCartViewModel
     @Inject lateinit var locale: Locale
+    private lateinit var androidResources: AndroidResources
 
     private val view by unsafeLazy {
         rootView.let {
@@ -84,6 +86,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         toolbar?.setNavigationOnClickListener { finish() }
+        androidResources = AndroidResources(this)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -124,7 +127,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                     view.setData(price,
                                  resources.getQuantityString(R.plurals.shopping_cart_footer_item_count, count, count),
                                  items.let {
-                                     if (shouldMockUnavailableProducts) it.toMockedUiItems(locale, currency) else it.toUiItems(locale, currency)
+                                     if (shouldMockUnavailableProducts) it.toMockedUiItems(androidResources, locale, currency) else it.toUiItems(androidResources, locale, currency)
                                  })
                 }
     }
@@ -331,9 +334,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
 }
 
-private fun Collection<Item>.toUiItems(locale: Locale, currency: Currency) = map { UiCartItem(it, locale, currency) }
-private fun Collection<Item>.toMockedUiItems(locale: Locale, currency: Currency) = mapIndexed { index, item ->
-    UiCartItem(item, locale, currency, index !in (0..1))
+private fun Collection<Item>.toUiItems(resources: AndroidResources, locale: Locale, currency: Currency) = map { UiCartItem(it, locale, currency, resources) }
+private fun Collection<Item>.toMockedUiItems(resources: AndroidResources, locale: Locale, currency: Currency) = mapIndexed { index, item ->
+    UiCartItem(item, locale, currency, resources, index !in (0..1))
 }
 
 private const val AUTH_REQUEST_CODE = 150

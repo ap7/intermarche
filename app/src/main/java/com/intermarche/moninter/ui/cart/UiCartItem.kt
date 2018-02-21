@@ -10,11 +10,20 @@ import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
+import com.intermarche.moninter.domain.product.benefit
+import com.intermarche.moninter.domain.product.computeInitialPrice
+import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
+import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.CapacityFormatter
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.android.toSpannable
+import com.intermarche.moninter.utils.android.withColor
+import com.intermarche.moninter.utils.android.withStrikethrough
 import java.text.DecimalFormatSymbols
 import java.util.Currency
 import java.util.Locale
@@ -22,6 +31,7 @@ import java.util.Locale
 data class UiCartItem(val cartItem: Item,
                       private val locale: Locale,
                       private val currency: Currency,
+                      private val resources: AndroidResources,
                       val isAvailable: Boolean = cartItem.product.isAvailable) : MixedDelegate.Item {
 
     override val viewType = R.id.type_shopping_cart_item
@@ -50,7 +60,14 @@ data class UiCartItem(val cartItem: Item,
         val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
         SpannableStringBuilder(it).apply {
             setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+            withColor(resources.getColor(if (cartItem.product.benefit == null) R.color.black else R.color.intermarche_red))
         }
+    }
+
+    val totalInitialPrice: Spannable? = if (cartItem.product.benefit == null) {
+        null
+    } else {
+        PriceFormatter.format(locale, currency, cartItem.product.computeInitialPrice(cartItem.quantity)).toSpannable().withStrikethrough()
     }
 
     val volume: String? = with(cartItem.product) {
@@ -64,4 +81,6 @@ data class UiCartItem(val cartItem: Item,
             null
         }
     }
+
+    val benefit: UiBenefit? = cartItem.product.benefit?.toUiBenefit(resources, locale)
 }

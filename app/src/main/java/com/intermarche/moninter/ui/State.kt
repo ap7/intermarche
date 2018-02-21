@@ -38,3 +38,10 @@ fun <T> Observable<T>.mapStateWithRetry(retry: Observable<*>): Observable<State<
 fun <T> State<T>.asSuccess() = this as State.Success
 
 fun <T> State<T>.asError() = this as State.Error
+
+fun <T, U> State<T>.map(transform: (T) -> (U)) : State<U> = when {
+    success -> State.Success(transform(this.asSuccess().data))
+    error -> State.Error(this.asError().throwable)
+    loading -> State.Loading()
+    else -> throw IllegalStateException("Inconsistent state is neither success, error nor loading")
+}

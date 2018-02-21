@@ -13,19 +13,30 @@ import android.widget.CheckBox
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.style
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.SimpleDelegate
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.blink
 import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.removeNavigationOnClickListener
 import com.intermarche.moninter.utils.removeOnClickListener
+import com.intermarche.moninter.utils.setQuantityText
 import com.intermarche.moninter.utils.unsafeLazy
+import io.reactivex.Observable
+import io.reactivex.disposables.CompositeDisposable
 
 class SearchFilterViewManager(private val view: View,
-                              private val onFiltersSelectionUpdate: (List<UiFilterGroup>) -> Unit) {
+                              private val onFiltersSelectionUpdate: (List<UiFilterGroup>) -> Unit,
+                              private val onFinished: () -> Unit) {
+
+    private val compositeDisposable = CompositeDisposable()
 
     private val recyclerView by unsafeLazy {
         view.findViewById<RecyclerView>(R.id.search_filter_list).apply {
@@ -35,7 +46,26 @@ class SearchFilterViewManager(private val view: View,
     }
     private val headerViewManager = HeaderViewManager(view.findViewById(R.id.search_filter_header),
                                                       ::onBack)
-    private val applyButton = view.findById<View>(R.id.search_filter_submit).apply { setOnClickListener { onFiltersSelectionUpdate(filters) } }
+    private val applyButton = view.findById<LoadingButton>(R.id.search_filter_submit).apply {
+        setOnClickListener { onFinished() }
+    }
+
+    fun setProductCountObservable(observableProductCount: Observable<State<Int>>) {
+        compositeDisposable.clear()
+        compositeDisposable += observableProductCount
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(::updateApplyButtonStatus)
+    }
+
+    private fun updateApplyButtonStatus(state: State<Int>) {
+        applyButton.apply {
+            setLoading(state.loading)
+            when {
+                state.error -> setText(R.string.search_filter_apply)
+                state.success -> state.asSuccess().data.let { setQuantityText(R.plurals.search_filter_show_n_products, it, it) }
+            }
+        }
+    }
 
     var filters: List<UiFilterGroup> = listOf()
         set(value) {
@@ -47,7 +77,9 @@ class SearchFilterViewManager(private val view: View,
         showFilterGroupListView()
     }
 
-    fun reset(): Unit = view.hide()
+    fun reset() = view.hide()
+
+    fun clear() = compositeDisposable.clear()
 
     private fun showFilterGroupListView() = view.blink {
         headerViewManager.reset()
@@ -68,7 +100,9 @@ class SearchFilterViewManager(private val view: View,
 
     private fun onFilterSelectionChange(filter: UiFilter, isSelected: Boolean) {
         filter.isSelected = isSelected
+        onFiltersSelectionUpdate(filters)
     }
+
 }
 
 
@@ -112,8 +146,8 @@ class HeaderViewManager(private val toolbar: Toolbar,
 /*  FilterGroup ViewManager  */
 /* ************************* */
 
-class FilterGroupListViewManager(private val header: HeaderViewManager,
-                                 private val recyclerView: RecyclerView,
+class FilterGroupListViewManager(header: HeaderViewManager,
+                                 recyclerView: RecyclerView,
                                  private val filterGroups: List<UiFilterGroup>,
                                  private val onFilterGroupSelected: (UiFilterGroup) -> Unit) {
     init {

@@ -14,6 +14,8 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.asError
+import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.product.filter.Data
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
@@ -349,6 +351,37 @@ class ProductListViewModelTest {
                 .assertValueAt(1) { (productList, _) -> productList.size == 2 && productList[0].product == product1 && productList[1].product == product2 }
 
         verify(repository, times(3)).searchProduct(any())
+    }
+
+    @Test
+    fun should_observe_lifecycle_when_loading_yields_success() {
+        // Given
+        val productList = ProductList(1, 1, 1, listOf(product), emptyList())
+        given(repository.searchProduct(any())).willReturn(Single.just(productList))
+
+        // When
+        val test = viewModel.observeProductSearchLifecycle().test()
+        viewModel.observeProductList(category).test()
+
+        // Then
+        test.assertValueCount(2)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.success && it.asSuccess().data.products[0].product == product }
+    }
+
+    @Test
+    fun should_observe_lifecycle_when_loading_yields_error() {
+        // Given
+        given(repository.searchProduct(any())).willReturn(Single.error(RuntimeException("Test error")))
+
+        // When
+        val test = viewModel.observeProductSearchLifecycle().test()
+        viewModel.observeProductList(category).test()
+
+        // Then
+        test.assertValueCount(2)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.error && it.asError().throwable.message == "Test error" }
     }
 
 }

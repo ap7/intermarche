@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -24,6 +25,7 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
+import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
@@ -124,8 +126,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     /*       Filters     */
     /* ***************** */
 
-    override fun showFilters(filters: List<UiFilterGroup>) {
-        filterDrawerManager.setFilters(filters)
+    override fun showFilters(filters: List<UiFilterGroup>, productCountObservable: Observable<State<Int>>) {
+        filterDrawerManager.bind(filters, productCountObservable)
     }
 
     override fun showSort() {

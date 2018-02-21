@@ -3,11 +3,11 @@ package com.intermarche.moninter.ui.shared.views.product.filter
 import android.support.v4.widget.DrawerLayout
 import android.view.Gravity
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
-import com.intermarche.moninter.utils.addView
+import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.utils.unsafeLazy
+import io.reactivex.Observable
 
 class FilterDrawerManager(private val drawer: DrawerLayout,
                           private val contentView: ViewGroup,
@@ -18,9 +18,11 @@ class FilterDrawerManager(private val drawer: DrawerLayout,
     }
 
     private val viewManager by unsafeLazy {
-        SearchFilterViewManager(searchFilterView,
-                                {
+        SearchFilterViewManager(view = searchFilterView,
+                                onFiltersSelectionUpdate = {
                                     onFiltersSelectionUpdate(it)
+                                },
+                                onFinished = {
                                     close()
                                 })
     }
@@ -32,12 +34,16 @@ class FilterDrawerManager(private val drawer: DrawerLayout,
         drawer.openDrawer(Gravity.END)
     }
 
-    fun close(): Unit = drawer.closeDrawer(Gravity.END)
+    fun close() {
+        drawer.closeDrawer(Gravity.END)
+        viewManager.clear()
+    }
 
     fun isOpen() = drawer.isDrawerOpen(Gravity.END)
 
-    fun setFilters(filters: List<UiFilterGroup>) {
+    fun bind(filters: List<UiFilterGroup>, observableProductCount: Observable<State<Int>>) {
         if (!isOpen()) open()
         viewManager.filters = filters
+        viewManager.setProductCountObservable(observableProductCount)
     }
 }

@@ -14,12 +14,16 @@ import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.map
+import com.intermarche.moninter.ui.product.families.ProductListResult
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.injector
+import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
@@ -128,8 +132,12 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     }
 
     override fun onFilterClick() {
-        delegate!!.showFilters(filters)
+        val productCountObservable = viewModel.observeProductSearchLifecycle().toProductCountObservable()
+        delegate!!.showFilters(filters, productCountObservable)
     }
+
+    private fun Observable<State<ProductListResult>>.toProductCountObservable(): Observable<State<Int>> =
+            map { state -> state.map { productList -> productList.totalProductCount } }
 
     override fun onNextPageRequested() {
         viewModel.nextPage()
@@ -163,7 +171,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     interface Delegate {
         fun showQuantityPicker(product: Product)
-        fun showFilters(filters: List<UiFilterGroup>)
+        fun showFilters(filters: List<UiFilterGroup>, productCountObservable: Observable<State<Int>>)
         fun showSort()
     }
 

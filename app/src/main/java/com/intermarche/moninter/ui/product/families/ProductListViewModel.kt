@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
@@ -22,6 +23,7 @@ import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.functions.BiFunction
+import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import java.util.Locale
 
@@ -36,10 +38,22 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
     private val errorsRelay = PublishRelay.create<Throwable>()
     private val retry = PublishRelay.create<Unit>()
 
-    private val resultRelay = BehaviorRelay.create<ProductListResult>()
+    /**
+     * Used to keep a state when pager returns to current fragment, to avoid reloading all data.
+     */
+    private val lastSuccessfulResultRelay = BehaviorRelay.create<ProductListResult>()
 
+    /**
+     * Subject to observe current state (loading, error, success).
+     */
+    private val currentStateSubject = BehaviorSubject.create<State<ProductListResult>>()
+
+    /**
+     * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
+     * return the latest result when re-subscribing to it.
+     */
     fun observeProductList(category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<ProductListResult> {
-        if (!resultRelay.hasValue()) {
+        if (!lastSuccessfulResultRelay.hasValue()) {
             queryParams.map { (store, page, filters, sort) ->
                 Pair(filters,
                      Query(storeId = store.id,
@@ -49,11 +63,15 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                            sortOrder = sort.order,
                            filters = filters))
             }
+                    .doOnNext { currentStateSubject.onNext(State.Loading()) }
                     .switchMap { (filters, query) ->
                         Timber.v("Requested $query")
                         productSearchRepository.searchProduct(query).toObservable()
                                 .subscribeOn(scheduler)
-                                .doOnError { errorsRelay.accept(it) }
+                                .doOnError {
+                                    errorsRelay.accept(it)
+                                    currentStateSubject.onNext(State.Error(it))
+                                }
                                 .retryWhen { errors ->
                                     errors.zipWith(retry, BiFunction<Throwable, Unit, Throwable> { error, _ -> error })
                                 }
@@ -72,6 +90,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                     .doOnError {
                         Timber.w(it, "Error while loading products")
                         errorsRelay.accept(it)
+                        currentStateSubject.onNext(State.Error(it))
                     }
                     .filter { (_, products) -> products.lastPageIndex > 0 }
                     .switchMap { (currentFilters, productList) ->
@@ -83,9 +102,11 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                                                       lastPageIndex = productList.lastPageIndex
                                     )
                                 }
-                    }.subscribe(resultRelay)
+                    }
+                    .doOnNext { currentStateSubject.onNext(State.Success(it)) }
+                    .subscribe(lastSuccessfulResultRelay)
         }
-        return resultRelay
+        return lastSuccessfulResultRelay
     }
 
 
@@ -103,14 +124,16 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
 
     fun nextPage(): Unit {
         val currentParams = queryParams.value
-        val lastPage = if (resultRelay.hasValue()) {
-            resultRelay.value.lastPageIndex
+        val lastPage = if (lastSuccessfulResultRelay.hasValue()) {
+            lastSuccessfulResultRelay.value.lastPageIndex
         } else {
             Timber.w("Next page was requested when latest result never existed...")
             0
         }
         queryParams.accept(currentParams.copy(page = lastPage + 1))
     }
+
+    fun observeProductSearchLifecycle(): Observable<State<ProductListResult>> = currentStateSubject
 }
 
 internal fun List<UiFilterGroup>.mapWithSelections(selectedFilters: List<Query.Filter>) = this.toList().apply {

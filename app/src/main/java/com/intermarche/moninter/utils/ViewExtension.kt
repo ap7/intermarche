@@ -4,6 +4,7 @@ import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.content.res.TypedArray
 import android.support.annotation.DrawableRes
+import android.support.annotation.PluralsRes
 import android.support.design.widget.TextInputLayout
 import android.support.v7.widget.PopupMenu
 import android.support.v7.widget.Toolbar
@@ -258,4 +259,8 @@ fun TextView.setDrawableRight(@DrawableRes drawableRes: Int) {
 fun TextView.setDrawableBottom(@DrawableRes drawableRes: Int) {
     val compoundDrawables = compoundDrawables
     setCompoundDrawablesWithIntrinsicBounds(compoundDrawables[0], compoundDrawables[1],  compoundDrawables[2], context.getDrawable(drawableRes))
+}
+
+fun TextView.setQuantityText(@PluralsRes resId: Int, quantity: Int, vararg args : Any) {
+    text = resources.getQuantityString(resId, quantity, *args)
 }

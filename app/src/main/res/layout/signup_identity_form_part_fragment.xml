@@ -177,7 +177,7 @@
             android:layout_marginTop="24dp"
             android:paddingEnd="46dp"
             android:paddingStart="46dp"
-            android:text="@string/signup_form_terms_of_service"/>
+            android:text="@string/signup_terms_of_service"/>
 
         <com.intermarche.moninter.ui.widget.LoadingButton
             android:id="@+id/signup_identity_form_next_button"

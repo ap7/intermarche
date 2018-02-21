@@ -12,13 +12,13 @@ import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel
 import com.intermarche.moninter.ui.account.management.AccountAddressesViewModel
-import com.intermarche.moninter.ui.account.management.AccountCompleteFormViewModel
+import com.intermarche.moninter.ui.account.management.AccountCompletionViewModel
 import com.intermarche.moninter.ui.account.management.AccountCredentialsViewModel
 import com.intermarche.moninter.ui.account.management.AccountProfileViewModel
 import com.intermarche.moninter.ui.account.management.AccountProfileViewModel.AccountProfileFormModel
-import com.intermarche.moninter.ui.account.management.CompleteFormModel
+import com.intermarche.moninter.ui.account.signup.FullFormModel
+import com.intermarche.moninter.ui.account.signup.OptinValue
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel
-import com.intermarche.moninter.ui.account.signup.SignUpViewModel.SignUpFormModel
 import dagger.Module
 import dagger.Provides
 import io.reactivex.subjects.PublishSubject
@@ -28,16 +28,9 @@ class SignUpModule {
 
     @SignUpScope
     @Provides
-    fun provideSignUpFormOptins(context: Context): List<SignUpFormModel.OptinValue> {
+    fun provideFullFormOptins(context: Context): List<OptinValue> {
         return context.resources.getIntArray(R.array.optins_code)
-                .zip(context.resources.getStringArray(R.array.optins_label)) { code, label -> SignUpFormModel.OptinValue(code == 1, label) }
-    }
-
-    @SignUpScope
-    @Provides
-    fun provideCompleteFormOptins(context: Context): List<CompleteFormModel.OptinValue> {
-        return context.resources.getIntArray(R.array.optins_code)
-                .zip(context.resources.getStringArray(R.array.optins_label)) { code, label -> CompleteFormModel.OptinValue(code == 1, label) }
+                .zip(context.resources.getStringArray(R.array.optins_label)) { code, label -> OptinValue(code == 1, label) }
     }
 
     @SignUpScope
@@ -46,9 +39,9 @@ class SignUpModule {
                                userPreferences: LocalPreferences,
                                countries: List<Country>,
                                genders: List<Gender>,
-                               optinValues: List<SignUpFormModel.OptinValue>): SignUpViewModel {
-        val form = SignUpFormModel(defaultCountry = countries.france)
-        return SignUpViewModel(accountService, userPreferences, form, countries, genders, optinValues, true)
+                               optinValues: List<OptinValue>): SignUpViewModel {
+        val form = FullFormModel(defaultCountry = countries.france, countries = countries, genders = genders, optinValues = optinValues)
+        return SignUpViewModel(accountService, userPreferences, form, true)
     }
 
     @SignUpScope
@@ -59,9 +52,9 @@ class SignUpModule {
                                 barCodeEmitter: PublishSubject<Barcode>,
                                 countries: List<Country>,
                                 genders: List<Gender>,
-                                optinValues: List<CompleteFormModel.OptinValue>): LoyaltyFlowViewModel {
-        val form = CompleteFormModel(defaultCountry = countries.france)
-        return LoyaltyFlowViewModel(accountService, verifyLoyaltyCardUseCase, userProfile, form, barCodeEmitter, countries, genders, optinValues, true)
+                                optinValues: List<OptinValue>): LoyaltyFlowViewModel {
+        val form = FullFormModel(defaultCountry = countries.france, countries = countries, genders = genders, optinValues = optinValues)
+        return LoyaltyFlowViewModel(accountService, verifyLoyaltyCardUseCase, userProfile, form, barCodeEmitter, true)
     }
 
     @SignUpScope
@@ -85,8 +78,8 @@ class SignUpModule {
                                             userProfile: UserProfile,
                                             countries: List<Country>,
                                             genders: List<Gender>,
-                                            optinValues: List<CompleteFormModel.OptinValue>): AccountCompleteFormViewModel {
-        val form = CompleteFormModel(defaultCountry = countries.france)
-        return AccountCompleteFormViewModel(accountService, userProfile, form, countries, genders, optinValues)
+                                            optinValues: List<OptinValue>): AccountCompletionViewModel {
+        val form = FullFormModel(defaultCountry = countries.france, countries = countries, genders = genders, optinValues = optinValues)
+        return AccountCompletionViewModel(accountService, userProfile, form)
     }
 }

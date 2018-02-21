@@ -14,6 +14,7 @@ import com.intermarche.moninter.ui.account.management.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
+import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpSuccessActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
@@ -58,6 +59,7 @@ interface AppComponent {
     fun inject(activity: ProductFamiliesActivity)
     fun inject(activity: FavouriteActivity)
     fun inject(activity: CheckoutAuthenticationActivity)
+    fun inject(activity: CheckoutSignUpSuccessActivity)
     fun inject(fragment: ProductFamilyFragment)
     fun inject(fragment: TimeSlotsActivity)
 

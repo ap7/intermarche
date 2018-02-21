@@ -13,7 +13,7 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signin.LegacySignInActivity
 import com.intermarche.moninter.ui.account.signin.SignInViewModel
-import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
+import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -56,8 +56,10 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
         injector.signInComponent().inject(this)
 
         setSupportActionBar(findViewById(R.id.welcome_toolbar))
-        supportActionBar?.setDisplayHomeAsUpEnabled(false)
-        supportActionBar?.setDisplayShowTitleEnabled(false)
+        supportActionBar?.apply {
+            setDisplayHomeAsUpEnabled(false)
+            setDisplayShowTitleEnabled(false)
+        }
 
         signInButton.setOnClickListener {
             if (isItmConnectActivated) {
@@ -75,15 +77,21 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
             AUTH_REQUEST_CODE ->
                 if (resultCode == RESULT_OK) {
                     goTo(HomeActivity.createIntent(this))
+                    finish()
                 } else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
                     displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
                 }
 
+
             OLD_SIGNIN_REQUEST_CODE ->
                 if (resultCode == RESULT_OK) {
-                    goTo(SignUpEmailActivity.createIntent(this))
+                    goTo(SignUpCredentialsActivity.createIntent(this))
                 }
-
+            STORE_LOCATOR_REQUEST_CODE ->
+                if (resultCode == RESULT_OK) {
+                    goTo(HomeActivity.createIntent(this))
+                    finish()
+                }
             else -> super.onActivityResult(requestCode, resultCode, data)
         }
     }
@@ -104,10 +112,10 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
 
     private fun startShopping() {
         if (userPreferences.containsDriveStore()) {
-            goTo(SignUpEmailActivity.createIntent(this))
+            goTo(SignUpCredentialsActivity.createIntent(this))
             finish()
         } else {
-            StoreLocatorActivity.startForResult(this, 1)
+            StoreLocatorActivity.startForResult(this, STORE_LOCATOR_REQUEST_CODE)
         }
     }
 
@@ -116,3 +124,4 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
 const private val EXTRA_TOOLBAR_TITLE_RESOURCE = "EXTRA_TOOLBAR_TITLE_RESOURCE"
 private const val AUTH_REQUEST_CODE = 150
 private const val OLD_SIGNIN_REQUEST_CODE = 250
+private const val STORE_LOCATOR_REQUEST_CODE = 350

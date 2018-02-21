@@ -2,11 +2,10 @@ package com.intermarche.moninter.ui.account.signup
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
-import com.intermarche.moninter.domain.PreferencesStorage
-import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldErrorJson
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
-import com.intermarche.moninter.ui.account.signup.SignUpViewModel.SignUpFormModel
+import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -19,6 +18,7 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnit
 import org.mockito.junit.MockitoJUnitRunner
+import org.mockito.junit.MockitoRule
 
 @RunWith(MockitoJUnitRunner::class)
 class SignUpViewModelTest {
@@ -27,9 +27,9 @@ class SignUpViewModelTest {
 
     @Rule
     @JvmField
-    val mockitoRule = MockitoJUnit.rule()
+    val mockitoRule: MockitoRule = MockitoJUnit.rule()
 
-    @Mock lateinit var prefsStorage: PreferencesStorage
+    @Mock private lateinit var prefsStorage: PreferencesStorage
 
     private lateinit var viewModel: SignUpViewModel
 
@@ -37,10 +37,8 @@ class SignUpViewModelTest {
     fun before() {
         viewModel = SignUpViewModel(mockedAccountService,
                                     IntermarcheLocalPreferences(prefsStorage, Gson()),
-                                    SignUpFormModel(null),
-                                    listOf(),
-                                    listOf(),
-                                    listOf(), true)
+                                    FullFormModel(null, listOf(), listOf(), listOf()),
+                                    true)
     }
 
     @Test

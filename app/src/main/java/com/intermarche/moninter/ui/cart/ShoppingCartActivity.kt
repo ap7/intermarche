@@ -23,7 +23,6 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MOCK_PRODUCT_AVAILABILITY
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.management.AccountCompleteFormActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
@@ -32,6 +31,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.views.FooterCartView
+import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -101,13 +101,11 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
                     }
 
-                } else {
-                    showAuthenticationFailedSnackBar()
                 }
 
             COMPLETE_FORM_REQUEST_CODE -> {
                 if (resultCode == Activity.RESULT_OK) {
-                    displaySnackbar(R.string.complete_form_submit_success_message,
+                    displaySnackbar(R.string.full_form_submit_error_message,
                                     Snackbar.LENGTH_LONG,
                                     rootView.findViewById(R.id.shopping_cart_snackbar_container))
                     validateCart()
@@ -212,13 +210,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         }
     }
 
-    private fun showAuthenticationFailedSnackBar() {
-        displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
-                        messageResId = R.string.shopping_cart_authentication_failed,
-                        actionResId = R.string.retry,
-                        duration = Snackbar.LENGTH_LONG) { attemptLogin() }
-    }
-
     private fun showAccountCompletionFailedSnackBar() {
         displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
                         messageResId = R.string.shopping_cart_account_completion_failed,
@@ -290,7 +281,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     private fun startAccountCompletionFlow() {
-        goTo(AccountCompleteFormActivity.createIntent(this), COMPLETE_FORM_REQUEST_CODE)
+        goTo(AccountCompletionActivity.createIntent(this), COMPLETE_FORM_REQUEST_CODE)
     }
 
     private fun handleError(throwable: Throwable) {

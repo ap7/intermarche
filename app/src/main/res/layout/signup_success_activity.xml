@@ -3,36 +3,22 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
     android:orientation="vertical"
     android:weightSum="1"
     tools:context=".ui.account.signup.SignUpSuccessActivity">
 
-
-    <android.support.v7.widget.Toolbar
-        android:id="@+id/signup_success_toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:elevation="1dp"
-        android:paddingEnd="0dp"
-        android:paddingStart="@dimen/form_horizontal_margin">
-
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.H1"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/signup_success_title"/>
-
-    </android.support.v7.widget.Toolbar>
+    <include layout="@layout/toolbar"/>
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
         android:layout_marginTop="37dp"
-        android:scrollbarStyle="outsideOverlay"
+        android:layout_weight="1"
         android:paddingEnd="@dimen/form_horizontal_margin"
-        android:paddingStart="@dimen/form_horizontal_margin">
+        android:paddingStart="@dimen/form_horizontal_margin"
+        android:scrollbarStyle="outsideOverlay">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -43,6 +29,7 @@
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:contentDescription="@string/signup_success_title"
                 app:srcCompat="@drawable/img_mail"/>
 
             <TextView
@@ -56,20 +43,21 @@
                 android:id="@+id/signup_success_body"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="23dp"
+                android:layout_marginTop="@dimen/value_24dp"
                 tools:text="@string/signup_success_body"/>
 
             <TextView
+                android:id="@+id/sign_up_success_message"
                 style="@style/AppTheme.TextAppearance.Title.H4"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="21dp"
-                android:text="@string/signup_success_footer"/>
+                android:layout_marginTop="@dimen/value_24dp"
+                android:text="@string/signup_success_loyalty_message"/>
 
         </LinearLayout>
     </ScrollView>
 
-    <Button
+    <com.intermarche.moninter.ui.widget.LoadingButton
         android:id="@+id/signup_success_button"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

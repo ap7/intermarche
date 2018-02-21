@@ -9,7 +9,7 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.signin.LegacySignInActivity
-import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
+import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
@@ -70,9 +70,7 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
 
         injector.appComponent().inject(this)
 
-        supportActionBar?.apply {
-            setTitle(intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title))
-        }
+        supportActionBar?.setTitle(intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title))
 
         initViews()
     }
@@ -91,7 +89,7 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
                 LegacySignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, OLD_SIGNIN_REQUEST_CODE)
             }
         }
-        registerButton.setOnClickListener { goTo(SignUpEmailActivity.createIntent(this)) }
+        registerButton.setOnClickListener { goTo(SignUpCredentialsActivity.createIntent(this)) }
     }
 
 }

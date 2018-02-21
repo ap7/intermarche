@@ -1,23 +1,16 @@
 package com.intermarche.moninter.ui.account.management
 
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.isMobilePhone
+import com.intermarche.moninter.ui.account.signup.FullFormModel
 import io.reactivex.Completable
-import org.threeten.bp.LocalDate
 
 
-class AccountCompleteFormViewModel(private val accountService: AccountService,
-                                   private val userProfile: UserProfile,
-                                   val form: CompleteFormModel,
-                                   val countries: List<Account.Country>,
-                                   val genders: List<Account.Gender>,
-                                   val optinValues: List<CompleteFormModel.OptinValue>) {
-
-
-    val legalSubscriptionBirthDate: LocalDate = LocalDate.now().minusYears(18)
+class AccountCompletionViewModel(private val accountService: AccountService,
+                                 private val userProfile: UserProfile,
+                                 val form: FullFormModel) {
 
     init {
         userProfile.getAccount()?.let { account ->

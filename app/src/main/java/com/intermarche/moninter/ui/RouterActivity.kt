@@ -67,6 +67,7 @@ class RouterActivity : BaseActivity() {
                     } else {
                         LegacySignInActivity.start(this, titleResource, descResource, SIGNIN_REQUEST_CODE)
                     }
+                    finish()
                 }
                 LoyaltyLinkingActivity::class.java.name -> {
                     titleResource = R.string.loyalty_title
@@ -76,6 +77,7 @@ class RouterActivity : BaseActivity() {
                     } else {
                         LegacySignInActivity.start(this, titleResource, descResource, SIGNIN_REQUEST_CODE)
                     }
+                    finish()
                 }
                 LoyaltyActivity::class.java.name -> {
                     startActivity(LoyaltySetupActivity.createIntent(this))

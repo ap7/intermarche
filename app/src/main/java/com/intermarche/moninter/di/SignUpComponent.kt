@@ -7,26 +7,29 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltySuccessActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.account.management.AccountAddressesActivity
-import com.intermarche.moninter.ui.account.management.AccountCompleteFormActivity
+import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
+import com.intermarche.moninter.ui.account.management.AccountCompletionFragment
 import com.intermarche.moninter.ui.account.management.AccountCredentialsActivity
 import com.intermarche.moninter.ui.account.management.AccountProfileActivity
-import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
-import com.intermarche.moninter.ui.account.signup.SignUpIdentityActivity
-import com.intermarche.moninter.ui.account.signup.SignUpIdentityFormPartFragment
-import com.intermarche.moninter.ui.account.signup.SignUpIdentityFormProFragment
-import com.intermarche.moninter.ui.account.signup.SignUpProActivity
+import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
+import com.intermarche.moninter.ui.account.signup.SignUpTypePartFragment
+import com.intermarche.moninter.ui.account.signup.SignUpTypeProBaseActivity
+import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpTypeActivity
+import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpTypePartFragment
+import com.intermarche.moninter.ui.account.signup.SignUpCredentialsBaseActivity
+import com.intermarche.moninter.ui.account.signup.SignUpTypeProBaseFragment
 import dagger.Subcomponent
 
 @SignUpScope
 @Subcomponent(modules = [SignUpModule::class])
 interface SignUpComponent {
 
-    fun inject(activity: SignUpEmailActivity)
-    fun inject(activity: SignUpIdentityActivity)
-    fun inject(activity: SignUpProActivity)
+    fun inject(activity: SignUpCredentialsBaseActivity)
+    fun inject(activity: SignUpTypeActivity)
+    fun inject(activity: SignUpTypeProBaseActivity)
 
-    fun inject(fragment: SignUpIdentityFormPartFragment)
-    fun inject(fragment: SignUpIdentityFormProFragment)
+    fun inject(fragment: SignUpTypeProBaseFragment)
+    fun inject(fragment: SignUpTypePartFragment)
 
     fun inject(activity: LoyaltyStoreActivity)
     fun inject(activity: LoyaltyLinkingActivity)
@@ -38,7 +41,11 @@ interface SignUpComponent {
     fun inject(activity: AccountProfileActivity)
     fun inject(activity: AccountAddressesActivity)
     fun inject(activity: AccountCredentialsActivity)
-    fun inject(activity: AccountCompleteFormActivity)
+    fun inject(activity: AccountCompletionActivity)
+    fun inject(fragment: AccountCompletionFragment)
+
+    fun inject(activity: CheckoutSignUpTypeActivity)
+    fun inject(fragment: CheckoutSignUpTypePartFragment)
 
     @Subcomponent.Builder
     interface Builder {

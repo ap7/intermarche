@@ -10,7 +10,7 @@ import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signin.LegacySignInActivity
-import com.intermarche.moninter.ui.account.signup.SignUpEmailActivity
+import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
@@ -101,7 +101,7 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.authentication,
             }
         }
         registerButton.setOnClickListener {
-            goTo(SignUpEmailActivity.createIntent(this))
+            goTo(SignUpCredentialsActivity.createIntent(this))
             finish()
         }
     }

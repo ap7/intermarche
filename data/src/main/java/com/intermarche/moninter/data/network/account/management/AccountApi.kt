@@ -13,7 +13,7 @@ interface AccountApi {
     @POST("gestiondecompte/api/moncompte/validation")
     fun validateFields(@Body fields: AccountJson): Completable
 
-    @POST("gestiondecompte/api/moncompte")
+    @POST("gestiondecompte/v1/moncompte")
     fun createAccount(@Body account: AccountJson): Completable
 
     @GET("gestiondecompte/api/moncompte/{accountId}")

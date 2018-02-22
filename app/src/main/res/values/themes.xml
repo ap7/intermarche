@@ -70,6 +70,11 @@
 
     </style>
 
+    <style name="AppTheme.Panel" parent="AppTheme">
+        <item name="toolbarStyle">@style/AppTheme.Toolbar</item>
+        <item name="android:actionMenuTextColor">?colorAccent</item>
+    </style>
+
     <style name="AppTheme.Modal.Toolbar" parent="AppTheme.Toolbar">
         <item name="navigationIcon">@drawable/ic_close</item>
     </style>

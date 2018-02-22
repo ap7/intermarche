@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
 
+import android.support.annotation.StringRes
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
@@ -8,6 +9,7 @@ import android.text.SpannableString
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.TextAppearanceSpan
+import android.view.MenuItem.SHOW_AS_ACTION_ALWAYS
 import android.view.View
 import android.widget.CheckBox
 import android.widget.TextView
@@ -98,8 +100,7 @@ class SearchFilterViewManager(private val view: View,
                               ::onFilterSelectionChange)
     }
 
-    private fun onFilterSelectionChange(filter: UiFilter, isSelected: Boolean) {
-        filter.isSelected = isSelected
+    private fun onFilterSelectionChange() {
         onFiltersSelectionUpdate(filters)
     }
 
@@ -125,6 +126,13 @@ class HeaderViewManager(private val toolbar: Toolbar,
         toolbar.setTitle(title)
     }
 
+    fun addMenuFeature(@StringRes featureTitle: Int, onItemClicked: () -> Unit) {
+        toolbar.menu
+                .add(featureTitle)
+                .setOnMenuItemClickListener { onItemClicked().let { true } }
+                .setShowAsAction(SHOW_AS_ACTION_ALWAYS)
+    }
+
     fun enableBack() {
         toolbar.apply {
             setNavigationIcon(R.drawable.ic_arrow_back)
@@ -136,6 +144,7 @@ class HeaderViewManager(private val toolbar: Toolbar,
         toolbar.apply {
             title = ""
             navigationIcon = null
+            menu.clear()
             removeNavigationOnClickListener()
         }
     }
@@ -185,16 +194,23 @@ class FilterListViewManager(header: HeaderViewManager,
                             recyclerView: RecyclerView,
                             filterGroupName: Int,
                             filters: List<UiFilter>,
-                            onFilterSelectionChange: (UiFilter, isSelected: Boolean) -> Unit) {
+                            onFilterSelectionChange: () -> Unit) {
     init {
         header.setTitle(filterGroupName)
+        header.addMenuFeature(R.string.search_filter_deselect) {
+            val selectedFilters = filters.filter { it.isSelected }
+            if (selectedFilters.isEmpty()) return@addMenuFeature // avoid reloading data if nothing changed
+            selectedFilters.forEach { it.isSelected = false }
+            recyclerView.adapter.notifyDataSetChanged()
+            onFilterSelectionChange()
+        }
         header.enableBack()
         recyclerView.adapter = ArrayAdapter(SimpleDelegate(R.layout.search_filter_item,
                                                            { view -> FilterView(view, onFilterSelectionChange) })).apply { setItems(filters) }
     }
 
     class FilterView(override val view: View,
-                     private val onFilterSelectionChange: (UiFilter, isSelected: Boolean) -> Unit) : ViewHolderDelegate<UiFilter> {
+                     private val onFilterSelectionChange: () -> Unit) : ViewHolderDelegate<UiFilter> {
         private val nameView by view.bindView<TextView>(R.id.search_filter_name)
         private val checkBox by view.bindView<CheckBox>(R.id.search_filter_checkbox)
 
@@ -207,8 +223,10 @@ class FilterListViewManager(header: HeaderViewManager,
                     })
             nameView.contentDescription = item.desc
             view.setOnClickListener {
-                onFilterSelectionChange(item, !checkBox.isChecked)
-                checkBox.isChecked = item.isSelected
+                val newToggledState = !checkBox.isChecked
+                item.isSelected = newToggledState
+                checkBox.isChecked = newToggledState
+                onFilterSelectionChange()
             }
             checkBox.isChecked = item.isSelected
         }

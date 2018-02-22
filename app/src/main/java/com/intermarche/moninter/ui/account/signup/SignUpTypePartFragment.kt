@@ -16,6 +16,8 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendPartAccountCreationPartViewTag
 import com.intermarche.moninter.ui.Field.FirstNameField
 import com.intermarche.moninter.ui.Field.LastNameField
 import com.intermarche.moninter.ui.Field.PhoneField
@@ -38,6 +40,14 @@ import javax.inject.Inject
 
 class SignUpTypePartFragment : Fragment() {
 
+    companion object {
+        fun newInstance() = SignUpTypePartFragment()
+    }
+
+    //================================================
+    // Fields
+    //================================================
+
     private val genderSpinner by bindView<AutoCompleteSpinner>(R.id.signup_identity_form_gender_autocomplete)
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_textinput_lastname)
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_textinput_firstname)
@@ -48,13 +58,18 @@ class SignUpTypePartFragment : Fragment() {
     private val button by bindView<LoadingButton>(R.id.signup_identity_form_next_button)
     private val termsOfService by bindView<TextView>(R.id.signup_identity_form_part_terms_of_service)
 
+    @Inject lateinit var viewModel: SignUpViewModel
+    @Inject lateinit var tagManager: TagManager
+
     private val formValidator = FormValidator()
 
-    @Inject lateinit var viewModel: SignUpViewModel
+    private var alertDialog: AlertDialog? = null
 
-    companion object {
-        fun newInstance() = SignUpTypePartFragment()
-    }
+    private lateinit var disposable: CompositeDisposable
+
+    //================================================
+    // Lifecycle
+    //================================================
 
     override fun onAttach(context: Context?) {
         super.onAttach(context)
@@ -120,14 +135,27 @@ class SignUpTypePartFragment : Fragment() {
         button.setOnClickListener { attemptSubmit() }
     }
 
-    private var alertDialog: AlertDialog? = null
-
-    private lateinit var disposable: CompositeDisposable
-
     override fun onResume() {
         super.onResume()
         disposable = CompositeDisposable()
+        tagManager.sendPartAccountCreationPartViewTag()
     }
+
+
+    override fun onPause() {
+        super.onPause()
+        alertDialog?.dismiss()
+        disposable.dispose()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        button.dispose()
+    }
+
+    //================================================
+    // Private method
+    //================================================
 
     private fun attemptSubmit() {
         if (formValidator.validateForm()) {
@@ -157,16 +185,5 @@ class SignUpTypePartFragment : Fragment() {
                 setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
             }
         }
-    }
-
-    override fun onPause() {
-        super.onPause()
-        alertDialog?.dismiss()
-        disposable.dispose()
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        button.dispose()
     }
 }

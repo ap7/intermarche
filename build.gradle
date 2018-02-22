@@ -88,6 +88,12 @@ allprojects {
             }
             url 'https://hub.sandbox.pfex.digitas.fr/repository/red-releases'
         }
+        maven {
+            url "https://dl.bintray.com/atinternet/maven/"
+        }
+        flatDir {
+            dirs 'libs'
+        }
     }
 }
 

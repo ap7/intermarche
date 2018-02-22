@@ -7,6 +7,7 @@ import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.log.reportException
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.asSuccess
@@ -50,8 +51,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     }
 
     private val disposables = CompositeDisposable()
-    @Inject
-    lateinit var viewModel: HomeViewModel
+
+    @Inject lateinit var viewModel: HomeViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

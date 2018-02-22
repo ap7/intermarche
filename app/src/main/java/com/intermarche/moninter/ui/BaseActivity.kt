@@ -2,7 +2,11 @@ package com.intermarche.moninter.ui
 
 import android.os.Bundle
 import android.support.v7.widget.Toolbar
+import com.atinternet.tracker.ATInternet
+import com.atinternet.tracker.Debugger
 import com.intermarche.moninter.R.id
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.AT_DEBUGGER
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
@@ -12,6 +16,16 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (layoutId > 0) setContentView(layoutId)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.create(this, ATInternet.getInstance().defaultTracker)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.remove()
     }
 
     override fun setContentView(layoutResID: Int) {

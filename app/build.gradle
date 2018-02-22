@@ -141,6 +141,7 @@ dependencies {
     compile(project(":commons")) {
         exclude group: "org.threeten", module: 'threetenbp'
     }
+    compile(name: 'Tracker', ext: 'aar')
 
     compile "com.android.support:support-core-utils:$appcompat_version"
     compile "com.android.support:appcompat-v7:$appcompat_version"

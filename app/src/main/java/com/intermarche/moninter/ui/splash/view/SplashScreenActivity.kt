@@ -12,6 +12,8 @@ import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.createIntent
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendAppLaunchTag
 import com.intermarche.moninter.ui.createAlertDialog
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.showAlertDialog
@@ -26,6 +28,7 @@ import javax.inject.Inject
 class SplashScreenActivity : AppCompatActivity(), MandatoryUpdateDialog.Delegate {
 
     @Inject lateinit var viewModel: SplashViewModel
+    @Inject lateinit var tagManager: TagManager
 
     private val disposables = CompositeDisposable()
     private var dialog: AlertDialog? = null
@@ -45,6 +48,7 @@ class SplashScreenActivity : AppCompatActivity(), MandatoryUpdateDialog.Delegate
         if (savedInstanceState == null) {
             checkApplicationStatus()
         }
+        tagManager.sendAppLaunchTag()
     }
 
     override fun onDestroy() {
@@ -106,8 +110,7 @@ class SplashScreenActivity : AppCompatActivity(), MandatoryUpdateDialog.Delegate
         setCancelable(false)
     }.also { dialog = it }
 
-    private fun displayMandatoryUpdateDialog(message: AppVersionInfos.Message, updateUrl: String)
-            = MandatoryUpdateDialog.newInstance(message, updateUrl).show(supportFragmentManager, "MandatoryUpdateDialog")
+    private fun displayMandatoryUpdateDialog(message: AppVersionInfos.Message, updateUrl: String) = MandatoryUpdateDialog.newInstance(message, updateUrl).show(supportFragmentManager, "MandatoryUpdateDialog")
 
     private fun displayBlockedDialog(message: AppVersionInfos.Message) = showAlertDialog {
         setTitle(message.title)
@@ -189,4 +192,3 @@ class MandatoryUpdateDialog : DialogFragment() {
         fun onCancel()
     }
 }
-

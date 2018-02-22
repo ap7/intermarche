@@ -3,4 +3,5 @@
     <string name="feature_flipping_cart">Panier synchronisé</string>
     <string name="feature_flipping_mock_product_availability">Mock la disponibilité des produits</string>
     <string name="feature_flipping_itm_connect">ITM Connect</string>
+    <string name="feature_flipping_at_debugger">Show AT Debugger</string>
 </resources>

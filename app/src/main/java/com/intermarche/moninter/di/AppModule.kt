@@ -58,6 +58,10 @@ import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.ApplicationInfos
 import com.intermarche.moninter.tools.log.RemoteLogger
+import com.intermarche.moninter.tools.analytics.TagContext
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.TagSender
+import com.intermarche.moninter.tools.analytics.atinternet.AtTagProvider
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountViewModel
@@ -398,4 +402,21 @@ class AppModule(private val application: Application) {
                                             saveLoyaltyStore: SaveUserLoyaltyStoreInteractor): StoreDetailViewModelFactory {
         return StoreDetailViewModelFactory(locationSource, userProfile, saveDriveStore, saveLoyaltyStore)
     }
+
+    @Singleton
+    @Provides
+    fun provideTagContext(localPreferences: LocalPreferences, onlinePreferences: OnlinePreferences, userSession: UserSession) =
+            TagContext(localPreferences, onlinePreferences, userSession)
+
+    @Singleton
+    @Provides
+    fun provideAtTagProvider() = AtTagProvider()
+
+    @Singleton
+    @Provides
+    fun provideTagSender(atTagProvider: AtTagProvider) = TagSender(atTagProvider)
+
+    @Singleton
+    @Provides
+    fun provideTagManager(tagSender: TagSender, tagContext: TagContext) = TagManager(tagSender, tagContext)
 }

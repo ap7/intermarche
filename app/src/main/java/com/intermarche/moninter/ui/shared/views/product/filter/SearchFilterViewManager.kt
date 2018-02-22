@@ -14,6 +14,7 @@ import android.view.View
 import android.widget.CheckBox
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.R.style
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -94,7 +95,8 @@ class SearchFilterViewManager(private val view: View,
         FilterGroupListViewManager(headerViewManager,
                                    recyclerView,
                                    filters,
-                                   { filterGroup -> showFilterListView(filterGroup) })
+                                   { filterGroup -> showFilterListView(filterGroup) },
+                                   ::onFilterSelectionChange)
     }
 
     private fun showFilterListView(filterGroup: UiFilterGroup) = view.blink {
@@ -132,11 +134,15 @@ class HeaderViewManager(private val toolbar: Toolbar,
         toolbar.setTitle(title)
     }
 
-    fun addMenuFeature(@StringRes featureTitle: Int, onItemClicked: () -> Unit) {
+    fun enableResetAction(@StringRes featureTitle: Int, onItemClicked: () -> Unit) {
         toolbar.menu
                 .add(featureTitle)
                 .setOnMenuItemClickListener { onItemClicked().let { true } }
                 .setShowAsAction(SHOW_AS_ACTION_ALWAYS)
+    }
+
+    fun disableResetAction() {
+        toolbar.menu.clear()
     }
 
     fun enableBack() {
@@ -161,10 +167,11 @@ class HeaderViewManager(private val toolbar: Toolbar,
 /*  FilterGroup ViewManager  */
 /* ************************* */
 
-class FilterGroupListViewManager(header: HeaderViewManager,
-                                 recyclerView: RecyclerView,
+class FilterGroupListViewManager(private val header: HeaderViewManager,
+                                 private val recyclerView: RecyclerView,
                                  private val filterGroups: List<UiFilterGroup>,
-                                 private val onFilterGroupSelected: (UiFilterGroup) -> Unit) {
+                                 private val onFilterGroupSelected: (UiFilterGroup) -> Unit,
+                                 private val onFilterSelectionChange: () -> Unit) {
     init {
         header.setTitle(R.string.search_filter_title)
         recyclerView.adapter = ArrayAdapter(SimpleDelegate(R.layout.search_filter_group_item,
@@ -172,6 +179,24 @@ class FilterGroupListViewManager(header: HeaderViewManager,
                                                                FilterGroupView(view,
                                                                                { filterGroup -> onFilterGroupSelected(filterGroup) })
                                                            })).apply { setItems(filterGroups) }
+        updateFilterButton()
+    }
+
+    private fun updateFilterButton() {
+        if (filterGroups.any { it.filters.any { it.isSelected } }) {
+            header.enableResetAction(string.search_filter_deselect_all, ::deleteAllFilters)
+        } else {
+            header.disableResetAction()
+        }
+    }
+
+    private fun deleteAllFilters() {
+        val selectedFilters = filterGroups.flatMap { it.filters }.filter { it.isSelected }
+        if (selectedFilters.isEmpty()) return // avoid reloading data if nothing changed
+        selectedFilters.forEach { it.isSelected = false }
+        recyclerView.adapter.notifyDataSetChanged()
+        onFilterSelectionChange()
+        updateFilterButton()
     }
 
     class FilterGroupView(override val view: View,
@@ -203,9 +228,9 @@ class FilterListViewManager(header: HeaderViewManager,
                             onFilterSelectionChange: () -> Unit) {
     init {
         header.setTitle(filterGroupName)
-        header.addMenuFeature(R.string.search_filter_deselect) {
+        header.enableResetAction(R.string.search_filter_deselect) {
             val selectedFilters = filters.filter { it.isSelected }
-            if (selectedFilters.isEmpty()) return@addMenuFeature // avoid reloading data if nothing changed
+            if (selectedFilters.isEmpty()) return@enableResetAction // avoid reloading data if nothing changed
             selectedFilters.forEach { it.isSelected = false }
             recyclerView.adapter.notifyDataSetChanged()
             onFilterSelectionChange()

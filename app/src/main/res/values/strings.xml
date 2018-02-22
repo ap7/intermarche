@@ -286,6 +286,7 @@
     <string name="search_error_business">Une erreur métier s\'est produite</string>
     <string name="search_filter_apply">@string/apply</string>
     <string name="search_filter_deselect">Effacer</string>
+    <string name="search_filter_deselect_all">Tout effacer</string>
     <string name="search_filter_title">Filtres</string>
     <string name="search_filter_group_promos">Promos</string>
     <string name="search_filter_group_brands">Marques</string>

@@ -292,7 +292,9 @@
     <string name="search_filter_group_universes">Univers</string>
     <string name="search_filter_group_criterias">Critères</string>
     <string name="search_filter_group_all">Tout</string>
+    <string name="search_filter_no_product">Pas de produits</string>
     <plurals name="search_filter_show_n_products">
+        <item quantity="zero">@string/search_filter_no_product</item>
         <item quantity="one">Voir le produit</item>
         <item quantity="other">Voir les %1$d produits</item>
     </plurals>

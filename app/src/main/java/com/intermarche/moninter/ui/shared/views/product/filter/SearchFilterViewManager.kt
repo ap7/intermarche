@@ -62,7 +62,13 @@ class SearchFilterViewManager(private val view: View,
             setLoading(state.loading)
             when {
                 state.error -> setText(R.string.search_filter_apply)
-                state.success -> state.asSuccess().data.let { setQuantityText(R.plurals.search_filter_show_n_products, it, it) }
+                state.success -> state.asSuccess().data.let {
+                    setQuantityText(
+                            resId = R.plurals.search_filter_show_n_products,
+                            zeroResId = R.string.search_filter_no_product,
+                            quantity = it,
+                            args = it)
+                }
             }
         }
     }

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.store
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
@@ -12,6 +13,7 @@ import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.UIStoreType.BOTH
 import com.intermarche.moninter.ui.store.UIStoreType.PHYSICAL
@@ -68,7 +70,9 @@ class StoreDetailViewModelTest {
     @Test
     fun should_store_not_be_chooseable_when_store_already_is_loyalty_store() {
         // Given
-        given(userProfile.getLoyaltyStore()).willReturn(store)
+        val loyaltyCard = LoyaltyCard("cardNumber", "loyaltyStoreId")
+        given(userProfile.getAccount()).willReturn(Data.baseAccount.copy(loyaltyCard = loyaltyCard))
+        val store = store.copy(id = "loyaltyStoreId")
 
         // When
         val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, store, StoreType.LOYALTY)
@@ -80,7 +84,9 @@ class StoreDetailViewModelTest {
     @Test
     fun should_store_be_chooseable_when_current_user_store_is_different() {
         // Given
-        given(userProfile.getLoyaltyStore()).willReturn(store.copy(id = "someOtherId"))
+        val loyaltyCard = LoyaltyCard("cardNumber", "someOtherId")
+        given(userProfile.getAccount()).willReturn(Data.baseAccount.copy(loyaltyCard = loyaltyCard))
+        val store = store.copy(id = "loyaltyStoreId")
 
         // When
         val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, store, StoreType.LOYALTY)
@@ -155,7 +161,11 @@ class StoreDetailViewModelTest {
     @Test
     fun should_be_my_fidelity_store_when_id_matches_my_fidelity_store() {
         // Given
-        given(userProfile.getLoyaltyStore()).willReturn(store)
+        val account = Data.baseAccount.copy(
+                loyaltyCard = LoyaltyCard("cardNumber", "loyaltyStoreId")
+        )
+        val store = store.copy(id = "loyaltyStoreId")
+        given(userProfile.getAccount()).willReturn(account)
         val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, store, StoreType.DRIVE)
 
         // When
@@ -205,4 +215,5 @@ class StoreDetailViewModelTest {
             verify(listener).onSaveUserStoreError(any())
         }
     }
+
 }

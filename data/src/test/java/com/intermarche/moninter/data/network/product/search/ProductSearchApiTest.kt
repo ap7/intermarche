@@ -63,6 +63,7 @@ class ProductSearchApiTest {
                                              label = "Dosettes café BIO d'Amérique Centrale",
                                              packaging = "les 18 dosettes de 7 Gr",
                                              price = 1.95,
+                                             strikethroughPrice = 0.0,
                                              stock = 999999,
                                              privateData = "{\"nfProductId\":39512}",
                                              imageUrls = listOf(

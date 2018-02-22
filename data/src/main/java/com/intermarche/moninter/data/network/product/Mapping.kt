@@ -9,24 +9,35 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
+import timber.log.Timber
 
 
-internal fun ProductJson.toProduct() = Product(ean13 = ean13,
-                                               brand = brand.nullIfEmpty(),
-                                               label = label,
-                                               conditioning = packaging,
-                                               volume = weightVolume ?: 1,
-                                               initialPrice = price,
-                                               minQuantity = (minAmount ?: 0).let { if (it == 0) pviIncrement else it },
-                                               maxQuantity = maxAmount,
-                                               quantityInterval = pviIncrement,
-                                               stock = stock,
-                                               type = type.toType(),
-                                               priceUnitLabel = unitSalesPriceType.value,
-                                               unitRatio = (unitRatio ?: 0).let { if (it == 0) 1000 else it },
-                                               imageUrl = imageUrls?.first(),
-                                               privateData = privateData,
-                                               benefits = benefits?.map { it.toBenefit(price) } ?: emptyList())
+internal fun ProductJson.toProduct(): Product {
+    // Clean Data : in json, product price is strikethroughPrice when discount is applied
+    val benefits = try {
+        benefits?.map { it.toBenefit(strikethroughPrice ?: 0.0) }
+    } catch (e: IllegalArgumentException) {
+        Timber.w(e)
+        null
+    } ?: emptyList()
+    val initialPrice = if (benefits.isNotEmpty() && benefits.all { it.isDiscount }) strikethroughPrice!! else price
+    return Product(ean13 = ean13,
+                   brand = brand.nullIfEmpty(),
+                   label = label,
+                   conditioning = packaging,
+                   volume = weightVolume ?: 1,
+                   initialPrice = initialPrice,
+                   minQuantity = (minAmount ?: 0).let { if (it == 0) pviIncrement else it },
+                   maxQuantity = maxAmount,
+                   quantityInterval = pviIncrement,
+                   stock = stock,
+                   type = type.toType(),
+                   priceUnitLabel = unitSalesPriceType.value,
+                   unitRatio = (unitRatio ?: 0).let { if (it == 0) 1000 else it },
+                   imageUrl = imageUrls?.first(),
+                   privateData = privateData,
+                   benefits = benefits)
+}
 
 internal fun ProductJson.ProductTypeJson.toType() = when (code) {
     "PU" -> PU
@@ -44,8 +55,7 @@ internal fun ProductJson.BenefitJson.toBenefit(productPrice: Double) = when (cat
 
 private fun ProductJson.BenefitJson.toImmediateReduction(productPrice: Double) = ImmediateReduction(type = type.toType(),
                                                                                                     value = value ?: discount,
-                                                                                                    initialPrice = productPrice,
-                                                                                                    discount = discount,
+                                                                                                    amount = discount,
                                                                                                     expirationDate = endDate.toZonedDateTime())
 
 private fun String.toType() = when (this) {

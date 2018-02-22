@@ -27,6 +27,7 @@ class Data {
                                   label = "Saumon fumé BIO",
                                   packaging = "La barquette de 4 tranches ",
                                   price = PRODUCT_PRICE,
+                                  strikethroughPrice = PRODUCT_PRICE_WITHOUT_DISCOUNT,
                                   unitSalesPriceType = ProductJson.UnitSalesPriceTypeJson("P", "€/Kilo"),
                                   minAmount = 1,
                                   maxAmount = 99,
@@ -42,15 +43,15 @@ class Data {
 
     class Domain {
         val expirationDate = ZonedDateTime.of(2018, 12, 3, 10, 15, 30, 0, ZoneId.of("+01:00"))
-        val amountImmediateReduction = ImmediateReduction(ImmediateReduction.Type.AMOUNT, 2.5, PRODUCT_PRICE, 1.0, expirationDate)
-        val percentageImmediateReduction = ImmediateReduction(ImmediateReduction.Type.PERCENTAGE, 60.0, PRODUCT_PRICE, 1.0, expirationDate)
+        val amountImmediateReduction = ImmediateReduction(ImmediateReduction.Type.AMOUNT, 2.5, 1.0, expirationDate)
+        val percentageImmediateReduction = ImmediateReduction(ImmediateReduction.Type.PERCENTAGE, 60.0, 1.0, expirationDate)
 
         val product = Product(ean13 = "3571492480009",
                               volume = 130,
                               brand = "labeyrie",
                               label = "Saumon fumé BIO",
                               conditioning = "La barquette de 4 tranches ",
-                              initialPrice = PRODUCT_PRICE,
+                              initialPrice = PRODUCT_PRICE_WITHOUT_DISCOUNT,
                               minQuantity = 1,
                               maxQuantity = 99,
                               stock = 500,
@@ -64,4 +65,5 @@ class Data {
     }
 }
 
-private val PRODUCT_PRICE = 7.43
+private const val PRODUCT_PRICE = 7.43
+private const val PRODUCT_PRICE_WITHOUT_DISCOUNT = 9.93

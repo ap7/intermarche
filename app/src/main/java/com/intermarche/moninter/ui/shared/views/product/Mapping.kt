@@ -46,16 +46,20 @@ fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Lo
                     }
                     val unitMeasurePrice = "${PriceFormatter.format(locale, product.measureUnitCalculated.price)} ${product.measureUnitCalculated.label}"
                     val benefit = product.benefit?.toUiBenefit(resources, locale, currency)
-                    val benefitDescription = product.benefit.toDescription(locale, resources)
+                    val benefitDescription = product.benefit?.toDescription(locale, resources)
                     ProductCellLayout.Model(product, quantity, quantityLabel, description, price, initialPrice, unitMeasurePrice, benefit, benefitDescription)
                 }
                 Observable.just(models)
             }
 }
 
-private fun Benefit?.toDescription(locale: Locale, resources: AndroidResources): String? = when (this) {
-    is ImmediateReduction -> resources.getString(R.string.benefit_immediate_reduction_description,
-                                                 PriceFormatter.format(locale, currency, value),
-                                                 DateFormatter.format(expirationDate))
-    else -> null
+private fun Benefit.toDescription(locale: Locale, resources: AndroidResources): String = when (this) {
+    is ImmediateReduction -> when (type) {
+        ImmediateReduction.Type.PERCENTAGE -> resources.getString(R.string.benefit_immediate_reduction_percentage_description,
+                                                                  PriceFormatter.format(locale, currency, value),
+                                                                  DateFormatter.format(expirationDate))
+        ImmediateReduction.Type.AMOUNT -> resources.getString(R.string.benefit_immediate_reduction_amount_description,
+                                                              DateFormatter.format(expirationDate))
+    }
+    else -> throw IllegalArgumentException("Unknown Benefit type $this")
 }

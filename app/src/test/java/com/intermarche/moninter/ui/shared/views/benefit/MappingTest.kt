@@ -34,15 +34,14 @@ class MappingTest {
         // Given
         val reduction = ImmediateReduction(type = ImmediateReduction.Type.PERCENTAGE,
                                            value = 60.0,
-                                           initialPrice = 10.0,
-                                           discount = 6.0,
+                                           amount = 6.0,
                                            expirationDate = ZonedDateTime.now())
         val expectedLeftText = "60%"
         val expectedRightText = "de remise\nimmédiate"
         // When
         val uiBenefit = reduction.toUiBenefit(resources, locale, currency)
         // Then
-        Truth.assertThat(uiBenefit!!.leftText.toString()).isEqualTo(expectedLeftText)
+        Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
         Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
     }
 
@@ -51,15 +50,14 @@ class MappingTest {
         // Given
         val reduction = ImmediateReduction(type = ImmediateReduction.Type.AMOUNT,
                                            value = 2.0,
-                                           initialPrice = 10.0,
-                                           discount = 2.0,
+                                           amount = 2.0,
                                            expirationDate = ZonedDateTime.now())
         val expectedLeftText = "2 €"
         val expectedRightText = "de remise\nimmédiate"
         // When
         val uiBenefit = reduction.toUiBenefit(resources, locale, currency)
         // Then
-        Truth.assertThat(uiBenefit!!.leftText.toString()).isEqualTo(expectedLeftText)
+        Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
         Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
     }
 
@@ -68,15 +66,14 @@ class MappingTest {
         // Given
         val reduction = ImmediateReduction(type = ImmediateReduction.Type.AMOUNT,
                                            value = 2.3,
-                                           initialPrice = 10.0,
-                                           discount = 2.3,
+                                           amount = 2.3,
                                            expirationDate = ZonedDateTime.now())
         val expectedLeftText = "2,30 €"
         val expectedRightText = "de remise\nimmédiate"
         // When
         val uiBenefit = reduction.toUiBenefit(resources, locale, currency)
         // Then
-        Truth.assertThat(uiBenefit!!.leftText.toString()).isEqualTo(expectedLeftText)
+        Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
         Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
     }
 }

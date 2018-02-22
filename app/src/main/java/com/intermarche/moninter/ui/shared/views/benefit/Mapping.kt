@@ -8,20 +8,17 @@ import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.isInt
-import timber.log.Timber
 import java.util.Currency
 import java.util.Locale
 
+
 fun Benefit.toUiBenefit(resources: AndroidResources,
                         locale: Locale,
-                        currency: Currency): UiBenefit? = when (this) {
+                        currency: Currency): UiBenefit = when (this) {
     is ImmediateReduction -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_immediate_reduction).toColorStateList(),
                                        leftText = toLeftText(resources, locale, currency).toSpannable(),
                                        rightText = resources.getString(R.string.benefit_immediate_reduction_text).toSpannable())
-    else -> {
-        Timber.w("Unknown benefit $this")
-        null
-    }
+    else -> throw IllegalArgumentException("Unknown benefit $this")
 }
 
 private fun ImmediateReduction.toLeftText(resources: AndroidResources, locale: Locale, currency: Currency): String = when (type) {

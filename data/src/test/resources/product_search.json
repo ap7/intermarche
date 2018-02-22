@@ -23,6 +23,7 @@
       "libelle": "Dosettes café BIO d'Amérique Centrale",
       "conditionnement": "les 18 dosettes de 7 Gr",
       "prix": 1.95,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/E40EB69A4A04D12619C366068D966ACD.jpg",
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/8E527070109DEF4C54388C4DE1192AB9.jpg"
@@ -74,6 +75,7 @@
       "libelle": "Café soluble pur arabica BIO 4 Coins du Monde",
       "conditionnement": "le bocal de 100 g",
       "prix": 3.91,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/EDF81BE719D5A6DC8E56A5DE9694B7F5.jpg"
       ],
@@ -131,6 +133,7 @@
       "libelle": "Café moulu pur arabica Indonésie Sélection n°5 BIO",
       "conditionnement": "le paquet de 250 g",
       "prix": 3.37,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/D5A83DE75416FA038786EC6254FE3506.jpg"
       ],
@@ -188,6 +191,7 @@
       "libelle": "Brocolis BIO",
       "conditionnement": "le sachet de 600 g",
       "prix": 2.00,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/8D7DFA9D9ECBB4A8BFAAB2D5E51B736E.jpg"
       ],
@@ -245,6 +249,7 @@
       "libelle": "Légumes pour potage BIO",
       "conditionnement": "le sachet de 600 g",
       "prix": 1.97,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/494ACF04B83D29F94FEBF6A1E68DC4DB.jpg"
       ],
@@ -302,6 +307,7 @@
       "libelle": "Petit pois doux très fins BIO",
       "conditionnement": "le sachet de 600 g",
       "prix": 2.08,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/4532AC66498C61A56CA39C9C1F902055.jpg"
       ],
@@ -359,6 +365,7 @@
       "libelle": "Epinards en branches BIO",
       "conditionnement": "le sachet de 600 g",
       "prix": 1.12,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/BCD9F718B70BB1221B90B0936F495B1A.jpg"
       ],
@@ -416,6 +423,7 @@
       "libelle": "Carottes râpées BIO",
       "conditionnement": "la barquette de 200 g",
       "prix": 1.54,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/47A0C985BDFD9074151B66D262FA5AB1.jpg",
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/AE33FF72BEA8FC3069DF85110CD46AF1.jpg"
@@ -469,6 +477,7 @@
       "libelle": "Gambas Black Tiger entières crues BIO",
       "conditionnement": "la boite de 325 g",
       "prix": 8.03,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/BAE77FE77222A24AF61434972773C574.jpg"
       ],
@@ -526,6 +535,7 @@
       "libelle": "Tartelettes Framboise bio",
       "conditionnement": "la boite de 125 g",
       "prix": 1.52,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/229F3D9AB9CD40E071CBFA8B0F22DFC7.jpg"
       ],
@@ -576,6 +586,7 @@
       "libelle": "Petit beurre bio",
       "conditionnement": "le paquet de 200 g",
       "prix": 1.32,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/EE9BF136831203EA0BFEE38EDFC30D24.jpg"
       ],
@@ -626,6 +637,7 @@
       "libelle": "Biscuits sésame BIO",
       "conditionnement": "le paquet de 180 g",
       "prix": 1.53,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/B2A73905C44EE845B5069C5E096DD8DB.jpg"
       ],
@@ -676,6 +688,7 @@
       "libelle": "Poêlée de légumes BIO",
       "conditionnement": "le sachet de 600 g",
       "prix": 2.19,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/CE84F0B76230FFA30A3E797B4B9238B4.jpg"
       ],
@@ -733,6 +746,7 @@
       "libelle": "Biscuits fourrés au cacao BIO",
       "conditionnement": "la boite de 185 g",
       "prix": 2.29,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/07FABC8B608BDC4AAF41B0CF144AC21C.jpg"
       ],
@@ -783,6 +797,7 @@
       "libelle": "Palmiers au sucre de canne BIO",
       "conditionnement": "le paquet de 100 g",
       "prix": 1.43,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/80901C753F4AC25C8719169B24CD4E56.jpg"
       ],
@@ -833,6 +848,7 @@
       "libelle": "Galettes Bretonnes BIO pur beurre",
       "conditionnement": "les 4 sachets de 4 - 130g",
       "prix": 0.99,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/FD6B780ACE3597B81B0EA217D9A246C5.jpg"
       ],
@@ -883,6 +899,7 @@
       "libelle": "Petit beurre BIO avec tablette de chocolat noir",
       "conditionnement": "le paquet de 12 - 150 g",
       "prix": 1.80,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/49696B0C2BECD51C852FB0FC5271FE81.jpg"
       ],
@@ -933,6 +950,7 @@
       "libelle": "Cookies BIO aux pépites de chocolat",
       "conditionnement": "le paquet de 200 g",
       "prix": 1.66,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/CEC3C514945F328C73536DF5C6F55168.jpg"
       ],
@@ -983,6 +1001,7 @@
       "libelle": "Biscuits petit déjeuner céréales pépites chocolat bio",
       "conditionnement": "le paquet de 16 - 200 g",
       "prix": 1.80,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/0F0272664989F94E0B929C45EFD1365E.jpg"
       ],
@@ -1033,6 +1052,7 @@
       "libelle": "Sablés aux céréales chocolat au lait BIO",
       "conditionnement": "le paquet de 200 g",
       "prix": 1.96,
+      "prixBarre": 0.0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/7448A8B9542ED0BDDB74664A4C6B3155.jpg"
       ],

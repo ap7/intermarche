@@ -22,8 +22,8 @@ class MemoryProductSearchRepository() : ProductSearchRepository {
 
 private val expirationDate = ZonedDateTime.now().plusDays(4)
 private const val PRODUCT_PRICE = 20.0
-private val amountImmediateReduction = ImmediateReduction(ImmediateReduction.Type.AMOUNT, 2.5, PRODUCT_PRICE, 2.5, expirationDate)
-private val percentageImmediateReduction = ImmediateReduction(ImmediateReduction.Type.PERCENTAGE, 30.0, PRODUCT_PRICE, 6.0, expirationDate)
+private val amountImmediateReduction = ImmediateReduction(ImmediateReduction.Type.AMOUNT, 2.5, 2.5, expirationDate)
+private val percentageImmediateReduction = ImmediateReduction(ImmediateReduction.Type.PERCENTAGE, 30.0, 6.0, expirationDate)
 private val product = Product(ean13 = "3571492480009",
                               volume = 130,
                               brand = "labeyrie",
@@ -43,9 +43,8 @@ private val product = Product(ean13 = "3571492480009",
 private val productList = listOf<Benefit?>(percentageImmediateReduction,
                                            amountImmediateReduction,
                                            null).mapIndexed { index, item ->
-    product.copy(
-            ean13 = "$index",
-            benefits = item?.toList() ?: emptyList())
+    product.copy(ean13 = "$index",
+                 benefits = item?.toList() ?: emptyList())
 }
 
 private fun List<Product>.toProductList(lastPageIndex: Int) = ProductList(totalCount = size,

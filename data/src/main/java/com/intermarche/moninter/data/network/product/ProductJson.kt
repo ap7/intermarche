@@ -10,6 +10,7 @@ data class ProductJson(
         @SerializedName("libelle") val label: String,
         @SerializedName("conditionnement") val packaging: String,
         @SerializedName("prix") val price: Double,
+        @SerializedName("prixBarre") val strikethroughPrice: Double?,
         @SerializedName("minAmount") val minAmount: Int?, // TODO
         @SerializedName("qteMaxPanier") val maxAmount: Int,
         @SerializedName("capacite") val weightVolume: Int?,

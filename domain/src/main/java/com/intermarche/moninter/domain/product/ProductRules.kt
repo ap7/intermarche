@@ -34,4 +34,4 @@ val Product.discount: Discount?
     get() = benefits.firstOrNull { it.isDiscount } as Discount?
 
 val Product.price: Double
-    get() = discount?.discountedPrice ?: initialPrice
+    get() = initialPrice - (discount?.amount ?: 0.0)

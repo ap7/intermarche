@@ -14,17 +14,6 @@ class BenefitTest {
         data = Data()
     }
 
-
-    @Test
-    fun should_immediate_reduction_with_amount_calculate_discounted_price() {
-        Truth.assertThat(data.amountImmediateReduction.discountedPrice).isEqualTo(3.5)
-    }
-
-    @Test
-    fun should_immediate_reduction_with_percentage_calculate_discounted_price() {
-        Truth.assertThat(data.percentageImmediateReduction.discountedPrice).isEqualTo(7.0)
-    }
-
     @Test
     fun should_product_with_immediate_reduction_get_discount() {
         // Given

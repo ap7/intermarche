@@ -70,7 +70,7 @@ class AtTagProvider : TagProvider() {
 
     private fun initCustomVars(screen: Screen, customVarApps: List<TagContextParam>, contextParams: TagContextParams) {
         customVarApps.map { contextParams[it] }
-                .forEachIndexed { index, customVarAppValue -> customVarAppValue.let { screen.CustomVars().add(index, it, CustomVarType.App) } }
+                .forEachIndexed { index, customVarAppValue -> customVarAppValue.let { screen.CustomVars().add(index + 1, it, CustomVarType.App) } }
     }
 
 //    private fun initUserDynamicVars(atTag: AtTag) {

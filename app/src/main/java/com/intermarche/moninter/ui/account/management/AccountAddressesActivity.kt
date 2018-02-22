@@ -7,6 +7,8 @@ import android.support.design.widget.Snackbar
 import android.widget.Button
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendAccountAddressesViewTag
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -21,12 +23,22 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
         fun createIntent(source: Activity) = source.intentFor<AccountAddressesActivity>()
     }
 
+    //================================================
+    // Fields
+    //================================================
+
     @Inject lateinit var accountAddressesViewModel: AccountAddressesViewModel
+    @Inject lateinit var tagManager: TagManager
+
+
     private val addresses by unsafeLazy {
         AccountAddressesViewManager(findViewById(R.id.account_addresses_list),
                                     findViewById(R.id.account_addresses_empty_group))
     }
 
+    //================================================
+    // Lifecycle
+    //================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,6 +52,8 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
     override fun onResume() {
         super.onResume()
         addresses.setData(accountAddressesViewModel.userProfile.getAccount()?.address, emptyList<Account.Address>())
+
+        tagManager.sendAccountAddressesViewTag()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

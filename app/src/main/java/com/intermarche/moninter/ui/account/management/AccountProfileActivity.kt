@@ -9,6 +9,8 @@ import android.widget.ArrayAdapter
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendAccountProfileViewTag
 import com.intermarche.moninter.ui.Field.FirstNameField
 import com.intermarche.moninter.ui.Field.LastNameField
 import com.intermarche.moninter.ui.FormTextInputLayout
@@ -43,6 +45,10 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         private const val STATE_SHOULD_SHOW_SUBMIT_BUTTON = "SHOULD_SHOW_SUBMIT_BUTTON"
     }
 
+    //================================================
+    // Fields
+    //================================================
+
     private val genderSpinnerInputLayout by bindView<FormTextInputLayout>(R.id.account_profil_textinput_gender)
     private val genderSpinner by bindView<AutoCompleteSpinner>(R.id.account_profil_gender_autocomplete)
     private val firstNameView by bindView<FormTextInputLayout>(R.id.account_profil_textinput_firstname)
@@ -52,11 +58,17 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
 
     @Inject lateinit var viewModel: AccountProfileViewModel
     @Inject lateinit var locale: Locale
+    @Inject lateinit var tagManager: TagManager
+
     private val formValidator = FormValidator()
     private val compositeDisposable = CompositeDisposable()
     private var alertDialog: AlertDialog? = null
 
     private var shouldShowSubmitButton = false
+
+    //================================================
+    // Lifecycle
+    //================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -69,6 +81,13 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         initViews()
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (shouldShowSubmitButton) submitButton.show(false)
+
+        tagManager.sendAccountProfileViewTag()
+    }
+
     override fun onStop() {
         compositeDisposable.dispose()
         super.onStop()
@@ -78,6 +97,20 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         super.onDestroy()
         injector.releaseSignUpComponent()
     }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_SHOULD_SHOW_SUBMIT_BUTTON, shouldShowSubmitButton)
+    }
+
+    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
+        super.onRestoreInstanceState(savedInstanceState)
+        shouldShowSubmitButton = savedInstanceState.getBoolean(STATE_SHOULD_SHOW_SUBMIT_BUTTON, false)
+    }
+
+    //================================================
+    // Private methods
+    //================================================
 
     private fun initViews() {
         disableHintAnimation()
@@ -132,11 +165,6 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         }
         enableHintAnimation()
         submitButton.setOnClickListener { submitForm() }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        if (shouldShowSubmitButton) submitButton.show(false)
     }
 
     private fun showSubmitButton() {
@@ -204,15 +232,5 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         firstNameView.isHintAnimationEnabled = true
         lastNameView.isHintAnimationEnabled = true
         birthDateView.isHintAnimationEnabled = true
-    }
-
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        outState.putBoolean(STATE_SHOULD_SHOW_SUBMIT_BUTTON, shouldShowSubmitButton)
-    }
-
-    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
-        super.onRestoreInstanceState(savedInstanceState)
-        shouldShowSubmitButton = savedInstanceState.getBoolean(STATE_SHOULD_SHOW_SUBMIT_BUTTON, false)
     }
 }

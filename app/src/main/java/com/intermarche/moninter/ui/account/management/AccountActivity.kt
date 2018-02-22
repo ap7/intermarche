@@ -19,6 +19,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendAccountHomeViewTag
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
@@ -57,6 +59,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     private val disposable = CompositeDisposable()
 
     @Inject lateinit var viewModel: AccountViewModel
+    @Inject lateinit var tagManager: TagManager
 
     private lateinit var customTabsLogoutHelper: CustomTabsLogoutHelper
 
@@ -73,6 +76,11 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
         val needStoreUpdateNotification = intent.getBooleanExtra(NEED_STORE_UPDATED_NOTIFICATION, false)
         if (needStoreUpdateNotification && savedInstanceState == null) showStoreUpdatedDialog()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        tagManager.sendAccountHomeViewTag()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

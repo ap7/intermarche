@@ -9,6 +9,8 @@ import android.widget.TextView.OnEditorActionListener
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendAccountCredentialsViewTag
 import com.intermarche.moninter.ui.Field
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.NavigableActivity
@@ -32,7 +34,12 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
         fun createIntent(source: Activity) = source.intentFor<AccountCredentialsActivity>()
     }
 
+    //================================================
+    // Fields
+    //================================================
+
     @Inject lateinit var viewModel: AccountCredentialsViewModel
+    @Inject lateinit var tagManager: TagManager
 
     private val modifyEmailButton by bindView<LoadingButton>(R.id.account_credentials_email_submit)
     private val emailLayout by bindView<FormTextInputLayout>(R.id.account_credentials_email_input_layout)
@@ -47,6 +54,10 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
 
     private var snackbar: Snackbar? = null
 
+    //================================================
+    // Lifecycle
+    //================================================
+
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
         super.onCreate(savedInstanceState)
@@ -60,10 +71,19 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
         super.onPause()
     }
 
+    override fun onResume() {
+        super.onResume()
+        tagManager.sendAccountCredentialsViewTag()
+    }
+
     override fun onStop() {
         compositeDisposable.dispose()
         super.onStop()
     }
+
+    //================================================
+    // Private methods
+    //================================================
 
     private fun initViews() {
         modifyEmailButton.setOnClickListener { submitEmailChange() }

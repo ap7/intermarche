@@ -6,6 +6,8 @@ import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendAuthenticationViewTag
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
@@ -33,6 +35,8 @@ class ItmConnectActivity : AppCompatActivity() {
     //===============================================
 
     @Inject lateinit var itmConnectProvider: ItmConnectProvider
+    @Inject lateinit var tagManager: TagManager
+
     private val disposable = CompositeDisposable()
 
     //===============================================
@@ -61,6 +65,8 @@ class ItmConnectActivity : AppCompatActivity() {
                                setResult(FAIL_RESULT_CODE)
                                finish()
                            })
+
+        tagManager.sendAuthenticationViewTag()
     }
 
     override fun onDestroy() {

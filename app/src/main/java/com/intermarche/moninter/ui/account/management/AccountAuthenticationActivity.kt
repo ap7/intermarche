@@ -5,6 +5,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendAccountAuthenticationViewTag
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.NavigableActivity
@@ -43,6 +45,7 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
     //================================================
 
     @Inject lateinit var viewModel: AccountAuthenticationViewModel
+    @Inject lateinit var tagManager: TagManager
 
     private val loginButton by bindView<LoadingButton>(R.id.sign_in_button)
     private val registerButton by bindView<LoadingButton>(R.id.sign_up_button)
@@ -75,6 +78,10 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
         initViews()
     }
 
+    override fun onResume() {
+        super.onResume()
+        tagManager.sendAccountAuthenticationViewTag()
+    }
 
     //================================================
     // Private

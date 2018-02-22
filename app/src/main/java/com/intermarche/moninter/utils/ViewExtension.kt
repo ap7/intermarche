@@ -5,6 +5,7 @@ import android.animation.AnimatorListenerAdapter
 import android.content.res.TypedArray
 import android.support.annotation.DrawableRes
 import android.support.annotation.PluralsRes
+import android.support.annotation.StringRes
 import android.support.design.widget.TextInputLayout
 import android.support.v7.widget.PopupMenu
 import android.support.v7.widget.Toolbar
@@ -258,9 +259,20 @@ fun TextView.setDrawableRight(@DrawableRes drawableRes: Int) {
 
 fun TextView.setDrawableBottom(@DrawableRes drawableRes: Int) {
     val compoundDrawables = compoundDrawables
-    setCompoundDrawablesWithIntrinsicBounds(compoundDrawables[0], compoundDrawables[1],  compoundDrawables[2], context.getDrawable(drawableRes))
+    setCompoundDrawablesWithIntrinsicBounds(compoundDrawables[0], compoundDrawables[1], compoundDrawables[2], context.getDrawable(drawableRes))
 }
 
-fun TextView.setQuantityText(@PluralsRes resId: Int, quantity: Int, vararg args : Any) {
-    text = resources.getQuantityString(resId, quantity, *args)
+/**
+ * Apply a quantity string to the [TextView], with the patch of zero value.
+ * @param resId the plurals resource identifier
+ * @param zeroResId the (optional) string resource to invoke in case of zero value (patch android zero-resId bug)
+ * @param args the varargs to apply to the string or plurals that is used
+ * @param quantity the quantity to apply to the plurals
+ */
+fun TextView.setQuantityText(@PluralsRes resId: Int, @StringRes zeroResId: Int? = null, quantity: Int, vararg args: Any) {
+    text = if (quantity == 0 && zeroResId != null) {
+        resources.getString(zeroResId, *args)
+    } else {
+        resources.getQuantityString(resId, quantity, *args)
+    }
 }

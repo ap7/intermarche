@@ -9,18 +9,20 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 val Product.isAvailable: Boolean
     get() = !stockFlag || stock > 0
 
-fun Product.computePrice(quantity: Int): Double {
+fun Product.computePrice(quantity: Int): Double = computePrice(this, this.price, quantity)
+fun Product.computeInitialPrice(quantity: Int): Double = computePrice(this, this.initialPrice, quantity)
+
+private fun computePrice(product: Product, price: Double, quantity: Int): Double {
     if (quantity == 0) return 0.0
 
-    val computedPrice = when (type) {
+    val computedPrice = when (product.type) {
         PUV, PUP, PPV, PU -> quantity * price
         PVI -> {
-            if ((quantity - minQuantity) % quantityInterval != 0) {
-                throw IllegalArgumentException("quantity should be $minQuantity + n * $quantityInterval")
+            if ((quantity - product.minQuantity) % product.quantityInterval != 0) {
+                throw IllegalArgumentException("quantity should be ${product.minQuantity} + n * ${product.quantityInterval}")
             }
-            measureUnitCalculated.price * quantity / measureUnitCalculated.ratio
+            product.measureUnitCalculated.price * quantity / product.measureUnitCalculated.ratio
         }
-
     }
     return Math.round(100.0 * computedPrice) / 100.0
 }

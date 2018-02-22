@@ -6,6 +6,7 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.ui.shared.views.ImageOption
+import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.utils.go
@@ -17,10 +18,12 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
 
     private val descriptionView = view.findViewById<TextView>(R.id.cart_item_description)
     private val conditioningView = view.findViewById<TextView>(R.id.cart_item_conditioning)
+    private val benefitView = view.findViewById<BenefitView>(R.id.cart_item_benefit)
     private val imageView = view.findViewById<ImageView>(R.id.cart_item_image)
     private val volumeView = view.findViewById<TextView>(R.id.cart_item_volume)
     private val productPriceView = view.findViewById<TextView>(R.id.cart_item_product_price)
     private val totalPriceView = view.findViewById<TextView>(R.id.cart_item_total_price)
+    private val totalInitialPriceView = view.findViewById<TextView>(R.id.cart_item_total_initial_price)
     private val quantityView = view.findViewById<TextView>(R.id.cart_item_quantity)
     private val availableView = view.findViewById<View>(R.id.cart_item_available)
     private val unavailableView = view.findViewById<View>(R.id.cart_item_unavailable)
@@ -56,6 +59,22 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                 bottomSpacerView.show()
                 unavailableView.show()
                 deleteView.setOnClickListener { callbacks.onDeleteClick(cartItem) }
+            }
+            benefitView.apply {
+                if (benefit == null) {
+                    hide()
+                } else {
+                    bindBenefit(benefit)
+                    show()
+                }
+            }
+            totalInitialPriceView.apply {
+                if (totalInitialPrice == null) {
+                    hide()
+                } else {
+                    text = totalInitialPrice
+                    show()
+                }
             }
         }
     }

@@ -9,13 +9,17 @@ import java.util.concurrent.ConcurrentHashMap
 
 object PriceFormatter {
 
-    fun format(locale: Locale, currency: Currency, price: Double): String {
-        val currencyInstance = NumberFormat.getCurrencyInstance(locale)
+    fun format(locale: Locale, currency: Currency, price: Double, fractionDigits: Int = 2): String {
+        val currencyNumberFormat = NumberFormat.getCurrencyInstance(locale)
         // Currency instance is NOT thread safe, AND instance is shared and can't be helped...
-        return synchronized(currencyInstance) {
-            currencyInstance.run {
+        return synchronized(currencyNumberFormat) {
+            currencyNumberFormat.run {
                 this.currency = currency
                 this.roundingMode = HALF_UP
+                fractionDigits.let {
+                    this.maximumFractionDigits = it
+                    this.minimumFractionDigits = it
+                }
                 this.format(price)
             }
         }

@@ -43,7 +43,7 @@ internal fun ProductJson.BenefitJson.toBenefit(productPrice: Double) = when (cat
 }
 
 private fun ProductJson.BenefitJson.toImmediateReduction(productPrice: Double) = ImmediateReduction(type = type.toType(),
-                                                                                                    value = value,
+                                                                                                    value = value ?: discount,
                                                                                                     initialPrice = productPrice,
                                                                                                     discount = discount,
                                                                                                     expirationDate = endDate.toZonedDateTime())

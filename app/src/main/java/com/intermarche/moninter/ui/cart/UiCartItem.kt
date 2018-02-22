@@ -82,5 +82,5 @@ data class UiCartItem(val cartItem: Item,
         }
     }
 
-    val benefit: UiBenefit? = cartItem.product.benefit?.toUiBenefit(resources, locale)
+    val benefit: UiBenefit? = cartItem.product.benefit?.toUiBenefit(resources, locale, currency)
 }

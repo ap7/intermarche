@@ -11,6 +11,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.threeten.bp.ZonedDateTime
+import java.util.Currency
 import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
@@ -19,11 +20,13 @@ class MappingTest {
 
     private lateinit var resources: AndroidResources
     private lateinit var locale: Locale
+    private lateinit var currency: Currency
 
     @Before
     fun before() {
         resources = AndroidResources(RuntimeEnvironment.application)
         locale = Locale.FRANCE
+        currency = Currency.getInstance("EUR")
     }
 
     @Test
@@ -37,7 +40,41 @@ class MappingTest {
         val expectedLeftText = "60%"
         val expectedRightText = "de remise\nimmédiate"
         // When
-        val uiBenefit = reduction.toUiBenefit(resources, locale)
+        val uiBenefit = reduction.toUiBenefit(resources, locale, currency)
+        // Then
+        Truth.assertThat(uiBenefit!!.leftText.toString()).isEqualTo(expectedLeftText)
+        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+    }
+
+    @Test
+    fun should_int_amount_immediate_reduction_mapped_for_ui() {
+        // Given
+        val reduction = ImmediateReduction(type = ImmediateReduction.Type.AMOUNT,
+                                           value = 2.0,
+                                           initialPrice = 10.0,
+                                           discount = 2.0,
+                                           expirationDate = ZonedDateTime.now())
+        val expectedLeftText = "2 €"
+        val expectedRightText = "de remise\nimmédiate"
+        // When
+        val uiBenefit = reduction.toUiBenefit(resources, locale, currency)
+        // Then
+        Truth.assertThat(uiBenefit!!.leftText.toString()).isEqualTo(expectedLeftText)
+        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+    }
+
+    @Test
+    fun should_double_amount_immediate_reduction_mapped_for_ui() {
+        // Given
+        val reduction = ImmediateReduction(type = ImmediateReduction.Type.AMOUNT,
+                                           value = 2.3,
+                                           initialPrice = 10.0,
+                                           discount = 2.3,
+                                           expirationDate = ZonedDateTime.now())
+        val expectedLeftText = "2,30 €"
+        val expectedRightText = "de remise\nimmédiate"
+        // When
+        val uiBenefit = reduction.toUiBenefit(resources, locale, currency)
         // Then
         Truth.assertThat(uiBenefit!!.leftText.toString()).isEqualTo(expectedLeftText)
         Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)

@@ -34,6 +34,18 @@ class PriceFormatterTest {
     }
 
     @Test
+    fun should_force_to_3_decimal_digits() {
+        val formattedPrice = PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 7.1, 3)
+        Truth.assertThat(formattedPrice).isEqualTo("7,100 €")
+    }
+
+    @Test
+    fun should_force_to_no_decimal_digits() {
+        val formattedPrice = PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 7.1, 0)
+        Truth.assertThat(formattedPrice).isEqualTo("7 €")
+    }
+
+    @Test
     fun should_round_up_price_without_currency() {
         val formattedPrice = PriceFormatter.format(Locale.FRANCE, 7.986)
         Truth.assertThat(formattedPrice).isEqualTo("7,99")

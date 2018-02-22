@@ -45,7 +45,7 @@ fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Lo
                         setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
                     }
                     val unitMeasurePrice = "${PriceFormatter.format(locale, product.measureUnitCalculated.price)} ${product.measureUnitCalculated.label}"
-                    val benefit = product.benefit?.toUiBenefit(resources, locale)
+                    val benefit = product.benefit?.toUiBenefit(resources, locale, currency)
                     val benefitDescription = product.benefit.toDescription(locale, resources)
                     ProductCellLayout.Model(product, quantity, quantityLabel, description, price, initialPrice, unitMeasurePrice, benefit, benefitDescription)
                 }

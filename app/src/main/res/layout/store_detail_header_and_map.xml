@@ -54,7 +54,9 @@
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/store_label"
+            app:layout_constraintBottom_toTopOf="@id/store_tel"
             tools:text="30 Rue du Chemin Vert\n75001 Paris"
+            app:layout_goneMarginBottom="@dimen/value_16dp"
             />
 
         <Button

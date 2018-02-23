@@ -1,0 +1,51 @@
+package com.intermarche.moninter.ui.shared.views.product
+
+import com.google.common.truth.Truth
+import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.product.ImmediateReduction
+import com.intermarche.moninter.system.AndroidResources
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.threeten.bp.ZoneId
+import org.threeten.bp.ZonedDateTime
+import java.util.Locale
+
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
+class MappingTest {
+
+    private lateinit var resources: AndroidResources
+    private lateinit var locale: Locale
+
+    @Before
+    fun before() {
+        locale = Locale.FRANCE
+        resources = AndroidResources(RuntimeEnvironment.application)
+    }
+
+    @Test
+    fun should_map_immediate_redution_with_percentage_to_description() {
+        // Given
+        val discount = ImmediateReduction(ImmediateReduction.Type.PERCENTAGE, 50.0, 2.0, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
+        val expected = "Soit 2,00 € de remise immédiate jusqu'au 12/05/2017. Le prix affiché tient compte de la réduction."
+        // When
+        val description = discount.toDescription(locale, resources)
+        // Then
+        Truth.assertThat(description).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_map_immediate_redution_with_amount_to_description() {
+        // Given
+        val discount = ImmediateReduction(ImmediateReduction.Type.AMOUNT, 2.0, 2.0, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
+        val expected = "Pour l'achat de ce produit jusqu'au 12/05/2017. Le prix affiché tient compte de la réduction."
+        // When
+        val description = discount.toDescription(locale, resources)
+        // Then
+        Truth.assertThat(description).isEqualTo(expected)
+    }
+}

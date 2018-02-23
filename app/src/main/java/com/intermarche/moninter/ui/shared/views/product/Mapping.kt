@@ -53,10 +53,10 @@ fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Lo
             }
 }
 
-private fun Benefit.toDescription(locale: Locale, resources: AndroidResources): String = when (this) {
+fun Benefit.toDescription(locale: Locale, resources: AndroidResources): String = when (this) {
     is ImmediateReduction -> when (type) {
         ImmediateReduction.Type.PERCENTAGE -> resources.getString(R.string.benefit_immediate_reduction_percentage_description,
-                                                                  PriceFormatter.format(locale, currency, value),
+                                                                  PriceFormatter.format(locale, currency, amount),
                                                                   DateFormatter.format(expirationDate))
         ImmediateReduction.Type.AMOUNT -> resources.getString(R.string.benefit_immediate_reduction_amount_description,
                                                               DateFormatter.format(expirationDate))

@@ -205,4 +205,8 @@
         <item name="android:lineSpacingMultiplier">1.2</item>
     </style>
 
+    <style name="AppTheme.Button.Flattened">
+        <item name="android:background">@drawable/flat_button_background</item>
+    </style>
+
 </resources>

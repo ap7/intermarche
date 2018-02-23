@@ -70,9 +70,9 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
      * *********************************************/
 
     private var compositeDisposables = CompositeDisposable()
-    private val userStore = when (storeType) {
-        DRIVE -> userProfile.getDriveStore()
-        LOYALTY -> userProfile.getLoyaltyStore()
+    private val userStoreId = when (storeType) {
+        DRIVE -> userProfile.getDriveStore()?.id
+        LOYALTY -> userProfile.getAccount()?.loyaltyCard?.storeId
     }
 
     /* *********************************************
@@ -86,13 +86,13 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
     val phoneNumber = store.contact?.tel
     val hasPhoneNumber = !store.contact?.tel.isNullOrBlank()
 
-    val canChoose = store.id != userStore?.id
+    val canChoose = store.id != userStoreId
 
     val openingsViewModel = StoreOpeningViewModel(store.openingDays)
     val servicesViewModel = StoreServicesViewModel(store.services)
     val eCommerceViewModel = StoreECommerceServicesViewModel(store.eCommerceServices)
 
-    val isMyFidelityStore = userProfile.getLoyaltyStore()?.id == store.id
+    val isMyFidelityStore = userProfile.getAccount()?.loyaltyCard?.storeId == store.id
 
     val saveInProgress = ObservableBoolean(false)
 

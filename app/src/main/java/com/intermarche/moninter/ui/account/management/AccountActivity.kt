@@ -28,6 +28,9 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
+import net.openid.appauth.browser.Browsers.Chrome
+import net.openid.appauth.browser.Browsers.Firefox
+import net.openid.appauth.browser.Browsers.SBrowser
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -172,8 +175,8 @@ class CustomTabsLogoutHelper(val activity: Activity,
 
 
     private fun connectAndInitializeCustomTabs(): Boolean {
-
-        val packageName = CustomTabsClient.getPackageName(activity, null) ?: return false
+        // Give CustomTabsClient fallback browsers to try customTabs with (because invoking it with null may yield no defaults)
+        val packageName = CustomTabsClient.getPackageName(activity, listOf(Chrome.PACKAGE_NAME, Firefox.PACKAGE_NAME, SBrowser.PACKAGE_NAME)) ?: return false
         val applicationContext = activity.applicationContext
         customTabsServiceConnection = object : CustomTabsServiceConnection() {
             override fun onCustomTabsServiceConnected(name: ComponentName, client: CustomTabsClient) {

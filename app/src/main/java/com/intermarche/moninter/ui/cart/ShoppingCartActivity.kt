@@ -21,6 +21,8 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendEmptyCartViewTag
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MOCK_PRODUCT_AVAILABILITY
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
@@ -55,6 +57,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     @Inject lateinit var viewModel: ShoppingCartViewModel
     @Inject lateinit var locale: Locale
+    @Inject lateinit var tagManager: TagManager
+
     private lateinit var androidResources: AndroidResources
 
     private val view by unsafeLazy {
@@ -129,6 +133,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                  items.let {
                                      if (shouldMockUnavailableProducts) it.toMockedUiItems(androidResources, locale, currency) else it.toUiItems(androidResources, locale, currency)
                                  })
+
+                    if (items.isEmpty()) tagManager.sendEmptyCartViewTag()
                 }
     }
 

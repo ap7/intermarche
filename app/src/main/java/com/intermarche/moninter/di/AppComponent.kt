@@ -1,7 +1,6 @@
 package com.intermarche.moninter.di
 
 import com.intermarche.moninter.app.MonInterApplication
-import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity

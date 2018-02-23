@@ -117,6 +117,19 @@ class AtTagFactory {
                   action = ACTION_VIEW,
                   userId = "USER_ID",
                   userCategId = -1,
+                  customVarApps = defaultCustomVarApps),
+
+            AtTag(id = "Ref#35",
+                  level2 = 5,
+                  name = "identite_de_particulier",
+                  action = ACTION_VIEW),
+
+            AtTag(id = "Ref#108",
+                  level2 = 13,
+                  name = "panier_vide",
+                  action = ACTION_VIEW,
+                  userId = "USER_ID",
+                  userCategId = -1,
                   customVarApps = defaultCustomVarApps)
 
     ).associateBy { it.id }

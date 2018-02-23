@@ -51,7 +51,8 @@ class AtTagProvider : TagProvider() {
                 .setChapter1(atTag.chapter1)
                 .setChapter2(atTag.chapter2)
                 .setChapter3(atTag.chapter3)
-        initCustomVars(screen, atTag.customVarApps, contextParams)
+
+        atTag.customVarApps?.let { initCustomVars(screen, it, contextParams) }
         return screen
     }
 

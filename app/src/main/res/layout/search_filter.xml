@@ -21,14 +21,16 @@
         android:id="@+id/search_filter_list"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toBottomOf="@+id/search_filter_submit"
+        app:layout_constraintBottom_toTopOf="@+id/search_filter_submit"
         app:layout_constraintTop_toBottomOf="@id/search_filter_header"/>
 
     <!-- Submit -->
     <com.intermarche.moninter.ui.widget.LoadingButton
         android:id="@+id/search_filter_submit"
+        style="@style/AppTheme.Button.Flattened"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/apply"
+        app:layout_constraintTop_toBottomOf="@+id/search_filter_list"
         app:layout_constraintBottom_toBottomOf="parent"/>
 </android.support.constraint.ConstraintLayout>

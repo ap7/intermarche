@@ -8,7 +8,7 @@ import com.intermarche.moninter.system.AndroidResources
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
 
-private var dateTimeFormatter = DateTimeFormatter.ofPattern("EEEE dd/MM 'à' HH:mm")
+private val dateTimeFormatter = DateTimeFormatter.ofPattern("EEEE dd/MM 'à' HH:mm")
 
 data class UiPendingOrder(val order: OrderPlaced, val pickUpDateTime: String, val accessModeImageRes: Int, val status: String)
 

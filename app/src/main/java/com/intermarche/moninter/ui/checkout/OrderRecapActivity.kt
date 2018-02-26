@@ -51,7 +51,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
             cartAmountView.text = totalPayableLabel
             cartCountView.text = cartItemCountLabel
             slotLabelView.text = slotLabel
-            accessModeView.text = accesModeLabel
+            accessModeView.text = accessModeLabel
             accessModeImageView.setImageResource(accesModeImageRes)
             storeLabelView.text = storeLabel
             storeAddressView.text = storeAddressLabel

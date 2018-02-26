@@ -11,17 +11,23 @@ interface Benefit : Parcelable {
 }
 
 interface Discount : Benefit {
+
     override val isDiscount: Boolean
         get() = true
 
     val amount: Double
-    val expirationDate: ZonedDateTime
 }
 
 @Parcelize
-data class ImmediateReduction constructor(val type: Type,
+data class LoyaltyCardBenefit(val type: BenefitType,
+                              val value: Double,
+                              val amount: Double,
+                              val expirationDate: ZonedDateTime) : Benefit
+
+@Parcelize
+data class ImmediateReduction constructor(val type: BenefitType,
                                           val value: Double,
                                           override val amount: Double,
-                                          override val expirationDate: ZonedDateTime) : Discount {
-    enum class Type { AMOUNT, PERCENTAGE }
-}
+                                          val expirationDate: ZonedDateTime) : Discount
+
+enum class BenefitType { AMOUNT, PERCENTAGE }

@@ -3,8 +3,8 @@
        android:shape="rectangle"
        android:tint="@color/black">
     <corners android:radius="@dimen/corner_radius"/>
-    <padding android:bottom="@dimen/value_8dp"
-             android:left="@dimen/value_8dp"
-             android:right="@dimen/value_8dp"
-             android:top="@dimen/value_8dp"/>
+    <padding android:bottom="@dimen/value_4dp"
+             android:left="@dimen/value_4dp"
+             android:right="@dimen/value_4dp"
+             android:top="@dimen/value_4dp"/>
 </shape>

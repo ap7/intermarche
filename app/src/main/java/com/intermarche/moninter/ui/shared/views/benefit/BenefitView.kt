@@ -20,6 +20,7 @@ class BenefitView : LinearLayout {
         backgroundTintList = benefit.backgroundTint
         leftView.apply {
             text = benefit.leftText
+            layoutParams = layoutParams.apply { width = benefit.leftTextWidth }
         }
         rightView.apply {
             text = benefit.rightText

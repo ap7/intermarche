@@ -159,12 +159,11 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             if (priceOrigin != null) {
                 originPriceTextView.paintFlags = originPriceTextView.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
                 originPriceTextView.text = priceOrigin
-                priceTextView.setTextColor(context.getColorCompat(R.color.intermarche_basket_red))
                 originPriceTextView.visibility = View.VISIBLE
             } else {
-                priceTextView.setTextColor(context.getColorCompat(R.color.text_black))
                 originPriceTextView.visibility = GONE
             }
+            priceTextView.setTextColor(context.getColorCompat(if (benefit == null) R.color.text_black else R.color.intermarche_basket_red))
             this@ProductCellLayout.isExpanded = isExpanded
             this@ProductCellLayout.quantity = quantity
             val isProductAvailable = product.isAvailable

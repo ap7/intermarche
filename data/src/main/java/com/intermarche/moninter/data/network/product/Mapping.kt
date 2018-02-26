@@ -1,6 +1,8 @@
 package com.intermarche.moninter.data.network.product
 
+import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.ImmediateReduction
+import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PPV
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
@@ -50,6 +52,7 @@ internal fun ProductJson.ProductTypeJson.toType() = when (code) {
 
 internal fun ProductJson.BenefitJson.toBenefit(productPrice: Double) = when (category) {
     BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> toImmediateReduction(productPrice)
+    BENEFIT_CATEGORY_LOYALTY -> toLoyaltyCardBenefit(productPrice)
     else -> throw IllegalArgumentException("Benefit type not known $this")
 }
 
@@ -58,13 +61,19 @@ private fun ProductJson.BenefitJson.toImmediateReduction(productPrice: Double) =
                                                                                                     amount = discount,
                                                                                                     expirationDate = endDate.toZonedDateTime())
 
+private fun ProductJson.BenefitJson.toLoyaltyCardBenefit(productPrice: Double) = LoyaltyCardBenefit(type = type.toType(),
+                                                                                                    value = value ?: discount,
+                                                                                                    amount = discount,
+                                                                                                    expirationDate = endDate.toZonedDateTime())
+
 private fun String.toType() = when (this) {
-    BENEFIT_TYPE_AMOUNT -> ImmediateReduction.Type.AMOUNT
-    BENEFIT_TYPE_PERCENTAGE -> ImmediateReduction.Type.PERCENTAGE
+    BENEFIT_TYPE_AMOUNT -> BenefitType.AMOUNT
+    BENEFIT_TYPE_PERCENTAGE -> BenefitType.PERCENTAGE
     else -> throw IllegalArgumentException("Benefit type not known $this")
 }
 
 private const val BENEFIT_CATEGORY_IMMEDIATE_REDUCTION = "RI"
+private const val BENEFIT_CATEGORY_LOYALTY = "AC"
 private const val BENEFIT_TYPE_PERCENTAGE = "PCT"
 private const val BENEFIT_TYPE_AMOUNT = "DEVISE"
 

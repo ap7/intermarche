@@ -5,6 +5,8 @@
     <dimen name="corner_radius">4dp</dimen>
     <dimen name="navigation_drawer_width">240dp</dimen>
 
+    <dimen name="card_corner_radius">4dp</dimen>
+    <dimen name="card_elevation">4dp</dimen>
 
     <dimen name="store_locator_cell_service_ic_dimen">18dp</dimen>
     <dimen name="store_locator_cell_min_height">100dp</dimen>

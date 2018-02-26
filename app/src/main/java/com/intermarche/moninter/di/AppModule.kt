@@ -49,6 +49,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.SyncedShoppingCart
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
+import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
@@ -232,11 +233,17 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideHomeViewModel(shoppingCart: ShoppingCart,
-                             locale: Locale,
-                             localPreferences: LocalPreferences,
+                             userProfile: UserProfile,
                              prospectusRepository: ProspectusRepository,
+                             ordersPlacedRepository: OrdersPlacedRepository,
+                             userSession: UserSession,
                              androidResources: AndroidResources): HomeViewModel {
-        return HomeViewModel(shoppingCart, locale, localPreferences, prospectusRepository, androidResources)
+        return HomeViewModel(shoppingCart = shoppingCart,
+                             userProfile = userProfile,
+                             prospectusRepository = prospectusRepository,
+                             orderPlacedRepository = ordersPlacedRepository,
+                             userSession = userSession,
+                             androidResources = androidResources)
     }
 
     @Provides

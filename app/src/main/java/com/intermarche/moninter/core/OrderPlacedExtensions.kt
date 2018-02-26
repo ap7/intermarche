@@ -1,0 +1,20 @@
+package com.intermarche.moninter.core
+
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.system.AndroidResources
+
+
+fun OrderPlaced.toStatusLabel(androidResources: AndroidResources): String {
+    return when (status) {
+        OrderPlaced.Status.PENDING_VALIDATION -> androidResources.getString(R.string.order_status_pending_validation)
+        OrderPlaced.Status.CONFIRMED -> androidResources.getString(R.string.order_status_confirmed)
+        OrderPlaced.Status.IN_PREPARATION -> androidResources.getString(R.string.order_status_in_preparation)
+        OrderPlaced.Status.READY -> androidResources.getString(R.string.order_status_ready)
+        OrderPlaced.Status.IN_DELIVERY -> androidResources.getString(R.string.order_status_in_delivery)
+        OrderPlaced.Status.DELIVERED -> androidResources.getString(R.string.order_status_delivered)
+        OrderPlaced.Status.DENIED -> androidResources.getString(R.string.order_status_denied)
+        OrderPlaced.Status.CANCELED -> androidResources.getString(R.string.order_status_canceled)
+        OrderPlaced.Status.CONTACT_STORE -> androidResources.getString(R.string.order_status_contact_store)
+    }
+}

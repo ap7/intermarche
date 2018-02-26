@@ -17,6 +17,16 @@
     <string name="validate">Valider</string>
     <string name="error_ws">Une erreur est survenue</string>
 
+    <string name="order_status_pending_validation">En attente de validation</string>
+    <string name="order_status_confirmed">Validée</string>
+    <string name="order_status_in_preparation">En préparation</string>
+    <string name="order_status_ready">Préparée</string>
+    <string name="order_status_in_delivery">En livraison</string>
+    <string name="order_status_delivered">Livrée</string>
+    <string name="order_status_denied">Refusée</string>
+    <string name="order_status_canceled">Annulée</string>
+    <string name="order_status_contact_store">Contactez votre magasin</string>
+
     <string name="account_item_info_subtitle">Vos identifiants et vos adresses</string>
     <string name="account_item_info_title">Mes infos</string>
     <string name="account_item_help_subtitle">Vos questions et vos remarques</string>
@@ -153,6 +163,7 @@
     <string name="home_action_search">Rechercher</string>
     <string name="home_change_store">Changer de magasin</string>
     <string name="home_pick_store">Sélectionner un magasin</string>
+    <string name="home_pending_order_title">Votre commande en cours</string>
     <string name="home_prospectus_empty">Il n\'y a pas de prospectus en ce moment dans votre magasin.</string>
     <string name="home_prospectus_error">Nous sommes désolés, les prospectus n\'ont pas pu être affichés.</string>
     <string name="home_prospectus_error_retry">@string/retry</string>

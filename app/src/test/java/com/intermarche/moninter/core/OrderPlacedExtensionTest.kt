@@ -1,0 +1,94 @@
+package com.intermarche.moninter.core
+
+import com.google.common.truth.Truth
+import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
+class OrderPlacedExtensionTest {
+
+    private var order: OrderPlaced = mock()
+    private val androidResources = AndroidResources(RuntimeEnvironment.application)
+
+    @Test
+    fun should_map_order_pending_validation_status_to_label() {
+
+        given(order.status).willReturn(OrderPlaced.Status.PENDING_VALIDATION)
+
+        Truth.assertThat(order.toStatusLabel(androidResources)).isEqualTo("En attente de validation")
+    }
+
+    @Test
+    fun should_map_order_confirmed_status_to_label() {
+
+        given(order.status).willReturn(OrderPlaced.Status.CONFIRMED)
+
+        Truth.assertThat(order.toStatusLabel(androidResources)).isEqualTo("Validée")
+    }
+
+    @Test
+    fun should_map_order_in_preparation_status_to_label() {
+
+        given(order.status).willReturn(OrderPlaced.Status.IN_PREPARATION)
+
+        Truth.assertThat(order.toStatusLabel(androidResources)).isEqualTo("En préparation")
+    }
+
+    @Test
+    fun should_map_order_ready_status_to_label() {
+
+        given(order.status).willReturn(OrderPlaced.Status.READY)
+
+        Truth.assertThat(order.toStatusLabel(androidResources)).isEqualTo("Préparée")
+    }
+
+    @Test
+    fun should_map_order_in_delivery_status_to_label() {
+
+        given(order.status).willReturn(OrderPlaced.Status.IN_DELIVERY)
+
+        Truth.assertThat(order.toStatusLabel(androidResources)).isEqualTo("En livraison")
+    }
+
+    @Test
+    fun should_map_order_delivered_status_to_label() {
+
+        given(order.status).willReturn(OrderPlaced.Status.DELIVERED)
+
+        Truth.assertThat(order.toStatusLabel(androidResources)).isEqualTo("Livrée")
+    }
+
+    @Test
+    fun should_map_order_denied_status_to_label() {
+
+        given(order.status).willReturn(OrderPlaced.Status.DENIED)
+
+        Truth.assertThat(order.toStatusLabel(androidResources)).isEqualTo("Refusée")
+    }
+
+    @Test
+    fun should_map_order_canceled_status_to_label() {
+
+        given(order.status).willReturn(OrderPlaced.Status.CANCELED)
+
+        Truth.assertThat(order.toStatusLabel(androidResources)).isEqualTo("Annulée")
+    }
+
+    @Test
+    fun should_map_order_contact_store_status_to_label() {
+
+        given(order.status).willReturn(OrderPlaced.Status.CONTACT_STORE)
+
+        Truth.assertThat(order.toStatusLabel(androidResources)).isEqualTo("Contactez votre magasin")
+    }
+
+}

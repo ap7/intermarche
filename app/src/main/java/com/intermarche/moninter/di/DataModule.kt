@@ -11,6 +11,8 @@ import com.intermarche.moninter.data.local.sqlite.MonInterSQliteOpenHelper
 import com.intermarche.moninter.data.local.sqlite.Transaction
 import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
+import com.intermarche.moninter.data.network.order.NetworkOrdersPlacedRepository
+import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.product.category.NetworkProductCategoryRepository
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.search.NetworkProductSearchRepository
@@ -22,6 +24,7 @@ import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
+import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.StoreRepository
@@ -87,6 +90,12 @@ class DataModule {
     @Singleton
     fun provideStoreLocatorRepository(api: StoreApi): StoreRepository {
         return NetworkStoreRepository(api)
+    }
+
+    @Provides
+    @Singleton
+    fun provideOrdersPlacedRepository(api: OrdersPlacedApi): OrdersPlacedRepository {
+        return NetworkOrdersPlacedRepository(api)
     }
 
     @Provides

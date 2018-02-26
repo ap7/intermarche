@@ -1,0 +1,74 @@
+package com.intermarche.moninter.data.network.order
+
+import com.intermarche.moninter.data.network.order.OrdersPlacedResponse.OrderPlacedJson
+import com.intermarche.moninter.data.network.order.OrdersPlacedResponse.OrderPlacedJson.TimeSlotJson
+import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption
+import com.intermarche.moninter.domain.order.OrderPlaced.Status
+import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot
+import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import org.threeten.bp.LocalDate
+import org.threeten.bp.LocalTime
+import org.threeten.bp.ZonedDateTime
+import org.threeten.bp.format.DateTimeFormatter
+import java.util.Currency
+
+
+private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
+
+fun OrdersPlacedResponse.toOrders(): List<OrderPlaced> = orders.map { it.toOrderPlaced() }
+
+fun OrderPlacedJson.toOrderPlaced() = OrderPlaced(
+        storeName = storeName,
+        deliveryMethod = deliveryMethod.toAccessMode(),
+        status = orderStatus.toStatus(),
+        creationDateTime = creationDateTime,
+        itemCount = itemCount,
+        pickupTimeSlot = pickUpTimeSlot.toTimeSlot(),
+        deliveryDateTime = deliveryDateTime,
+        paymentOption = PaymentOption(paymentMethod.toPaymentMethod(), paymentType.toPaymentType()),
+        totalPayable = totalPayable,
+        currency = Currency.getInstance(currency))
+
+internal fun TimeSlotJson.toTimeSlot(): TimeSlot {
+    val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
+    return TimeSlot(ZonedDateTime.of(date, LocalTime.parse(start, timeFormatter), ZONE_ID_PARIS).withFixedOffsetZone(),
+                    ZonedDateTime.of(date, LocalTime.parse(end, timeFormatter), ZONE_ID_PARIS).withFixedOffsetZone())
+}
+
+internal fun String?.toAccessMode(): AccessMode = when (this) {
+    "DRIVE" -> AccessMode.DRIVE
+    "DRIVE24" -> AccessMode.DRIVE24
+    "DRIVEPIETON" -> AccessMode.PICKUP
+    "DOMICILE" -> AccessMode.SHIPPING
+    else -> throw IllegalArgumentException("Access mode not known $this")
+}
+
+internal fun String?.toPaymentMethod(): PaymentOption.Method = when (this) {
+    "CB" -> PaymentOption.Method.CARD
+    "CHEQUE" -> PaymentOption.Method.CHECK
+    "AUCUN" -> PaymentOption.Method.NONE
+    else -> throw IllegalArgumentException("payment method not known $this")
+}
+
+internal fun String?.toPaymentType(): PaymentOption.Type = when (this) {
+    "BORNE" -> PaymentOption.Type.TERMINAL
+    "EN_LIGNE" -> PaymentOption.Type.ONLINE
+    "RECEPTION" -> PaymentOption.Type.PICKUP
+    "LIVRAISON" -> PaymentOption.Type.DELIVERY
+    else -> throw IllegalArgumentException("payment type not known $this")
+}
+
+internal fun String?.toStatus(): Status = when (this) {
+    "En attente de validation" -> Status.PENDING_VALIDATION
+    "Validée" -> Status.CONFIRMED
+    "En préparation" -> Status.IN_PREPARATION
+    "Préparée" -> Status.READY
+    "En livraison" -> Status.IN_DELIVERY
+    "Livrée" -> Status.DELIVERED
+    "Refusée" -> Status.DENIED
+    "Annulée" -> Status.CANCELED
+    "Contactez votre magasin" -> Status.CONTACT_STORE
+    else -> throw IllegalArgumentException("status not known $this")
+}

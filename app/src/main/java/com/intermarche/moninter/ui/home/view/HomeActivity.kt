@@ -50,6 +50,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                 { viewModel.retry() })
     }
 
+    private val pendingOrderViewManager by lazy {
+        PendingOrderViewManager(findViewById<View>(R.id.home_pending_order),
+                                { /* Handle click on order*/ })
+    }
+
     private val disposables = CompositeDisposable()
 
     @Inject lateinit var viewModel: HomeViewModel
@@ -109,6 +114,22 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                            { error ->
                                prospectusesViewManager.onError()
                                reportException(error)
+                           })
+
+        disposables += viewModel.observePendingOrders()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ pendingOrderViewManager.bindOrder(it) },
+                           { error ->
+                               pendingOrderViewManager.hide()
+                               when (error) {
+                                   is HomeViewModel.NotSignedInException,
+                                   is HomeViewModel.NoPendingOrderException -> Timber.i(error)
+                                   else -> {
+                                       Timber.e(error)
+                                       reportException(error)
+                                   }
+                               }
                            })
     }
 

@@ -14,6 +14,7 @@ import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
+import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.store.StoreApi
@@ -54,7 +55,6 @@ class NetworkModule {
     fun provideTokenProvider(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager, authorizationService: AuthorizationService): TokenProvider {
         return if (LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)) {
             ItmConnectTokenProvider(authStateManager, authorizationService)
-
         } else {
             OldAuthenticationTokenProvider(onlinePreferences)
         }
@@ -174,6 +174,15 @@ class NetworkModule {
         return buildRetrofit(okHttpClient = okHttpClient,
                              baseUrl = BuildConfig.APP_PROSPECTUS_API_BASE_URL,
                              gsonConverterFactory = gsonConverterFactory).create(ProspectusApi::class.java)
+
+    }
+
+    @Provides
+    @Singleton
+    fun provideOrdersPlacedApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory): OrdersPlacedApi {
+        return buildRetrofit(okHttpClient = okHttpClient,
+                             baseUrl = BuildConfig.ORDERS_PLACED_API_BASE_URL,
+                             gsonConverterFactory = gsonConverterFactory).create(OrdersPlacedApi::class.java)
 
     }
 }

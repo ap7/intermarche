@@ -4,6 +4,7 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.ImmediateReduction
+import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.system.AndroidResources
 import org.junit.Before
 import org.junit.Test
@@ -29,7 +30,7 @@ class MappingTest {
     }
 
     @Test
-    fun should_map_immediate_redution_with_percentage_to_description() {
+    fun should_map_immediate_reduction_with_percentage_to_description() {
         // Given
         val discount = ImmediateReduction(BenefitType.PERCENTAGE, 50.0, 2.0, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
         val expected = "Soit 2,00 € de remise immédiate jusqu'au 12/05/2017. Le prix affiché tient compte de la réduction."
@@ -40,10 +41,32 @@ class MappingTest {
     }
 
     @Test
-    fun should_map_immediate_redution_with_amount_to_description() {
+    fun should_map_immediate_reduction_with_amount_to_description() {
         // Given
         val discount = ImmediateReduction(BenefitType.AMOUNT, 2.0, 2.0, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
         val expected = "Pour l'achat de ce produit jusqu'au 12/05/2017. Le prix affiché tient compte de la réduction."
+        // When
+        val description = discount.toDescription(locale, resources)
+        // Then
+        Truth.assertThat(description).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_map_loyalty_card_benefit_with_percentage_to_description() {
+        // Given
+        val discount = LoyaltyCardBenefit(BenefitType.PERCENTAGE, 50.0, 2.20, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
+        val expected = "Soit 2,20 € d'avantages carte crédités sur votre carte intermarché pour une commande récupérée avant le 12/05/2017."
+        // When
+        val description = discount.toDescription(locale, resources)
+        // Then
+        Truth.assertThat(description).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_map_loyalty_card_benefit_with_amount_to_description() {
+        // Given
+        val discount = LoyaltyCardBenefit(BenefitType.AMOUNT, 2.0, 2.20, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
+        val expected = "Soit 2,20 € d'avantages carte crédités sur votre carte intermarché pour une commande récupérée avant le 12/05/2017."
         // When
         val description = discount.toDescription(locale, resources)
         // Then

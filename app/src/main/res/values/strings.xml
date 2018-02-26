@@ -624,6 +624,7 @@
     <string name="benefit_immediate_reduction_text">de remise\nimmédiate</string>
     <string name="benefit_immediate_reduction_percentage_description">"Soit %1$s de remise immédiate jusqu'au %2$s. Le prix affiché tient compte de la réduction."</string>
     <string name="benefit_immediate_reduction_amount_description">"Pour l'achat de ce produit jusqu'au %1$s. Le prix affiché tient compte de la réduction."</string>
+    <string name="benefit_loyalty_card_description">"Soit %1$s d'avantages carte crédités sur votre carte intermarché pour une commande récupérée avant le %2$s."</string>
     <plurals name="benefit_loyalty_card_text">
         <!-- Line break is used instead of "\n" to let Robolectric tests pass -->
         <item quantity="one">cumulé sur

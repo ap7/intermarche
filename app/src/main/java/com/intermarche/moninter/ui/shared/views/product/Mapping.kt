@@ -63,6 +63,8 @@ fun Benefit.toDescription(locale: Locale, resources: AndroidResources): String =
         BenefitType.AMOUNT -> resources.getString(R.string.benefit_immediate_reduction_amount_description,
                                                   DateFormatter.format(expirationDate))
     }
-    is LoyaltyCardBenefit -> "Coming soon..."
+    is LoyaltyCardBenefit -> resources.getString(R.string.benefit_loyalty_card_description,
+                                                 PriceFormatter.format(locale, currency, amount),
+                                                 DateFormatter.format(expirationDate))
     else -> throw IllegalArgumentException("Unknown Benefit type $this")
 }

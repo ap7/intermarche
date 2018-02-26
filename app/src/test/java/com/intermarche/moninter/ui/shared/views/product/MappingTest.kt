@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.shared.views.product
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.system.AndroidResources
 import org.junit.Before
@@ -30,7 +31,7 @@ class MappingTest {
     @Test
     fun should_map_immediate_redution_with_percentage_to_description() {
         // Given
-        val discount = ImmediateReduction(ImmediateReduction.Type.PERCENTAGE, 50.0, 2.0, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
+        val discount = ImmediateReduction(BenefitType.PERCENTAGE, 50.0, 2.0, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
         val expected = "Soit 2,00 € de remise immédiate jusqu'au 12/05/2017. Le prix affiché tient compte de la réduction."
         // When
         val description = discount.toDescription(locale, resources)
@@ -41,7 +42,7 @@ class MappingTest {
     @Test
     fun should_map_immediate_redution_with_amount_to_description() {
         // Given
-        val discount = ImmediateReduction(ImmediateReduction.Type.AMOUNT, 2.0, 2.0, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
+        val discount = ImmediateReduction(BenefitType.AMOUNT, 2.0, 2.0, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
         val expected = "Pour l'achat de ce produit jusqu'au 12/05/2017. Le prix affiché tient compte de la réduction."
         // When
         val description = discount.toDescription(locale, resources)

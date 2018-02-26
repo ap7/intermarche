@@ -22,4 +22,5 @@
 
     <!-- Benefits -->
     <color name="benefit_immediate_reduction">#e30613</color>
+    <color name="benefit_loyalty_card">#56a559</color>
 </resources>

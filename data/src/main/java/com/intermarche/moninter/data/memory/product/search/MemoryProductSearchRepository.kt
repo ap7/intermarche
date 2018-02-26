@@ -1,7 +1,8 @@
 package com.intermarche.moninter.data.memory.product.search
 
-import com.intermarche.moninter.domain.product.Benefit
+import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.ImmediateReduction
+import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -22,8 +23,10 @@ class MemoryProductSearchRepository() : ProductSearchRepository {
 
 private val expirationDate = ZonedDateTime.now().plusDays(4)
 private const val PRODUCT_PRICE = 20.0
-private val amountImmediateReduction = ImmediateReduction(ImmediateReduction.Type.AMOUNT, 2.5, 2.5, expirationDate)
-private val percentageImmediateReduction = ImmediateReduction(ImmediateReduction.Type.PERCENTAGE, 30.0, 6.0, expirationDate)
+private val amountImmediateReduction = ImmediateReduction(BenefitType.AMOUNT, 2.5, 2.5, expirationDate)
+private val percentageImmediateReduction = ImmediateReduction(BenefitType.PERCENTAGE, 30.0, 6.0, expirationDate)
+private val amountLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.AMOUNT, 1.5, 1.5, expirationDate)
+private val percentageLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.PERCENTAGE, 30.0, 6.0, expirationDate)
 private val product = Product(ean13 = "3571492480009",
                               volume = 130,
                               brand = "labeyrie",
@@ -40,9 +43,11 @@ private val product = Product(ean13 = "3571492480009",
                               imageUrl = "http://webresizer.com/images2/bird1_before.jpg",
                               privateData = "private data",
                               benefits = listOf())
-private val productList = listOf<Benefit?>(percentageImmediateReduction,
-                                           amountImmediateReduction,
-                                           null).mapIndexed { index, item ->
+private val productList = listOf(percentageImmediateReduction,
+                                 amountImmediateReduction,
+                                 percentageLoyaltyCardBenefit,
+                                 amountLoyaltyCardBenefit,
+                                 null).mapIndexed { index, item ->
     product.copy(ean13 = "$index",
                  benefits = item?.toList() ?: emptyList())
 }

@@ -2,7 +2,9 @@ package com.intermarche.moninter.ui.shared.views.benefit
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.ImmediateReduction
+import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.system.AndroidResources
 import org.junit.Before
 import org.junit.Test
@@ -32,7 +34,7 @@ class MappingTest {
     @Test
     fun should_percentage_immediate_reduction_mapped_for_ui() {
         // Given
-        val reduction = ImmediateReduction(type = ImmediateReduction.Type.PERCENTAGE,
+        val reduction = ImmediateReduction(type = BenefitType.PERCENTAGE,
                                            value = 60.0,
                                            amount = 6.0,
                                            expirationDate = ZonedDateTime.now())
@@ -48,7 +50,7 @@ class MappingTest {
     @Test
     fun should_int_amount_immediate_reduction_mapped_for_ui() {
         // Given
-        val reduction = ImmediateReduction(type = ImmediateReduction.Type.AMOUNT,
+        val reduction = ImmediateReduction(type = BenefitType.AMOUNT,
                                            value = 2.0,
                                            amount = 2.0,
                                            expirationDate = ZonedDateTime.now())
@@ -64,7 +66,7 @@ class MappingTest {
     @Test
     fun should_double_amount_immediate_reduction_mapped_for_ui() {
         // Given
-        val reduction = ImmediateReduction(type = ImmediateReduction.Type.AMOUNT,
+        val reduction = ImmediateReduction(type = BenefitType.AMOUNT,
                                            value = 2.3,
                                            amount = 2.3,
                                            expirationDate = ZonedDateTime.now())
@@ -72,6 +74,70 @@ class MappingTest {
         val expectedRightText = "de remise\nimmédiate"
         // When
         val uiBenefit = reduction.toUiBenefit(resources, locale, currency)
+        // Then
+        Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
+        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+    }
+
+    @Test
+    fun should_percentage_loyalty_card_benefit_mapped_for_ui() {
+        // Given
+        val benefit = LoyaltyCardBenefit(type = BenefitType.PERCENTAGE,
+                                         value = 60.0,
+                                         amount = 6.0,
+                                         expirationDate = ZonedDateTime.now())
+        val expectedLeftText = "60%"
+        val expectedRightText = "cumulés sur\nvotre carte"
+        // When
+        val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
+        // Then
+        Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
+        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+    }
+
+    @Test
+    fun should_int_amount_loyalty_card_benefit_mapped_for_ui() {
+        // Given
+        val benefit = LoyaltyCardBenefit(type = BenefitType.AMOUNT,
+                                         value = 2.0,
+                                         amount = 2.0,
+                                         expirationDate = ZonedDateTime.now())
+        val expectedLeftText = "2 €"
+        val expectedRightText = "cumulés sur\nvotre carte"
+        // When
+        val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
+        // Then
+        Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
+        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+    }
+
+    @Test
+    fun should_double_amount_loyalty_card_benefit_mapped_for_ui() {
+        // Given
+        val benefit = LoyaltyCardBenefit(type = BenefitType.AMOUNT,
+                                         value = 2.3,
+                                         amount = 2.3,
+                                         expirationDate = ZonedDateTime.now())
+        val expectedLeftText = "2,30 €"
+        val expectedRightText = "cumulés sur\nvotre carte"
+        // When
+        val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
+        // Then
+        Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
+        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+    }
+
+    @Test
+    fun should_less_than_2_euros_loyalty_card_benefit_mapped_for_ui() {
+        // Given
+        val benefit = LoyaltyCardBenefit(type = BenefitType.AMOUNT,
+                                         value = 1.2,
+                                         amount = 1.2,
+                                         expirationDate = ZonedDateTime.now())
+        val expectedLeftText = "1,20 €"
+        val expectedRightText = "cumulé sur\nvotre carte"
+        // When
+        val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
         Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
         Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)

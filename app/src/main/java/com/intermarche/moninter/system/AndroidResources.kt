@@ -10,4 +10,5 @@ class AndroidResources(private val context: Context) {
     fun getString(resId: Int, quantity: Int): String = resources.getQuantityString(resId, quantity)
     fun getString(resId: Int, quantity: Int, vararg args: Any): String = resources.getQuantityString(resId, quantity, *args)
     fun getColor(resId: Int): Int = ContextCompat.getColor(context, resId)
+    fun getDimension(resId: Int): Int = resources.getDimensionPixelSize(resId)
 }

@@ -28,9 +28,18 @@ class BenefitMappingTest {
         data.json.unkownTypeBenefit.toBenefit(data.productPrice)
     }
 
+    @Test
+    fun should_map_loyalty_card_benefit_with_amount() {
+        Truth.assertThat(data.json.amountLoyaltyBenefit.toBenefit(data.productPrice)).isEqualTo(data.domain.amountLoyaltyCardBenefit)
+    }
+
+    @Test
+    fun should_map_loyalty_card_benefit_with_percentage() {
+        Truth.assertThat(data.json.percentageLoyaltyBenefit.toBenefit(data.productPrice)).isEqualTo(data.domain.percentageLoyaltyCardBenefit)
+    }
+
     @Test(expected = Exception::class)
     fun should_throw_exception_when_mapping_benefit_with_unknown_category() {
         data.json.unkownCategoryBenefit.toBenefit(data.productPrice)
     }
-
 }

@@ -1,43 +1,61 @@
 package com.intermarche.moninter.ui.home
 
-import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
+import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.fullMock
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
 import org.mockito.Mockito.`when`
-import java.util.Locale
+import org.mockito.MockitoAnnotations
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import com.intermarche.moninter.ui.home.Data as orderData
 import com.intermarche.moninter.ui.product.Data as productData
 import com.intermarche.moninter.ui.store.Data as storeData
 
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class HomeViewModelTest {
 
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var viewModel: HomeViewModel
-    private lateinit var userPreferences: LocalPreferences
-    private lateinit var prospectusRepository: ProspectusRepository
     private lateinit var productData: productData
     private lateinit var storeData: storeData
+    private lateinit var orderData: orderData
+    @Mock private lateinit var userProfile: UserProfile
+    @Mock private lateinit var userSession: UserSession
+    @Mock private lateinit var prospectusRepository: ProspectusRepository
+    @Mock private lateinit var orderPlacedRepository: OrdersPlacedRepository
 
 
     @Before
     fun before() {
         ItmSchedulers.initForTests()
+        MockitoAnnotations.initMocks(this)
         productData = productData()
         storeData = storeData()
+        orderData = orderData()
         shoppingCart = MemoryShoppingCart(listOf())
-        userPreferences = mock()
-        prospectusRepository = mock()
-        viewModel = HomeViewModel(shoppingCart, Locale.FRANCE, userPreferences, prospectusRepository, mock())
+        viewModel = HomeViewModel(shoppingCart, userProfile, prospectusRepository, orderPlacedRepository, userSession, AndroidResources(RuntimeEnvironment.application))
     }
 
     @Test
@@ -45,7 +63,7 @@ class HomeViewModelTest {
         // Given
         val product = productData.domain.product
         val store = storeData.domain.store
-        given(userPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
+        given(userProfile.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
         val observer = viewModel.observeShoppingCart().test()
         // When
         shoppingCart.add(product)
@@ -61,7 +79,7 @@ class HomeViewModelTest {
         // Given
         val product = productData.domain.product
         val store = storeData.domain.store
-        given(userPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
+        given(userProfile.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
         val observer = viewModel.observeShoppingCart().test()
         // When
         shoppingCart.add(product)
@@ -76,7 +94,7 @@ class HomeViewModelTest {
     fun should_observe_prospectuses_with_error() {
         // Given
         val store = storeData.domain.store
-        given(userPreferences.getDriveStore()).willReturn(store)
+        given(userProfile.getDriveStore()).willReturn(store)
         given(prospectusRepository.getProspectuses(any())).willReturn(Single.create { emitter -> emitter.onError(mock()) })
         // Then
         viewModel.observeProspectuses()
@@ -92,7 +110,7 @@ class HomeViewModelTest {
     fun should_observe_prospectuses() {
         // Given
         val store = storeData.domain.store
-        given(userPreferences.getDriveStore()).willReturn(store)
+        given(userProfile.getDriveStore()).willReturn(store)
         given(prospectusRepository.getProspectuses(any())).willReturn(Single.create { emitter -> emitter.onSuccess(listOf()) })
         // Then
         viewModel.observeProspectuses()
@@ -110,7 +128,7 @@ class HomeViewModelTest {
         `when`(prospectusRepository.getProspectuses(any()))
                 .thenReturn(Single.create { emitter -> emitter.onError(Exception()) })
                 .thenReturn(Single.create { emitter -> emitter.onSuccess(listOf()) })
-        given(userPreferences.getDriveStore()).willReturn(storeData.domain.store)
+        given(userProfile.getDriveStore()).willReturn(storeData.domain.store)
         val observable = viewModel.observeProspectuses().test()
         // When
         viewModel.retry()
@@ -128,7 +146,7 @@ class HomeViewModelTest {
     fun should_observe_true_when_store_is_ecommerce() {
         // Given
         val store = storeData.domain.store
-        given(userPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
+        given(userProfile.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
         // Then
         viewModel.observeSearchAvailability()
                 .test()
@@ -140,12 +158,53 @@ class HomeViewModelTest {
     fun should_observe_false_when_store_is_not_ecommerce() {
         // Given
         val store = storeData.domain.store
-        given(userPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = emptyList()))
+        given(userProfile.getDriveStore()).willReturn(store.copy(eCommerceServices = emptyList()))
         // Then
         viewModel.observeSearchAvailability()
                 .test()
                 .assertValueCount(1)
                 .assertValue(false)
+    }
+
+    @Test
+    fun should_observe_pending_orders() {
+        // Given
+        given(userSession.isSignedIn()).willReturn(true)
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
+        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any()))
+                .willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(orderData.domain.orders) })
+        // Then
+        viewModel.observePendingOrders()
+                .test()
+                .assertNoErrors()
+                .assertComplete()
+                .assertValueCount(1)
+    }
+
+    @Test
+    fun should_observe_not_signed_in_exception() {
+        // Given
+        given(userSession.isSignedIn()).willReturn(false)
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
+        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any())).willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(orderData.domain.orders) })
+        // When
+        viewModel.observePendingOrders()
+                .test()
+                // Then
+                .assertError { it is HomeViewModel.NotSignedInException }
+    }
+
+    @Test
+    fun should_observe_no_pending_orders_exception() {
+        // Given
+        given(userSession.isSignedIn()).willReturn(true)
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
+        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any())).willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(listOf()) })
+        // When
+        viewModel.observePendingOrders()
+                .test()
+                // Then
+                .assertError { it is HomeViewModel.NoPendingOrderException }
     }
 }
 

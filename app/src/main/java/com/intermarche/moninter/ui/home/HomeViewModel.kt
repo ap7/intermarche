@@ -1,7 +1,10 @@
 package com.intermarche.moninter.ui.home
 
-import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.order.OrdersPlacedRepository
+import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -13,22 +16,24 @@ import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Single
-import java.util.Locale
 
 class HomeViewModel(private val shoppingCart: ShoppingCart,
-                    private val locale: Locale,
-                    private val userPreferences: LocalPreferences,
+                    private val userProfile: UserProfile,
                     private val prospectusRepository: ProspectusRepository,
+                    private val orderPlacedRepository: OrdersPlacedRepository,
+                    private val userSession: UserSession,
                     private val androidResources: AndroidResources) {
 
     private val retry = PublishRelay.create<Unit>()
 
-    fun observeShoppingCart() = observeShoppingCartForToolbar(userPreferences, shoppingCart)
+    fun observeShoppingCart() = observeShoppingCartForToolbar(userProfile, shoppingCart)
 
-    fun observeSearchAvailability() = observeSearchAvailability(userPreferences)
+    fun observeSearchAvailability() = observeSearchAvailability(userProfile)
 
     fun observeStore(): Single<Store> {
-        return Single.create<Store> { emitter -> userPreferences.getDriveStore()?.let(emitter::onSuccess) ?: emitter.onError(NoStoreSelectedException()) }
+        return Single.create<Store> { emitter ->
+            userProfile.getDriveStore()?.let(emitter::onSuccess) ?: emitter.onError(NoStoreSelectedException())
+        }
     }
 
     fun observeProspectuses(): Observable<State<List<UiProspectus>>> = observeStore().toObservable()
@@ -40,9 +45,29 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
             }
             .mapStateWithRetry(retry)
 
+    fun observePendingOrders(): Single<UiPendingOrder> {
+        return Single.create<Boolean> { emitter -> emitter.onSuccess(userSession.isSignedIn()) }
+                .flatMap { userIsSignedIn ->
+                    if (userIsSignedIn) {
+                        orderPlacedRepository.placedOrders(accountId = userProfile.getAuthProfile()!!.accountId,
+                                                           hasOnGoing = true,
+                                                           resultCount = 10)
+                                .map {
+                                    if (it.isNotEmpty()) {
+                                        it.nearestPickupTimeOrder()!!.toUiPendingOrder(androidResources)
+                                    } else {
+                                        throw NoPendingOrderException()
+                                    }
+                                }
+                    } else {
+                        throw NotSignedInException()
+                    }
+                }
+    }
+
     fun retry(): Unit = retry.accept(Unit)
 
     class NoStoreSelectedException : Exception()
+    class NoPendingOrderException : Exception("No pending orders")
+    class NotSignedInException : Exception()
 }
-
-

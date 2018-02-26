@@ -52,7 +52,7 @@ class CheckoutViewModelTest {
     @Mock lateinit var checkoutRepository: CheckoutRepository
 
     private val stringResource = AndroidResources(RuntimeEnvironment.application)
-    val formModel = CheckoutViewModel.CheckoutFormModel(deepMock(), null, country = mock())
+    private val formModel = CheckoutViewModel.CheckoutFormModel(deepMock(), null, country = mock())
 
     private fun checkoutMethods(deliveryMethod: Map<Store.AccessMode, DeliveryMethod>) = DeliveryMethods(isDiscountActive = false,
                                                                                                          isLoyaltyActive = false,
@@ -619,6 +619,7 @@ class CheckoutViewModelTest {
                                       "14 articles",
                                       "Jeudi 18/01 à 11:00",
                                       "Drive",
+                                      R.drawable.ic_drive,
                                       "Intermarché Bastille",
                                       "33 rue du chemin pourpre, Paris",
                                       "Paiement à la borne")

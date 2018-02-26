@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullAddress
+import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
@@ -119,7 +120,8 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                        totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
                        cartItemCountLabel = shoppingCartSummary.toItemCountLabel(androidResources),
                        slotLabel = form.pickedSlot!!.toLabel(locale),
-                       accesModeLabel = form.pickedSlot!!.method.toLabel(androidResources),
+                       accessModeLabel = form.pickedSlot!!.method.toLabel(androidResources),
+                       accesModeImageRes = form.pickedSlot!!.method.toImageRes(),
                        storeLabel = form.driveStore.tradeNameLabel,
                        storeAddressLabel = form.driveStore.fullAddress,
                        paymentOptionLabel = form.paymentMethod!!.label)
@@ -174,7 +176,8 @@ data class UiOrderSummary(val orderNumber: String,
                           val totalPayableLabel: String,
                           val cartItemCountLabel: String,
                           val slotLabel: String,
-                          val accesModeLabel: String,
+                          val accessModeLabel: String,
+                          val accesModeImageRes: Int,
                           val storeLabel: String,
                           val storeAddressLabel: String,
                           val paymentOptionLabel: String)

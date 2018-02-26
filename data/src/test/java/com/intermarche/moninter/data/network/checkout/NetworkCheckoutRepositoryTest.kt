@@ -20,8 +20,8 @@ import org.threeten.bp.LocalDateTime
 @RunWith(MockitoJUnitRunner::class)
 class NetworkCheckoutRepositoryTest {
     private lateinit var checkoutStoreRepository: NetworkCheckoutRepository
-    @Mock lateinit var cartSyncer: NetworkShoppingCartSyncer
-    @Mock lateinit var checkoutApi: CheckoutApi
+    @Mock private lateinit var cartSyncer: NetworkShoppingCartSyncer
+    @Mock private lateinit var checkoutApi: CheckoutApi
     private lateinit var data: Data
 
     @Before()
@@ -50,7 +50,7 @@ class NetworkCheckoutRepositoryTest {
     }
 
     @Test
-    fun should_delivery_methods_succeed_even_when_no_last_synchornized_cart() {
+    fun should_delivery_methods_succeed_even_when_no_last_synchronized_cart() {
         //given
         val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.Empty
         given(cartSyncer.observeLastSynchronizationResult()).willAnswer {

@@ -209,4 +209,10 @@
         <item name="android:background">@drawable/flat_button_background</item>
     </style>
 
+
+    <style name="AppTheme.CardView">
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+    </style>
+
 </resources>

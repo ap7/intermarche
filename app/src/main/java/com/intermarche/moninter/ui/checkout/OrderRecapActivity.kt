@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullAddress
@@ -26,6 +27,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
     private val cartAmountView by bindView<TextView>(R.id.order_recap_total)
     private val cartCountView by bindView<TextView>(R.id.order_recap_count)
     private val slotLabelView by bindView<TextView>(R.id.order_recap_slot)
+    private val accessModeImageView by bindView<ImageView>(R.id.order_recap_slot_ic)
     private val accessModeView by bindView<TextView>(R.id.order_recap_access_mode)
     private val storeLabelView by bindView<TextView>(R.id.order_recap_store_label)
     private val storeAddressView by bindView<TextView>(R.id.order_recap_store_address)
@@ -49,7 +51,8 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
             cartAmountView.text = totalPayableLabel
             cartCountView.text = cartItemCountLabel
             slotLabelView.text = slotLabel
-            accessModeView.text = accesModeLabel
+            accessModeView.text = accessModeLabel
+            accessModeImageView.setImageResource(accesModeImageRes)
             storeLabelView.text = storeLabel
             storeAddressView.text = storeAddressLabel
             paymentMethodView.text = paymentOptionLabel

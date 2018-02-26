@@ -263,6 +263,26 @@ class StoreExtensionTest {
         Truth.assertThat(Store.AccessMode.SHIPPING.toLabel(stringResource)).isEqualTo("Livraison")
     }
 
+    @Test
+    fun should_map_drive_delivery_mode_image_res() {
+        Truth.assertThat(Store.AccessMode.DRIVE.toImageRes()).isEqualTo(R.drawable.ic_drive)
+    }
+
+    @Test
+    fun should_map_drive24_delivery_mode__image_res() {
+        Truth.assertThat(Store.AccessMode.DRIVE24.toImageRes()).isEqualTo(R.drawable.ic_drive_24)
+    }
+
+    @Test
+    fun should_map_pickup_delivery_mode__image_res() {
+        Truth.assertThat(Store.AccessMode.PICKUP.toImageRes()).isEqualTo(R.drawable.ic_pickup)
+    }
+
+    @Test
+    fun should_map_shipping_delivery_mode__image_res() {
+        Truth.assertThat(Store.AccessMode.SHIPPING.toImageRes()).isEqualTo(R.drawable.ic_shipping)
+    }
+
 
     private val _9_00 = LocalTime.of(9, 0)
     private val _8_00 = LocalTime.of(8, 0)

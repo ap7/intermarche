@@ -1,6 +1,7 @@
 package com.intermarche.moninter.core
 
 import android.content.Context
+import android.support.annotation.DrawableRes
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
@@ -85,4 +86,12 @@ fun Store.AccessMode.toLabel(androidResources: AndroidResources): String = when 
     Store.AccessMode.DRIVE24 -> androidResources.getString(R.string.delivery_access_mode_drive24)
     Store.AccessMode.PICKUP -> androidResources.getString(R.string.delivery_access_mode_pickup)
     Store.AccessMode.SHIPPING -> androidResources.getString(R.string.delivery_access_mode_shipping)
+}
+
+@DrawableRes
+fun Store.AccessMode.toImageRes(): Int = when (this) {
+    Store.AccessMode.DRIVE -> R.drawable.ic_drive
+    Store.AccessMode.DRIVE24 -> R.drawable.ic_drive_24
+    Store.AccessMode.PICKUP -> R.drawable.ic_pickup
+    Store.AccessMode.SHIPPING -> R.drawable.ic_shipping
 }

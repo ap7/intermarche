@@ -12,12 +12,12 @@ private val dateTimeFormatter = DateTimeFormatter.ofPattern("EEEE dd/MM 'à' HH:
 
 data class UiPendingOrder(val order: OrderPlaced, val pickUpDateTime: String, val accessModeImageRes: Int, val status: String)
 
-fun OrderPlaced.toUiPendingOrder(androidResources: AndroidResources) = UiPendingOrder(order = this,
-                                                                                      pickUpDateTime = toPickUpDateTimeLabel(),
-                                                                                      accessModeImageRes = deliveryMethod.toImageRes(),
-                                                                                      status = toStatusLabel(androidResources))
+fun OrderPlaced.toUiPendingOrder(androidResources: AndroidResources, locale: Locale = Locale.getDefault()) = UiPendingOrder(order = this,
+                                                                                                                            pickUpDateTime = toPickUpDateTimeLabel(locale),
+                                                                                                                            accessModeImageRes = deliveryMethod.toImageRes(),
+                                                                                                                            status = toStatusLabel(androidResources))
 
 
-fun OrderPlaced.toPickUpDateTimeLabel(locale: Locale = Locale.getDefault()): String {
+private fun OrderPlaced.toPickUpDateTimeLabel(locale: Locale = Locale.getDefault()): String {
     return pickupDateTime.format(dateTimeFormatter.withLocale(locale)).capitalize()
 }

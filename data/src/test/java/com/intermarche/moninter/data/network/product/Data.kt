@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product
 
 import com.intermarche.moninter.domain.product.BenefitType
+import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
@@ -16,12 +17,15 @@ class Data {
 
     class Json {
         val expirationDate = "2018-12-03T10:15:30+01:00"
-        val unkownCategoryBenefit = ProductJson.BenefitJson("unknown", "DEVISE", 2.50, 1.0, expirationDate)
-        val unkownTypeBenefit = ProductJson.BenefitJson("RI", "unknown", 2.5, 1.0, expirationDate)
-        val amountImmediateReduction = ProductJson.BenefitJson("RI", "DEVISE", null, 1.0, expirationDate)
-        val percentageImmediateReduction = ProductJson.BenefitJson("RI", "PCT", 60.0, 1.0, expirationDate)
-        val amountLoyaltyBenefit = ProductJson.BenefitJson("AC", "DEVISE", null, 1.0, expirationDate)
-        val percentageLoyaltyBenefit = ProductJson.BenefitJson("AC", "PCT", 60.0, 1.0, expirationDate)
+        val unkownCategoryBenefit = ProductJson.BenefitJson("unknown", "DEVISE", 2.50, 1.0, expirationDate, null)
+        val unkownTypeBenefit = ProductJson.BenefitJson("RI", "unknown", 2.5, 1.0, expirationDate, null)
+        val amountImmediateReduction = ProductJson.BenefitJson("RI", "DEVISE", null, 1.0, expirationDate, null)
+        val percentageImmediateReduction = ProductJson.BenefitJson("RI", "PCT", 60.0, 1.0, expirationDate, null)
+        val amountLoyaltyBenefit = ProductJson.BenefitJson("AC", "DEVISE", null, 1.0, expirationDate, null)
+        val percentageLoyaltyBenefit = ProductJson.BenefitJson("AC", "PCT", 60.0, 1.0, expirationDate, null)
+        val percentageBundleDiscount = ProductJson.BenefitJson("LVH", "PCT", 60.0, 1.0, expirationDate, 3)
+        val amountBundleDiscount = ProductJson.BenefitJson("LVH", "DEVISE", 1.0, 1.0, expirationDate, 3)
+        val unitBundleDiscount = ProductJson.BenefitJson("LVH", "UNITE", 1.0, 2.5, expirationDate, 3)
 
         val product = ProductJson(ean13 = "3571492480009",
                                   productId = "3571492480009",
@@ -51,6 +55,9 @@ class Data {
         val percentageImmediateReduction = ImmediateReduction(BenefitType.PERCENTAGE, 60.0, 1.0, expirationDate)
         val amountLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.AMOUNT, 1.0, 1.0, expirationDate)
         val percentageLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.PERCENTAGE, 60.0, 1.0, expirationDate)
+        val percentageBundleDiscount = BundleDiscount(BundleDiscount.Type.PERCENTAGE, 60.0, 1.0, 3, expirationDate)
+        val amountBundleDiscount = BundleDiscount(BundleDiscount.Type.AMOUNT, 1.0, 1.0, 3, expirationDate)
+        val unitBundleDiscount = BundleDiscount(BundleDiscount.Type.UNIT, 1.0, 2.5, 3, expirationDate)
 
         val product = Product(ean13 = "3571492480009",
                               volume = 130,

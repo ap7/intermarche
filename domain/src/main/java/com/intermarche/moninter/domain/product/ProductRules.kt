@@ -30,8 +30,17 @@ private fun computePrice(product: Product, price: Double, quantity: Int): Double
 val Product.benefit: Benefit?
     get() = benefits.firstOrNull()
 
+val Product.hasBenefit: Boolean
+    get() = benefit != null
+
 val Product.discount: Discount?
     get() = benefits.firstOrNull { it.isDiscount } as Discount?
 
+val Product.hasDiscount: Boolean
+    get() = this.discount != null
+
 val Product.price: Double
-    get() = initialPrice - (discount?.amount ?: 0.0)
+    get() = initialPrice - (discount?.unitAmount ?: 0.0)
+
+val Product.hasUnitDiscount: Boolean
+    get() = price != initialPrice

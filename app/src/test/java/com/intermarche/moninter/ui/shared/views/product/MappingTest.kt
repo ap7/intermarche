@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.shared.views.product
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.BenefitType
+import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.system.AndroidResources
@@ -67,6 +68,39 @@ class MappingTest {
         // Given
         val discount = LoyaltyCardBenefit(BenefitType.AMOUNT, 2.0, 2.20, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
         val expected = "Soit 2,20 € d'avantages carte crédités sur votre carte intermarché pour une commande récupérée avant le 12/05/2017."
+        // When
+        val description = discount.toDescription(locale, resources)
+        // Then
+        Truth.assertThat(description).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_map_bundle_discount_with_percentage_to_description() {
+        // Given
+        val discount = BundleDiscount(BundleDiscount.Type.PERCENTAGE, 50.0, 2.20, 3, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
+        val expected = "Soit 2,20 € de remise pour l'achat de 3 produits jusqu'au 12/05/2017."
+        // When
+        val description = discount.toDescription(locale, resources)
+        // Then
+        Truth.assertThat(description).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_map_bundle_discount_with_amount_to_description() {
+        // Given
+        val discount = BundleDiscount(BundleDiscount.Type.AMOUNT, 2.20, 2.20, 3, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
+        val expected = "Pour l'achat de 3 produits jusqu'au 12/05/2017."
+        // When
+        val description = discount.toDescription(locale, resources)
+        // Then
+        Truth.assertThat(description).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_map_bundle_discount_with_unit_to_description() {
+        // Given
+        val discount = BundleDiscount(BundleDiscount.Type.UNIT, 1.00, 2.20, 3, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
+        val expected = "Soit 2,20 € de remise pour l'achat de 3 produits jusqu'au 12/05/2017."
         // When
         val description = discount.toDescription(locale, resources)
         // Then

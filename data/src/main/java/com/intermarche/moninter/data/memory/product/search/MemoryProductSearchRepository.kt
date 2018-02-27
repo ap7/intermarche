@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.memory.product.search
 
 import com.intermarche.moninter.domain.product.BenefitType
+import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
@@ -27,6 +28,9 @@ private val amountImmediateReduction = ImmediateReduction(BenefitType.AMOUNT, 2.
 private val percentageImmediateReduction = ImmediateReduction(BenefitType.PERCENTAGE, 30.0, 6.0, expirationDate)
 private val amountLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.AMOUNT, 1.5, 1.5, expirationDate)
 private val percentageLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.PERCENTAGE, 30.0, 6.0, expirationDate)
+private val percentageBundleDiscount = BundleDiscount(BundleDiscount.Type.PERCENTAGE, 60.0, 1.0, 3, expirationDate)
+private val amountBundleDiscount = BundleDiscount(BundleDiscount.Type.AMOUNT, 2.5, 2.5, 3, expirationDate)
+private val unitBundleDiscount = BundleDiscount(BundleDiscount.Type.UNIT, 1.0, 2.5, 3, expirationDate)
 private val product = Product(ean13 = "3571492480009",
                               volume = 130,
                               brand = "labeyrie",
@@ -47,6 +51,9 @@ private val productList = listOf(percentageImmediateReduction,
                                  amountImmediateReduction,
                                  percentageLoyaltyCardBenefit,
                                  amountLoyaltyCardBenefit,
+                                 percentageBundleDiscount,
+                                 amountBundleDiscount,
+                                 unitBundleDiscount,
                                  null).mapIndexed { index, item ->
     product.copy(ean13 = "$index",
                  benefits = item?.toList() ?: emptyList())

@@ -632,6 +632,7 @@
 
     <!-- Benefits -->
     <string name="benefit_percentage_format">"%s%%"</string>
+    <string name="benefit_unit_format"><![CDATA[%1$s+<font color="#fff35f">%2$s</color>]]></string>
     <string name="benefit_immediate_reduction_text">de remise\nimmédiate</string>
     <string name="benefit_immediate_reduction_percentage_description">"Soit %1$s de remise immédiate jusqu'au %2$s. Le prix affiché tient compte de la réduction."</string>
     <string name="benefit_immediate_reduction_amount_description">"Pour l'achat de ce produit jusqu'au %1$s. Le prix affiché tient compte de la réduction."</string>
@@ -643,5 +644,10 @@ votre carte</item>
         <item quantity="other">cumulés sur
 votre carte</item>
     </plurals>
+    <string name="benefit_bundle_discount_text"><![CDATA[sur le<br /><font color="#fff35f">%1$sème</color>]]></string>
+    <string name="benefit_bundle_discount_unit_text">gratuit</string>
+    <string name="benefit_bundle_discount_percentage_description">"Soit %1$s de remise pour l'achat de %2$d produits jusqu'au %3$s."</string>
+    <string name="benefit_bundle_discount_amount_description">"Pour l'achat de %1$d produits jusqu'au %2$s."</string>
+    <string name="benefit_bundle_discount_unit_description">"Soit %1$s de remise pour l'achat de %2$d produits jusqu'au %3$s."</string>
 
 </resources>

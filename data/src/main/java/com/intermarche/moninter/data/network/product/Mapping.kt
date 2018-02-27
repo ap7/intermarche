@@ -1,6 +1,8 @@
 package com.intermarche.moninter.data.network.product
 
 import com.intermarche.moninter.domain.product.BenefitType
+import com.intermarche.moninter.domain.product.BundleDiscount
+import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
@@ -22,7 +24,8 @@ internal fun ProductJson.toProduct(): Product {
         Timber.w(e)
         null
     } ?: emptyList()
-    val initialPrice = if (benefits.isNotEmpty() && benefits.all { it.isDiscount }) strikethroughPrice!! else price
+    val hasUnitDiscount = benefits.isNotEmpty() && benefits.all { it.isDiscount && (it as Discount).unitAmount > 0 }
+    val initialPrice = if (hasUnitDiscount) strikethroughPrice!! else price
     return Product(ean13 = ean13,
                    brand = brand.nullIfEmpty(),
                    label = label,
@@ -53,6 +56,7 @@ internal fun ProductJson.ProductTypeJson.toType() = when (code) {
 internal fun ProductJson.BenefitJson.toBenefit(productPrice: Double) = when (category) {
     BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> toImmediateReduction(productPrice)
     BENEFIT_CATEGORY_LOYALTY -> toLoyaltyCardBenefit(productPrice)
+    BENEFIT_CATEGORY_BUNDLE -> toBundleDiscount(productPrice)
     else -> throw IllegalArgumentException("Benefit type not known $this")
 }
 
@@ -66,14 +70,29 @@ private fun ProductJson.BenefitJson.toLoyaltyCardBenefit(productPrice: Double) =
                                                                                                     amount = discount,
                                                                                                     expirationDate = endDate.toZonedDateTime())
 
+private fun ProductJson.BenefitJson.toBundleDiscount(productPrice: Double) = BundleDiscount(type = type.toBundleDiscountType(),
+                                                                                            value = value ?: discount,
+                                                                                            amount = discount,
+                                                                                            bundleSize = bundleSize!!,
+                                                                                            expirationDate = endDate.toZonedDateTime())
+
 private fun String.toType() = when (this) {
     BENEFIT_TYPE_AMOUNT -> BenefitType.AMOUNT
     BENEFIT_TYPE_PERCENTAGE -> BenefitType.PERCENTAGE
     else -> throw IllegalArgumentException("Benefit type not known $this")
 }
 
+private fun String.toBundleDiscountType() = when (this) {
+    BENEFIT_TYPE_AMOUNT -> BundleDiscount.Type.AMOUNT
+    BENEFIT_TYPE_PERCENTAGE -> BundleDiscount.Type.PERCENTAGE
+    BENEFIT_TYPE_UNIT -> BundleDiscount.Type.UNIT
+    else -> throw IllegalArgumentException("Bundle discount type not known $this")
+}
+
 private const val BENEFIT_CATEGORY_IMMEDIATE_REDUCTION = "RI"
 private const val BENEFIT_CATEGORY_LOYALTY = "AC"
+private const val BENEFIT_CATEGORY_BUNDLE = "LVH"
 private const val BENEFIT_TYPE_PERCENTAGE = "PCT"
 private const val BENEFIT_TYPE_AMOUNT = "DEVISE"
+private const val BENEFIT_TYPE_UNIT = "UNITE"
 

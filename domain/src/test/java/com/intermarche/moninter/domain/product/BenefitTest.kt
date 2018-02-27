@@ -7,7 +7,7 @@ import org.junit.Test
 
 class BenefitTest {
 
-    lateinit var data: Data
+    private lateinit var data: Data
 
     @Before
     fun before() {
@@ -20,6 +20,8 @@ class BenefitTest {
         val product = data.product.copy(benefits = data.discountList1)
         // Then
         Truth.assertThat(product.discount).isNotNull()
+        Truth.assertThat(product.hasDiscount).isTrue()
+        Truth.assertThat(product.hasBenefit).isTrue()
     }
 
     @Test
@@ -28,6 +30,8 @@ class BenefitTest {
         val product = data.product.copy(benefits = listOf(TestBenefit()))
         // Then
         Truth.assertThat(product.discount).isNull()
+        Truth.assertThat(product.hasDiscount).isFalse()
+        Truth.assertThat(product.hasBenefit).isTrue()
     }
 
     @Test
@@ -36,6 +40,8 @@ class BenefitTest {
         val product = data.product.copy(benefits = emptyList())
         // Then
         Truth.assertThat(product.discount).isNull()
+        Truth.assertThat(product.hasDiscount).isFalse()
+        Truth.assertThat(product.hasBenefit).isFalse()
     }
 
     @Test
@@ -44,6 +50,8 @@ class BenefitTest {
         val product = data.product.copy(benefits = emptyList())
         // Then
         Truth.assertThat(product.benefit).isNull()
+        Truth.assertThat(product.hasDiscount).isFalse()
+        Truth.assertThat(product.hasBenefit).isFalse()
     }
 
     @Test
@@ -82,13 +90,86 @@ class BenefitTest {
 
     @Test
     fun should_product_with_reduction_have_a_price_equal_to_initial_price_minus_discount() {
-
         // Given
         val discount = 2.0
         val product = data.product.copy(initialPrice = 10.0,
                                         benefits = listOf(data.amountImmediateReduction.copy(amount = discount)))
         // Then
         Truth.assertThat(product.price).isEqualTo(product.initialPrice - discount)
+    }
+
+    @Test
+    fun should_product_with_bundle_discount_get_discount() {
+        // Given
+        val product = data.product.copy(benefits = listOf(data.amountBundleDiscount))
+        // Then
+        Truth.assertThat(product.discount).isNotNull()
+    }
+
+    @Test
+    fun should_product_with_bundle_discount_have_a_price_equal_to_initial_price() {
+        // Given
+        val discount = 2.0
+        val product = data.product.copy(initialPrice = 10.0,
+                                        benefits = listOf(data.amountBundleDiscount.copy(amount = discount)))
+        // Then
+        Truth.assertThat(product.price).isEqualTo(product.initialPrice)
+    }
+
+    @Test
+    fun should_product_with_bundle_discount_have_no_unit_discount() {
+        // Given
+        val product = data.product.copy(benefits = listOf(data.amountBundleDiscount))
+        // Then
+        Truth.assertThat(product.hasUnitDiscount).isFalse()
+    }
+
+    @Test
+    fun should_product_with_immediate_reduction_have_unit_discount() {
+        // Given
+        val product = data.product.copy(benefits = listOf(data.amountImmediateReduction))
+        // Then
+        Truth.assertThat(product.hasUnitDiscount).isTrue()
+    }
+
+    @Test
+    fun should_be_discount() {
+        // Given
+        val benefits = listOf(data.amountImmediateReduction,
+                              data.percentageImmediateReduction,
+                              data.amountBundleDiscount,
+                              data.percentageBundleDiscount,
+                              data.unitBundleDiscount)
+        // Then
+        benefits.forEach { Truth.assertThat(it.isDiscount).isTrue() }
+    }
+
+    @Test
+    fun should_not_be_discount() {
+        // Given
+        val benefits = listOf(data.amountLoyaltyCardBenefit,
+                              data.amountLoyaltyCardBenefit)
+        // Then
+        benefits.forEach { Truth.assertThat(it.isDiscount).isFalse() }
+    }
+
+    @Test
+    fun should_discount_have_unit_discount() {
+        // Given
+        val discounts = listOf(data.amountImmediateReduction,
+                               data.percentageImmediateReduction)
+        // Then
+        discounts.forEach { Truth.assertThat(it.unitAmount).isGreaterThan(0.0) }
+    }
+
+    @Test
+    fun should_discount_not_have_unit_discount() {
+        // Given
+        val discounts = listOf(data.amountBundleDiscount,
+                               data.percentageBundleDiscount,
+                               data.unitBundleDiscount)
+        // Then
+        discounts.forEach { Truth.assertThat(it.unitAmount).isEqualTo(0.0) }
     }
 }
 

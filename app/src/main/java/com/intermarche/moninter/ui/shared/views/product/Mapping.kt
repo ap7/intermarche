@@ -12,11 +12,12 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.BenefitType
+import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.benefit
-import com.intermarche.moninter.domain.product.discount
+import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
@@ -41,7 +42,7 @@ fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Lo
                         setSpan(StyleSpan(Typeface.BOLD), 0, product.brand?.let { it.length + 2 } ?: 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
                     }
                     val priceString = PriceFormatter.format(locale, currency, product.price)
-                    val initialPrice = product.discount?.let { PriceFormatter.format(locale, currency, product.initialPrice) }
+                    val initialPrice = if (product.hasUnitDiscount) PriceFormatter.format(locale, currency, product.initialPrice) else null
                     val floatIndex = priceString.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
                     val price = SpannableStringBuilder(priceString).apply {
                         setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
@@ -58,7 +59,7 @@ fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Lo
 fun Benefit.toDescription(locale: Locale, resources: AndroidResources): String = when (this) {
     is ImmediateReduction -> when (type) {
         BenefitType.PERCENTAGE -> resources.getString(R.string.benefit_immediate_reduction_percentage_description,
-                                                      PriceFormatter.format(locale, currency, amount),
+                                                      PriceFormatter.format(locale, currency, unitAmount),
                                                       DateFormatter.format(expirationDate))
         BenefitType.AMOUNT -> resources.getString(R.string.benefit_immediate_reduction_amount_description,
                                                   DateFormatter.format(expirationDate))
@@ -66,5 +67,18 @@ fun Benefit.toDescription(locale: Locale, resources: AndroidResources): String =
     is LoyaltyCardBenefit -> resources.getString(R.string.benefit_loyalty_card_description,
                                                  PriceFormatter.format(locale, currency, amount),
                                                  DateFormatter.format(expirationDate))
+    is BundleDiscount -> when (type) {
+        BundleDiscount.Type.PERCENTAGE -> resources.getString(R.string.benefit_bundle_discount_percentage_description,
+                                                              PriceFormatter.format(locale, currency, amount),
+                                                              bundleSize,
+                                                              DateFormatter.format(expirationDate))
+        BundleDiscount.Type.AMOUNT -> resources.getString(R.string.benefit_bundle_discount_amount_description,
+                                                          bundleSize,
+                                                          DateFormatter.format(expirationDate))
+        BundleDiscount.Type.UNIT -> resources.getString(R.string.benefit_bundle_discount_unit_description,
+                                                        PriceFormatter.format(locale, currency, amount),
+                                                        bundleSize,
+                                                        DateFormatter.format(expirationDate))
+    }
     else -> throw IllegalArgumentException("Unknown Benefit type $this")
 }

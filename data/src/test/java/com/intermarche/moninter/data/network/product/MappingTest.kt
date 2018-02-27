@@ -59,6 +59,20 @@ class MappingTest {
     }
 
     @Test
+    fun should_map_productjson_with_discount_without_unit_discount_to_product_with_known_discount() {
+        // Given
+        val json = data.json.product.copy(price = 10.0,
+                                          strikethroughPrice = 20.0,
+                                          benefits = listOf(data.json.percentageBundleDiscount))
+        val expected = data.domain.product.copy(initialPrice = 10.0,
+                                                benefits = listOf(data.domain.percentageBundleDiscount))
+        // When
+        val product = json.toProduct()
+        // Then
+        Truth.assertThat(product).isEqualTo(expected)
+    }
+
+    @Test
     fun should_map_productjson_with_unknown_discount_to_product_with_no_discount() {
         // Given
         val json = data.json.product.copy(price = 10.0,

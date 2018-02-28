@@ -7,7 +7,7 @@ import android.support.v7.app.AppCompatActivity
 
 /**
  * Get a viewModel that is bound to the Activity's lifecycle (meaning that it will survive config changes).
- * @param f the factory closure that will instanciate the ViewModel when it does not exist already.
+ * @param f the factory closure that will instantiate the ViewModel when it does not exist already.
  */
 internal inline fun <reified T : ViewModel> AppCompatActivity.getViewModel(crossinline f: () -> T): T {
     return ViewModelProviders.of(this, factory(f)).get(T::class.java)

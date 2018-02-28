@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="@dimen/value_16dp"
+    android:focusableInTouchMode="true">
+
+    <!-- ORDER DETAILS -->
+
+    <android.support.constraint.Group
+        android:id="@+id/order_detail_slot_details_group"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:constraint_referenced_ids="order_detail_slot, order_detail_access_mode_label,
+                order_detail_access_mode_img"
+        app:layout_constraintBottom_toTopOf="@+id/order_detail_store_details_group"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"/>
+
+    <ImageView
+        android:id="@+id/order_detail_access_mode_img"
+        android:layout_width="@dimen/value_24dp"
+        android:layout_height="@dimen/value_24dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_pickup"
+        android:tint="@color/black"
+        app:layout_constraintBottom_toBottomOf="@id/order_detail_slot_details_group"
+        app:layout_constraintEnd_toStartOf="@+id/order_detail_slot"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/order_detail_slot_details_group"/>
+
+    <TextView
+        android:id="@+id/order_detail_slot"
+        style="@style/AppTheme.TextAppearance.Title.H4"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/value_16dp"
+        android:paddingTop="@dimen/value_16dp"
+        app:layout_constraintBottom_toTopOf="@+id/order_detail_access_mode_label"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/order_detail_access_mode_img"
+        app:layout_constraintTop_toTopOf="@+id/order_detail_slot_details_group"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="Lundi 12/09 à 15H30"/>
+
+    <TextView
+        android:id="@+id/order_detail_access_mode_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/value_16dp"
+        app:layout_constraintBottom_toBottomOf="@+id/order_detail_slot_details_group"
+        app:layout_constraintEnd_toEndOf="@id/order_detail_slot"
+        app:layout_constraintStart_toStartOf="@id/order_detail_slot"
+        app:layout_constraintTop_toBottomOf="@+id/order_detail_slot"
+        tools:text="Drive piéton"/>
+
+    <android.support.constraint.Group
+        android:id="@+id/order_detail_store_details_group"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:constraint_referenced_ids="order_detail_store, order_detail_address, order_detail_store_ic"
+        app:layout_constraintBottom_toTopOf="@+id/order_detail_cart_group"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/order_detail_slot_details_group"/>
+
+    <ImageView
+        android:id="@+id/order_detail_store_ic"
+        android:layout_width="@dimen/value_24dp"
+        android:layout_height="@dimen/value_24dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_store"
+        android:tint="@color/black"
+        app:layout_constraintBottom_toBottomOf="@id/order_detail_store_details_group"
+        app:layout_constraintEnd_toStartOf="@id/order_detail_store_label"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/order_detail_store_details_group"/>
+
+    <TextView
+        android:id="@+id/order_detail_store_label"
+        style="@style/AppTheme.TextAppearance.Title.H4"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/value_16dp"
+        android:paddingTop="@dimen/value_16dp"
+        app:layout_constraintBottom_toTopOf="@+id/order_detail_store_address"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/order_detail_store_ic"
+        app:layout_constraintTop_toTopOf="@+id/order_detail_store_details_group"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="Intermarché Bastille"/>
+
+    <TextView
+        android:id="@+id/order_detail_store_address"
+        style="@style/AppTheme.TextAppearance"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/value_16dp"
+        app:layout_constraintBottom_toBottomOf="@+id/order_detail_store_details_group"
+        app:layout_constraintEnd_toEndOf="@id/order_detail_store_label"
+        app:layout_constraintStart_toStartOf="@id/order_detail_store_label"
+        app:layout_constraintTop_toBottomOf="@+id/order_detail_store_label"
+        tools:text="33 rue du Chemin pourpre, 750011 Paris"/>
+
+    <android.support.constraint.Group
+        android:id="@+id/order_detail_cart_group"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:constraint_referenced_ids="order_detail_cart_recap, order_detail_cart_payment, order_detail_cart_ic"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/order_detail_store_details_group"/>
+
+    <ImageView
+        android:id="@+id/order_detail_cart_ic"
+        android:layout_width="@dimen/value_24dp"
+        android:layout_height="@dimen/value_24dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_wallet"
+        android:tint="@color/black"
+        app:layout_constraintBottom_toBottomOf="@id/order_detail_cart_group"
+        app:layout_constraintEnd_toStartOf="@id/order_detail_cart_payment"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/order_detail_cart_group"/>
+
+    <TextView
+        android:id="@+id/order_detail_cart_payment"
+        style="@style/AppTheme.TextAppearance.Title.H4"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/value_16dp"
+        android:paddingTop="@dimen/value_16dp"
+        app:layout_constraintBottom_toTopOf="@+id/order_detail_cart_recap"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/order_detail_cart_ic"
+        app:layout_constraintTop_toTopOf="@+id/order_detail_cart_group"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="Paiement à la réception"/>
+
+    <TextView
+        android:id="@+id/order_detail_cart_recap"
+        style="@style/AppTheme.TextAppearance"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/value_16dp"
+        app:layout_constraintBottom_toBottomOf="@+id/order_detail_cart_group"
+        app:layout_constraintEnd_toEndOf="@id/order_detail_cart_payment"
+        app:layout_constraintStart_toStartOf="@id/order_detail_cart_payment"
+        app:layout_constraintTop_toBottomOf="@+id/order_detail_cart_payment"
+        tools:text="17 articles - 101,89 €"/>
+
+    <!-- Guidelines -->
+
+    <android.support.constraint.Guideline
+        android:id="@+id/guideline_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_begin="@dimen/value_16dp"/>
+
+    <android.support.constraint.Guideline
+        android:id="@+id/guideline_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_end="@dimen/value_16dp"/>
+
+
+</android.support.constraint.ConstraintLayout>

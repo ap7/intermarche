@@ -10,4 +10,8 @@
     <item name="type_delivery_slot_item" type="id"/>
     <item name="type_delivery_slot_header" type="id"/>
 
+    <item name="type_order_details_recap_item" type="id"/>
+    <item name="type_order_details_product_header" type="id"/>
+    <item name="type_order_details_product_item" type="id"/>
+
 </resources>

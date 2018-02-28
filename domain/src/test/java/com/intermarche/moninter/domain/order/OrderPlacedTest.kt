@@ -25,15 +25,15 @@ class OrderPlacedTest {
 
     @Test
     fun should_nearest_order_be_one_with_nearest_pickup_date() {
-        val start1 = ZonedDateTime.parse("2017-01-01T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
-        val start2 = ZonedDateTime.parse("2017-01-01T14:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
-        val start3 = ZonedDateTime.parse("2017-01-01T16:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+        val start1 = ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 9, 30), ZONE_ID_PARIS)
+        val start2 = ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 10, 30), ZONE_ID_PARIS)
+        val start3 = ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 14, 30), ZONE_ID_PARIS)
 
-        val order1 = createOrder(start1, start1)
+        val order1 = orderPlaced.copy(pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = start1))
 
-        val order2 = createOrder(start2, start2)
+        val order2 = orderPlaced.copy(pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = start2))
 
-        val order3 = createOrder(start3, start3)
+        val order3 = orderPlaced.copy(pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = start3))
 
         val orders = listOf<OrderPlaced>(order3, order2, order1)
 
@@ -42,18 +42,19 @@ class OrderPlacedTest {
 
     @Test
     fun should_nearest_order_be_most_recently_created_when_same_time_slot() {
-        val start1 = ZonedDateTime.parse("2017-03-04T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
-        val start2 = ZonedDateTime.parse("2017-03-04T11:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+        val startDateTimeForTwoOrders = ZonedDateTime.of(LocalDateTime.of(2017, 3, 4, 10, 30), ZONE_ID_PARIS)
+        val start2 = ZonedDateTime.of(LocalDateTime.of(2017, 3, 4, 11, 30), ZONE_ID_PARIS)
 
-        val creationDate1 = ZonedDateTime.parse("2017-03-01T09:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
-        val creationDate2 = ZonedDateTime.parse("2017-03-01T11:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
-        val creationDate3 = ZonedDateTime.parse("2017-03-01T17:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
 
-        val order1 = createOrder(creationDate1, start1)
+        val creationDate1 = ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 9, 30), ZONE_ID_PARIS)
+        val creationDate2 = ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 11, 30), ZONE_ID_PARIS)
+        val creationDate3 = ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 17, 30), ZONE_ID_PARIS)
 
-        val order2 = createOrder(creationDate2, start2)
+        val order1 = orderPlaced.copy(creationDateTime = creationDate1, pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = startDateTimeForTwoOrders))
 
-        val order3 = createOrder(creationDate3, start1)
+        val order2 = orderPlaced.copy(creationDateTime = creationDate2, pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = start2))
+
+        val order3 = orderPlaced.copy(creationDateTime = creationDate3, pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = startDateTimeForTwoOrders))
 
         val orders = listOf<OrderPlaced>(order1, order2, order3)
 
@@ -68,7 +69,7 @@ class OrderPlacedTest {
     @Test
     fun should_delegate_pickup_time_order() {
         val start = ZonedDateTime.parse("2017-03-04T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME)
-        val order = createOrder(start, start)
+        val order = orderPlaced.copy(pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = start))
         Truth.assertThat(order.pickupDateTime).isEqualTo(start)
     }
 
@@ -85,7 +86,6 @@ class OrderPlacedTest {
         val timeSlotWithZoneId = TimeSlot(startDateWithZoneId, endDateWithZoneId)
         //when
         val isTimeSlotEqual = timeSlotWithOffset.equals(timeSlotWithZoneId)
-        val isStringEqual = timeSlotWithOffset.toString() == timeSlotWithZoneId.toString()
 
         //then
         Truth.assertThat(startDateWithOffset != startDateWithZoneId).isTrue()
@@ -211,18 +211,24 @@ class OrderPlacedTest {
         Truth.assertThat(isEqual).isFalse()
     }
 
-    private fun createOrder(creationDateTime: ZonedDateTime, pickupDateTime: ZonedDateTime): OrderPlaced {
-        return OrderPlaced("name",
-                           Store.AccessMode.DRIVE,
-                           Status.CONFIRMED,
-                           creationDateTime,
-                           3,
-                           TimeSlot(pickupDateTime,
-                                    pickupDateTime),
-                           null,
-                           PaymentOption(Method.CARD, Type.TERMINAL),
-                           35.5,
-                           currency = Currency.getInstance("EUR"))
+    @Test
+    fun should_suffix_store_name_with_intermarche() {
+        //given
+        val order = orderPlaced.copy(storeName = "a_store_name")
+        //then
+        Truth.assertThat(order.storeLabel).isEqualTo("Intermarché a_store_name")
     }
+
+    private val orderPlaced = OrderPlaced("a_store_name",
+                                          Store.AccessMode.DRIVE,
+                                          Status.CONFIRMED,
+                                          ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 9, 30), ZONE_ID_PARIS),
+                                          3,
+                                          TimeSlot(ZonedDateTime.of(LocalDateTime.of(2017, 3, 4, 10, 30), ZONE_ID_PARIS),
+                                                   ZonedDateTime.of(LocalDateTime.of(2017, 3, 4, 12, 30), ZONE_ID_PARIS)),
+                                          null,
+                                          PaymentOption(Method.CARD, Type.TERMINAL),
+                                          35.5,
+                                          currency = Currency.getInstance("EUR"))
 
 }

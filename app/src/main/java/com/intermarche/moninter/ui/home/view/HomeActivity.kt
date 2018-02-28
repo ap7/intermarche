@@ -7,12 +7,12 @@ import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.log.reportException
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.StoreDetailActivity
@@ -52,7 +52,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
 
     private val pendingOrderViewManager by lazy {
         PendingOrderViewManager(findViewById<View>(R.id.home_pending_order),
-                                { /* Handle click on order*/ })
+                                { goTo(OrderDetailActivity.createIntent(this, it)) })
     }
 
     private val disposables = CompositeDisposable()

@@ -1,0 +1,83 @@
+package com.intermarche.moninter.ui.order
+
+import com.google.common.truth.Truth
+import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption
+import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption.Method
+import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption.Type
+import com.intermarche.moninter.system.AndroidResources
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import java.util.Locale
+
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
+class UiOrderDetailsRecapTest {
+
+    val data = Data()
+    private val resources = AndroidResources(RuntimeEnvironment.application)
+
+    @Test
+    fun should_format_pickup_date_time_label() {
+        //given
+        val order = data.domain.orders[0]
+        val expected = "Lundi 06/03 à 10:00"
+
+        //then
+        Truth.assertThat(order.toPickUpDateTimeLabel(Locale.FRANCE)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_format_terminal_payment_label() {
+        //given
+        val order = data.domain.orders[0].copy(paymentOption = PaymentOption(Method.CARD, Type.TERMINAL))
+        val expected = "Paiement à la borne"
+
+        //then
+        Truth.assertThat(order.toPaymentLabel(resources)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_format_online_payment_label() {
+        //given
+        val order = data.domain.orders[0].copy(paymentOption = PaymentOption(Method.CARD, Type.ONLINE))
+        val expected = "Paiement en ligne"
+
+        //then
+        Truth.assertThat(order.toPaymentLabel(resources)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_format_pickup_payment_label() {
+        //given
+        val order = data.domain.orders[0].copy(paymentOption = PaymentOption(Method.CARD, Type.PICKUP))
+        val expected = "Paiement à la réception"
+
+        //then
+        Truth.assertThat(order.toPaymentLabel(resources)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_format_delivery_payment_label() {
+        //given
+        val order = data.domain.orders[0].copy(paymentOption = PaymentOption(Method.CARD, Type.DELIVERY))
+        val expected = "Paiement à la livraison"
+
+        //then
+        Truth.assertThat(order.toPaymentLabel(resources)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_format_cart_details() {
+        //given
+        val order = data.domain.orders[0]
+        val expected = "10 articles - 35,95 €"
+
+        //then
+        Truth.assertThat(order.toCartDetails(resources, Locale.FRANCE)).isEqualTo(expected)
+    }
+
+}

@@ -6,7 +6,6 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
         <variable
             name="model"
             type="com.intermarche.moninter.ui.store.StoreDetailViewModel"/>
@@ -18,7 +17,7 @@
         android:layout_height="match_parent"
         android:background="@android:color/white"
         android:orientation="vertical"
-        tools:context="com.intermarche.moninter.ui.store.StoreDetailActivity">
+        tools:context=".ui.store.StoreDetailActivity">
 
         <android.support.v7.widget.Toolbar
             android:id="@+id/toolbar"

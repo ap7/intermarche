@@ -190,6 +190,7 @@
                   android:label="@string/signup_pro_title"/>
         <activity android:name=".ui.checkout.signup.CheckoutSignUpSuccessActivity"
                   android:label="@string/signup_success_title"/>
+        <activity android:name=".ui.order.OrderDetailActivity"/>
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"

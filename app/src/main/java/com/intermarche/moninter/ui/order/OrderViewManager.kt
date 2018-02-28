@@ -6,6 +6,8 @@ import android.support.v7.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
+import com.intermarche.moninter.core.toStatusColorRes
+import com.intermarche.moninter.core.toStatusLabel
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.storeLabel
 import com.intermarche.moninter.system.AndroidResources
@@ -52,7 +54,9 @@ class OrderViewManager(private val view: RecyclerView) {
 
 fun OrderPlaced.toUiOrderDetailsRecap(resources: AndroidResources,
                                       locale: Locale = Locale.getDefault()): UiOrderDetailsRecap {
-    return UiOrderDetailsRecap(this,
+    return UiOrderDetailsRecap(recapItem = this,
+                               statusLabel = toStatusLabel(resources),
+                               statusColorRes = toStatusColorRes(),
                                pickUpDateTime = toPickUpDateTimeLabel(locale),
                                accessModeLabel = deliveryMethod.toLabel(resources),
                                accessModeImageRes = deliveryMethod.toImageRes(),

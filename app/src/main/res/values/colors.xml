@@ -25,4 +25,8 @@
     <color name="benefit_loyalty_card">#56a559</color>
     <color name="benefit_bundle_discount">#7a0d9b</color>
     <color name="benefit_bundle_discount_highlight_text">#fff35f</color>
+
+    <color name="order_status_pending">@color/orange_flash_sell</color>
+    <color name="order_status_confirmed">#FF8CBD32</color>
+    <color name="order_status_canceled">@color/accent</color>
 </resources>

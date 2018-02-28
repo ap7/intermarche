@@ -10,6 +10,8 @@ import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
 
 data class UiOrderDetailsRecap(val recapItem: OrderPlaced,
+                               val statusLabel: String,
+                               val statusColorRes: Int,
                                val pickUpDateTime: String,
                                val accessModeLabel: String,
                                val accessModeImageRes: Int,

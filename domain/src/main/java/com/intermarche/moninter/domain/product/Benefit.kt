@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.product
 import android.os.Parcelable
 import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.ZonedDateTime
+import kotlin.math.min
 
 interface Benefit : Parcelable {
 
@@ -18,8 +19,10 @@ interface Discount : Benefit {
     override val isDiscount: Boolean
         get() = true
 
-    val unitAmount: Double
-        get() = 0.0
+    val unitAmount: Double?
+        get() = null
+
+    fun computeDiscount(productCount: Int): Double
 }
 
 // Avantage Carte
@@ -45,6 +48,8 @@ data class ImmediateReduction(val type: BenefitType,
 
     @Transient
     override val unitAmount = amount
+
+    override fun computeDiscount(productCount: Int) = productCount * amount
 }
 
 // Lot Virtuel Homogène
@@ -58,6 +63,11 @@ data class BundleDiscount(val type: Type,
 
     override val maxAllowedProductCount: Int?
         get() = if (maxAllowedCount == null) null else maxAllowedCount * bundleSize
+
+    override fun computeDiscount(productCount: Int): Double {
+        val bundleCount = (productCount / bundleSize).toInt()
+        return amount * if (maxAllowedCount == null) bundleCount else min(bundleCount, maxAllowedCount)
+    }
 
     enum class Type { AMOUNT, PERCENTAGE, UNIT }
 }

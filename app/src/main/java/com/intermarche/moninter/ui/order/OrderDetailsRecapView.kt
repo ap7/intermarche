@@ -5,8 +5,11 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.tint
 
 class OrderDetailsRecapView(override val view: View) : ViewHolderDelegate<UiOrderDetailsRecap> {
+    private val statusView = view.findViewById<TextView>(R.id.order_detail_status)
     private val pickupDateTimeView = view.findViewById<TextView>(R.id.order_detail_slot)
     private val accessModeImageView = view.findViewById<ImageView>(R.id.order_detail_access_mode_img)
     private val accessModeLabelView = view.findViewById<TextView>(R.id.order_detail_access_mode_label)
@@ -23,5 +26,10 @@ class OrderDetailsRecapView(override val view: View) : ViewHolderDelegate<UiOrde
         storeLabelView.text = item.storeLabel
         paymentLabelView.text = item.paymentLabel
         cartRecapView.text = item.cartDetails
+        statusView.apply {
+            compoundDrawablesRelative[0].tint(view.context.getColorCompat(R.color.white))
+            setBackgroundResource(item.statusColorRes)
+            text = item.statusLabel
+        }
     }
 }

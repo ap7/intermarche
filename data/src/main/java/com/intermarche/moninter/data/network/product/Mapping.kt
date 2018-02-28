@@ -24,7 +24,7 @@ internal fun ProductJson.toProduct(): Product {
         Timber.w(e)
         null
     } ?: emptyList()
-    val hasUnitDiscount = benefits.isNotEmpty() && benefits.all { it.isDiscount && (it as Discount).unitAmount > 0 }
+    val hasUnitDiscount = benefits.isNotEmpty() && benefits.all { it.isDiscount && (it as Discount).unitAmount != null }
     val initialPrice = if (hasUnitDiscount) strikethroughPrice!! else price
     return Product(ean13 = ean13,
                    brand = brand.nullIfEmpty(),

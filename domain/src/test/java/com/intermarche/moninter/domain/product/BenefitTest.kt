@@ -159,7 +159,7 @@ class BenefitTest {
         val discounts = listOf(data.amountImmediateReduction,
                                data.percentageImmediateReduction)
         // Then
-        discounts.forEach { Truth.assertThat(it.unitAmount).isGreaterThan(0.0) }
+        discounts.forEach { Truth.assertThat(it.unitAmount).isNotNull() }
     }
 
     @Test
@@ -169,7 +169,58 @@ class BenefitTest {
                                data.percentageBundleDiscount,
                                data.unitBundleDiscount)
         // Then
-        discounts.forEach { Truth.assertThat(it.unitAmount).isEqualTo(0.0) }
+        discounts.forEach { Truth.assertThat(it.unitAmount).isNull() }
+    }
+
+    @Test
+    fun should_immediate_reduction_compute_discount() {
+        // Given
+        val expected = 72.0
+        val discount = data.percentageImmediateReduction.copy(amount = 12.0)
+        val productCount = 6
+        // When
+        val discountAmount = discount.computeDiscount(productCount)
+        // Then
+        Truth.assertThat(discountAmount).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_bundle_discount_compute_discount_for_exactly_one_bundle() {
+        // Given
+        val expected = 12.0
+        val discount = data.percentageBundleDiscount.copy(amount = 12.0,
+                                                          bundleSize = 3)
+        val productCount = 3
+        // When
+        val discountAmount = discount.computeDiscount(productCount)
+        // Then
+        Truth.assertThat(discountAmount).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_bundle_discount_compute_discount_for_more_than_allowed() {
+        // Given
+        val expected = 36.0
+        val discount = data.percentageBundleDiscount.copy(amount = 12.0,
+                                                          bundleSize = 3)
+        val productCount = 24
+        // When
+        val discountAmount = discount.computeDiscount(productCount)
+        // Then
+        Truth.assertThat(discountAmount).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_bundle_discount_compute_discount_for_a_factor_of_bundle() {
+        // Given
+        val expected = 12.0
+        val discount = data.percentageBundleDiscount.copy(amount = 12.0,
+                                                          bundleSize = 3)
+        val productCount = 4
+        // When
+        val discountAmount = discount.computeDiscount(productCount)
+        // Then
+        Truth.assertThat(discountAmount).isEqualTo(expected)
     }
 
     @Test

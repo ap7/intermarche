@@ -39,6 +39,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
 
     private var listener: OnDialogInteractionListener? = null
     private lateinit var recyclerView: RecyclerView
+    private lateinit var quantityContent: QuantityContent
 
     companion object {
         private val TAG = QuantityPickerDialog::class.java.canonicalName
@@ -115,8 +116,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         view.findViewById<RecyclerView>(R.id.search_quantity_picker_recylcerview)?.apply {
             val context = this.context
             recyclerView = this
-            val footerQuantityString = product.stock.let { resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, it, it) }
-            val items = QuantityContent.getItems(product, footerQuantityString)
+            val items = quantityContent.getItems(product)
             this@QuantityPickerDialog.adapter.setData(items)
 
             layoutManager = SmoothScrollLinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
@@ -158,6 +158,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         } else {
             throw RuntimeException(context!!.toString() + " must implement OnQuantityPickerListener")
         }
+        quantityContent = QuantityContent(context.applicationContext)
     }
 
     override fun onDetach() {

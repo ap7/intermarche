@@ -38,7 +38,8 @@ class MappingTest {
         val reduction = ImmediateReduction(type = BenefitType.PERCENTAGE,
                                            value = 60.0,
                                            amount = 6.0,
-                                           expirationDate = ZonedDateTime.now())
+                                           expirationDate = ZonedDateTime.now(),
+                                           maxAllowedCount = 3)
         val expectedLeftText = "60%"
         val expectedRightText = "de remise\nimmédiate"
         // When
@@ -54,7 +55,8 @@ class MappingTest {
         val reduction = ImmediateReduction(type = BenefitType.AMOUNT,
                                            value = 2.0,
                                            amount = 2.0,
-                                           expirationDate = ZonedDateTime.now())
+                                           expirationDate = ZonedDateTime.now(),
+                                           maxAllowedCount = 3)
         val expectedLeftText = "2 €"
         val expectedRightText = "de remise\nimmédiate"
         // When
@@ -70,7 +72,8 @@ class MappingTest {
         val reduction = ImmediateReduction(type = BenefitType.AMOUNT,
                                            value = 2.3,
                                            amount = 2.3,
-                                           expirationDate = ZonedDateTime.now())
+                                           expirationDate = ZonedDateTime.now(),
+                                           maxAllowedCount = 3)
         val expectedLeftText = "2,30 €"
         val expectedRightText = "de remise\nimmédiate"
         // When
@@ -86,7 +89,8 @@ class MappingTest {
         val benefit = LoyaltyCardBenefit(type = BenefitType.PERCENTAGE,
                                          value = 60.0,
                                          amount = 6.0,
-                                         expirationDate = ZonedDateTime.now())
+                                         expirationDate = ZonedDateTime.now(),
+                                         maxAllowedCount = 3)
         val expectedLeftText = "60%"
         val expectedRightText = "cumulés sur\nvotre carte"
         // When
@@ -102,7 +106,8 @@ class MappingTest {
         val benefit = LoyaltyCardBenefit(type = BenefitType.AMOUNT,
                                          value = 2.0,
                                          amount = 2.0,
-                                         expirationDate = ZonedDateTime.now())
+                                         expirationDate = ZonedDateTime.now(),
+                                         maxAllowedCount = 3)
         val expectedLeftText = "2 €"
         val expectedRightText = "cumulés sur\nvotre carte"
         // When
@@ -118,7 +123,8 @@ class MappingTest {
         val benefit = LoyaltyCardBenefit(type = BenefitType.AMOUNT,
                                          value = 2.3,
                                          amount = 2.3,
-                                         expirationDate = ZonedDateTime.now())
+                                         expirationDate = ZonedDateTime.now(),
+                                         maxAllowedCount = 3)
         val expectedLeftText = "2,30 €"
         val expectedRightText = "cumulés sur\nvotre carte"
         // When
@@ -134,7 +140,8 @@ class MappingTest {
         val benefit = LoyaltyCardBenefit(type = BenefitType.AMOUNT,
                                          value = 1.2,
                                          amount = 1.2,
-                                         expirationDate = ZonedDateTime.now())
+                                         expirationDate = ZonedDateTime.now(),
+                                         maxAllowedCount = 3)
         val expectedLeftText = "1,20 €"
         val expectedRightText = "cumulé sur\nvotre carte"
         // When
@@ -151,7 +158,8 @@ class MappingTest {
                                      value = 60.0,
                                      amount = 6.0,
                                      bundleSize = 3,
-                                     expirationDate = ZonedDateTime.now())
+                                     expirationDate = ZonedDateTime.now(),
+                                     maxAllowedCount = 3)
         val expectedLeftText = "-60%"
         val expectedRightText = "sur le\n3ème"
         // When
@@ -168,7 +176,8 @@ class MappingTest {
                                      value = 2.3,
                                      amount = 2.3,
                                      bundleSize = 3,
-                                     expirationDate = ZonedDateTime.now())
+                                     expirationDate = ZonedDateTime.now(),
+                                     maxAllowedCount = 3)
         val expectedLeftText = "-2,30 €"
         val expectedRightText = "sur le\n3ème"
         // When
@@ -185,7 +194,8 @@ class MappingTest {
                                      value = 2.0,
                                      amount = 2.3,
                                      bundleSize = 5,
-                                     expirationDate = ZonedDateTime.now())
+                                     expirationDate = ZonedDateTime.now(),
+                                     maxAllowedCount = 3)
         val expectedLeftText = "3+2"
         val expectedRightText = "gratuit"
         // When

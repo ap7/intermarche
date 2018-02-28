@@ -14,4 +14,19 @@ class NumberExtensionsTest {
     fun should_double_without_decimal_be_int() {
         Truth.assertThat(2.0.isInt()).isTrue()
     }
+
+    @Test
+    fun should_null_not_be_less_than_other() {
+        Truth.assertThat(null.isLessThan(4)).isFalse()
+    }
+
+    @Test
+    fun should_2_be_less_than_4() {
+        Truth.assertThat(2.isLessThan(4)).isTrue()
+    }
+
+    @Test
+    fun should_4_not_be_less_than_2() {
+        Truth.assertThat(4.isLessThan(2)).isFalse()
+    }
 }

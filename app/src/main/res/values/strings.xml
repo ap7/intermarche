@@ -286,6 +286,7 @@
     <string name="product_list_header_filter">Filtrer</string>
     <string name="product_list_header_sort">Trier</string>
 
+    <string name="quantity_picker_benefit_max">Promotion limitée à %d produits</string>
     <plurals name="quantity_picker_insufficient_stock">
         <item quantity="zero">Bientôt disponible</item>
         <item quantity="one">Plus que %d disponible</item>

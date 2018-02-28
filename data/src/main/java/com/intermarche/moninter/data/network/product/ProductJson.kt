@@ -35,5 +35,6 @@ data class ProductJson(
                            @SerializedName("valeur") val value: Double?,
                            @SerializedName("remise") val discount: Double,
                            @SerializedName("dateFin") val endDate: String,
-                           @SerializedName("quantiteLot") val bundleSize: Int?)
+                           @SerializedName("quantiteLot") val bundleSize: Int?,
+                           @SerializedName("maxDeclenchement") val maxAllowedCount: Int?)
 }

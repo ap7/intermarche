@@ -4,15 +4,15 @@ import org.threeten.bp.ZonedDateTime
 
 class Data {
 
-    val amountImmediateReduction = ImmediateReduction(BenefitType.AMOUNT, 2.5, 2.5, ZonedDateTime.now())
-    val percentageImmediateReduction = ImmediateReduction(BenefitType.PERCENTAGE, 60.0, 1.0, ZonedDateTime.now())
+    val amountImmediateReduction = ImmediateReduction(BenefitType.AMOUNT, 2.5, 2.5, 3, ZonedDateTime.now())
+    val percentageImmediateReduction = ImmediateReduction(BenefitType.PERCENTAGE, 60.0, 1.0, 3, ZonedDateTime.now())
     val discountList1 = listOf(amountImmediateReduction)
     val discountList2 = listOf(listOf(percentageImmediateReduction))
-    val amountLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.AMOUNT, 2.5, 2.5, ZonedDateTime.now())
-    val percentageLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.PERCENTAGE, 60.0, 1.0, ZonedDateTime.now())
-    val percentageBundleDiscount = BundleDiscount(BundleDiscount.Type.PERCENTAGE, 30.0, 2.5, 3, ZonedDateTime.now())
-    val amountBundleDiscount = BundleDiscount(BundleDiscount.Type.AMOUNT, 2.5, 2.5, 3, ZonedDateTime.now())
-    val unitBundleDiscount = BundleDiscount(BundleDiscount.Type.UNIT, 1.0, 2.5, 3, ZonedDateTime.now())
+    val amountLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.AMOUNT, 2.5, 2.5, 3, ZonedDateTime.now())
+    val percentageLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.PERCENTAGE, 60.0, 1.0, 3, ZonedDateTime.now())
+    val percentageBundleDiscount = BundleDiscount(BundleDiscount.Type.PERCENTAGE, 30.0, 2.5, 3, 3, ZonedDateTime.now())
+    val amountBundleDiscount = BundleDiscount(BundleDiscount.Type.AMOUNT, 2.5, 2.5, 3, 3, ZonedDateTime.now())
+    val unitBundleDiscount = BundleDiscount(BundleDiscount.Type.UNIT, 1.0, 2.5, 3, 3, ZonedDateTime.now())
     val benefitList1 = listOf(amountLoyaltyCardBenefit)
 
     val product = Product(ean13 = "3571492480009",

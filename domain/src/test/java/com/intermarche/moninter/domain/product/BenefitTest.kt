@@ -171,6 +171,40 @@ class BenefitTest {
         // Then
         discounts.forEach { Truth.assertThat(it.unitAmount).isEqualTo(0.0) }
     }
+
+    @Test
+    fun should_immediate_reduction_have_max_allowed_product_count_equal_to_max_allowed_count() {
+        // Given
+        val expected = 12
+        val benefit = data.amountImmediateReduction.copy(maxAllowedCount = 12)
+        // When
+        val maxAllowedProductCount = benefit.maxAllowedProductCount
+        // Then
+        Truth.assertThat(maxAllowedProductCount).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_loyalty_card_benefit_have_max_allowed_product_count_equal_to_max_allowed_count() {
+        // Given
+        val expected = 12
+        val benefit = data.amountLoyaltyCardBenefit.copy(maxAllowedCount = 12)
+        // When
+        val maxAllowedProductCount = benefit.maxAllowedProductCount
+        // Then
+        Truth.assertThat(maxAllowedProductCount).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_bundle_discount_have_max_allowed_product_count_equal_to_max_allowed_count_times_bundle_size() {
+        // Given
+        val expected = 48
+        val benefit = data.amountBundleDiscount.copy(maxAllowedCount = 12,
+                                                     bundleSize = 4)
+        // When
+        val maxAllowedProductCount = benefit.maxAllowedProductCount
+        // Then
+        Truth.assertThat(maxAllowedProductCount).isEqualTo(expected)
+    }
 }
 
 @Parcelize

@@ -24,13 +24,13 @@ class MemoryProductSearchRepository() : ProductSearchRepository {
 
 private val expirationDate = ZonedDateTime.now().plusDays(4)
 private const val PRODUCT_PRICE = 20.0
-private val amountImmediateReduction = ImmediateReduction(BenefitType.AMOUNT, 2.5, 2.5, expirationDate)
-private val percentageImmediateReduction = ImmediateReduction(BenefitType.PERCENTAGE, 30.0, 6.0, expirationDate)
-private val amountLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.AMOUNT, 1.5, 1.5, expirationDate)
-private val percentageLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.PERCENTAGE, 30.0, 6.0, expirationDate)
-private val percentageBundleDiscount = BundleDiscount(BundleDiscount.Type.PERCENTAGE, 60.0, 1.0, 3, expirationDate)
-private val amountBundleDiscount = BundleDiscount(BundleDiscount.Type.AMOUNT, 2.5, 2.5, 3, expirationDate)
-private val unitBundleDiscount = BundleDiscount(BundleDiscount.Type.UNIT, 1.0, 2.5, 3, expirationDate)
+private val amountImmediateReduction = ImmediateReduction(BenefitType.AMOUNT, 2.5, 2.5, 3, expirationDate)
+private val percentageImmediateReduction = ImmediateReduction(BenefitType.PERCENTAGE, 30.0, 6.0, 3, expirationDate)
+private val amountLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.AMOUNT, 1.5, 1.5, 3, expirationDate)
+private val percentageLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.PERCENTAGE, 30.0, 6.0, 3, expirationDate)
+private val percentageBundleDiscount = BundleDiscount(BundleDiscount.Type.PERCENTAGE, 60.0, 1.0, 3, 3, expirationDate)
+private val amountBundleDiscount = BundleDiscount(BundleDiscount.Type.AMOUNT, 2.5, 2.5, 3, 3, expirationDate)
+private val unitBundleDiscount = BundleDiscount(BundleDiscount.Type.UNIT, 1.0, 2.5, 3, 3, expirationDate)
 private val product = Product(ean13 = "3571492480009",
                               volume = 130,
                               brand = "labeyrie",

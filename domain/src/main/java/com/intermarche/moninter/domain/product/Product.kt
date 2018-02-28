@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import kotlinx.android.parcel.Parcelize
 
+// TODO : Normaliser l'appellation "Quantity"
 @Parcelize
 data class Product(
         val ean13: String,
@@ -16,9 +17,9 @@ data class Product(
         val conditioning: String,
         val volume: Int,
         val initialPrice: Double,
-        val minQuantity: Int,
-        val maxQuantity: Int,
-        val quantityInterval: Int = 1,
+        val minQuantity: Int, // = valeur de l'incrément initial -> ex. 300g
+        val maxQuantity: Int,  // = nbre max d'articles dans le panier -> ex. 99
+        val quantityInterval: Int = 1, // = valeur de l'incrément -> ex. 150g
         val stock: Int,
         val type: ProductType,
         val priceUnitLabel: String,

@@ -63,17 +63,20 @@ internal fun ProductJson.BenefitJson.toBenefit(productPrice: Double) = when (cat
 private fun ProductJson.BenefitJson.toImmediateReduction(productPrice: Double) = ImmediateReduction(type = type.toType(),
                                                                                                     value = value ?: discount,
                                                                                                     amount = discount,
+                                                                                                    maxAllowedCount = maxAllowedCount,
                                                                                                     expirationDate = endDate.toZonedDateTime())
 
 private fun ProductJson.BenefitJson.toLoyaltyCardBenefit(productPrice: Double) = LoyaltyCardBenefit(type = type.toType(),
                                                                                                     value = value ?: discount,
                                                                                                     amount = discount,
+                                                                                                    maxAllowedCount = maxAllowedCount,
                                                                                                     expirationDate = endDate.toZonedDateTime())
 
 private fun ProductJson.BenefitJson.toBundleDiscount(productPrice: Double) = BundleDiscount(type = type.toBundleDiscountType(),
                                                                                             value = value ?: discount,
                                                                                             amount = discount,
                                                                                             bundleSize = bundleSize!!,
+                                                                                            maxAllowedCount = maxAllowedCount,
                                                                                             expirationDate = endDate.toZonedDateTime())
 
 private fun String.toType() = when (this) {

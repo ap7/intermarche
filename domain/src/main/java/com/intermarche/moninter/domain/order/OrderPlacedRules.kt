@@ -18,3 +18,9 @@ fun Collection<OrderPlaced>.nearestPickupTimeOrder(): OrderPlaced? {
 
 val OrderPlaced.pickupDateTime: ZonedDateTime
     get() = this.pickupTimeSlot.start
+
+/**
+ * Temporary rule, until store details/address are added in the ws response
+ */
+val OrderPlaced.storeLabel: String
+    get() = "Intermarché $storeName"

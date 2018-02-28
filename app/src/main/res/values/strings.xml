@@ -17,6 +17,8 @@
     <string name="validate">Valider</string>
     <string name="error_ws">Une erreur est survenue</string>
 
+    <string name="order_details_activity_title">Commande du %s</string>
+
     <string name="order_status_pending_validation">En attente de validation</string>
     <string name="order_status_confirmed">Validée</string>
     <string name="order_status_in_preparation">En préparation</string>
@@ -519,7 +521,7 @@
     <string name="shopping_cart_validation_warning_dialog_title">Avertissement</string>
     <string name="shopping_cart_validation_warning_dialog_msg">Attention, vous n\'avez pas atteint le minimum de commande de %s</string>
     <string name="shopping_cart_no_options_warning_dialog_msg">Pas d\'options de livraison disponibles</string>
-    <plurals name="shopping_cart_footer_item_count">
+    <plurals name="shopping_cart_item_count">
         <item quantity="zero">%d article</item>
         <item quantity="one">%d article</item>
         <item quantity="other">%d articles</item>

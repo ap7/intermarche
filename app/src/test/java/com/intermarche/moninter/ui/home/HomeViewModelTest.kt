@@ -15,7 +15,6 @@ import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.fullMock
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
@@ -28,7 +27,7 @@ import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import com.intermarche.moninter.ui.home.Data as orderData
+import com.intermarche.moninter.ui.order.Data as orderData
 import com.intermarche.moninter.ui.product.Data as productData
 import com.intermarche.moninter.ui.store.Data as storeData
 

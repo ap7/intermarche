@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.home
+package com.intermarche.moninter.ui.order
 
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
@@ -9,7 +9,7 @@ import java.util.Currency
 
 class Data {
 
-    val domain by lazy { Data.Domain() }
+    val domain by lazy { Domain() }
 
     class Domain {
 

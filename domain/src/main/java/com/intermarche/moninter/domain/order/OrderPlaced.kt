@@ -1,10 +1,12 @@
 package com.intermarche.moninter.domain.order
 
+import android.os.Parcelable
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.ZonedDateTime
 import java.util.Currency
 
-
+@Parcelize
 data class OrderPlaced(
         val storeName: String,
         val deliveryMethod: AccessMode,
@@ -15,10 +17,10 @@ data class OrderPlaced(
         val deliveryDateTime: ZonedDateTime?,
         val paymentOption: PaymentOption,
         val totalPayable: Double,
-        val currency: Currency) {
+        val currency: Currency) : Parcelable {
 
-    data class TimeSlot(val start: ZonedDateTime, val end: ZonedDateTime) {
-
+    @Parcelize
+    data class TimeSlot(val start: ZonedDateTime, val end: ZonedDateTime) : Parcelable {
         override fun equals(other: Any?): Boolean {
             if (this === other) return true
             if (other == null || javaClass != other.javaClass) return false
@@ -29,7 +31,8 @@ data class OrderPlaced(
         override fun hashCode() = 31 * start.hashCode() + end.hashCode()
     }
 
-    data class PaymentOption(val method: PaymentOption.Method, val type: PaymentOption.Type) {
+    @Parcelize
+    data class PaymentOption(val method: PaymentOption.Method, val type: PaymentOption.Type) : Parcelable {
         enum class Type { TERMINAL, ONLINE, PICKUP, DELIVERY }
         enum class Method { CARD, CHECK, NONE }
     }

@@ -35,9 +35,9 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
 
     override fun setTitle(titleId: Int) {
         super.setTitle(titleId)
-        supportActionBar?.let {
-            it.setTitle(titleId)
-            it.setDisplayShowTitleEnabled(true)
+        supportActionBar?.apply {
+            setTitle(titleId)
+            setDisplayShowTitleEnabled(true)
         }
     }
 

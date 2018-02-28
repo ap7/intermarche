@@ -9,7 +9,7 @@ import retrofit2.http.Query
 
 interface StoreApi {
 
-    @GET("pdvs/v2/pdvs")
+    @GET("pdvs/v2/pdvs/zone")
     fun search(@Query("nw_lat") latNW: Double,
                @Query("nw_lon") lonNW: Double,
                @Query("se_lat") latSE: Double,

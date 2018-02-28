@@ -18,8 +18,6 @@ kapt {
     generateStubs = true
 }
 
-android.defaultConfig.manifestPlaceholders = ['appAuthRedirectScheme': 'com.intermarche.moninter']
-
 android {
     compileSdkVersion 26
     buildToolsVersion "26.0.2"
@@ -54,6 +52,8 @@ android {
         buildConfigField "String", "APP_PROSPECTUS_API_BASE_URL", "\"https://intermarche.webalogues.fr/\""
 
         ext.betaDistributionGroupAliases = "RED"
+
+        manifestPlaceholders = ['appAuthRedirectScheme': 'com.intermarche.moninter']
 
         multiDexEnabled true
     }

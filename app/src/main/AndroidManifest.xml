@@ -192,10 +192,6 @@
                   android:label="@string/signup_success_title"/>
 
         <meta-data
-            android:name="io.fabric.ApiKey"
-            android:value="43af9f7a640c2f8d96fb453a234a4476c696494f"/>
-
-        <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyACQfy5KpxjY-ejVtYLQd1EO2flk5EkAJ0"/>
 

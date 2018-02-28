@@ -94,7 +94,7 @@ private fun String.toBundleDiscountType() = when (this) {
 
 private const val BENEFIT_CATEGORY_IMMEDIATE_REDUCTION = "RI"
 private const val BENEFIT_CATEGORY_LOYALTY = "AC"
-private const val BENEFIT_CATEGORY_BUNDLE = "LVH"
+private const val BENEFIT_CATEGORY_BUNDLE = "LV"
 private const val BENEFIT_TYPE_PERCENTAGE = "PCT"
 private const val BENEFIT_TYPE_AMOUNT = "DEVISE"
 private const val BENEFIT_TYPE_UNIT = "UNITE"

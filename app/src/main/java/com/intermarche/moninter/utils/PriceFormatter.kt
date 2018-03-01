@@ -9,6 +9,11 @@ import java.util.concurrent.ConcurrentHashMap
 
 object PriceFormatter {
 
+    fun format(locale: Locale, currency: Currency, price: Double, round: Boolean) = format(locale,
+                                                                                           currency,
+                                                                                           price,
+                                                                                           if (round && price.isInt()) 0 else 2)
+
     fun format(locale: Locale, currency: Currency, price: Double, fractionDigits: Int = 2): String {
         val currencyNumberFormat = NumberFormat.getCurrencyInstance(locale)
         // Currency instance is NOT thread safe, AND instance is shared and can't be helped...

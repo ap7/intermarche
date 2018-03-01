@@ -46,6 +46,12 @@ class PriceFormatterTest {
     }
 
     @Test
+    fun should_round_to_integer() {
+        val formattedPrice = PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), 7.00, true)
+        Truth.assertThat(formattedPrice).isEqualTo("7 €")
+    }
+
+    @Test
     fun should_round_up_price_without_currency() {
         val formattedPrice = PriceFormatter.format(Locale.FRANCE, 7.986)
         Truth.assertThat(formattedPrice).isEqualTo("7,99")

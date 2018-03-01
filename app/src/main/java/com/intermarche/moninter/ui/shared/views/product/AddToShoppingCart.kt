@@ -1,0 +1,44 @@
+package com.intermarche.moninter.ui.shared.views.product
+
+import android.content.Context
+import android.support.v7.app.AlertDialog
+import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.domain.product.BundleDiscount
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.discount
+import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.shared.views.benefit.toText
+import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.utils.PriceFormatter
+import java.util.Locale
+
+
+fun Context.addToShoppingCart(product: Product,
+                              action: (Int) -> Unit): AlertDialog? {
+    with(product.discount) {
+        if (this is BundleDiscount) {
+            return showBundleDiscountDialog(this, action)
+        } else {
+            action(1)
+            return null
+        }
+    }
+}
+
+private fun Context.showBundleDiscountDialog(discount: BundleDiscount,
+                                             addToShoppingCart: (Int) -> Unit,
+                                             resources: AndroidResources = AndroidResources(this)) = showAlertDialog {
+    setTitle(discount.toText(resources, Locale.getDefault(), currency))
+    setMessage(getString(R.string.shopping_cart_add_bundle_dialog_message,
+                         PriceFormatter.format(Locale.getDefault(), currency, discount.amount, round = true),
+                         discount.bundleSize))
+    setPositiveButton(R.string.shopping_cart_add_bundle_dialog_button_ok) { dialog, _ ->
+        addToShoppingCart(discount.bundleSize)
+        dialog.dismiss()
+    }
+    setNegativeButton(R.string.shopping_cart_add_bundle_dialog_button_no) { dialog, _ ->
+        addToShoppingCart(1)
+        dialog.dismiss()
+    }
+}

@@ -188,7 +188,25 @@ class MappingTest {
     }
 
     @Test
-    fun should_unit_bundle_discount_mapped_for_ui() {
+    fun should_unit_bundle_discount_with_one_free_mapped_for_ui() {
+        // Given
+        val benefit = BundleDiscount(type = BundleDiscount.Type.UNIT,
+                                     value = 1.0,
+                                     amount = 2.3,
+                                     bundleSize = 5,
+                                     expirationDate = ZonedDateTime.now(),
+                                     maxAllowedCount = 3)
+        val expectedLeftText = "4+1"
+        val expectedRightText = "gratuit"
+        // When
+        val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
+        // Then
+        Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
+        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+    }
+
+    @Test
+    fun should_unit_bundle_discount_with_many_free_mapped_for_ui() {
         // Given
         val benefit = BundleDiscount(type = BundleDiscount.Type.UNIT,
                                      value = 2.0,
@@ -197,7 +215,7 @@ class MappingTest {
                                      expirationDate = ZonedDateTime.now(),
                                      maxAllowedCount = 3)
         val expectedLeftText = "3+2"
-        val expectedRightText = "gratuit"
+        val expectedRightText = "gratuits"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then

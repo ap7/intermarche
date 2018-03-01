@@ -14,7 +14,6 @@ import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withColor
-import com.intermarche.moninter.utils.isInt
 import java.util.Currency
 import java.util.Locale
 
@@ -38,23 +37,26 @@ fun Benefit.toUiBenefit(resources: AndroidResources,
     else -> throw IllegalArgumentException("Unknown benefit $this")
 }
 
+fun BundleDiscount.toText(resources: AndroidResources, locale: Locale, currency: Currency)
+        = "${toLeftText(resources, locale, currency)} ${toRightText(resources)}".replace("\n", " ")
+
 private fun ImmediateReduction.toLeftText(resources: AndroidResources, locale: Locale, currency: Currency) = toLeftText(type, value, resources, locale, currency)
 private fun LoyaltyCardBenefit.toLeftText(resources: AndroidResources, locale: Locale, currency: Currency) = toLeftText(type, value, resources, locale, currency)
 private fun toLeftText(type: BenefitType, value: Double, resources: AndroidResources, locale: Locale, currency: Currency): String = when (type) {
     BenefitType.PERCENTAGE -> resources.getString(R.string.benefit_percentage_format, "${value.toInt()}")
-    BenefitType.AMOUNT -> PriceFormatter.format(locale, currency, value, if (value.isInt()) 0 else 2)
+    BenefitType.AMOUNT -> PriceFormatter.format(locale, currency, value, round = true)
 }
 
 private fun BundleDiscount.toLeftText(resources: AndroidResources, locale: Locale, currency: Currency) = when (type) {
     BundleDiscount.Type.PERCENTAGE -> "-" + resources.getString(R.string.benefit_percentage_format, value.toInt())
-    BundleDiscount.Type.AMOUNT -> "-${PriceFormatter.format(locale, currency, value, if (value.isInt()) 0 else 2)}"
+    BundleDiscount.Type.AMOUNT -> "-${PriceFormatter.format(locale, currency, value, round = true)}"
     BundleDiscount.Type.UNIT -> resources.getString(R.string.benefit_unit_format, paidUnits, freeUnits).toHtmlSpanned()
 }
 
 private fun BundleDiscount.toRightText(resources: AndroidResources) = when (type) {
     BundleDiscount.Type.PERCENTAGE,
     BundleDiscount.Type.AMOUNT -> resources.getString(R.string.benefit_bundle_discount_text, "$bundleSize").toHtmlSpanned()
-    BundleDiscount.Type.UNIT -> resources.getString(R.string.benefit_bundle_discount_unit_text).toSpannable()
+    BundleDiscount.Type.UNIT -> resources.getPluralString(R.plurals.benefit_bundle_discount_unit_text, freeUnits).toSpannable()
             .withColor(resources.getColor(R.color.benefit_bundle_discount_highlight_text))
 }
 

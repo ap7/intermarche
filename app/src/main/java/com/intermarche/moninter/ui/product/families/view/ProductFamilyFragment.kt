@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.product.families.view
 import android.content.Context
 import android.os.Bundle
 import android.support.v4.app.Fragment
+import android.support.v7.app.AlertDialog
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -20,6 +21,7 @@ import com.intermarche.moninter.ui.product.families.ProductListResult
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
+import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.injector
@@ -50,6 +52,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     private lateinit var recyclerView: EmptyRecyclerView
     private lateinit var productListViewManager: ProductListViewManager
     private var delegate: Delegate? = null
+    private var dialog: AlertDialog? = null
 
 
     /* ***************** */
@@ -111,6 +114,8 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onPause() {
         disposables.clear()
+        dialog?.dismiss()
+        dialog = null
         super.onPause()
     }
 
@@ -120,7 +125,9 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     /* ***************** */
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
-        viewModel.addOrUpdateShoppingCart(model.product, 1)
+        dialog = activity.addToShoppingCart(model.product) { quantity ->
+            viewModel.addOrUpdateShoppingCart(model.product, quantity)
+        }
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {

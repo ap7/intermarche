@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.search.view
 import android.app.Activity
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import android.support.v7.app.AlertDialog
 import android.support.v7.widget.SearchView
 import android.support.v7.widget.SearchView.OnQueryTextListener
 import com.intermarche.moninter.R
@@ -18,6 +19,7 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogIn
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
+import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
@@ -48,6 +50,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private val snackbars = arrayListOf<Snackbar>()
 
     private lateinit var productListViewManager: ProductListViewManager
+    private var dialog: AlertDialog? = null
 
 
     /* ***************** */
@@ -127,12 +130,14 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-            .subscribe({ shoppingCartInfos ->shoppingCartView.update(shoppingCartInfos)},
-        { error -> Timber.w(error)})
+                .subscribe({ shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
+                           { error -> Timber.w(error) })
     }
 
     override fun onPause() {
         disposables.clear()
+        dialog?.dismiss()
+        dialog = null
         super.onPause()
     }
 
@@ -176,7 +181,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     /* ***************** */
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
-        viewModel.addOrUpdateShoppingCart(model.product, 1)
+        dialog = addToShoppingCart(model.product) { quantity ->
+            viewModel.addOrUpdateShoppingCart(model.product, quantity)
+        }
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {

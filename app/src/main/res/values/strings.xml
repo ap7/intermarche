@@ -12,6 +12,7 @@
     <string name="next">Suivant</string>
     <string name="ok">OK</string>
     <string name="no">Non</string>
+    <string name="yes">Oui</string>
     <string name="replace">Remplacer</string>
     <string name="retry">Réessayer</string>
     <string name="search">Chercher</string>
@@ -531,7 +532,7 @@
     <string name="shopping_cart_summary_empty">Panier</string>
 
     <string name="shopping_cart_add_bundle_dialog_message">Pour profiter de %1$s de réduction, mettez-en %2$d dans votre panier.</string>
-    <string name="shopping_cart_add_bundle_dialog_button_ok">@string/ok</string>
+    <string name="shopping_cart_add_bundle_dialog_button_yes">@string/yes</string>
     <string name="shopping_cart_add_bundle_dialog_button_no">@string/no</string>
 
     <!-- Splash -->

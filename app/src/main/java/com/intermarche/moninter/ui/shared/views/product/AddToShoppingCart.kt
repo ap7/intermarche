@@ -33,7 +33,7 @@ private fun Context.showBundleDiscountDialog(discount: BundleDiscount,
     setMessage(getString(R.string.shopping_cart_add_bundle_dialog_message,
                          PriceFormatter.format(Locale.getDefault(), currency, discount.amount, round = true),
                          discount.bundleSize))
-    setPositiveButton(R.string.shopping_cart_add_bundle_dialog_button_ok) { dialog, _ ->
+    setPositiveButton(R.string.shopping_cart_add_bundle_dialog_button_yes) { dialog, _ ->
         addToShoppingCart(discount.bundleSize)
         dialog.dismiss()
     }

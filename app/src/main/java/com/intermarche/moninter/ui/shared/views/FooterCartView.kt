@@ -5,6 +5,7 @@ import android.view.ViewGroup
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.widget.LoadingButton
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 
@@ -35,7 +36,7 @@ class FooterCartView(private val view: ViewGroup,
     }
 
     fun hide() {
-        view.hide(animated = true)
+        view.go()
     }
 
     fun show() {

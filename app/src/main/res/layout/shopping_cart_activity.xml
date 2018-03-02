@@ -74,6 +74,7 @@
         android:id="@+id/shopping_cart_snackbar_container"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:elevation="@dimen/snackbar_elevation"
         app:layout_constraintBottom_toTopOf="@+id/shopping_cart_footer"
         app:layout_constraintTop_toTopOf="parent"/>
 

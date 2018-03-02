@@ -55,6 +55,7 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.ApplicationInfos
@@ -63,6 +64,7 @@ import com.intermarche.moninter.tools.analytics.TagContext
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.TagSender
 import com.intermarche.moninter.tools.analytics.atinternet.AtTagProvider
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountViewModel
@@ -109,6 +111,11 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideLocale(): Locale = Locale.getDefault()
+
+    @Provides
+    fun provideProdErrorReporter() : ExceptionReporter {
+        return CrashlyticsExceptionReporter()
+    }
 
     @Provides
     @Singleton
@@ -218,8 +225,9 @@ class AppModule(private val application: Application) {
                                shoppingCart: ShoppingCart,
                                localPreferences: LocalPreferences,
                                locale: Locale,
-                               resources: AndroidResources): SearchViewModel {
-        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, localPreferences, locale, resources)
+                               resources: AndroidResources,
+                               exceptionReporter: ExceptionReporter): SearchViewModel {
+        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, localPreferences, locale, resources, exceptionReporter)
     }
 
     @Provides
@@ -341,8 +349,9 @@ class AppModule(private val application: Application) {
                                           shoppingCart: ShoppingCart,
                                           localPreferences: LocalPreferences,
                                           locale: Locale,
-                                          resources: AndroidResources): ProductListViewModel {
-        return ProductListViewModel(productSearchRepository, shoppingCart, localPreferences, locale, resources)
+                                          resources: AndroidResources,
+                                          exceptionReporter: ExceptionReporter): ProductListViewModel {
+        return ProductListViewModel(productSearchRepository, shoppingCart, localPreferences, locale, resources, exceptionReporter)
     }
 
     @Singleton

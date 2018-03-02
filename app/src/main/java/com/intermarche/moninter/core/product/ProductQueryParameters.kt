@@ -11,8 +11,8 @@ import com.intermarche.moninter.domain.store.Store
 data class ProductQueryParameters(val store: Store,
                                   val page: Int = 1,
                                   val filters: List<Filter> = emptyList(),
-                                  val sort: Sort = DEFAULT) {
-}
+                                  val sort: Sort = DEFAULT,
+                                  val searchText: String = "")
 
 enum class Sort(val value: Int, val criteria: Query.SortCriteria, val order: Query.SortOrder) {
     DEFAULT(0, Query.SortCriteria.RELEVANCE, Query.SortOrder.ASCENDING),

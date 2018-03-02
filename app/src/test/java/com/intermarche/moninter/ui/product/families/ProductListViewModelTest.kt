@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.OpeningDay
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
@@ -47,25 +48,22 @@ import java.util.Locale
 @Config(application = TestApplication::class)
 class ProductListViewModelTest {
 
-    private lateinit var locale: Locale
-    private lateinit var shoppingCart: ShoppingCart
-    private lateinit var repository: ProductSearchRepository
-    private lateinit var localPreferences: LocalPreferences
+    private val locale: Locale = Locale.FRANCE
+    private val shoppingCart: ShoppingCart = MemoryShoppingCart(listOf())
+    private val repository: ProductSearchRepository = mock()
+    private val localPreferences: LocalPreferences = mock()
     private lateinit var viewModel: ProductListViewModel
     private lateinit var resources: AndroidResources
+    private val exceptionReporter: ExceptionReporter = mock()
 
     @Before
     fun before() {
         ItmSchedulers.init(computation = Schedulers.trampoline(),
                            io = Schedulers.trampoline(),
                            mainThread = Schedulers.trampoline())
-        localPreferences = mock()
         given(localPreferences.getDriveStore()).willReturn(store)
-        repository = mock()
-        locale = Locale.FRANCE
-        shoppingCart = MemoryShoppingCart(listOf())
         resources = AndroidResources(RuntimeEnvironment.application)
-        viewModel = ProductListViewModel(repository, shoppingCart, localPreferences, locale, resources)
+        viewModel = ProductListViewModel(repository, shoppingCart, localPreferences, locale, resources, exceptionReporter)
     }
 
     @Test
@@ -123,19 +121,22 @@ class ProductListViewModelTest {
     }
 
     @Test
-    fun should_throw_exception() {
+    fun should_not_observe_error_on_searchProductObservable_but_on_error_relay_when_inconsistent_result() {
         // Given
-        given(repository.searchProduct(any())).willReturn(Single.just(ProductList.EMPTY_PRODUCT_LIST))
+        given(repository.searchProduct(any())).willReturn(Single.just(ProductList(totalCount = 1, filters = emptyList(), totalPageCount = 1, lastPageIndex = 2, products = listOf(product))))
         val errorObserver = viewModel.observeErrors().test()
+
         // When
         val observer = viewModel.observeProductList(category).test()
+
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
-                .assertValueCount(0)
-        errorObserver.assertNotComplete()
-                .assertNoErrors()
                 .assertValueCount(1)
+                .assertValueAt(0) { it.products.size == 1 && it.products[0].product == product }
+        errorObserver.assertNotComplete()
+                .assertValueCount(0)
+        verify(exceptionReporter, times(1)).reportError(any())
     }
 
     @Test

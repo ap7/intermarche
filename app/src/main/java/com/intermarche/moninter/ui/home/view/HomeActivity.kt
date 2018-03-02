@@ -5,9 +5,9 @@ import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.view.View
 import com.intermarche.moninter.R
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.log.reportException
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.home.HomeViewModel
@@ -58,6 +58,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private val disposables = CompositeDisposable()
 
     @Inject lateinit var viewModel: HomeViewModel
+    @Inject lateinit var exceptionReporter: ExceptionReporter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -113,7 +114,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                            },
                            { error ->
                                prospectusesViewManager.onError()
-                               reportException(error)
+                               exceptionReporter.reportException(error)
                            })
 
         disposables += viewModel.observePendingOrders()
@@ -126,8 +127,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                    is HomeViewModel.NotSignedInException,
                                    is HomeViewModel.NoPendingOrderException -> Timber.i(error)
                                    else -> {
-                                       Timber.e(error)
-                                       reportException(error)
+                                       exceptionReporter.reportException(error)
                                    }
                                }
                            })

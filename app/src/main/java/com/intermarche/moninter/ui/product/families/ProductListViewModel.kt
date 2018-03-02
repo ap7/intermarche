@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
@@ -31,7 +32,8 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                            private val shoppingCart: ShoppingCart,
                            localPreferences: LocalPreferences,
                            private val locale: Locale,
-                           private val resources: AndroidResources) {
+                           private val resources: AndroidResources,
+                           private val exceptionReporter: ExceptionReporter) {
 
     private val store = localPreferences.getDriveStore() ?: throw IllegalStateException("A drive store should be selected at this point !")
     private val queryParams = BehaviorRelay.createDefault<ProductQueryParameters>(ProductQueryParameters(store = store))
@@ -84,7 +86,11 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                         when {
                             newLastPage == 1 -> new
                             oldLastPage == newLastPage - 1 -> new.first to new.second.copy(products = oldProducts + newProducts)
-                            else -> throw IllegalStateException("Unexpected case : received new page $newLastPage when latest page was $oldLastPage")
+                            else -> {
+                                // Paging unexpected error : the ongoing page is not what it should be. Anyway, show result to user
+                                exceptionReporter.reportError("Paging problem, requested $newLastPage when previous page was $oldLastPage. Query = ${queryParams.value}")
+                                new
+                            }
                         }
                     })
                     .doOnError {

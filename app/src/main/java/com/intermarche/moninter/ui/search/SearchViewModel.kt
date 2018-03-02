@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
@@ -21,7 +22,6 @@ import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.Single
-import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import java.util.Locale
@@ -31,9 +31,9 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       private val shoppingCart: ShoppingCart,
                       private val localPreferences: LocalPreferences,
                       private val locale: Locale,
-                      private val resources: AndroidResources) {
+                      private val resources: AndroidResources,
+                      private val exceptionReporter: ExceptionReporter) {
 
-    private val searchRelay = BehaviorRelay.create<String>()
     private val store = localPreferences.getDriveStore() ?: throw IllegalStateException("A drive store should be selected at this point !")
     private val queryParams = BehaviorSubject.createDefault<ProductQueryParameters>(ProductQueryParameters(store = store))
     private val errorsRelay = PublishRelay.create<Throwable>()
@@ -45,13 +45,14 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 
     fun observeSearchResults(scheduler: Scheduler = ItmSchedulers.io()): Observable<SearchResult> {
         if (!productsRelay.hasValue()) {
-            Observables.combineLatest(searchRelay.filter { it.isNotBlank() },
-                                      queryParams) { search, queryParams ->
-                Query(storeId = queryParams.store.id,
-                      text = search,
-                      pageIndex = queryParams.page,
-                      sortCriteria = queryParams.sort.criteria,
-                      sortOrder = queryParams.sort.order)
+            queryParams
+                    .filter{ it.searchText.isNotBlank() }
+                    .map { query ->
+                Query(storeId = query.store.id,
+                      text = query.searchText,
+                      pageIndex = query.page,
+                      sortCriteria = query.sort.criteria,
+                      sortOrder = query.sort.order)
             }
                     .switchMap { query ->
                         productSearchRepository.searchProduct(query).toObservable()
@@ -66,7 +67,11 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                         when (newPage) {
                             1 -> new
                             oldPage + 1 -> new.copy(products = old.products + new.products)
-                            else -> throw IllegalStateException("Should not have page $newPage when old page was $oldPage")
+                            else -> {
+                                // Simply report error when unexpected page was found. This may be due to a server error.
+                                exceptionReporter.reportError("Paging problem, requested $newPage when previous page was $oldPage. Query = ${queryParams.value}")
+                                new
+                            }
                         }
                     })
                     .filter { it.lastPageIndex > 0 }
@@ -81,7 +86,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 
     fun retrySearch(): Unit = retry.accept(Unit)
 
-    fun setSearchQuery(query: CharSequence): Unit = searchRelay.accept(query.toString())
+    fun setSearchQuery(query: String): Unit = queryParams.onNext(queryParams.value.copy(page = 1, searchText = query))
 
     fun setSort(sort: Sort): Unit = queryParams.onNext(queryParams.value.copy(sort = sort, page = 1))
 

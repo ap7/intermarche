@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
@@ -20,6 +21,8 @@ import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
+import com.intermarche.moninter.utils.inOrder
+import com.intermarche.moninter.utils.once
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
@@ -28,6 +31,9 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
+import org.mockito.BDDMockito.never
+import org.mockito.BDDMockito.times
+import org.mockito.BDDMockito.verify
 import org.mockito.Mock
 import org.mockito.Mockito
 import org.mockito.MockitoAnnotations
@@ -52,11 +58,12 @@ class SearchViewModelTest {
     @Mock lateinit var networkInfoStream: NetworkInfoStream
     @Mock lateinit var productSearchRepository: ProductSearchRepository
     @Mock lateinit var prefs: LocalPreferences
+    @Mock lateinit var errorReporter: ExceptionReporter
     private lateinit var productData: productData
     private lateinit var storeData: storeData
     private lateinit var searchViewModel: SearchViewModel
     private lateinit var shoppingCart: ShoppingCart
-    private lateinit var resources:AndroidResources
+    private lateinit var resources: AndroidResources
 
     @Before
     fun before() {
@@ -72,7 +79,8 @@ class SearchViewModelTest {
                                           shoppingCart,
                                           prefs,
                                           Locale.FRANCE,
-                                          resources)
+                                          resources,
+                                          errorReporter)
     }
 
     fun after() {
@@ -192,8 +200,7 @@ class SearchViewModelTest {
             }
         }
 
-        val observer = TestObserver<SearchResult>()
-        searchViewModel.observeSearchResults().subscribe(observer)
+        val observer = searchViewModel.observeSearchResults().test()
         searchViewModel.setSearchQuery("query")
 
         observer.assertValue { (value, _, _) ->
@@ -339,6 +346,79 @@ class SearchViewModelTest {
                 .assertValueAt(0) { it.models.map { it.product } == listOf(product1) }
                 .assertValueAt(1) { it.models.map { it.product } == listOf(product1, product2) }
                 .assertValueAt(2) { it.models.map { it.product } == listOf(product1, product2, product3) }
+    }
+
+    @Test
+    fun should_succeed_with_latest_page_and_report_bug_silently_when_a_page_error_happens() {
+        // Given
+        given(productSearchRepository.searchProduct(argThat { it.text == "query" })).willReturn(Single.just(
+                ProductList(
+                        totalCount = 1,
+                        lastPageIndex = 2,
+                        totalPageCount = 1,
+                        products = listOf(productData.domain.product),
+                        filters = emptyList()
+                ))
+        )
+        val searchResult = searchViewModel.observeSearchResults().test()
+        val errors = searchViewModel.observeErrors().test()
+
+        // When
+        searchViewModel.setSearchQuery("query")
+
+        // Then
+        searchResult.assertValueCount(1)
+                .assertValueAt(0) { it.models[0].product == productData.domain.product }
+                .assertNoErrors()
+        errors.assertValueCount(0)
+                .assertNoErrors()
+        verify(errorReporter, once()).reportError(any())
+    }
+
+    @Test
+    fun should_reset_paging_when_new_query_text() {
+        // Given
+        given(productSearchRepository.searchProduct(argThat { it.pageIndex == 1})).willReturn(Single.just(
+                ProductList(
+                        totalCount = 1,
+                        lastPageIndex = 1,
+                        totalPageCount = 1,
+                        products = listOf(productData.domain.product),
+                        filters = emptyList()
+                ))
+        )
+        given(productSearchRepository.searchProduct(argThat { it.pageIndex == 2 })).willReturn(Single.just(
+                ProductList(
+                        totalCount = 1,
+                        lastPageIndex = 2,
+                        totalPageCount = 1,
+                        products = listOf(productData.domain.product),
+                        filters = emptyList()
+                ))
+        )
+        val searchResult = searchViewModel.observeSearchResults().test()
+        val errors = searchViewModel.observeErrors().test()
+
+        // When
+        searchViewModel.setSearchQuery("query")
+        searchViewModel.nextPage()
+        searchViewModel.setSearchQuery("other")
+
+        // Then
+        searchResult.assertValueCount(3)
+                .assertValueAt(0) { it.models[0].product == productData.domain.product }
+                .assertValueAt(1) { it.models[0].product == productData.domain.product }
+                .assertValueAt(2) { it.models[0].product == productData.domain.product }
+                .assertNoErrors()
+        errors.assertValueCount(0)
+                .assertNoErrors()
+        inOrder(productSearchRepository) {
+            verify(productSearchRepository).searchProduct(argThat { it.pageIndex == 1 && it.text == "query" })
+            verify(productSearchRepository).searchProduct(argThat { it.pageIndex == 2 && it.text == "query" })
+            verify(productSearchRepository).searchProduct(argThat { it.pageIndex == 1 && it.text == "other" })
+            verifyNoMoreInteractions()
+        }
+        verify(errorReporter, never()).reportError(any())
     }
 
     private fun mockedRandomProductFixedEan(int: Int): Product {

@@ -1,6 +1,9 @@
 package com.intermarche.moninter.core
 
 import android.content.Context
+import android.graphics.Typeface
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
@@ -11,6 +14,7 @@ import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.ui.store.getLatestOpeningHour
 import com.intermarche.moninter.ui.store.getOpeningHoursMsg
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
@@ -36,6 +40,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
+
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
 class StoreExtensionTest {
@@ -45,6 +50,8 @@ class StoreExtensionTest {
         get() = RuntimeEnvironment.application
 
     private val stringResource = AndroidResources(context)
+
+    private val data = Data()
 
     @Test
     fun should_format_post_code_city_properly() {
@@ -269,18 +276,68 @@ class StoreExtensionTest {
     }
 
     @Test
-    fun should_map_drive24_delivery_mode__image_res() {
+    fun should_map_drive24_delivery_mode_image_res() {
         Truth.assertThat(Store.AccessMode.DRIVE24.toImageRes()).isEqualTo(R.drawable.ic_drive_24)
     }
 
     @Test
-    fun should_map_pickup_delivery_mode__image_res() {
+    fun should_map_pickup_delivery_mode_image_res() {
         Truth.assertThat(Store.AccessMode.PICKUP.toImageRes()).isEqualTo(R.drawable.ic_pickup)
     }
 
     @Test
-    fun should_map_shipping_delivery_mode__image_res() {
+    fun should_map_shipping_delivery_mode_image_res() {
         Truth.assertThat(Store.AccessMode.SHIPPING.toImageRes()).isEqualTo(R.drawable.ic_shipping)
+    }
+
+    @Test
+    fun should_apply_bold_to_model_in_store_name() {
+        //given
+        val store = data.domain.store
+        val modelLastCharIndex = store.tradeNameLabel.length
+        //when
+        val decorateName = store.decorateStoreNameWithBold
+        //then
+        val styleSpan = decorateName.getSpans(0, modelLastCharIndex, StyleSpan::class.java)
+        Truth.assertThat(styleSpan[0].style).isEqualTo(Typeface.BOLD)
+    }
+
+    @Test
+    fun should_not_apply_bold_to_store_name_after_model() {
+        //given
+        val store = data.domain.store
+        val modelLastCharIndex = store.tradeNameLabel.length
+        //when
+        val decorateName = store.decorateStoreNameWithBold
+        //then
+        val styleSpan = decorateName.getSpans(modelLastCharIndex + 1, decorateName.length, StyleSpan::class.java)
+        Truth.assertThat(styleSpan.size).isEqualTo(0)
+    }
+
+    @Test
+    fun should_apply_color_to_model_in_store_name() {
+        //given
+        val store = data.domain.store
+        val modelLastCharIndex = store.tradeNameLabel.length
+        val colorRes = 12345
+        //when
+        val decorateName = store.decorateStoreNameWithColor(colorRes)
+        //then
+        val colorSpans = decorateName.getSpans(0, modelLastCharIndex, ForegroundColorSpan::class.java)
+        Truth.assertThat(colorSpans[0].foregroundColor).isEqualTo(colorRes)
+    }
+
+    @Test
+    fun should_not_apply_color_to_store_name_after_model() {
+        //given
+        val store = data.domain.store
+        val modelLastCharIndex = store.tradeNameLabel.length
+        val colorRes = 12345
+        //when
+        val decorateName = store.decorateStoreNameWithColor(colorRes)
+        //then
+        val colorSpans = decorateName.getSpans(modelLastCharIndex + 1, decorateName.length, ForegroundColorSpan::class.java)
+        Truth.assertThat(colorSpans.size).isEqualTo(0)
     }
 
 

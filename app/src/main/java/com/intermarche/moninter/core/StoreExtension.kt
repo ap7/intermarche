@@ -1,17 +1,18 @@
 package com.intermarche.moninter.core
 
 import android.content.Context
+import android.graphics.Typeface
 import android.support.annotation.DrawableRes
 import android.text.Spannable
 import android.text.SpannableString
+import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.color
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
-import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.toEpochMilli
 import org.threeten.bp.Instant
 import org.threeten.bp.ZonedDateTime
@@ -49,12 +50,12 @@ fun getTimeSlotsMsg(slots: List<TimeSlot>): String {
     }.joinToString(" / ")
 }
 
-fun Store.decorateStoreName(context: Context): SpannableString = SpannableString(fullStoreName)
-        .apply {
-            setSpan(ForegroundColorSpan(context.getColorCompat(color.accent)), 0,
-                    modelLabel.length,
-                    Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
-        }
+fun Store.decorateStoreNameWithColor(colorRes: Int): SpannableString = SpannableString(fullStoreName)
+        .apply { setSpan(ForegroundColorSpan(colorRes), 0, modelLabel.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) }
+
+val Store.decorateStoreNameWithBold: Spannable
+    get() = SpannableStringBuilder(fullStoreName)
+            .apply { setSpan(StyleSpan(Typeface.BOLD), 0, modelLabel.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) }
 
 
 fun Store.openTill(now: Long): Long? {

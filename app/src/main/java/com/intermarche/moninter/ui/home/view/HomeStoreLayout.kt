@@ -6,11 +6,13 @@ import android.util.AttributeSet
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.color
 import com.intermarche.moninter.core.computeOpenTillMessage
-import com.intermarche.moninter.core.decorateStoreName
+import com.intermarche.moninter.core.decorateStoreNameWithColor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.showPopupMenu
 import com.intermarche.moninter.utils.toEpochMilli
@@ -27,7 +29,7 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
                   onStoreDetailsClickListener: () -> Unit,
                   onTimeSlotsClickListener: () -> Unit) {
 
-        storeNameView.text = store.decorateStoreName(context)
+        storeNameView.text = store.decorateStoreNameWithColor(context.getColorCompat(color.accent))
         storeSchedulesView.text = store.computeOpenTillMessage(context, now().toEpochMilli())
 
         setOnClickListener { onStoreDetailsClickListener() }

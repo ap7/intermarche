@@ -1,9 +1,6 @@
 package com.intermarche.moninter.ui.store
 
-import android.graphics.Typeface
-import android.text.Spannable
-import android.text.SpannableStringBuilder
-import android.text.style.StyleSpan
+import com.intermarche.moninter.core.decorateStoreNameWithBold
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
@@ -87,12 +84,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                         val distance = it.address.latLon.distance(latLon)
                         StoreCellLayout.Model(
                                 storeDetail = DistanceFormatter.formatDistance(locale, distance),
-                                storeLabel = SpannableStringBuilder(it.modelLabel)
-                                        .apply {
-                                            setSpan(StyleSpan(Typeface.BOLD),
-                                                    0, it.modelLabel.length,
-                                                    Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
-                                        }.append(" ${it.tradeNameLabel} ${it.address.townLabel}"),
+                                storeLabel = it.decorateStoreNameWithBold,
                                 distance = distance,
                                 store = it
                         )

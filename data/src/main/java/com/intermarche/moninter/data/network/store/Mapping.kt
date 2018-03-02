@@ -31,7 +31,7 @@ internal fun StoreJson.AddressJson.toAddress() = Address(address = address.toLow
 internal fun ServiceJson.toService() = Service(serviceCode = serviceCode,
                                                serviceName = serviceName)
 
-val storeSourceTimeParser = DateTimeFormatter.ofPattern("HH:mm", Locale.FRANCE)
+val storeSourceTimeParser: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm", Locale.FRANCE)
 
 internal fun StoreJson.TimeSlotJson.toTimeSlot() = TimeSlot(from = LocalTime.parse(from, storeSourceTimeParser),
                                                             to = LocalTime.parse(to, storeSourceTimeParser))
@@ -49,7 +49,8 @@ internal fun StoreJson.toStore(): Store {
                  address = address.toAddress(),
                  contact = contact?.toContact(),
                  services = services?.map { it.toService() } ?: emptyList(),
-                 eCommerceServices = eCommerceServices?.filter { it.toAccessMode() != null }?.map { ECommerceService(it.toAccessMode()!!) } ?: emptyList(),
+                 eCommerceServices = eCommerceServices?.filter { it.toAccessMode() != null }?.map { ECommerceService(it.toAccessMode()!!) }
+                         ?: emptyList(),
                  openingDays = openingDays,
                  distance = distance)
 
@@ -85,8 +86,8 @@ internal fun StoreDetailsJson.toStore(): Store {
 
     return Store(
             id = id,
-            tradeNameLabel = enseigne,
-            modelLabel = vocation.toLowerCase().capitalize(),
+            tradeNameLabel = enseigne.firstWord().toLowerCase().capitalize(),
+            modelLabel = vocation.firstWord().toLowerCase().capitalize(),
             address = Address(address1, address2, LatLon(lat, long), zipCode, city, region),
             services = services.toServices(),
             contact = Contact(tel = tel, mail = email, fax = fax, mobile = null),
@@ -113,30 +114,35 @@ private fun List<StoreDetailsServiceJson>?.toServices(): List<Service> = this
         ?.map { Service(it.code, it.label ?: "") }
         .orEmpty()
 
-val scheduleSourceTimeParser = DateTimeFormatter.ofPattern("HH'h'mm", Locale.FRANCE)
+val scheduleSourceTimeParser: DateTimeFormatter = DateTimeFormatter.ofPattern("HH'h'mm", Locale.FRANCE)
 
 private fun ScheduleJson?.toTimeSlots(): List<TimeSlot> {
     return this?.let {
         try {
             when {
-                morningStart.isEmpty() && afternoonStart.isEmpty() -> mutableListOf()
-                morningEnd.isEmpty() -> {
+                morningStart.isEmpty() && afternoonStart.isEmpty() -> listOf()
+                morningEnd.isEmpty() && morningStart.isNotEmpty() -> { //One slot full day
                     listOf(TimeSlot(from = LocalTime.parse(morningStart, scheduleSourceTimeParser),
                                     to = LocalTime.parse(afternoonEnd, scheduleSourceTimeParser)))
                 }
-                afternoonEnd.isEmpty() -> {
-                    mutableListOf(TimeSlot(from = LocalTime.parse(morningStart, scheduleSourceTimeParser),
-                                           to = LocalTime.parse(morningEnd, scheduleSourceTimeParser)))
+                morningEnd.isEmpty() && morningStart.isEmpty() -> { //Afternoon only
+                    listOf(TimeSlot(from = LocalTime.parse(afternoonStart, scheduleSourceTimeParser),
+                                    to = LocalTime.parse(afternoonEnd, scheduleSourceTimeParser)))
+                }
+                afternoonEnd.isEmpty() -> { //Morning only
+                    listOf(TimeSlot(from = LocalTime.parse(morningStart, scheduleSourceTimeParser),
+                                    to = LocalTime.parse(morningEnd, scheduleSourceTimeParser)))
                 }
                 else -> {
-                    mutableListOf(TimeSlot(from = LocalTime.parse(morningStart, scheduleSourceTimeParser),
-                                           to = LocalTime.parse(morningEnd, scheduleSourceTimeParser)),
-                                  TimeSlot(from = LocalTime.parse(afternoonStart, scheduleSourceTimeParser),
-                                           to = LocalTime.parse(afternoonEnd, scheduleSourceTimeParser)))
+                    listOf(TimeSlot(from = LocalTime.parse(morningStart, scheduleSourceTimeParser),
+                                    to = LocalTime.parse(morningEnd, scheduleSourceTimeParser)),
+                           TimeSlot(from = LocalTime.parse(afternoonStart, scheduleSourceTimeParser),
+                                    to = LocalTime.parse(afternoonEnd, scheduleSourceTimeParser)))
                 }
             }
         } catch (e: Exception) {
-            mutableListOf<TimeSlot>()
+            Timber.e("Error in parsing schedule time slots : $e")
+            listOf<TimeSlot>()
         }
-    } ?: mutableListOf()
+    } ?: listOf()
 }

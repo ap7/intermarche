@@ -3,7 +3,7 @@
 buildscript {
     apply from: 'gradle/itm-nexus.gradle' // Load user (or CI) config for nexus
 
-    ext.kotlin_version = '1.2.21'
+    ext.kotlin_version = '1.2.30'
     repositories {
         google()
         jcenter()
@@ -36,7 +36,7 @@ ext.set("forceVersions", {
         force "com.google.auto:auto-common:0.6"
         force "com.squareup:javapoet:1.8.0"
         force "org.threeten:threetenbp:$threetenbp_version"
-        force "org.bouncycastle:bcprov-jdk15on:1.52" //Conflic with Robolectric
+        force "org.bouncycastle:bcprov-jdk15on:1.52" //Conflict with Robolectric
         force "com.android.databinding:compiler:$databinding_version"
         force "com.android.databinding:baseLibrary:$databinding_version"
         force "com.android.databinding:library:1.3" // Don't like this...

@@ -150,7 +150,9 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
     }
 
     private fun attemptSubmit() {
-        if (formValidator.validateForm()) {
+        if (viewModel.form.storeId == null) {
+            handleError(StoreNotSelectedException())
+        } else if (formValidator.validateForm()) {
             disposable += viewModel.validateCredentials()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
@@ -177,6 +179,13 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
                     setTitle(R.string.signup_email_error_dialog_inactive_account_title)
                     setMessage(R.string.signup_email_error_dialog_inactive_account_message)
                     setPositiveButton(R.string.signup_email_error_dialog_inactive_account_action) { dialog, _ -> dialog.dismiss() }
+                }
+            }
+            is StoreNotSelectedException -> {
+                alertDialog = showAlertDialog {
+                    setTitle(R.string.signup_store_selected_not_found)
+                    setMessage(R.string.signup_select_a_store_message)
+                    setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
                 }
             }
             else -> {

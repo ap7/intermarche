@@ -7,7 +7,7 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.domain.store.Store
 import io.reactivex.Completable
-import io.reactivex.Single
+import io.reactivex.Maybe
 import io.reactivex.internal.operators.completable.CompletableError
 
 
@@ -17,8 +17,8 @@ class SignUpViewModel(private val accountService: AccountService,
                       var shouldResetSignUpFlow: Boolean) {
 
 
-    fun observePreferredStore(): Single<Store> {
-        return Single.create { emitter -> emitter.onSuccess(userPreferences.getDriveStore()!!) }
+    fun observePreferredStore(): Maybe<Store> {
+        return Maybe.create { emitter -> userPreferences.getDriveStore()?.let { emitter.onSuccess(it) }.also { emitter.onComplete() } }
     }
 
     fun validateCredentials(): Completable {
@@ -90,3 +90,4 @@ class SignUpViewModel(private val accountService: AccountService,
 class EmailAlreadyExistException : Exception()
 class InactiveAccountException : Exception()
 class UnexpectedAccountException(message: String? = null) : Exception(message)
+class StoreNotSelectedException : Exception()

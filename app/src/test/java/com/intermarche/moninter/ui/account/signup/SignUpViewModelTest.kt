@@ -1,11 +1,10 @@
 package com.intermarche.moninter.ui.account.signup
 
-import com.google.gson.Gson
-import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldErrorJson
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
-import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -29,14 +28,14 @@ class SignUpViewModelTest {
     @JvmField
     val mockitoRule: MockitoRule = MockitoJUnit.rule()
 
-    @Mock private lateinit var prefsStorage: PreferencesStorage
+    @Mock private lateinit var userPreferences: LocalPreferences
 
     private lateinit var viewModel: SignUpViewModel
 
     @Before
     fun before() {
         viewModel = SignUpViewModel(mockedAccountService,
-                                    IntermarcheLocalPreferences(prefsStorage, Gson()),
+                                    userPreferences,
                                     FullFormModel(null, listOf(), listOf(), listOf()),
                                     true)
     }
@@ -95,5 +94,35 @@ class SignUpViewModelTest {
         viewModel.validateCredentials().subscribe(observer)
         observer.assertError(UnexpectedAccountException::class.java)
         observer.assertErrorMessage(null)
+    }
+
+    @Test
+    fun should_observe_nothing_when_no_store_selected() {
+        // Given
+        given(userPreferences.getDriveStore()).willReturn(null)
+
+        // When
+        val storeObserver = viewModel.observePreferredStore().test()
+
+        // Then
+        storeObserver.assertNoValues()
+                .assertNoErrors()
+                .assertComplete()
+    }
+
+    @Test
+    fun should_get_user_store_when_store_is_selected() {
+        // Given
+        given(userPreferences.getDriveStore()).willReturn(store)
+
+        // When
+        val storeObserver = viewModel.observePreferredStore().test()
+
+        // Then
+        storeObserver.assertValueCount(1)
+                .assertValueAt(0) { it == store }
+                .assertNoErrors()
+                .assertComplete()
+
     }
 }

@@ -2,6 +2,11 @@ package com.intermarche.moninter.ui.account
 
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.Address
+import com.intermarche.moninter.domain.store.Store.Contact
+import com.intermarche.moninter.domain.store.Store.Service
 
 object Data {
     val baseAccount = Account(
@@ -20,5 +25,41 @@ object Data {
             storeId = "storeId",
             isLoyaltyPending = false,
             loyaltyCard = null
+    )
+
+
+    val store = Store("storeId",
+                      "tradeNameLabel",
+                      "modelLabel",
+                      Contact("tel", "mail", "fax", "mobile"),
+                      Address("address", null,
+                              LatLon(0.0, 0.0),
+                              "postCode",
+                              "townLabel",
+                              "region"),
+                      listOf(Service("serviceCode", "serviceName")),
+                      emptyList(),
+                      emptyList(),
+                      1)
+
+    private val country = Account.Country("countryCode", "countryLabel")
+    private val gender = Account.Gender(0, "gender")
+
+    val onlineAccount = Account(
+            isPro = false,
+            email = "email",
+            password = "password",
+            address = Account.Address("Address", "zipcode", "city", country, null, null),
+            birthDate = "birthdate",
+            cellPhone = "cellphone",
+            corporation = Account.Corporation("companyName", "siren"),
+            firstName = "firstName",
+            lastName = "lastName",
+            gender = gender,
+            isLoyaltyPending = false,
+            loyaltyCard = Account.LoyaltyCard("cardNumber", "storeId"),
+            optins = Account.Optins(true, true, true, true),
+            phone = "phone",
+            storeId = "storeId"
     )
 }

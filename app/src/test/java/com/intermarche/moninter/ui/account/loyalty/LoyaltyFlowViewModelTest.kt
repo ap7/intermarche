@@ -7,14 +7,13 @@ import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
-import com.intermarche.moninter.domain.store.LatLon
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.ui.account.Data.onlineAccount
+import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -89,9 +88,9 @@ class LoyaltyFlowViewModelTest {
     @Test
     fun should_fill_complete_form_and_map_user_info_when_user_profile_exists() {
         // Given
-        given(onlinePreferences.getAccount()).willReturn(fakeOnlineAccount)
+        given(onlinePreferences.getAccount()).willReturn(onlineAccount)
         given(onlinePreferences.containsLoyaltyStore()).willReturn(true)
-        given(onlinePreferences.getLoyaltyStore()).willReturn(fakeStore)
+        given(onlinePreferences.getLoyaltyStore()).willReturn(store)
         val formModel = FullFormModel(null, listOf(), listOf(), listOf())
         val loyaltyStore = viewModel.observeLoyaltyStore().test()
 
@@ -99,27 +98,27 @@ class LoyaltyFlowViewModelTest {
         val viewModel = LoyaltyFlowViewModel(mockedAccountService, verifyLoyaltyCardUseCase, userProfile, formModel, barcodeEmitter, false)
 
         // Then
-        assertThat(formModel.lastName, equalTo(fakeOnlineAccount.lastName))
-        assertThat(formModel.firstName, equalTo(fakeOnlineAccount.firstName))
-        assertThat(formModel.birthDate, equalTo(fakeOnlineAccount.birthDate))
-        assertThat(formModel.gender, equalTo(fakeOnlineAccount.gender))
-        assertThat(formModel.address, equalTo(fakeOnlineAccount.address!!.address))
-        assertThat(formModel.building, equalTo(fakeOnlineAccount.address!!.building))
-        assertThat(formModel.sublocality, equalTo(fakeOnlineAccount.address!!.sublocality))
-        assertThat(formModel.postCode, equalTo(fakeOnlineAccount.address!!.zipCode))
-        assertThat(formModel.city, equalTo(fakeOnlineAccount.address!!.city))
-        assertThat(formModel.country, equalTo(fakeOnlineAccount.address!!.country))
-        assertThat(formModel.email, equalTo(fakeOnlineAccount.email))
-        assertThat(formModel.phone, equalTo(fakeOnlineAccount.cellPhone))
+        assertThat(formModel.lastName, equalTo(onlineAccount.lastName))
+        assertThat(formModel.firstName, equalTo(onlineAccount.firstName))
+        assertThat(formModel.birthDate, equalTo(onlineAccount.birthDate))
+        assertThat(formModel.gender, equalTo(onlineAccount.gender))
+        assertThat(formModel.address, equalTo(onlineAccount.address!!.address))
+        assertThat(formModel.building, equalTo(onlineAccount.address!!.building))
+        assertThat(formModel.sublocality, equalTo(onlineAccount.address!!.sublocality))
+        assertThat(formModel.postCode, equalTo(onlineAccount.address!!.zipCode))
+        assertThat(formModel.city, equalTo(onlineAccount.address!!.city))
+        assertThat(formModel.country, equalTo(onlineAccount.address!!.country))
+        assertThat(formModel.email, equalTo(onlineAccount.email))
+        assertThat(formModel.phone, equalTo(onlineAccount.cellPhone))
 
-        assertThat(viewModel.getLoyaltyCardNumber(), equalTo(fakeOnlineAccount.loyaltyCard!!.cardNumber))
-        assertThat(viewModel.getUserEmail(), equalTo(fakeOnlineAccount.email))
+        assertThat(viewModel.getLoyaltyCardNumber(), equalTo(onlineAccount.loyaltyCard!!.cardNumber))
+        assertThat(viewModel.getUserEmail(), equalTo(onlineAccount.email))
         assertThat(viewModel.userHasCardNumber(), equalTo(true))
         assertThat(viewModel.isLoyaltyPending(), equalTo(false))
         assertThat(viewModel.isAccountMinimal(), equalTo(false))
 
         loyaltyStore.assertValueCount(1)
-                .assertValueAt(0) { it == fakeStore }
+                .assertValueAt(0) { it == store }
     }
 
     @Test
@@ -140,15 +139,15 @@ class LoyaltyFlowViewModelTest {
     fun should_save_drive_store_as_loyalty_store_when_no_loyalty_store() {
         // Given
         given(onlinePreferences.containsLoyaltyStore()).willReturn(false)
-        given(localPreferences.getDriveStore()).willReturn(fakeStore)
+        given(localPreferences.getDriveStore()).willReturn(store)
 
         // When
         val loyaltyStore = viewModel.observeLoyaltyStore().test()
 
         // Then
         loyaltyStore.assertValueCount(1)
-                .assertValueAt(0) { it === fakeStore }
-        verify(onlinePreferences).saveLoyaltyStore(eq(fakeStore))
+                .assertValueAt(0) { it === store }
+        verify(onlinePreferences).saveLoyaltyStore(eq(store))
     }
 
     fun should_verify_loyalty_card() {
@@ -204,38 +203,3 @@ private fun FullFormModel.configure(loyaltyCardNumber: String? = "12345678901234
     this.lastName = lastName
     this.birthDate = birthDate
 }
-
-private val country = Account.Country("countryCode", "countryLabel")
-private val gender = Account.Gender(0, "gender")
-
-val fakeStore = Store("storeId",
-                      "tradeNameLabel",
-                      "modelLabel",
-                      Store.Contact("tel", "mail", "fax", "mobile"),
-                      Store.Address("address", null,
-                                    LatLon(0.0, 0.0),
-                                    "postCode",
-                                    "townLabel",
-                                    "region"),
-                      listOf(Store.Service("serviceCode", "serviceName")),
-                      emptyList(),
-                      emptyList(),
-                      1)
-
-private val fakeOnlineAccount = Account(
-        isPro = false,
-        email = "email",
-        password = "password",
-        address = Account.Address("Address", "zipcode", "city", country, null, null),
-        birthDate = "birthdate",
-        cellPhone = "cellphone",
-        corporation = Account.Corporation("companyName", "siren"),
-        firstName = "firstName",
-        lastName = "lastName",
-        gender = gender,
-        isLoyaltyPending = false,
-        loyaltyCard = Account.LoyaltyCard("cardNumber", "storeId"),
-        optins = Account.Optins(true, true, true, true),
-        phone = "phone",
-        storeId = "storeId"
-)

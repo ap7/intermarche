@@ -77,7 +77,7 @@ private fun ProductJson.BenefitJson.toBundleDiscount(productPrice: Double) = Bun
                                                                                             value = value ?: discount,
                                                                                             amount = discount,
                                                                                             bundleSize = bundleSize!!,
-                                                                                            maxAllowedCount = maxAllowedCount,
+                                                                                            maxAllowedCount = maxAllowedCount?.div(bundleSize),
                                                                                             expirationDate = endDate.toZonedDateTime())
 
 private fun String.toType() = when (this) {

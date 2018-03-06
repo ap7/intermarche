@@ -58,7 +58,7 @@ data class BundleDiscount(val type: Type,
                           val value: Double,
                           val amount: Double,
                           val bundleSize: Int,
-                          private val maxAllowedCount: Int?,
+                          val maxAllowedCount: Int?,
                           val expirationDate: ZonedDateTime) : Discount {
 
     override val maxAllowedProductCount: Int?

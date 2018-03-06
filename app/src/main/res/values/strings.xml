@@ -295,7 +295,7 @@
         <item quantity="other">Plus que %d disponibles</item>
     </plurals>
     <string name="quantity_picker_title">Quantité</string>
-
+    <string name="quantity_picker_benefit_bundle_discount"><![CDATA[<font color="#fff35f">%s</font><br />DE REMISE]]></string>
     <string name="scan_loyalty_card_title">Scanner ma carte</string>
 
     <!-- Search -->
@@ -642,7 +642,7 @@
 
     <!-- Benefits -->
     <string name="benefit_percentage_format">"%s%%"</string>
-    <string name="benefit_unit_format"><![CDATA[%1$s+<font color="#fff35f">%2$s</color>]]></string>
+    <string name="benefit_unit_format"><![CDATA[%1$s+<font color="#fff35f">%2$s</font>]]></string>
     <string name="benefit_immediate_reduction_text">de remise\nimmédiate</string>
     <string name="benefit_immediate_reduction_percentage_description">"Soit %1$s de remise immédiate jusqu'au %2$s. Le prix affiché tient compte de la réduction."</string>
     <string name="benefit_immediate_reduction_amount_description">"Pour l'achat de ce produit jusqu'au %1$s. Le prix affiché tient compte de la réduction."</string>
@@ -654,7 +654,7 @@ votre carte</item>
         <item quantity="other">cumulés sur
 votre carte</item>
     </plurals>
-    <string name="benefit_bundle_discount_text"><![CDATA[sur le<br /><font color="#fff35f">%1$sème</color>]]></string>
+    <string name="benefit_bundle_discount_text"><![CDATA[sur le<br /><font color="#fff35f">%1$sème</font>]]></string>
     <plurals name="benefit_bundle_discount_unit_text">
         <item quantity="one">gratuit</item>
         <item quantity="other">gratuits</item>

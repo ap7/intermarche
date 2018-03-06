@@ -180,6 +180,22 @@
         <item name="android:gravity">center_vertical</item>
     </style>
 
+    <style name="AppTheme.QuantityPicker.Benefit" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_benefit</item>
+        <item name="android:backgroundTint">@color/benefit_bundle_discount</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:paddingStart">@dimen/value_4dp</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingEnd">@dimen/value_4dp</item>
+        <item name="android:paddingBottom">2dp</item>
+        <item name="android:fontFamily">@font/intermarche_bold</item>
+    </style>
+
     <style name="AppTheme.Benefit.Text" parent="">
         <item name="android:textColor">@color/white</item>
         <item name="android:textSize">9sp</item>

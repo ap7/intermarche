@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              xmlns:tools="http://schemas.android.com/tools"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:foreground="?attr/selectableItemBackground"
-              android:gravity="center"
-              android:minHeight="@dimen/quantity_cell_min_height"
-              android:orientation="horizontal">
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                                             xmlns:app="http://schemas.android.com/apk/res-auto"
+                                             xmlns:tools="http://schemas.android.com/tools"
+                                             android:layout_width="match_parent"
+                                             android:layout_height="@dimen/value_40dp"
+                                             android:layout_marginEnd="@dimen/value_8dp"
+                                             android:layout_marginStart="@dimen/value_8dp"
+                                             android:foreground="?attr/selectableItemBackground"
+                                             android:gravity="center_vertical"
+                                             android:orientation="horizontal">
 
+    <!-- Benefit -->
+    <TextView android:id="@+id/search_quantity_picker_discount"
+              style="@style/AppTheme.QuantityPicker.Benefit"
+              android:visibility="invisible"
+              app:layout_constraintBottom_toBottomOf="parent"
+              app:layout_constraintTop_toTopOf="parent"
+              tools:text="1,5 €\nDE REMISE"
+              tools:visibility="visible"/>
 
+    <!-- Quantity -->
     <TextView
         android:id="@+id/search_quantity_picker_unit"
         android:layout_width="wrap_content"
@@ -19,5 +30,7 @@
         android:minWidth="40dp"
         android:textColor="@color/text_normal"
         android:textSize="13sp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
         tools:text="2"/>
-</LinearLayout>
+</android.support.constraint.ConstraintLayout>

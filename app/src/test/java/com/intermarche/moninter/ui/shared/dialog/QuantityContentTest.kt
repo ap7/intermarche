@@ -56,10 +56,10 @@ class QuantityContentTest {
 
     @Test
     fun should_compute_quantity_items_for_pvi() {
-        val product = product.copy(minQuantity = 500,
-                                   maxQuantity = 10,
+        val product = product.copy(firstQuantityIncrement = 500,
+                                   maxQuantityIncrementCount = 10,
                                    stock = 999999,
-                                   quantityInterval = 500,
+                                   quantityIncrement = 500,
                                    priceUnitLabel = "€/Kilo",
                                    unitRatio = 1000,
                                    type = PVI,
@@ -87,10 +87,10 @@ class QuantityContentTest {
 
     @Test
     fun should_not_display_stock_availability_msg_in_last_element_when_stock_under_10() {
-        val product = product.copy(minQuantity = 1,
-                                   maxQuantity = 5000,
+        val product = product.copy(firstQuantityIncrement = 1,
+                                   maxQuantityIncrementCount = 5000,
                                    stock = 9,
-                                   quantityInterval = 1,
+                                   quantityIncrement = 1,
                                    type = Product.ProductType.PU,
                                    benefits = emptyList())
         val list = quantityContent.getItems(product, locale)
@@ -102,7 +102,7 @@ class QuantityContentTest {
     fun should_be_stock_limit() {
         // Given
         val expected = QuantityContent.UpperLimitType.STOCK
-        val product = product.copy(maxQuantity = 100,
+        val product = product.copy(maxQuantityIncrementCount = 100,
                                    stock = 10,
                                    benefits = listOf(TestBenefit(12)))
         // When
@@ -115,7 +115,7 @@ class QuantityContentTest {
     fun should_be_benefit_limit() {
         // Given
         val expected = QuantityContent.UpperLimitType.BENEFIT
-        val product = product.copy(maxQuantity = 100,
+        val product = product.copy(maxQuantityIncrementCount = 100,
                                    stock = 20,
                                    benefits = listOf(TestBenefit(12)))
         // When
@@ -128,7 +128,7 @@ class QuantityContentTest {
     fun should_be_max_allowed_limit() {
         // Given
         val expected = QuantityContent.UpperLimitType.MAX_ALLOWED
-        val product = product.copy(maxQuantity = 100,
+        val product = product.copy(maxQuantityIncrementCount = 100,
                                    stock = 99999,
                                    benefits = emptyList())
         // When
@@ -142,7 +142,7 @@ class QuantityContentTest {
         // Given
         val expected = "Promotion limitée à 3 produits"
         val discount = ImmediateReduction(BenefitType.PERCENTAGE, 50.0, 2.0, 3, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
-        val product = product.copy(maxQuantity = 100,
+        val product = product.copy(maxQuantityIncrementCount = 100,
                                    stock = 20,
                                    benefits = listOf(discount))
         // When

@@ -17,9 +17,9 @@ data class Product(
         val conditioning: String,
         val volume: Int,
         val initialPrice: Double,
-        val minQuantity: Int, // = valeur de l'incrément initial -> ex. 300g
-        val maxQuantity: Int,  // = nbre max d'articles dans le panier -> ex. 99
-        val quantityInterval: Int = 1, // = valeur de l'incrément -> ex. 150g
+        val firstQuantityIncrement: Int,
+        val quantityIncrement: Int,
+        val maxQuantityIncrementCount: Int,
         val stock: Int,
         val type: ProductType,
         val priceUnitLabel: String,

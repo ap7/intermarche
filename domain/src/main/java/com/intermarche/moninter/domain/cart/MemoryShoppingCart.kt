@@ -52,16 +52,16 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
         }
 
         if (oldItem == null) {
-            listeners.forEach { it.onProductAdded(product) }
+            listeners.forEach { it.onProductAdded(product, newItem.quantityIncrementCount) }
         } else {
-            listeners.forEach { it.onProductUpdated(product, oldItem.units, newItem.units) }
+            listeners.forEach { it.onProductUpdated(product, oldItem.quantityIncrementCount, newItem.quantityIncrementCount) }
         }
         return newItem
     }
 
     override fun delete(product: Product) {
         lock.write { removeProduct(product.ean13) }?.also { oldItem ->
-            listeners.forEach { it.onProductUpdated(product, oldItem.units, 0) }
+            listeners.forEach { it.onProductUpdated(product, oldItem.quantityIncrementCount, 0) }
         }
     }
 
@@ -71,7 +71,7 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
         lock.write {
             val previousItems = reset()
             hasContentChanged = !previousItems.isEqualTo(items)
-            items.forEach { item -> addOrUpdateProduct(item.product, item.units) }
+            items.forEach { item -> addOrUpdateProduct(item.product, item.quantityIncrementCount) }
             listeners.forEach { it.onReset(items) }
         }
     }
@@ -97,7 +97,7 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
             val oldProduct = it.product
             totalPrice -= it.price
             when (oldProduct.type) {
-                PU -> countTotal -= it.quantity
+                PU -> countTotal -= it.quantityIncrementCount
                 PPV, PVI, PUV, PUP -> countTotal--
             }
             items.remove(ean13)
@@ -107,7 +107,7 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
     private fun addOrUpdateProduct(product: Product, units: Int): Item {
         val newItem = Item.create(product, units)
         when (newItem.product.type) {
-            PU -> countTotal += newItem.units
+            PU -> countTotal += newItem.quantityIncrementCount
             PPV, PVI, PUV, PUP -> countTotal++
         }
         totalPrice += newItem.price

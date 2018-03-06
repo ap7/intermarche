@@ -16,7 +16,8 @@ import com.intermarche.moninter.utils.FontProvider.FontType
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.inflate
 
-class QuantityRecyclerViewAdapter(private val context: Context, private val itemSelected: Int) : RecyclerView.Adapter<ViewHolder>() {
+class QuantityRecyclerViewAdapter(private val context: Context,
+                                  private val selectedQuantityIncrementCount: Int) : RecyclerView.Adapter<ViewHolder>() {
 
     interface OnQuantityPickerListener {
         fun onQuantityItemPicked(item: Item)
@@ -41,7 +42,7 @@ class QuantityRecyclerViewAdapter(private val context: Context, private val item
                 unitView.apply {
                     setItem(item)
 
-                    if (itemSelected != position) {
+                    if (selectedQuantityIncrementCount != item.units) {
                         itemView.isSelected = false
                         setTextColor(context.getColorCompat(R.color.text_normal))
                         typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.NORMAL) ?: typeface

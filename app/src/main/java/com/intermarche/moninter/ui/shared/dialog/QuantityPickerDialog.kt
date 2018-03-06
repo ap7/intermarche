@@ -33,9 +33,9 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
 
     private lateinit var product: Product
     private var position: Int = -1
-    private var itemSelected: Int = 0
+    private var selectedQuantityIncrementCount: Int = 0
 
-    private val adapter by unsafeLazy { QuantityRecyclerViewAdapter(activity, itemSelected).apply { setOnQuantityPickListener(this@QuantityPickerDialog) } }
+    private val adapter by unsafeLazy { QuantityRecyclerViewAdapter(activity, selectedQuantityIncrementCount).apply { setOnQuantityPickListener(this@QuantityPickerDialog) } }
 
     private var listener: OnDialogInteractionListener? = null
     private lateinit var recyclerView: RecyclerView
@@ -48,18 +48,18 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         private const val ARG_PRODUCT = "product"
         private const val ARG_PRODUCT_QUANTITY_SELECTED = "quantity_selected"
 
-        private fun newInstance(product: Product, quantity: Int?): QuantityPickerDialog {
+        private fun newInstance(product: Product, quantityIncrementCount: Int?): QuantityPickerDialog {
             val fragment = QuantityPickerDialog()
 
             fragment.arguments = Bundle().apply {
                 putParcelable(ARG_PRODUCT, product)
-                putInt(ARG_PRODUCT_QUANTITY_SELECTED, quantity ?: 0)
+                putInt(ARG_PRODUCT_QUANTITY_SELECTED, quantityIncrementCount ?: 0)
             }
             return fragment
         }
 
 
-        fun show(activity: Activity, product: Product, quantity: Int?) {
+        fun show(activity: Activity, product: Product, quantityIncrementCount: Int?) {
 
             val ft = activity.fragmentManager.beginTransaction()
             val prev = activity.fragmentManager.findFragmentByTag(TAG)
@@ -68,7 +68,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             }
             ft.commit()
 
-            val newFragment = newInstance(product, quantity)
+            val newFragment = newInstance(product, quantityIncrementCount)
             newFragment.show(activity.fragmentManager, TAG)
         }
 
@@ -79,7 +79,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
 
         if (arguments != null) {
             product = arguments.getParcelable(ARG_PRODUCT)
-            itemSelected = arguments.getInt(ARG_PRODUCT_QUANTITY_SELECTED)
+            selectedQuantityIncrementCount = arguments.getInt(ARG_PRODUCT_QUANTITY_SELECTED)
 
         }
     }
@@ -123,13 +123,13 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             adapter = this@QuantityPickerDialog.adapter
 
             addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
-            smoothScrollToPosition(itemSelected)
+            smoothScrollToPosition(selectedQuantityIncrementCount)
         }
         return view
     }
 
     override fun onQuantityItemPicked(item: Item) {
-        listener?.onQuantityItemPicked(product, item.units, itemSelected)
+        listener?.onQuantityItemPicked(product, item.units, selectedQuantityIncrementCount)
         dismiss()
     }
 

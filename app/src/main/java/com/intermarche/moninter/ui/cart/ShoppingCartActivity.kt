@@ -230,7 +230,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     /*   Quantity Picker   */
     /* ******************* */
 
-    private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.units)
+    private fun showQuantityPicker(item: Item) = QuantityPickerDialog.show(this, item.product, item.quantityIncrementCount)
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         if (oldQuantity != 0 && newQuantity == 0) {
@@ -256,7 +256,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
      * *********************************************/
 
     private fun onDeleteProduct(shoppingCartItem: ShoppingCart.Item) {
-        cancellableRemoveFromShoppingCart(shoppingCartItem.product, shoppingCartItem.quantity)
+        cancellableRemoveFromShoppingCart(shoppingCartItem.product, shoppingCartItem.quantityIncrementCount)
     }
 
     /* ******************* */

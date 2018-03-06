@@ -27,28 +27,18 @@ class ProductTest {
     @Test
     fun should_compute_price_for_pvi() {
         // Given
-        val product = data.product.copy(initialPrice = 7.98,
+        val product = data.product.copy(initialPrice = 10.0,
                                         unitRatio = 1000,
                                         volume = 1000,
                                         type = Product.ProductType.PVI,
-                                        minQuantity = 500,
-                                        maxQuantity = 5000,
-                                        quantityInterval = 200,
+                                        firstQuantityIncrement = 500,
+                                        maxQuantityIncrementCount = 5000,
+                                        quantityIncrement = 250,
                                         benefits = emptyList())
         // When
-        val price = product.computePrice(quantity = 700)
+        val price = product.computePrice(quantity = 11)
         // Then
-        Truth.assertThat(price).isEqualTo(5.59)
-    }
-
-    @Test(expected = IllegalArgumentException::class)
-    fun should_throw_exception_when_wrong_arguments_for_pvi() {
-        // When
-        val product = data.product.copy(minQuantity = 500,
-                                        quantityInterval = 200,
-                                        type = Product.ProductType.PVI)
-        // Then
-        product.computePrice(600)
+        Truth.assertThat(price).isEqualTo(30.0)
     }
 
     @Test

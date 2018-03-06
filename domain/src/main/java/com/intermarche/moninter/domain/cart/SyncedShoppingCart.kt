@@ -19,8 +19,8 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
         syncer.observeSynchronizedItems().map { it.items }.subscribe(this::setItems)
     }
 
-    override fun onProductAdded(product: Product) {
-        syncEvent(product, 1)
+    override fun onProductAdded(product: Product, quantity: Int) {
+        syncEvent(product, quantity)
     }
 
     override fun onProductUpdated(product: Product, previousQuantity: Int, newQuantity: Int) {
@@ -28,7 +28,7 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
     }
 
     override fun onClear(items: Collection<Item>) {
-        items.forEach { syncEvent(it.product, 0 - it.units) }
+        items.forEach { syncEvent(it.product, 0 - it.quantityIncrementCount) }
     }
 
     override fun onReset(items: Collection<Item>) {

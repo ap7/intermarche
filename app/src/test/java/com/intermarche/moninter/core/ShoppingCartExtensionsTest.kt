@@ -28,7 +28,7 @@ class ShoppingCartExtensionsTest {
         // Then
         Truth.assertThat(shoppingCart.countUnique).isEqualTo(1)
         Truth.assertThat(shoppingCart["3571492480009"]).isNotNull()
-        Truth.assertThat(shoppingCart["3571492480009"]!!.quantity).isEqualTo(3)
+        Truth.assertThat(shoppingCart["3571492480009"]!!.quantityIncrementCount).isEqualTo(3)
     }
 
     @Test
@@ -41,7 +41,7 @@ class ShoppingCartExtensionsTest {
         // Then
         Truth.assertThat(shoppingCart.countUnique).isEqualTo(1)
         Truth.assertThat(shoppingCart["3571492480009"]).isNotNull()
-        Truth.assertThat(shoppingCart["3571492480009"]!!.quantity).isEqualTo(8)
+        Truth.assertThat(shoppingCart["3571492480009"]!!.quantityIncrementCount).isEqualTo(8)
     }
 
     @Test

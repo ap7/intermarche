@@ -26,17 +26,18 @@ internal fun ProductJson.toProduct(): Product {
     } ?: emptyList()
     val hasUnitDiscount = benefits.isNotEmpty() && benefits.all { it.isDiscount && (it as Discount).unitAmount != null }
     val initialPrice = if (hasUnitDiscount) strikethroughPrice!! else price
+    val productType = type.toType()
     return Product(ean13 = ean13,
                    brand = brand.nullIfEmpty(),
                    label = label,
                    conditioning = packaging,
                    volume = weightVolume ?: 1,
                    initialPrice = initialPrice,
-                   minQuantity = (minAmount ?: 0).let { if (it == 0) pviIncrement else it },
-                   maxQuantity = maxAmount,
-                   quantityInterval = pviIncrement,
+                   firstQuantityIncrement = (minWeight ?: 0).let { if (it == 0 || productType != PVI) pviIncrement else it },
+                   quantityIncrement = pviIncrement,
+                   maxQuantityIncrementCount = maxAmount,
                    stock = stock,
-                   type = type.toType(),
+                   type = productType,
                    priceUnitLabel = unitSalesPriceType.value,
                    unitRatio = (unitRatio ?: 0).let { if (it == 0) 1000 else it },
                    imageUrl = imageUrls?.first(),

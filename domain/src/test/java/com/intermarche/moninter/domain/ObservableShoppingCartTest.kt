@@ -17,21 +17,21 @@ class ObservableShoppingCartTest {
     private lateinit var shoppingCart: ObservableShoppingCart
 
     private val puProduct = Product(ean13 = "3571492480009",
-                                    volume = 130,
                                     brand = "labeyrie",
                                     label = "Saumon fumé BIO",
                                     conditioning = "La barquette de 4 tranches ",
+                                    volume = 130,
                                     initialPrice = 7.43,
-                                    minQuantity = 1,
-                                    maxQuantity = 99,
+                                    firstQuantityIncrement = 1,
+                                    quantityIncrement = 1,
+                                    maxQuantityIncrementCount = 99,
                                     stock = 500,
-                                    quantityInterval = 1,
+                                    type = PU,
                                     priceUnitLabel = "€/Kilo",
                                     unitRatio = 1000,
-                                    type = PU,
                                     imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                                    benefits = emptyList(),
-                                    privateData = "private data")
+                                    privateData = "private data",
+                                    benefits = emptyList())
 
     @Before
     fun before() {

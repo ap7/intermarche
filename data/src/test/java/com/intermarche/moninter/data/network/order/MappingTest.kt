@@ -44,6 +44,16 @@ class MappingTest {
     }
 
     @Test
+    fun should_map_drive_solo_access_mode_to_drive_method() {
+        Truth.assertThat("DRIVESOLO".toAccessMode()).isEqualTo(Store.AccessMode.DRIVE)
+    }
+
+    @Test
+    fun should_map_drive_light_access_mode_to_drive_method() {
+        Truth.assertThat("DRIVELIGHT".toAccessMode()).isEqualTo(Store.AccessMode.DRIVE)
+    }
+
+    @Test
     fun should_map_drive24_access_mode_to_delivery_method() {
         Truth.assertThat("DRIVE24".toAccessMode()).isEqualTo(Store.AccessMode.DRIVE24)
     }

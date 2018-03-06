@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.order
 
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.data.network.product.ProductJson
 import org.threeten.bp.ZonedDateTime
 
 data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<OrderPlacedJson>) {
@@ -16,11 +17,25 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
             @SerializedName("moyenDePaiement") val paymentMethod: String,
             @SerializedName("typeDePaiement") val paymentType: String,
             @SerializedName("totalCommande") val totalPayable: Double,
+            @SerializedName("estModifiableOuAnnulable") val isCancellable: Boolean,
+            @SerializedName("articles") val items: List<ItemJson>,
             @SerializedName("devise") val currency: String) {
 
         data class TimeSlotJson(@SerializedName("date") val date: String,
                                 @SerializedName("heureDebut") val start: String,
                                 @SerializedName("heureFin") val end: String)
+
+        data class ItemJson(
+                @SerializedName("accepteSubstitution") val isProductReplacementOn: Boolean,
+                @SerializedName("commentaireClient") val clientInstructions: String?,
+                @SerializedName("idProduit") val productId: String,
+                @SerializedName("image") val image: String,
+                @SerializedName("infoProduit") val product: ProductJson?,
+                @SerializedName("libelle") val label: String,
+                @SerializedName("marque") val brand: String,
+                @SerializedName("prix") val price: Double,
+                @SerializedName("quantite") val quantity: Int
+        )
     }
 }
 

@@ -28,6 +28,8 @@ class Data {
                                          ZonedDateTime.parse("2017-03-06T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
                                          PaymentOption(Method.CARD, Type.TERMINAL),
                                          35.95,
+                                         false,
+                                         listOf(),
                                          Currency.getInstance("EUR"))
 
         private val order2 = OrderPlaced("storeName",
@@ -40,6 +42,8 @@ class Data {
                                          ZonedDateTime.parse("2017-03-09T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
                                          PaymentOption(Method.CARD, Type.TERMINAL),
                                          86.24,
+                                         false,
+                                         listOf(),
                                          Currency.getInstance("EUR"))
 
         private val order3 = OrderPlaced("storeName",
@@ -52,6 +56,8 @@ class Data {
                                          ZonedDateTime.parse("2017-03-11T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
                                          PaymentOption(Method.CARD, Type.TERMINAL),
                                          65.67,
+                                         false,
+                                         listOf(),
                                          Currency.getInstance("EUR"))
 
         val orders = listOf<OrderPlaced>(order1, order2, order3)
@@ -69,6 +75,8 @@ class Data {
                                                                       "CB",
                                                                       "BORNE",
                                                                       35.95,
+                                                                      false,
+                                                                      listOf(),
                                                                       "EUR")
 
         private val orderJson2 = OrdersPlacedResponse.OrderPlacedJson("storeName",
@@ -81,6 +89,8 @@ class Data {
                                                                       "CB",
                                                                       "BORNE",
                                                                       86.24,
+                                                                      false,
+                                                                      listOf(),
                                                                       "EUR")
 
         private val orderJson3 = OrdersPlacedResponse.OrderPlacedJson("storeName",
@@ -93,6 +103,8 @@ class Data {
                                                                       "CB",
                                                                       "BORNE",
                                                                       65.67,
+                                                                      false,
+                                                                      listOf(),
                                                                       "EUR")
 
 

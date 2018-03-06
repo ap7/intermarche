@@ -13,21 +13,18 @@ import android.widget.ImageView
 import android.widget.Space
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.Product.ProductType.PU
-import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.loadUrl
-import com.intermarche.moninter.utils.CapacityFormatter
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
-import java.util.Locale
 import kotlin.properties.Delegates
 
 
@@ -60,14 +57,14 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
         when {
             new > old && old == 0 -> {
-                shoppingCartView.visibility = GONE
-                upDownShoppingCartView.visibility = VISIBLE
-                quantityTextView.visibility = VISIBLE
+                shoppingCartView.go()
+                upDownShoppingCartView.show()
+                quantityTextView.show()
             }
             new == 0 && old > new -> {
-                shoppingCartView.visibility = VISIBLE
-                upDownShoppingCartView.visibility = GONE
-                quantityTextView.visibility = GONE
+                shoppingCartView.show()
+                upDownShoppingCartView.go()
+                quantityTextView.go()
             }
         }
     }
@@ -75,9 +72,9 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private var isExpanded: Boolean by Delegates.observable(false) { _, _, new ->
         when (new) {
             true -> {
-                quickViewPromoLabel.visibility = View.VISIBLE
-                closeQuickView.visibility = View.VISIBLE
-                moreDetailsCtaTextView.visibility = View.VISIBLE
+                quickViewPromoLabel.show()
+                closeQuickView.show()
+                moreDetailsCtaTextView.show()
                 descriptionTextView.maxLines = 3
                 (descriptionTextView.layoutParams as ConstraintLayout.LayoutParams).apply {
                     endToStart = ConstraintLayout.LayoutParams.UNSET
@@ -147,21 +144,19 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             conditioningTextView.text = product.conditioning
             priceTextView.text = price
             volumePriceTextView.text = unitMeasurePrice
-            if (product.type != PU && product.volume != 0) {
-                volumeTextView.text = CapacityFormatter.formatCapacity(Locale.getDefault(),
-                                                                       product.volume,
-                                                                       1000,
-                                                                       if (product.type == PUV) "ml" else "g",
-                                                                       if (product.type == PUV) "l" else "kg")
-                volumeTextView.visibility = View.VISIBLE
-            } else
-                volumeTextView.visibility = GONE
+            product.toVolumeLabel()?.let {
+                volumeTextView.apply {
+                    text = it
+                    show()
+                }
+            } ?: volumeTextView.hide()
+
             if (priceOrigin != null) {
                 originPriceTextView.paintFlags = originPriceTextView.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
                 originPriceTextView.text = priceOrigin
-                originPriceTextView.visibility = View.VISIBLE
+                originPriceTextView.show()
             } else {
-                originPriceTextView.visibility = GONE
+                originPriceTextView.go()
             }
             priceTextView.setTextColor(context.getColorCompat(if (benefit == null) R.color.text_black else R.color.intermarche_basket_red))
             this@ProductCellLayout.isExpanded = isExpanded

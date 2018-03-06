@@ -51,6 +51,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     if (userIsSignedIn) {
                         orderPlacedRepository.placedOrders(accountId = userProfile.getAuthProfile()!!.accountId,
                                                            hasOnGoing = true,
+                                                           hasProductDetails = true,
                                                            resultCount = 10)
                                 .map {
                                     if (it.isNotEmpty()) {

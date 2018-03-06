@@ -15,10 +15,10 @@ fun ShoppingCart.Item.getQuantityLabel(locale: Locale = Locale.getDefault()): St
 
 fun Product.getQuantityLabel(quantity: Int, locale: Locale = Locale.getDefault()): String = computeQuantityLabel(this, quantity, locale)
 
-fun computeQuantityLabel(product: Product, quantity: Int, locale: Locale = Locale.getDefault()): String = when (product.type) {
+private fun computeQuantityLabel(product: Product, quantity: Int, locale: Locale = Locale.getDefault()): String = when (product.type) {
     PVI -> QuantityFormatter.format(locale,
                                     quantity,
-                                    product.measureUnitCalculated.ratio,
+                                    product.unitRatio,
                                     product.measureUnit)
     PPV, PUV, PUP, PU -> quantity.toString()
 }
@@ -26,4 +26,3 @@ fun computeQuantityLabel(product: Product, quantity: Int, locale: Locale = Local
 fun ShoppingCart.update(product: Product, quantity: Int) {
     if (quantity > 0) addOrUpdate(product, quantity) else delete(product)
 }
-

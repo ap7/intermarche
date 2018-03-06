@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.order
 
 import android.os.Parcelable
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.ZonedDateTime
@@ -17,7 +18,20 @@ data class OrderPlaced(
         val deliveryDateTime: ZonedDateTime?,
         val paymentOption: PaymentOption,
         val totalPayable: Double,
+        val isCancellable: Boolean,
+        val items: List<Item>,
         val currency: Currency) : Parcelable {
+
+    @Parcelize
+    data class Item(val isProductReplacementOn: Boolean,
+                    val clientInstructions: String?,
+                    val productId: String,
+                    val imageUrl: String,
+                    val product: Product?,
+                    val label: String,
+                    val brand: String?,
+                    val price: Double,
+                    val quantity: Int) : Parcelable
 
     @Parcelize
     data class TimeSlot(val start: ZonedDateTime, val end: ZonedDateTime) : Parcelable {

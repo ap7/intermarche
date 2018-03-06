@@ -1,6 +1,26 @@
 package com.intermarche.moninter.core
 
+import android.graphics.Typeface
+import android.text.Spannable
+import android.text.SpannableStringBuilder
+import android.text.style.RelativeSizeSpan
+import android.text.style.StyleSpan
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.benefit
+import com.intermarche.moninter.domain.product.computeInitialPrice
+import com.intermarche.moninter.domain.product.discount
+import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.utils.CapacityFormatter
+import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.android.toSpannable
+import com.intermarche.moninter.utils.android.withColor
+import com.intermarche.moninter.utils.android.withStrikethrough
+import java.text.DecimalFormatSymbols
+import java.util.Currency
+import java.util.Locale
+import com.intermarche.moninter.core.currency as defaultCurrency
 
 val Product.measureUnit: String?
     get() = when (type) {
@@ -8,3 +28,48 @@ val Product.measureUnit: String?
         Product.ProductType.PVI, Product.ProductType.PUP, Product.ProductType.PPV -> "g"
         Product.ProductType.PUV -> "ml"
     }
+
+val Product.decorateLabel: CharSequence
+    get() = decorateLabel(label, brand)
+
+internal fun decorateLabel(label: String, brand: String?): CharSequence {
+    return brand?.let {
+        "$it - $label".toSpannable().apply {
+            setSpan(StyleSpan(Typeface.BOLD), 0, it.length + 2, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+        }
+    } ?: label
+}
+
+fun Product.decoratePrice(resources: AndroidResources, locale: Locale, currency: Currency = defaultCurrency): Spannable {
+    return decoratePrice(price, locale, currency, resources, this)
+}
+
+internal fun decoratePrice(price: Double, locale: Locale, currency: Currency, resources: AndroidResources, product: Product?): Spannable {
+    return PriceFormatter.format(locale, currency, price).let {
+        val floatIndex = it.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
+        SpannableStringBuilder(it).apply {
+            setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
+            product?.benefit?.let { withColor(resources.getColor(R.color.intermarche_red)) }
+        }
+    }
+}
+
+fun Product.toPricePerUnitLabel(locale: Locale): String {
+    return "${PriceFormatter.format(locale, measureUnitCalculated.price)} $priceUnitLabel"
+}
+
+fun Product.toVolumeLabel(locale: Locale = Locale.getDefault()): String? {
+    return if (type != Product.ProductType.PU && volume != 0) {
+        CapacityFormatter.formatCapacity(locale,
+                                         volume,
+                                         1000,
+                                         if (type == Product.ProductType.PUV) "ml" else "g",
+                                         if (type == Product.ProductType.PUV) "l" else "kg")
+    } else {
+        null
+    }
+}
+
+fun Product.decoratePriceBeforeDiscount(locale: Locale, currency: Currency, quantity: Int): Spannable? = discount?.let {
+    PriceFormatter.format(locale, currency, computeInitialPrice(quantity)).toSpannable().withStrikethrough()
+}

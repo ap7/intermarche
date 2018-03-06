@@ -19,6 +19,7 @@ import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import org.threeten.bp.format.DateTimeFormatter
+import java.util.Currency
 import java.util.Locale
 
 class OrderViewManager(private val view: RecyclerView) {
@@ -27,8 +28,10 @@ class OrderViewManager(private val view: RecyclerView) {
         ArrayAdapter<Item>(MixedDelegate(
                 Binder(R.id.type_order_details_recap_item,
                        R.layout.order_details_list_recap_item,
-                       { view -> OrderDetailsRecapView(view) }
-                )
+                       { view -> OrderDetailsRecapView(view) }),
+                Binder(R.id.type_order_details_product_item,
+                       R.layout.order_details_product_list_item,
+                       { view -> OrderDetailsProductView(view) })
         )).also { view.adapter = it }
     }
 
@@ -48,7 +51,11 @@ class OrderViewManager(private val view: RecyclerView) {
     }
 
     fun setData(order: OrderPlaced) {
-        orderAdapter.setItems(listOf(order.toUiOrderDetailsRecap(AndroidResources(view.context))))
+        val resources = AndroidResources(view.context)
+        val itemList = mutableListOf<Item>(order.toUiOrderDetailsRecap(resources))
+                .apply { addAll(order.toProductList(resources = resources)) }
+
+        orderAdapter.setItems(itemList)
     }
 }
 
@@ -63,6 +70,21 @@ fun OrderPlaced.toUiOrderDetailsRecap(resources: AndroidResources,
                                storeLabel = storeLabel,
                                paymentLabel = toPaymentLabel(resources),
                                cartDetails = toCartDetails(resources, locale))
+}
+
+fun OrderPlaced.toProductList(locale: Locale = Locale.getDefault(),
+                              resources: AndroidResources): List<UiOrderDetailsProduct> = items.map { it.toProduct(locale, currency, resources) }
+
+fun OrderPlaced.Item.toProduct(locale: Locale, currency: Currency, resources: AndroidResources): UiOrderDetailsProduct {
+    return UiOrderDetailsProduct(product = product,
+                                 description = decorateLabel,
+                                 imageUrl = imageUrl,
+                                 totalPriceLabel = decorateTotalPrice(resources, locale, currency),
+                                 totalInitialPriceLabel = decoratePriceBeforeDiscount(locale, currency),
+                                 quantityLabel = getQuantityLabel(locale),
+                                 locale = locale,
+                                 currency = currency,
+                                 resources = resources)
 }
 
 private val dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM 'à' HH:mm")

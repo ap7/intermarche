@@ -229,6 +229,8 @@ class OrderPlacedTest {
                                           null,
                                           PaymentOption(Method.CARD, Type.TERMINAL),
                                           35.5,
+                                          false,
+                                          listOf(),
                                           currency = Currency.getInstance("EUR"))
 
 }

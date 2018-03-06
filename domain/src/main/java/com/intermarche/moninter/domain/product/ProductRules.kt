@@ -14,7 +14,7 @@ fun Product.computeInitialPrice(quantity: Int): Double = computeRawPrice(quantit
 
 private fun Product.computeRawPrice(quantityIncrementCount: Int): Double = if (quantityIncrementCount == 0) 0.0 else when (type) {
     PUV, PUP, PPV, PU -> quantityIncrementCount * initialPrice
-    PVI -> measureUnitCalculated.price * getQuantity(quantityIncrementCount) / measureUnitCalculated.ratio
+    PVI -> initialPrice * getQuantity(quantityIncrementCount) / volume
 }
 
 fun Product.computeDiscount(count: Int) = discount?.computeDiscount(count) ?: 0.0

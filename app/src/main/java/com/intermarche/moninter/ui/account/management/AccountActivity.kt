@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
 import android.content.ComponentName
-import android.content.DialogInterface
 import android.net.Uri
 import android.os.Bundle
 import android.support.customtabs.CustomTabsCallback
@@ -10,6 +9,7 @@ import android.support.customtabs.CustomTabsClient
 import android.support.customtabs.CustomTabsIntent.Builder
 import android.support.customtabs.CustomTabsServiceConnection
 import android.support.customtabs.CustomTabsSession
+import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
@@ -24,6 +24,7 @@ import com.intermarche.moninter.tools.analytics.sendAccountHomeViewTag
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -121,7 +122,13 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     private fun initCustomTabsForLogout() {
         customTabsLogoutHelper = CustomTabsLogoutHelper(this,
                                                         viewModel.getEndSessionUrl(),
-                                                        { goTo(createIntent(this@AccountActivity, false)) })
+                                                        {
+                                                            signOut()
+                                                        },
+                                                        {
+                                                            goTo(createIntent(this@AccountActivity, false))
+                                                            displaySnackbar(R.string.error_ws, Snackbar.LENGTH_LONG)
+                                                        })
     }
 
     private fun showSignOutDialog() {
@@ -129,7 +136,11 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
             setTitle(R.string.account_signout_title)
             setMessage(R.string.account_signout_msg)
             setCancelable(false)
-            setPositiveButton(R.string.confirm) { dialog, _ -> signOut(dialog) }
+            setPositiveButton(R.string.confirm) { dialog, _ ->
+                initCustomTabsForLogout()
+                dialog.dismiss()
+
+            }
             setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
         }
     }
@@ -142,13 +153,12 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         }
     }
 
-    private fun signOut(dialog: DialogInterface) {
+    private fun signOut() {
         disposable += viewModel.signOut()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .doFinally { dialog.dismiss() }
                 .subscribe({
-                               customTabsLogoutHelper.startCustomTabsForLogout()
+                               goTo(createIntent(this@AccountActivity, false))
                                finish()
                            },
                            { error ->
@@ -160,7 +170,8 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
 class CustomTabsLogoutHelper(val activity: Activity,
                              private val endSessionUrl: String?,
-                             val onSuccessCallback: () -> Unit) {
+                             val onSuccessCallback: () -> Unit,
+                             val onErrorCallback: () -> Unit) {
 
 
     private lateinit var customTabsServiceConnection: CustomTabsServiceConnection
@@ -177,6 +188,7 @@ class CustomTabsLogoutHelper(val activity: Activity,
     private fun connectAndInitializeCustomTabs(): Boolean {
         // Give CustomTabsClient fallback browsers to try customTabs with (because invoking it with null may yield no defaults)
         val packageName = CustomTabsClient.getPackageName(activity, listOf(Chrome.PACKAGE_NAME, Firefox.PACKAGE_NAME, SBrowser.PACKAGE_NAME)) ?: return false
+
         val applicationContext = activity.applicationContext
         customTabsServiceConnection = object : CustomTabsServiceConnection() {
             override fun onCustomTabsServiceConnected(name: ComponentName, client: CustomTabsClient) {
@@ -203,6 +215,7 @@ class CustomTabsLogoutHelper(val activity: Activity,
         if (endSessionUrl == null || !customTabsOk) return
 
         val session = customTabsClient.newSession(object : CustomTabsCallback() {
+            var navigationFailed = false
             override fun onNavigationEvent(navigationEvent: Int, extras: Bundle?) {
                 when (navigationEvent) {
                     NAVIGATION_STARTED -> {
@@ -210,13 +223,16 @@ class CustomTabsLogoutHelper(val activity: Activity,
                     }
                     NAVIGATION_FINISHED -> {
                         Timber.d("Navigation Finished")
-                        onSuccessCallback()
+                        if (!navigationFailed) onSuccessCallback()
+                        else onErrorCallback()
                     }
                     NAVIGATION_FAILED -> {
                         Timber.d("Navigation Failed")
+                        navigationFailed = true
                     }
                     NAVIGATION_ABORTED -> {
                         Timber.d("Navigation Aborted")
+                        navigationFailed = true
                     }
                 }
             }

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.product.Product
 import org.junit.Before
 import org.junit.Test
 
@@ -21,10 +22,10 @@ class MappingTest {
     @Test
     fun should_map_productjson_with_0_min_amount_to_product_with_min_quantity_equal_to_pvi_increment() {
         // Given
-        val json = data.json.product.copy(minAmount = 0,
+        val json = data.json.product.copy(minWeight = 0,
                                           pviIncrement = 6)
-        val expected = data.domain.product.copy(minQuantity = 6,
-                                                quantityInterval = 6)
+        val expected = data.domain.product.copy(firstQuantityIncrement = 6,
+                                                quantityIncrement = 6)
         // When
         val product = json.toProduct()
         // Then
@@ -34,10 +35,10 @@ class MappingTest {
     @Test
     fun should_map_productjson_with_null_min_amount_to_product_with_min_quantity_equal_to_pvi_increment() {
         // Given
-        val json = data.json.product.copy(minAmount = null,
+        val json = data.json.product.copy(minWeight = null,
                                           pviIncrement = 6)
-        val expected = data.domain.product.copy(minQuantity = 6,
-                                                quantityInterval = 6)
+        val expected = data.domain.product.copy(firstQuantityIncrement = 6,
+                                                quantityIncrement = 6)
         // When
         val product = json.toProduct()
         // Then
@@ -94,6 +95,36 @@ class MappingTest {
                                           benefits = emptyList())
         val expected = data.domain.product.copy(initialPrice = 10.0,
                                                 benefits = emptyList())
+        // When
+        val product = json.toProduct()
+        // Then
+        Truth.assertThat(product).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_map_min_weight_for_pvi_product() {
+        // Given
+        val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PVI", ""),
+                                          minWeight = 150,
+                                          pviIncrement = 50)
+        val expected = data.domain.product.copy(type = Product.ProductType.PVI,
+                                                firstQuantityIncrement = 150,
+                                                quantityIncrement = 50)
+        // When
+        val product = json.toProduct()
+        // Then
+        Truth.assertThat(product).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_map_min_weight_for_not_pvi_product() {
+        // Given
+        val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PU", ""),
+                                          minWeight = 150,
+                                          pviIncrement = 3)
+        val expected = data.domain.product.copy(type = Product.ProductType.PU,
+                                                firstQuantityIncrement = 3,
+                                                quantityIncrement = 3)
         // When
         val product = json.toProduct()
         // Then

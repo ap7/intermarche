@@ -12,14 +12,9 @@ val Product.isAvailable: Boolean
 fun Product.computePrice(quantity: Int): Double = (computeRawPrice(quantity) - computeDiscount(quantity)).round()
 fun Product.computeInitialPrice(quantity: Int): Double = computeRawPrice(quantity).round()
 
-private fun Product.computeRawPrice(quantity: Int): Double = if (quantity == 0) 0.0 else when (type) {
-    PUV, PUP, PPV, PU -> quantity * initialPrice
-    PVI -> {
-        if ((quantity - minQuantity) % quantityInterval != 0) {
-            throw IllegalArgumentException("quantity should be ${minQuantity} + n * ${quantityInterval}")
-        }
-        measureUnitCalculated.price * quantity / measureUnitCalculated.ratio
-    }
+private fun Product.computeRawPrice(quantityIncrementCount: Int): Double = if (quantityIncrementCount == 0) 0.0 else when (type) {
+    PUV, PUP, PPV, PU -> quantityIncrementCount * initialPrice
+    PVI -> measureUnitCalculated.price * getQuantity(quantityIncrementCount) / measureUnitCalculated.ratio
 }
 
 fun Product.computeDiscount(count: Int) = discount?.computeDiscount(count) ?: 0.0
@@ -43,3 +38,5 @@ val Product.price: Double
 
 val Product.hasUnitDiscount: Boolean
     get() = price != initialPrice
+
+fun Product.getQuantity(incrementCount: Int) = if (incrementCount == 0) 0 else firstQuantityIncrement + (quantityIncrement * (incrementCount - 1))

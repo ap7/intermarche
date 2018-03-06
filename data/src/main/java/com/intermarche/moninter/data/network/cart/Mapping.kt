@@ -32,7 +32,7 @@ internal fun ShoppingCartSyncer.SynchronizedItems.toJson(zoneId: ZoneId = defaul
 // Item
 internal fun ShoppingCart.Item.toJson() = LastSynchronizedShoppingCartJson.ItemJson(
         product.toJson(),
-        quantity)
+        quantityIncrementCount)
 
 // Product
 internal fun Product.toJson() = LastSynchronizedShoppingCartJson.ItemJson.ProductJson(

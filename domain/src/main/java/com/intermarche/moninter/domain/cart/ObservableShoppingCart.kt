@@ -15,7 +15,7 @@ class ObservableShoppingCart(private val shoppingCart: ShoppingCart) : ShoppingC
     fun observe(): Observable<ShoppingCartModel> {
         return Observable.create<ShoppingCartModel> { emitter ->
             val listener = object : OnShoppingCartChangeListener {
-                override fun onProductAdded(product: Product) = emitNewState(emitter)
+                override fun onProductAdded(product: Product, quantity: Int) = emitNewState(emitter)
                 override fun onProductUpdated(product: Product, previousQuantity: Int, newQuantity: Int) = emitNewState(emitter)
                 override fun onClear(items: Collection<Item>) = emitNewState(emitter)
                 override fun onReset(items: Collection<Item>) = emitNewState(emitter)

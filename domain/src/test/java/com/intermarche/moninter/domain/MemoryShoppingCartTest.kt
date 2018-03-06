@@ -26,38 +26,38 @@ class MemoryShoppingCartTest {
 
     private lateinit var shoppingCart: ShoppingCart
     private val puProduct = Product(ean13 = "3571492480009",
-                                    volume = 130,
                                     brand = "labeyrie",
                                     label = "Saumon fumé BIO",
                                     conditioning = "La barquette de 4 tranches ",
+                                    volume = 130,
                                     initialPrice = 7.43,
-                                    minQuantity = 1,
-                                    maxQuantity = 99,
+                                    firstQuantityIncrement = 1,
+                                    quantityIncrement = 1,
+                                    maxQuantityIncrementCount = 99,
                                     stock = 500,
-                                    quantityInterval = 1,
+                                    type = PU,
                                     priceUnitLabel = "€/Kilo",
                                     unitRatio = 1000,
-                                    type = PU,
                                     imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                                    benefits = emptyList(),
-                                    privateData = "private data")
+                                    privateData = "private data",
+                                    benefits = emptyList())
 
     private val pviProduct = Product(ean13 = "3571492480010",
-                                     initialPrice = 3.99,
                                      brand = null,
-                                     type = PVI,
-                                     stock = 50000,
-                                     conditioning = "La portion à la demande à partir de 500g",
-                                     imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480010.jpg",
                                      label = "Pomme tentation",
-                                     maxQuantity = 5000,
-                                     minQuantity = 500,
-                                     quantityInterval = 200,
+                                     conditioning = "La portion à la demande à partir de 500g",
+                                     volume = 500,
+                                     initialPrice = 3.99,
+                                     firstQuantityIncrement = 500,
+                                     quantityIncrement = 200,
+                                     maxQuantityIncrementCount = 5000,
+                                     stock = 50000,
+                                     type = PVI,
                                      priceUnitLabel = "€/Kilo",
                                      unitRatio = 1000,
-                                     volume = 500,
-                                     benefits = emptyList(),
-                                     privateData = "private data")
+                                     imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480010.jpg",
+                                     privateData = "private data",
+                                     benefits = emptyList())
 
     @Before
     fun before() {
@@ -70,10 +70,9 @@ class MemoryShoppingCartTest {
         val item = shoppingCart.add(puProduct)
 
         expect.that(shoppingCart).containsExactly(item)
-        expect.that(item).isEqualTo(ShoppingCart.Item(quantity = 1,
+        expect.that(item).isEqualTo(ShoppingCart.Item(quantityIncrementCount = 1,
                                                       product = puProduct,
-                                                      price = puProduct.price,
-                                                      units = 1))
+                                                      price = puProduct.price))
     }
 
     @Test
@@ -82,10 +81,9 @@ class MemoryShoppingCartTest {
         val item = shoppingCart.add(puProduct)
 
         expect.that(shoppingCart).containsNoDuplicates()
-        expect.that(item).isEqualTo(ShoppingCart.Item(quantity = 2,
+        expect.that(item).isEqualTo(ShoppingCart.Item(quantityIncrementCount = 2,
                                                       product = puProduct,
-                                                      price = 2 * puProduct.price,
-                                                      units = 2))
+                                                      price = 2 * puProduct.price))
     }
 
     @Test
@@ -95,10 +93,9 @@ class MemoryShoppingCartTest {
         val item = shoppingCart.addOrUpdate(puProduct, 2)
 
         expect.that(shoppingCart).isNotEmpty()
-        expect.that(item).isEqualTo(ShoppingCart.Item(quantity = 2,
+        expect.that(item).isEqualTo(ShoppingCart.Item(quantityIncrementCount = 2,
                                                       product = puProduct,
-                                                      price = 2 * puProduct.price,
-                                                      units = 2))
+                                                      price = 2 * puProduct.price))
     }
 
     @Test
@@ -291,29 +288,29 @@ class MemoryShoppingCartTest {
 
     @Test
     fun should_item_is_equal_be_true() {
-        val isEqual = ShoppingCart.Item(puProduct, 2, 2.0, 5)
-                .isEqualTo(ShoppingCart.Item(puProduct, 2, 2.0, 5))
+        val isEqual = ShoppingCart.Item(puProduct, 2.0, 5)
+                .isEqualTo(ShoppingCart.Item(puProduct, 2.0, 5))
         expect.that(isEqual).isTrue()
     }
 
     @Test
     fun should_item_is_equal_be_false_when_price_is_different() {
-        val isEqual = ShoppingCart.Item(puProduct, 2, 2.0, 5)
-                .isEqualTo(ShoppingCart.Item(puProduct, 2, 4.0, 5))
+        val isEqual = ShoppingCart.Item(puProduct, 2.0, 5)
+                .isEqualTo(ShoppingCart.Item(puProduct, 4.0, 5))
         expect.that(isEqual).isFalse()
     }
 
     @Test
     fun should_item_is_equal_be_false_when_quantity_is_different() {
-        val isEqual = ShoppingCart.Item(puProduct, 2, 2.0, 5)
-                .isEqualTo(ShoppingCart.Item(puProduct, 6, 2.0, 5))
+        val isEqual = ShoppingCart.Item(puProduct, 2.0, 5)
+                .isEqualTo(ShoppingCart.Item(puProduct, 2.0, 6))
         expect.that(isEqual).isFalse()
     }
 
     @Test
     fun should_item_is_equal_be_false_when_units_is_different() {
-        val isEqual = ShoppingCart.Item(puProduct, 2, 2.0, 5)
-                .isEqualTo(ShoppingCart.Item(puProduct, 2, 2.0, 10))
+        val isEqual = ShoppingCart.Item(puProduct, 2.0, 5)
+                .isEqualTo(ShoppingCart.Item(puProduct, 2.0, 10))
         expect.that(isEqual).isFalse()
     }
 

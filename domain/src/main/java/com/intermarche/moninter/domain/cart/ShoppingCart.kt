@@ -28,23 +28,20 @@ interface ShoppingCart : Iterable<Item> {
     fun removeListener(listener: OnShoppingCartChangeListener)
 
     data class Item(val product: Product,
-                    val quantity: Int,
                     val price: Double,
-                    val units: Int) {
+                    val quantityIncrementCount: Int) {
 
         companion object {
             fun create(product: Product, units: Int): Item {
-                val quantity = product.minQuantity + product.quantityInterval * (units - 1)
-                return Item(product,
-                            quantity,
-                            product.computePrice(quantity),
-                            units)
+                return Item(product = product,
+                            price = product.computePrice(units),
+                            quantityIncrementCount = units)
             }
         }
     }
 
     interface OnShoppingCartChangeListener {
-        fun onProductAdded(product: Product)
+        fun onProductAdded(product: Product, quantity: Int)
         fun onProductUpdated(product: Product, previousQuantity: Int, newQuantity: Int)
         fun onClear(items: Collection<Item>)
         fun onReset(items: Collection<Item>)
@@ -53,12 +50,12 @@ interface ShoppingCart : Iterable<Item> {
 }
 
 fun ShoppingCart.add(product: Product): Item {
-    val existingUnits = get(product.ean13)?.units ?: 0
+    val existingUnits = get(product.ean13)?.quantityIncrementCount ?: 0
     return addOrUpdate(product, existingUnits + 1)
 }
 
 fun Item.isEqualTo(other: Item): Boolean {
-    if (price != other.price || quantity != other.quantity || units != other.units) return false
+    if (price != other.price || quantityIncrementCount != other.quantityIncrementCount) return false
     if (!product.isEqualTo(other.product)) return false
     return true
 

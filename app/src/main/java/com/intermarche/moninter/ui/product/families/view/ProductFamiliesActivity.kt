@@ -119,7 +119,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     }
 
     override fun showQuantityPicker(product: Product) {
-        QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.ean13)?.units)
+        QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.ean13)?.quantityIncrementCount)
     }
 
     /* ***************** */

@@ -62,7 +62,7 @@ class PersistedShoppingCartTest {
 
     @Test
     fun should_update_shopping_cart_item_when_add() {
-        val product = newProduct(1)
+        val product = newProduct()
         persistedCart.add(product)
         persistedCart.add(product)
 
@@ -121,7 +121,7 @@ class PersistedShoppingCartTest {
     }
 }
 
-private fun newProduct(ean: Int): Product {
+private fun newProduct(ean: Int = 1): Product {
     val random = Random()
     return Product(ean13 = "$ean",
                    brand = "Brand ${random.nextInt(100)}",
@@ -129,9 +129,9 @@ private fun newProduct(ean: Int): Product {
                    conditioning = "Conditionning ${random.nextInt(100)}",
                    volume = 1,
                    initialPrice = random.nextDouble(),
-                   minQuantity = 1,
-                   maxQuantity = 99,
-                   quantityInterval = 1,
+                   firstQuantityIncrement = 1,
+                   quantityIncrement = 1,
+                   maxQuantityIncrementCount = 99,
                    stock = 5000,
                    type = PU,
                    priceUnitLabel = "€/Kilo",

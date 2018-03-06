@@ -38,7 +38,7 @@ class Data {
                             imageUrls = listOf("http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/CDC468EC5CD0ED83B4A164FCAC6D9A27.jpg"),
                             itm8 = null,
                             measureUnit = null,
-                            minAmount = null,
+                            minWeight = null,
                             stock = 4000,
                             unitRatio = null,
                             benefits = emptyList()
@@ -66,7 +66,7 @@ class Data {
                             imageUrls = listOf("http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/B148ADF4D74D395AE3F3ACF20B05F394.jpg"),
                             itm8 = null,
                             measureUnit = null,
-                            minAmount = null,
+                            minWeight = null,
                             stock = 344,
                             unitRatio = null,
                             benefits = emptyList()

@@ -51,38 +51,38 @@ class ItmUserSessionTest {
 
     companion object {
         private val puProduct = Product(ean13 = "3571492480009",
-                                        volume = 130,
                                         brand = "labeyrie",
                                         label = "Saumon fumé BIO",
                                         conditioning = "La barquette de 4 tranches ",
+                                        volume = 130,
                                         initialPrice = 7.43,
-                                        minQuantity = 1,
-                                        maxQuantity = 99,
+                                        firstQuantityIncrement = 1,
+                                        quantityIncrement = 1,
+                                        maxQuantityIncrementCount = 99,
                                         stock = 500,
-                                        quantityInterval = 1,
+                                        type = PU,
                                         priceUnitLabel = "€/Kilo",
                                         unitRatio = 1000,
-                                        type = PU,
                                         imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                                        benefits = emptyList(),
-                                        privateData = "private data")
+                                        privateData = "private data",
+                                        benefits = emptyList())
 
         private val pviProduct = Product(ean13 = "3571492480010",
-                                         initialPrice = 3.99,
                                          brand = null,
-                                         type = PVI,
-                                         stock = 50000,
-                                         conditioning = "La portion à la demande à partir de 500g",
-                                         imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480010.jpg",
                                          label = "Pomme tentation",
-                                         maxQuantity = 5000,
-                                         minQuantity = 500,
-                                         quantityInterval = 200,
+                                         conditioning = "La portion à la demande à partir de 500g",
+                                         volume = 1,
+                                         initialPrice = 3.99,
+                                         firstQuantityIncrement = 500,
+                                         quantityIncrement = 200,
+                                         maxQuantityIncrementCount = 5000,
+                                         stock = 50000,
+                                         type = PVI,
                                          priceUnitLabel = "€/Kilo",
                                          unitRatio = 1000,
-                                         volume = 1,
-                                         benefits = emptyList(),
-                                         privateData = "private data")
+                                         imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480010.jpg",
+                                         privateData = "private data",
+                                         benefits = emptyList())
     }
 
 

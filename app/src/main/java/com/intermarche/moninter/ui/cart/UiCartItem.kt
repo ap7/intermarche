@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.computeInitialPrice
-import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.domain.product.discount
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
@@ -68,7 +67,7 @@ data class UiCartItem(val cartItem: Item,
     val totalInitialPrice: Spannable? = if (cartItem.product.discount == null) {
         null
     } else {
-        PriceFormatter.format(locale, currency, cartItem.product.computeInitialPrice(cartItem.quantity)).toSpannable().withStrikethrough()
+        PriceFormatter.format(locale, currency, cartItem.product.computeInitialPrice(cartItem.quantityIncrementCount)).toSpannable().withStrikethrough()
     }
 
     val volume: String? = with(cartItem.product) {

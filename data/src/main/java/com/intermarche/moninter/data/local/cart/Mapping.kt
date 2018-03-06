@@ -12,9 +12,9 @@ internal fun ShoppingCartItemDao.ProductWithQuantity.toPair(): Pair<Product, Int
                    conditioning = conditioning,
                    volume = volume,
                    initialPrice = initialPrice,
-                   minQuantity = minQuantity,
-                   maxQuantity = maxQuantity,
-                   quantityInterval = quantityInterval,
+                   firstQuantityIncrement = minQuantity,
+                   quantityIncrement = quantityInterval,
+                   maxQuantityIncrementCount = maxQuantity,
                    stock = stock,
                    type = Product.ProductType.valueOf(type),
                    priceUnitLabel = priceUnitLabel,
@@ -26,7 +26,7 @@ internal fun ShoppingCartItemDao.ProductWithQuantity.toPair(): Pair<Product, Int
 
 // ShoppingCart.Item
 internal fun ShoppingCart.Item.toShoppingCartItemEntity(): ShoppingCartItemEntity {
-    return ShoppingCartItemEntity(product.ean13, units)
+    return ShoppingCartItemEntity(product.ean13, quantityIncrementCount)
 }
 
 // ShoppingCartEventRepository.Event

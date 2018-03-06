@@ -57,7 +57,7 @@ class ProductSearchApiTest {
                                              measureUnit = null,
                                              weightVolume = 126,
                                              unitRatio = null,
-                                             minAmount = null,
+                                             minWeight = null,
                                              maxAmount = 99,
                                              brand = "Bio Planteur des Tropiques",
                                              label = "Dosettes café BIO d'Amérique Centrale",

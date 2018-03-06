@@ -36,7 +36,7 @@ fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Lo
             .flatMap { (shoppingCart, products) ->
                 val models = products.map { product ->
                     val item = shoppingCart[product.ean13]
-                    val quantity = item?.quantity ?: 0
+                    val quantity = item?.quantityIncrementCount ?: 0
                     val quantityLabel = item?.getQuantityLabel(locale) ?: ""
                     val description = SpannableStringBuilder(if (product.brand != null) "${product.brand} - ${product.label}" else product.label).apply {
                         setSpan(StyleSpan(Typeface.BOLD), 0, product.brand?.let { it.length + 2 } ?: 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)

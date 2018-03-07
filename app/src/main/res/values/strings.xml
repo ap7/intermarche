@@ -604,7 +604,7 @@
 
     <string name="account_credentials_success_title">Modification de votre email</string>
     <string name="account_credentials_success_message_title">Les modifications effectuées ont bien été prises en compte pour tous les programmes et services d\'Intermarché.</string>
-    <string name="account_credentials_success_body"> Vous allez recevoir un email à l\'adresse %s, veuillez cliquer sur le lien contenu dans cet email pour finaliser la modification de votre email. \nCe lien n\'est valable que pour une durée de 7 jours. Passé ce délai, l'ancien email sera conservé.</string>
+    <string name="account_credentials_success_body"> Vous allez recevoir un email à l\'adresse %s, veuillez cliquer sur le lien contenu dans cet email pour finaliser la modification de votre email. \nCe lien n\'est valable que pour une durée de 7 jours. Passé ce délai, l\'ancien email sera conservé.</string>
     <string name="account_credentials_success_footer">Vous pouvez à tout moment vous reconnecter avec votre précédent email en cas de non réception de cet email.</string>
     <string name="account_credentials_success_submit">Continuer</string>
     <string name="account_credentials_password_save">Enregistrer</string>

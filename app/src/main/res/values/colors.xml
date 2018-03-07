@@ -17,8 +17,9 @@
 
     <color name="universes_item_bg">@color/grey_border</color>
 
+    <color name="grey_shade">#999999</color>
 
-    <color name="home_prospectuses_validity">#999999</color>
+    <color name="home_prospectuses_validity">@color/grey_shade</color>
 
     <!-- Benefits -->
     <color name="benefit_immediate_reduction">#e30613</color>
@@ -28,5 +29,6 @@
 
     <color name="order_status_pending">@color/orange_flash_sell</color>
     <color name="order_status_confirmed">#FF8CBD32</color>
-    <color name="order_status_canceled">@color/accent</color>
+    <color name="order_status_canceled">@color/grey_shade</color>
+    <color name="order_status_contact_store">@color/accent</color>
 </resources>

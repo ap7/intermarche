@@ -1,0 +1,50 @@
+package com.intermarche.moninter.ui.order
+
+import android.view.View
+import android.widget.ImageView
+import android.widget.TextView
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
+import com.intermarche.moninter.ui.shared.views.loadUrl
+import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.show
+
+class OrderDetailsProductView(override val view: View) : ViewHolderDelegate<UiOrderDetailsProduct> {
+    private val descriptionView = view.findViewById<TextView>(R.id.order_product_description)
+    private val conditioningView = view.findViewById<TextView>(R.id.order_product_conditioning)
+    private val benefitView = view.findViewById<BenefitView>(R.id.order_product_benefit)
+    private val imageView = view.findViewById<ImageView>(R.id.order_product_image)
+    private val volumeView = view.findViewById<TextView>(R.id.order_product_volume)
+    private val productPriceView = view.findViewById<TextView>(R.id.order_product_product_price)
+    private val totalPriceView = view.findViewById<TextView>(R.id.order_product_total_price)
+    private val totalInitialPriceView = view.findViewById<TextView>(R.id.order_product_total_initial_price)
+    private val quantityView = view.findViewById<TextView>(R.id.order_product_quantity)
+
+    override fun bindItem(item: UiOrderDetailsProduct) {
+        item.apply {
+            descriptionView.text = description
+            conditioningView.text = conditioning
+            quantityView.text = quantityLabel
+            imageView.apply { loadUrl(imageUrl) }
+            productPriceView.text = productPrice
+            totalPriceView.text = totalPriceLabel
+            totalInitialPriceView.text = totalInitialPriceLabel
+
+            volumeView.apply {
+                text = volume
+                if (volume == null) hide() else show()
+            }
+
+            benefitView.apply {
+                if (benefit == null) {
+                    hide()
+                } else {
+                    bindBenefit(benefit)
+                    show()
+                }
+            }
+
+        }
+    }
+}

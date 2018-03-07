@@ -43,7 +43,7 @@ import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
-class StoreExtensionTest {
+class StoreExtensionsTest {
 
     private val dateFormatter = SimpleDateFormat("EEEE HH:mm dd/MM/yyyy", Locale.ENGLISH)
     private val context: Context

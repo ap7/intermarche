@@ -15,7 +15,7 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
-class OrderPlacedExtensionTest {
+class OrderPlacedExtensionsTest {
 
     private var order: OrderPlaced = mock()
     private val androidResources = AndroidResources(RuntimeEnvironment.application)
@@ -105,7 +105,7 @@ class OrderPlacedExtensionTest {
 
         given(order.status).willReturn(OrderPlaced.Status.CONFIRMED)
 
-        Truth.assertThat(order.toStatusColorRes()).isEqualTo(R.color.order_status_confirmed)
+        Truth.assertThat(order.toStatusColorRes()).isEqualTo(R.color.order_status_pending)
     }
 
     @Test
@@ -113,7 +113,7 @@ class OrderPlacedExtensionTest {
 
         given(order.status).willReturn(OrderPlaced.Status.IN_PREPARATION)
 
-        Truth.assertThat(order.toStatusColorRes()).isEqualTo(R.color.order_status_confirmed)
+        Truth.assertThat(order.toStatusColorRes()).isEqualTo(R.color.order_status_pending)
     }
 
     @Test
@@ -129,7 +129,7 @@ class OrderPlacedExtensionTest {
 
         given(order.status).willReturn(OrderPlaced.Status.IN_DELIVERY)
 
-        Truth.assertThat(order.toStatusColorRes()).isEqualTo(R.color.order_status_confirmed)
+        Truth.assertThat(order.toStatusColorRes()).isEqualTo(R.color.order_status_pending)
     }
 
     @Test
@@ -161,7 +161,7 @@ class OrderPlacedExtensionTest {
 
         given(order.status).willReturn(OrderPlaced.Status.CONTACT_STORE)
 
-        Truth.assertThat(order.toStatusColorRes()).isEqualTo(R.color.order_status_canceled)
+        Truth.assertThat(order.toStatusColorRes()).isEqualTo(R.color.order_status_contact_store)
     }
 
 }

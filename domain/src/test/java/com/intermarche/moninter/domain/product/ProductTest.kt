@@ -16,12 +16,13 @@ class ProductTest {
     @Test
     fun should_compute_price_for_pu() {
         // Given
-        val product = data.product.copy(type = Product.ProductType.PU,
+        val product = data.product.copy(initialPrice = 10.0,
+                                        type = Product.ProductType.PU,
                                         benefits = emptyList())
         // When
         val price = product.computePrice(quantity = 3)
         // When
-        Truth.assertThat(price).isEqualTo(22.29)
+        Truth.assertThat(price).isEqualTo(30.0)
     }
 
     @Test
@@ -40,6 +41,33 @@ class ProductTest {
         // Then
         Truth.assertThat(price).isEqualTo(30.0)
     }
+
+    @Test
+    fun should_compute_price_for_pu_if_discount() {
+        // Given
+        val product = data.product.copy(initialPrice = 10.0,
+                                        type = Product.ProductType.PU,
+                                        benefits = listOf(data.amountImmediateReduction))
+        // When
+        val price = product.computePrice(quantity = 3)
+        // When
+        Truth.assertThat(price).isEqualTo(22.5)
+    }
+
+/*    @Test
+    fun should_compute_price_if_discount_present() {
+        //given
+        val discount = mock<Discount>()
+        given(discount.isDiscount).willAnswer { true }
+        given(discount.unitAmount).willAnswer { 2.0 }
+        val product = orderProductItem.copy(product = productData.domain.product.copy(benefits = listOf(discount), initialPrice = 37.00),
+                                            quantity = 2)
+        val expected = "74,00 €"
+        //when
+        val totalPriceBeforeDiscount = product.decoratePriceBeforeDiscount(Locale.FRANCE, currency)
+        //then
+        Truth.assertThat(totalPriceBeforeDiscount.toString()).isEqualTo(expected)
+    }*/
 
     @Test
     fun should_price_be_0_when_quantity_is_0() {

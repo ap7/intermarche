@@ -1,13 +1,11 @@
 package com.intermarche.moninter.ui.shared.views.product
 
-import android.graphics.Typeface
-import android.text.Spannable
-import android.text.SpannableStringBuilder
-import android.text.style.RelativeSizeSpan
-import android.text.style.StyleSpan
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.core.decorateLabel
+import com.intermarche.moninter.core.decoratePrice
 import com.intermarche.moninter.core.getQuantityLabel
+import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Benefit
@@ -18,7 +16,6 @@ import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.hasUnitDiscount
-import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.utils.DateFormatter
@@ -26,7 +23,6 @@ import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables
 import timber.log.Timber
-import java.text.DecimalFormatSymbols
 import java.util.Locale
 
 fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Locale, resources: AndroidResources): Observable<List<ProductCellLayout.Model>> {
@@ -38,16 +34,10 @@ fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Lo
                     val item = shoppingCart[product.ean13]
                     val quantity = item?.quantityIncrementCount ?: 0
                     val quantityLabel = item?.getQuantityLabel(locale) ?: ""
-                    val description = SpannableStringBuilder(if (product.brand != null) "${product.brand} - ${product.label}" else product.label).apply {
-                        setSpan(StyleSpan(Typeface.BOLD), 0, product.brand?.let { it.length + 2 } ?: 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
-                    }
-                    val priceString = PriceFormatter.format(locale, currency, product.price)
+                    val description = product.decorateLabel
                     val initialPrice = if (product.hasUnitDiscount) PriceFormatter.format(locale, currency, product.initialPrice) else null
-                    val floatIndex = priceString.indexOf(DecimalFormatSymbols(locale).decimalSeparator)
-                    val price = SpannableStringBuilder(priceString).apply {
-                        setSpan(RelativeSizeSpan(1.55f), 0, if (floatIndex != -1) floatIndex else 0, Spannable.SPAN_INCLUSIVE_EXCLUSIVE)
-                    }
-                    val unitMeasurePrice = "${PriceFormatter.format(locale, product.measureUnitCalculated.price)} ${product.measureUnitCalculated.label}"
+                    val price = product.decoratePrice(resources, locale)
+                    val unitMeasurePrice = product.toPricePerUnitLabel(locale)
                     val benefit = product.benefit?.toUiBenefit(resources, locale, currency)
                     val benefitDescription = product.benefit?.toDescription(locale, resources)
                     ProductCellLayout.Model(product, quantity, quantityLabel, description, price, initialPrice, unitMeasurePrice, benefit, benefitDescription)

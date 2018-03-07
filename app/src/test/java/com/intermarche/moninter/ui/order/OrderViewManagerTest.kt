@@ -23,7 +23,7 @@ class OrderViewManagerTest {
         val order = data.domain.orders[0]
         val expected = UiOrderDetailsRecap(order,
                                            statusLabel = "Validée",
-                                           statusColorRes = R.color.order_status_confirmed,
+                                           statusColorRes = R.color.order_status_pending,
                                            pickUpDateTime = "Lundi 06/03 à 10:00",
                                            accessModeLabel = "Drive",
                                            accessModeImageRes = R.drawable.ic_drive,

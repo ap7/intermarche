@@ -154,7 +154,6 @@
         style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
         android:layout_width="@dimen/value_48dp"
         android:layout_height="@dimen/value_48dp"
-        android:background="@drawable/cart_textview_shape"
         android:clickable="true"
         android:drawableEnd="@drawable/ic_up_down"
         android:focusable="true"

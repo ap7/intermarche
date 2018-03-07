@@ -7,7 +7,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.ui.home.UiPendingOrder
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 
 class PendingOrderViewManager(private val view: View,
@@ -31,6 +31,6 @@ class PendingOrderViewManager(private val view: View,
     }
 
     fun hide() {
-        view.hide(animated = true)
+        view.go(animated = true)
     }
 }

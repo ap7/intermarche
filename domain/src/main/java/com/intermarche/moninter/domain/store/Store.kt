@@ -30,11 +30,11 @@ data class Store(
     }
 
     @Parcelize
-    data class Address(val address: String,
+    data class Address(val address: String? = "",
                        val additionalAddress: String? = null,
                        val latLon: LatLon,
                        val postCode: String?,
-                       val townLabel: String,
+                       val townLabel: String? = "",
                        val region: String? = null) : Parcelable {
 
         override fun toString() = "$address ${additionalAddress ?: ""}\n$postCode  $townLabel"

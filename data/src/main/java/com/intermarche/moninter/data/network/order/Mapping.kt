@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.order
 
 import com.intermarche.moninter.data.network.order.OrdersPlacedResponse.OrderPlacedJson
 import com.intermarche.moninter.data.network.order.OrdersPlacedResponse.OrderPlacedJson.TimeSlotJson
+import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
@@ -29,7 +30,24 @@ fun OrderPlacedJson.toOrderPlaced() = OrderPlaced(
         deliveryDateTime = deliveryDateTime,
         paymentOption = PaymentOption(paymentMethod.toPaymentMethod(), paymentType.toPaymentType()),
         totalPayable = totalPayable,
+        isCancellable = isCancellable,
+        items = items.map { it.toItem() },
         currency = Currency.getInstance(currency))
+
+
+internal fun OrderPlacedJson.ItemJson.toItem(): OrderPlaced.Item {
+    return OrderPlaced.Item(
+            isProductReplacementOn = isProductReplacementOn,
+            clientInstructions = clientInstructions,
+            productId = productId,
+            imageUrl = image,
+            product = product?.toProduct(),
+            label = label,
+            brand = brand,
+            price = price,
+            quantity = quantity
+    )
+}
 
 internal fun TimeSlotJson.toTimeSlot(): TimeSlot {
     val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)

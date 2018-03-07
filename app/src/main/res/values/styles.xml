@@ -238,4 +238,19 @@
         <item name="cardElevation">@dimen/card_elevation</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.White.Legend">
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="AppTheme.Order.Status" parent="">
+        <item name="android:layout_width">@dimen/value_96dp</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:lineSpacingMultiplier">0.8</item>
+        <item name="android:padding">@dimen/value_8dp</item>
+        <item name="android:elevation">@dimen/value_4dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">3</item>
+        <item name="android:textAppearance">@style/AppTheme.TextAppearance.White.Legend</item>
+    </style>
+
 </resources>

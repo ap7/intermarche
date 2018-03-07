@@ -8,10 +8,6 @@
     android:layout_height="wrap_content"
     android:background="?selectableItemBackground"
     android:orientation="vertical"
-    android:paddingBottom="@dimen/value_8dp"
-    android:paddingEnd="@dimen/value_16dp"
-    android:paddingStart="@dimen/value_16dp"
-    android:paddingTop="@dimen/value_8dp"
     android:visibility="gone"
     tools:context=".ui.home.view.HomeActivity"
     tools:showIn="@layout/home_activity"
@@ -21,6 +17,8 @@
         android:id="@+id/home_pending_order_image"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/value_16dp"
+        android:contentDescription="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -32,25 +30,33 @@
               android:layout_width="0dp"
               android:layout_height="wrap_content"
               android:layout_marginStart="@dimen/value_16dp"
+              android:layout_marginTop="@dimen/value_8dp"
               android:text="@string/home_pending_order_title"
-              app:layout_constraintEnd_toEndOf="parent"
-              app:layout_constraintStart_toEndOf="@+id/home_pending_order_image"/>
-    <!-- Status -->
-    <TextView android:id="@+id/home_pending_order_status"
-              android:layout_width="0dp"
-              android:layout_height="wrap_content"
-              android:textColor="@color/text_strong_shade"
-              app:layout_constraintEnd_toEndOf="parent"
-              app:layout_constraintStart_toStartOf="@+id/home_pending_order_title"
-              app:layout_constraintTop_toBottomOf="@+id/home_pending_order_title"
-              tools:text="Validée"/>
+              app:layout_constraintBottom_toTopOf="@+id/home_pending_order_time_slot"
+              app:layout_constraintEnd_toStartOf="@+id/home_pending_order_status"
+              app:layout_constraintStart_toEndOf="@+id/home_pending_order_image"
+              app:layout_constraintTop_toTopOf="parent"/>
+
     <!-- Pickup date -->
     <TextView android:id="@+id/home_pending_order_time_slot"
               android:layout_width="0dp"
               android:layout_height="wrap_content"
+              android:layout_marginBottom="@dimen/value_8dp"
+              android:layout_marginTop="@dimen/value_4dp"
               android:textColor="@color/text_strong_shade"
-              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintBottom_toBottomOf="parent"
+              app:layout_constraintEnd_toStartOf="@+id/home_pending_order_status"
               app:layout_constraintStart_toStartOf="@+id/home_pending_order_title"
-              app:layout_constraintTop_toBottomOf="@+id/home_pending_order_status"
+              app:layout_constraintTop_toBottomOf="@+id/home_pending_order_title"
               tools:text="le 14/03 à 13h30"/>
+
+    <!-- Status -->
+    <TextView android:id="@+id/home_pending_order_status"
+              style="@style/AppTheme.Order.Status"
+              app:layout_constraintBottom_toBottomOf="parent"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintTop_toTopOf="parent"
+              tools:background="@color/order_status_pending"
+              tools:text="En cours de préparation"/>
+
 </android.support.constraint.ConstraintLayout>

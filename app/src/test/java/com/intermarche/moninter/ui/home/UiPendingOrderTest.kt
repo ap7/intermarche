@@ -26,7 +26,8 @@ class UiPendingOrderTest {
         val expected = UiPendingOrder(order,
                                       pickUpDateTime = "Lundi 06/03 à 10:00",
                                       accessModeImageRes = R.drawable.ic_drive,
-                                      status = "Validée")
+                                      status = "Validée",
+                                      statusColorRes = R.color.order_status_pending)
         Truth.assertThat(order.toUiPendingOrder(androidResources, Locale.FRANCE)).isEqualTo(expected)
     }
 }

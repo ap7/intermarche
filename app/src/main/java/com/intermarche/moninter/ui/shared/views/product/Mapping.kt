@@ -71,6 +71,7 @@ fun Benefit.toDescription(locale: Locale, resources: AndroidResources): String =
                                                         bundleSize,
                                                         DateFormatter.format(expirationDate))
     }
-    is ProspectusBenefit -> "Coming soon..."
+    is ProspectusBenefit -> resources.getString(R.string.benefit_prospectus_description,
+                                                DateFormatter.format(expirationDate))
     else -> throw IllegalArgumentException("Unknown Benefit type $this")
 }

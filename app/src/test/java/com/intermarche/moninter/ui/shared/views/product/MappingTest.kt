@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
+import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.system.AndroidResources
 import org.junit.Before
 import org.junit.Test
@@ -101,6 +102,17 @@ class MappingTest {
         // Given
         val discount = BundleDiscount(BundleDiscount.Type.UNIT, 1.00, 2.20, 3, 3, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
         val expected = "Soit 2,20 € de remise pour l'achat de 3 produits jusqu'au 12/05/2017."
+        // When
+        val description = discount.toDescription(locale, resources)
+        // Then
+        Truth.assertThat(description).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_map_prospectus_benefit_to_description() {
+        // Given
+        val discount = ProspectusBenefit(4, ZonedDateTime.of(2017, 5, 12, 8, 7, 37, 0, ZoneId.of("+01:00")))
+        val expected = "Offre valable jusqu'au 12/05/2017."
         // When
         val description = discount.toDescription(locale, resources)
         // Then

@@ -533,7 +533,7 @@
     </plurals>
     <string name="shopping_cart_summary_empty">Panier</string>
 
-    <string name="shopping_cart_add_bundle_dialog_message">Pour profiter de %1$s de réduction, mettez-en %2$d dans votre panier.</string>
+    <string name="shopping_cart_add_bundle_dialog_message">Pour profiter de %1$s de réduction sur le lot, mettez-en %2$d dans votre panier.</string>
     <string name="shopping_cart_add_bundle_dialog_button_yes">@string/yes</string>
     <string name="shopping_cart_add_bundle_dialog_button_no">@string/no</string>
 

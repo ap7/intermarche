@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.shared.dialog
 
-import android.app.Activity
-import android.app.DialogFragment
 import android.content.Context
 import android.graphics.Typeface
 import android.os.Bundle
+import android.support.v4.app.DialogFragment
+import android.support.v4.app.FragmentActivity
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
@@ -20,7 +20,6 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityRecyclerViewAdapter.OnQ
 import com.intermarche.moninter.ui.shared.views.SmoothScrollLinearLayoutManager
 import com.intermarche.moninter.utils.FontProvider
 import com.intermarche.moninter.utils.FontProvider.FontType
-import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.toJavaArrayList
 import com.intermarche.moninter.utils.unsafeLazy
 
@@ -32,7 +31,6 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     }
 
     private lateinit var product: Product
-    private var position: Int = -1
     private var selectedQuantityIncrementCount: Int = 0
 
     private val adapter by unsafeLazy { QuantityRecyclerViewAdapter(activity, selectedQuantityIncrementCount).apply { setOnQuantityPickListener(this@QuantityPickerDialog) } }
@@ -59,17 +57,17 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         }
 
 
-        fun show(activity: Activity, product: Product, quantityIncrementCount: Int?) {
+        fun show(activity: FragmentActivity, product: Product, quantityIncrementCount: Int?) {
 
-            val ft = activity.fragmentManager.beginTransaction()
-            val prev = activity.fragmentManager.findFragmentByTag(TAG)
+            val ft = activity.supportFragmentManager.beginTransaction()
+            val prev = activity.supportFragmentManager.findFragmentByTag(TAG)
             if (prev != null) {
                 ft.remove(prev)
             }
             ft.commit()
 
             val newFragment = newInstance(product, quantityIncrementCount)
-            newFragment.show(activity.fragmentManager, TAG)
+            newFragment.show(activity.supportFragmentManager, TAG)
         }
 
     }
@@ -93,9 +91,13 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
     }
 
 
-    override fun onCreateView(inflater: LayoutInflater?, container: ViewGroup?,
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        val view = activity.inflate(R.layout.search_quantiy_picker_dialog, container, false)
+        return inflater.inflate(R.layout.search_quantiy_picker_dialog, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         product.stock.let {
             if (it < 10) {
                 val msg = resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, it, it)
@@ -125,7 +127,6 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
             smoothScrollToPosition(selectedQuantityIncrementCount)
         }
-        return view
     }
 
     override fun onQuantityItemPicked(item: Item) {
@@ -151,12 +152,12 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         }
     }
 
-    override fun onAttach(context: Context?) {
+    override fun onAttach(context: Context) {
         super.onAttach(context)
         if (context is OnDialogInteractionListener) {
             listener = context
         } else {
-            throw RuntimeException(context!!.toString() + " must implement OnQuantityPickerListener")
+            throw RuntimeException(context.toString() + " must implement OnQuantityPickerListener")
         }
         quantityContent = QuantityContent(context.applicationContext)
     }

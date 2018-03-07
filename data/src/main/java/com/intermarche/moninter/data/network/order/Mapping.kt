@@ -39,6 +39,8 @@ internal fun TimeSlotJson.toTimeSlot(): TimeSlot {
 
 internal fun String?.toAccessMode(): AccessMode = when (this) {
     "DRIVE" -> AccessMode.DRIVE
+    "DRIVESOLO" -> AccessMode.DRIVE
+    "DRIVELIGHT" -> AccessMode.DRIVE
     "DRIVE24" -> AccessMode.DRIVE24
     "DRIVEPIETON" -> AccessMode.PICKUP
     "DOMICILE" -> AccessMode.SHIPPING

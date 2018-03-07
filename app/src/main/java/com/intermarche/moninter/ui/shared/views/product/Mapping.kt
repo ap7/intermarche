@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.system.AndroidResources
@@ -70,5 +71,6 @@ fun Benefit.toDescription(locale: Locale, resources: AndroidResources): String =
                                                         bundleSize,
                                                         DateFormatter.format(expirationDate))
     }
+    is ProspectusBenefit -> "Coming soon..."
     else -> throw IllegalArgumentException("Unknown Benefit type $this")
 }

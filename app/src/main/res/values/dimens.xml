@@ -34,4 +34,5 @@
     <dimen name="benefit_text_left_width_loyalty_card">32dp</dimen>
     <dimen name="benefit_text_left_width_bundle_discount">48dp</dimen>
     <dimen name="benefit_text_left_width_bundle_discount_unit">42dp</dimen>
+    <dimen name="benefit_text_left_width_prospectus">32dp</dimen>
 </resources>

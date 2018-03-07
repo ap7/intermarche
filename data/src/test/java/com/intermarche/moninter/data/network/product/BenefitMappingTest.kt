@@ -53,6 +53,11 @@ class BenefitMappingTest {
         Truth.assertThat(data.json.unitBundleDiscount.toBenefit(data.productPrice)).isEqualTo(data.domain.unitBundleDiscount)
     }
 
+    @Test
+    fun should_map_prospectus_benefit() {
+        Truth.assertThat(data.json.prospectusBenefit.toBenefit(data.productPrice)).isEqualTo(data.domain.prospectusBenefit)
+    }
+
     @Test(expected = Exception::class)
     fun should_throw_exception_when_mapping_benefit_with_unknown_category() {
         data.json.unkownCategoryBenefit.toBenefit(data.productPrice)

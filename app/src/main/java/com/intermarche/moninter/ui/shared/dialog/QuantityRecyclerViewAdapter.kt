@@ -14,7 +14,9 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityContent.Item
 import com.intermarche.moninter.utils.FontProvider
 import com.intermarche.moninter.utils.FontProvider.FontType
 import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.inflate
+import com.intermarche.moninter.utils.show
 
 class QuantityRecyclerViewAdapter(private val context: Context,
                                   private val selectedQuantityIncrementCount: Int) : RecyclerView.Adapter<ViewHolder>() {
@@ -52,7 +54,14 @@ class QuantityRecyclerViewAdapter(private val context: Context,
                         typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD) ?: typeface
                     }
                 }
-
+                discountView.apply {
+                    if (item.benefit == null) {
+                        hide()
+                    } else {
+                        text = item.benefit.text
+                        show()
+                    }
+                }
                 view.setOnClickListener {
                     onQuantityPickerListener?.onQuantityItemPicked(item)
                 }
@@ -62,6 +71,7 @@ class QuantityRecyclerViewAdapter(private val context: Context,
                     text = items[position].label
                     typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD) ?: typeface
                 }
+                discountView.hide()
                 view.setOnClickListener(null)
             }
         }
@@ -96,7 +106,8 @@ class QuantityRecyclerViewAdapter(private val context: Context,
 
     class CellViewHolder(val view: View) : RecyclerView.ViewHolder(view) {
         val unitView: TextView = view.findViewById<TextView>(R.id.search_quantity_picker_unit)
+        val discountView: TextView = view.findViewById(R.id.search_quantity_picker_discount)
+
         var item: Item? = null
     }
-
 }

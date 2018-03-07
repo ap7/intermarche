@@ -2,21 +2,30 @@ package com.intermarche.moninter.ui.shared.dialog
 
 
 import android.content.Context
+import android.content.res.Resources
 import android.os.Parcelable
+import android.util.SparseArray
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.getQuantityLabel
+import com.intermarche.moninter.domain.product.Benefit
+import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.getQuantity
+import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.isLessThan
 import kotlinx.android.parcel.Parcelize
+import kotlinx.android.parcel.RawValue
+import java.util.Currency
 import java.util.Locale
 
 class QuantityContent(context: Context) {
     private val resources = context.resources
 
     @Parcelize
-    class Item(val units: Int, val label: String) : Parcelable {
+    class Item(val units: Int, val label: String, val benefit: Benefit? = null) : Parcelable {
 
         override fun toString(): String {
             return label
@@ -25,6 +34,9 @@ class QuantityContent(context: Context) {
         companion object {
             val DeleteItem = Item(0, "")
         }
+
+        @Parcelize
+        data class Benefit(val text: @RawValue CharSequence) : Parcelable
     }
 
     fun getItems(product: Product, locale: Locale = Locale.getDefault()): List<Item> {
@@ -35,9 +47,12 @@ class QuantityContent(context: Context) {
     private fun populateItems(product: Product, max: Int, locale: Locale): MutableList<Item> {
         val items: MutableList<Item> = mutableListOf()
         items.add(Item.DeleteItem)
-        return (product.firstQuantityIncrement..product.getQuantity(max) step product.quantityIncrement).mapIndexedTo(items) { index, quantity ->
-            Item(index + 1,
-                 product.getQuantityLabel(quantity, locale))
+        val benefitLabels = createBenefitLabelList(product.benefit, resources, currency, locale)
+        return (product.firstQuantityIncrement..product.getQuantity(max) step product.quantityIncrement).mapIndexedTo(items) { i, quantity ->
+            val index = i + 1
+            Item(index,
+                 product.getQuantityLabel(quantity, locale),
+                 benefitLabels[index])
         }
     }
 
@@ -70,3 +85,31 @@ class QuantityContent(context: Context) {
 
     internal enum class UpperLimitType { STOCK, MAX_ALLOWED, BENEFIT }
 }
+
+internal fun createBenefitLabelList(benefit: Benefit?,
+                                    resources: Resources,
+                                    currency: Currency,
+                                    locale: Locale): SparseArray<QuantityContent.Item.Benefit> = when (benefit) {
+    is BundleDiscount -> benefit.createLabelList(resources, locale, currency)
+    else -> SparseArray()
+}
+
+private fun BundleDiscount.createLabelList(resources: Resources,
+                                           locale: Locale,
+                                           currency: Currency) = SparseArray<QuantityContent.Item.Benefit>().apply {
+    maxAllowedCount?.let { maxAllowedCount ->
+        (1..maxAllowedCount).map { index ->
+            this.append(bundleSize * index, QuantityContent.Item.Benefit(createBundleDiscountLabel(amount * index,
+                                                                                                   resources,
+                                                                                                   locale,
+                                                                                                   currency)))
+        }
+    }
+}
+
+private fun createBundleDiscountLabel(value: Double,
+                                      resources: Resources,
+                                      locale: Locale,
+                                      currency: Currency) =
+        resources.getString(R.string.quantity_picker_benefit_bundle_discount,
+                            PriceFormatter.format(locale, currency, value, round = true)).toHtmlSpanned()

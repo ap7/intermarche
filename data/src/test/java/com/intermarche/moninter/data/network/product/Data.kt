@@ -23,9 +23,9 @@ class Data {
         val percentageImmediateReduction = ProductJson.BenefitJson("RI", "PCT", 60.0, 1.0, expirationDate, null, 3)
         val amountLoyaltyBenefit = ProductJson.BenefitJson("AC", "DEVISE", null, 1.0, expirationDate, null, 3)
         val percentageLoyaltyBenefit = ProductJson.BenefitJson("AC", "PCT", 60.0, 1.0, expirationDate, null, 3)
-        val percentageBundleDiscount = ProductJson.BenefitJson("LV", "PCT", 60.0, 1.0, expirationDate, 3, 3)
-        val amountBundleDiscount = ProductJson.BenefitJson("LV", "DEVISE", 1.0, 1.0, expirationDate, 3, 3)
-        val unitBundleDiscount = ProductJson.BenefitJson("LV", "UNITE", 1.0, 2.5, expirationDate, 3, 3)
+        val percentageBundleDiscount = ProductJson.BenefitJson("LV", "PCT", 60.0, 1.0, expirationDate, 3, 12)
+        val amountBundleDiscount = ProductJson.BenefitJson("LV", "DEVISE", 1.0, 1.0, expirationDate, 3, 12)
+        val unitBundleDiscount = ProductJson.BenefitJson("LV", "UNITE", 1.0, 2.5, expirationDate, 3, 12)
 
         val product = ProductJson(ean13 = "3571492480009",
                                   productId = "3571492480009",
@@ -55,9 +55,9 @@ class Data {
         val percentageImmediateReduction = ImmediateReduction(BenefitType.PERCENTAGE, 60.0, 1.0, 3, expirationDate)
         val amountLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.AMOUNT, 1.0, 1.0, 3, expirationDate)
         val percentageLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.PERCENTAGE, 60.0, 1.0, 3, expirationDate)
-        val percentageBundleDiscount = BundleDiscount(BundleDiscount.Type.PERCENTAGE, 60.0, 1.0, 3, 3, expirationDate)
-        val amountBundleDiscount = BundleDiscount(BundleDiscount.Type.AMOUNT, 1.0, 1.0, 3, 3, expirationDate)
-        val unitBundleDiscount = BundleDiscount(BundleDiscount.Type.UNIT, 1.0, 2.5, 3, 3, expirationDate)
+        val percentageBundleDiscount = BundleDiscount(BundleDiscount.Type.PERCENTAGE, 60.0, 1.0, 3, 4, expirationDate)
+        val amountBundleDiscount = BundleDiscount(BundleDiscount.Type.AMOUNT, 1.0, 1.0, 3, 4, expirationDate)
+        val unitBundleDiscount = BundleDiscount(BundleDiscount.Type.UNIT, 1.0, 2.5, 3, 4, expirationDate)
 
         val product = Product(ean13 = "3571492480009",
                               brand = "labeyrie",

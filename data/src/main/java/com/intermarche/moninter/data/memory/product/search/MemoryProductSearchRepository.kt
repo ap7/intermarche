@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
@@ -31,6 +32,7 @@ private val percentageLoyaltyCardBenefit = LoyaltyCardBenefit(BenefitType.PERCEN
 private val percentageBundleDiscount = BundleDiscount(BundleDiscount.Type.PERCENTAGE, 60.0, 12.0, 3, 3, expirationDate)
 private val amountBundleDiscount = BundleDiscount(BundleDiscount.Type.AMOUNT, 2.5, 2.5, 3, 3, expirationDate)
 private val unitBundleDiscount = BundleDiscount(BundleDiscount.Type.UNIT, 1.0, PRODUCT_PRICE, 3, 3, expirationDate)
+private val prospectusBenefit = ProspectusBenefit(3, expirationDate)
 private val product = Product(ean13 = "3571492480009",
                               brand = "labeyrie",
                               label = "Saumon fumé BIO",
@@ -54,6 +56,7 @@ private val productList = listOf(percentageImmediateReduction,
                                  percentageBundleDiscount,
                                  amountBundleDiscount,
                                  unitBundleDiscount,
+                                 prospectusBenefit,
                                  null).mapIndexed { index, item ->
     product.copy(ean13 = "$index",
                  benefits = item?.toList() ?: emptyList())

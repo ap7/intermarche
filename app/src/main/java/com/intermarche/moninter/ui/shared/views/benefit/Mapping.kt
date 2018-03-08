@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
+import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.freeUnits
 import com.intermarche.moninter.domain.product.paidUnits
 import com.intermarche.moninter.system.AndroidResources
@@ -25,15 +26,21 @@ fun Benefit.toUiBenefit(resources: AndroidResources,
                                        leftText = toLeftText(resources, locale, currency).toSpannable(),
                                        rightText = resources.getString(R.string.benefit_immediate_reduction_text).toSpannable(),
                                        leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_immediate_reduction))
+
     is LoyaltyCardBenefit -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_loyalty_card).toColorStateList(),
                                        leftText = toLeftText(resources, locale, currency).toSpannable(),
                                        rightText = resources.getPluralString(R.plurals.benefit_loyalty_card_text, amount.toInt()).toSpannable(),
                                        leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_loyalty_card))
+
     is BundleDiscount -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_bundle_discount).toColorStateList(),
                                    leftText = toLeftText(resources, locale, currency).toSpannable(),
                                    rightText = toRightText(resources),
                                    leftTextWidth = resources.getDimension(if (type == BundleDiscount.Type.UNIT) R.dimen.benefit_text_left_width_bundle_discount_unit else R.dimen.benefit_text_left_width_bundle_discount))
 
+    is ProspectusBenefit -> UiBenefit(backgroundTint = resources.getColor(R.color.benefit_prospectus).toColorStateList(),
+                                      leftText = resources.getString(R.string.benefit_prospectus_text_left).toHtmlSpanned(),
+                                      rightText = resources.getString(R.string.benefit_prospectus_text_right).toHtmlSpanned(),
+                                      leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_prospectus))
     else -> throw IllegalArgumentException("Unknown benefit $this")
 }
 

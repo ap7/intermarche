@@ -36,6 +36,15 @@ data class LoyaltyCardBenefit(val type: BenefitType,
         get() = maxAllowedCount
 }
 
+// Vu en prospectus
+@Parcelize
+data class ProspectusBenefit(private val maxAllowedCount: Int?,
+                             val expirationDate: ZonedDateTime) : Benefit {
+
+    override val maxAllowedProductCount: Int?
+        get() = maxAllowedCount
+}
+
 // Réduction Immédiate
 @Parcelize
 data class ImmediateReduction(val type: BenefitType,

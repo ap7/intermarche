@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUP
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
+import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
 import timber.log.Timber
@@ -58,6 +59,7 @@ internal fun ProductJson.BenefitJson.toBenefit(productPrice: Double) = when (cat
     BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> toImmediateReduction(productPrice)
     BENEFIT_CATEGORY_LOYALTY -> toLoyaltyCardBenefit(productPrice)
     BENEFIT_CATEGORY_BUNDLE -> toBundleDiscount(productPrice)
+    BENEFIT_CATEGORY_PROSPECTUS -> toProspectusBenefit()
     else -> throw IllegalArgumentException("Benefit type not known $this")
 }
 
@@ -80,6 +82,9 @@ private fun ProductJson.BenefitJson.toBundleDiscount(productPrice: Double) = Bun
                                                                                             maxAllowedCount = maxAllowedCount?.div(bundleSize),
                                                                                             expirationDate = endDate.toZonedDateTime())
 
+private fun ProductJson.BenefitJson.toProspectusBenefit() = ProspectusBenefit(maxAllowedCount = maxAllowedCount,
+                                                                              expirationDate = endDate.toZonedDateTime())
+
 private fun String.toType() = when (this) {
     BENEFIT_TYPE_AMOUNT -> BenefitType.AMOUNT
     BENEFIT_TYPE_PERCENTAGE -> BenefitType.PERCENTAGE
@@ -96,6 +101,7 @@ private fun String.toBundleDiscountType() = when (this) {
 private const val BENEFIT_CATEGORY_IMMEDIATE_REDUCTION = "RI"
 private const val BENEFIT_CATEGORY_LOYALTY = "AC"
 private const val BENEFIT_CATEGORY_BUNDLE = "LV"
+private const val BENEFIT_CATEGORY_PROSPECTUS = "PROSPECTUS"
 private const val BENEFIT_TYPE_PERCENTAGE = "PCT"
 private const val BENEFIT_TYPE_AMOUNT = "DEVISE"
 private const val BENEFIT_TYPE_UNIT = "UNITE"

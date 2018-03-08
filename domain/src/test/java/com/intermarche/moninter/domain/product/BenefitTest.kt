@@ -148,7 +148,8 @@ class BenefitTest {
     fun should_not_be_discount() {
         // Given
         val benefits = listOf(data.amountLoyaltyCardBenefit,
-                              data.amountLoyaltyCardBenefit)
+                              data.amountLoyaltyCardBenefit,
+                              data.prospectusBenefit)
         // Then
         benefits.forEach { Truth.assertThat(it.isDiscount).isFalse() }
     }

@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.ProspectusBenefit
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 
@@ -26,6 +27,7 @@ class Data {
         val percentageBundleDiscount = ProductJson.BenefitJson("LV", "PCT", 60.0, 1.0, expirationDate, 3, 12)
         val amountBundleDiscount = ProductJson.BenefitJson("LV", "DEVISE", 1.0, 1.0, expirationDate, 3, 12)
         val unitBundleDiscount = ProductJson.BenefitJson("LV", "UNITE", 1.0, 2.5, expirationDate, 3, 12)
+        val prospectusBenefit = ProductJson.BenefitJson("PROSPECTUS", "", 0.0, 0.0, expirationDate, null, 4)
 
         val product = ProductJson(ean13 = "3571492480009",
                                   productId = "3571492480009",
@@ -58,6 +60,7 @@ class Data {
         val percentageBundleDiscount = BundleDiscount(BundleDiscount.Type.PERCENTAGE, 60.0, 1.0, 3, 4, expirationDate)
         val amountBundleDiscount = BundleDiscount(BundleDiscount.Type.AMOUNT, 1.0, 1.0, 3, 4, expirationDate)
         val unitBundleDiscount = BundleDiscount(BundleDiscount.Type.UNIT, 1.0, 2.5, 3, 4, expirationDate)
+        val prospectusBenefit = ProspectusBenefit(4, expirationDate)
 
         val product = Product(ean13 = "3571492480009",
                               brand = "labeyrie",

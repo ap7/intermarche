@@ -7,7 +7,7 @@ import android.os.Parcelable
 import android.util.SparseArray
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
-import com.intermarche.moninter.core.getQuantityLabel
+import com.intermarche.moninter.core.formatQuantity
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.Product
@@ -51,7 +51,7 @@ class QuantityContent(context: Context) {
         return (product.firstQuantityIncrement..product.getQuantity(max) step product.quantityIncrement).mapIndexedTo(items) { i, quantity ->
             val index = i + 1
             Item(index,
-                 product.getQuantityLabel(quantity, locale),
+                 product.formatQuantity(quantity, locale),
                  benefitLabels[index])
         }
     }

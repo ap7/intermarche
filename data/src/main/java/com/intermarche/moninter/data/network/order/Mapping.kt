@@ -45,7 +45,7 @@ internal fun OrderPlacedJson.ItemJson.toItem(): OrderPlaced.Item {
             label = label,
             brand = brand,
             price = price,
-            quantity = quantity
+            quantityIncrementCount = quantity
     )
 }
 

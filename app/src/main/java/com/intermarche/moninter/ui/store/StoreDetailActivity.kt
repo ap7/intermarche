@@ -9,12 +9,15 @@ import android.os.Bundle
 import android.support.design.widget.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
+import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.databinding.StoreDetailActivityBinding
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.createDialerIntent
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendStoreDetailViewTag
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.utils.displaySnackbar
@@ -48,6 +51,8 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
 
     @Inject lateinit var storeDetailViewModelFactory: StoreDetailViewModelFactory
 
+    @Inject lateinit var tagManager: TagManager
+
     private lateinit var storeMapManager: StoreMapManager
 
     private lateinit var store: Store
@@ -79,6 +84,10 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
 
     override fun onResume() {
         super.onResume()
+        tagManager.sendStoreDetailViewTag(id = store.id,
+                                          name = store.fullStoreName,
+                                          zipCode = store.address.postCode,
+                                          pickupModes = store.eCommerceServices.map { it.accessMode }.distinct())
         compositeDisposable += storeMapManager.map.toMaybe()
                 .subscribe {
                     store.let {

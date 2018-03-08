@@ -1,9 +1,13 @@
 package com.intermarche.moninter.tools.analytics.atinternet
 
-import com.intermarche.moninter.tools.analytics.TagContextParam.CONNECTED
-import com.intermarche.moninter.tools.analytics.TagContextParam.CUSTOMER_TYPE_CRM
-import com.intermarche.moninter.tools.analytics.TagContextParam.PDV_CP
-import com.intermarche.moninter.tools.analytics.TagContextParam.PDV_ID
+import com.intermarche.moninter.tools.analytics.TagParam.CONNECTED
+import com.intermarche.moninter.tools.analytics.TagParam.CUSTOMER_TYPE_CRM
+import com.intermarche.moninter.tools.analytics.TagParam.PDV_CP
+import com.intermarche.moninter.tools.analytics.TagParam.PDV_ID
+import com.intermarche.moninter.tools.analytics.TagParam.SELECTED_STORE_ID
+import com.intermarche.moninter.tools.analytics.TagParam.SELECTED_STORE_NAME
+import com.intermarche.moninter.tools.analytics.TagParam.SELECTED_STORE_PICKUP_MODES
+import com.intermarche.moninter.tools.analytics.TagParam.SELECTED_STORE_ZIP_CODE
 import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.ACTION_VIEW
 
 
@@ -123,6 +127,16 @@ class AtTagFactory {
                   level2 = 5,
                   name = "identite_de_particulier",
                   action = ACTION_VIEW),
+
+            AtTag(id = "Ref#67",
+                  level2 = 11,
+                  chapter1 = "fiche_magasin",
+                  name = "fiche_magasin",
+                  action = ACTION_VIEW,
+                  userId = "USER_ID",
+                  userCategId = -1,
+                  customVarApps = defaultCustomVarApps,
+                  customVarScreens = listOf(SELECTED_STORE_ID, SELECTED_STORE_NAME, SELECTED_STORE_ZIP_CODE, SELECTED_STORE_PICKUP_MODES)),
 
             AtTag(id = "Ref#108",
                   level2 = 13,

@@ -4,8 +4,7 @@ import com.atinternet.tracker.ATInternet
 import com.atinternet.tracker.CustomVar.CustomVarType
 import com.atinternet.tracker.Gesture
 import com.atinternet.tracker.Screen
-import com.intermarche.moninter.tools.analytics.TagContextParam
-import com.intermarche.moninter.tools.analytics.TagContextParams
+import com.intermarche.moninter.tools.analytics.TagParam
 import com.intermarche.moninter.tools.analytics.TagProvider
 import com.intermarche.moninter.tools.analytics.TagReference
 import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.ACTION_VIEW
@@ -22,11 +21,11 @@ class AtTagProvider : TagProvider() {
     // Tag Sender
     //================================================
 
-    override fun sendTag(tagReference: TagReference, contextParams: TagContextParams) {
+    override fun sendTag(tagReference: TagReference, params: Map<TagParam, String>) {
         val tag = tagFactory.tagsMap[tagReference.id]
         when (tag?.action) {
             ACTION_VIEW -> {
-                buildScreenTag(tag, contextParams).sendView()
+                buildScreenTag(tag, params).sendView()
             }
             NAVIGATION -> {
                 buildGestureTag(tag).sendNavigation()
@@ -44,7 +43,7 @@ class AtTagProvider : TagProvider() {
     // Tag building methods
     //================================================
 
-    private fun buildScreenTag(atTag: AtTag, contextParams: TagContextParams): Screen {
+    private fun buildScreenTag(atTag: AtTag, params: Map<TagParam, String>): Screen {
         val screen = tracker.Screens()
                 .add(atTag.name)
                 .setLevel2(atTag.level2)
@@ -52,7 +51,8 @@ class AtTagProvider : TagProvider() {
                 .setChapter2(atTag.chapter2)
                 .setChapter3(atTag.chapter3)
 
-        atTag.customVarApps?.let { initCustomVars(screen, it, contextParams) }
+        atTag.customVarApps.let { initAppCustomVars(screen, it, params) }
+        atTag.customVarScreens.let { initScreenCustomVars(screen, it, params) }
         return screen
     }
 
@@ -69,9 +69,15 @@ class AtTagProvider : TagProvider() {
     // Dynamic vars building
     //================================================
 
-    private fun initCustomVars(screen: Screen, customVarApps: List<TagContextParam>, contextParams: TagContextParams) {
-        customVarApps.map { contextParams[it] }
-                .forEachIndexed { index, customVarAppValue -> customVarAppValue.let { screen.CustomVars().add(index + 1, it, CustomVarType.App) } }
+    private fun initAppCustomVars(screen: Screen, customVarApps: List<TagParam>, params: Map<TagParam, String>)
+            = initCustomVars(screen, customVarApps, params, CustomVarType.App)
+
+    private fun initScreenCustomVars(screen: Screen, customVarApps: List<TagParam>, params: Map<TagParam, String>)
+            = initCustomVars(screen, customVarApps, params, CustomVarType.Screen)
+
+    private fun initCustomVars(screen: Screen, customVarApps: List<TagParam>, params: Map<TagParam, String>, customVarType: CustomVarType) {
+        customVarApps.map { params[it] }
+                .forEachIndexed { index, customVarAppValue -> customVarAppValue.let { screen.CustomVars().add(index + 1, it, customVarType) } }
     }
 
 //    private fun initUserDynamicVars(atTag: AtTag) {

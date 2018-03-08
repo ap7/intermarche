@@ -103,8 +103,8 @@ abstract class NavigableActivity(private val layoutId: Int,
         }
     }
 
-    override fun onPause() {
-        super.onPause()
+    override fun onStop() {
+        super.onStop()
         bottomNavigationTab.clearOnTabSelectedListeners()
     }
 

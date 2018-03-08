@@ -5,7 +5,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.decorateLabel
 import com.intermarche.moninter.core.decoratePrice
 import com.intermarche.moninter.core.decoratePriceBeforeDiscount
-import com.intermarche.moninter.core.getQuantityLabel
+import com.intermarche.moninter.core.quantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.order.OrderPlaced
@@ -40,16 +40,16 @@ data class UiOrderDetailsProduct(val imageUrl: String,
     val benefit: UiBenefit? = product?.benefit?.toUiBenefit(resources, locale, currency)
 }
 
-fun OrderPlaced.Item.getQuantityLabel(locale: Locale): String = product?.getQuantityLabel(quantity, locale)
-        ?: quantity.toString()
+fun OrderPlaced.Item.getQuantityLabel(locale: Locale): String = product?.let { quantityLabel(it, quantityIncrementCount, locale) }
+        ?: quantityIncrementCount.toString()
 
 val OrderPlaced.Item.decorateLabel: CharSequence
     get() = decorateLabel(label, brand)
 
 fun OrderPlaced.Item.decorateTotalPrice(resources: AndroidResources, locale: Locale, currency: Currency): Spannable {
-    return decoratePrice(product?.computePrice(quantity) ?: price, locale, currency, resources, product)
+    return decoratePrice(product?.computePrice(quantityIncrementCount) ?: price, locale, currency, resources, product)
 }
 
 fun OrderPlaced.Item.decoratePriceBeforeDiscount(locale: Locale, currency: Currency): Spannable? {
-    return product?.decoratePriceBeforeDiscount(locale, currency, quantity)
+    return product?.decoratePriceBeforeDiscount(locale, currency, quantityIncrementCount)
 }

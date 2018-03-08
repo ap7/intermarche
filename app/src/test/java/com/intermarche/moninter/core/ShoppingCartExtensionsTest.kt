@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.product.Data
 import org.junit.Before
 import org.junit.Test
+import java.util.Locale
 
 class ShoppingCartExtensionsTest {
 
@@ -54,5 +55,145 @@ class ShoppingCartExtensionsTest {
         // Then
         Truth.assertThat(shoppingCart.countUnique).isEqualTo(0)
         Truth.assertThat(shoppingCart["3571492480009"]).isNull()
+    }
+
+    @Test
+    fun should_format_quantity_for_pu() {
+        //given
+        val product = product.copy(type = Product.ProductType.PU)
+        //then
+        Truth.assertThat(product.formatQuantity(5, Locale.FRANCE)).isEqualTo("5")
+    }
+
+    @Test
+    fun should_format_quantity_for_puv() {
+        //given
+        val product = product.copy(type = Product.ProductType.PUV)
+        //then
+        Truth.assertThat(product.formatQuantity(5, Locale.FRANCE)).isEqualTo("5")
+    }
+
+    @Test
+    fun should_format_quantity_for_pup() {
+        //given
+        val product = product.copy(type = Product.ProductType.PUP)
+        //then
+        Truth.assertThat(product.formatQuantity(5, Locale.FRANCE)).isEqualTo("5")
+    }
+
+    @Test
+    fun should_format_quantity_for_ppv() {
+        //given
+        val product = product.copy(type = Product.ProductType.PPV)
+        //then
+        Truth.assertThat(product.formatQuantity(5, Locale.FRANCE)).isEqualTo("5")
+    }
+
+    @Test
+    fun should_format_quantity_for_pvi_when_quantity_greater_than_ratio() {
+        //given
+        val product = product.copy(type = Product.ProductType.PVI,
+                                   firstQuantityIncrement = 500,
+                                   quantityIncrement = 250,
+                                   unitRatio = 1000)
+        val quantity = 1500
+        //then
+        Truth.assertThat(product.formatQuantity(quantity, Locale.FRANCE)).isEqualTo("1,5kg")
+    }
+
+    @Test
+    fun should_format_quantity_for_pvi_when_quantity_less_than_ratio() {
+        //given
+        val product = product.copy(type = Product.ProductType.PVI,
+                                   firstQuantityIncrement = 500,
+                                   quantityIncrement = 250,
+                                   unitRatio = 1000)
+        val quantity = 500
+        //then
+        Truth.assertThat(product.formatQuantity(quantity, Locale.FRANCE)).isEqualTo("500g")
+    }
+
+    @Test
+    fun should_format_quantity_for_pvi_when_quantity_equals_ratio() {
+        //given
+        val product = product.copy(type = Product.ProductType.PVI,
+                                   firstQuantityIncrement = 500,
+                                   quantityIncrement = 250,
+                                   unitRatio = 1000)
+        val quantity = 1000
+        //then
+        Truth.assertThat(product.formatQuantity(quantity, Locale.FRANCE)).isEqualTo("1kg")
+    }
+
+    @Test
+    fun should_format_quantity_label_for_pu() {
+        //given
+        val item = ShoppingCart.Item.create(product = product.copy(type = Product.ProductType.PU),
+                                            units = 5)
+        //then
+        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
+    }
+
+    @Test
+    fun should_format_quantity_label_for_puv() {
+        //given
+        val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PUV),
+                                         units = 5)
+        //then
+        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
+    }
+
+    @Test
+    fun should_format_quantity_label_for_pup() {
+        //given
+        val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PUP),
+                                         units = 5)
+        //then
+        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
+    }
+
+    @Test
+    fun should_format_quantity_label_for_ppv() {
+        //given
+        val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PPV),
+                                         units = 5)
+        //then
+        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
+    }
+
+    @Test
+    fun should_format_quantity_label_pvi_when_quantity_greater_than_ratio() {
+        //given
+        val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PVI,
+                                                                                   firstQuantityIncrement = 500,
+                                                                                   quantityIncrement = 250,
+                                                                                   unitRatio = 1000),
+                                         units = 5)
+        //then
+        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1,5kg")
+    }
+
+    @Test
+    fun should_format_quantity_label_pvi_when_quantity_less_than_ratio() {
+        //given
+        val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PVI,
+                                                                                   firstQuantityIncrement = 500,
+                                                                                   quantityIncrement = 250,
+                                                                                   unitRatio = 1000),
+                                         units = 1)
+        //then
+        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("500g")
+    }
+
+    @Test
+    fun should_format_quantity_label_pvi_when_quantity_equals_ratio() {
+        //given
+        val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PVI,
+                                                                                   firstQuantityIncrement = 500,
+                                                                                   quantityIncrement = 250,
+                                                                                   unitRatio = 1000),
+                                            units = 3)
+        //then
+        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1kg")
     }
 }

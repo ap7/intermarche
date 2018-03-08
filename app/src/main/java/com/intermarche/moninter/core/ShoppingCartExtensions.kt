@@ -11,15 +11,19 @@ import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.utils.QuantityFormatter
 import java.util.Locale
 
-fun ShoppingCart.Item.getQuantityLabel(locale: Locale = Locale.getDefault()): String = product.getQuantityLabel(product.getQuantity(quantityIncrementCount), locale)
+fun ShoppingCart.Item.getQuantityLabel(locale: Locale = Locale.getDefault()): String = quantityLabel(product, quantityIncrementCount, locale)
 
-fun Product.getQuantityLabel(quantity: Int, locale: Locale = Locale.getDefault()): String = computeQuantityLabel(this, quantity, locale)
+internal fun quantityLabel(product: Product, quantityIncrementCount: Int, locale: Locale): String {
+    return product.let {
+        it.formatQuantity(it.getQuantity(quantityIncrementCount), locale)
+    }
+}
 
-private fun computeQuantityLabel(product: Product, quantity: Int, locale: Locale = Locale.getDefault()): String = when (product.type) {
+fun Product.formatQuantity(quantity: Int, locale: Locale = Locale.getDefault()): String = when (type) {
     PVI -> QuantityFormatter.format(locale,
                                     quantity,
-                                    product.unitRatio,
-                                    product.measureUnit)
+                                    unitRatio,
+                                    measureUnit)
     PPV, PUV, PUP, PU -> quantity.toString()
 }
 

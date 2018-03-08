@@ -80,9 +80,37 @@ class UiOrderDetailsProductTest {
     }
 
     @Test
-    fun should_format_quantity_label() {
+    fun should_format_quantity_label_for_pu() {
         //given
-        val item = orderProductItem.copy(product = productData.domain.product)
+        val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PU),
+                                         quantityIncrementCount = 5)
+        //then
+        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
+    }
+
+    @Test
+    fun should_format_quantity_label_for_puv() {
+        //given
+        val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PUV),
+                                         quantityIncrementCount = 5)
+        //then
+        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
+    }
+
+    @Test
+    fun should_format_quantity_label_for_pup() {
+        //given
+        val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PUP),
+                                         quantityIncrementCount = 5)
+        //then
+        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
+    }
+
+    @Test
+    fun should_format_quantity_label_for_ppv() {
+        //given
+        val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PPV),
+                                         quantityIncrementCount = 5)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
     }
@@ -90,7 +118,11 @@ class UiOrderDetailsProductTest {
     @Test
     fun should_format_quantity_label_pvi_when_quantity_greater_than_ratio() {
         //given
-        val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PVI, unitRatio = 1000), quantity = 1500)
+        val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PVI,
+                                                                                   firstQuantityIncrement = 500,
+                                                                                   quantityIncrement = 250,
+                                                                                   unitRatio = 1000),
+                                         quantityIncrementCount = 5)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1,5kg")
     }
@@ -98,15 +130,31 @@ class UiOrderDetailsProductTest {
     @Test
     fun should_format_quantity_label_pvi_when_quantity_less_than_ratio() {
         //given
-        val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PVI, unitRatio = 1000), quantity = 500)
+        val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PVI,
+                                                                                   firstQuantityIncrement = 500,
+                                                                                   quantityIncrement = 250,
+                                                                                   unitRatio = 1000),
+                                         quantityIncrementCount = 1)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("500g")
     }
 
     @Test
+    fun should_format_quantity_label_pvi_when_quantity_equals_ratio() {
+        //given
+        val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PVI,
+                                                                                   firstQuantityIncrement = 500,
+                                                                                   quantityIncrement = 250,
+                                                                                   unitRatio = 1000),
+                                         quantityIncrementCount = 3)
+        //then
+        Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1kg")
+    }
+
+    @Test
     fun should_not_format_quantity_when_product_is_null() {
         //given
-        val item = orderProductItem.copy(product = null, quantity = 45)
+        val item = orderProductItem.copy(product = null, quantityIncrementCount = 45)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("45")
     }
@@ -115,7 +163,7 @@ class UiOrderDetailsProductTest {
     fun should_format_price() {
         //given
         val item = orderProductItem.copy(product = productData.domain.product.copy(initialPrice = 35.30, benefits = emptyList()),
-                                         quantity = 2)
+                                         quantityIncrementCount = 2)
         //when
         val decoratePrice = item.decorateTotalPrice(resources, Locale.FRANCE, currency)
         //then
@@ -138,7 +186,7 @@ class UiOrderDetailsProductTest {
     fun should_not_apply_size_span_to_fraction_portion_of_price() {
         //given
         val item = orderProductItem.copy(product = productData.domain.product.copy(initialPrice = 35.30),
-                                         quantity = 1)
+                                         quantityIncrementCount = 1)
         val decimalSeparatorIndex = 2
         //when
         val decoratePrice = item.decorateTotalPrice(resources, Locale.FRANCE, currency)
@@ -187,7 +235,7 @@ class UiOrderDetailsProductTest {
         given(discount.isDiscount).willAnswer { true }
         given(discount.unitAmount).willAnswer { 2.0 }
         val item = orderProductItem.copy(product = productData.domain.product.copy(benefits = listOf(discount), initialPrice = 37.00),
-                                         quantity = 2)
+                                         quantityIncrementCount = 2)
         val expected = "74,00 €"
         //when
         val totalPriceBeforeDiscount = item.decoratePriceBeforeDiscount(Locale.FRANCE, currency)

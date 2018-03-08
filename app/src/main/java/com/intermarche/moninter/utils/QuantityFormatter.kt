@@ -18,7 +18,7 @@ object QuantityFormatter {
             if (locale != currentLocale) numberFormat = DecimalFormat.getInstance(locale)
             numberFormat.maximumFractionDigits = 2
 
-            if (quantity > ratio) {
+            if (quantity >= ratio) {
                 "${numberFormat.format(quantity.toDouble() / ratio)}k$unitLabel"
             } else {
                 "${numberFormat.format(quantity.toDouble())}$unitLabel"

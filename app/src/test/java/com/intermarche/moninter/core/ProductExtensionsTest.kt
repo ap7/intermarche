@@ -312,4 +312,42 @@ class ProductExtensionsTest {
         Truth.assertThat(decorateTotalPrice).isNull()
     }
 
+    @Test
+    fun should_get_measure_unit_for_pu(){
+        //when
+        val product = defaultProduct.copy(type = Product.ProductType.PU)
+        //then
+        Truth.assertThat(product.measureUnit).isNull()
+    }
+
+    @Test
+    fun should_get_measure_unit_for_pvi(){
+        //when
+        val product = defaultProduct.copy(type = Product.ProductType.PVI)
+        //then
+        Truth.assertThat(product.measureUnit).isEqualTo("g")
+    }
+
+    @Test
+    fun should_get_measure_unit_for_pup(){
+        //when
+        val product = defaultProduct.copy(type = Product.ProductType.PVI)
+        //then
+        Truth.assertThat(product.measureUnit).isEqualTo("g")
+    }
+    @Test
+    fun should_get_measure_unit_for_ppv(){
+        //when
+        val product = defaultProduct.copy(type = Product.ProductType.PVI)
+        //then
+        Truth.assertThat(product.measureUnit).isEqualTo("g")
+    }
+    @Test
+    fun should_get_measure_unit_for_puv(){
+        //when
+        val product = defaultProduct.copy(type = Product.ProductType.PUV)
+        //then
+        Truth.assertThat(product.measureUnit).isEqualTo("ml")
+    }
+
 }

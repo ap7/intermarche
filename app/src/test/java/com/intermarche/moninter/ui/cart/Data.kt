@@ -22,7 +22,7 @@ class Data {
                 label = "A long long label",
                 brand = "ABrand",
                 price = 43.23,
-                quantity = 5)
+                quantityIncrementCount = 5)
 
         private val order1 = OrderPlaced("storeName",
                                          Store.AccessMode.DRIVE,

@@ -29,7 +29,8 @@ class OrderViewManagerTest {
                                            accessModeImageRes = R.drawable.ic_drive,
                                            storeLabel = "Intermarché storeName",
                                            paymentLabel = "Paiement à la borne",
-                                           cartDetails = "10 articles - 35,95 €")
+                                           cartDetails = "10 articles - 35,95 €",
+                                           isCancelable = false)
 
         Truth.assertThat(order.toUiOrderDetailsRecap(resources, Locale.FRANCE)).isEqualTo(expected)
     }

@@ -9,6 +9,7 @@ import java.util.Currency
 
 @Parcelize
 data class OrderPlaced(
+        val orderNumber: String,
         val storeName: String,
         val deliveryMethod: AccessMode,
         val status: Status,
@@ -18,7 +19,7 @@ data class OrderPlaced(
         val deliveryDateTime: ZonedDateTime?,
         val paymentOption: PaymentOption,
         val totalPayable: Double,
-        val isCancellable: Boolean,
+        val isCancelable: Boolean,
         val items: List<Item>,
         val currency: Currency) : Parcelable {
 

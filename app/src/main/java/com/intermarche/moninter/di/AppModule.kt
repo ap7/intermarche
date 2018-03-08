@@ -76,6 +76,7 @@ import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
+import com.intermarche.moninter.ui.order.OrderDetailViewModel
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
@@ -268,6 +269,13 @@ class AppModule(private val application: Application) {
                              orderPlacedRepository = ordersPlacedRepository,
                              userSession = userSession,
                              androidResources = androidResources)
+    }
+
+    @Provides
+    fun provideOrderDetailViewModel(userProfile: UserProfile,
+                                    ordersPlacedRepository: OrdersPlacedRepository): OrderDetailViewModel {
+        return OrderDetailViewModel(userProfile = userProfile,
+                                    orderPlacedRepository = ordersPlacedRepository)
     }
 
     @Provides

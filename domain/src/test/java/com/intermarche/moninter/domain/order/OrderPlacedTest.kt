@@ -219,18 +219,20 @@ class OrderPlacedTest {
         Truth.assertThat(order.storeLabel).isEqualTo("Intermarché a_store_name")
     }
 
-    private val orderPlaced = OrderPlaced("a_store_name",
-                                          Store.AccessMode.DRIVE,
-                                          Status.CONFIRMED,
-                                          ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 9, 30), ZONE_ID_PARIS),
-                                          3,
-                                          TimeSlot(ZonedDateTime.of(LocalDateTime.of(2017, 3, 4, 10, 30), ZONE_ID_PARIS),
-                                                   ZonedDateTime.of(LocalDateTime.of(2017, 3, 4, 12, 30), ZONE_ID_PARIS)),
-                                          null,
-                                          PaymentOption(Method.CARD, Type.TERMINAL),
-                                          35.5,
-                                          false,
-                                          listOf(),
-                                          currency = Currency.getInstance("EUR"))
+    private val orderPlaced = OrderPlaced(
+            orderNumber = "orderNumber",
+            storeName = "a_store_name",
+            deliveryMethod = Store.AccessMode.DRIVE,
+            status = Status.CONFIRMED,
+            creationDateTime = ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 9, 30), ZONE_ID_PARIS),
+            itemCount = 3,
+            pickupTimeSlot = TimeSlot(ZonedDateTime.of(LocalDateTime.of(2017, 3, 4, 10, 30), ZONE_ID_PARIS),
+                                      ZonedDateTime.of(LocalDateTime.of(2017, 3, 4, 12, 30), ZONE_ID_PARIS)),
+            deliveryDateTime = null,
+            paymentOption = PaymentOption(Method.CARD, Type.TERMINAL),
+            totalPayable = 35.5,
+            isCancelable = false,
+            items = listOf(),
+            currency = Currency.getInstance("EUR"))
 
 }

@@ -2,12 +2,21 @@ package com.intermarche.moninter.ui.order
 
 import android.app.Activity
 import android.os.Bundle
+import android.support.design.widget.Snackbar
+import android.support.v7.app.AlertDialog
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.unsafeLazy
+import io.reactivex.disposables.CompositeDisposable
+import javax.inject.Inject
 
 class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
 
@@ -19,14 +28,20 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                 }
     }
 
+    @Inject lateinit var viewModel: OrderDetailViewModel
+
+    private val disposables = CompositeDisposable()
+    private var dialog: AlertDialog? = null
+
     private val viewManager by unsafeLazy {
-        OrderViewManager(rootView.findViewById(R.id.order_details_list))
+        OrderViewManager(rootView.findViewById(R.id.order_details_list), this::showCancellationDialog)
     }
 
     private lateinit var order: OrderPlaced
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
         order = intent.getParcelableExtra(EXTRA_ORDER)
         supportActionBar?.apply {
             setDisplayShowTitleEnabled(true)
@@ -35,5 +50,36 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         }
         toolbar?.setNavigationOnClickListener { finish() }
         viewManager.setData(order)
+    }
+
+    override fun onPause() {
+        dialog?.dismiss()
+        disposables.clear()
+        super.onPause()
+    }
+
+    private fun cancelOrder(orderNumber: String) {
+        disposables += viewModel.cancelOrder(orderNumber)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ finish() }, { showCancellationFailedSnackBar() })
+    }
+
+    private fun showCancellationDialog(orderNumber: String) {
+        dialog = showAlertDialog {
+            setTitle(R.string.order_details_cancellation_dialog_title)
+            setMessage(R.string.order_details_cancellation_dialog_msg)
+            setPositiveButton(R.string.ok) { dialog, _ ->
+                cancelOrder(orderNumber)
+                dialog.dismiss()
+            }
+            setNegativeButton(R.string.no) { dialog, _ -> dialog.dismiss() }
+        }
+
+    }
+
+    private fun showCancellationFailedSnackBar() {
+        displaySnackbar(messageResId = R.string.order_details_cancellation_failed,
+                        duration = Snackbar.LENGTH_LONG)
     }
 }

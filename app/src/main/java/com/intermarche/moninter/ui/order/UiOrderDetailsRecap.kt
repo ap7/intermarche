@@ -17,7 +17,8 @@ data class UiOrderDetailsRecap(val recapItem: OrderPlaced,
                                val accessModeImageRes: Int,
                                val storeLabel: String,
                                val paymentLabel: String,
-                               val cartDetails: String) : MixedDelegate.Item {
+                               val cartDetails: String,
+                               val isCancelable: Boolean) : MixedDelegate.Item {
     override val viewType = R.id.type_order_details_recap_item
 }
 

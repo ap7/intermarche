@@ -1,6 +1,8 @@
 package com.intermarche.moninter.data.network.order
 
+import io.reactivex.Completable
 import io.reactivex.Single
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -14,5 +16,9 @@ interface OrdersPlacedApi {
                      @Query("articles") hasProductDetails: Boolean,
                      @Query("adresses") hasBillingAddress: Boolean,
                      @Query("nombre") resultsNumber: Int): Single<OrdersPlacedResponse>
+
+    @DELETE("/commandes/v1/consommateurs/{rcId}/commandes/{orderNumber}")
+    fun cancelOrder(@Path("rcId") accountId: String,
+                    @Path("orderNumber") orderNumber: String): Completable
 
 }

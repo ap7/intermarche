@@ -59,8 +59,10 @@ class QuantityContent(context: Context) {
     private fun computeMaxItemsAndFooterIfNecessary(upperLimitType: UpperLimitType,
                                                     product: Product): Pair<Int, Item?> = when (upperLimitType) {
         UpperLimitType.STOCK -> {
-            Pair(product.stock,
-                 if (product.stock >= 10) footerItem(resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, product.stock, product.stock)) else null)
+            with(product.stock) {
+                Pair(this,
+                     footerItem(resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, this, this)))
+            }
         }
 
         UpperLimitType.BENEFIT -> {

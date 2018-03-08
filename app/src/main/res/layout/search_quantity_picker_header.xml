@@ -2,7 +2,6 @@
 <android.support.constraint.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/off_white"
@@ -17,18 +16,6 @@
         android:textSize="13sp"
         android:textStyle="bold"
         app:layout_constraintTop_toTopOf="parent"/>
-
-    <TextView
-        android:id="@+id/search_quantity_picker_msg"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textColor="@color/intermarche_basket_red"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@+id/search_quantity_picker_title"
-        tools:text="Plus que 4 disponibles"
-        tools:visibility="visible"/>
 
     <ImageView
         android:id="@+id/search_quantity_picker_cancel"

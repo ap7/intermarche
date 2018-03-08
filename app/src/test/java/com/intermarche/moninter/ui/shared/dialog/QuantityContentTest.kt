@@ -86,19 +86,6 @@ class QuantityContentTest {
     }
 
     @Test
-    fun should_not_display_stock_availability_msg_in_last_element_when_stock_under_10() {
-        val product = product.copy(firstQuantityIncrement = 1,
-                                   maxQuantityIncrementCount = 5000,
-                                   stock = 9,
-                                   quantityIncrement = 1,
-                                   type = Product.ProductType.PU,
-                                   benefits = emptyList())
-        val list = quantityContent.getItems(product, locale)
-        Truth.assertThat(list.size).isEqualTo(10)
-        Truth.assertThat(list.last().units).isEqualTo(9)
-    }
-
-    @Test
     fun should_be_stock_limit() {
         // Given
         val expected = QuantityContent.UpperLimitType.STOCK

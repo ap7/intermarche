@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.shared.dialog
 
 import android.content.Context
-import android.graphics.Typeface
 import android.os.Bundle
 import android.support.v4.app.DialogFragment
 import android.support.v4.app.FragmentActivity
@@ -12,14 +11,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
-import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.shared.dialog.QuantityContent.Item
 import com.intermarche.moninter.ui.shared.dialog.QuantityRecyclerViewAdapter.OnQuantityPickerListener
 import com.intermarche.moninter.ui.shared.views.SmoothScrollLinearLayoutManager
-import com.intermarche.moninter.utils.FontProvider
-import com.intermarche.moninter.utils.FontProvider.FontType
 import com.intermarche.moninter.utils.toJavaArrayList
 import com.intermarche.moninter.utils.unsafeLazy
 
@@ -98,17 +94,7 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        product.stock.let {
-            if (it < 10) {
-                val msg = resources.getQuantityString(R.plurals.quantity_picker_insufficient_stock, it, it)
-                view.findViewById<TextView>(R.id.search_quantity_picker_msg)?.apply {
-                    visibility = View.VISIBLE
-                    text = msg
-                    typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD) ?: typeface
-                }
-            }
 
-        }
         view.findViewById<ImageView>(R.id.search_quantity_picker_cancel)?.apply {
             setOnClickListener {
                 this@QuantityPickerDialog.dismiss()

@@ -82,14 +82,14 @@ internal fun String?.toPaymentType(): PaymentOption.Type = when (this) {
 }
 
 internal fun String?.toStatus(): Status = when (this) {
-    "En attente de validation" -> Status.PENDING_VALIDATION
-    "Validée" -> Status.CONFIRMED
-    "En préparation" -> Status.IN_PREPARATION
-    "Préparée" -> Status.READY
-    "En livraison" -> Status.IN_DELIVERY
-    "Livrée" -> Status.DELIVERED
-    "Refusée" -> Status.DENIED
-    "Annulée" -> Status.CANCELED
-    "Contactez votre magasin" -> Status.CONTACT_STORE
+    "ATTENTE_VALIDATION" -> Status.PENDING_VALIDATION
+    "VALIDEE" -> Status.CONFIRMED
+    "EN_PREPARATION" -> Status.IN_PREPARATION
+    "PREPAREE" -> Status.READY
+    "EN_LIVRAISON" -> Status.IN_DELIVERY
+    "LIVREE" -> Status.DELIVERED
+    "REFUSEE" -> Status.DENIED
+    "ANNULEE" -> Status.CANCELED
+    "CONTACT_MAGASIN" -> Status.CONTACT_STORE
     else -> throw IllegalArgumentException("status not known $this")
 }

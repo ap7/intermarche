@@ -150,42 +150,47 @@ class MappingTest {
 
     @Test
     fun should_map_pending_validation_order_status_to_delivery_method() {
-        Truth.assertThat("En attente de validation".toStatus()).isEqualTo(Status.PENDING_VALIDATION)
+        Truth.assertThat("ATTENTE_VALIDATION".toStatus()).isEqualTo(Status.PENDING_VALIDATION)
     }
 
     @Test
     fun should_map_confirmed_order_status_to_delivery_method() {
-        Truth.assertThat("Validée".toStatus()).isEqualTo(Status.CONFIRMED)
+        Truth.assertThat("VALIDEE".toStatus()).isEqualTo(Status.CONFIRMED)
     }
 
     @Test
     fun should_map_in_preparation_order_status_to_delivery_method() {
-        Truth.assertThat("En préparation".toStatus()).isEqualTo(Status.IN_PREPARATION)
+        Truth.assertThat("EN_PREPARATION".toStatus()).isEqualTo(Status.IN_PREPARATION)
     }
 
     @Test
     fun should_map_ready_order_status_to_delivery_method() {
-        Truth.assertThat("Préparée".toStatus()).isEqualTo(Status.READY)
+        Truth.assertThat("PREPAREE".toStatus()).isEqualTo(Status.READY)
     }
 
     @Test
     fun should_map_in_delivery_order_status_to_delivery_method() {
-        Truth.assertThat("En livraison".toStatus()).isEqualTo(Status.IN_DELIVERY)
+        Truth.assertThat("EN_LIVRAISON".toStatus()).isEqualTo(Status.IN_DELIVERY)
     }
 
     @Test
     fun should_map_delivered_order_status_to_delivery_method() {
-        Truth.assertThat("Livrée".toStatus()).isEqualTo(Status.DELIVERED)
+        Truth.assertThat("LIVREE".toStatus()).isEqualTo(Status.DELIVERED)
     }
 
     @Test
     fun should_map_denied_order_status_to_delivery_method() {
-        Truth.assertThat("Refusée".toStatus()).isEqualTo(Status.DENIED)
+        Truth.assertThat("REFUSEE".toStatus()).isEqualTo(Status.DENIED)
     }
 
     @Test
     fun should_map_canceled_order_status_to_delivery_method() {
-        Truth.assertThat("Annulée".toStatus()).isEqualTo(Status.CANCELED)
+        Truth.assertThat("ANNULEE".toStatus()).isEqualTo(Status.CANCELED)
+    }
+
+    @Test
+    fun should_map_contact_store_order_status_to_delivery_method() {
+        Truth.assertThat("CONTACT_MAGASIN".toStatus()).isEqualTo(Status.CONTACT_STORE)
     }
 
     @Test(expected = IllegalArgumentException::class)

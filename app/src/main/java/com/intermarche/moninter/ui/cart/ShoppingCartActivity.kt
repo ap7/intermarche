@@ -112,9 +112,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
             COMPLETE_FORM_REQUEST_CODE -> {
                 if (resultCode == Activity.RESULT_OK) {
-                    displaySnackbar(R.string.full_form_submit_error_message,
-                                    Snackbar.LENGTH_LONG,
-                                    rootView.findViewById(R.id.shopping_cart_snackbar_container))
                     validateCart()
                 } else {
                     showAccountCompletionFailedSnackBar()

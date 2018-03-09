@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.signup
 
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
@@ -29,7 +30,7 @@ class SignUpViewModel(private val accountService: AccountService,
         return accountService.validateFields(account).onErrorResumeNext(this::handleError)
     }
 
-    fun createAccount(): Completable {
+    fun createAccount(isMinimum: Boolean = false): Completable {
         val account = AccountRequestBuilder.createAccount {
             storeId = form.storeId
             isPro = form.isPro
@@ -66,7 +67,7 @@ class SignUpViewModel(private val accountService: AccountService,
                 shareDetails = form.optinShareDetails?.value ?: false
             }
         }
-        return accountService.createAccount(account).onErrorResumeNext(this::handleError)
+        return accountService.createAccount(account, if (isMinimum) BuildConfig.PLATFORM_TAB_ID else null).onErrorResumeNext(this::handleError)
     }
 
     private fun handleError(t: Throwable): Completable {

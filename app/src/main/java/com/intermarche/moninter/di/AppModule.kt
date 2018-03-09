@@ -215,8 +215,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideAccountService(accountApi: AccountApi, onlinePreferences: OnlinePreferences, genders: List<Gender>, countries: List<Country>, gson: Gson, locale: Locale): AccountService {
-        return NetworkAccountService(accountApi, onlinePreferences, genders, countries, gson, locale)
+    fun provideAccountService(accountApi: AccountApi, onlinePreferences: OnlinePreferences, genders: List<Gender>, countries: List<Country>, gson: Gson): AccountService {
+        return NetworkAccountService(accountApi, onlinePreferences, genders, countries, gson)
     }
 
     @Provides

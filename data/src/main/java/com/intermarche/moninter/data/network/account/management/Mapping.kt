@@ -1,7 +1,12 @@
 package com.intermarche.moninter.data.network.account.management
 
+import com.intermarche.moninter.data.network.account.management.UserAddressesJson.UserAddressJson
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequest
+import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.UserAddressInfo
+import com.intermarche.moninter.domain.account.UserAddresses
+import com.intermarche.moninter.domain.account.UserInfo
 import com.intermarche.moninter.utils.DateFormatter
 import org.threeten.bp.LocalDate
 
@@ -66,6 +71,23 @@ internal fun AccountRequest.toJson() = AccountJson(
         },
         corporation = corporation?.let { AccountJson.CorporationJson(companyName = it.companyName, siren = it.siren) }
 )
+
+internal fun UserAddressesJson.toUserAddresses(): UserAddresses = UserAddresses(
+        billingAddresses = billingAddresses.orEmpty().map { it.toUserAddress() },
+        shippingAddresses = shippingAddresses.orEmpty().map { it.toUserAddress() }
+)
+
+internal fun UserAddressJson.toUserAddress(): UserAddress = UserAddress(
+        id = id,
+        isMainAddress = isMainAddress,
+        label = label,
+        addressInfo = UserAddressInfo(
+                address1, address2, address3, address4, cityName, cityId, zipCode, countryName, isGroundFloor
+                ?: false, isFlat ?: false, hasElevator ?: false, digiCode, adviceForDeliveryMan
+        ),
+        userInfo = UserInfo(firstName, lastName, mobilePhoneNumber, homePhoneNumber)
+)
+
 
 
 private const val STATUS_CARD_ON_GOING = 1

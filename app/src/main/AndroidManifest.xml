@@ -181,6 +181,8 @@
 
         <activity android:name=".ui.store.delivery.TimeSlotsActivity"
                   android:label="@string/time_slots_title"/>
+        <activity android:name=".ui.checkout.shipping.SelectShippingAddressActivity"
+                  android:label="@string/shipping_addresses_title"/>
 
         <activity android:name=".ui.checkout.signup.CheckoutSignUpCredentialsActivity"
                   android:label="@string/signup_email_title"/>

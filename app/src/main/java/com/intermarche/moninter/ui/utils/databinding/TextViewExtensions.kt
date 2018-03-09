@@ -14,7 +14,11 @@ fun setBold(view: TextView, bold: Boolean) {
 
 @BindingAdapter("textRes")
 fun setTextResource(view: TextView, @StringRes stringRes: Int) {
-    view.setText(stringRes)
+    if(stringRes == 0) {
+        view.text = ""
+    } else {
+        view.setText(stringRes)
+    }
 }
 
 @BindingAdapter("drawableLeftRes", "drawableTopRes", "drawableRightRes", "drawableBottomRes", requireAll = false)

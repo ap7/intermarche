@@ -7,6 +7,7 @@ import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
@@ -79,7 +80,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
         }
     }
 
-    fun updateShippingAddress(address: Account.Address) {
+    fun updateShippingAddress(address: UserAddress) {
         form.pickedShippingAddress = address
     }
 
@@ -155,7 +156,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
         /**
          * Shipping addresses not implemented yet
          */
-        var pickedShippingAddress: Account.Address? = null
+        var pickedShippingAddress: UserAddress? = null
     }
 
     private fun CheckoutFormModel.toOrderPlacement() = OrderPlacement(

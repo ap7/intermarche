@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.utils.databinding
 
 import android.databinding.BindingAdapter
 import android.view.View
+import timber.log.Timber
 
 /**
  * Databinding extension method to avoid using this kind of code inside the XML :
@@ -12,7 +13,15 @@ import android.view.View
  * shall have no reference to the java variables. Then it's easier to have a simple `boolean` set to toggle the
  * visibility of the view, and more readable inside the unit tests of the viewModel.
  */
-@BindingAdapter("visible")
-fun setVisible(view: View, visible: Boolean) {
-    view.visibility = if (visible) View.VISIBLE else View.GONE
+@BindingAdapter("visible", "whenNotVisible", requireAll = false)
+fun setVisible(view: View, visible: Boolean?, whenNotVisible: String?) {
+    if (visible == null) {
+        Timber.wtf("Missing visible annotation in BindingAdapter")
+        return
+    }
+    view.visibility = if (visible) View.VISIBLE else when(whenNotVisible?.toLowerCase()) {
+        "gone", null -> View.GONE
+        "invisible" -> View.INVISIBLE
+        else -> throw IllegalStateException("Unknown visibility $whenNotVisible")
+    }
 }

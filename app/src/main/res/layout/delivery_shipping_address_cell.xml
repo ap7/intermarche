@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.checkout.shipping.SelectableShippingAddressViewModel"/>
+    </data>
+
+    <android.support.constraint.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/value_16dp"
+        android:background="?selectableItemBackground"
+        android:clickable="@{model.available}"
+        android:onClick="@{() -> model.onClick()}"
+        >
+
+        <ImageView
+            android:id="@+id/delivery_shipping_address_checkMark"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/delivery_shipping_address_selected"
+            android:src="@drawable/ic_check_checked"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            visible="@{model.isSelected}"
+            whenNotVisible='@{"invisible"}'
+            />
+
+        <TextView
+            android:id="@+id/delivery_shipping_address_title"
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:maxLines="1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/delivery_shipping_address_checkMark"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Adresse X"
+            android:text="@{model.address.title}"
+            />
+
+        <TextView
+            android:id="@+id/delivery_shipping_address_part1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="@+id/delivery_shipping_address_title"
+            app:layout_constraintStart_toStartOf="@+id/delivery_shipping_address_title"
+            app:layout_constraintTop_toBottomOf="@+id/delivery_shipping_address_title"
+            tools:text="A l'attention de x"
+            android:text="@{model.address.part1}"
+            visible="@{model.address.part1 != null}"
+            />
+
+        <TextView
+            android:id="@+id/delivery_shipping_address_part2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="@+id/delivery_shipping_address_title"
+            app:layout_constraintStart_toStartOf="@+id/delivery_shipping_address_title"
+            app:layout_constraintTop_toBottomOf="@+id/delivery_shipping_address_part1"
+            tools:text="3è étage porte gauche"
+            android:text="@{model.address.part2}"
+            visible="@{model.address.part2 != null}"
+            />
+
+        <TextView
+            android:id="@+id/delivery_shipping_address_part3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="@+id/delivery_shipping_address_title"
+            app:layout_constraintStart_toStartOf="@+id/delivery_shipping_address_title"
+            app:layout_constraintTop_toBottomOf="@+id/delivery_shipping_address_part2"
+            tools:text="33 rue du Chemin vert"
+            android:text="@{model.address.address}"
+            />
+
+        <TextView
+            android:id="@+id/delivery_shipping_address_part4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="@+id/delivery_shipping_address_title"
+            app:layout_constraintStart_toStartOf="@+id/delivery_shipping_address_title"
+            app:layout_constraintTop_toBottomOf="@+id/delivery_shipping_address_part3"
+            tools:text="BP 03984098"
+            android:text="@{model.address.part4}"
+            visible="@{model.address.part4 != null}"
+            />
+
+        <TextView
+            android:id="@+id/delivery_shipping_address_city"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="@+id/delivery_shipping_address_title"
+            app:layout_constraintStart_toStartOf="@+id/delivery_shipping_address_title"
+            app:layout_constraintTop_toBottomOf="@+id/delivery_shipping_address_part4"
+            tools:text="75011 Paris"
+            android:text="@{model.address.city}"
+            />
+
+        <TextView
+            android:id="@+id/delivery_shipping_address_not_available"
+            style="@style/AppTheme.TextAppearance.Warning"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/value_8dp"
+            android:drawableStart="@drawable/ic_warning"
+            android:text="@string/delivery_shipping_address_not_available"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/delivery_shipping_address_city"
+            visible="@{!model.isAvailable}"
+            />
+
+    </android.support.constraint.ConstraintLayout>
+</layout>

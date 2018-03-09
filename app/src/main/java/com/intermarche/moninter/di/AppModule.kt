@@ -21,6 +21,7 @@ import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.network.account.ItmConnectService
 import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
+import com.intermarche.moninter.data.network.account.management.NetworkUserAddressesRepository
 import com.intermarche.moninter.data.network.account.signin.DirectAccessSignInService
 import com.intermarche.moninter.data.network.account.signin.LegacySignInService
 import com.intermarche.moninter.data.network.account.signin.SignInApi
@@ -41,6 +42,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ObservableShoppingCart
@@ -55,22 +57,24 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
-import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.ApplicationInfos
-import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.tools.analytics.TagContext
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.TagSender
 import com.intermarche.moninter.tools.analytics.atinternet.AtTagProvider
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.tools.log.ExceptionReporter
+import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
+import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
+import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
@@ -113,7 +117,7 @@ class AppModule(private val application: Application) {
     fun provideLocale(): Locale = Locale.getDefault()
 
     @Provides
-    fun provideProdErrorReporter() : ExceptionReporter {
+    fun provideProdErrorReporter(): ExceptionReporter {
         return CrashlyticsExceptionReporter()
     }
 
@@ -217,6 +221,18 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideCheckoutRepository(checkoutApi: CheckoutApi, cartSyncer: NetworkShoppingCartSyncer): CheckoutRepository {
         return NetworkCheckoutRepository(checkoutApi, cartSyncer)
+    }
+
+    @Provides
+    @Singleton
+    fun provideDeliveryShippingViewModelFactory(userAddressesRepository: UserAddressesRepository): DeliveryShippingViewModelFactory {
+        return DeliveryShippingViewModelFactory(userAddressesRepository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideUserAddressesRepository(accountApi: AccountApi, storeApi: StoreApi, onlinePreferences: OnlinePreferences): UserAddressesRepository {
+        return NetworkUserAddressesRepository(accountApi, storeApi, onlinePreferences)
     }
 
     @Provides
@@ -408,6 +424,12 @@ class AppModule(private val application: Application) {
                                                appLifeCycleSyncer: AppLifecycleSyncer,
                                                storeUpdatesTracker: StoreUpdatesTracker): CheckoutAuthenticationViewModel {
         return CheckoutAuthenticationViewModel(shoppingCart, appLifeCycleSyncer, storeUpdatesTracker)
+    }
+
+    @Provides
+    @Singleton
+    fun provideDeliveryShippingAddressesViewModelFactory(userAddressesRepository: UserAddressesRepository): SelectShippingAddressViewModelFactory {
+        return SelectShippingAddressViewModelFactory(userAddressesRepository)
     }
 
     @Provides

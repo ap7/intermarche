@@ -21,6 +21,9 @@ interface AccountApi {
 
     @PUT("gestiondecompte/v1/moncompte/{accountId}")
     fun updateAccount(@Path("accountId") accountId: String, @Body account: AccountJson): Completable
+
+    @GET("gestiondecompte/v1/moncompte/{accountId}/adresses")
+    fun getUserAddresses(@Path("accountId") accountId: String): Single<UserAddressesJson>
 }
 
 

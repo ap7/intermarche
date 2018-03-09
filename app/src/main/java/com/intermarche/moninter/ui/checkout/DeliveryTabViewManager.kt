@@ -4,11 +4,10 @@ import android.support.constraint.Group
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 
 class DeliveryTabViewManager(private val view: View,
@@ -38,10 +37,5 @@ class DeliveryTabViewManager(private val view: View,
     fun showEmptyView() {
         filledViewGroup.go()
         emptyView.show()
-    }
-
-    fun showFilledView() {
-        filledViewGroup.show()
-        emptyView.hide()
     }
 }

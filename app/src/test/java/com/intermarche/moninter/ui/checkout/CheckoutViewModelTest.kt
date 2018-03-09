@@ -5,6 +5,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
@@ -50,6 +51,7 @@ class CheckoutViewModelTest {
     @Mock private lateinit var userProfile: UserProfile
     @Mock private lateinit var userAccount: Account
     @Mock lateinit var checkoutRepository: CheckoutRepository
+    @Mock lateinit var userAddressesRepository: UserAddressesRepository
 
     private val stringResource = AndroidResources(RuntimeEnvironment.application)
     private val formModel = CheckoutViewModel.CheckoutFormModel(deepMock(), null, country = mock())
@@ -70,8 +72,7 @@ class CheckoutViewModelTest {
     fun should_init_order_phone_number_with_user_cell_phone() {
         //given
         val phoneNumber = "0634127683"
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), userProfile,
-                                          CheckoutViewModel.CheckoutFormModel(driveStore = mock(), orderPhoneNumber = phoneNumber, country = mock()),
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), userProfile, CheckoutViewModel.CheckoutFormModel(driveStore = mock(), orderPhoneNumber = phoneNumber, country = mock()),
                                           true,
                                           stringResource)
         //then
@@ -82,8 +83,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_order_phone_number_be_null_if_no_user_cell_phone() {
         //given
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), userProfile,
-                                          CheckoutViewModel.CheckoutFormModel(driveStore = mock(), orderPhoneNumber = null, country = mock()),
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), userProfile, CheckoutViewModel.CheckoutFormModel(driveStore = mock(), orderPhoneNumber = null, country = mock()),
                                           true,
                                           stringResource)
         //then
@@ -757,6 +757,5 @@ class CheckoutViewModelTest {
         //then
         Truth.assertThat(viewModel.orderRecap).isEqualTo(orderRecap)
     }
-
 
 }

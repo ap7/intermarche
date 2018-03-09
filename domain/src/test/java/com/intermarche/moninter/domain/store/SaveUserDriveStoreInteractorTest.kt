@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.store
 
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.Data.authProfile
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
@@ -81,6 +82,3 @@ class SaveUserDriveStoreInteractorTest {
         }
     }
 }
-
-
-val authProfile = AuthProfile("accessToken", "accountId")

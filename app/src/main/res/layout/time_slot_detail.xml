@@ -5,8 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    tools:showIn="@layout/delivery_drive_fragment">
+    android:orientation="vertical">
 
     <android.support.constraint.ConstraintLayout
         android:id="@+id/time_slot_detail"
@@ -32,7 +31,7 @@
             android:id="@+id/delivery_pick_slot_icon"
             android:layout_width="@dimen/value_24dp"
             android:layout_height="@dimen/value_24dp"
-            android:contentDescription="@null"
+            android:importantForAccessibility="no"
             android:paddingEnd="@dimen/value_4dp"
             android:paddingStart="@dimen/value_4dp"
             android:tint="@color/intermarche_black"

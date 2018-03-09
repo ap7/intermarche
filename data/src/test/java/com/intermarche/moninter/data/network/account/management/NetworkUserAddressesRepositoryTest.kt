@@ -1,0 +1,164 @@
+package com.intermarche.moninter.data.network.account.management
+
+import com.intermarche.moninter.data.network.account.management.Data.address1Json
+import com.intermarche.moninter.data.network.account.management.Data.address2Json
+import com.intermarche.moninter.data.network.store.SigmaStoreDetailJson
+import com.intermarche.moninter.data.network.store.StoreApi
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
+import io.reactivex.Single
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnitRunner
+
+@RunWith(MockitoJUnitRunner::class)
+class NetworkUserAddressesRepositoryTest {
+
+    @Mock lateinit var userProfile: UserProfile
+    @Mock lateinit var accountApi: AccountApi
+    @Mock lateinit var storeApi: StoreApi
+
+    lateinit var userAddressesRepository: NetworkUserAddressesRepository
+
+    @Before
+    fun setUp() {
+        userAddressesRepository = NetworkUserAddressesRepository(accountApi, storeApi, userProfile)
+    }
+
+    @Test
+    fun should_get_user_addresses_when_user_profile_is_defined_and_server_answers_clean_response() {
+        // Given
+        given(userProfile.getAuthProfile()).willReturn(authProfile)
+        given(accountApi.getUserAddresses(eq(authProfile.accountId))).willReturn(Single.just(
+                UserAddressesJson(
+                        listOf(address1Json), listOf(address2Json)
+                ))
+        )
+
+        // When
+        val userAddresses = userAddressesRepository.getUserAddresses().test()
+
+        // Then
+        userAddresses
+                .assertNoErrors()
+                .assertComplete()
+                .assertValueCount(1)
+                .assertValueAt(0) { it.billingAddresses.size == 1 && it.shippingAddresses.size == 1 }
+
+    }
+
+    @Test
+    fun should_yield_error_when_user_profile_is_not_defined() {
+        // Given
+        given(userProfile.getAuthProfile()).willReturn(null)
+
+        // When
+        val userAddresses = userAddressesRepository.getUserAddresses().test()
+
+        // Then
+        userAddresses
+                .assertNoValues()
+                .assertError { it is IllegalStateException }
+    }
+
+
+    @Test
+    fun should_get_first_address_when_store_serves_it() {
+        // Given
+        val account = mock<Account>()
+        given(userProfile.getAuthProfile()).willReturn(authProfile)
+        given(userProfile.getAccount()).willReturn(account)
+        given(account.storeId).willReturn("storeId")
+        given(accountApi.getUserAddresses(eq(authProfile.accountId))).willReturn(Single.just(UserAddressesJson(
+                billingAddresses = emptyList(),
+                shippingAddresses = listOf(address1Json)
+        )))
+        given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode), eq(listOf("storeId"))))
+                .willReturn(Single.just(listOf(SigmaStoreDetailJson(1, "storeId"))))
+
+        // When
+        val availableAddress = userAddressesRepository.getFirstShippingAddressForUserStore().test()
+
+        // Then
+        availableAddress
+                .assertNoErrors()
+                .assertValueCount(1)
+                .assertValueAt(0) { it.id == address1Json.id }
+
+    }
+
+    @Test
+    fun should_get_nothing_when_store_does_not_serves_first_address() {
+        // Given
+        val account = mock<Account>()
+        given(userProfile.getAuthProfile()).willReturn(authProfile)
+        given(userProfile.getAccount()).willReturn(account)
+        given(account.storeId).willReturn("storeId")
+        given(accountApi.getUserAddresses(eq(authProfile.accountId))).willReturn(Single.just(UserAddressesJson(
+                billingAddresses = emptyList(),
+                shippingAddresses = listOf(address1Json)
+        )))
+        given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode), eq(listOf("storeId"))))
+                .willReturn(Single.just(emptyList()))
+
+        // When
+        val availableAddress = userAddressesRepository.getFirstShippingAddressForUserStore().test()
+
+        // Then
+        availableAddress
+                .assertNoErrors()
+                .assertValueCount(0)
+                .assertComplete()
+    }
+
+    @Suppress("SimplifyBooleanWithConstants")
+    @Test
+    fun should_not_be_available_for_current_store_when_api_returned_empty_list() {
+        // Given
+        val account = mock<Account>()
+        given(userProfile.getAccount()).willReturn(account)
+        given(account.storeId).willReturn("storeId")
+        given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode), eq(listOf("storeId"))))
+                .willReturn(Single.just(emptyList()))
+
+        val address1 = address1Json.toUserAddress()
+
+        // When
+        val isAvailable = userAddressesRepository.isAvailableForCurrentStore(address1).test()
+
+        // Then
+        isAvailable.assertNoErrors()
+                .assertValueCount(1)
+                .assertValueAt(0) { it == false }
+    }
+
+    @Suppress("SimplifyBooleanWithConstants")
+    @Test
+    fun should_be_available_for_current_store_when_api_returned_non_empty_list() {
+        // Given
+        val account = mock<Account>()
+        given(userProfile.getAccount()).willReturn(account)
+        given(account.storeId).willReturn("storeId")
+        given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode), eq(listOf("storeId"))))
+                .willReturn(Single.just(listOf(SigmaStoreDetailJson(1, "storeId"))))
+
+        val address1 = address1Json.toUserAddress()
+
+        // When
+        val isAvailable = userAddressesRepository.isAvailableForCurrentStore(address1).test()
+
+        // Then
+        isAvailable.assertNoErrors()
+                .assertValueCount(1)
+                .assertValueAt(0) { it == true }
+    }
+}
+
+private val authProfile = AuthProfile("accessToken", "accountId")

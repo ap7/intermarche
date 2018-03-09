@@ -1,0 +1,47 @@
+package com.intermarche.moninter.data.network.account.management
+
+import com.intermarche.moninter.data.network.store.StoreApi
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.UserAddresses
+import com.intermarche.moninter.domain.account.UserAddressesRepository
+import io.reactivex.Maybe
+import io.reactivex.Single
+
+/**
+ * Repository that holds user addresses (billing, delivery/shipping, ...)
+ */
+class NetworkUserAddressesRepository(private val accountApi: AccountApi,
+                                     private val storeApi: StoreApi,
+                                     private val onlinePreferences: OnlinePreferences) : UserAddressesRepository {
+
+
+    override fun getUserAddresses(): Single<UserAddresses> = onlinePreferences.getAuthProfile()
+            ?.let {
+                accountApi.getUserAddresses(it.accountId).map { it.toUserAddresses() }
+            }
+            ?: Single.error(IllegalStateException("An auth profile should be defined to fetch user addresses."))
+
+
+    override fun getFirstShippingAddressForUserStore(): Maybe<UserAddress> {
+        return getUserAddresses()
+                .flatMapMaybe { addresses ->
+                    val firstAddress = addresses.shippingAddresses.firstOrNull()
+                    if (firstAddress == null) {
+                        Maybe.empty<UserAddress>()
+                    } else {
+                        isAvailableForCurrentStore(firstAddress)
+                                .flatMapMaybe { eligible -> if (eligible) Maybe.just(firstAddress) else Maybe.empty() }
+                    }
+                }
+    }
+
+    override fun isAvailableForCurrentStore(userAddress: UserAddress): Single<Boolean> {
+        return onlinePreferences.getAccount()?.storeId
+                ?.let {
+                    storeApi.getStoresShippingInCity(userAddress.addressInfo.cityName, userAddress.addressInfo.zipCode, listOf(it))
+                            .flatMap { if (it.isEmpty()) Single.just(false) else Single.just(true) }
+                }
+                ?: Single.error<Boolean>(IllegalStateException("A Store ID should be set at this point"))
+    }
+}

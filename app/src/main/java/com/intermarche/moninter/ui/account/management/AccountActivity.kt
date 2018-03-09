@@ -29,9 +29,8 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
-import net.openid.appauth.browser.Browsers.Chrome
-import net.openid.appauth.browser.Browsers.Firefox
-import net.openid.appauth.browser.Browsers.SBrowser
+import net.openid.appauth.AppAuthConfiguration
+import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -64,6 +63,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
     @Inject lateinit var viewModel: AccountViewModel
     @Inject lateinit var tagManager: TagManager
+    @Inject lateinit var authConfig: AppAuthConfiguration
 
     private lateinit var customTabsLogoutHelper: CustomTabsLogoutHelper
 
@@ -123,12 +123,13 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         customTabsLogoutHelper = CustomTabsLogoutHelper(this,
                                                         viewModel.getEndSessionUrl(),
                                                         {
-                                                            signOut()
+                                                            goTo(createIntent(this@AccountActivity, false))
                                                         },
                                                         {
                                                             goTo(createIntent(this@AccountActivity, false))
                                                             displaySnackbar(R.string.error_ws, Snackbar.LENGTH_LONG)
-                                                        })
+                                                        },
+                                                        BrowserSelector.select(this, authConfig.browserMatcher)?.packageName)
     }
 
     private fun showSignOutDialog() {
@@ -137,7 +138,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
             setMessage(R.string.account_signout_msg)
             setCancelable(false)
             setPositiveButton(R.string.confirm) { dialog, _ ->
-                initCustomTabsForLogout()
+                signOut()
                 dialog.dismiss()
 
             }
@@ -158,7 +159,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               goTo(createIntent(this@AccountActivity, false))
+                               customTabsLogoutHelper.startCustomTabsForLogout()
                                finish()
                            },
                            { error ->
@@ -171,7 +172,8 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 class CustomTabsLogoutHelper(val activity: Activity,
                              private val endSessionUrl: String?,
                              val onSuccessCallback: () -> Unit,
-                             val onErrorCallback: () -> Unit) {
+                             val onErrorCallback: () -> Unit,
+                             val browserPackageName: String?) {
 
 
     private lateinit var customTabsServiceConnection: CustomTabsServiceConnection
@@ -186,9 +188,6 @@ class CustomTabsLogoutHelper(val activity: Activity,
 
 
     private fun connectAndInitializeCustomTabs(): Boolean {
-        // Give CustomTabsClient fallback browsers to try customTabs with (because invoking it with null may yield no defaults)
-        val packageName = CustomTabsClient.getPackageName(activity, listOf(Chrome.PACKAGE_NAME, Firefox.PACKAGE_NAME, SBrowser.PACKAGE_NAME)) ?: return false
-
         val applicationContext = activity.applicationContext
         customTabsServiceConnection = object : CustomTabsServiceConnection() {
             override fun onCustomTabsServiceConnected(name: ComponentName, client: CustomTabsClient) {
@@ -202,7 +201,7 @@ class CustomTabsLogoutHelper(val activity: Activity,
             }
         }
         return try {
-            CustomTabsClient.bindCustomTabsService(applicationContext, packageName, customTabsServiceConnection)
+            CustomTabsClient.bindCustomTabsService(applicationContext, browserPackageName, customTabsServiceConnection)
         } catch (e: SecurityException) {
             Timber.e(e.stackTrace.toString())
             false

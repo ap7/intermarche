@@ -20,6 +20,10 @@
     <string name="error_ws">Une erreur est survenue</string>
 
     <string name="order_details_activity_title">Commande du %s</string>
+    <string name="order_details_cancellation_dialog_title">Annuler ma commande</string>
+    <string name="order_details_cancellation_dialog_msg">Êtes-vous sûr de vouloir annuler cette commande\u00a0?</string>
+    <string name="order_details_cancel_button">Annuler ma commande</string>
+    <string name="order_details_cancellation_failed">Nous n\'avons pas pu annuler votre commande</string>
 
     <string name="order_status_pending_validation">En attente de validation</string>
     <string name="order_status_confirmed">Validée</string>

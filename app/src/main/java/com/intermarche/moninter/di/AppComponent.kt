@@ -18,6 +18,7 @@ import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivi
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpSuccessActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
+import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamilyFragment
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
@@ -64,6 +65,7 @@ interface AppComponent {
     fun inject(fragment: ProductFamilyFragment)
     fun inject(activity: TimeSlotsActivity)
     fun inject(activity: SelectShippingAddressActivity)
+    fun inject(activity: OrderDetailActivity)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

@@ -22,13 +22,13 @@ import org.threeten.bp.format.DateTimeFormatter
 import java.util.Currency
 import java.util.Locale
 
-class OrderViewManager(private val view: RecyclerView) {
+class OrderViewManager(private val view: RecyclerView, onCancelOrderClicked: (orderNumber: String) -> Unit) {
 
     private val orderAdapter by unsafeLazy {
         ArrayAdapter<Item>(MixedDelegate(
                 Binder(R.id.type_order_details_recap_item,
                        R.layout.order_details_list_recap_item,
-                       { view -> OrderDetailsRecapView(view) }),
+                       { view -> OrderDetailsRecapView(view, onCancelOrderClicked) }),
                 Binder(R.id.type_order_details_product_item,
                        R.layout.order_details_product_list_item,
                        { view -> OrderDetailsProductView(view) })
@@ -69,7 +69,8 @@ fun OrderPlaced.toUiOrderDetailsRecap(resources: AndroidResources,
                                accessModeImageRes = deliveryMethod.toImageRes(),
                                storeLabel = storeLabel,
                                paymentLabel = toPaymentLabel(resources),
-                               cartDetails = toCartDetails(resources, locale))
+                               cartDetails = toCartDetails(resources, locale),
+                               isCancelable = isCancelable)
 }
 
 fun OrderPlaced.toProductList(locale: Locale = Locale.getDefault(),

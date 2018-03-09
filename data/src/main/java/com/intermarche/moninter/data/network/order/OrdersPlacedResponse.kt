@@ -7,17 +7,18 @@ import org.threeten.bp.ZonedDateTime
 data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<OrderPlacedJson>) {
 
     data class OrderPlacedJson(
+            @SerializedName("numeroCommande") val orderNumber: String,
             @SerializedName("nomMagasin") val storeName: String,
             @SerializedName("typeLivraison") val deliveryMethod: String,
             @SerializedName("statutCommande") val orderStatus: String,
             @SerializedName("dateCreation") val creationDateTime: ZonedDateTime,
             @SerializedName("nbProduits") val itemCount: Int,
-            @SerializedName("creneauSouhaite") val pickUpTimeSlot: TimeSlotJson,
+            @SerializedName("creneauSouhaite") val pickupTimeSlot: TimeSlotJson,
             @SerializedName("dateLivraison") val deliveryDateTime: ZonedDateTime?,
             @SerializedName("moyenDePaiement") val paymentMethod: String,
             @SerializedName("typeDePaiement") val paymentType: String,
             @SerializedName("totalCommande") val totalPayable: Double,
-            @SerializedName("estModifiableOuAnnulable") val isCancellable: Boolean,
+            @SerializedName("estModifiableOuAnnulable") val isCancelable: Boolean,
             @SerializedName("articles") val items: List<ItemJson>,
             @SerializedName("devise") val currency: String) {
 

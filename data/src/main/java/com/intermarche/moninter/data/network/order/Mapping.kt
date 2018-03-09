@@ -21,16 +21,17 @@ private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 fun OrdersPlacedResponse.toOrders(): List<OrderPlaced> = orders.map { it.toOrderPlaced() }
 
 fun OrderPlacedJson.toOrderPlaced() = OrderPlaced(
+        orderNumber = orderNumber,
         storeName = storeName,
         deliveryMethod = deliveryMethod.toAccessMode(),
         status = orderStatus.toStatus(),
         creationDateTime = creationDateTime,
         itemCount = itemCount,
-        pickupTimeSlot = pickUpTimeSlot.toTimeSlot(),
+        pickupTimeSlot = pickupTimeSlot.toTimeSlot(),
         deliveryDateTime = deliveryDateTime,
         paymentOption = PaymentOption(paymentMethod.toPaymentMethod(), paymentType.toPaymentType()),
         totalPayable = totalPayable,
-        isCancellable = isCancellable,
+        isCancelable = isCancelable,
         items = items.map { it.toItem() },
         currency = Currency.getInstance(currency))
 

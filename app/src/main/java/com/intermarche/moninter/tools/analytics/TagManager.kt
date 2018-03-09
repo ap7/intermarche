@@ -1,10 +1,13 @@
 package com.intermarche.moninter.tools.analytics
 
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.utils.concat
+
 
 class TagManager(private val tagSender: TagSender, private val tagContext: TagContext) {
 
-    fun send(reference: TagReference) {
-        tagSender.sendTag(reference, tagContext.capture())
+    fun send(reference: TagReference, params: Map<TagParam, String>? = null) {
+        tagSender.sendTag(reference, tagContext.capture().run { if (params != null) concat(params) else this })
     }
 }
 
@@ -24,3 +27,20 @@ fun TagManager.sendAccountOrdersViewTag() = this.send(TagReference.ACCOUNT_ORDER
 fun TagManager.sendAccountOrderEmptyViewTag() = this.send(TagReference.ACCOUNT_ORDER_EMPTY_VIEW)
 fun TagManager.sendPartAccountCreationPartViewTag() = this.send(TagReference.PART_ACCOUNT_CREATION_VIEW)
 fun TagManager.sendEmptyCartViewTag() = this.send(TagReference.CART_EMPTY_VIEW)
+fun TagManager.sendStoreDetailViewTag(id: String,
+                                      name: String,
+                                      zipCode: String?,
+                                      pickupModes: List<Store.AccessMode>) = send(TagReference.STORE_DETAIL_VIEW,
+                                                                                  mapOf(TagParam.SELECTED_STORE_ID to id,
+                                                                                        TagParam.SELECTED_STORE_NAME to name,
+                                                                                        TagParam.SELECTED_STORE_ZIP_CODE to (zipCode ?: ""),
+                                                                                        TagParam.SELECTED_STORE_PICKUP_MODES to pickupModes.joinToString(",") {
+                                                                                            when (it) {
+                                                                                                Store.AccessMode.PICKUP -> "drive_pieton"
+                                                                                                Store.AccessMode.DRIVE -> "drive"
+                                                                                                Store.AccessMode.DRIVE24 -> "drive_24"
+                                                                                                Store.AccessMode.SHIPPING -> "livraison"
+                                                                                            }
+                                                                                        }
+                                                                                  ))
+

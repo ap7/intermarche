@@ -1,6 +1,6 @@
 package com.intermarche.moninter.tools.analytics.atinternet
 
-import com.intermarche.moninter.tools.analytics.TagContextParam
+import com.intermarche.moninter.tools.analytics.TagParam
 
 
 data class AtTag(val id: String,
@@ -12,7 +12,8 @@ data class AtTag(val id: String,
                  val chapter3: String? = null,
                  val userId: String? = null,
                  val userCategId: Int? = -1,
-                 val customVarApps: List<TagContextParam>? = listOf())
+                 val customVarApps: List<TagParam> = listOf(),
+                 val customVarScreens: List<TagParam> = listOf())
 
 enum class AtActionType {
     ACTION_VIEW,

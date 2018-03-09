@@ -6,7 +6,7 @@ import kotlin.concurrent.thread
 
 class TagSender(vararg providers: TagProvider) {
 
-    private val tagsQueue = LinkedBlockingQueue<Pair<TagReference, TagContextParams>>()
+    private val tagsQueue = LinkedBlockingQueue<Pair<TagReference, Map<TagParam, String>>>()
 
     init {
         thread {
@@ -19,5 +19,5 @@ class TagSender(vararg providers: TagProvider) {
         }
     }
 
-    fun sendTag(tagReference: TagReference, tagContextParams: TagContextParams) = tagsQueue.add(Pair(tagReference, tagContextParams))
+    fun sendTag(tagReference: TagReference, tagParams: Map<TagParam, String>) = tagsQueue.add(Pair(tagReference, tagParams))
 }

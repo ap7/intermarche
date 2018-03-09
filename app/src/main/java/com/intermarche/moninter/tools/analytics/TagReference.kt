@@ -13,5 +13,6 @@ enum class TagReference(val id: String) {
     ACCOUNT_ORDERS_VIEW("Ref#22"),
     ACCOUNT_ORDER_EMPTY_VIEW("Ref#23"),
     PART_ACCOUNT_CREATION_VIEW("Ref#35"),
+    STORE_DETAIL_VIEW("Ref#67"),
     CART_EMPTY_VIEW("Ref#108")
 }

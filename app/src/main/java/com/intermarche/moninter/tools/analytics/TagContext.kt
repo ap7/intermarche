@@ -13,10 +13,10 @@ class TagContext(val localPreferences: LocalPreferences,
         observePdv()
     }
 
-    fun capture(): TagContextParams = Params(isConnected = isConnected,
-                                             customerTypeCrm = customerTypeCrm,
-                                             pdvId = pdvId ?: "",
-                                             pdvZipCode = pdvZipCode ?: "")
+    fun capture(): Map<TagParam, String> = mapOf(TagParam.CONNECTED to isConnected.toString(),
+                                                 TagParam.CUSTOMER_TYPE_CRM to customerTypeCrm.toString(),
+                                                 TagParam.PDV_ID to (pdvId ?: ""),
+                                                 TagParam.PDV_CP to (pdvZipCode ?: ""))
 
     //================================================
     // Exposed data
@@ -28,22 +28,6 @@ class TagContext(val localPreferences: LocalPreferences,
         get() = if (onlinePreferences.getAccount()?.isPro == true) 1 else 0
     private var pdvId: String? = null
     private var pdvZipCode: String? = null
-
-
-    private data class Params(val isConnected: Int,
-                              val customerTypeCrm: Int,
-                              val pdvId: String,
-                              val pdvZipCode: String) : TagContextParams {
-
-        override operator fun get(tagContextParam: TagContextParam): String {
-            return when (tagContextParam) {
-                TagContextParam.CONNECTED -> isConnected.toString()
-                TagContextParam.PDV_ID -> pdvId
-                TagContextParam.CUSTOMER_TYPE_CRM -> customerTypeCrm.toString()
-                TagContextParam.PDV_CP -> pdvZipCode
-            }
-        }
-    }
 
 
     //================================================
@@ -58,11 +42,4 @@ class TagContext(val localPreferences: LocalPreferences,
                                pdvZipCode = store.address.postCode
                            })
     }
-}
-
-enum class TagContextParam {
-    CONNECTED,
-    PDV_ID,
-    CUSTOMER_TYPE_CRM,
-    PDV_CP
 }

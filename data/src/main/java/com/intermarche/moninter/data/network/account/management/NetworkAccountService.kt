@@ -18,15 +18,14 @@ class NetworkAccountService(private val accountApi: AccountApi,
                             private val onlinePreferences: OnlinePreferences,
                             private val genders: List<Gender>,
                             private val countries: List<Country>,
-                            private val gson: Gson,
-                            private val locale: Locale) : AccountService {
+                            private val gson: Gson) : AccountService {
 
     override fun getAccount(accountId: String): Single<Account> {
         return accountApi.getAccount(accountId).map { it.toAccount(genders, countries) }
     }
 
-    override fun createAccount(account: AccountRequest): Completable {
-        return accountApi.createAccount(account.toJson()).onErrorResumeNext(this::handleError)
+    override fun createAccount(account: AccountRequest, platformHeader: String?): Completable {
+        return accountApi.createAccount(platformHeader, account.toJson()).onErrorResumeNext(this::handleError)
     }
 
     override fun updateAccount(accountId: String, account: AccountRequest): Completable {

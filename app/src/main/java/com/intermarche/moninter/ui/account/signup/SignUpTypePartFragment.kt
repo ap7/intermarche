@@ -159,7 +159,7 @@ class SignUpTypePartFragment : Fragment() {
 
     private fun attemptSubmit() {
         if (formValidator.validateForm()) {
-            viewModel.createAccount()
+            viewModel.createAccount(isMinimum = true)
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .doOnSubscribe { button.startAnimation() }

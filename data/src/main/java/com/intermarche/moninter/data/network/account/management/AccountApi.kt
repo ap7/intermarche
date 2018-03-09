@@ -1,9 +1,11 @@
 package com.intermarche.moninter.data.network.account.management
 
+import com.intermarche.moninter.data.network.ItmInterceptor
 import io.reactivex.Completable
 import io.reactivex.Single
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.Header
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
@@ -14,7 +16,7 @@ interface AccountApi {
     fun validateFields(@Body fields: AccountJson): Completable
 
     @POST("gestiondecompte/v1/moncompte")
-    fun createAccount(@Body account: AccountJson): Completable
+    fun createAccount(@Header(ItmInterceptor.PLATFORM_HEADER) platformHeader: String?, @Body account: AccountJson): Completable
 
     @GET("gestiondecompte/api/moncompte/{accountId}")
     fun getAccount(@Path("accountId") accountId: String): Single<AccountJson>

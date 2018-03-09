@@ -5,7 +5,7 @@ import io.reactivex.Single
 
 interface AccountService {
     fun validateFields(account: AccountRequest): Completable
-    fun createAccount(account: AccountRequest): Completable
+    fun createAccount(account: AccountRequest, platformHeader: String? = null): Completable
     fun updateAccount(accountId: String, account: AccountRequest): Completable
     fun getAccount(accountId: String): Single<Account>
 }

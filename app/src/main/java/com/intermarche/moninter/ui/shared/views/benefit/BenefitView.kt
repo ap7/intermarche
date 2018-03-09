@@ -22,9 +22,7 @@ class BenefitView : LinearLayout {
             text = benefit.leftText
             layoutParams = layoutParams.apply { width = benefit.leftTextWidth }
         }
-        rightView.apply {
-            text = benefit.rightText
-        }
+        rightView.text = benefit.rightText
     }
 }
 

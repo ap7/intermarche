@@ -37,12 +37,12 @@ class MappingTest {
         val reduction = data.domain.immediateReduction.copy(type = BenefitType.PERCENTAGE,
                                                             value = 60.0)
         val expectedLeftText = "60%"
-        val expectedRightText = "de remise\nimmédiate"
+        val expectedRightText = "DE REMISE\nIMMÉDIATE"
         // When
         val uiBenefit = reduction.toUiBenefit(resources, locale, currency)
         // Then
         Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
-        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+        Truth.assertThat(uiBenefit.rightText.toString()).isEqualTo(expectedRightText)
     }
 
     @Test
@@ -51,12 +51,12 @@ class MappingTest {
         val reduction = data.domain.immediateReduction.copy(type = BenefitType.AMOUNT,
                                                             value = 2.0)
         val expectedLeftText = "2 €"
-        val expectedRightText = "de remise\nimmédiate"
+        val expectedRightText = "DE REMISE\nIMMÉDIATE"
         // When
         val uiBenefit = reduction.toUiBenefit(resources, locale, currency)
         // Then
         Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
-        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+        Truth.assertThat(uiBenefit.rightText.toString()).isEqualTo(expectedRightText)
     }
 
     @Test
@@ -65,12 +65,12 @@ class MappingTest {
         val reduction = data.domain.immediateReduction.copy(type = BenefitType.AMOUNT,
                                                             value = 2.3)
         val expectedLeftText = "2,30 €"
-        val expectedRightText = "de remise\nimmédiate"
+        val expectedRightText = "DE REMISE\nIMMÉDIATE"
         // When
         val uiBenefit = reduction.toUiBenefit(resources, locale, currency)
         // Then
         Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
-        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+        Truth.assertThat(uiBenefit.rightText.toString()).isEqualTo(expectedRightText)
     }
 
     @Test
@@ -80,12 +80,12 @@ class MappingTest {
                                                           value = 60.0,
                                                           amount = 2.0)
         val expectedLeftText = "60%"
-        val expectedRightText = "cumulés sur\nvotre carte"
+        val expectedRightText = "CUMULÉS SUR\nVOTRE CARTE"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
         Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
-        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+        Truth.assertThat(uiBenefit.rightText.toString()).isEqualTo(expectedRightText)
     }
 
     @Test
@@ -95,12 +95,12 @@ class MappingTest {
                                                           value = 2.0,
                                                           amount = 2.0)
         val expectedLeftText = "2 €"
-        val expectedRightText = "cumulés sur\nvotre carte"
+        val expectedRightText = "CUMULÉS SUR\nVOTRE CARTE"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
         Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
-        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+        Truth.assertThat(uiBenefit.rightText.toString()).isEqualTo(expectedRightText)
     }
 
     @Test
@@ -110,12 +110,12 @@ class MappingTest {
                                                           value = 2.3,
                                                           amount = 2.3)
         val expectedLeftText = "2,30 €"
-        val expectedRightText = "cumulés sur\nvotre carte"
+        val expectedRightText = "CUMULÉS SUR\nVOTRE CARTE"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
         Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
-        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+        Truth.assertThat(uiBenefit.rightText.toString()).isEqualTo(expectedRightText)
     }
 
     @Test
@@ -125,12 +125,12 @@ class MappingTest {
                                                           value = 1.2,
                                                           amount = 1.2)
         val expectedLeftText = "1,20 €"
-        val expectedRightText = "cumulé sur\nvotre carte"
+        val expectedRightText = "CUMULÉ SUR\nVOTRE CARTE"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
         Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
-        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+        Truth.assertThat(uiBenefit.rightText.toString()).isEqualTo(expectedRightText)
     }
 
     @Test
@@ -140,12 +140,12 @@ class MappingTest {
                                                       value = 60.0,
                                                       bundleSize = 3)
         val expectedLeftText = "-60%"
-        val expectedRightText = "sur le\n3ème"
+        val expectedRightText = "SUR LE\n3ÈME"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
         Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
-        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+        Truth.assertThat(uiBenefit.rightText.toString()).isEqualTo(expectedRightText)
     }
 
     @Test
@@ -155,12 +155,12 @@ class MappingTest {
                                                       value = 2.3,
                                                       bundleSize = 3)
         val expectedLeftText = "-2,30 €"
-        val expectedRightText = "sur le\n3ème"
+        val expectedRightText = "SUR LE\n3ÈME"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
         Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
-        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+        Truth.assertThat(uiBenefit.rightText.toString()).isEqualTo(expectedRightText)
     }
 
     @Test
@@ -170,12 +170,12 @@ class MappingTest {
                                                       value = 1.0,
                                                       bundleSize = 5)
         val expectedLeftText = "4+1"
-        val expectedRightText = "gratuit"
+        val expectedRightText = "GRATUIT"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
         Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
-        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+        Truth.assertThat(uiBenefit.rightText.toString()).isEqualTo(expectedRightText)
     }
 
     @Test
@@ -185,24 +185,24 @@ class MappingTest {
                                                       value = 2.0,
                                                       bundleSize = 5)
         val expectedLeftText = "3+2"
-        val expectedRightText = "gratuits"
+        val expectedRightText = "GRATUITS"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
         Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
-        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+        Truth.assertThat(uiBenefit.rightText.toString()).isEqualTo(expectedRightText)
     }
 
     @Test
     fun should_propectus_benefit_mapped_for_ui() {
         // Given
         val benefit = data.domain.prospectusBenefit
-        val expectedLeftText = "vu"
-        val expectedRightText = "en\nprospectus"
+        val expectedLeftText = "VU"
+        val expectedRightText = "EN\nPROSPECTUS"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
-        Truth.assertThat(uiBenefit.leftText.toString().toLowerCase()).isEqualTo(expectedLeftText)
-        Truth.assertThat(uiBenefit.rightText.toString().toLowerCase()).isEqualTo(expectedRightText)
+        Truth.assertThat(uiBenefit.leftText.toString()).isEqualTo(expectedLeftText)
+        Truth.assertThat(uiBenefit.rightText.toString()).isEqualTo(expectedRightText)
     }
 }

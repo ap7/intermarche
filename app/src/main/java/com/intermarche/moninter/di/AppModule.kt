@@ -93,6 +93,7 @@ import com.intermarche.moninter.utils.buildGson
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
 import dagger.Provides
+import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.AuthorizationService
 import java.util.Locale
 import java.util.concurrent.Executors
@@ -386,8 +387,14 @@ class AppModule(private val application: Application) {
 
     @Singleton
     @Provides
-    fun provideAuthorizationService(context: Context): AuthorizationService {
-        return AuthorizationService(context)
+    fun provideAuthAppConfiguration(): AppAuthConfiguration {
+        return AppAuthConfiguration.DEFAULT
+    }
+
+    @Singleton
+    @Provides
+    fun provideAuthorizationService(context: Context, authConfiguration: AppAuthConfiguration): AuthorizationService {
+        return AuthorizationService(context, authConfiguration)
     }
 
     @Provides

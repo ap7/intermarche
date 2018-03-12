@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.ShoppingCartEvent
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.network.CurrentThreadExecutor
 import com.intermarche.moninter.utils.any
@@ -29,6 +30,12 @@ class NetworkShoppingCartSyncerTest {
     private lateinit var syncer: NetworkShoppingCartSyncer
     private lateinit var eventRepository: MemoryShoppingCartEventRepository
 
+    private val successResponse = Single.create<ShoppingCartJson> {
+        it.onSuccess(ShoppingCartJson(FilledSynchronizedItems(LocalDateTime.now(), listOf()).lastSynchronizedDateTime.toJson(), listOf()))
+    }
+    private val errorSignal = Single.create<ShoppingCartJson> { it.onError(Exception()) }
+
+
     @Before
     fun setUp() {
         ItmSchedulers.init(Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline())
@@ -39,12 +46,7 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun init() {
         // Given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
-        given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> {
-                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
-            }
-        }
+        given(api.synchronize(any())).willAnswer { successResponse }
 
         //When
         val observer = syncer.observeSynchronizedItems().test()
@@ -58,12 +60,7 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun should_new_event_update_cart() {
         // Given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
-        given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> {
-                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
-            }
-        }
+        given(api.synchronize(any())).willAnswer { successResponse }
 
         val observer = syncer.observeSynchronizedItems().test()
         // When
@@ -77,10 +74,7 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun should_new_event_do_nothing_when_failure() {
         // Given
-        ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
-        given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> { it.onError(Exception()) }
-        }
+        given(api.synchronize(any())).willAnswer { errorSignal }
 
         val observer = syncer.observeSynchronizedItems().test()
         // When
@@ -94,21 +88,20 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun should_new_event_update_cart_after_failure() {
         // Given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        val synchronizedItems = FilledSynchronizedItems(LocalDateTime.now(), listOf())
 
-        given(api.synchronize(ShoppingCartSynchronizeRequestJson(null, listOf(event1).map { it.toJson() }))).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> { it.onError(Exception()) }
-        }
+        given(api.synchronize(ShoppingCartSynchronizeRequestJson(null, listOf(event1).map { it.toJson() })))
+                .willAnswer { errorSignal }
 
-        given(api.synchronize(ShoppingCartSynchronizeRequestJson(null, listOf<Event>().map { it.toJson() }))).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> { it.onError(Exception()) }
-        }
+        given(api.synchronize(ShoppingCartSynchronizeRequestJson(null, listOf<Event>().map { it.toJson() })))
+                .willAnswer { errorSignal }
 
-        given(api.synchronize(ShoppingCartSynchronizeRequestJson(null, listOf(event1, event2).map { it.toJson() }))).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> {
-                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
-            }
-        }
+        given(api.synchronize(ShoppingCartSynchronizeRequestJson(null, listOf(event1, event2).map { it.toJson() })))
+                .willAnswer {
+                    Single.create<ShoppingCartJson> {
+                        it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
+                    }
+                }
 
         val observer = TestObserver<Collection<Item>>()
         syncer.observeSynchronizedItems().map { it.items }.subscribe(observer)
@@ -125,13 +118,7 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun should_retain_last_synchronized_items_when_new_subscriber() {
         // Given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
-
-        given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> {
-                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
-            }
-        }
+        given(api.synchronize(any())).willAnswer { successResponse }
 
         syncer.observeSynchronizedItems().test()
         syncer.newShoppingCartEvent(ShoppingCartEvent(event1))
@@ -150,7 +137,7 @@ class NetworkShoppingCartSyncerTest {
         val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
 
         given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> {
+            Single.create<ShoppingCartJson> {
                 it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
             }
         }
@@ -158,35 +145,29 @@ class NetworkShoppingCartSyncerTest {
         syncer.newShoppingCartEvent(ShoppingCartEvent(event1))
 
         //when
-        val observer = syncer.observeLastSynchronizationResult().firstOrError().test()
+        val observer = syncer.observeLastSynchronizationResult().test()
 
         //then
         observer.assertValueCount(1)
         observer.assertValueAt(0) { it == synchronizedItems }
-        observer.assertComplete()
+        observer.assertNotComplete()
     }
 
     @Test
     fun should_observe_last_cart_snapshot_even_when_empty() {
         //when
-        val observer = syncer.observeLastSynchronizationResult().firstOrError().test()
+        val observer = syncer.observeLastSynchronizationResult().test()
 
         //then
         observer.assertValueCount(1)
         observer.assertValueAt(0) { it == ShoppingCartSyncer.SynchronizedItems.Empty }
-        observer.assertComplete()
+        observer.assertNotComplete()
     }
 
     @Test
     fun should_lifecycle_event_trigger_sync() {
         // Given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
-
-        given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> {
-                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
-            }
-        }
+        given(api.synchronize(any())).willAnswer { successResponse }
         val observer = syncer.observeSynchronizedItems().test()
         observer.assertValueCount(1)
         //when
@@ -198,14 +179,9 @@ class NetworkShoppingCartSyncerTest {
     }
 
     @Test
-    fun should_a_successful_sync_delete_events_from_database() {
+    fun should_a_successful_sync_flush_event_repository() {
         // Given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
-        given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> {
-                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
-            }
-        }
+        given(api.synchronize(any())).willAnswer { successResponse }
         syncer.newShoppingCartEvent(ShoppingCartEvent(event1))
         syncer.newShoppingCartEvent(ShoppingCartEvent(event2))
         //when
@@ -216,12 +192,9 @@ class NetworkShoppingCartSyncerTest {
     }
 
     @Test
-    fun should_sign_out_event_trigger_database_flushing_even_when_sync_fail() {
+    fun should_sign_out_event_flush_event_repository_when_sync_fail() {
         // Given
-        val throwable = Throwable()
-        given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> { it.onError(throwable) }
-        }
+        given(api.synchronize(any())).willAnswer { errorSignal }
         syncer.newShoppingCartEvent(ShoppingCartEvent(event1))
         syncer.newShoppingCartEvent(ShoppingCartEvent(event2))
         syncer.observeSynchronizedItems().test()
@@ -233,14 +206,33 @@ class NetworkShoppingCartSyncerTest {
     }
 
     @Test
-    fun should_a_done_lifecycle_event_not_trigger_sync() {
-        //given
+    fun should_sign_out_event_flush_last_cart_snapshot() {
+        // Given
         val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
         given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> {
+            Single.create<ShoppingCartJson> {
                 it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
             }
         }
+
+        syncer.newShoppingCartEvent(ShoppingCartEvent(event1))
+        syncer.observeSynchronizedItems().test()
+        val observer = syncer.observeLastSynchronizationResult().test()
+
+        //when
+        syncer.processLifecycleEvent(AppLifecycleSyncer.Event.SignOut())
+
+        //then
+        observer.assertValueCount(3)
+        observer.assertValueAt(0) { it == synchronizedItems } // triggered by event 1
+        observer.assertValueAt(1) { it == synchronizedItems } // triggered by sign out event
+        observer.assertValueAt(2) { it == ShoppingCartSyncer.SynchronizedItems.Empty } // flushing last synchronized cart after sign out
+    }
+
+    @Test
+    fun should_a_done_lifecycle_event_not_trigger_sync() {
+        //given
+        given(api.synchronize(any())).willAnswer { successResponse }
         val observer = syncer.observeSynchronizedItems().test()
         observer.assertValueCount(1)
         //when
@@ -252,12 +244,7 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun should_an_idle_lifecycle_event_not_trigger_sync() {
         //given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
-        given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> {
-                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
-            }
-        }
+        given(api.synchronize(any())).willAnswer { successResponse }
         val observer = syncer.observeSynchronizedItems().test()
         observer.assertValueCount(1)
         //when
@@ -276,12 +263,7 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun should_lifecycle_event_emit_a_done_signal_on_observe_lifecycle_event_result() {
         //given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
-        given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> {
-                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
-            }
-        }
+        given(api.synchronize(any())).willAnswer { successResponse }
         syncer.observeSynchronizedItems().test()
         val observer = syncer.observeLifecycleEventResult().test()
         //when
@@ -294,12 +276,7 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun should_a_done_lifecycle_event_not_emit_a_done_signal() {
         //given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
-        given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> {
-                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
-            }
-        }
+        given(api.synchronize(any())).willAnswer { successResponse }
         syncer.observeSynchronizedItems().test()
         val observer = syncer.observeLifecycleEventResult().test()
         //when
@@ -311,12 +288,7 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun should_an_idle_lifecycle_event_not_emit_a_done_signal() {
         //given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
-        given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> {
-                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
-            }
-        }
+        given(api.synchronize(any())).willAnswer { successResponse }
         syncer.observeSynchronizedItems().test()
         val observer = syncer.observeLifecycleEventResult().test()
         //when
@@ -328,12 +300,7 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun should_lifecycle_event_emit_a_done_signal_after_sync_success() {
         //given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
-        given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> {
-                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
-            }
-        }
+        given(api.synchronize(any())).willAnswer { successResponse }
         syncer.observeSynchronizedItems().test()
         val observer = syncer.observeLifecycleEventResult().test()
         //when
@@ -346,9 +313,7 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun should_lifecycle_event_emit_a_done_signal_after_sync_failure() {
         //given
-        given(api.synchronize(any())).willAnswer {
-            Single.create<ShoppingCartSynchronizeResponseJson.ShoppingCartJson> { it.onError(Throwable()) }
-        }
+        given(api.synchronize(any())).willAnswer { errorSignal }
         syncer.observeSynchronizedItems().test()
         val observer = syncer.observeLifecycleEventResult().test()
         //when

@@ -62,11 +62,16 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
                     if (triggerSyncEvent != IdleEvent && !triggerSyncEvent.isDone) {
                         triggerSyncEvent.isDone = true
                         triggerSyncSubject.onNext(triggerSyncEvent)
-                        if (triggerSyncEvent is AppLifecycleSyncer.Event.SignOut) flush()
+                        if (triggerSyncEvent is AppLifecycleSyncer.Event.SignOut) resetLocalData()
                     }
                 }
                 .toObservable()
                 .onErrorResumeNext(Observable.empty())
+    }
+
+    private fun resetLocalData() {
+        synchronizedItemsSubject.onNext(SynchronizedItems.Empty)
+        flush()
     }
 
     private fun flush() {

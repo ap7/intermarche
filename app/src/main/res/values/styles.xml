@@ -116,13 +116,6 @@
     <style name="AppTheme.TextAppearence.Cart.Item.Conditioning"
            parent="AppTheme.TextAppearence.ProductCell.Conditioning"/>
 
-    <style name="AppTheme.TextAppearence.Cart.Item.Unavailable" parent="AppTheme">
-        <item name="android:textColor">@color/intermarche_basket_red</item>
-        <item name="android:fontFamily">@font/opensans_bold</item>
-        <item name="android:textSize">13sp</item>
-        <item name="android:textStyle">bold</item>
-    </style>
-
     <style name="AppTheme.TextAppearance.Cart.Price" parent="AppTheme.TextAppearance.Title.H3">
         <item name="android:textSize">16sp</item>
         <item name="android:textColor">@color/white</item>

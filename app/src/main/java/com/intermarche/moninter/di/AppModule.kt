@@ -31,6 +31,7 @@ import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.NetworkCheckoutRepository
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
+import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoSource
@@ -69,6 +70,7 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationViewModel
+import com.intermarche.moninter.ui.account.management.AccountOrdersViewModel
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
@@ -472,4 +474,8 @@ class AppModule(private val application: Application) {
     @Singleton
     @Provides
     fun provideTagManager(tagSender: TagSender, tagContext: TagContext) = TagManager(tagSender, tagContext)
+
+    @Provides
+    fun provideAccountOrdersViewModel(resources: AndroidResources, context: Context, ordersPlacedApi: OrdersPlacedApi, userProfile: UserProfile) =
+            AccountOrdersViewModel(resources, context, userProfile, ordersPlacedApi)
 }

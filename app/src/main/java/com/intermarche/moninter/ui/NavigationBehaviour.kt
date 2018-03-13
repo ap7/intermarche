@@ -11,6 +11,7 @@ import com.intermarche.moninter.ui.account.management.AccountAuthenticationActiv
 import com.intermarche.moninter.ui.account.management.AccountCredentialsActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
+import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
 import com.intermarche.moninter.ui.account.management.AccountProfileActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
@@ -38,6 +39,7 @@ object NavigationBehaviour {
                     && source !is AccountProfileActivity
                     && source !is AccountInfoActivity
                     && source !is AccountAddressesActivity
+                    && source !is AccountOrdersActivity
                     && source !is AccountHelpActivity
                     && source !is AccountCredentialsActivity
                     && source !is AccountAuthenticationActivity) source.goTo(AccountActivity.createIntent(source, false))

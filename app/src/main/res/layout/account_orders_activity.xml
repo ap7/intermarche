@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.management.AccountOrdersViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:id="@+id/account_orders"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include layout="@layout/toolbar"/>
+
+        <ProgressBar
+            visible="@{model.isLoading}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"/>
+
+        <android.support.v7.widget.RecyclerView
+            android:id="@+id/account_orders_lists"
+            autobind="@{model.ordersViewModel}"
+            itemDecoration="@{model.itemDecoration}"
+            visible="@{!model.isLoading}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+    </LinearLayout>
+</layout>

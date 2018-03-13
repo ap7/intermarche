@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.management.AccountOrderViewModel"/>
+
+    </data>
+
+    <android.support.constraint.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="@dimen/value_12dp">
+
+        <ImageView
+            android:id="@+id/order_item_picto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@null"
+            android:padding="@dimen/value_16dp"
+            drawableRes="@{model.deliveryMethodDrawable}"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_service_billet"/>
+
+        <TextView
+            android:id="@+id/order_item_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/value_12dp"
+            android:text="@{model.orderSlotDate}"
+            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+            app:layout_constraintLeft_toRightOf="@id/order_item_picto"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Lundi 12/09 à 15:30"/>
+
+        <TextView
+            android:id="@+id/order_item_details"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{model.orderDetails}"
+            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4.Regular"
+            app:layout_constraintLeft_toLeftOf="@id/order_item_date"
+            app:layout_constraintTop_toBottomOf="@id/order_item_date"
+            tools:text="N°123456789 - 17 articles - 30,47€"/>
+
+        <TextView
+            android:id="@+id/order_item_store_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{model.orderStoreName}"
+            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4.Regular"
+            android:textColor="@color/grey_shade"
+            app:layout_constraintLeft_toLeftOf="@id/order_item_date"
+            app:layout_constraintTop_toBottomOf="@id/order_item_details"
+            tools:text="Intermarché Bastille"/>
+
+        <TextView
+            android:id="@+id/order_item_state"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{model.orderStatus}"
+            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+            textColorRes="@{model.orderStatusColor}"
+            app:layout_constraintLeft_toLeftOf="@id/order_item_date"
+            app:layout_constraintTop_toBottomOf="@id/order_item_store_name"
+            tools:text="Récupérée"
+            tools:textColor="@color/order_status_confirmed"/>
+
+    </android.support.constraint.ConstraintLayout>
+</layout>

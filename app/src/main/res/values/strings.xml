@@ -55,6 +55,15 @@
     <string name="account_signout_warning_dialog_confirm">@string/confirm</string>
     <string name="account_signout_warning_dialog_cancel">@string/cancel</string>
 
+    <string name="account_orders">Commandes</string>
+    <string name="account_orders_item_detail">N°%1$s - %2$s - %3$s</string>
+    <plurals name="account_orders_item_count">
+        <item quantity="one">1 article</item>
+        <item quantity="other">%d articles</item>
+    </plurals>
+    <string name="account_orders_ongoing">Commandes en cours</string>
+    <string name="account_orders_history">Mon historique de commandes</string>
+
     <string name="account_title">Mon compte</string>
     <string name="account_welcome_msg">Bonjour et bienvenue</string>
 

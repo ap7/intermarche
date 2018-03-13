@@ -1,0 +1,97 @@
+package com.intermarche.moninter.ui.account.management
+
+import android.arch.lifecycle.ViewModel
+import android.content.Context
+import android.databinding.ObservableArrayList
+import android.databinding.ObservableBoolean
+import android.support.v7.widget.DividerItemDecoration
+import com.intermarche.moninter.BR
+import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
+import com.intermarche.moninter.core.toImageRes
+import com.intermarche.moninter.core.toStatusColorRes
+import com.intermarche.moninter.core.toStatusLabel
+import com.intermarche.moninter.data.network.order.OrdersPlacedApi
+import com.intermarche.moninter.data.network.order.toOrders
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.domain.order.OrderPlaced.Status.CANCELED
+import com.intermarche.moninter.domain.order.OrderPlaced.Status.DELIVERED
+import com.intermarche.moninter.domain.order.OrderPlaced.Status.DENIED
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.utils.PriceFormatter
+import io.reactivex.disposables.CompositeDisposable
+import org.threeten.bp.format.DateTimeFormatter
+import timber.log.Timber
+import java.util.Currency
+import java.util.Locale
+
+
+class AccountOrdersViewModel(resources: AndroidResources, context: Context, userProfile: UserProfile, ordersPlacedApi: OrdersPlacedApi) : ViewModel() {
+
+    //================================================
+    // Exposed data
+    //================================================
+
+    val ordersViewModel = ObservableArrayList<AutobindedViewModel>()
+    val itemDecoration = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
+    val compositeDisposable = CompositeDisposable()
+    val isLoading = ObservableBoolean(false)
+
+    init {
+        loadOrders(ordersPlacedApi, userProfile, resources)
+    }
+
+    private fun loadOrders(ordersPlacedApi: OrdersPlacedApi, userProfile: UserProfile, resources: AndroidResources) {
+        compositeDisposable += ordersPlacedApi.ordersPlaced(userProfile.getAuthProfile()!!.accountId, true, true, false, false, 20)
+                .subscribeOn(ItmSchedulers.io())
+                .doOnSubscribe { isLoading.set(true) }
+                .doFinally { isLoading.set(false) }
+                .map { it -> it.toOrders() }
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ orders ->
+                               val (finishedOrders, onGoingOrders) = orders.partition { listOf(DELIVERED, DENIED, CANCELED).contains(it.status) }
+                               ordersViewModel.apply {
+                                   if (onGoingOrders.isNotEmpty()) add(AccountOrdersHeaderViewModel(resources.getString(string.account_orders_ongoing)))
+                                   addAll(onGoingOrders.map { AccountOrderViewModel(it, resources) })
+                                   if (finishedOrders.isNotEmpty()) add(AccountOrdersHeaderViewModel(resources.getString(string.account_orders_history)))
+                                   addAll(finishedOrders.map { AccountOrderViewModel(it, resources) })
+                               }
+                           },
+                           {
+                               Timber.e(it)
+                           })
+    }
+
+    //================================================
+    // Lifecycle
+    //================================================
+
+    override fun onCleared() {
+        super.onCleared()
+        compositeDisposable.dispose()
+    }
+}
+
+class AccountOrderViewModel(order: OrderPlaced, resources: AndroidResources, override val layout: Int = R.layout.orders_list_item, override val variable: Int = BR.model) : AutobindedViewModel {
+
+    //================================================
+    // Exposed data
+    //================================================
+
+    val orderSlotDate = order.pickupTimeSlot.start.format(DateTimeFormatter.ofPattern("EEEE dd/MM à HH:mm", Locale.FRANCE)).capitalize()
+    val orderDetails = resources.getString(R.string.account_orders_item_detail,
+                                           order.orderNumber,
+                                           resources.getPluralString(R.plurals.account_orders_item_count, order.itemCount, order.itemCount),
+                                           PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), order.totalPayable))
+    val orderStoreName = order.storeName
+    val orderStatus = order.toStatusLabel(resources)
+    val orderStatusColor = order.toStatusColorRes()
+
+    val deliveryMethodDrawable = order.deliveryMethod.toImageRes()
+}
+
+class AccountOrdersHeaderViewModel(val title: String, override val layout: Int = R.layout.orders_list_header, override val variable: Int = BR.model) : AutobindedViewModel

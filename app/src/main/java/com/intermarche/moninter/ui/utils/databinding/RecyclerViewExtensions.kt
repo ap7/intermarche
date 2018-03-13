@@ -7,6 +7,7 @@ import android.databinding.ViewDataBinding
 import android.support.annotation.LayoutRes
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
+import android.support.v7.widget.RecyclerView.ItemDecoration
 import android.support.v7.widget.RecyclerView.VERTICAL
 import android.support.v7.widget.RecyclerView.ViewHolder
 import android.view.LayoutInflater
@@ -31,6 +32,24 @@ fun setViewAndModels(recycler: RecyclerView, @LayoutRes contentViewLayout: Int, 
     }
 }
 
+@BindingAdapter("autobind")
+fun autobind(recycler: RecyclerView, autobindedViewModels: List<AutobindedViewModel>?) {
+    if (recycler.layoutManager == null) {
+        recycler.layoutManager = LinearLayoutManager(recycler.context, VERTICAL, false)
+    }
+    if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {
+        recycler.adapter = AutobindedViewModelAdapter(recycler.context)
+    }
+    (recycler.adapter!! as AutobindedViewModelAdapter).apply {
+        replaceData(autobindedViewModels.orEmpty())
+    }
+}
+
+@BindingAdapter("itemDecoration")
+fun setItemDecoration(recycler: RecyclerView, itemsDecoration: List<ItemDecoration>) {
+    itemsDecoration.onEach { recycler.addItemDecoration(it) }
+}
+
 class GenericViewModelAdapter(context: Context) : RecyclerView.Adapter<GenericViewHolder>() {
 
     private val inflater = LayoutInflater.from(context)
@@ -41,6 +60,7 @@ class GenericViewModelAdapter(context: Context) : RecyclerView.Adapter<GenericVi
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GenericViewHolder {
         val binding = DataBindingUtil.inflate<ViewDataBinding>(inflater, template, parent, false)
+
         return GenericViewHolder(binding)
     }
 
@@ -55,7 +75,6 @@ class GenericViewModelAdapter(context: Context) : RecyclerView.Adapter<GenericVi
         viewModels.addAll(contentModels)
         notifyDataSetChanged()
     }
-
 }
 
 class GenericViewHolder(private val binding: ViewDataBinding) : ViewHolder(binding.root) {
@@ -67,4 +86,49 @@ class GenericViewHolder(private val binding: ViewDataBinding) : ViewHolder(bindi
             binding.executePendingBindings()
         }
 
+}
+
+class AutobindedViewModelAdapter(context: Context) : RecyclerView.Adapter<GenericAutobindedViewHolder>() {
+
+    private val inflater = LayoutInflater.from(context)
+
+    val viewModels: MutableList<AutobindedViewModel> = ArrayList()
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): GenericAutobindedViewHolder {
+        val binding = DataBindingUtil.inflate<ViewDataBinding>(inflater, viewType, parent, false)
+        return GenericAutobindedViewHolder(binding)
+    }
+
+    override fun getItemCount(): Int = viewModels.size
+
+    override fun getItemViewType(position: Int): Int {
+        return viewModels[position].layout
+    }
+
+    override fun onBindViewHolder(holder: GenericAutobindedViewHolder, position: Int) {
+        holder.data = viewModels[position]
+    }
+
+    fun replaceData(contentModels: List<AutobindedViewModel>) {
+        viewModels.clear()
+        viewModels.addAll(contentModels)
+        notifyDataSetChanged()
+    }
+}
+
+class GenericAutobindedViewHolder(private val binding: ViewDataBinding) : ViewHolder(binding.root) {
+
+    var data: AutobindedViewModel? = null
+        set(value) {
+            field = value
+            if (value != null) {
+                binding.setVariable(value.variable, value)
+                binding.executePendingBindings()
+            }
+        }
+}
+
+interface AutobindedViewModel {
+    val layout: Int
+    val variable: Int
 }

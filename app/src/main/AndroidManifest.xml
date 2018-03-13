@@ -7,7 +7,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.CAMERA"/>
 
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
 
     <uses-feature android:name="android.hardware.camera"/>
     <uses-feature android:name="android.hardware.camera.autofocus"/>
@@ -193,6 +193,10 @@
         <activity android:name=".ui.checkout.signup.CheckoutSignUpSuccessActivity"
                   android:label="@string/signup_success_title"/>
         <activity android:name=".ui.order.OrderDetailActivity"/>
+
+        <activity android:name=".ui.account.management.AccountOrdersActivity"
+                  android:label="@string/account_orders"
+                  android:parentActivityName=".ui.account.management.AccountActivity"/>
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"

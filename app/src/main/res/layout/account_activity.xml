@@ -86,8 +86,7 @@
         android:id="@+id/account_item_orders"
         android:layout_width="match_parent"
         android:layout_height="@dimen/value_72dp"
-        android:background="?android:attr/selectableItemBackground"
-        android:visibility="gone">
+        android:background="?android:attr/selectableItemBackground">
 
         <ImageView
             android:id="@+id/account_item_orders_icon"

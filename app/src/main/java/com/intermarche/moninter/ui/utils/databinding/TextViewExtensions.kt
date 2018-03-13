@@ -2,8 +2,10 @@ package com.intermarche.moninter.ui.utils.databinding
 
 import android.databinding.BindingAdapter
 import android.graphics.Typeface
+import android.support.annotation.ColorRes
 import android.support.annotation.DrawableRes
 import android.support.annotation.StringRes
+import android.support.v4.content.ContextCompat
 import android.widget.TextView
 
 @BindingAdapter("bold")
@@ -24,4 +26,9 @@ fun setTextResource(view: TextView, @StringRes stringRes: Int) {
 @BindingAdapter("drawableLeftRes", "drawableTopRes", "drawableRightRes", "drawableBottomRes", requireAll = false)
 fun drawableRes(view: TextView, @DrawableRes left: Int?, @DrawableRes top: Int?, @DrawableRes right: Int?, @DrawableRes bottom: Int?) {
     view.setCompoundDrawablesWithIntrinsicBounds(left ?: 0, top ?: 0, right ?: 0, bottom ?: 0)
+}
+
+@BindingAdapter("textColorRes")
+fun textColorRes(view: TextView, @ColorRes colorRes: Int) {
+    view.setTextColor(ContextCompat.getColor(view.context, colorRes))
 }

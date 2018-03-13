@@ -57,6 +57,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
     private val nameView by bindView<TextView>(R.id.account_user_name)
     private val profileView by bindView<View>(R.id.account_item_info)
+    private val ordersView by bindView<View>(R.id.account_item_orders)
     private val helpView by bindView<View>(R.id.account_item_help)
 
     private val disposable = CompositeDisposable()
@@ -116,6 +117,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     private fun initViews() {
         nameView.text = viewModel.getAccount()?.fullName
         profileView.setOnClickListener { goTo(AccountInfoActivity.createIntent(this)) }
+        ordersView.setOnClickListener { goTo(AccountOrdersActivity.createIntent(this)) }
         helpView.setOnClickListener { goTo(AccountHelpActivity.createIntent(this)) }
     }
 

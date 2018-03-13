@@ -13,6 +13,7 @@
     <string name="ok">OK</string>
     <string name="no">Non</string>
     <string name="yes">Oui</string>
+    <string name="reminder">Rappel</string>
     <string name="replace">Remplacer</string>
     <string name="retry">Réessayer</string>
     <string name="search">Chercher</string>
@@ -24,6 +25,8 @@
     <string name="order_details_cancellation_dialog_msg">Êtes-vous sûr de vouloir annuler cette commande\u00a0?</string>
     <string name="order_details_cancel_button">Annuler ma commande</string>
     <string name="order_details_cancellation_failed">Nous n\'avons pas pu annuler votre commande</string>
+    <string name="order_details_non_cancelable_msg">Nous sommes déjà en train de préparer votre commande. Vous ne pouvez plus l\'annuler.</string>
+    <string name="order_details_non_cancelable_title">@string/reminder</string>
 
     <string name="order_status_pending_validation">En attente de validation</string>
     <string name="order_status_confirmed">Validée</string>
@@ -228,7 +231,7 @@
     <string name="loyalty_no_card_question">Pas encore de carte\u00a0?</string>
     <string name="loyalty_pending_msg">Vous recevrez un email de confirmation à l’adresse %s dès qu’elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
     <string name="loyalty_pending_title">Votre carte est en cours de création.</string>
-    <string name="loyalty_reminder">Rappel</string>
+    <string name="loyalty_reminder">@string/reminder</string>
     <string name="loyalty_reset_warn_sentence">Dont %1$s à utiliser avant le %2$s (solde calculé le %3$s).</string>
     <string name="loyalty_setup_linking_cta">Associer une carte</string>
     <string name="loyalty_setup_text">Associez-la à votre compte en quelques étapes\u00a0! Munissez-vous de votre numéro fidélité (présent sur votre carte ou dans vos emails fidélité). Pour le reste, on s’occupe de tout.</string>

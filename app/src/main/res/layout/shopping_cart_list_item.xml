@@ -168,13 +168,11 @@
     <!-- Unavailable Product -->
     <TextView
         android:id="@+id/cart_item_unavailable_message"
-        style="@style/AppTheme.TextAppearence.Cart.Item.Unavailable"
+        style="@style/AppTheme.TextAppearance.Warning"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginEnd="@dimen/value_4dp"
         android:layout_marginTop="@dimen/value_4dp"
-        android:drawablePadding="@dimen/value_4dp"
-        android:drawableStart="@drawable/ic_warning"
         android:text="@string/shopping_cart_list_unavailable_message"
         app:layout_constraintLeft_toRightOf="@id/guideline_vertical_description_start"
         app:layout_constraintTop_toBottomOf="@id/cart_item_conditioning"/>

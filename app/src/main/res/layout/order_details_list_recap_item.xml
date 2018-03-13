@@ -182,6 +182,40 @@
         app:layout_constraintTop_toBottomOf="@+id/order_detail_cart_group"
         tools:visibility="visible"/>
 
+    <android.support.constraint.Group
+        android:id="@+id/order_details_non_cancellable_group"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/value_16dp"
+        android:layout_marginEnd="@dimen/value_16dp"
+        app:constraint_referenced_ids="order_details_non_cancellable_title,
+        order_details_non_cancellable_msg"
+        app:layout_constraintEnd_toEndOf="@id/guideline_right"
+        app:layout_constraintStart_toStartOf="@id/guideline_left"
+        app:layout_constraintTop_toBottomOf="@+id/order_detail_cart_group"/>
+
+    <TextView
+        android:id="@+id/order_details_non_cancellable_title"
+        style="@style/AppTheme.TextAppearance.Warning"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/order_details_non_cancelable_title"
+        app:layout_constraintBottom_toTopOf="@+id/order_details_non_cancellable_msg"
+        app:layout_constraintEnd_toEndOf="@+id/order_details_non_cancellable_group"
+        app:layout_constraintStart_toStartOf="@+id/order_details_non_cancellable_group"
+        app:layout_constraintTop_toTopOf="@+id/order_details_non_cancellable_group"/>
+
+    <TextView
+        android:id="@+id/order_details_non_cancellable_msg"
+        style="@style/AppTheme.TextAppearance.Black"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/value_16dp"
+        android:text="@string/order_details_non_cancelable_msg"
+        app:layout_constraintEnd_toEndOf="@+id/order_details_non_cancellable_group"
+        app:layout_constraintStart_toStartOf="@+id/order_details_non_cancellable_group"
+        app:layout_constraintTop_toBottomOf="@+id/order_details_non_cancellable_title"/>
+
 
     <!-- Guidelines -->
 

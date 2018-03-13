@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.order
 
+import android.support.constraint.Group
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
@@ -22,6 +23,7 @@ class OrderDetailsRecapView(override val view: View, private val onCancelOrderCl
 
     private val paymentLabelView = view.findViewById<TextView>(R.id.order_detail_cart_payment)
     private val cartRecapView = view.findViewById<TextView>(R.id.order_detail_cart_recap)
+    private val nonCancellableMsg = view.findViewById<Group>(R.id.order_details_non_cancellable_group)
 
     override fun bindItem(item: UiOrderDetailsRecap) {
         pickupDateTimeView.text = item.pickUpDateTime
@@ -35,13 +37,14 @@ class OrderDetailsRecapView(override val view: View, private val onCancelOrderCl
             setBackgroundResource(item.statusColorRes)
             text = item.statusLabel
         }
-        cancelButtonView.apply {
-            if (item.isCancelable) {
-                setOnClickListener { onCancelOrderClicked(item.recapItem.orderNumber) }
-                show()
-            } else {
-                go()
-            }
+        if (item.isCancelable) {
+            nonCancellableMsg.go()
+            cancelButtonView.setOnClickListener { onCancelOrderClicked(item.recapItem.orderNumber) }
+            cancelButtonView.show()
+        } else {
+            cancelButtonView.go()
+            nonCancellableMsg.show()
+
         }
     }
 }

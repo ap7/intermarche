@@ -21,16 +21,13 @@
             android:paddingTop="@dimen/value_16dp">
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Legend"
+                style="@style/AppTheme.TextAppearance.Warning"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:drawablePadding="5dp"
-                android:drawableStart="@drawable/ic_warning"
                 android:gravity="center_vertical"
                 android:paddingEnd="@dimen/value_32dp"
                 android:paddingStart="@dimen/value_32dp"
-                android:text="@string/loyalty_delete_warning"
-                android:textColor="?attr/colorAccent"/>
+                android:text="@string/loyalty_delete_warning"/>
 
             <TextView
                 style="@style/AppTheme.TextAppearance.Title.H4"

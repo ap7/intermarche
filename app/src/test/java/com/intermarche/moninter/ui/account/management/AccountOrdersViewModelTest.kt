@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.any
 import io.reactivex.Single
@@ -59,8 +60,8 @@ class AccountOrdersViewModelTest {
         viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedApi)
 
         assertThat(viewModel.ordersViewModel).hasSize(2)
-        assertThat(viewModel.ordersViewModel[0]).isInstanceOf(AccountOrdersHeaderViewModel::class.java)
-        assertThat((viewModel.ordersViewModel[0] as AccountOrdersHeaderViewModel).title).isEqualTo(resources.getString(R.string.account_orders_history))
+        assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
+        assertThat((viewModel.ordersViewModel[0] as ListHeaderViewModel).title).isEqualTo(R.string.account_orders_history)
     }
 
     @Test
@@ -72,8 +73,8 @@ class AccountOrdersViewModelTest {
         viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedApi)
 
         assertThat(viewModel.ordersViewModel).hasSize(2)
-        assertThat(viewModel.ordersViewModel[0]).isInstanceOf(AccountOrdersHeaderViewModel::class.java)
-        assertThat((viewModel.ordersViewModel[0] as AccountOrdersHeaderViewModel).title).isEqualTo(resources.getString(R.string.account_orders_ongoing))
+        assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
+        assertThat((viewModel.ordersViewModel[0] as ListHeaderViewModel).title).isEqualTo(R.string.account_orders_ongoing)
     }
 
     @Test
@@ -88,13 +89,13 @@ class AccountOrdersViewModelTest {
         viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedApi)
 
         assertThat(viewModel.ordersViewModel).hasSize(5)
-        assertThat(viewModel.ordersViewModel[0]).isInstanceOf(AccountOrdersHeaderViewModel::class.java)
-        assertThat((viewModel.ordersViewModel[0] as AccountOrdersHeaderViewModel).title).isEqualTo(resources.getString(R.string.account_orders_ongoing))
+        assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
+        assertThat((viewModel.ordersViewModel[0] as ListHeaderViewModel).title).isEqualTo(R.string.account_orders_ongoing)
         assertThat((viewModel.ordersViewModel[1] as AccountOrderViewModel).orderStatus).isEqualTo("Préparée")
         assertThat((viewModel.ordersViewModel[2] as AccountOrderViewModel).orderStatus).isEqualTo("Préparée")
 
-        assertThat(viewModel.ordersViewModel[3]).isInstanceOf(AccountOrdersHeaderViewModel::class.java)
-        assertThat((viewModel.ordersViewModel[3] as AccountOrdersHeaderViewModel).title).isEqualTo(resources.getString(R.string.account_orders_history))
+        assertThat(viewModel.ordersViewModel[3]).isInstanceOf(ListHeaderViewModel::class.java)
+        assertThat((viewModel.ordersViewModel[3] as ListHeaderViewModel).title).isEqualTo(R.string.account_orders_history)
         assertThat((viewModel.ordersViewModel[4] as AccountOrderViewModel).orderStatus).isEqualTo("Livrée")
     }
 

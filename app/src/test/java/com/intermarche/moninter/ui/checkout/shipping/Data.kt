@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout.shipping
 
+import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.domain.account.UserInfo
@@ -8,7 +9,7 @@ object Data {
     val address: UserAddress = UserAddress(id = 1, label = "My Address", isMainAddress = false,
                                            addressInfo = UserAddressInfo(
                                                    address3 = "Adress",
-                                                   countryName = "France",
+                                                   country = Country("FRA","France"),
                                                    cityName = "Paris",
                                                    zipCode = "75001"
                                            ),

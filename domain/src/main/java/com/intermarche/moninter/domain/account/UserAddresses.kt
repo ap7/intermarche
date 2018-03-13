@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.account
 
 import android.os.Parcelable
+import com.intermarche.moninter.domain.account.Account.Country
 import kotlinx.android.parcel.Parcelize
 
 data class UserAddresses(val billingAddresses: List<UserAddress>,
@@ -24,7 +25,7 @@ data class UserAddressInfo(
         val cityName: String,
         val cityId: Int = 0,
         val zipCode: String,
-        val countryName: String,
+        val country: Country,
         val isGroundFloor: Boolean = false,
         val isFlat: Boolean = false,
         val hasElevator: Boolean = false,

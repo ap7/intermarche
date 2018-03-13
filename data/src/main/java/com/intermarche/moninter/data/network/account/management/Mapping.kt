@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.account.management
 
 import com.intermarche.moninter.data.network.account.management.UserAddressesJson.UserAddressJson
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressInfo
@@ -9,6 +10,7 @@ import com.intermarche.moninter.domain.account.UserAddresses
 import com.intermarche.moninter.domain.account.UserInfo
 import com.intermarche.moninter.utils.DateFormatter
 import org.threeten.bp.LocalDate
+import timber.log.Timber
 
 internal fun AccountJson.toAccount(genders: List<Account.Gender>, countries: List<Account.Country>): Account {
     val corporationLocal = corporation?.let {
@@ -72,23 +74,28 @@ internal fun AccountRequest.toJson() = AccountJson(
         corporation = corporation?.let { AccountJson.CorporationJson(companyName = it.companyName, siren = it.siren) }
 )
 
-internal fun UserAddressesJson.toUserAddresses(): UserAddresses = UserAddresses(
-        billingAddresses = billingAddresses.orEmpty().map { it.toUserAddress() },
-        shippingAddresses = shippingAddresses.orEmpty().map { it.toUserAddress() }
-)
+internal fun UserAddressesJson.toUserAddresses(countries: List<Country>): UserAddresses {
+    val countryPerCode: Map<String, Country> = countries.associateBy { it.code }
+    return UserAddresses(
+            billingAddresses = billingAddresses.orEmpty().map { it.toUserAddress(countryPerCode) },
+            shippingAddresses = shippingAddresses.orEmpty().map { it.toUserAddress(countryPerCode) }
+    )
+}
 
-internal fun UserAddressJson.toUserAddress(): UserAddress = UserAddress(
+internal fun UserAddressJson.toUserAddress(countries: Map<String, Country>): UserAddress = UserAddress(
         id = id,
         isMainAddress = isMainAddress,
         label = label,
         addressInfo = UserAddressInfo(
-                address1, address2, address3, address4, cityName, cityId, zipCode, countryName, isGroundFloor
+                address1, address2, address3, address4, cityName, cityId, zipCode, countryCode.toCountry(countries), isGroundFloor
                 ?: false, isFlat ?: false, hasElevator ?: false, digiCode, adviceForDeliveryMan
         ),
         userInfo = UserInfo(firstName, lastName, mobilePhoneNumber, homePhoneNumber)
 )
 
-
+private fun String.toCountry(countries: Map<String, Country>): Country =
+        countries[this]
+                ?: Country(this, this).also { Timber.w("Unknown country with code $this") }
 
 private const val STATUS_CARD_ON_GOING = 1
 private const val STATUS_CARD_OK = 2

@@ -3,9 +3,14 @@ package com.intermarche.moninter.data.network.account.management
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.network.account.management.Data.address1Json
 import com.intermarche.moninter.data.network.account.management.Data.address2Json
+import com.intermarche.moninter.domain.account.Account.Country
 import org.junit.Test
 
 class AccountMappingKtTest {
+
+    private val france = Country("FRA", "France")
+    private val england = Country("UK", "England")
+    private val countries = listOf(france, england)
 
     @Test
     fun should_map_empty_userAddresses_when_no_data() {
@@ -16,7 +21,7 @@ class AccountMappingKtTest {
         )
 
         // When
-        val (billingAddresses, shippingAddresses) = addressesJson.toUserAddresses()
+        val (billingAddresses, shippingAddresses) = addressesJson.toUserAddresses(countries)
 
         // Then
         assertThat(billingAddresses).isEmpty()
@@ -32,7 +37,7 @@ class AccountMappingKtTest {
         )
 
         // When
-        val (billingAddresses, shippingAddresses) = addressesJson.toUserAddresses()
+        val (billingAddresses, shippingAddresses) = addressesJson.toUserAddresses(countries)
 
         // Then
         assertThat(billingAddresses).hasSize(1)
@@ -46,7 +51,7 @@ class AccountMappingKtTest {
         assertThat(billingAddresses[0].addressInfo.adviceForDeliveryMan).isEqualTo(address1Json.adviceForDeliveryMan)
         assertThat(billingAddresses[0].addressInfo.cityId).isEqualTo(address1Json.cityId)
         assertThat(billingAddresses[0].addressInfo.cityName).isEqualTo(address1Json.cityName)
-        assertThat(billingAddresses[0].addressInfo.countryName).isEqualTo(address1Json.countryName)
+        assertThat(billingAddresses[0].addressInfo.country).isEqualTo(france)
         assertThat(billingAddresses[0].addressInfo.digiCode).isEqualTo(address1Json.digiCode)
         assertThat(billingAddresses[0].addressInfo.hasElevator).isTrue()
         assertThat(billingAddresses[0].addressInfo.isFlat).isTrue()
@@ -66,7 +71,7 @@ class AccountMappingKtTest {
         assertThat(shippingAddresses[0].addressInfo.adviceForDeliveryMan).isNull()
         assertThat(shippingAddresses[0].addressInfo.cityId).isEqualTo(address2Json.cityId)
         assertThat(shippingAddresses[0].addressInfo.cityName).isEqualTo(address2Json.cityName)
-        assertThat(shippingAddresses[0].addressInfo.countryName).isEqualTo(address2Json.countryName)
+        assertThat(shippingAddresses[0].addressInfo.country).isEqualTo(england)
         assertThat(shippingAddresses[0].addressInfo.digiCode).isNull()
         assertThat(shippingAddresses[0].addressInfo.hasElevator).isFalse()
         assertThat(shippingAddresses[0].addressInfo.isFlat).isFalse()

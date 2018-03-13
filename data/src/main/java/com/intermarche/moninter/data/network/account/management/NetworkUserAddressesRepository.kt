@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.account.management
 
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddresses
 import com.intermarche.moninter.domain.account.UserAddressesRepository
@@ -13,12 +14,13 @@ import io.reactivex.Single
  */
 class NetworkUserAddressesRepository(private val accountApi: AccountApi,
                                      private val storeApi: StoreApi,
+                                     private val countries: List<Country>,
                                      private val onlinePreferences: OnlinePreferences) : UserAddressesRepository {
 
 
     override fun getUserAddresses(): Single<UserAddresses> = onlinePreferences.getAuthProfile()
             ?.let {
-                accountApi.getUserAddresses(it.accountId).map { it.toUserAddresses() }
+                accountApi.getUserAddresses(it.accountId).map { it.toUserAddresses(countries) }
             }
             ?: Single.error(IllegalStateException("An auth profile should be defined to fetch user addresses."))
 

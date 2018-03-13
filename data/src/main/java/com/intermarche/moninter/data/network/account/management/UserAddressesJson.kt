@@ -30,7 +30,7 @@ class UserAddressesJson(
             @SerializedName("libelle") val label: String,
             @SerializedName("mob") val mobilePhoneNumber: String?,
             @SerializedName("nom") val lastName: String,
-            @SerializedName("pays") val countryName: String,
+            @SerializedName("pays") val countryCode: String,
             @SerializedName("prenom") val firstName: String,
             @SerializedName("principale") val isMainAddress: Boolean,
             @SerializedName("tel") val homePhoneNumber: String?,

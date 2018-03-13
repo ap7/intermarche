@@ -70,13 +70,13 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationViewModel
-import com.intermarche.moninter.ui.account.management.AccountOrdersViewModel
+import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
-import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
+import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
@@ -476,6 +476,6 @@ class AppModule(private val application: Application) {
     fun provideTagManager(tagSender: TagSender, tagContext: TagContext) = TagManager(tagSender, tagContext)
 
     @Provides
-    fun provideAccountOrdersViewModel(resources: AndroidResources, context: Context, ordersPlacedApi: OrdersPlacedApi, userProfile: UserProfile) =
-            AccountOrdersViewModel(resources, context, userProfile, ordersPlacedApi)
+    fun provideAccountOrdersViewModelFactory(resources: AndroidResources, context: Context, ordersPlacedApi: OrdersPlacedApi, userProfile: UserProfile) =
+            AccountOrdersViewModelFactory(resources, context, userProfile, ordersPlacedApi)
 }

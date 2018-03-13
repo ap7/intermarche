@@ -30,6 +30,10 @@ import java.util.Currency
 import java.util.Locale
 
 
+class AccountOrdersViewModelFactory(val resources: AndroidResources, val context: Context, val userProfile: UserProfile, val ordersPlacedApi: OrdersPlacedApi) {
+    fun supply() = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedApi)
+}
+
 class AccountOrdersViewModel(resources: AndroidResources, context: Context, userProfile: UserProfile, ordersPlacedApi: OrdersPlacedApi) : ViewModel() {
 
     //================================================

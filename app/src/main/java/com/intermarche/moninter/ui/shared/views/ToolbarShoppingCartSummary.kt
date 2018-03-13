@@ -15,6 +15,8 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartActivity
+import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.EmptyCart
+import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.FilledCart
 import com.intermarche.moninter.utils.activityContext
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.hide
@@ -62,43 +64,48 @@ class ToolbarShoppingCartSummary : FrameLayout {
         }
     }
 
+    /**
+     * Remember what was the last value
+     */
+    private var lastModel: Model? = null
+
     fun update(model: Model) {
         when (model) {
             is Model.FilledCart -> displayFilledCart(model.price, model.productCount)
             is Model.UnavailableCart -> displayUnavailableCart()
             is Model.EmptyCart -> displayEmptyCart()
         }
+        if (lastModel != null && lastModel != model) {
+            // Show background blink when something was updated, but not on initial state
+            showCircularAnimation()
+        }
+
+        lastModel = model
     }
 
-    /**
-     * Last value, used to determine which animation to play on each case
-     */
-    private var displayedCount: Int? = null
-
     private fun displayFilledCart(price: String, count: Int) {
-        val latestCount = this.displayedCount
+        val latestCount = (lastModel as? FilledCart)?.productCount ?: 0
+        val wasEmpty = lastModel === EmptyCart
+        val isInitial = lastModel == null
+
         itemCountView.apply {
             val (outAnim, inAnim) = when {
-                latestCount == null -> null to null
+                isInitial -> null to null // Do not animate initial state
+                wasEmpty -> addProductAnimations
                 latestCount > count -> removeProductAnimations
                 latestCount < count -> addProductAnimations
-                else -> null to null
+                else -> null to null // No count
             }
             outAnimation = outAnim
             inAnimation = inAnim
-            setText(count.toString())
             show()
+            setText(count.toString())
         }
         priceView.apply {
             text = price
             setCompoundDrawables(top = R.drawable.ic_cart_summary)
             show()
         }
-        if (displayedCount != null && displayedCount != count) {
-            showCircularAnimation()
-        }
-
-        this.displayedCount = count
     }
 
     /**
@@ -151,9 +158,9 @@ class ToolbarShoppingCartSummary : FrameLayout {
     }
 
     sealed class Model {
-        class EmptyCart : Model()
-        class UnavailableCart : Model()
-        class FilledCart(val price: String, val productCount: Int) : Model()
+        object EmptyCart : Model()
+        object UnavailableCart : Model()
+        data class FilledCart(val price: String, val productCount: Int) : Model()
     }
 
 }

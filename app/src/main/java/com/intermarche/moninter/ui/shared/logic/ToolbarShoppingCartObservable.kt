@@ -23,16 +23,16 @@ fun observeShoppingCartForToolbar(userPreferences: LocalPreferences,
             if (store.eCommerceIsAvailable()) {
                 shoppingCart.asObservable()
                         .map { (price, count, _) ->
-                            if (count == 0) EmptyCart()
+                            if (count == 0) EmptyCart
                             else FilledCart(PriceFormatter.format(Locale.getDefault(), currency, price), count)
                         }
             } else {
-                Observable.just(UnavailableCart())
+                Observable.just(UnavailableCart)
             }
         }
         .onErrorResumeNext { error: Throwable ->
             Observable.create<ToolbarShoppingCartSummary.Model> { emitter ->
-                emitter.onNext(if (error is StoreNotFoundException) UnavailableCart() else EmptyCart())
+                emitter.onNext(if (error is StoreNotFoundException) UnavailableCart else EmptyCart)
             }
         }
 

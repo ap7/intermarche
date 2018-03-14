@@ -60,6 +60,7 @@ class AccountOrdersViewModelTest {
         viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedApi)
 
         assertThat(viewModel.ordersViewModel).hasSize(2)
+
         assertThat(viewModel.ordersViewModel[0]).isInstanceOf(ListHeaderViewModel::class.java)
         assertThat((viewModel.ordersViewModel[0] as ListHeaderViewModel).title).isEqualTo(R.string.account_orders_history)
     }
@@ -97,8 +98,22 @@ class AccountOrdersViewModelTest {
         assertThat(viewModel.ordersViewModel[3]).isInstanceOf(ListHeaderViewModel::class.java)
         assertThat((viewModel.ordersViewModel[3] as ListHeaderViewModel).title).isEqualTo(R.string.account_orders_history)
         assertThat((viewModel.ordersViewModel[4] as AccountOrderViewModel).orderStatus).isEqualTo("Livrée")
+
+        assertThat(viewModel.emptyStateViewModel).isNull()
+
     }
 
+    @Test
+    fun should_have_no_order_history() {
+        val orders = mutableListOf<OrderPlacedJson>()
+
+        given(ordersPlacedApi.ordersPlaced(any(), any(), any(), any(), any(), any()))
+                .willAnswer { Single.just(OrdersPlacedResponse(orders)) }
+        viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedApi)
+
+        assertThat(viewModel.ordersViewModel).hasSize(0)
+        assertThat(viewModel.emptyStateViewModel).isNotNull()
+    }
 
     private val orderJson = OrderPlacedJson(
             orderNumber = "orderNumber",

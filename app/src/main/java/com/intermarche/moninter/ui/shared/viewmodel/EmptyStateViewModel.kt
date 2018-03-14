@@ -15,3 +15,4 @@ class EmptyStateViewModel(val titleRes: Int,
                           val action: (() -> Unit)? = null,
                           override val layout: Int = R.layout.commons_empty_state,
                           override val variable: Int = BR.model) : AutobindedViewModel
+

@@ -4,10 +4,10 @@ import android.arch.lifecycle.ViewModel
 import android.content.Context
 import android.databinding.ObservableArrayList
 import android.databinding.ObservableBoolean
+import android.databinding.ObservableField
 import android.support.v7.widget.DividerItemDecoration
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toStatusColorRes
 import com.intermarche.moninter.core.toStatusLabel
@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.order.OrderPlaced.Status.DENIED
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
@@ -42,6 +43,7 @@ class AccountOrdersViewModel(resources: AndroidResources, context: Context, user
     //================================================
 
     val ordersViewModel = ObservableArrayList<AutobindedViewModel>()
+    val emptyStateViewModel = ObservableField<EmptyStateViewModel>()
     val itemDecoration = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
     val compositeDisposable = CompositeDisposable()
     val isLoading = ObservableBoolean(false)
@@ -58,12 +60,17 @@ class AccountOrdersViewModel(resources: AndroidResources, context: Context, user
                 .map { it -> it.toOrders() }
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ orders ->
-                               val (finishedOrders, onGoingOrders) = orders.partition { listOf(DELIVERED, DENIED, CANCELED).contains(it.status) }
-                               ordersViewModel.apply {
-                                   if (onGoingOrders.isNotEmpty()) add(ListHeaderViewModel(string.account_orders_ongoing))
-                                   addAll(onGoingOrders.map { AccountOrderViewModel(it, resources) })
-                                   if (finishedOrders.isNotEmpty()) add(ListHeaderViewModel(string.account_orders_history))
-                                   addAll(finishedOrders.map { AccountOrderViewModel(it, resources) })
+                               if (orders.isEmpty()) {
+                                   emptyStateViewModel.set(EmptyStateViewModel(R.string.account_orders_no_history_main_text, R.drawable.ic_cart_empty, R.string.account_orders_no_history_secondary_text))
+                               }
+                               else {
+                                   val (finishedOrders, onGoingOrders) = orders.partition { listOf(DELIVERED, DENIED, CANCELED).contains(it.status) }
+                                   ordersViewModel.apply {
+                                       if (onGoingOrders.isNotEmpty()) add(ListHeaderViewModel(R.string.account_orders_ongoing))
+                                       addAll(onGoingOrders.map { AccountOrderViewModel(it, resources) })
+                                       if (finishedOrders.isNotEmpty()) add(ListHeaderViewModel(R.string.account_orders_history))
+                                       addAll(finishedOrders.map { AccountOrderViewModel(it, resources) })
+                                   }
                                }
                            },
                            {

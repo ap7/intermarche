@@ -24,6 +24,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.disposables.CompositeDisposable
 import org.threeten.bp.format.DateTimeFormatter
@@ -32,11 +33,11 @@ import java.util.Currency
 import java.util.Locale
 
 
-class AccountOrdersViewModelFactory(val resources: AndroidResources, val context: Context, val userProfile: UserProfile, val ordersPlacedApi: OrdersPlacedApi) {
+class AccountOrdersViewModelFactory(val resources: AndroidResources, val context: Context, val userProfile: UserProfile, private val ordersPlacedApi: OrdersPlacedApi) {
     fun supply() = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedApi)
 }
 
-class AccountOrdersViewModel(resources: AndroidResources, context: Context, userProfile: UserProfile, ordersPlacedApi: OrdersPlacedApi) : ViewModel() {
+class AccountOrdersViewModel(val resources: AndroidResources, context: Context, val userProfile: UserProfile, private val ordersPlacedApi: OrdersPlacedApi) : ViewModel() {
 
     //================================================
     // Exposed data
@@ -49,10 +50,10 @@ class AccountOrdersViewModel(resources: AndroidResources, context: Context, user
     val isLoading = ObservableBoolean(false)
 
     init {
-        loadOrders(ordersPlacedApi, userProfile, resources)
+        loadOrders()
     }
 
-    private fun loadOrders(ordersPlacedApi: OrdersPlacedApi, userProfile: UserProfile, resources: AndroidResources) {
+    private fun loadOrders() {
         compositeDisposable += ordersPlacedApi.ordersPlaced(userProfile.getAuthProfile()!!.accountId, true, true, false, false, 20)
                 .subscribeOn(ItmSchedulers.io())
                 .doOnSubscribe { isLoading.set(true) }
@@ -62,8 +63,7 @@ class AccountOrdersViewModel(resources: AndroidResources, context: Context, user
                 .subscribe({ orders ->
                                if (orders.isEmpty()) {
                                    emptyStateViewModel.set(EmptyStateViewModel(R.string.account_orders_no_history_main_text, R.drawable.ic_cart_empty, R.string.account_orders_no_history_secondary_text))
-                               }
-                               else {
+                               } else {
                                    val (finishedOrders, onGoingOrders) = orders.partition { listOf(DELIVERED, DENIED, CANCELED).contains(it.status) }
                                    ordersViewModel.apply {
                                        if (onGoingOrders.isNotEmpty()) add(ListHeaderViewModel(R.string.account_orders_ongoing))
@@ -75,6 +75,7 @@ class AccountOrdersViewModel(resources: AndroidResources, context: Context, user
                            },
                            {
                                Timber.e(it)
+                               emptyStateViewModel.set(EmptyStateViewModel(it.toCommonErrorStringRes(), actionRes = R.string.retry, action = { loadOrders() }))
                            })
     }
 

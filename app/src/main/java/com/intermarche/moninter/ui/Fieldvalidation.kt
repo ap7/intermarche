@@ -1,10 +1,12 @@
 package com.intermarche.moninter.ui
 
+import android.support.annotation.StringRes
 import android.util.Patterns
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.utils.Either
+import com.intermarche.moninter.utils.Either.Companion
 import java.util.regex.Pattern
 
 sealed class Field<T> {
@@ -145,6 +147,33 @@ sealed class Field<T> {
                     Either(false, R.string.signup_error_building)
                 } else {
                     Either.OK
+                }
+            }
+        }
+    }
+
+    class ControlledLengthField(private val minLength: Int = 0,
+                                @StringRes private val minLengthMessage: Int = R.string.signup_error_field_required,
+                                private val maxLength: Int = Int.MAX_VALUE,
+                                @StringRes private val maxLengthMessage: Int = R.string.validation_error_too_long)
+        : Field<String>() {
+        override fun validate(value: String?, required: Boolean): Either<Boolean, Int> =
+                validateRequired(value, required) {
+                    when {
+                        it.length < minLength -> Either(false, minLengthMessage)
+                        it.length > maxLength -> Either(false, maxLengthMessage)
+                        else -> Either.OK
+                    }
+                }
+    }
+
+    class CountryField(private val countries: List<Country>) : Field<String>() {
+        override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
+            return validateRequired(value, required) {
+                if (countries.any { it.label == value }) {
+                    Either.OK
+                } else {
+                    Either(false, R.string.validation_error_country)
                 }
             }
         }

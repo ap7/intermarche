@@ -73,6 +73,7 @@ import com.intermarche.moninter.ui.account.management.AccountAuthenticationViewM
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
+import com.intermarche.moninter.ui.account.management.address.AccountEditViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
@@ -447,6 +448,12 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideDeliveryShippingAddressesViewModelFactory(userAddressesRepository: UserAddressesRepository): SelectShippingAddressViewModelFactory {
         return SelectShippingAddressViewModelFactory(userAddressesRepository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideEditAddressViewModelFactory(countries: List<Country>): AccountEditViewModelFactory {
+        return AccountEditViewModelFactory(countries)
     }
 
     @Provides

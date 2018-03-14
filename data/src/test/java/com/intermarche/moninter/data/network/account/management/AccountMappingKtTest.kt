@@ -4,6 +4,7 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.network.account.management.Data.address1Json
 import com.intermarche.moninter.data.network.account.management.Data.address2Json
 import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.Floor
 import org.junit.Test
 
 class AccountMappingKtTest {
@@ -44,7 +45,7 @@ class AccountMappingKtTest {
         assertThat(billingAddresses[0].id).isEqualTo(address1Json.id)
         assertThat(billingAddresses[0].isMainAddress).isTrue()
         assertThat(billingAddresses[0].label).isEqualTo(address1Json.label)
-        assertThat(billingAddresses[0].addressInfo.floor).isEqualTo(address1Json.address1)
+        assertThat(billingAddresses[0].addressInfo.floor).isEqualTo(Floor.FLOOR_1)
         assertThat(billingAddresses[0].addressInfo.building).isEqualTo(address1Json.address2)
         assertThat(billingAddresses[0].addressInfo.mainAddress).isEqualTo(address1Json.address3)
         assertThat(billingAddresses[0].addressInfo.postBox).isEqualTo(address1Json.address4)
@@ -64,7 +65,7 @@ class AccountMappingKtTest {
         assertThat(shippingAddresses[0].id).isEqualTo(address2Json.id)
         assertThat(shippingAddresses[0].label).isEqualTo(address2Json.label)
         assertThat(shippingAddresses[0].isMainAddress).isFalse()
-        assertThat(shippingAddresses[0].addressInfo.floor).isEqualTo(address2Json.address1)
+        assertThat(shippingAddresses[0].addressInfo.floor).isEqualTo(Floor.GROUND)
         assertThat(shippingAddresses[0].addressInfo.building).isNull()
         assertThat(shippingAddresses[0].addressInfo.mainAddress).isNull()
         assertThat(shippingAddresses[0].addressInfo.postBox).isNull()

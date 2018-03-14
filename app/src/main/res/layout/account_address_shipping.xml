@@ -7,7 +7,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.account.management.ShippingUserAddressViewModel"/>
+            type="com.intermarche.moninter.ui.account.management.address.ShippingUserAddressViewModel"/>
     </data>
 
     <android.support.constraint.ConstraintLayout

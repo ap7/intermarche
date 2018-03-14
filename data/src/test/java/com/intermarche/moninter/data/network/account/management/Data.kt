@@ -7,7 +7,7 @@ import com.intermarche.moninter.data.network.account.management.UserAddressesJso
  */
 object Data {
     val address1Json = UserAddressJson(
-            address1 = "floor",
+            address1 = "1er étage",
             address2 = "building",
             address3 = "mainAddress",
             address4 = "postBox",
@@ -31,7 +31,7 @@ object Data {
     )
 
     val address2Json = UserAddressJson(
-            address1 = "a1",
+            address1 = "rez de chaussée",
             address2 = null,
             address3 = null,
             address4 = null,

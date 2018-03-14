@@ -4,6 +4,7 @@ import com.intermarche.moninter.data.network.account.management.UserAddressesJso
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.AccountRequest
+import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.domain.account.UserAddresses
@@ -88,8 +89,20 @@ internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): Use
         isMainAddress = isMainAddress,
         label = label,
         addressInfo = UserAddressInfo(
-                address1, address2, address3, address4, cityName, cityId, zipCode, countryCode.toCountry(countries), isGroundFloor
-                ?: false, isFlat ?: false, hasElevator ?: false, digiCode, adviceForDeliveryMan
+                floor = Floor.fromServerValue(address1),
+                building = address2,
+                mainAddress = address3,
+                postBox = address4,
+                cityName = cityName,
+                cityId = cityId,
+                zipCode = zipCode,
+                country = countryCode.toCountry(countries),
+                isGroundFloor = isGroundFloor
+                        ?: false,
+                isFlat = isFlat ?: false,
+                hasElevator = hasElevator ?: false,
+                digiCode = digiCode,
+                adviceForDeliveryMan = adviceForDeliveryMan
         ),
         userInfo = UserInfo(firstName, lastName, mobilePhoneNumber, homePhoneNumber)
 )

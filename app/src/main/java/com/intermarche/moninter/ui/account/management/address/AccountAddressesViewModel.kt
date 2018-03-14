@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.management
+package com.intermarche.moninter.ui.account.management.address
 
 import android.arch.lifecycle.ViewModel
 import android.databinding.ObservableArrayList

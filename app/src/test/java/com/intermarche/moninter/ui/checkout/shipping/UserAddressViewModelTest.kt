@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.checkout.shipping
 
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.ui.checkout.shipping.Data.address
 import org.junit.Test
 
@@ -15,6 +17,15 @@ class UserAddressViewModelTest {
         assertThat(viewModel.address).isEqualTo("33 rue du chemin vert")
         assertThat(viewModel.title).isEqualTo("My Label")
         assertThat(viewModel.city).isEqualTo("75011 Paris")
+    }
+
+    @Test
+    fun should_map_floors_properly_when_floor_information_available() {
+        // Given
+        val viewModel = UserAddressViewModel(address.copy(addressInfo = address.addressInfo.copy(floor = Floor.FLOOR_1)))
+
+        // Then
+        assertThat(viewModel.floor).isEqualTo(R.string.floor_1)
     }
 
 }

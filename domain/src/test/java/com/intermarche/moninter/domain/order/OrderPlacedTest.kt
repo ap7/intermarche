@@ -219,6 +219,70 @@ class OrderPlacedTest {
         Truth.assertThat(order.storeLabel).isEqualTo("Intermarché a_store_name")
     }
 
+    @Test
+    fun should_order_be_inactive_for_canceled_order_status() {
+        val order = orderPlaced.copy(status = OrderPlaced.Status.CANCELED)
+
+        Truth.assertThat(order.isActive).isFalse()
+    }
+
+    @Test
+    fun should_order_be_inactive_for_denied_order_status() {
+        val order = orderPlaced.copy(status = OrderPlaced.Status.DENIED)
+
+        Truth.assertThat(order.isActive).isFalse()
+    }
+
+    @Test
+    fun should_order_be_inactive_for_delivered_order_status() {
+        val order = orderPlaced.copy(status = OrderPlaced.Status.DELIVERED)
+
+        Truth.assertThat(order.isActive).isFalse()
+    }
+
+    @Test
+    fun should_order_be_active_for_pending_validation_order_status() {
+        val order = orderPlaced.copy(status = OrderPlaced.Status.PENDING_VALIDATION)
+
+        Truth.assertThat(order.isActive).isTrue()
+    }
+
+    @Test
+    fun should_order_be_active_for_confirmed_order_status() {
+        val order = orderPlaced.copy(status = OrderPlaced.Status.CONFIRMED)
+
+        Truth.assertThat(order.isActive).isTrue()
+    }
+
+    @Test
+    fun should_order_be_active_for_in_preparation_order_status() {
+        val order = orderPlaced.copy(status = OrderPlaced.Status.IN_PREPARATION)
+
+        Truth.assertThat(order.isActive).isTrue()
+    }
+
+    @Test
+    fun should_order_be_active_for_ready_order_status() {
+        val order = orderPlaced.copy(status = OrderPlaced.Status.READY)
+
+        Truth.assertThat(order.isActive).isTrue()
+    }
+
+    @Test
+    fun should_order_be_active_for_in_delivery_order_status() {
+        val order = orderPlaced.copy(status = OrderPlaced.Status.IN_DELIVERY)
+
+        Truth.assertThat(order.isActive).isTrue()
+    }
+
+    @Test
+    fun should_order_be_active_for_contact_store_order_status() {
+        val order = orderPlaced.copy(status = OrderPlaced.Status.CONTACT_STORE)
+
+        Truth.assertThat(order.isActive).isTrue()
+    }
+    
+
     private val orderPlaced = OrderPlaced(
             orderNumber = "orderNumber",
             storeName = "a_store_name",

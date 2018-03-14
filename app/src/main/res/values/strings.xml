@@ -20,24 +20,6 @@
     <string name="validate">Valider</string>
     <string name="error_ws">Une erreur est survenue</string>
 
-    <string name="order_details_activity_title">Commande du %s</string>
-    <string name="order_details_cancellation_dialog_title">Annuler ma commande</string>
-    <string name="order_details_cancellation_dialog_msg">Êtes-vous sûr de vouloir annuler cette commande\u00a0?</string>
-    <string name="order_details_cancel_button">Annuler ma commande</string>
-    <string name="order_details_cancellation_failed">Nous n\'avons pas pu annuler votre commande</string>
-    <string name="order_details_non_cancelable_msg">Nous sommes déjà en train de préparer votre commande. Vous ne pouvez plus l\'annuler.</string>
-    <string name="order_details_non_cancelable_title">@string/reminder</string>
-
-    <string name="order_status_pending_validation">En attente de validation</string>
-    <string name="order_status_confirmed">Validée</string>
-    <string name="order_status_in_preparation">En préparation</string>
-    <string name="order_status_ready">Préparée</string>
-    <string name="order_status_in_delivery">En livraison</string>
-    <string name="order_status_delivered">Livrée</string>
-    <string name="order_status_denied">Refusée</string>
-    <string name="order_status_canceled">Annulée</string>
-    <string name="order_status_contact_store">Contactez votre magasin</string>
-
     <string name="account_item_info_subtitle">Vos identifiants et vos adresses</string>
     <string name="account_item_info_title">Mes infos</string>
     <string name="account_item_help_subtitle">Vos questions et vos remarques</string>
@@ -275,12 +257,35 @@
     <string name="nav_bar_shelves">Rayons</string>
     <string name="nav_bar_store">Magasin</string>
 
-    <!-- Order -->
-    <string name="order_recap_add_reminder_button">Enregistrer dans mon agenda</string>
-    <string name="order_recap_event_title">Commande Drive Intermarché</string>
+    <!-- Orders -->
+    <string name="order_reminder_add_event">Enregistrer dans mon agenda</string>
+    <string name="order_reminder_event_title">Commande Drive Intermarché</string>
+
+    <!-- Orders history -->
+    <string name="order_details_activity_title">Commande du %s</string>
+    <string name="order_details_cancellation_dialog_title">Annuler ma commande</string>
+    <string name="order_details_cancellation_dialog_msg">Êtes-vous sûr de vouloir annuler cette commande\u00a0?</string>
+    <string name="order_details_cancel_button">Annuler ma commande</string>
+    <string name="order_details_cancellation_failed">Nous n\'avons pas pu annuler votre commande</string>
+    <string name="order_details_non_cancelable_msg">Nous sommes déjà en train de préparer votre commande. Vous ne pouvez plus l\'annuler.</string>
+    <string name="order_details_non_cancelable_title">@string/reminder</string>
+
+    <!-- Order Placement -->
     <string name="order_recap_title">Félicitations\u00a0!</string>
     <string name="order_recap_msg">Votre commande est validée.</string>
     <string name="order_recap_number">N°%s</string>
+
+    <!-- Order Status-->
+    <string name="order_status_pending_validation">En attente de validation</string>
+    <string name="order_status_confirmed">Validée</string>
+    <string name="order_status_in_preparation">En préparation</string>
+    <string name="order_status_ready">Préparée</string>
+    <string name="order_status_in_delivery">En livraison</string>
+    <string name="order_status_delivered">Livrée</string>
+    <string name="order_status_denied">Refusée</string>
+    <string name="order_status_canceled">Annulée</string>
+    <string name="order_status_contact_store">Contactez votre magasin</string>
+
 
     <!-- Payment -->
     <string name="payment_fees_shipping">Frais de livraison</string>

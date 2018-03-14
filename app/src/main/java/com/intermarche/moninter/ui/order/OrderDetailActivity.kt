@@ -10,6 +10,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.utils.addEventToCalendar
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -34,7 +35,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
     private var dialog: AlertDialog? = null
 
     private val viewManager by unsafeLazy {
-        OrderViewManager(rootView.findViewById(R.id.order_details_list), this::showCancellationDialog)
+        OrderViewManager(rootView.findViewById(R.id.order_details_list), this::showCancellationDialog, this::addReminder)
     }
 
     private lateinit var order: OrderPlaced
@@ -63,6 +64,15 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ finish() }, { showCancellationFailedSnackBar() })
+    }
+
+    private fun addReminder(order: OrderPlaced) {
+
+        addEventToCalendar(title = getString(R.string.order_reminder_event_title),
+                           startDate = order.pickupTimeSlot.start,
+                           endDate = order.pickupTimeSlot.end,
+                           location = null /* Still missing in WS*/)
+
     }
 
     private fun showCancellationDialog(orderNumber: String) {

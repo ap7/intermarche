@@ -59,7 +59,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
 
         }
         addReminderButton.setOnClickListener {
-            addEventToCalendar(title = getString(R.string.order_recap_event_title),
+            addEventToCalendar(title = getString(R.string.order_reminder_event_title),
                                startDate = viewModel.form.pickedSlot!!.startTime,
                                endDate = viewModel.form.pickedSlot!!.endTime,
                                location = viewModel.form.driveStore.fullAddress)

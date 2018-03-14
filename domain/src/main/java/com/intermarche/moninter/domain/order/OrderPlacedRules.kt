@@ -19,6 +19,14 @@ fun Collection<OrderPlaced>.nearestPickupTimeOrder(): OrderPlaced? {
 val OrderPlaced.pickupDateTime: ZonedDateTime
     get() = this.pickupTimeSlot.start
 
+val OrderPlaced.isActive: Boolean
+    get() = when (status) {
+        OrderPlaced.Status.CANCELED,
+        OrderPlaced.Status.DENIED,
+        OrderPlaced.Status.DELIVERED -> false
+        else -> true
+    }
+
 /**
  * Temporary rule, until store details/address are added in the ws response
  */

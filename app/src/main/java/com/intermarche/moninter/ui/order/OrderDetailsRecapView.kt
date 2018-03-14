@@ -2,9 +2,11 @@ package com.intermarche.moninter.ui.order
 
 import android.support.constraint.Group
 import android.view.View
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.getColorCompat
@@ -12,7 +14,9 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.tint
 
-class OrderDetailsRecapView(override val view: View, private val onCancelOrderClicked: (orderNumber: String) -> Unit) : ViewHolderDelegate<UiOrderDetailsRecap> {
+class OrderDetailsRecapView(override val view: View,
+                            private val onCancelOrderClicked: (orderNumber: String) -> Unit,
+                            private val onAddReminderClicked: (order: OrderPlaced) -> Unit) : ViewHolderDelegate<UiOrderDetailsRecap> {
     private val statusView = view.findViewById<TextView>(R.id.order_detail_status)
     private val pickupDateTimeView = view.findViewById<TextView>(R.id.order_detail_slot)
     private val accessModeImageView = view.findViewById<ImageView>(R.id.order_detail_access_mode_img)
@@ -24,6 +28,7 @@ class OrderDetailsRecapView(override val view: View, private val onCancelOrderCl
     private val paymentLabelView = view.findViewById<TextView>(R.id.order_detail_cart_payment)
     private val cartRecapView = view.findViewById<TextView>(R.id.order_detail_cart_recap)
     private val nonCancellableMsg = view.findViewById<Group>(R.id.order_details_non_cancellable_group)
+    private val addReminderButton = view.findViewById<Button>(R.id.order_details_add_reminder_button)
 
     override fun bindItem(item: UiOrderDetailsRecap) {
         pickupDateTimeView.text = item.pickUpDateTime
@@ -37,14 +42,27 @@ class OrderDetailsRecapView(override val view: View, private val onCancelOrderCl
             setBackgroundResource(item.statusColorRes)
             text = item.statusLabel
         }
-        if (item.isCancelable) {
-            nonCancellableMsg.go()
-            cancelButtonView.setOnClickListener { onCancelOrderClicked(item.recapItem.orderNumber) }
-            cancelButtonView.show()
+        if (item.shouldShowCancellationStatus) {
+            if (item.isCancelable) {
+                nonCancellableMsg.go()
+                cancelButtonView.setOnClickListener { onCancelOrderClicked(item.recapItem.orderNumber) }
+                cancelButtonView.show()
+            } else {
+                cancelButtonView.go()
+                nonCancellableMsg.show()
+
+            }
         } else {
             cancelButtonView.go()
-            nonCancellableMsg.show()
-
+            nonCancellableMsg.go()
+        }
+        addReminderButton.apply {
+            if (item.canHaveEventReminder) {
+                setOnClickListener { onAddReminderClicked(item.recapItem) }
+                show()
+            } else {
+                go()
+            }
         }
     }
 }

@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.order
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.system.AndroidResources
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -17,11 +18,13 @@ class OrderViewManagerTest {
 
     val data = Data()
     private val resources = AndroidResources(RuntimeEnvironment.application)
+    private val order = data.domain.orders[0]
+    private val defaultLocale = Locale.FRANCE
 
     @Test
     fun should_map_order_details_recap() {
-        val order = data.domain.orders[0]
-        val expected = UiOrderDetailsRecap(order,
+        val order = order.copy(status = OrderPlaced.Status.CONFIRMED)
+        val expected = UiOrderDetailsRecap(data.domain.orders[0],
                                            statusLabel = "Validée",
                                            statusColorRes = R.color.order_status_pending,
                                            pickUpDateTime = "Lundi 06/03 à 10:00",
@@ -30,9 +33,11 @@ class OrderViewManagerTest {
                                            storeLabel = "Intermarché storeName",
                                            paymentLabel = "Paiement à la borne",
                                            cartDetails = "10 articles - 35,95 €",
-                                           isCancelable = false)
+                                           shouldShowCancellationStatus = true,
+                                           isCancelable = false,
+                                           canHaveEventReminder = true)
 
-        Truth.assertThat(order.toUiOrderDetailsRecap(resources, Locale.FRANCE)).isEqualTo(expected)
+        Truth.assertThat(order.toUiOrderDetailsRecap(resources, defaultLocale)).isEqualTo(expected)
     }
 
     @Test
@@ -40,6 +45,150 @@ class OrderViewManagerTest {
         val order = data.domain.orders[0]
         val expected = "04/03 à 10:30"
 
-        Truth.assertThat(order.toCreationDateTimeLabel(Locale.FRANCE)).isEqualTo(expected)
+        Truth.assertThat(order.toCreationDateTimeLabel(defaultLocale)).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_show_cancellation_status_be_false_for_canceled_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.CANCELED)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.shouldShowCancellationStatus).isFalse()
+    }
+
+    @Test
+    fun should_show_cancellation_status_be_false_for_denied_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.DENIED)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.shouldShowCancellationStatus).isFalse()
+    }
+
+    @Test
+    fun should_show_cancellation_status_be_false_for_delivered_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.DELIVERED)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.shouldShowCancellationStatus).isFalse()
+    }
+
+    @Test
+    fun should_show_cancellation_status_be_true_for_pending_validation_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.PENDING_VALIDATION)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.shouldShowCancellationStatus).isTrue()
+    }
+
+    @Test
+    fun should_show_cancellation_status_be_true_for_confirmed_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.CONFIRMED)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.shouldShowCancellationStatus).isTrue()
+    }
+
+    @Test
+    fun should_show_cancellation_status_be_true_for_in_preparation_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.IN_PREPARATION)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.shouldShowCancellationStatus).isTrue()
+    }
+
+    @Test
+    fun should_show_cancellation_status_be_true_for_ready_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.READY)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.shouldShowCancellationStatus).isTrue()
+    }
+
+    @Test
+    fun should_show_cancellation_status_be_true_for_in_delivery_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.IN_DELIVERY)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.shouldShowCancellationStatus).isTrue()
+    }
+
+    @Test
+    fun should_show_cancellation_status_be_true_for_contact_store_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.CONTACT_STORE)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.shouldShowCancellationStatus).isTrue()
+    }
+
+    @Test
+    fun should_can_have_reminder_be_false_for_canceled_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.CANCELED)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canHaveEventReminder).isFalse()
+    }
+
+    @Test
+    fun should_can_have_reminder_be_false_for_denied_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.DENIED)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canHaveEventReminder).isFalse()
+    }
+
+    @Test
+    fun should_can_have_reminder_be_false_for_delivered_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.DELIVERED)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canHaveEventReminder).isFalse()
+    }
+
+    @Test
+    fun should_can_have_reminder_be_true_for_pending_validation_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.PENDING_VALIDATION)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canHaveEventReminder).isTrue()
+    }
+
+    @Test
+    fun should_can_have_reminder_be_true_for_confirmed_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.CONFIRMED)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canHaveEventReminder).isTrue()
+    }
+
+    @Test
+    fun should_can_have_reminder_be_true_for_in_preparation_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.IN_PREPARATION)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canHaveEventReminder).isTrue()
+    }
+
+    @Test
+    fun should_can_have_reminder_be_true_for_ready_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.READY)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canHaveEventReminder).isTrue()
+    }
+
+    @Test
+    fun should_can_have_reminder_be_false_for_in_delivery_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.IN_DELIVERY)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canHaveEventReminder).isFalse()
+    }
+
+    @Test
+    fun should_can_have_reminder_be_false_for_contact_store_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.CONTACT_STORE)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canHaveEventReminder).isFalse()
     }
 }

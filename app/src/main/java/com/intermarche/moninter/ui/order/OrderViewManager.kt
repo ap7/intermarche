@@ -9,6 +9,8 @@ import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.core.toStatusColorRes
 import com.intermarche.moninter.core.toStatusLabel
 import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.domain.order.OrderPlaced.Status
+import com.intermarche.moninter.domain.order.isActive
 import com.intermarche.moninter.domain.order.storeLabel
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
@@ -22,13 +24,15 @@ import org.threeten.bp.format.DateTimeFormatter
 import java.util.Currency
 import java.util.Locale
 
-class OrderViewManager(private val view: RecyclerView, onCancelOrderClicked: (orderNumber: String) -> Unit) {
+class OrderViewManager(private val view: RecyclerView,
+                       onCancelOrderClicked: (orderNumber: String) -> Unit,
+                       onAddReminderClicked: (order: OrderPlaced) -> Unit) {
 
     private val orderAdapter by unsafeLazy {
         ArrayAdapter<Item>(MixedDelegate(
                 Binder(R.id.type_order_details_recap_item,
                        R.layout.order_details_list_recap_item,
-                       { view -> OrderDetailsRecapView(view, onCancelOrderClicked) }),
+                       { view -> OrderDetailsRecapView(view, onCancelOrderClicked, onAddReminderClicked) }),
                 Binder(R.id.type_order_details_product_item,
                        R.layout.order_details_product_list_item,
                        { view -> OrderDetailsProductView(view) })
@@ -60,18 +64,19 @@ class OrderViewManager(private val view: RecyclerView, onCancelOrderClicked: (or
 }
 
 fun OrderPlaced.toUiOrderDetailsRecap(resources: AndroidResources,
-                                      locale: Locale = Locale.getDefault()): UiOrderDetailsRecap {
-    return UiOrderDetailsRecap(recapItem = this,
-                               statusLabel = toStatusLabel(resources),
-                               statusColorRes = toStatusColorRes(),
-                               pickUpDateTime = toPickUpDateTimeLabel(locale),
-                               accessModeLabel = deliveryMethod.toLabel(resources),
-                               accessModeImageRes = deliveryMethod.toImageRes(),
-                               storeLabel = storeLabel,
-                               paymentLabel = toPaymentLabel(resources),
-                               cartDetails = toCartDetails(resources, locale),
-                               isCancelable = isCancelable)
-}
+                                      locale: Locale = Locale.getDefault()) =
+        UiOrderDetailsRecap(recapItem = this,
+                            statusLabel = toStatusLabel(resources),
+                            statusColorRes = toStatusColorRes(),
+                            pickUpDateTime = toPickUpDateTimeLabel(locale),
+                            accessModeLabel = deliveryMethod.toLabel(resources),
+                            accessModeImageRes = deliveryMethod.toImageRes(),
+                            storeLabel = storeLabel,
+                            paymentLabel = toPaymentLabel(resources),
+                            cartDetails = toCartDetails(resources, locale),
+                            shouldShowCancellationStatus = isActive,
+                            isCancelable = isCancelable,
+                            canHaveEventReminder = canHaveReminder)
 
 fun OrderPlaced.toProductList(locale: Locale = Locale.getDefault(),
                               resources: AndroidResources): List<UiOrderDetailsProduct> = items.map { it.toProduct(locale, currency, resources) }
@@ -87,6 +92,15 @@ fun OrderPlaced.Item.toProduct(locale: Locale, currency: Currency, resources: An
                                  currency = currency,
                                  resources = resources)
 }
+
+internal val OrderPlaced.canHaveReminder: Boolean
+    get() = when (status) {
+        Status.PENDING_VALIDATION,
+        Status.READY,
+        Status.IN_PREPARATION,
+        Status.CONFIRMED -> true
+        else -> false
+    }
 
 private val dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM 'à' HH:mm")
 internal fun OrderPlaced.toCreationDateTimeLabel(locale: Locale = Locale.getDefault()): String {

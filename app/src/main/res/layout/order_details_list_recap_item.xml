@@ -31,7 +31,7 @@
         app:layout_constraintEnd_toEndOf="@id/guideline_right"
         app:layout_constraintStart_toStartOf="@id/guideline_left"
         app:layout_constraintTop_toBottomOf="@+id/order_detail_status"
-        app:layout_constraintVertical_chainStyle="packed"/>
+        app:layout_constraintVertical_chainStyle="spread"/>
 
     <ImageView
         android:id="@+id/order_detail_access_mode_img"
@@ -125,7 +125,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:constraint_referenced_ids="order_detail_cart_recap, order_detail_cart_payment, order_detail_cart_ic"
-        app:layout_constraintBottom_toTopOf="@+id/order_details_cancel_button"
+        app:layout_constraintBottom_toTopOf="@id/order_details_add_reminder_button"
         app:layout_constraintEnd_toEndOf="@id/guideline_right"
         app:layout_constraintStart_toStartOf="@id/guideline_left"
         app:layout_constraintTop_toBottomOf="@+id/order_detail_store_details_group"/>
@@ -169,6 +169,19 @@
         app:layout_constraintTop_toBottomOf="@+id/order_detail_cart_payment"
         tools:text="17 articles - 101,89 €"/>
 
+    <Button
+        android:id="@+id/order_details_add_reminder_button"
+        style="@style/AppTheme.Button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/value_16dp"
+        android:layout_marginStart="@dimen/value_16dp"
+        android:text="@string/order_reminder_add_event"
+        app:layout_constraintEnd_toEndOf="@id/guideline_right"
+        app:layout_constraintStart_toStartOf="@id/guideline_left"
+        app:layout_constraintTop_toBottomOf="@+id/order_detail_cart_group"
+        tools:visibility="visible"/>
+
     <com.intermarche.moninter.ui.widget.LoadingButton
         android:id="@+id/order_details_cancel_button"
         style="@style/AppTheme.Button.Borderless"
@@ -176,23 +189,23 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:text="@string/order_details_cancel_button"
-        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/order_detail_cart_group"
+        app:layout_constraintTop_toBottomOf="@id/order_details_add_reminder_button"
         tools:visibility="visible"/>
 
     <android.support.constraint.Group
         android:id="@+id/order_details_non_cancellable_group"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginStart="@dimen/value_16dp"
         android:layout_marginEnd="@dimen/value_16dp"
+        android:layout_marginStart="@dimen/value_16dp"
         app:constraint_referenced_ids="order_details_non_cancellable_title,
         order_details_non_cancellable_msg"
         app:layout_constraintEnd_toEndOf="@id/guideline_right"
         app:layout_constraintStart_toStartOf="@id/guideline_left"
-        app:layout_constraintTop_toBottomOf="@+id/order_detail_cart_group"/>
+        app:layout_constraintTop_toBottomOf="@id/order_details_add_reminder_button"
+        tools:visibility="gone"/>
 
     <TextView
         android:id="@+id/order_details_non_cancellable_title"

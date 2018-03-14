@@ -73,7 +73,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_24dp"
-                android:text="@string/order_recap_add_reminder_button"
+                android:text="@string/order_reminder_add_event"
                 app:layout_constraintBottom_toBottomOf="@id/order_recap_msg_group"
                 app:layout_constraintEnd_toEndOf="@+id/order_recap_msg_group"
                 app:layout_constraintStart_toStartOf="@+id/order_recap_msg_group"

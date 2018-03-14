@@ -163,7 +163,7 @@
 
     <string name="error_service_unavailable">Le serveur ne répond pas</string>
     <string name="error_unexpected">Une erreur inattendue s\'est produite</string>
-    <string name="error_no_network">Oups! Il semblerait que vous soyez coupé du monde :/</string>
+    <string name="error_no_network">Connexion perdue !\nPas de panique, vous allez la retrouver…</string>
     <string name="error_not_authorized">Oups! Il semblerait que vous soyez déconnecté, essayez de vous reconnecter</string>
 
     <string name="favourite_title">Habituels</string>

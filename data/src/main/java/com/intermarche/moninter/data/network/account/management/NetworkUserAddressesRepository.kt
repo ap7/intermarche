@@ -46,4 +46,5 @@ class NetworkUserAddressesRepository(private val accountApi: AccountApi,
                 }
                 ?: Single.error<Boolean>(IllegalStateException("A Store ID should be set at this point"))
     }
+
 }

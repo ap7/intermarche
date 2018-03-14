@@ -57,7 +57,7 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
                     }
                 }
                 400 -> BadRequestException(t.response().errorBody()!!)
-                401 -> UnauthorizedException(t.response().errorBody()!!)
+                401, 403 -> UnauthorizedException(t.response().errorBody()!!)
                 404 -> ServiceNotFoundException(t)
                 else -> UnexpectedHttpException(t)
             }

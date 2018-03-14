@@ -2,22 +2,21 @@ package com.intermarche.moninter.ui.account.management
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.UserAddresses
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.ui.account.management.AccountAddressesViewModel.Listener
+import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.checkout.shipping.Data.address
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
 import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
-import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
 
@@ -25,28 +24,16 @@ import org.mockito.junit.MockitoJUnitRunner
 class AccountAddressesViewModelTest {
 
     @Mock private lateinit var addressesRepository: UserAddressesRepository
+    @Mock private lateinit var onlinePreferences: OnlinePreferences
+
     private lateinit var viewModel: AccountAddressesViewModel
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
         given(addressesRepository.getUserAddresses()).willReturn(Single.just(UserAddresses(emptyList(), emptyList())))
-        viewModel = AccountAddressesViewModel(addressesRepository)
+        viewModel = AccountAddressesViewModel(addressesRepository, onlinePreferences)
     }
-
-    @Test
-    fun should_notify_listener_when_listener_is_set_on_click() {
-        // Given
-        val listener = mock<Listener>()
-        viewModel.listener = listener
-
-        // When
-        viewModel.onClickCompleteAccount()
-
-        // Then
-        verify(listener).onGotoCompleteAccount()
-    }
-
 
     @Test
     fun should_fetch_user_addresses_when_available_on_repository() {
@@ -58,7 +45,8 @@ class AccountAddressesViewModelTest {
         viewModel.fetchData()
 
         // Then
-        assertThat(viewModel.isGlobalEmptyView.get()).isTrue()
+        assertThat(viewModel.emptyState.get()).isNotNull()
+        assertThat(viewModel.emptyState.get().titleRes).isEqualTo(R.string.account_empty_address_title)
     }
 
     @Test
@@ -71,7 +59,7 @@ class AccountAddressesViewModelTest {
         viewModel.fetchData()
 
         // Then
-        assertThat(viewModel.isGlobalEmptyView.get()).isFalse()
+        assertThat(viewModel.emptyState.get()).isNull()
         assertThat(viewModel.addressItems).hasSize(4)
 
         assertThat(viewModel.addressItems[0]).isInstanceOf(ListHeaderViewModel::class.java)
@@ -100,7 +88,7 @@ class AccountAddressesViewModelTest {
         viewModel.fetchData()
 
         // Then
-        assertThat(viewModel.isGlobalEmptyView.get()).isFalse()
+        assertThat(viewModel.emptyState.get()).isNull()
         assertThat(viewModel.addressItems).hasSize(5)
 
         assertThat(viewModel.addressItems[0]).isInstanceOf(ListHeaderViewModel::class.java)
@@ -132,14 +120,42 @@ class AccountAddressesViewModelTest {
     }
 
     @Test
-    fun should_be_loading_when_result_yields_error() {
+    fun should_not_be_loading_when_result_yields_error() {
         // Given
-        given(addressesRepository.getUserAddresses()).willReturn(Single.error(RuntimeException("Test error")))
+        given(addressesRepository.getUserAddresses()).willReturn(Single.error(RuntimeException("Test emptyState")))
 
         // When
         viewModel.fetchData()
 
         // Then
         assertThat(viewModel.isLoading.get()).isFalse()
+    }
+
+    @Test
+    fun should_show_local_address_and_error_state_when_ws_call_failed() {
+        // Given
+        given(addressesRepository.getUserAddresses()).willReturn(Single.error(RuntimeException("Test error")))
+        given(onlinePreferences.getAccount()).willReturn(Data.onlineAccount)
+
+        // When
+        viewModel.fetchData()
+
+        // Then
+        assertThat(viewModel.emptyState.get()).isNull()
+        assertThat(viewModel.isLoading.get()).isFalse()
+
+        assertThat(viewModel.addressItems).hasSize(4)
+
+        assertThat(viewModel.addressItems[0]).isInstanceOf(ListHeaderViewModel::class.java)
+        assertThat((viewModel.addressItems[0] as ListHeaderViewModel).title).isEqualTo(R.string.account_addresses_billing_address)
+
+        assertThat(viewModel.addressItems[1]).isInstanceOf(BillingUserAddressViewModel::class.java)
+        assertThat((viewModel.addressItems[1] as BillingUserAddressViewModel).address.rawAddress).isNotNull()
+
+        assertThat(viewModel.addressItems[2]).isInstanceOf(ListHeaderViewModel::class.java)
+        assertThat((viewModel.addressItems[2] as ListHeaderViewModel).title).isEqualTo(R.string.account_addresses_delivery_addresses)
+
+        assertThat(viewModel.addressItems[3]).isInstanceOf(EmptyStateViewModel::class.java)
+        assertThat((viewModel.addressItems[3] as EmptyStateViewModel).titleRes).isEqualTo(R.string.error_unexpected)
     }
 }

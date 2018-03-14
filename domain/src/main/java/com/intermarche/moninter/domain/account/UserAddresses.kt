@@ -18,10 +18,10 @@ data class UserAddress(
 
 @Parcelize
 data class UserAddressInfo(
-        val address1: String? = null,
-        val address2: String? = null,
-        val address3: String? = null,
-        val address4: String? = null,
+        val floor: String? = null,
+        val building: String? = null,
+        val mainAddress: String? = null,
+        val postBox: String? = null,
         val cityName: String,
         val cityId: Int = 0,
         val zipCode: String,

@@ -86,7 +86,7 @@ class HttpApiFactoryTest {
     @Test
     fun should_throw_service_unexpected_http_exception_when_http_error_not_handled() {
         mockServer.setDispatcher {
-            MockResponse().setResponseCode(403).setBody("""
+            MockResponse().setResponseCode(501).setBody("""
                 {
                   "reponse": {
                     "status" : "error",

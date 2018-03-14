@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:bind="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools">
+        xmlns:bind="http://schemas.android.com/apk/res-auto">
 
     <data>
 
         <variable
             name="model"
             type="com.intermarche.moninter.ui.account.management.AccountAddressesViewModel"/>
+        <variable
+            name="decorations"
+            type="java.util.List"/>
     </data>
 
     <android.support.design.widget.CoordinatorLayout
@@ -28,8 +30,8 @@
 
         <android.support.v7.widget.RecyclerView
             autobind="@{model.addressItems}"
-            itemDecoration="@{model.getDecorations(context)}"
-            visible="@{!model.isGlobalEmptyView}"
+            itemDecoration="@{decorations}"
+            visible="@{model.emptyState == null}"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
@@ -47,21 +49,11 @@
         <!-- Empty states -->
 
         <include
-            layout="@layout/account_addresses_empty"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            bind:onCompleteAccountClicked="@{()-> model.onClickCompleteAccount()}"
-            bind:visible="@{model.isGlobalEmptyView}"
-            />
-
-        <include
             layout="@layout/commons_empty_state"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            bind:model="@{model.error}"
-            tools:visibility="gone"
+            bind:model="@{model.emptyState}"
             />
 
     </android.support.design.widget.CoordinatorLayout>

@@ -5,6 +5,7 @@ import android.content.Intent
 import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import android.support.v7.widget.DividerItemDecoration
 import android.widget.Toast
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressesActivityBinding
@@ -47,6 +48,8 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
 
         val bindings = DataBindingUtil.bind<AccountAddressesActivityBinding>(findViewById(R.id.account_addresses))
         bindings.model = viewModel
+        bindings.decorations = listOf(DividerItemDecoration(this, DividerItemDecoration.VERTICAL))
+
     }
 
     override fun onResume() {

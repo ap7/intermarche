@@ -116,7 +116,7 @@ class Data {
                                                 fax = "fax",
                                                 email = "email",
                                                 address1 = "address",
-                                                address2 = "address2",
+                                                address2 = "building",
                                                 city = "city",
                                                 zipCode = "zipcode",
                                                 region = "region",

@@ -4,14 +4,12 @@ import android.arch.lifecycle.ViewModel
 import android.databinding.ObservableArrayList
 import android.databinding.ObservableBoolean
 import android.databinding.ObservableField
-import com.intermarche.moninter.R
-import com.intermarche.moninter.data.network.NetworkUnavailableException
-import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddresses
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 
@@ -64,10 +62,7 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
                         { setAddresses(it) },
                         { throwable ->
                             Timber.e(throwable)
-                            error.set(when (throwable) {
-                                          is NetworkUnavailableException, is ServiceNotFoundException -> R.string.error_no_network
-                                          else -> R.string.error_unexpected
-                                      })
+                            error.set(throwable.toCommonErrorStringRes())
                         })
     }
 

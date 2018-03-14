@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.order.OrderPlaced.Status.DENIED
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.disposables.CompositeDisposable
@@ -59,9 +60,9 @@ class AccountOrdersViewModel(resources: AndroidResources, context: Context, user
                 .subscribe({ orders ->
                                val (finishedOrders, onGoingOrders) = orders.partition { listOf(DELIVERED, DENIED, CANCELED).contains(it.status) }
                                ordersViewModel.apply {
-                                   if (onGoingOrders.isNotEmpty()) add(AccountOrdersHeaderViewModel(resources.getString(string.account_orders_ongoing)))
+                                   if (onGoingOrders.isNotEmpty()) add(ListHeaderViewModel(string.account_orders_ongoing))
                                    addAll(onGoingOrders.map { AccountOrderViewModel(it, resources) })
-                                   if (finishedOrders.isNotEmpty()) add(AccountOrdersHeaderViewModel(resources.getString(string.account_orders_history)))
+                                   if (finishedOrders.isNotEmpty()) add(ListHeaderViewModel(string.account_orders_history))
                                    addAll(finishedOrders.map { AccountOrderViewModel(it, resources) })
                                }
                            },
@@ -97,5 +98,3 @@ class AccountOrderViewModel(order: OrderPlaced, resources: AndroidResources, ove
 
     val deliveryMethodDrawable = order.deliveryMethod.toImageRes()
 }
-
-class AccountOrdersHeaderViewModel(val title: String, override val layout: Int = R.layout.orders_list_header, override val variable: Int = BR.model) : AutobindedViewModel

@@ -6,7 +6,7 @@ import com.intermarche.moninter.data.network.store.SigmaStoreDetailJson
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -24,12 +24,13 @@ class NetworkUserAddressesRepositoryTest {
     @Mock lateinit var userProfile: UserProfile
     @Mock lateinit var accountApi: AccountApi
     @Mock lateinit var storeApi: StoreApi
+    val countries = listOf(Country("FRA", "France"), Country("UK", "England"))
 
     lateinit var userAddressesRepository: NetworkUserAddressesRepository
 
     @Before
     fun setUp() {
-        userAddressesRepository = NetworkUserAddressesRepository(accountApi, storeApi, userProfile)
+        userAddressesRepository = NetworkUserAddressesRepository(accountApi, storeApi, countries, userProfile)
     }
 
     @Test
@@ -128,7 +129,7 @@ class NetworkUserAddressesRepositoryTest {
         given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode), eq(listOf("storeId"))))
                 .willReturn(Single.just(emptyList()))
 
-        val address1 = address1Json.toUserAddress()
+        val address1 = address1Json.toUserAddress(countries.associateBy { it.code })
 
         // When
         val isAvailable = userAddressesRepository.isAvailableForCurrentStore(address1).test()
@@ -149,7 +150,7 @@ class NetworkUserAddressesRepositoryTest {
         given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode), eq(listOf("storeId"))))
                 .willReturn(Single.just(listOf(SigmaStoreDetailJson(1, "storeId"))))
 
-        val address1 = address1Json.toUserAddress()
+        val address1 = address1Json.toUserAddress(countries.associateBy { it.code })
 
         // When
         val isAvailable = userAddressesRepository.isAvailableForCurrentStore(address1).test()

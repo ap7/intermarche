@@ -46,7 +46,7 @@ fun autobind(recycler: RecyclerView, autobindedViewModels: List<AutobindedViewMo
 }
 
 @BindingAdapter("itemDecoration")
-fun setItemDecoration(recycler: RecyclerView, itemsDecoration: List<ItemDecoration>) {
+fun setItemDecoration(recycler: RecyclerView, itemsDecoration: Collection<ItemDecoration>) {
     itemsDecoration.onEach { recycler.addItemDecoration(it) }
 }
 

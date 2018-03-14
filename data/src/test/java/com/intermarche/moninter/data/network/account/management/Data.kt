@@ -26,7 +26,7 @@ object Data {
             lastName = "Michu",
             firstName = "Micheline",
             cityName = "Paris",
-            countryName = "France",
+            countryCode = "FRA",
             isMainAddress = true
     )
 
@@ -50,7 +50,7 @@ object Data {
             lastName = "Michu",
             firstName = "Marcel",
             cityName = "Chaource",
-            countryName = "France",
+            countryCode = "UK",
             isMainAddress = false
     )
 

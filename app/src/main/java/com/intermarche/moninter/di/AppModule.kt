@@ -235,8 +235,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideUserAddressesRepository(accountApi: AccountApi, storeApi: StoreApi, onlinePreferences: OnlinePreferences): UserAddressesRepository {
-        return NetworkUserAddressesRepository(accountApi, storeApi, onlinePreferences)
+    fun provideUserAddressesRepository(accountApi: AccountApi, storeApi: StoreApi, countries: List<Country>, onlinePreferences: OnlinePreferences): UserAddressesRepository {
+        return NetworkUserAddressesRepository(accountApi, storeApi, countries, onlinePreferences)
     }
 
     @Provides

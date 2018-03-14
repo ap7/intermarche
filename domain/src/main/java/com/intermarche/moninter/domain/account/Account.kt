@@ -1,5 +1,8 @@
 package com.intermarche.moninter.domain.account
 
+import android.os.Parcelable
+import kotlinx.android.parcel.Parcelize
+
 data class Account(val isPro: Boolean,
                    val email: String?,
                    val password: String?,
@@ -25,7 +28,8 @@ data class Account(val isPro: Boolean,
         override fun toString() = label
     }
 
-    data class Country(val code: String, val label: String) {
+    @Parcelize
+    data class Country(val code: String, val label: String) : Parcelable {
 
         companion object {
             val FRANCE_CODE = "FRA"

@@ -8,10 +8,11 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel
-import com.intermarche.moninter.ui.account.management.AccountAddressesViewModel
+import com.intermarche.moninter.ui.account.management.AccountAddressesViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountCompletionViewModel
 import com.intermarche.moninter.ui.account.management.AccountCredentialsViewModel
 import com.intermarche.moninter.ui.account.management.AccountProfileViewModel
@@ -65,7 +66,7 @@ class SignUpModule {
 
     @SignUpScope
     @Provides
-    fun provideAccountAddressesViewModel(userProfile: UserProfile): AccountAddressesViewModel = AccountAddressesViewModel(userProfile)
+    fun provideAccountAddressesViewModelFactory(addressesRepository: UserAddressesRepository): AccountAddressesViewModelFactory = AccountAddressesViewModelFactory(addressesRepository)
 
     @SignUpScope
     @Provides

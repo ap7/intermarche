@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.utils.error
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.data.network.ServiceNotFoundException
+import com.intermarche.moninter.data.network.UnauthorizedException
 
 
 /**
@@ -10,6 +11,8 @@ import com.intermarche.moninter.data.network.ServiceNotFoundException
  * errors.
  */
 fun Throwable.toCommonErrorStringRes() = when (this) {
-    is NetworkUnavailableException, is ServiceNotFoundException -> R.string.error_no_network
+    is NetworkUnavailableException -> R.string.error_no_network
+    is ServiceNotFoundException -> R.string.error_service_unavailable
+    is UnauthorizedException -> R.string.error_not_authorized
     else -> R.string.error_unexpected
 }

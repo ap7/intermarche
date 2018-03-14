@@ -4,6 +4,7 @@ import android.content.Context
 import com.google.android.gms.vision.barcode.Barcode
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
@@ -66,7 +67,7 @@ class SignUpModule {
 
     @SignUpScope
     @Provides
-    fun provideAccountAddressesViewModelFactory(addressesRepository: UserAddressesRepository): AccountAddressesViewModelFactory = AccountAddressesViewModelFactory(addressesRepository)
+    fun provideAccountAddressesViewModelFactory(addressesRepository: UserAddressesRepository, onlinePreferences: OnlinePreferences): AccountAddressesViewModelFactory = AccountAddressesViewModelFactory(addressesRepository, onlinePreferences)
 
     @SignUpScope
     @Provides

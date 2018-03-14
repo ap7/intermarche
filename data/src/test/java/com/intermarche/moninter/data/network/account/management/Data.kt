@@ -7,10 +7,10 @@ import com.intermarche.moninter.data.network.account.management.UserAddressesJso
  */
 object Data {
     val address1Json = UserAddressJson(
-            address1 = "address1",
-            address2 = "address2",
-            address3 = "address3",
-            address4 = "address4",
+            address1 = "floor",
+            address2 = "building",
+            address3 = "mainAddress",
+            address4 = "postBox",
             isGroundFloor = true,
             isFlat = true,
             hasElevator = true,

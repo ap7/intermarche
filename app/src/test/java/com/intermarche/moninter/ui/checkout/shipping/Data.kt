@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.account.UserInfo
 object Data {
     val address: UserAddress = UserAddress(id = 1, label = "My Address", isMainAddress = false,
                                            addressInfo = UserAddressInfo(
-                                                   address3 = "Adress",
+                                                   mainAddress = "Adress",
                                                    country = Country("FRA","France"),
                                                    cityName = "Paris",
                                                    zipCode = "75001"

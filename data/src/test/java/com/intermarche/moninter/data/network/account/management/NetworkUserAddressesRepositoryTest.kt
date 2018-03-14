@@ -129,7 +129,7 @@ class NetworkUserAddressesRepositoryTest {
         given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode), eq(listOf("storeId"))))
                 .willReturn(Single.just(emptyList()))
 
-        val address1 = address1Json.toUserAddress(countries.associateBy { it.code })
+        val address1 = address1Json.asUserAddress(countries.associateBy { it.code })
 
         // When
         val isAvailable = userAddressesRepository.isAvailableForCurrentStore(address1).test()
@@ -150,7 +150,7 @@ class NetworkUserAddressesRepositoryTest {
         given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode), eq(listOf("storeId"))))
                 .willReturn(Single.just(listOf(SigmaStoreDetailJson(1, "storeId"))))
 
-        val address1 = address1Json.toUserAddress(countries.associateBy { it.code })
+        val address1 = address1Json.asUserAddress(countries.associateBy { it.code })
 
         // When
         val isAvailable = userAddressesRepository.isAvailableForCurrentStore(address1).test()
@@ -160,6 +160,7 @@ class NetworkUserAddressesRepositoryTest {
                 .assertValueCount(1)
                 .assertValueAt(0) { it == true }
     }
+
 }
 
 private val authProfile = AuthProfile("accessToken", "accountId")

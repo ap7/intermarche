@@ -99,7 +99,7 @@ class AccountOrdersViewModelTest {
         assertThat((viewModel.ordersViewModel[3] as ListHeaderViewModel).title).isEqualTo(R.string.account_orders_history)
         assertThat((viewModel.ordersViewModel[4] as AccountOrderViewModel).orderStatus).isEqualTo("Livrée")
 
-        assertThat(viewModel.emptyStateViewModel).isNull()
+        assertThat(viewModel.emptyStateViewModel.get()).isNull()
 
     }
 
@@ -112,7 +112,7 @@ class AccountOrdersViewModelTest {
         viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedApi)
 
         assertThat(viewModel.ordersViewModel).hasSize(0)
-        assertThat(viewModel.emptyStateViewModel).isNotNull()
+        assertThat(viewModel.emptyStateViewModel.get()).isNotNull()
     }
 
     private val orderJson = OrderPlacedJson(

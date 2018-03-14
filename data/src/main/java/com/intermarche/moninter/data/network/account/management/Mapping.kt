@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.domain.account.UserAddresses
 import com.intermarche.moninter.domain.account.UserInfo
 import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.nullIfEmpty
 import org.threeten.bp.LocalDate
 import timber.log.Timber
 
@@ -77,12 +78,12 @@ internal fun AccountRequest.toJson() = AccountJson(
 internal fun UserAddressesJson.toUserAddresses(countries: List<Country>): UserAddresses {
     val countryPerCode: Map<String, Country> = countries.associateBy { it.code }
     return UserAddresses(
-            billingAddresses = billingAddresses.orEmpty().map { it.toUserAddress(countryPerCode) },
-            shippingAddresses = shippingAddresses.orEmpty().map { it.toUserAddress(countryPerCode) }
+            billingAddresses = billingAddresses.orEmpty().map { it.asUserAddress(countryPerCode) },
+            shippingAddresses = shippingAddresses.orEmpty().map { it.asUserAddress(countryPerCode) }
     )
 }
 
-internal fun UserAddressJson.toUserAddress(countries: Map<String, Country>): UserAddress = UserAddress(
+internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): UserAddress = UserAddress(
         id = id,
         isMainAddress = isMainAddress,
         label = label,
@@ -92,6 +93,39 @@ internal fun UserAddressJson.toUserAddress(countries: Map<String, Country>): Use
         ),
         userInfo = UserInfo(firstName, lastName, mobilePhoneNumber, homePhoneNumber)
 )
+
+/**
+ * Create an incomplete user address taken from local (incomplete) account address (billing)
+ */
+fun Account.asUserAddress(): UserAddress? {
+    val localAddress = this.address ?: return null
+    return UserAddress(
+            id = -1,
+            label = "",
+            isMainAddress = false,
+            addressInfo = UserAddressInfo(
+                    floor = null,
+                    building = localAddress.building?.nullIfEmpty(),
+                    mainAddress = localAddress.address,
+                    postBox = localAddress.sublocality,
+                    zipCode = localAddress.zipCode,
+                    cityName = localAddress.city,
+                    cityId = -1,
+                    digiCode = null,
+                    adviceForDeliveryMan = null,
+                    country = localAddress.country,
+                    hasElevator = false,
+                    isFlat = false,
+                    isGroundFloor = false
+            ),
+            userInfo = UserInfo(
+                firstName = firstName ?: "",
+                lastName = lastName ?: "",
+                homePhoneNumber = phone,
+                mobilePhoneNumber = cellPhone
+            )
+    )
+}
 
 private fun String.toCountry(countries: Map<String, Country>): Country =
         countries[this]

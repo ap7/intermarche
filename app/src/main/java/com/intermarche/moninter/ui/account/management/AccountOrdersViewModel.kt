@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.order.OrderPlaced.Status.DENIED
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -71,11 +72,15 @@ class AccountOrdersViewModel(val resources: AndroidResources, context: Context, 
                                        if (finishedOrders.isNotEmpty()) add(ListHeaderViewModel(R.string.account_orders_history))
                                        addAll(finishedOrders.map { AccountOrderViewModel(it, resources) })
                                    }
+                                   emptyStateViewModel.set(null)
                                }
                            },
                            {
                                Timber.e(it)
-                               emptyStateViewModel.set(EmptyStateViewModel(it.toCommonErrorStringRes(), actionRes = R.string.retry, action = { loadOrders() }))
+                               emptyStateViewModel.set(EmptyStateViewModel(it.toCommonErrorStringRes(),
+                                                                           actions = listOf(
+                                                                                   ActionViewModel(actionRes = R.string.retry, onClick = { loadOrders() })
+                                                                           )))
                            })
     }
 

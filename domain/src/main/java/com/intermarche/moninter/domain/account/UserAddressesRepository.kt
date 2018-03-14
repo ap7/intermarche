@@ -21,4 +21,5 @@ interface UserAddressesRepository {
      * Check if the provided address is available for current store.
      */
     fun isAvailableForCurrentStore(userAddress: UserAddress): Single<Boolean>
+
 }

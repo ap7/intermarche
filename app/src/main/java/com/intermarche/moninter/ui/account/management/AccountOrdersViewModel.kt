@@ -67,7 +67,7 @@ class AccountOrdersViewModel(val resources: AndroidResources, context: Context, 
     }
 
     private fun loadOrders() {
-        compositeDisposable += ordersPlacedApi.ordersPlaced(userProfile.getAuthProfile()!!.accountId, true, true, false, false, 20)
+        compositeDisposable += ordersPlacedApi.ordersPlaced(userProfile.getAuthProfile()!!.accountId, true, true, true, false, 20)
                 .subscribeOn(ItmSchedulers.io())
                 .doOnSubscribe { isLoading.set(true) }
                 .doFinally { isLoading.set(false) }

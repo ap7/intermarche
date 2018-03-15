@@ -19,4 +19,4 @@ class EmptyCartView(view: View, onFavouriteProductsAction: () -> Unit) {
     }
 }
 
-private val ids = arrayOf(R.id.empty_image, R.id.empty_title, R.id.empty_message, R.id.empty_message, R.id.empty_action)
+private val ids = arrayOf(R.id.empty_image, R.id.empty_title, R.id.empty_message, R.id.empty_action)

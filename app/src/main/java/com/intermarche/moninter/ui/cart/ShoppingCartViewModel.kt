@@ -12,7 +12,9 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Observable
@@ -24,9 +26,11 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                             private val userProfile: UserProfile,
                             private val userSession: UserSession,
                             private val locale: Locale,
-                            appLifecycleSyncer: AppLifecycleSyncer) {
+                            private val appLifecycleSyncer: AppLifecycleSyncer) {
     init {
-        if (isUserSignedIn()) appLifecycleSyncer.processLifecycleEvent(ShoppingCartOpening())
+        if (isUserSignedIn())
+            if (eCommerceAvailable) appLifecycleSyncer.processLifecycleEvent(ShoppingCartOpening())
+            else clearLocalShoppingCart() // Maybe we'll have an empty list with no ecommerce store later... to be continued
     }
 
     fun observeShoppingCart(): Observable<ShoppingCartModel> = shoppingCart.asObservable()
@@ -44,10 +48,17 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
         shoppingCart.clear()
     }
 
+    private fun clearLocalShoppingCart() {
+        shoppingCart.setItems(emptyList())
+    }
+
     fun observeDeliverySlots(): Single<DeliveryMethods> {
         return checkoutRepository.getDeliveryMethods(userProfile.getDriveStore()!!.id)
                 .map { validateCart(it) }
     }
+
+    val eCommerceAvailable: Boolean
+        get() = userProfile.getDriveStore()!!.eCommerceIsAvailable()
 
     fun isUserSignedIn() = userSession.isSignedIn()
     fun signOut() = userSession.signOut()

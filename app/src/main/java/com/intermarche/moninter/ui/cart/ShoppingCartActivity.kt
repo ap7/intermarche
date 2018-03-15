@@ -34,6 +34,7 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogIn
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -66,6 +67,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                             ::onDeleteProduct),
                              EmptyCartView(it,
                                            { goTo(FavouriteActivity.createIntent(this)) }),
+                             NoEcommerceCartView(it,
+                                                 { goTo(StoreLocatorActivity.createIntent(this)) }),
                              FooterCartView(it.findViewById(R.id.shopping_cart_footer),
                                             actionNameResource = R.string.shopping_cart_footer_validate_action)
                              { validateUserStatus() },
@@ -127,7 +130,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                  resources.getQuantityString(R.plurals.shopping_cart_item_count, count, count),
                                  items.let {
                                      if (shouldMockUnavailableProducts) it.toMockedUiItems(androidResources, locale, currency) else it.toUiItems(androidResources, locale, currency)
-                                 })
+                                 },
+                                 viewModel.eCommerceAvailable)
 
                     if (items.isEmpty()) tagManager.sendEmptyCartViewTag()
                 }

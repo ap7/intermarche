@@ -27,6 +27,7 @@ import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
@@ -95,6 +96,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     @Inject lateinit var networkStoreRepository: StoreRepository
     @Inject lateinit var saveLoyaltyStore: SaveUserLoyaltyStoreInteractor
     @Inject lateinit var saveDriveStore: SaveUserDriveStoreInteractor
+    @Inject lateinit var appLifecycleSyncer: AppLifecycleSyncer
 
 
     private val viewModel by unsafeLazy {
@@ -111,7 +113,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 userProfile = userProfile,
                 locale = Locale.getDefault(),
                 saveUserDriveStoreInteractor = saveDriveStore,
-                saveUserLoyaltyStoreInteractor = saveLoyaltyStore
+                saveUserLoyaltyStoreInteractor = saveLoyaltyStore,
+                appLifecycleSyncer = appLifecycleSyncer
         )
     }
 

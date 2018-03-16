@@ -5,6 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="model"
             type="com.intermarche.moninter.ui.account.management.AccountOrderViewModel"/>
@@ -14,16 +15,17 @@
     <android.support.constraint.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:onClick="@{model::onClick}"
         android:orientation="horizontal"
         android:paddingBottom="@dimen/value_12dp">
 
         <ImageView
             android:id="@+id/order_item_picto"
+            drawableRes="@{model.deliveryMethodDrawable}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:contentDescription="@null"
             android:padding="@dimen/value_16dp"
-            drawableRes="@{model.deliveryMethodDrawable}"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:src="@drawable/ic_service_billet"/>
@@ -62,11 +64,11 @@
 
         <TextView
             android:id="@+id/order_item_state"
+            textColorRes="@{model.orderStatusColor}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@{model.orderStatus}"
             android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-            textColorRes="@{model.orderStatusColor}"
             app:layout_constraintLeft_toLeftOf="@id/order_item_date"
             app:layout_constraintTop_toBottomOf="@id/order_item_store_name"
             tools:text="Récupérée"

@@ -6,6 +6,7 @@ import android.databinding.ObservableArrayList
 import android.databinding.ObservableBoolean
 import android.databinding.ObservableField
 import android.support.v7.widget.DividerItemDecoration
+import android.view.View
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toImageRes
@@ -22,6 +23,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
+import com.intermarche.moninter.ui.account.management.AccountOrdersViewModel.Listener
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -41,6 +43,14 @@ class AccountOrdersViewModelFactory(val resources: AndroidResources, val context
 class AccountOrdersViewModel(val resources: AndroidResources, context: Context, val userProfile: UserProfile, private val ordersPlacedApi: OrdersPlacedApi) : ViewModel() {
 
     //================================================
+    // Listener
+    //================================================
+
+    interface Listener {
+        fun onClick(order: OrderPlaced)
+    }
+
+    //================================================
     // Exposed data
     //================================================
 
@@ -50,12 +60,14 @@ class AccountOrdersViewModel(val resources: AndroidResources, context: Context, 
     val compositeDisposable = CompositeDisposable()
     val isLoading = ObservableBoolean(false)
 
+    var listener: Listener? = null
+
     init {
         loadOrders()
     }
 
     private fun loadOrders() {
-        compositeDisposable += ordersPlacedApi.ordersPlaced(userProfile.getAuthProfile()!!.accountId, true, true, false, false, 20)
+        compositeDisposable += ordersPlacedApi.ordersPlaced(userProfile.getAuthProfile()!!.accountId, true, true, true, false, 20)
                 .subscribeOn(ItmSchedulers.io())
                 .doOnSubscribe { isLoading.set(true) }
                 .doFinally { isLoading.set(false) }
@@ -68,9 +80,9 @@ class AccountOrdersViewModel(val resources: AndroidResources, context: Context, 
                                    val (finishedOrders, onGoingOrders) = orders.partition { listOf(DELIVERED, DENIED, CANCELED).contains(it.status) }
                                    ordersViewModel.apply {
                                        if (onGoingOrders.isNotEmpty()) add(ListHeaderViewModel(R.string.account_orders_ongoing))
-                                       addAll(onGoingOrders.map { AccountOrderViewModel(it, resources) })
+                                       addAll(onGoingOrders.map { AccountOrderViewModel(it, resources, listener) })
                                        if (finishedOrders.isNotEmpty()) add(ListHeaderViewModel(R.string.account_orders_history))
-                                       addAll(finishedOrders.map { AccountOrderViewModel(it, resources) })
+                                       addAll(finishedOrders.map { AccountOrderViewModel(it, resources, listener) })
                                    }
                                    emptyStateViewModel.set(null)
                                }
@@ -94,7 +106,7 @@ class AccountOrdersViewModel(val resources: AndroidResources, context: Context, 
     }
 }
 
-class AccountOrderViewModel(order: OrderPlaced, resources: AndroidResources, override val layout: Int = R.layout.orders_list_item, override val variable: Int = BR.model) : AutobindedViewModel {
+class AccountOrderViewModel(val order: OrderPlaced, resources: AndroidResources, val listener: Listener?, override val layout: Int = R.layout.orders_list_item, override val variable: Int = BR.model) : AutobindedViewModel {
 
     //================================================
     // Exposed data
@@ -108,6 +120,9 @@ class AccountOrderViewModel(order: OrderPlaced, resources: AndroidResources, ove
     val orderStoreName = order.storeName
     val orderStatus = order.toStatusLabel(resources)
     val orderStatusColor = order.toStatusColorRes()
-
     val deliveryMethodDrawable = order.deliveryMethod.toImageRes()
+
+    fun onClick(view: View) {
+        listener?.onClick(order)
+    }
 }

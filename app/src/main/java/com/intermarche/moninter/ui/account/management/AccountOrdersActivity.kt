@@ -6,8 +6,11 @@ import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.layout
 import com.intermarche.moninter.databinding.AccountOrdersActivityBinding
+import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -39,6 +42,12 @@ class AccountOrdersActivity : NavigableActivity(layout.account_orders_activity, 
 
         DataBindingUtil.bind<AccountOrdersActivityBinding>(findViewById(R.id.account_orders)).apply {
             model = getViewModel { accountOrdersViewModelFactory.supply() }
+            model?.listener = object : AccountOrdersViewModel.Listener {
+                override fun onClick(order: OrderPlaced) {
+                    goTo(OrderDetailActivity.createIntent(this@AccountOrdersActivity, order))
+                }
+
+            }
         }
     }
 }

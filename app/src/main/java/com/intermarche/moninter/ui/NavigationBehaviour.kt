@@ -6,7 +6,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyPendingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltySetupActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
-import com.intermarche.moninter.ui.account.management.AccountAddressesActivity
+import com.intermarche.moninter.ui.account.management.address.AccountAddressesActivity
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationActivity
 import com.intermarche.moninter.ui.account.management.AccountCredentialsActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity

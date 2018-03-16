@@ -34,13 +34,18 @@
                   android:parentActivityName=".ui.account.management.AccountInfoActivity"
                   android:windowSoftInputMode="adjustPan"/>
 
-        <activity android:name=".ui.account.management.AccountAddressesActivity"
+        <activity android:name=".ui.account.management.address.AccountAddressesActivity"
                   android:label="@string/account_info_addresses_title"
                   android:parentActivityName=".ui.account.management.AccountInfoActivity"/>
 
+        <activity android:name=".ui.account.management.address.AccountEditAddressActivity"
+                  android:label="@string/account_address_edit_title"
+                  android:parentActivityName=".ui.account.management.address.AccountAddressesActivity"
+                  android:windowSoftInputMode="adjustResize"/>
+
         <activity android:name=".ui.account.management.AccountCompletionActivity"
                   android:label="@string/full_form_title"
-                  android:parentActivityName=".ui.account.management.AccountAddressesActivity"/>
+                  android:parentActivityName=".ui.account.management.address.AccountAddressesActivity"/>
 
         <activity android:name=".ui.account.management.AccountHelpActivity"
                   android:label="@string/account_help_title"

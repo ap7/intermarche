@@ -13,7 +13,7 @@ import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel
-import com.intermarche.moninter.ui.account.management.AccountAddressesViewModelFactory
+import com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountCompletionViewModel
 import com.intermarche.moninter.ui.account.management.AccountCredentialsViewModel
 import com.intermarche.moninter.ui.account.management.AccountProfileViewModel

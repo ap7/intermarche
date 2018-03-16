@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.management
+package com.intermarche.moninter.ui.account.management.address
 
 import android.app.Activity
 import android.content.Intent
@@ -6,13 +6,14 @@ import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v7.widget.DividerItemDecoration
-import android.widget.Toast
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressesActivityBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendAccountAddressesViewTag
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
+import com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModel.Listener
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -64,9 +65,14 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (requestCode == COMPLETE_FORM_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            viewModel.fetchData()
-            displaySnackbar(R.string.full_form_submit_success_message, Snackbar.LENGTH_LONG)
+        if (resultCode != Activity.RESULT_OK) {
+            return
+        }
+        when (requestCode) {
+            COMPLETE_FORM_REQUEST_CODE, EDIT_ADDRESS_REQUEST_CODE -> {
+                viewModel.fetchData()
+                displaySnackbar(R.string.full_form_submit_success_message, Snackbar.LENGTH_LONG)
+            }
         }
     }
 
@@ -74,7 +80,7 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
     /* *********************************************
      * ViewModel Listeners
      * *********************************************/
-    val listener = object : AccountAddressesViewModel.Listener {
+    val listener = object : Listener {
         override fun onGotoCompleteAccount() {
             goTo(AccountCompletionActivity.createIntent(this@AccountAddressesActivity), COMPLETE_FORM_REQUEST_CODE)
         }
@@ -84,10 +90,11 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
         }
 
         override fun onEditShippingAddress(userAddress: UserAddress) {
-            Toast.makeText(this@AccountAddressesActivity, "This feature is not developed yet", Toast.LENGTH_LONG).show()
+            goTo(AccountEditAddressActivity.createIntent(this@AccountAddressesActivity, userAddress), EDIT_ADDRESS_REQUEST_CODE)
         }
     }
 
 }
 
 private const val COMPLETE_FORM_REQUEST_CODE = 15
+private const val EDIT_ADDRESS_REQUEST_CODE = 16

@@ -53,9 +53,9 @@
             app:layout_constraintEnd_toEndOf="@+id/delivery_shipping_address_title"
             app:layout_constraintStart_toStartOf="@+id/delivery_shipping_address_title"
             app:layout_constraintTop_toBottomOf="@+id/delivery_shipping_address_title"
-            tools:text="A l'attention de x"
-            android:text="@{model.address.part1}"
-            visible="@{model.address.part1 != null}"
+            tools:text="1er étage"
+            textRes="@{model.address.floor}"
+            visible="@{model.address.floor != null}"
             />
 
         <TextView
@@ -65,9 +65,9 @@
             app:layout_constraintEnd_toEndOf="@+id/delivery_shipping_address_title"
             app:layout_constraintStart_toStartOf="@+id/delivery_shipping_address_title"
             app:layout_constraintTop_toBottomOf="@+id/delivery_shipping_address_part1"
-            tools:text="3è étage porte gauche"
-            android:text="@{model.address.part2}"
-            visible="@{model.address.part2 != null}"
+            tools:text="Bâtiment G1"
+            android:text="@{model.address.building}"
+            visible="@{model.address.building != null}"
             />
 
         <TextView
@@ -89,8 +89,8 @@
             app:layout_constraintStart_toStartOf="@+id/delivery_shipping_address_title"
             app:layout_constraintTop_toBottomOf="@+id/delivery_shipping_address_part3"
             tools:text="BP 03984098"
-            android:text="@{model.address.part4}"
-            visible="@{model.address.part4 != null}"
+            android:text="@{model.address.postbox}"
+            visible="@{model.address.postbox != null}"
             />
 
         <TextView

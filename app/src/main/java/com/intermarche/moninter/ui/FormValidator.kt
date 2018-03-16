@@ -37,6 +37,7 @@ class FormValidator {
     }
 
     private fun lookupAndFillFields(view: ViewGroup) {
+        fields.clear()
         view.forEachChild { v ->
             when (v) {
                 is FormTextInputLayout -> {

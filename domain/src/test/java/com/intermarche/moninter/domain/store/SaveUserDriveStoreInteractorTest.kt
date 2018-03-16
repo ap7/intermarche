@@ -3,7 +3,7 @@ package com.intermarche.moninter.domain.store
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.Data.authProfile
-import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
@@ -24,12 +24,13 @@ class SaveUserDriveStoreInteractorTest {
 
     @Mock lateinit var userProfile: UserProfile
     @Mock lateinit var accountService: AccountService
+    @Mock lateinit var appLifecycleSyncer: AppLifecycleSyncer
 
     lateinit var interactor: SaveUserDriveStoreInteractor
 
     @Before
     fun setUp() {
-        interactor = SaveUserDriveStoreInteractor(userProfile, accountService)
+        interactor = SaveUserDriveStoreInteractor(userProfile, accountService, appLifecycleSyncer)
     }
 
     @Test

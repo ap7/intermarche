@@ -34,8 +34,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                             private val locale: Locale,
                             private val userProfile: UserProfile,
                             private val saveUserDriveStoreInteractor: SaveUserDriveStoreInteractor,
-                            private val saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor,
-                            private val appLifecycleSyncer: AppLifecycleSyncer) {
+                            private val saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor) {
 
     private val DEFAULT_BOUNDARIES = LatLonBounds(northEast = LatLon(49.668785, 5.217207),
                                                   southWest = LatLon(43.322318, -1.588831))
@@ -127,7 +126,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
         return when (storeType) {
             DRIVE -> saveUserDriveStoreInteractor.execute(store)
             LOYALTY -> saveUserLoyaltyStoreInteractor.execute(store)
-        }.doOnComplete { appLifecycleSyncer.processLifecycleEvent(StoreUpdated()) }
+        }
     }
 
     fun getStore(storeType: StoreType): Store? {

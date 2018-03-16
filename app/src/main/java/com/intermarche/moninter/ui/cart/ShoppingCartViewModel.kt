@@ -26,11 +26,9 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                             private val userProfile: UserProfile,
                             private val userSession: UserSession,
                             private val locale: Locale,
-                            private val appLifecycleSyncer: AppLifecycleSyncer) {
+                            appLifecycleSyncer: AppLifecycleSyncer) {
     init {
-        if (isUserSignedIn())
-            if (eCommerceAvailable) appLifecycleSyncer.processLifecycleEvent(ShoppingCartOpening())
-            else clearLocalShoppingCart() // Maybe we'll have an empty list with no ecommerce store later... to be continued
+        if (isUserSignedIn()) appLifecycleSyncer.processLifecycleEvent(ShoppingCartOpening())
     }
 
     fun observeShoppingCart(): Observable<ShoppingCartModel> = shoppingCart.asObservable()
@@ -46,10 +44,6 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
 
     fun clearShoppingCart() {
         shoppingCart.clear()
-    }
-
-    private fun clearLocalShoppingCart() {
-        shoppingCart.setItems(emptyList())
     }
 
     fun observeDeliverySlots(): Single<DeliveryMethods> {

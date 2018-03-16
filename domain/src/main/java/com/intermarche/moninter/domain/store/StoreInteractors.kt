@@ -4,13 +4,15 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
+import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.StoreUpdated
 import io.reactivex.Completable
 
 
 /**
  * Save the user's drive store. Depending on whether the user is authenticated or not, this will also trigger a sync.
  */
-class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private val accountService: AccountService) {
+class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private val accountService: AccountService, private val appLifecycleSyncer: AppLifecycleSyncer) {
 
     fun execute(driveStore: Store): Completable {
         val doLocalSaveCompletable = Completable.fromAction { userProfile.saveDriveStore(driveStore) }
@@ -21,16 +23,16 @@ class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private
         } else {
             remoteUpdateAccount(authProfile, driveStore)
                     .andThen(doLocalSaveCompletable)
-        }
+        }.doOnComplete { appLifecycleSyncer.processLifecycleEvent(StoreUpdated()) }
     }
 
     private fun remoteUpdateAccount(authProfile: AuthProfile, driveStore: Store): Completable =
             accountService.updateAccount(
-                authProfile.accountId,
-                AccountRequestBuilder.createAccount {
-                    storeId = driveStore.id
-                }
-        )
+                    authProfile.accountId,
+                    AccountRequestBuilder.createAccount {
+                        storeId = driveStore.id
+                    }
+            )
 }
 
 /**

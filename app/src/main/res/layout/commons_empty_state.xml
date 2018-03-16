@@ -25,8 +25,7 @@
             android:drawablePadding="@dimen/value_48dp"
             android:gravity="center"
             tools:drawableTop="@drawable/img_warning"
-            tools:text="État vide : pas de données"
-            />
+            tools:text="État vide : pas de données" />
 
         <TextView
             android:layout_marginTop="@dimen/value_24dp"
@@ -34,8 +33,7 @@
             android:layout_height="wrap_content"
             tools:text="Il n'y a pas de données pour le moment."
             textRes="@{model.infoRes}"
-            visible="@{model.infoRes != null}"
-            />
+            visible="@{model.infoRes != null}" />
 
         <LinearLayout
             android:layout_marginTop="@dimen/value_40dp"
@@ -43,8 +41,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             visible="{!model.actions.isEmpty()}"
-            autobind="@{model.actions}"
-            />
+            autobind="@{model.actions}" />
 
     </LinearLayout>
 </layout>

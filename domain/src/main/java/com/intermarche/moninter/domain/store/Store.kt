@@ -37,7 +37,7 @@ data class Store(
                        val townLabel: String? = "",
                        val region: String? = null) : Parcelable {
 
-        override fun toString() = "$address ${additionalAddress ?: ""}\n$postCode  $townLabel"
+        override fun toString() = "$address ${additionalAddress ?: ""}\n${postCode ?: ""}  ${townLabel ?: ""}"
 
     }
 

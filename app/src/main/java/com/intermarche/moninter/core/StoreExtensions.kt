@@ -33,7 +33,7 @@ val Store.fullAddress
     get() = "$longAddress, $postCodeCity"
 
 val Store.fullStoreName
-    get() = "$modelLabel $tradeNameLabel ${address.townLabel}"
+    get() = "$modelLabel $tradeNameLabel ${address.townLabel ?: ""}"
 
 
 private val outTimePattern = DateTimeFormatter.ofPattern("HH:mm")

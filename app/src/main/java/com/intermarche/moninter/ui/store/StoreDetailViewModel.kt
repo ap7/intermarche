@@ -10,6 +10,7 @@ import android.support.annotation.StringRes
 import android.support.v4.content.ContextCompat
 import android.view.View
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
@@ -80,8 +81,7 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
      * *********************************************/
     fun getScreenTitle(context: Context): CharSequence = context.getString(if (canChoose) R.string.store_detail_choose_title else R.string.store_detail_store_title)
 
-    fun getTitle(context: Context): CharSequence = context.getString(R.string.store_detail_label, store.modelLabel, store.tradeNameLabel, store.address.townLabel)
-
+    val title: CharSequence = store.fullStoreName
     val address = store.address.toString()
     val phoneNumber = store.contact?.tel
     val hasPhoneNumber = !store.contact?.tel.isNullOrBlank()

@@ -1,207 +1,228 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<android.support.design.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:layout_height="match_parent">
 
-    <include layout="@layout/toolbar"/>
-
-    <LinearLayout
+    <android.support.design.widget.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/off_white"
-        android:orientation="vertical"
-        android:padding="@dimen/value_24dp">
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:contentDescription="@null"
-            android:src="@drawable/img_account"/>
+        <include layout="@layout/toolbar"/>
 
-        <TextView android:id="@+id/account_welcome_msg"
-                  android:layout_width="match_parent"
-                  android:layout_height="wrap_content"
-                  android:layout_marginTop="@dimen/value_16dp"
-                  android:gravity="center"
-                  android:text="@string/account_welcome_msg"
-                  android:textAppearance="@style/AppTheme.TextAppearance.Title.H3.Regular"/>
+    </android.support.design.widget.AppBarLayout>
 
-        <TextView android:id="@+id/account_user_name"
-                  android:layout_width="match_parent"
-                  android:layout_height="wrap_content"
-                  android:gravity="center"
-                  android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
-                  tools:text="Michelle Lambert"/>
-    </LinearLayout>
 
-    <View style="@style/separatorHorizontal"/>
-
-    <android.support.constraint.ConstraintLayout
-        android:id="@+id/account_item_info"
+    <android.support.v4.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="@dimen/value_72dp"
-        android:background="?android:attr/selectableItemBackground">
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <ImageView
-            android:id="@+id/account_item_info_icon"
-            android:layout_width="@dimen/value_56dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:contentDescription="@null"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_info"/>
+            android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/account_item_info_title"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:text="@string/account_item_info_title"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-            app:layout_constraintBottom_toTopOf="@id/account_item_info_subtitle"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintStart_toEndOf="@id/account_item_info_icon"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_chainStyle="packed"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/off_white"
+                android:orientation="vertical"
+                android:padding="@dimen/value_24dp">
 
-        <TextView
-            android:id="@+id/account_item_info_subtitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="@string/account_item_info_subtitle"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintStart_toStartOf="@id/account_item_info_title"
-            app:layout_constraintTop_toBottomOf="@id/account_item_info_title"/>
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:contentDescription="@null"
+                    android:src="@drawable/img_account"/>
 
-    </android.support.constraint.ConstraintLayout>
+                <TextView
+                    android:id="@+id/account_welcome_msg"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:gravity="center"
+                    android:text="@string/account_welcome_msg"
+                    android:textAppearance="@style/AppTheme.TextAppearance.Title.H3.Regular"/>
 
-    <android.support.constraint.ConstraintLayout
-        android:id="@+id/account_item_orders"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/value_72dp"
-        android:background="?android:attr/selectableItemBackground">
+                <TextView
+                    android:id="@+id/account_user_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
+                    tools:text="Michelle Lambert"/>
+            </LinearLayout>
 
-        <ImageView
-            android:id="@+id/account_item_orders_icon"
-            android:layout_width="@dimen/value_56dp"
-            android:layout_height="wrap_content"
-            android:contentDescription="@null"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_cart"/>
+            <View style="@style/separatorHorizontal"/>
 
-        <TextView
-            android:id="@+id/account_item_orders_title"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:text="@string/account_item_orders_title"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-            app:layout_constraintBottom_toTopOf="@id/account_item_orders_subtitle"
-            app:layout_constraintStart_toEndOf="@id/account_item_orders_icon"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_chainStyle="packed"/>
+            <android.support.constraint.ConstraintLayout
+                android:id="@+id/account_item_info"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/value_72dp"
+                android:background="?android:attr/selectableItemBackground">
 
-        <TextView
-            android:id="@+id/account_item_orders_subtitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="@string/account_item_orders_subtitle"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintStart_toStartOf="@id/account_item_orders_title"
-            app:layout_constraintTop_toBottomOf="@id/account_item_orders_title"/>
+                <ImageView
+                    android:id="@+id/account_item_info_icon"
+                    android:layout_width="@dimen/value_56dp"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@null"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/ic_info"/>
 
-    </android.support.constraint.ConstraintLayout>
+                <TextView
+                    android:id="@+id/account_item_info_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:text="@string/account_item_info_title"
+                    android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                    app:layout_constraintBottom_toTopOf="@id/account_item_info_subtitle"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/account_item_info_icon"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_chainStyle="packed"/>
 
-    <android.support.constraint.ConstraintLayout
-        android:id="@+id/account_item_param"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/value_72dp"
-        android:background="?android:attr/selectableItemBackground"
-        android:visibility="gone">
+                <TextView
+                    android:id="@+id/account_item_info_subtitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/account_item_info_subtitle"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/account_item_info_title"
+                    app:layout_constraintTop_toBottomOf="@id/account_item_info_title"/>
 
-        <ImageView
-            android:id="@+id/account_item_param_icon"
-            android:layout_width="@dimen/value_56dp"
-            android:layout_height="wrap_content"
-            android:contentDescription="@null"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_parameters"/>
+            </android.support.constraint.ConstraintLayout>
 
-        <TextView
-            android:id="@+id/account_item_param_title"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:text="@string/account_item_param_title"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-            app:layout_constraintBottom_toTopOf="@id/account_item_param_subtitle"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintStart_toEndOf="@id/account_item_param_icon"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_chainStyle="packed"/>
+            <android.support.constraint.ConstraintLayout
+                android:id="@+id/account_item_orders"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/value_72dp"
+                android:background="?android:attr/selectableItemBackground">
 
-        <TextView
-            android:id="@+id/account_item_param_subtitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="@string/account_item_param_subtitle"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintStart_toStartOf="@id/account_item_param_title"
-            app:layout_constraintTop_toBottomOf="@id/account_item_param_title"/>
+                <ImageView
+                    android:id="@+id/account_item_orders_icon"
+                    android:layout_width="@dimen/value_56dp"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@null"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/ic_cart"/>
 
-    </android.support.constraint.ConstraintLayout>
+                <TextView
+                    android:id="@+id/account_item_orders_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:text="@string/account_item_orders_title"
+                    android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                    app:layout_constraintBottom_toTopOf="@id/account_item_orders_subtitle"
+                    app:layout_constraintStart_toEndOf="@id/account_item_orders_icon"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_chainStyle="packed"/>
 
-    <android.support.constraint.ConstraintLayout
-        android:id="@+id/account_item_help"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/value_72dp"
-        android:background="?android:attr/selectableItemBackground">
+                <TextView
+                    android:id="@+id/account_item_orders_subtitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/account_item_orders_subtitle"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/account_item_orders_title"
+                    app:layout_constraintTop_toBottomOf="@id/account_item_orders_title"/>
 
-        <ImageView
-            android:id="@+id/account_item_help_icon"
-            android:layout_width="@dimen/value_56dp"
-            android:layout_height="wrap_content"
-            android:contentDescription="@null"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/ic_help"/>
+            </android.support.constraint.ConstraintLayout>
 
-        <TextView
-            android:id="@+id/account_item_help_title"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:text="@string/account_item_help_title"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-            app:layout_constraintBottom_toTopOf="@id/account_item_help_subtitle"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintStart_toEndOf="@id/account_item_help_icon"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_chainStyle="packed"/>
+            <android.support.constraint.ConstraintLayout
+                android:id="@+id/account_item_param"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/value_72dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:visibility="gone">
 
-        <TextView
-            android:id="@+id/account_item_help_subtitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="@string/account_item_help_subtitle"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintStart_toStartOf="@id/account_item_help_title"
-            app:layout_constraintTop_toBottomOf="@id/account_item_help_title"/>
+                <ImageView
+                    android:id="@+id/account_item_param_icon"
+                    android:layout_width="@dimen/value_56dp"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@null"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/ic_parameters"/>
 
-    </android.support.constraint.ConstraintLayout>
-</LinearLayout>
+                <TextView
+                    android:id="@+id/account_item_param_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:text="@string/account_item_param_title"
+                    android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                    app:layout_constraintBottom_toTopOf="@id/account_item_param_subtitle"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/account_item_param_icon"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_chainStyle="packed"/>
+
+                <TextView
+                    android:id="@+id/account_item_param_subtitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/account_item_param_subtitle"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/account_item_param_title"
+                    app:layout_constraintTop_toBottomOf="@id/account_item_param_title"/>
+
+            </android.support.constraint.ConstraintLayout>
+
+            <android.support.constraint.ConstraintLayout
+                android:id="@+id/account_item_help"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/value_72dp"
+                android:background="?android:attr/selectableItemBackground">
+
+                <ImageView
+                    android:id="@+id/account_item_help_icon"
+                    android:layout_width="@dimen/value_56dp"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@null"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/ic_help"/>
+
+                <TextView
+                    android:id="@+id/account_item_help_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:text="@string/account_item_help_title"
+                    android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                    app:layout_constraintBottom_toTopOf="@id/account_item_help_subtitle"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/account_item_help_icon"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_chainStyle="packed"/>
+
+                <TextView
+                    android:id="@+id/account_item_help_subtitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/account_item_help_subtitle"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/account_item_help_title"
+                    app:layout_constraintTop_toBottomOf="@id/account_item_help_title"/>
+
+            </android.support.constraint.ConstraintLayout>
+        </LinearLayout>
+    </android.support.v4.widget.NestedScrollView>
+</android.support.design.widget.CoordinatorLayout>

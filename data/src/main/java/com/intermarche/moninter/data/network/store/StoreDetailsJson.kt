@@ -10,7 +10,7 @@ data class StoreDetailsJson(
         @SerializedName("email") val email: String, //pdv06583@mousquetaires.com
         @SerializedName("adresse1") val address1: String, //12 avenue Gambetta
         @SerializedName("adresse2") val address2: String,
-        @SerializedName("commune") val city: String, //MAISONS ALFORT
+        @SerializedName("commune") val city: String?, //MAISONS ALFORT
         @SerializedName("codePostal") val zipCode: String, //94700
         @SerializedName("region") val region: String, //Paris
         @SerializedName("latitude") val lat: Double, //48.81013

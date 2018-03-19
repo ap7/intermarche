@@ -36,7 +36,7 @@
             android:layout_marginTop="@dimen/value_12dp"
             android:fontFamily="sans-serif"
             android:maxLines="2"
-            android:text="@{model.getTitle(context)}"
+            android:text="@{model.title}"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toLeftOf="@+id/store_cta_goto"
             app:layout_constraintTop_toBottomOf="@+id/store_map"

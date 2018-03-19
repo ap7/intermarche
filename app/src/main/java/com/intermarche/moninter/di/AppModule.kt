@@ -31,7 +31,6 @@ import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.NetworkCheckoutRepository
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
-import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoSource
@@ -483,6 +482,8 @@ class AppModule(private val application: Application) {
     fun provideTagManager(tagSender: TagSender, tagContext: TagContext) = TagManager(tagSender, tagContext)
 
     @Provides
-    fun provideAccountOrdersViewModelFactory(resources: AndroidResources, context: Context, ordersPlacedApi: OrdersPlacedApi, userProfile: UserProfile) =
-            AccountOrdersViewModelFactory(resources, context, userProfile, ordersPlacedApi)
+    fun provideAccountOrdersViewModelFactory(resources: AndroidResources, context: Context,
+                                             ordersPlacedRepository: OrdersPlacedRepository,
+                                             userProfile: UserProfile) =
+            AccountOrdersViewModelFactory(resources, context, userProfile, ordersPlacedRepository)
 }

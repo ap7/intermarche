@@ -12,18 +12,15 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toStatusColorRes
 import com.intermarche.moninter.core.toStatusLabel
-import com.intermarche.moninter.data.network.order.OrdersPlacedApi
-import com.intermarche.moninter.data.network.order.toOrders
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.order.OrderPlaced
-import com.intermarche.moninter.domain.order.OrderPlaced.Status.CANCELED
-import com.intermarche.moninter.domain.order.OrderPlaced.Status.DELIVERED
-import com.intermarche.moninter.domain.order.OrderPlaced.Status.DENIED
+import com.intermarche.moninter.domain.order.OrdersPlacedRepository
+import com.intermarche.moninter.domain.order.isActive
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModel.Listener
+import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
@@ -36,11 +33,11 @@ import java.util.Currency
 import java.util.Locale
 
 
-class AccountOrdersViewModelFactory(val resources: AndroidResources, val context: Context, val userProfile: UserProfile, private val ordersPlacedApi: OrdersPlacedApi) {
-    fun supply() = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedApi)
+class AccountOrdersViewModelFactory(val resources: AndroidResources, val context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository) {
+    fun supply() = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
 }
 
-class AccountOrdersViewModel(val resources: AndroidResources, context: Context, val userProfile: UserProfile, private val ordersPlacedApi: OrdersPlacedApi) : ViewModel() {
+class AccountOrdersViewModel(val resources: AndroidResources, context: Context, val userProfile: UserProfile, private val ordersPlacedRepository: OrdersPlacedRepository) : ViewModel() {
 
     //================================================
     // Listener
@@ -66,18 +63,25 @@ class AccountOrdersViewModel(val resources: AndroidResources, context: Context, 
         loadOrders()
     }
 
-    private fun loadOrders() {
-        compositeDisposable += ordersPlacedApi.ordersPlaced(userProfile.getAuthProfile()!!.accountId, true, true, true, false, 20)
+    fun loadOrders() {
+        compositeDisposable += ordersPlacedRepository.placedOrders(userProfile.getAuthProfile()!!.accountId,
+                                                                   hasOnGoing = true,
+                                                                   hasFulfilled = true,
+                                                                   hasProductDetails = true,
+                                                                   hasBillingAddress = false,
+                                                                   resultCount = 20)
                 .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe { isLoading.set(true) }
                 .doFinally { isLoading.set(false) }
-                .map { it -> it.toOrders() }
-                .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ orders ->
+                               ordersViewModel.clear()
                                if (orders.isEmpty()) {
-                                   emptyStateViewModel.set(EmptyStateViewModel(R.string.account_orders_no_history_main_text, R.drawable.ic_cart_empty, R.string.account_orders_no_history_secondary_text))
+                                   emptyStateViewModel.set(EmptyStateViewModel(R.string.account_orders_no_history_main_text,
+                                                                               R.drawable.ic_cart_empty,
+                                                                               R.string.account_orders_no_history_secondary_text))
                                } else {
-                                   val (finishedOrders, onGoingOrders) = orders.partition { listOf(DELIVERED, DENIED, CANCELED).contains(it.status) }
+                                   val (onGoingOrders, finishedOrders) = orders.partition { it.isActive }
                                    ordersViewModel.apply {
                                        if (onGoingOrders.isNotEmpty()) add(ListHeaderViewModel(R.string.account_orders_ongoing))
                                        addAll(onGoingOrders.map { AccountOrderViewModel(it, resources, listener) })

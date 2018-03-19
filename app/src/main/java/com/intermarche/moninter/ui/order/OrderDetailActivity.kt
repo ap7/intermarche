@@ -63,7 +63,12 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         disposables += viewModel.cancelOrder(orderNumber)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ finish() }, { showCancellationFailedSnackBar() })
+                .doOnSubscribe { viewManager.startLoading() }
+                .doFinally { viewManager.endLoading() }
+                .subscribe({
+                               setResult(Activity.RESULT_OK)
+                               finish()
+                           }, { showCancellationFailedSnackBar() })
     }
 
     private fun addReminder(order: OrderPlaced) {
@@ -80,8 +85,8 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             setTitle(R.string.order_details_cancellation_dialog_title)
             setMessage(R.string.order_details_cancellation_dialog_msg)
             setPositiveButton(R.string.ok) { dialog, _ ->
-                cancelOrder(orderNumber)
                 dialog.dismiss()
+                cancelOrder(orderNumber)
             }
             setNegativeButton(R.string.no) { dialog, _ -> dialog.dismiss() }
         }

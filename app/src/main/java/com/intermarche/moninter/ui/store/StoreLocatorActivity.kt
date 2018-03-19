@@ -46,6 +46,7 @@ import com.intermarche.moninter.ui.store.StoreCellLayout.Model
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getColorCompat
@@ -315,11 +316,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
         compositeDisposable += viewModel.observeErrors().subscribe { error ->
             Timber.e(error, "error happened during communication with server ")
-            val message = when (error) {
-                is NetworkUnavailableException, is ServiceNotFoundException -> R.string.error_service_unavailable
-                is BusinessException -> R.string.search_error_business
-                else -> R.string.error_unexpected
-            }
+            val message = error.toCommonErrorStringRes()
             displaySnackbar(message, R.string.search_snackbar_cta_ok, Snackbar.LENGTH_INDEFINITE) { snackbar -> snackbar.dismiss() }
         }
 

@@ -10,9 +10,6 @@ import android.view.MenuItem
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
-import com.intermarche.moninter.data.network.NetworkUnavailableException
-import com.intermarche.moninter.data.network.ServiceNotFoundException
-import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -36,6 +33,7 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -306,12 +304,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 showBusinessExceptionDialog(message)
             }
             else -> {
-                val message: Int = when (throwable) {
-                    is NetworkUnavailableException -> R.string.error_no_network
-                    is ServiceUnavailableException -> R.string.error_service_unavailable
-                    is ServiceNotFoundException -> R.string.error_service_unavailable
-                    else -> R.string.error_unexpected
-                }
+                val message = throwable.toCommonErrorStringRes()
                 displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
                                 messageResId = message,
                                 duration = Snackbar.LENGTH_SHORT)

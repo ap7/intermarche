@@ -8,7 +8,6 @@ import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModel
-import com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModel.Listener
 import com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel
 import com.intermarche.moninter.ui.account.management.address.ShippingUserAddressViewModel
 import com.intermarche.moninter.ui.account.Data

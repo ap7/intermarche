@@ -10,9 +10,9 @@ import com.intermarche.moninter.data.network.UnauthorizedException
  * Get the common transverse error resId translation for a given error. This method does not manage specific per-screen
  * errors.
  */
-fun Throwable.toCommonErrorStringRes() = when (this) {
+fun Throwable.toCommonErrorStringRes(isWriteOperation: Boolean = false) = when (this) {
     is NetworkUnavailableException -> R.string.error_no_network
     is ServiceNotFoundException -> R.string.error_service_unavailable
     is UnauthorizedException -> R.string.error_not_authorized
-    else -> R.string.error_unexpected
+    else -> if (isWriteOperation) R.string.error_operation_failed else R.string.error_unexpected
 }

@@ -137,7 +137,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         }
 
         override fun onSaveUserStoreError(error: Throwable) {
-            displaySnackbar(R.string.error_unexpected, Snackbar.LENGTH_LONG)
+            displaySnackbar(R.string.error_operation_failed, Snackbar.LENGTH_LONG)
         }
     }
 

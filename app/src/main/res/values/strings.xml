@@ -162,7 +162,8 @@
     <string name="delivery_slot_picker_list_header_full">Complet</string>
 
     <string name="error_service_unavailable">Le serveur ne répond pas</string>
-    <string name="error_unexpected">Une erreur inattendue s\'est produite</string>
+    <string name="error_unexpected">Nous sommes désolés, nous n\'avons pas pu afficher l\'information</string>
+    <string name="error_operation_failed">Nous sommes désolés, nous n\'avons pas pu effectuer l\'opération</string>
     <string name="error_no_network">Connexion perdue !\nPas de panique, vous allez la retrouver…</string>
     <string name="error_not_authorized">Oups! Il semblerait que vous soyez déconnecté, essayez de vous reconnecter</string>
 
@@ -327,7 +328,6 @@
     <string name="scan_loyalty_card_title">Scanner ma carte</string>
 
     <!-- Search -->
-    <string name="search_error_business">Une erreur métier s\'est produite</string>
     <string name="search_filter_apply">@string/apply</string>
     <string name="search_filter_deselect">Effacer</string>
     <string name="search_filter_deselect_all">Tout effacer</string>

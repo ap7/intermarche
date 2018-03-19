@@ -21,6 +21,7 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
@@ -119,11 +120,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { error ->
                     Timber.w(error)
-                    val message = when (error) {
-                        is NetworkUnavailableException, is ServiceNotFoundException -> R.string.error_service_unavailable
-                        is BusinessException -> R.string.search_error_business
-                        else -> R.string.error_unexpected
-                    }
+                    val message = error.toCommonErrorStringRes()
                     productListViewManager.onError(getString(message))
                 }
 

@@ -9,9 +9,6 @@ import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.Sort
-import com.intermarche.moninter.data.network.BusinessException
-import com.intermarche.moninter.data.network.NetworkUnavailableException
-import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -23,6 +20,7 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.utils.injector
 import io.reactivex.Observable
@@ -103,11 +101,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { error ->
                     Timber.w(error)
-                    val message = when (error) {
-                        is NetworkUnavailableException, is ServiceNotFoundException -> R.string.error_service_unavailable
-                        is BusinessException -> R.string.search_error_business
-                        else -> R.string.error_unexpected
-                    }
+                    val message = error.toCommonErrorStringRes()
                     productListViewManager.onError(getString(message))
                 }
     }

@@ -13,6 +13,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -61,11 +62,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                             goTo(OrderRecapActivity.createIntent(this))
                         },
                         { throwable ->
-                            val message = when (throwable) {
-                                is NetworkUnavailableException -> R.string.error_no_network
-                                is ServiceNotFoundException -> R.string.error_service_unavailable
-                                else -> R.string.error_unexpected
-                            }
+                            val message = throwable.toCommonErrorStringRes()
                             displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
                                             messageResId = message,
                                             duration = Snackbar.LENGTH_SHORT)

@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.store
 import android.support.design.widget.BottomSheetBehavior
 import android.support.design.widget.BottomSheetBehavior.BottomSheetCallback
 import android.support.design.widget.BottomSheetBehavior.PEEK_HEIGHT_AUTO
+import android.support.design.widget.BottomSheetBehavior.STATE_COLLAPSED
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
@@ -14,6 +15,8 @@ import com.intermarche.moninter.ui.store.StoreCellLayout.Model
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
 import com.intermarche.moninter.utils.findById
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.show
 
 class StoreListLayoutManager(private val rootView: View) {
 
@@ -53,6 +56,7 @@ class StoreListLayoutManager(private val rootView: View) {
     var state: Int
         get() = bottomSheetBehavior.state
         set(value) {
+            if (value == STATE_COLLAPSED) resetScroll()
             bottomSheetBehavior.state = value
         }
 
@@ -82,7 +86,7 @@ class StoreListLayoutManager(private val rootView: View) {
                                         }
                                     }
                                     storeHeaderBottom.hide(50)
-                                    storeHeaderTop.visibility = View.GONE
+                                    storeHeaderTop.go()
                                 }
                             }
                         }
@@ -104,7 +108,6 @@ class StoreListLayoutManager(private val rootView: View) {
         }
 
         storeHeaderTop.setOnClickListener {
-            storesRecyclerView.scrollToPosition(0)
             bottomSheetBehavior.state = BottomSheetBehavior.STATE_COLLAPSED
         }
     }
@@ -127,7 +130,7 @@ class StoreListLayoutManager(private val rootView: View) {
             bind(store, isMyStore)
             if (visibility != View.VISIBLE)
                 startAnimation(AnimationUtils.loadAnimation(rootView.context, R.anim.bottom_up))
-            visibility = View.VISIBLE
+            show()
         }
     }
 
@@ -135,11 +138,15 @@ class StoreListLayoutManager(private val rootView: View) {
         isStoreSelected = false
         storeCell.apply {
             if (visibility == View.VISIBLE) {
-                visibility = View.GONE
+                go()
                 startAnimation(AnimationUtils.loadAnimation(rootView.context, R.anim.bottom_down))
             }
         }
         storeHeaderBottom.show(0)
+    }
+
+    private fun resetScroll() {
+        storesRecyclerView.scrollToPosition(0)
     }
 
 }

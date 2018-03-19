@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
+import android.content.Intent
 import android.databinding.DataBindingUtil
 import android.os.Bundle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.layout
 import com.intermarche.moninter.databinding.AccountOrdersActivityBinding
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.ui.NavigableActivity
@@ -15,9 +15,11 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class AccountOrdersActivity : NavigableActivity(layout.account_orders_activity, Type.ACCOUNT) {
+class AccountOrdersActivity : NavigableActivity(R.layout.account_orders_activity, Type.ACCOUNT) {
 
     companion object {
+        private const val DETAIL_REQUEST_CODE = 1001
+
         fun createIntent(source: Activity) = source.intentFor<AccountOrdersActivity>()
     }
 
@@ -33,21 +35,30 @@ class AccountOrdersActivity : NavigableActivity(layout.account_orders_activity, 
     // Lifecycle
     //================================================
 
+    private lateinit var accountOrderViewModel: AccountOrdersViewModel
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         injector.appComponent().inject(this)
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-
+        accountOrderViewModel = getViewModel { accountOrdersViewModelFactory.supply() }
         DataBindingUtil.bind<AccountOrdersActivityBinding>(findViewById(R.id.account_orders)).apply {
-            model = getViewModel { accountOrdersViewModelFactory.supply() }
+            model = accountOrderViewModel
             model?.listener = object : AccountOrdersViewModel.Listener {
                 override fun onClick(order: OrderPlaced) {
-                    goTo(OrderDetailActivity.createIntent(this@AccountOrdersActivity, order))
+                    goTo(OrderDetailActivity.createIntent(this@AccountOrdersActivity, order), DETAIL_REQUEST_CODE)
                 }
 
             }
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == DETAIL_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+            accountOrderViewModel.loadOrders()
         }
     }
 }

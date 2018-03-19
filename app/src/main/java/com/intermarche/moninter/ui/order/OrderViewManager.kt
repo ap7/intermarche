@@ -17,6 +17,7 @@ import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
+import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
@@ -60,6 +61,18 @@ class OrderViewManager(private val view: RecyclerView,
                 .apply { addAll(order.toProductList(resources = resources)) }
 
         orderAdapter.setItems(itemList)
+    }
+
+    fun startLoading() {
+        cancelButton()?.startAnimation()
+    }
+
+    fun endLoading() {
+        cancelButton()?.revertAnimation()
+    }
+
+    private fun cancelButton(): LoadingButton? {
+        return view.findViewHolderForAdapterPosition(0)?.itemView?.findViewById(R.id.order_details_cancel_button)
     }
 }
 

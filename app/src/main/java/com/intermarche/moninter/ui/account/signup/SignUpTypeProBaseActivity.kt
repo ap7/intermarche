@@ -110,8 +110,8 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
             val country = countriesAdapter.getItem(position)
             viewModel.form.country = country
             postCodeInput.configureForPostalCode(country)
-            optinSmsInput.validate()
-            postCodeInput.validate()
+            optinSmsInput.validate(checkIfEmpty = false)
+            postCodeInput.validate(checkIfEmpty = false)
         }
         viewModel.form.country?.let {
             countrySpinner.text.set(it.toString())
@@ -147,7 +147,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
             text = viewModel.form.phone
             textChangeListener = {
                 viewModel.form.phone = it
-                optinSmsInput.validate()
+                optinSmsInput.validate(checkIfEmpty = false)
             }
             validator = { value, required -> PhoneField(false, { viewModel.form.country }).validate(value, required) }
         }

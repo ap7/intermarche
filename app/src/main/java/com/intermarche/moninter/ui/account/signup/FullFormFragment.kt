@@ -153,8 +153,8 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
             val country = countriesAdapter.getItem(position)
             form.country = country
             postCodeInput.configureForPostalCode(country)
-            optinSmsInput.validate()
-            postCodeInput.validate()
+            optinSmsInput.validate(checkIfEmpty = false)
+            postCodeInput.validate(checkIfEmpty = false)
         }
         form.country?.let {
             countrySpinner.text.set(it.toString())
@@ -184,7 +184,7 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
             text = form.phone
             textChangeListener = {
                 form.phone = it
-                optinSmsInput.validate()
+                optinSmsInput.validate(checkIfEmpty = false)
             }
             validator = { value, required -> Field.PhoneField(false, { form.country }).validate(value, required) }
         }

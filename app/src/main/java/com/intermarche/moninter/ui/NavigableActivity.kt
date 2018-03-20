@@ -11,6 +11,7 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendAccountBottomBarNavigationTag
 import com.intermarche.moninter.tools.analytics.sendFavouritesBottomBarNavigationTag
 import com.intermarche.moninter.tools.analytics.sendLoyaltyBottomBarNavigationTag
 import com.intermarche.moninter.tools.analytics.sendShelvesBottomBarNavigationTag
@@ -119,6 +120,7 @@ abstract class NavigableActivity(private val layoutId: Int,
         Type.SHELVES.index -> tagManager.sendShelvesBottomBarNavigationTag()
         Type.FAVOURITES.index -> tagManager.sendFavouritesBottomBarNavigationTag()
         Type.LOYALTY.index -> tagManager.sendLoyaltyBottomBarNavigationTag()
+        Type.ACCOUNT.index -> tagManager.sendAccountBottomBarNavigationTag()
         else -> Unit
     }
 

@@ -5,7 +5,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
@@ -20,6 +19,7 @@ import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.fullMock
 import com.intermarche.moninter.utils.given
@@ -43,15 +43,14 @@ import java.util.Locale
 class CheckoutViewModelTest {
 
     private lateinit var viewModel: CheckoutViewModel
-    private val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.DRIVE to fullMock<DeliveryMethod>(),
-                                                              Store.AccessMode.SHIPPING to fullMock<DeliveryMethod>(),
-                                                              Store.AccessMode.DRIVE24 to fullMock<DeliveryMethod>(),
-                                                              Store.AccessMode.PICKUP to fullMock<DeliveryMethod>()))
+    private val checkoutMethod = checkoutMethods(mapOf(Store.AccessMode.DRIVE to fullMock(),
+                                                       Store.AccessMode.SHIPPING to fullMock(),
+                                                       Store.AccessMode.DRIVE24 to fullMock(),
+                                                       Store.AccessMode.PICKUP to fullMock()))
     @Mock private lateinit var shoppingCartSummary: ShoppingCartSummary
     @Mock private lateinit var userProfile: UserProfile
     @Mock private lateinit var userAccount: Account
-    @Mock lateinit var checkoutRepository: CheckoutRepository
-    @Mock lateinit var userAddressesRepository: UserAddressesRepository
+    @Mock private lateinit var checkoutRepository: CheckoutRepository
 
     private val stringResource = AndroidResources(RuntimeEnvironment.application)
     private val formModel = CheckoutViewModel.CheckoutFormModel(deepMock(), null, country = mock())
@@ -715,6 +714,7 @@ class CheckoutViewModelTest {
         viewModel.observePlacingOrder().subscribe(observer)
         //then
         observer.assertComplete()
+                .assertNoErrors()
     }
 
     @Test
@@ -731,9 +731,12 @@ class CheckoutViewModelTest {
         viewModel.form.checkoutInstructions = "instructions"
         viewModel.form.orderPhoneOptin = true
         viewModel.form.orderPhoneNumber = "0712985212"
-        viewModel.form.paymentMethod = paymentOption
-        viewModel.form.pickedSlot = pickedSlot
-        viewModel.form.pickedDeliveryMethod = deliveryMethod
+        viewModel.form.paymentMethod = fullMock()
+        viewModel.form.pickedSlot = fullMock()
+        viewModel.form.pickedDeliveryMethod = fullMock()
+        given(viewModel.form.pickedDeliveryMethod!!.accessMode).willAnswer { Store.AccessMode.DRIVE }
+        given(viewModel.form.pickedSlot!!.timeSlot.id).willAnswer { 1234 }
+        given(viewModel.form.paymentMethod!!.value.type).willAnswer { DeliveryMethod.PaymentOption.Type.TERMINAL }
 
         val orderExpected = OrderPlacement(storeId = "storeId",
                                            usedCreditNote = false,
@@ -752,10 +755,31 @@ class CheckoutViewModelTest {
             Single.create<OrderRecap> { emitter -> emitter.onSuccess(orderRecap) }
         }
         //when
-        val observer = TestObserver<OrderRecap>()
-        viewModel.observePlacingOrder().subscribe(observer)
+        viewModel.observePlacingOrder().test()
         //then
         Truth.assertThat(viewModel.orderRecap).isEqualTo(orderRecap)
+    }
+
+    @Test
+    fun should_fail_placing_order_propagate_exception() {
+        //given
+        given(viewModel.form.driveStore.id).willAnswer { "storeId" }
+        viewModel.form.checkoutInstructions = "instructions"
+        viewModel.form.orderPhoneOptin = true
+        viewModel.form.orderPhoneNumber = "0712985212"
+        viewModel.form.paymentMethod = fullMock()
+        viewModel.form.pickedSlot = fullMock()
+        viewModel.form.pickedDeliveryMethod = fullMock()
+
+        given(checkoutRepository.placeOrder(any())).will {
+            Single.create<OrderRecap> { emitter -> emitter.onError(Exception()) }
+        }
+        //when
+        viewModel.observePlacingOrder().test()
+                //then
+                .assertNotComplete()
+                .assertNoValues()
+                .assertError(Exception::class.java)
     }
 
 }

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.checkout
 
+import com.intermarche.moninter.data.network.BadRequestException
 import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.network.cart.toJson
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
@@ -10,6 +11,7 @@ import com.intermarche.moninter.utils.given
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import io.reactivex.subjects.BehaviorSubject
+import okhttp3.ResponseBody
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -107,5 +109,22 @@ class NetworkCheckoutRepositoryTest {
                 .assertValueCount(1)
                 .assertComplete()
                 .assertNoErrors()
+    }
+
+    @Test
+    fun should_handle_exceptions_in_placing_order_call() {
+        //given
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
+            BehaviorSubject.createDefault(synchronizedItems)
+        }
+        given(checkoutApi.placeOrder(data.domain.orderPlacement.toJson(synchronizedItems.toJson()!!))).willAnswer {
+            Single.error<OrderResponseJson>(BadRequestException(ResponseBody.create(null, "")))
+        }
+        checkoutStoreRepository.placeOrder(data.domain.orderPlacement)
+                .test()
+                .assertNoValues()
+                .assertNotComplete()
+                .assertError(Exception::class.java)
     }
 }

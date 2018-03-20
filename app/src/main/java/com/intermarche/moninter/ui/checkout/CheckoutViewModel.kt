@@ -144,7 +144,8 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
 
     fun observePlacingOrder(): Completable {
         return checkoutRepository.placeOrder(form.toOrderPlacement())
-                .map { orderRecap = it }.toCompletable()
+                .map { orderRecap = it }
+                .toCompletable()
     }
 
     class CheckoutFormModel(val driveStore: Store, var orderPhoneNumber: String?, val country: Account.Country) {

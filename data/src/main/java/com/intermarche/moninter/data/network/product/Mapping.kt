@@ -41,7 +41,7 @@ internal fun ProductJson.toProduct(): Product {
                    type = productType,
                    priceUnitLabel = unitSalesPriceType.value,
                    unitRatio = (unitRatio ?: 0).let { if (it == 0) 1000 else it },
-                   imageUrl = imageUrls?.first(),
+                   imageUrl = imageUrls?.firstOrNull(),
                    privateData = privateData,
                    benefits = benefits)
 }

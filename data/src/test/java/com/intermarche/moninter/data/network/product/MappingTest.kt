@@ -130,4 +130,31 @@ class MappingTest {
         // Then
         Truth.assertThat(product).isEqualTo(expected)
     }
+
+    @Test
+    fun should_not_crash_when_image_is_null_in_response() {
+        // Given
+        val json = data.json.product.copy(imageUrls = null)
+
+        // When
+        val product = json.toProduct()
+
+        // Then
+        // First of all, do not crash ! Then...
+        Truth.assertThat(product.imageUrl).isNull()
+    }
+
+    @Test
+    fun should_not_crash_when_no_image_is_present_in_response() {
+        // Given
+        val json = data.json.product.copy(imageUrls = emptyList())
+
+        // When
+        val product = json.toProduct()
+
+        // Then
+        // First of all, do not crash ! Then...
+        Truth.assertThat(product.imageUrl).isNull()
+    }
+
 }

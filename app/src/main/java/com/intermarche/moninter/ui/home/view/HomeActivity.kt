@@ -5,9 +5,10 @@ import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.view.View
 import com.intermarche.moninter.R
-import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.home.HomeViewModel
@@ -36,6 +37,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     companion object {
         fun createIntent(source: Activity) = source.intentFor<HomeActivity>()
     }
+
+    @Inject override lateinit var tagManager: TagManager
 
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val searchView by lazy {

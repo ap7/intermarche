@@ -10,6 +10,8 @@ import android.support.v4.widget.DrawerLayout
 import android.widget.FrameLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendStoreBottomBarNavigationTag
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.getColorCompat
@@ -23,6 +25,7 @@ abstract class NavigableActivity(private val layoutId: Int,
                                  private val isRootActivity: Boolean = false,
                                  private val useNavigableCoordinatorLayout: Boolean = true) : BaseActivity(R.layout.navigable_activity), OnTabSelectedListener {
 
+    abstract protected var tagManager: TagManager
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
     protected val contentView by bindView<CoordinatorLayout>(R.id.navigable_coordinator_layout)
     protected val drawerLayout by bindView<DrawerLayout>(R.id.navigable_drawer_layout)
@@ -41,6 +44,8 @@ abstract class NavigableActivity(private val layoutId: Int,
         findViewById<DrawerLayout>(R.id.navigable_drawer_layout)
                 .setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         initToolbar()
+        initBottomBar()
+        overridePendingTransition(0, 0)
     }
 
     override fun startActivity(intent: Intent) {
@@ -50,41 +55,18 @@ abstract class NavigableActivity(private val layoutId: Int,
         super.startActivity(intent)
     }
 
-    override fun onTabReselected(tab: Tab) {}
-
-    override fun onTabUnselected(tab: Tab) {
-        (tab.customView as TextView).apply {
-            compoundDrawables[1].tint(getColorCompat(R.color.text_light))
-            setTextColor(getColorCompat(R.color.text_light))
-        }
-    }
-
     override fun onTabSelected(tab: Tab) {
         bottomNavigationTab.postDelayed({ NavigationBehaviour.changeTab(this, tab.position) }, 300)
-        (tab.customView as TextView).apply {
-            compoundDrawables[1].tint(getColorCompat(R.color.accent))
-            setTextColor(getColorCompat(R.color.accent))
-        }
+        tab.selectView()
+        sendNavigationTag(tab.position)
     }
 
-    override fun onStart() {
-        super.onStart()
-        overridePendingTransition(0, 0)
-        bottomNavigationTab.apply {
-            addOnTabSelectedListener(this@NavigableActivity)
-            removeAllTabs()
-            rotationX = 180f
-            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_store, R.string.nav_bar_store, R.drawable.ic_store)), type == Type.STORE)
-            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_shelves, R.string.nav_bar_shelves, R.drawable.ic_shelves)), type == Type.SHELVES)
-            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_favourites, R.string.nav_bar_my_products, R.drawable.ic_my_products)), type == Type.FAVOURITES)
-            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_loyalty, R.string.nav_bar_loyalty, R.drawable.ic_loyalty)), type == Type.LOYALTY)
-            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_account, R.string.nav_bar_account, R.drawable.ic_account)), type == Type.ACCOUNT)
-        }
+    override fun onTabReselected(tab: Tab) {
+        sendNavigationTag(tab.position)
+    }
 
-        (bottomNavigationTab.getTabAt(type.index)?.customView as TextView).apply {
-            compoundDrawables[1].tint(getColorCompat(R.color.accent))
-            setTextColor(getColorCompat(R.color.accent))
-        }
+    override fun onTabUnselected(tab: Tab) {
+        tab.unSelectView()
     }
 
     private fun createNavBarItem(viewId: Int, textResId: Int, imgResId: Int): TextView {
@@ -103,9 +85,35 @@ abstract class NavigableActivity(private val layoutId: Int,
         }
     }
 
-    override fun onStop() {
-        super.onStop()
-        bottomNavigationTab.clearOnTabSelectedListeners()
+    private fun initBottomBar() {
+        bottomNavigationTab.apply {
+            rotationX = 180f
+            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_store, R.string.nav_bar_store, R.drawable.ic_store)), type == Type.STORE)
+            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_shelves, R.string.nav_bar_shelves, R.drawable.ic_shelves)), type == Type.SHELVES)
+            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_favourites, R.string.nav_bar_my_products, R.drawable.ic_my_products)), type == Type.FAVOURITES)
+            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_loyalty, R.string.nav_bar_loyalty, R.drawable.ic_loyalty)), type == Type.LOYALTY)
+            addTab(newTab().setCustomView(createNavBarItem(R.id.bottom_bar_account, R.string.nav_bar_account, R.drawable.ic_account)), type == Type.ACCOUNT)
+            addOnTabSelectedListener(this@NavigableActivity)
+        }
+
+        bottomNavigationTab.getTabAt(type.index)?.selectView()
+    }
+
+    private fun Tab.selectView() = updateView(R.color.accent)
+
+    private fun Tab.unSelectView() = updateView(R.color.text_light)
+
+    private fun Tab.updateView(colorResId: Int) {
+        (customView as TextView).apply {
+            val color = getColorCompat(colorResId)
+            compoundDrawables[1].tint(color)
+            setTextColor(color)
+        }
+    }
+
+    private fun sendNavigationTag(position: Int) = when (position) {
+        Type.STORE.index -> tagManager.sendStoreBottomBarNavigationTag()
+        else -> Unit
     }
 
     enum class Type(val index: Int) {

@@ -7,11 +7,9 @@ import android.support.v7.app.AlertDialog
 import android.support.v7.widget.SearchView
 import android.support.v7.widget.SearchView.OnQueryTextListener
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.network.BusinessException
-import com.intermarche.moninter.data.network.NetworkUnavailableException
-import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
@@ -40,6 +38,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         fun createIntent(source: Activity) = source.intentFor<SearchActivity>()
     }
 
+    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: SearchViewModel
 
     private val disposables = CompositeDisposable()

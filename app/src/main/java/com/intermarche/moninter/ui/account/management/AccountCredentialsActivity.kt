@@ -39,7 +39,7 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
     //================================================
 
     @Inject lateinit var viewModel: AccountCredentialsViewModel
-    @Inject lateinit var tagManager: TagManager
+    @Inject override lateinit var tagManager: TagManager
 
     private val modifyEmailButton by bindView<LoadingButton>(R.id.account_credentials_email_submit)
     private val emailLayout by bindView<FormTextInputLayout>(R.id.account_credentials_email_input_layout)

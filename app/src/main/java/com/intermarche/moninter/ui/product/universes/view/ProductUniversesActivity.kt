@@ -7,6 +7,7 @@ import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.NotECommerceStoreException
@@ -32,6 +33,7 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
         fun createIntent(source: Activity) = source.intentFor<ProductUniversesActivity>()
     }
 
+    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: ProductUniversesViewModel
     private lateinit var viewManager: ProductUniversesViewManager
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
@@ -63,10 +65,12 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(
                         { categories -> viewManager.setData(categories) },
-                        { error -> when(error) {
-                            is NotECommerceStoreException -> viewManager.setNotECommerce()
-                            else -> displaySnackbar(R.string.error_unexpected, Snackbar.LENGTH_LONG).also { Timber.e(error) }
-                        }}
+                        { error ->
+                            when (error) {
+                                is NotECommerceStoreException -> viewManager.setNotECommerce()
+                                else -> displaySnackbar(R.string.error_unexpected, Snackbar.LENGTH_LONG).also { Timber.e(error) }
+                            }
+                        }
                 )
 
         disposables += viewModel.observeShoppingCart()

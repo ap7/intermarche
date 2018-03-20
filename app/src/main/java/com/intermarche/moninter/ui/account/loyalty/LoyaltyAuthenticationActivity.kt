@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.NavigableActivity
@@ -43,6 +44,7 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.authentication,
     //================================================
     // Fields
     //================================================
+    @Inject override lateinit var tagManager: TagManager
 
     @Inject lateinit var viewModel: LoyaltyAuthenticationViewModel
 

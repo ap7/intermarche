@@ -11,6 +11,7 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendFavouritesBottomBarNavigationTag
 import com.intermarche.moninter.tools.analytics.sendShelvesBottomBarNavigationTag
 import com.intermarche.moninter.tools.analytics.sendStoreBottomBarNavigationTag
 import com.intermarche.moninter.utils.bindView
@@ -115,6 +116,7 @@ abstract class NavigableActivity(private val layoutId: Int,
     private fun sendNavigationTag(position: Int) = when (position) {
         Type.STORE.index -> tagManager.sendStoreBottomBarNavigationTag()
         Type.SHELVES.index -> tagManager.sendShelvesBottomBarNavigationTag()
+        Type.FAVOURITES.index -> tagManager.sendFavouritesBottomBarNavigationTag()
         else -> Unit
     }
 

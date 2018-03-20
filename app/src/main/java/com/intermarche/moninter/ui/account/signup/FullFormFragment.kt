@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.signup
 
 import android.app.DatePickerDialog
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v4.app.Fragment
@@ -264,6 +265,7 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
 
         (birthDate ?: legalSubscriptionBirthDate).let { date ->
             DatePickerDialog(activity,
+                             R.style.AppTheme_DatePickerDialog_Spinners,
                              listener,
                              date.year,
                              date.monthValue.minus(1),

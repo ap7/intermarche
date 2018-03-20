@@ -48,6 +48,11 @@ class AtTagFactory {
                   name = "bouton_mes_produits",
                   action = NAVIGATION),
 
+            AtTag(id = "Ref#10",
+                  level2 = 7,
+                  name = "bouton_fidelite",
+                  action = NAVIGATION),
+
             AtTag(id = "Ref#13",
                   level2 = 3,
                   chapter1 = "accueil_mon_compte",

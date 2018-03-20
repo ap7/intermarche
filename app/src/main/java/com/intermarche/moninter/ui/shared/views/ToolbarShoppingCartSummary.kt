@@ -47,11 +47,11 @@ class ToolbarShoppingCartSummary : FrameLayout {
     private val circularEffectLayer by bindView<View>(R.id.cart_summary_circular_effect_layer)
 
     private val addProductAnimations: Pair<Animation, Animation> by lazy {
-        AnimationUtils.loadAnimation(context, R.anim.slide_out_down) to AnimationUtils.loadAnimation(context, R.anim.slide_in_down)
+        AnimationUtils.loadAnimation(context, R.anim.slide_out_up) to AnimationUtils.loadAnimation(context, R.anim.slide_in_up)
     }
 
     private val removeProductAnimations: Pair<Animation, Animation> by lazy {
-        AnimationUtils.loadAnimation(context, R.anim.slide_out_up) to AnimationUtils.loadAnimation(context, R.anim.slide_in_up)
+        AnimationUtils.loadAnimation(context, R.anim.slide_out_down) to AnimationUtils.loadAnimation(context, R.anim.slide_in_down)
     }
 
 

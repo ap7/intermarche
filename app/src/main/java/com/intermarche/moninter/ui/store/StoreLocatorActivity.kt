@@ -25,9 +25,6 @@ import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListe
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.network.BusinessException
-import com.intermarche.moninter.data.network.NetworkUnavailableException
-import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.store.LatLon
@@ -132,7 +129,10 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         setSupportActionBar(findViewById(R.id.store_locator_toolbar))
-        supportActionBar?.setDisplayShowTitleEnabled(false)
+        supportActionBar?.apply {
+            setDisplayShowTitleEnabled(false)
+            setDisplayHomeAsUpEnabled(true)
+        }
         storeType = StoreType.fromInt(intent.getIntExtra(EXTRA_STORE_TYPE, StoreType.DRIVE.value))!!
 
         filterDrawerManager = FilterDrawerManager(findViewById((R.id.store_locator_drawer_layout))).apply {
@@ -356,6 +356,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             else -> storeListLayoutManager.state = STATE_COLLAPSED
         }
     }
+
+    override fun onSupportNavigateUp() = finish().let { true }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         if (requestCode == 1 && grantResults.isNotEmpty() && grantResults[0] == PERMISSION_GRANTED) {

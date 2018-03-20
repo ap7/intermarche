@@ -2,9 +2,6 @@ package com.intermarche.moninter.ui.store
 
 import com.intermarche.moninter.core.decorateStoreNameWithBold
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
-import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.ShoppingCartOpening
-import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.StoreUpdated
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor

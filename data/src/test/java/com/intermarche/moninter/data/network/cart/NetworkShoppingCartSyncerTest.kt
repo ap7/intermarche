@@ -179,6 +179,20 @@ class NetworkShoppingCartSyncerTest {
     }
 
     @Test
+    fun should_store_updated_event_trigger_sync() {
+        // Given
+        given(api.synchronize(any())).willAnswer { successResponse }
+        val observer = syncer.observeSynchronizedItems().test()
+        observer.assertValueCount(1)
+        //when
+        syncer.processLifecycleEvent(AppLifecycleSyncer.Event.StoreUpdated())
+        //then
+        observer.assertValueCount(2)
+        observer.assertNotComplete()
+        observer.assertNoErrors()
+    }
+
+    @Test
     fun should_a_successful_sync_flush_event_repository() {
         // Given
         given(api.synchronize(any())).willAnswer { successResponse }
@@ -328,5 +342,3 @@ class NetworkShoppingCartSyncerTest {
         val event2 = Event("id2", "privateData2", 2)
     }
 }
-
-

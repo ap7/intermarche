@@ -4,17 +4,20 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.Data.authProfile
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
+import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.StoreUpdated
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.inOrder
 import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.once
 import io.reactivex.Completable
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
@@ -44,6 +47,7 @@ class SaveUserDriveStoreInteractorTest {
         // Then
         test.assertComplete()
         verify(userProfile).saveDriveStore(eq(Data.store))
+        verify(appLifecycleSyncer, once()).processLifecycleEvent(any(StoreUpdated()))
         verifyZeroInteractions(accountService)
     }
 
@@ -61,6 +65,7 @@ class SaveUserDriveStoreInteractorTest {
         inOrder(userProfile, accountService) {
             verify(accountService).updateAccount(eq(authProfile.accountId), argThat { it.storeId == Data.store.id })
             verify(userProfile).saveDriveStore(eq(Data.store))
+            Mockito.verify(appLifecycleSyncer, once()).processLifecycleEvent(any(StoreUpdated()))
             verifyNoMoreInteractions()
         }
     }
@@ -79,6 +84,7 @@ class SaveUserDriveStoreInteractorTest {
         inOrder(userProfile, accountService) {
             verify(accountService).updateAccount(eq(authProfile.accountId), argThat { it.storeId == Data.store.id })
             verify(userProfile, never()).saveDriveStore(any())
+            Mockito.verify(appLifecycleSyncer, never()).processLifecycleEvent(any(StoreUpdated()))
             verifyNoMoreInteractions()
         }
     }

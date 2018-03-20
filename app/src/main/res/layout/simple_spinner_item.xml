@@ -6,6 +6,5 @@
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
           android:background="?selectableItemBackground"
-          android:paddingBottom="@dimen/value_8dp"
-          android:paddingTop="@dimen/value_8dp"
+          android:drawableEnd="@drawable/ic_expandable_arrow"
           tools:text="Item"/>

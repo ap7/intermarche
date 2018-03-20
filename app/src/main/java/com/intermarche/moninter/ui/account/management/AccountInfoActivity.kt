@@ -28,7 +28,7 @@ class AccountInfoActivity : NavigableActivity(layout.account_info_activity, Type
     // Fields
     //================================================
 
-    @Inject lateinit var tagManager: TagManager
+    @Inject override lateinit var tagManager: TagManager
 
     //================================================
     // Lifecycle

@@ -9,6 +9,7 @@ import com.intermarche.moninter.tools.analytics.TagParam.SELECTED_STORE_NAME
 import com.intermarche.moninter.tools.analytics.TagParam.SELECTED_STORE_PICKUP_MODES
 import com.intermarche.moninter.tools.analytics.TagParam.SELECTED_STORE_ZIP_CODE
 import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.ACTION_VIEW
+import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.NAVIGATION
 
 
 class AtTagFactory {
@@ -31,6 +32,11 @@ class AtTagFactory {
                   userId = "USER_ID",
                   userCategId = -1,
                   customVarApps = defaultCustomVarApps),
+
+            AtTag(id = "Ref#7",
+                  level2 = 7,
+                  name = "bouton_magasin",
+                  action = NAVIGATION),
 
             AtTag(id = "Ref#13",
                   level2 = 3,

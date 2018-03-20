@@ -5,8 +5,11 @@ import android.os.Bundle
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.system.createDialerIntent
+import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import javax.inject.Inject
 
 
 class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Type.ACCOUNT) {
@@ -15,8 +18,11 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
         fun createIntent(source: Activity) = source.intentFor<AccountHelpActivity>()
     }
 
+    @Inject override lateinit var tagManager: TagManager
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 

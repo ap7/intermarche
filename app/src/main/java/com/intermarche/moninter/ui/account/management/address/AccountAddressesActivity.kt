@@ -32,7 +32,7 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
     //================================================
 
     @Inject lateinit var vmFactory: AccountAddressesViewModelFactory
-    @Inject lateinit var tagManager: TagManager
+    @Inject override lateinit var tagManager: TagManager
 
     lateinit var viewModel: AccountAddressesViewModel
 

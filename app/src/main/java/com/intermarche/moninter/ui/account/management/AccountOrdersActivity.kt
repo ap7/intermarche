@@ -7,6 +7,7 @@ import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountOrdersActivityBinding
 import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.utils.getViewModel
@@ -27,8 +28,8 @@ class AccountOrdersActivity : NavigableActivity(R.layout.account_orders_activity
     // Fields
     //================================================
 
-    @Inject
-    lateinit var accountOrdersViewModelFactory: AccountOrdersViewModelFactory
+    @Inject override lateinit var tagManager: TagManager
+    @Inject lateinit var accountOrdersViewModelFactory: AccountOrdersViewModelFactory
 
 
     //================================================

@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
@@ -42,6 +43,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         }
     }
 
+    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: ProductFamiliesViewModel
     private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager) }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)

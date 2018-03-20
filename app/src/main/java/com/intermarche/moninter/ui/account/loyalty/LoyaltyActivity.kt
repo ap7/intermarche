@@ -11,6 +11,7 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
@@ -41,6 +42,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     // Fields
     //================================================
 
+    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: LoyaltyViewModel
     @Inject lateinit var userProfile: UserProfile
 

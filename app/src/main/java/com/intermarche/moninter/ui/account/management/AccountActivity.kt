@@ -63,7 +63,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     private val disposable = CompositeDisposable()
 
     @Inject lateinit var viewModel: AccountViewModel
-    @Inject lateinit var tagManager: TagManager
+    @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var authConfig: AppAuthConfiguration
 
     private lateinit var customTabsLogoutHelper: CustomTabsLogoutHelper

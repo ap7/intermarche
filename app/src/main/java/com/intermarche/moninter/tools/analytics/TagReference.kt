@@ -4,6 +4,7 @@ enum class TagReference(val id: String) {
     APP_LAUNCH("Ref#1"),
     CLOSE_APP("Ref#2"),
     BOTTOM_BAR_STORE_NAVIGATION("Ref#7"),
+    BOTTOM_BAR_SHELVES_NAVIGATION("Ref#8"),
     ACCOUNT_AUTHENTICATION_VIEW("Ref#13"),
     AUTHENTICATION_VIEW("Ref#15"),
     ACCOUNT_HOME_VIEW("Ref#16"),

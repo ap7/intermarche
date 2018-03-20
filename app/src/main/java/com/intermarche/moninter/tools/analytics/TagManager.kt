@@ -45,4 +45,5 @@ fun TagManager.sendStoreDetailViewTag(id: String,
                                                                                   ))
 
 fun TagManager.sendStoreBottomBarNavigationTag() = send(TagReference.BOTTOM_BAR_STORE_NAVIGATION)
+fun TagManager.sendShelvesBottomBarNavigationTag() = send(TagReference.BOTTOM_BAR_SHELVES_NAVIGATION)
 

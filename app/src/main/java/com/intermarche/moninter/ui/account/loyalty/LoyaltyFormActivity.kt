@@ -3,6 +3,8 @@ package com.intermarche.moninter.ui.account.loyalty
 import android.app.DatePickerDialog
 import android.app.DatePickerDialog.OnDateSetListener
 import android.content.Context
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.view.MenuItem
 import android.widget.ArrayAdapter
@@ -221,6 +223,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.full_form_layout) {
 
         (birthDate ?: legalSubscriptionBirthDate).let { date ->
             DatePickerDialog(this,
+                             R.style.AppTheme_DatePickerDialog_Spinners,
                              listener,
                              date.year,
                              date.monthValue.minus(1),

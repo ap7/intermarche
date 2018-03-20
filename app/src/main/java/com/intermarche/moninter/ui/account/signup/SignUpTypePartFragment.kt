@@ -118,7 +118,7 @@ class SignUpTypePartFragment : Fragment() {
             text = viewModel.form.phone
             textChangeListener = {
                 viewModel.form.phone = it
-                optinSmsInput.validate()
+                optinSmsInput.validate(checkIfEmpty = false)
             }
         }
         lastNameInput.apply {

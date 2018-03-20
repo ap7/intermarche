@@ -248,4 +248,9 @@
         <item name="android:background">?editTextBackground</item>
     </style>
 
+    <!-- Special theme to apply to DatePickerDialogs in order to obtain spinners instead of calendars for date selection -->
+    <style name="AppTheme.DatePickerDialog.Spinners" parent="@android:style/Theme.Holo.Light.Dialog">
+        <item name="android:windowBackground">@color/transparent</item>
+    </style>
+
 </resources>

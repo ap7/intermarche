@@ -53,7 +53,7 @@ class CheckoutViewModelTest {
     @Mock private lateinit var checkoutRepository: CheckoutRepository
 
     private val stringResource = AndroidResources(RuntimeEnvironment.application)
-    private val formModel = CheckoutViewModel.CheckoutFormModel(deepMock(), null, country = mock())
+    private val formModel = CheckoutViewModel.CheckoutFormModel(fullMock(), null, country = mock())
 
     private fun checkoutMethods(deliveryMethod: Map<Store.AccessMode, DeliveryMethod>) = DeliveryMethods(isDiscountActive = false,
                                                                                                          isLoyaltyActive = false,
@@ -731,12 +731,9 @@ class CheckoutViewModelTest {
         viewModel.form.checkoutInstructions = "instructions"
         viewModel.form.orderPhoneOptin = true
         viewModel.form.orderPhoneNumber = "0712985212"
-        viewModel.form.paymentMethod = fullMock()
-        viewModel.form.pickedSlot = fullMock()
-        viewModel.form.pickedDeliveryMethod = fullMock()
-        given(viewModel.form.pickedDeliveryMethod!!.accessMode).willAnswer { Store.AccessMode.DRIVE }
-        given(viewModel.form.pickedSlot!!.timeSlot.id).willAnswer { 1234 }
-        given(viewModel.form.paymentMethod!!.value.type).willAnswer { DeliveryMethod.PaymentOption.Type.TERMINAL }
+        viewModel.form.paymentMethod = paymentOption
+        viewModel.form.pickedSlot = pickedSlot
+        viewModel.form.pickedDeliveryMethod = deliveryMethod
 
         val orderExpected = OrderPlacement(storeId = "storeId",
                                            usedCreditNote = false,

@@ -182,6 +182,11 @@ class AtTagFactory {
                   name = "popin_adresse_deja_utilisee",
                   action = ACTION_VIEW),
 
+            AtTag(id = "Ref#31",
+                  level2 = 5,
+                  name = "magasin_et_identifiant_bienvenue_ok_virtuelle",
+                  action = ACTION_VIEW),
+
             AtTag(id = "Ref#35",
                   level2 = 5,
                   name = "identite_de_particulier",

@@ -8,6 +8,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountOrdersActivityBinding
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendAccountOrdersEmptyViewTag
+import com.intermarche.moninter.tools.analytics.sendAccountOrdersViewTag
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.utils.getViewModel
@@ -31,12 +33,11 @@ class AccountOrdersActivity : NavigableActivity(R.layout.account_orders_activity
     @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var accountOrdersViewModelFactory: AccountOrdersViewModelFactory
 
+    private lateinit var accountOrderViewModel: AccountOrdersViewModel
 
     //================================================
     // Lifecycle
     //================================================
-
-    private lateinit var accountOrderViewModel: AccountOrdersViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,6 +53,13 @@ class AccountOrdersActivity : NavigableActivity(R.layout.account_orders_activity
                     goTo(OrderDetailActivity.createIntent(this@AccountOrdersActivity, order), DETAIL_REQUEST_CODE)
                 }
 
+                override fun onDisplayEmptyState() {
+                    tagManager.sendAccountOrdersEmptyViewTag()
+                }
+
+                override fun onDisplayOrders() {
+                    tagManager.sendAccountOrdersViewTag()
+                }
             }
         }
     }

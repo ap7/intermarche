@@ -197,6 +197,11 @@ class AtTagFactory {
                   name = "identite_de_professionnel_1",
                   action = ACTION_VIEW),
 
+            AtTag(id = "Ref#37",
+                  level2 = 5,
+                  name = "identite_de_professionnel_2",
+                  action = ACTION_VIEW),
+
             AtTag(id = "Ref#67",
                   level2 = 11,
                   chapter1 = "fiche_magasin",

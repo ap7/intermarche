@@ -6,6 +6,8 @@ import android.widget.ArrayAdapter
 import android.widget.ScrollView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendStep2ProAccountCreationViewTag
 import com.intermarche.moninter.ui.Field
 import com.intermarche.moninter.ui.Field.AddressField
 import com.intermarche.moninter.ui.Field.BuildingField
@@ -65,6 +67,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
     private var alertDialog: AlertDialog? = null
 
     @Inject override lateinit var viewModel: SignUpViewModel
+    @Inject lateinit var tagManager: TagManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
@@ -237,6 +240,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
                 }
             }
         }
+        tagManager.sendStep2ProAccountCreationViewTag()
     }
 
     override fun onPause() {

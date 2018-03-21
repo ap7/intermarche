@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.support.design.widget.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendAccountAuthenticationTouchTag
 import com.intermarche.moninter.tools.analytics.sendAccountAuthenticationViewTag
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
@@ -89,6 +90,7 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
 
     private fun initViews() {
         loginButton.setOnClickListener {
+            tagManager.sendAccountAuthenticationTouchTag()
             if (isItmConnectActivated) {
                 loginButton.startAnimation()
                 ItmConnectActivity.start(this, AUTH_REQUEST_CODE)

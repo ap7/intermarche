@@ -10,6 +10,7 @@ import com.intermarche.moninter.tools.analytics.TagParam.SELECTED_STORE_PICKUP_M
 import com.intermarche.moninter.tools.analytics.TagParam.SELECTED_STORE_ZIP_CODE
 import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.ACTION_VIEW
 import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.NAVIGATION
+import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.TOUCH
 
 
 class AtTagFactory {
@@ -66,6 +67,12 @@ class AtTagFactory {
                   userId = "USER_ID",
                   userCategId = -1,
                   customVarApps = defaultCustomVarApps),
+
+            AtTag(id = "Ref#14",
+                  level2 = 3,
+                  chapter1 = "accueil_mon_compte",
+                  name = "me_connecter",
+                  action = TOUCH),
 
             AtTag(id = "Ref#15",
                   level2 = 3,

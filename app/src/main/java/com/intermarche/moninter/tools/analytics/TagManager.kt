@@ -30,6 +30,7 @@ fun TagManager.sendAccountOrdersEmptyViewTag() = this.send(TagReference.ACCOUNT_
 fun TagManager.sendAccountOrderDetailViewTag() = this.send(TagReference.ACCOUNT_ORDER_DETAIL_VIEW)
 fun TagManager.sendAccountHelpAndContactViewTag() = this.send(TagReference.ACCOUNT_HELP_CONTACT_VIEW)
 fun TagManager.sendPartAccountCreationPartViewTag() = this.send(TagReference.PART_ACCOUNT_CREATION_VIEW)
+fun TagManager.sendStep1ProAccountCreationViewTag() = send(TagReference.ACCOUNT_SIGN_UP_PRO_STEP1_VIEW)
 fun TagManager.sendEmptyCartViewTag() = this.send(TagReference.CART_EMPTY_VIEW)
 fun TagManager.sendStoreDetailViewTag(id: String,
                                       name: String,

@@ -253,10 +253,12 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideShoppingCartViewModel(shoppingCart: ShoppingCart, appLifeCycleSyncer: NetworkShoppingCartSyncer, checkoutRepository: CheckoutRepository,
                                      userProfile: UserProfile, userSession: UserSession, locale: Locale): ShoppingCartViewModel {
-        return ShoppingCartViewModel(shoppingCart = shoppingCart, appLifecycleSyncer = appLifeCycleSyncer,
+        return ShoppingCartViewModel(shoppingCart = shoppingCart,
+                                     appLifecycleSyncer = appLifeCycleSyncer,
                                      checkoutRepository = checkoutRepository,
                                      userProfile = userProfile,
-                                     userSession = userSession, locale = locale)
+                                     userSession = userSession,
+                                     locale = locale)
     }
 
     @Provides

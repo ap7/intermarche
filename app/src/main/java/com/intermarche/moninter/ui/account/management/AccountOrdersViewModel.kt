@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.isActive
+import com.intermarche.moninter.domain.order.storeLabel
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
@@ -121,7 +122,7 @@ class AccountOrderViewModel(val order: OrderPlaced, resources: AndroidResources,
                                            order.orderNumber,
                                            resources.getPluralString(R.plurals.account_orders_item_count, order.itemCount, order.itemCount),
                                            PriceFormatter.format(Locale.FRANCE, Currency.getInstance("EUR"), order.totalPayable))
-    val orderStoreName = order.storeName
+    val orderStoreName = order.storeLabel
     val orderStatus = order.toStatusLabel(resources)
     val orderStatusColor = order.toStatusColorRes()
     val deliveryMethodDrawable = order.deliveryMethod.toImageRes()

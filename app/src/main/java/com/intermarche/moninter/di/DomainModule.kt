@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
@@ -32,9 +33,9 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideSaveUserDriveStoreInteractor(userProfile: UserProfile, accountService: AccountService)
+    fun provideSaveUserDriveStoreInteractor(userProfile: UserProfile, accountService: AccountService, appLifecycleSyncer: AppLifecycleSyncer)
             : SaveUserDriveStoreInteractor {
-        return SaveUserDriveStoreInteractor(userProfile, accountService)
+        return SaveUserDriveStoreInteractor(userProfile, accountService, appLifecycleSyncer)
     }
 
     @Provides

@@ -96,7 +96,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     @Inject lateinit var saveLoyaltyStore: SaveUserLoyaltyStoreInteractor
     @Inject lateinit var saveDriveStore: SaveUserDriveStoreInteractor
 
-
     private val viewModel by unsafeLazy {
         StoreLocatorViewModel(
                 locationSource = AndroidLocationSource(this,
@@ -111,8 +110,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 userProfile = userProfile,
                 locale = Locale.getDefault(),
                 saveUserDriveStoreInteractor = saveDriveStore,
-                saveUserLoyaltyStoreInteractor = saveLoyaltyStore
-        )
+                saveUserLoyaltyStoreInteractor = saveLoyaltyStore)
     }
 
     private val compositeDisposable = CompositeDisposable()

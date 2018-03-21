@@ -91,6 +91,12 @@ class AtTagFactory {
                   userCategId = -1,
                   customVarApps = defaultCustomVarApps),
 
+            AtTag(id = "Ref#17",
+                  level2 = 3,
+                  chapter1 = "accueil_mon_compte",
+                  name = "me_deconnecter",
+                  action = TOUCH),
+
             AtTag(id = "Ref#18",
                   level2 = 3,
                   chapter1 = "infos",

@@ -21,6 +21,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendAccountHomeViewTag
+import com.intermarche.moninter.tools.analytics.sendAccountLogOutTouchTag
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
@@ -140,6 +141,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
             setMessage(R.string.account_signout_msg)
             setCancelable(false)
             setPositiveButton(R.string.confirm) { dialog, _ ->
+                tagManager.sendAccountLogOutTouchTag()
                 signOut()
                 dialog.dismiss()
 

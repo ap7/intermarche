@@ -53,4 +53,5 @@ fun TagManager.sendShelvesBottomBarNavigationTag() = send(TagReference.BOTTOM_BA
 fun TagManager.sendFavouritesBottomBarNavigationTag() = send(TagReference.BOTTOM_BAR_FAVOURITES_NAVIGATION)
 fun TagManager.sendLoyaltyBottomBarNavigationTag() = send(TagReference.BOTTOM_BAR_LOYALTY_NAVIGATION)
 fun TagManager.sendAccountBottomBarNavigationTag() = send(TagReference.BOTTOM_BAR_ACCOUNT_NAVIGATION)
+fun TagManager.sendSignUpCredentialsViewTag() = send(TagReference.ACCOUNT_SIGN_UP_CREDENTIALS_VIEW)
 

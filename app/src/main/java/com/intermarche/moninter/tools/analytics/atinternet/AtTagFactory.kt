@@ -106,15 +106,6 @@ class AtTagFactory {
                   userCategId = -1,
                   customVarApps = defaultCustomVarApps),
 
-            AtTag(id = "Ref#18",
-                  level2 = 3,
-                  chapter1 = "infos",
-                  name = "mes_infos",
-                  action = ACTION_VIEW,
-                  userId = "USER_ID",
-                  userCategId = -1,
-                  customVarApps = defaultCustomVarApps),
-
             AtTag(id = "Ref#19",
                   level2 = 3,
                   chapter1 = "infos",
@@ -180,6 +171,11 @@ class AtTagFactory {
                   userId = "USER_ID",
                   userCategId = -1,
                   customVarApps = defaultCustomVarApps),
+
+            AtTag(id = "Ref#29",
+                  level2 = 5,
+                  name = "magasin_et_identifiant_bienvenue",
+                  action = ACTION_VIEW),
 
             AtTag(id = "Ref#35",
                   level2 = 5,

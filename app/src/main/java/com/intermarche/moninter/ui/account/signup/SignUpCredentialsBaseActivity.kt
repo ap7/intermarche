@@ -11,6 +11,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendSignUpCredentialsViewTag
 import com.intermarche.moninter.ui.Field.EmailField
 import com.intermarche.moninter.ui.Field.PasswordField
 import com.intermarche.moninter.ui.FormTextInputLayout
@@ -36,6 +38,8 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
 
     companion object {
         private const val LOGIN_REQUEST_CODE = 1001
+        @JvmField
+        val ARG_IS_FIRST_STARTUP = "arg-is-first-startup"
     }
 
     abstract val onValidationCallback: () -> Unit
@@ -53,6 +57,8 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
     private val formValidator = FormValidator()
 
     @Inject override lateinit var viewModel: SignUpViewModel
+    @Inject lateinit var tagManager: TagManager
+    private var isFirstStartup = false
 
     //================================================
     // Lifecycle
@@ -62,6 +68,8 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
         injector.signUpComponent().inject(this)
         viewModel.shouldResetSignUpFlow = false
         super.onCreate(savedInstanceState)
+
+        isFirstStartup = intent.getBooleanExtra(ARG_IS_FIRST_STARTUP, isFirstStartup)
 
         // Check if this is root activity to display or not back in toolbar
         supportActionBar?.setDisplayHomeAsUpEnabled(!isTaskRoot)
@@ -108,6 +116,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(this::storeObtained)
+        if (isFirstStartup) tagManager.sendSignUpCredentialsViewTag()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

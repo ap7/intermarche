@@ -5,6 +5,17 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.Floor
+import com.intermarche.moninter.domain.account.Floor.FLOOR_1
+import com.intermarche.moninter.domain.account.Floor.FLOOR_10_PLUS
+import com.intermarche.moninter.domain.account.Floor.FLOOR_2
+import com.intermarche.moninter.domain.account.Floor.FLOOR_3
+import com.intermarche.moninter.domain.account.Floor.FLOOR_4
+import com.intermarche.moninter.domain.account.Floor.FLOOR_5
+import com.intermarche.moninter.domain.account.Floor.FLOOR_6
+import com.intermarche.moninter.domain.account.Floor.FLOOR_7
+import com.intermarche.moninter.domain.account.Floor.FLOOR_8
+import com.intermarche.moninter.domain.account.Floor.FLOOR_9
+import com.intermarche.moninter.domain.account.Floor.GROUND
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.domain.account.UserAddresses
@@ -23,7 +34,7 @@ internal fun AccountJson.toAccount(genders: List<Account.Gender>, countries: Lis
     val isLoyaltyPending = loyaltyCardStatus in arrayOf(STATUS_CARD_ON_GOING, STATUS_CARD_ASKED)
 
     val address = if (address != null && postCode != null && city != null && countries.find { it.code == country } != null)
-        Account.Address(address, postCode, city, countries.find { it.code == country }!!, building, sublocality) else null
+        Account.Address(address, postCode, city, countries.find { it.code == country }!!, building, sublocality, floor?.toFloor()) else null
 
     return Account(
             storeId = storeId,
@@ -56,6 +67,7 @@ internal fun AccountRequest.toJson() = AccountJson(
         address = address,
         building = building,
         sublocality = sublocality,
+        floor = floor?.serverValue,
         postCode = postCode,
         city = city,
         country = country?.code,
@@ -76,6 +88,38 @@ internal fun AccountRequest.toJson() = AccountJson(
         corporation = corporation?.let { AccountJson.CorporationJson(companyName = it.companyName, siren = it.siren) }
 )
 
+
+private val Floor.serverValue: String?
+    get() = when (this) {
+        GROUND -> "rez de chaussée"
+        FLOOR_1 -> "1er étage"
+        FLOOR_2 -> "2ème étage"
+        FLOOR_3 -> "3ème étage"
+        FLOOR_4 -> "4ème étage"
+        FLOOR_5 -> "5ème étage"
+        FLOOR_6 -> "6ème étage"
+        FLOOR_7 -> "7ème étage"
+        FLOOR_8 -> "8ème étage"
+        FLOOR_9 -> "9ème étage"
+        FLOOR_10_PLUS -> "10ème étage"
+    }
+
+private fun String.toFloor(): Floor? = when (this.toLowerCase()) {
+    "rez de chaussée" -> GROUND
+    "1er étage" -> FLOOR_1
+    "2ème étage" -> FLOOR_2
+    "3ème étage" -> FLOOR_3
+    "4ème étage" -> FLOOR_4
+    "5ème étage" -> FLOOR_5
+    "6ème étage" -> FLOOR_6
+    "7ème étage" -> FLOOR_7
+    "8ème étage" -> FLOOR_8
+    "9ème étage" -> FLOOR_9
+    "10ème étage" -> FLOOR_10_PLUS
+    else -> null.also { Timber.wtf("Unknown floor value $this") }
+}
+
+
 internal fun UserAddressesJson.toUserAddresses(countries: List<Country>): UserAddresses {
     val countryPerCode: Map<String, Country> = countries.associateBy { it.code }
     return UserAddresses(
@@ -89,7 +133,7 @@ internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): Use
         isMainAddress = isMainAddress,
         label = label,
         addressInfo = UserAddressInfo(
-                floor = Floor.fromServerValue(address1),
+                floor = address1?.toFloor(),
                 building = address2,
                 mainAddress = address3,
                 postBox = address4,
@@ -117,7 +161,7 @@ fun Account.asUserAddress(): UserAddress? {
             label = "",
             isMainAddress = false,
             addressInfo = UserAddressInfo(
-                    floor = null,
+                    floor = localAddress.floor,
                     building = localAddress.building?.nullIfEmpty(),
                     mainAddress = localAddress.address,
                     postBox = localAddress.sublocality,
@@ -132,10 +176,10 @@ fun Account.asUserAddress(): UserAddress? {
                     isGroundFloor = false
             ),
             userInfo = UserInfo(
-                firstName = firstName ?: "",
-                lastName = lastName ?: "",
-                homePhoneNumber = phone,
-                mobilePhoneNumber = cellPhone
+                    firstName = firstName ?: "",
+                    lastName = lastName ?: "",
+                    homePhoneNumber = phone,
+                    mobilePhoneNumber = cellPhone
             )
     )
 }

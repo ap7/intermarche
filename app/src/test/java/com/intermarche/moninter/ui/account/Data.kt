@@ -49,7 +49,7 @@ object Data {
             isPro = false,
             email = "email",
             password = "password",
-            address = Account.Address("Address", "zipcode", "city", country, null, null),
+            address = Account.Address("Address", "zipcode", "city", country, null, null, null),
             birthDate = "birthdate",
             cellPhone = "cellphone",
             corporation = Account.Corporation("companyName", "siren"),

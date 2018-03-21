@@ -13,7 +13,8 @@ import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
-import com.intermarche.moninter.ui.account.management.address.AccountEditAddressActivity
+import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
+import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
@@ -69,7 +70,8 @@ interface AppComponent {
     fun inject(activity: TimeSlotsActivity)
     fun inject(activity: SelectShippingAddressActivity)
     fun inject(activity: OrderDetailActivity)
-    fun inject(activity: AccountEditAddressActivity)
+    fun inject(activity: AccountEditShippingAddressActivity)
+    fun inject(activity: AccountEditBillingAddressActivity)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

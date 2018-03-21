@@ -17,6 +17,7 @@ data class AccountRequest(val isPro: Boolean,
                           val address: String?,
                           val building: String?,
                           val sublocality: String?,
+                          val floor: Floor?,
                           val postCode: String?,
                           val city: String?,
                           val country: Country?,
@@ -58,6 +59,7 @@ class AccountRequestBuilder private constructor() {
                                   address = accountCreationBuilder.address,
                                   building = accountCreationBuilder.building,
                                   sublocality = accountCreationBuilder.sublocality,
+                                  floor = accountCreationBuilder.floor,
                                   city = accountCreationBuilder.city,
                                   postCode = accountCreationBuilder.postCode,
                                   country = accountCreationBuilder.country,
@@ -91,6 +93,7 @@ class AccountRequestBuilder private constructor() {
     var postCode: String? = null
     var city: String? = null
     var country: Country? = null
+    var floor: Floor? = null
 
     private var optins: Optins? = null
     private var corporation: Corporation? = null

@@ -38,7 +38,11 @@
                   android:label="@string/account_info_addresses_title"
                   android:parentActivityName=".ui.account.management.AccountInfoActivity"/>
 
-        <activity android:name=".ui.account.management.address.AccountEditAddressActivity"
+        <activity android:name=".ui.account.management.address.AccountEditBillingAddressActivity"
+                  android:label="@string/account_address_edit_title"
+                  android:parentActivityName=".ui.account.management.address.AccountAddressesActivity"/>
+
+        <activity android:name=".ui.account.management.address.AccountEditShippingAddressActivity"
                   android:label="@string/account_address_edit_title"
                   android:parentActivityName=".ui.account.management.address.AccountAddressesActivity"
                   android:windowSoftInputMode="adjustResize"/>

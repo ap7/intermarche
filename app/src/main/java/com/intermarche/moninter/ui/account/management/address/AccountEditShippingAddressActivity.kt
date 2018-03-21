@@ -18,18 +18,18 @@ import javax.inject.Inject
 /**
  * Edit an address.
  */
-class AccountEditAddressActivity : BaseActivity(R.layout.account_address_edit_activity) {
+class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address_edit_activity) {
 
     companion object {
         const val INITIAL_ADDRESS_EXTRA = "INITIAL_ADDRESS_EXTRA"
 
         fun createIntent(source: Context, address: UserAddress?): Intent =
-                source.intentFor<AccountEditAddressActivity>().apply {
+                source.intentFor<AccountEditShippingAddressActivity>().apply {
                     address?.let { putExtra(INITIAL_ADDRESS_EXTRA, address) }
                 }
     }
 
-    @Inject lateinit var vmFactory: AccountEditViewModelFactory
+    @Inject lateinit var vmFactory: AccountEditShippingAddressViewModelFactory
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,7 +46,7 @@ class AccountEditAddressActivity : BaseActivity(R.layout.account_address_edit_ac
         }
     }
 
-    val listener = object : AccountEditViewModel.Listener {
+    val listener = object : AccountEditShippingAddressViewModel.Listener {
         override fun onFormValidated() {
             setResult(Activity.RESULT_OK)
             finish()

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressViewModel"/>
+    </data>
+
+    <android.support.design.widget.CoordinatorLayout
+        android:id="@+id/account_address_edit"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Toolbar -->
+        <android.support.design.widget.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <include layout="@layout/toolbar"/>
+        </android.support.design.widget.AppBarLayout>
+
+        <android.support.v4.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/value_24dp"
+                android:showDividers="middle"
+                android:divider="@drawable/divider_vertical_transparent_16dp"
+                validateWith="@{model.validator}">
+
+                <!-- Main address -->
+                <com.intermarche.moninter.ui.FormTextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                    app:isRequired="true"
+                    fieldValidator="@{model.addressValidator}">
+
+                    <android.support.design.widget.TextInputEditText
+                        style="@style/AppTheme.TextAppearance.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/account_address_edit_main"
+                        android:inputType="textPostalAddress"
+                        android:text="@={model.mainAddress}"
+                        />
+                </com.intermarche.moninter.ui.FormTextInputLayout>
+
+
+                <!-- Country -->
+                <com.intermarche.moninter.ui.FormTextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/account_address_edit_floor"
+                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                    app:isRequired="false">
+
+                    <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
+                        style="@style/AppTheme.TextAppearance.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        possibleValues="@{model.getFloorValues(context)}"
+                        selectedValue="@={model.floor}"/>
+
+                </com.intermarche.moninter.ui.FormTextInputLayout>
+
+                <!-- Post Box -->
+                <com.intermarche.moninter.ui.FormTextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                    app:isRequired="false">
+
+                    <android.support.design.widget.TextInputEditText
+                        style="@style/AppTheme.TextAppearance.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/account_address_edit_postbox"
+                        android:inputType="textPostalAddress"
+                        android:text="@={model.postBox}"
+                        />
+                </com.intermarche.moninter.ui.FormTextInputLayout>
+
+                <!-- Building -->
+                <com.intermarche.moninter.ui.FormTextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                    app:isRequired="false"
+                    fieldValidator="@{model.buildingValidator}">
+
+                    <android.support.design.widget.TextInputEditText
+                        style="@style/AppTheme.TextAppearance.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/account_address_edit_building"
+                        android:inputType="textPostalAddress"
+                        android:text="@={model.building}"
+                        />
+                </com.intermarche.moninter.ui.FormTextInputLayout>
+
+                <!-- Zipcode -->
+                <com.intermarche.moninter.ui.FormTextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                    fieldValidator="@{model.zipCodeValidator}"
+                    app:isRequired="true">
+
+                    <android.support.design.widget.TextInputEditText
+                        style="@style/AppTheme.TextAppearance.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/account_address_edit_zipcode"
+                        android:inputType="number"
+                        android:text="@={model.zipCode}"
+                        />
+                </com.intermarche.moninter.ui.FormTextInputLayout>
+
+                <!-- City -->
+                <com.intermarche.moninter.ui.FormTextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                    fieldValidator="@{model.cityValidator}"
+                    app:isRequired="true">
+
+                    <android.support.design.widget.TextInputEditText
+                        style="@style/AppTheme.TextAppearance.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/account_address_edit_city"
+                        android:inputType="textPostalAddress"
+                        android:text="@={model.city}"
+                        />
+                </com.intermarche.moninter.ui.FormTextInputLayout>
+
+                <!-- Country -->
+                <com.intermarche.moninter.ui.FormTextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/account_address_edit_country"
+                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                    app:isRequired="true"
+                    fieldValidator="@{model.countryValidator}">
+
+                    <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
+                        style="@style/AppTheme.TextAppearance.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        possibleValues="@{model.countries}"
+                        selectedValue="@={model.country}"/>
+
+                </com.intermarche.moninter.ui.FormTextInputLayout>
+
+                <com.intermarche.moninter.ui.widget.LoadingButton
+                    android:layout_width="match_parent"
+                    style="@style/AppTheme.Button"
+                    android:layout_height="wrap_content"
+                    android:text="@string/account_address_edit_save"
+                    android:onClick="@{() -> model.validate()}"
+                    loading="@{model.isSubmitting}"/>
+
+            </LinearLayout>
+        </android.support.v4.widget.NestedScrollView>
+    </android.support.design.widget.CoordinatorLayout>
+</layout>

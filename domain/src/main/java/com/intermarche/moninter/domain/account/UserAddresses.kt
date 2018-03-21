@@ -41,21 +41,16 @@ data class UserInfo(
         val homePhoneNumber: String? = null
 ) : Parcelable
 
-enum class Floor (val serverValue: String){
-    GROUND("rez de chaussée"),
-    FLOOR_1("1er étage"),
-    FLOOR_2("2ème étage"),
-    FLOOR_3("3ème étage"),
-    FLOOR_4("4ème étage"),
-    FLOOR_5("5ème étage"),
-    FLOOR_6("6ème étage"),
-    FLOOR_7("7ème étage"),
-    FLOOR_8("8ème étage"),
-    FLOOR_9("9ème étage"),
-    FLOOR_10_PLUS("10ème étage");
-
-    companion object {
-        private val floorPerServerValue =  values().associateBy { it.serverValue.toLowerCase() }
-        fun fromServerValue(serverValue: String?): Floor? = serverValue?.let { floorPerServerValue[it.toLowerCase()] }
-    }
+enum class Floor {
+    GROUND,
+    FLOOR_1,
+    FLOOR_2,
+    FLOOR_3,
+    FLOOR_4,
+    FLOOR_5,
+    FLOOR_6,
+    FLOOR_7,
+    FLOOR_8,
+    FLOOR_9,
+    FLOOR_10_PLUS;
 }

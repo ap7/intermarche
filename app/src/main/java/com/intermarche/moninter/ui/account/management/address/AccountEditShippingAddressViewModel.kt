@@ -14,19 +14,18 @@ import com.intermarche.moninter.ui.Field.CityField
 import com.intermarche.moninter.ui.Field.ControlledLengthField
 import com.intermarche.moninter.ui.Field.CountryField
 import com.intermarche.moninter.ui.Field.PostCodeField
-import com.intermarche.moninter.ui.Field.RequiredField
 import com.intermarche.moninter.ui.FormValidator
 
-class AccountEditViewModelFactory(private val countries: List<Country>) {
-    fun supply(initialAddress: UserAddress?) = AccountEditViewModel(countries, initialAddress)
+class AccountEditShippingAddressViewModelFactory(private val countries: List<Country>) {
+    fun supply(initialAddress: UserAddress?) = AccountEditShippingAddressViewModel(countries, initialAddress)
 }
 
 /**
  * Edit a user address.
  */
-class AccountEditViewModel(private val countries: List<Country>,
-                           private val initialAddress: UserAddress?,
-                           val validator: FormValidator = FormValidator()) : ViewModel() {
+class AccountEditShippingAddressViewModel(private val countries: List<Country>,
+                                          private val initialAddress: UserAddress?,
+                                          val validator: FormValidator = FormValidator()) : ViewModel() {
 
     val advice = ObservableField<String>(initialAddress?.addressInfo?.adviceForDeliveryMan)
     val building = ObservableField<String>(initialAddress?.addressInfo?.building)

@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendExistingSignUpCredentialsViewTag
 import com.intermarche.moninter.tools.analytics.sendSignUpCredentialsViewTag
 import com.intermarche.moninter.ui.Field.EmailField
 import com.intermarche.moninter.ui.Field.PasswordField
@@ -182,6 +183,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
                         goTo(LegacySignInActivity.createIntent(this@SignUpCredentialsBaseActivity), LOGIN_REQUEST_CODE)
                     }
                 }
+                if (isFirstStartup) tagManager.sendExistingSignUpCredentialsViewTag()
             }
             is InactiveAccountException -> {
                 alertDialog = showAlertDialog {

@@ -15,28 +15,44 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class ShoppingCartViewTest {
 
-    @Mock
-    private lateinit var filledView: FilledCartView
-    @Mock
-    private lateinit var emptyView: EmptyCartView
-    @Mock
-    private lateinit var footerView: FooterCartView
+    @Mock private lateinit var filledView: FilledCartView
+    @Mock private lateinit var emptyView: EmptyCartView
+    @Mock private lateinit var noEcommerceView: NoEcommerceCartView
+    @Mock private lateinit var footerView: FooterCartView
 
     private lateinit var cartView: ShoppingCartView
 
     @Before
     fun before() {
-        cartView = ShoppingCartView(filledView, emptyView, footerView, {})
+        cartView = ShoppingCartView(filledView, emptyView, noEcommerceView, footerView, {})
     }
 
     @Test
     fun should_display_empty_view() {
         // When
-        cartView.setData("0 €", "0", listOf())
+        cartView.setData("0 €", "0", listOf(), true)
 
         // Then
         then(emptyView).should(once()).show()
         then(emptyView).should(never()).hide()
+        then(noEcommerceView).should(never()).show()
+        then(noEcommerceView).should(once()).hide()
+        then(filledView).should(never()).show()
+        then(filledView).should(once()).hide()
+        then(footerView).should(never()).show()
+        then(footerView).should(once()).hide()
+    }
+
+    @Test
+    fun should_display_no_ecommerce_view() {
+        // When
+        cartView.setData("0 €", "0", listOf(), false)
+
+        // Then
+        then(noEcommerceView).should(never()).hide()
+        then(noEcommerceView).should(once()).show()
+        then(emptyView).should(never()).show()
+        then(emptyView).should(once()).hide()
         then(filledView).should(never()).show()
         then(filledView).should(once()).hide()
         then(footerView).should(never()).show()
@@ -46,7 +62,7 @@ class ShoppingCartViewTest {
     @Test
     fun should_display_filled_view() {
         // When
-        cartView.setData("3,14 €", "1 article", listOf(mock()))
+        cartView.setData("3,14 €", "1 article", listOf(mock()), true)
 
         // Then
         then(filledView).should(once()).show()
@@ -55,5 +71,7 @@ class ShoppingCartViewTest {
         then(footerView).should(never()).hide()
         then(emptyView).should(never()).show()
         then(emptyView).should(once()).hide()
+        then(noEcommerceView).should(never()).show()
+        then(noEcommerceView).should(once()).hide()
     }
 }

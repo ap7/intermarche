@@ -14,6 +14,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendExistingSignUpCredentialsViewTag
 import com.intermarche.moninter.tools.analytics.sendFirstSignUpCredentialsViewTag
+import com.intermarche.moninter.tools.analytics.sendFirstValidSignUpCredentialsViewTag
 import com.intermarche.moninter.tools.analytics.sendSignUpCredentialsViewTag
 import com.intermarche.moninter.tools.analytics.sendValidSignUpCredentialsViewTag
 import com.intermarche.moninter.ui.Field.EmailField
@@ -171,7 +172,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
                     .doOnSubscribe { progressButton.startAnimation() }
                     .doFinally { progressButton.revertAnimation() }
                     .subscribe({
-                                   if (isFirstStartup) tagManager.sendValidSignUpCredentialsViewTag()
+                                   tagManager.apply { if (isFirstStartup) sendFirstValidSignUpCredentialsViewTag() else sendValidSignUpCredentialsViewTag() }
                                    onValidationCallback()
                                },
                                { error -> handleError(error) })

@@ -192,6 +192,11 @@ class AtTagFactory {
                   name = "magasin_et_identifiant",
                   action = ACTION_VIEW),
 
+            AtTag(id = "Ref#34",
+                  level2 = 5,
+                  name = "magasin_et_identifiant_ok_virtuelle",
+                  action = ACTION_VIEW),
+
             AtTag(id = "Ref#35",
                   level2 = 5,
                   name = "identite_de_particulier",

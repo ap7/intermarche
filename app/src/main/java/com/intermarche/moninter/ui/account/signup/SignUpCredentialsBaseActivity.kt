@@ -13,6 +13,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendExistingSignUpCredentialsViewTag
+import com.intermarche.moninter.tools.analytics.sendFirstSignUpCredentialsViewTag
 import com.intermarche.moninter.tools.analytics.sendSignUpCredentialsViewTag
 import com.intermarche.moninter.tools.analytics.sendValidSignUpCredentialsViewTag
 import com.intermarche.moninter.ui.Field.EmailField
@@ -118,7 +119,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(this::storeObtained)
-        if (isFirstStartup) tagManager.sendSignUpCredentialsViewTag()
+        tagManager.apply { if (isFirstStartup) sendFirstSignUpCredentialsViewTag() else sendSignUpCredentialsViewTag() }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

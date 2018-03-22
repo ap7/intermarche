@@ -7,10 +7,11 @@ import android.databinding.ObservableField
 import android.support.annotation.VisibleForTesting
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
-import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.Field.AddressField
 import com.intermarche.moninter.ui.Field.BuildingField
 import com.intermarche.moninter.ui.Field.CityField
@@ -21,13 +22,13 @@ import io.reactivex.disposables.CompositeDisposable
 
 class AccountEditBillingAddressViewModelFactory(private val countries: List<Country>, private val updateInteractor: UpdateUserBillingAddressInteractor) {
 
-    fun supply(initialAddress: UserAddress): AccountEditBillingAddressViewModel = AccountEditBillingAddressViewModel(countries, updateInteractor, initialAddress)
+    fun supply(initialAddress: BillingAddress): AccountEditBillingAddressViewModel = AccountEditBillingAddressViewModel(countries, updateInteractor, initialAddress)
 
 }
 
 class AccountEditBillingAddressViewModel(countries: List<Country>,
                                          private val updateInteractor: UpdateUserBillingAddressInteractor,
-                                         initialAddress: UserAddress,
+                                         initialAddress: BillingAddress,
                                          @VisibleForTesting val validator: FormValidator = FormValidator()) : ViewModel() {
 
     private val compositeDisposable = CompositeDisposable()
@@ -36,13 +37,13 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
      * Exposed form fields
      * *********************************************/
 
-    val building = ObservableField<String>(initialAddress.addressInfo.building)
-    val city = ObservableField<String>(initialAddress.addressInfo.cityName)
-    val country = ObservableField<Country>(initialAddress.addressInfo.country)
-    val floor = ObservableField<Floor>(initialAddress.addressInfo.floor)
-    val mainAddress = ObservableField<String>(initialAddress.addressInfo.mainAddress)
-    val postBox = ObservableField<String>(initialAddress.addressInfo.postBox)
-    val zipCode = ObservableField<String>(initialAddress.addressInfo.zipCode)
+    val building = ObservableField<String>(initialAddress.building)
+    val city = ObservableField<String>(initialAddress.city)
+    val country = ObservableField<Country>(initialAddress.country)
+    val floor = ObservableField<Floor>(initialAddress.floor)
+    val mainAddress = ObservableField<String>(initialAddress.address)
+    val postBox = ObservableField<String>(initialAddress.sublocality)
+    val zipCode = ObservableField<String>(initialAddress.zipCode)
 
     val isSubmitting = ObservableBoolean(false)
 
@@ -69,7 +70,7 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
         if (validator.validateForm()) {
             isSubmitting.set(true)
 
-            updateInteractor.forceUpdateAddress(
+            compositeDisposable += updateInteractor.forceUpdateAddress(
                     mainAddress = mainAddress.get(),
                     floor = floor.get(),
                     country = country.get(),

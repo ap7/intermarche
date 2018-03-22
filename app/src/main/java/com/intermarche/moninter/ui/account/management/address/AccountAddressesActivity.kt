@@ -8,6 +8,7 @@ import android.support.design.widget.Snackbar
 import android.support.v7.widget.DividerItemDecoration
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressesActivityBinding
+import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendAccountAddressesViewTag
@@ -85,8 +86,8 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
             goTo(AccountCompletionActivity.createIntent(this@AccountAddressesActivity), COMPLETE_FORM_REQUEST_CODE)
         }
 
-        override fun onEditBillingAddress(userAddress: UserAddress) {
-            goTo(AccountEditBillingAddressActivity.createIntent(this@AccountAddressesActivity, userAddress), EDIT_ADDRESS_REQUEST_CODE)
+        override fun onEditBillingAddress(billingAddress: BillingAddress) {
+            goTo(AccountEditBillingAddressActivity.createIntent(this@AccountAddressesActivity, billingAddress), EDIT_ADDRESS_REQUEST_CODE)
         }
 
         override fun onEditShippingAddress(userAddress: UserAddress) {

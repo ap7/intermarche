@@ -12,7 +12,7 @@ data class Account(val isPro: Boolean,
                    val birthDate: String?,
                    val phone: String?,
                    val cellPhone: String?,
-                   val address: Address?,
+                   val address: BillingAddress?,
                    val optins: Optins?,
                    val corporation: Corporation?,
                    val storeId: String?,
@@ -41,13 +41,5 @@ data class Account(val isPro: Boolean,
     data class Corporation(val companyName: String, val siren: String)
 
     data class LoyaltyCard(val cardNumber: String, val storeId: String)
-
-    data class Address(val address: String,
-                       val zipCode: String,
-                       val city: String,
-                       val country: Country,
-                       val building: String?,
-                       val sublocality: String?,
-                       val floor: Floor?)
 
 }

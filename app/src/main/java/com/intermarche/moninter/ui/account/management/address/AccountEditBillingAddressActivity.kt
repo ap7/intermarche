@@ -7,7 +7,7 @@ import android.os.Bundle
 import android.support.design.widget.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressBillingEditActivityBinding
-import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
@@ -25,7 +25,7 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
     companion object {
         private const val INITIAL_BILLING_ADDRESS_EXTRA = "INITIAL_BILLING_ADDRESS_EXTRA"
 
-        fun createIntent(context: Context, billingAddress: UserAddress): Intent {
+        fun createIntent(context: Context, billingAddress: BillingAddress): Intent {
             return context.intentFor<AccountEditBillingAddressActivity>().apply {
                 putExtra(INITIAL_BILLING_ADDRESS_EXTRA, billingAddress)
             }

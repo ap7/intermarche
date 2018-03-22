@@ -4,6 +4,7 @@ import com.intermarche.moninter.data.network.account.management.UserAddressesJso
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.AccountRequest
+import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.Floor.FLOOR_1
 import com.intermarche.moninter.domain.account.Floor.FLOOR_10_PLUS
@@ -34,7 +35,7 @@ internal fun AccountJson.toAccount(genders: List<Account.Gender>, countries: Lis
     val isLoyaltyPending = loyaltyCardStatus in arrayOf(STATUS_CARD_ON_GOING, STATUS_CARD_ASKED)
 
     val address = if (address != null && postCode != null && city != null && countries.find { it.code == country } != null)
-        Account.Address(address, postCode, city, countries.find { it.code == country }!!, building, sublocality, floor?.toFloor()) else null
+        BillingAddress(address, postCode, city, countries.find { it.code == country }!!, building, sublocality, floor?.toFloor()) else null
 
     return Account(
             storeId = storeId,

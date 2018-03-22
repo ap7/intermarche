@@ -11,8 +11,8 @@ import com.intermarche.moninter.ui.Field.CityField
 import com.intermarche.moninter.ui.Field.CountryField
 import com.intermarche.moninter.ui.Field.PostCodeField
 import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressViewModel.Listener
-import com.intermarche.moninter.ui.checkout.shipping.Data.fullAddress
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
@@ -46,7 +46,7 @@ class AccountEditBillingAddressViewModelTest {
     @Test
     fun should_get_correct_validators_and_init_with_address_field_values_when_model_is_up() {
         // Given
-        val initialAddress = fullAddress
+        val initialAddress = onlineAccount.address!!
 
         // When
         val viewModel = AccountEditBillingAddressViewModel(
@@ -57,12 +57,12 @@ class AccountEditBillingAddressViewModelTest {
         )
 
         // Then
-        assertThat(viewModel.city.get()).isEqualTo(initialAddress.addressInfo.cityName)
-        assertThat(viewModel.zipCode.get()).isEqualTo(initialAddress.addressInfo.zipCode)
-        assertThat(viewModel.country.get()).isEqualTo(initialAddress.addressInfo.country)
-        assertThat(viewModel.floor.get()).isEqualTo(initialAddress.addressInfo.floor)
-        assertThat(viewModel.postBox.get()).isEqualTo(initialAddress.addressInfo.postBox)
-        assertThat(viewModel.building.get()).isEqualTo(initialAddress.addressInfo.building)
+        assertThat(viewModel.city.get()).isEqualTo(initialAddress.city)
+        assertThat(viewModel.zipCode.get()).isEqualTo(initialAddress.zipCode)
+        assertThat(viewModel.country.get()).isEqualTo(initialAddress.country)
+        assertThat(viewModel.floor.get()).isEqualTo(initialAddress.floor)
+        assertThat(viewModel.postBox.get()).isEqualTo(initialAddress.sublocality)
+        assertThat(viewModel.building.get()).isEqualTo(initialAddress.building)
 
         assertThat(viewModel.addressValidator).isInstanceOf(AddressField::class.java)
         assertThat(viewModel.buildingValidator).isInstanceOf(BuildingField::class.java)
@@ -75,7 +75,7 @@ class AccountEditBillingAddressViewModelTest {
     @Test
     fun should_go_loading_when_validation_succeeded() {
         // Given
-        val initialAddress = fullAddress
+        val initialAddress = onlineAccount.address!!
         val viewModel = AccountEditBillingAddressViewModel(
                 countries = countries,
                 updateInteractor = updateInteractor,
@@ -92,20 +92,20 @@ class AccountEditBillingAddressViewModelTest {
         // Then
         assertThat(viewModel.isSubmitting.get()).isTrue()
         verify(updateInteractor).forceUpdateAddress(
-                eq(initialAddress.addressInfo.mainAddress!!),
-                eq(initialAddress.addressInfo.building),
-                eq(initialAddress.addressInfo.cityName),
-                eq(initialAddress.addressInfo.country),
-                eq(initialAddress.addressInfo.floor),
-                eq(initialAddress.addressInfo.zipCode),
-                eq(initialAddress.addressInfo.postBox)
+                eq(initialAddress.address),
+                eq(initialAddress.building),
+                eq(initialAddress.city),
+                eq(initialAddress.country),
+                eq(initialAddress.floor),
+                eq(initialAddress.zipCode),
+                eq(initialAddress.sublocality)
         )
     }
 
     @Test
     fun should_not_call_interactor_when_validation_failed() {
         // Given
-        val initialAddress = fullAddress
+        val initialAddress = onlineAccount.address!!
         val viewModel = AccountEditBillingAddressViewModel(
                 countries = countries,
                 updateInteractor = updateInteractor,
@@ -125,7 +125,7 @@ class AccountEditBillingAddressViewModelTest {
     @Test
     fun should_invoke_listener_when_submission_failed() {
         // Given
-        val initialAddress = fullAddress
+        val initialAddress = onlineAccount.address!!
         val viewModel = AccountEditBillingAddressViewModel(
                 countries = countries,
                 updateInteractor = updateInteractor,
@@ -151,7 +151,7 @@ class AccountEditBillingAddressViewModelTest {
     @Test
     fun should_invoke_listener_when_submission_succeeded() {
         // Given
-        val initialAddress = fullAddress
+        val initialAddress = onlineAccount.address!!
         val viewModel = AccountEditBillingAddressViewModel(
                 countries = countries,
                 updateInteractor = updateInteractor,

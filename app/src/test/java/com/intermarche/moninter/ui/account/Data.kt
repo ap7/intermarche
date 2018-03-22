@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account
 
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
@@ -49,7 +50,7 @@ object Data {
             isPro = false,
             email = "email",
             password = "password",
-            address = Account.Address("Address", "zipcode", "city", country, null, null, null),
+            address = BillingAddress("Address", "zipcode", "city", country, null, null, null),
             birthDate = "birthdate",
             cellPhone = "cellphone",
             corporation = Account.Corporation("companyName", "siren"),

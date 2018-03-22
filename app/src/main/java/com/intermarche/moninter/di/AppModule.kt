@@ -42,6 +42,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
@@ -72,7 +73,8 @@ import com.intermarche.moninter.ui.account.management.AccountAuthenticationViewM
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
-import com.intermarche.moninter.ui.account.management.address.AccountEditViewModelFactory
+import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressViewModelFactory
+import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
@@ -453,8 +455,14 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideEditAddressViewModelFactory(countries: List<Country>): AccountEditViewModelFactory {
-        return AccountEditViewModelFactory(countries)
+    fun provideEditShippingAddressViewModelFactory(countries: List<Country>): AccountEditShippingAddressViewModelFactory {
+        return AccountEditShippingAddressViewModelFactory(countries)
+    }
+
+    @Provides
+    @Singleton
+    fun provideEditBillingAddressViewModelFactory(countries: List<Country>, updateInteractor: UpdateUserBillingAddressInteractor): AccountEditBillingAddressViewModelFactory {
+        return AccountEditBillingAddressViewModelFactory(countries, updateInteractor)
     }
 
     @Provides

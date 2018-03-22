@@ -30,7 +30,7 @@ class AccountEditViewModelTest {
     @Test
     fun should_trigger_form_validation_when_validate() {
         // Given
-        val viewModel = AccountEditViewModel(countries = countries, initialAddress = null, validator = formValidator)
+        val viewModel = AccountEditShippingAddressViewModel(countries = countries, initialAddress = null, validator = formValidator)
         given(formValidator.validateForm()).willReturn(true)
 
         // When
@@ -52,7 +52,7 @@ class AccountEditViewModelTest {
         val initialAddress = fullAddress
 
         // When
-        val viewModel = AccountEditViewModel(countries = countries, initialAddress = initialAddress, validator = formValidator)
+        val viewModel = AccountEditShippingAddressViewModel(countries = countries, initialAddress = initialAddress, validator = formValidator)
 
         // Then
         assertThat(viewModel.advice.get()).isEqualTo(initialAddress.addressInfo.adviceForDeliveryMan)

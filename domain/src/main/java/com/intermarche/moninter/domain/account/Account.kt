@@ -47,6 +47,7 @@ data class Account(val isPro: Boolean,
                        val city: String,
                        val country: Country,
                        val building: String?,
-                       val sublocality: String?)
+                       val sublocality: String?,
+                       val floor: Floor?)
 
 }

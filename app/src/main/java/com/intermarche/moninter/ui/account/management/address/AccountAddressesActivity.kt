@@ -86,11 +86,11 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
         }
 
         override fun onEditBillingAddress(userAddress: UserAddress) {
-            goTo(AccountCompletionActivity.createIntent(this@AccountAddressesActivity), COMPLETE_FORM_REQUEST_CODE)
+            goTo(AccountEditBillingAddressActivity.createIntent(this@AccountAddressesActivity, userAddress), EDIT_ADDRESS_REQUEST_CODE)
         }
 
         override fun onEditShippingAddress(userAddress: UserAddress) {
-            goTo(AccountEditAddressActivity.createIntent(this@AccountAddressesActivity, userAddress), EDIT_ADDRESS_REQUEST_CODE)
+            goTo(AccountEditShippingAddressActivity.createIntent(this@AccountAddressesActivity, userAddress), EDIT_ADDRESS_REQUEST_CODE)
         }
     }
 

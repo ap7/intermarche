@@ -8,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView.OnItemClickListener
+import android.widget.AutoCompleteTextView.Validator
 import android.widget.BaseAdapter
 import android.widget.Filter
 import android.widget.Filterable
@@ -18,12 +19,18 @@ import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 @BindingAdapter("possibleValues")
 fun setPossibleValues(view: AutoCompleteSpinner, possibleValues: List<Pair<Any, String>>) {
     view.setAdapter(AutoCompleteSpinnerBindingAdapter(view.context, possibleValues))
+    view.validator = object : Validator {
+        override fun fixText(invalidText: CharSequence?): CharSequence = ""
+
+        override fun isValid(text: CharSequence?): Boolean {
+            return possibleValues.any { it.second.toLowerCase() == text?.toString()?.toLowerCase() }
+        }
+    }
 }
 
 @BindingAdapter(value = ["selectedValue", "onChange"], requireAll = false)
 fun bindSpinnerData(view: AutoCompleteSpinner, newSelectedValue: Any?, changeListener: InverseBindingListener?) {
     view.onItemClickListener = OnItemClickListener { _, _, _, _ -> changeListener?.onChange() }
-
     if (newSelectedValue != null) {
         val pos = (view.adapter as AutoCompleteSpinnerBindingAdapter).possibleValues.find { it.first == newSelectedValue }
         if (view.text.toString() != pos?.second) {

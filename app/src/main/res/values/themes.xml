@@ -46,6 +46,7 @@
         <item name="android:textColor">@color/intermarche_red</item>
         <item name="android:buttonStyle">@style/Widget.AppCompat.Button.Borderless.Colored</item>
         <item name="buttonStyle">@style/Widget.AppCompat.Button.Borderless.Colored</item>
+        <item name="android:listDivider">@drawable/recyclerview_horizontal_divider</item>
     </style>
 
     <style name="AppTheme.Dialog.Alert" parent="ThemeOverlay.AppCompat.Dialog.Alert">
@@ -53,6 +54,7 @@
         <item name="android:textColor">@color/intermarche_red</item>
         <item name="android:buttonStyle">@style/Widget.AppCompat.Button.Borderless.Colored</item>
         <item name="buttonStyle">@style/Widget.AppCompat.Button.Borderless.Colored</item>
+        <item name="android:listDivider">@drawable/recyclerview_horizontal_divider</item>
     </style>
 
     <style name="AppTheme.Modal" parent="AppTheme">

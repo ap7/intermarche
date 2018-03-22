@@ -46,6 +46,8 @@ class AccountOrdersViewModel(val resources: AndroidResources, context: Context, 
 
     interface Listener {
         fun onClick(order: OrderPlaced)
+        fun onDisplayEmptyState()
+        fun onDisplayOrders()
     }
 
     //================================================
@@ -78,10 +80,12 @@ class AccountOrdersViewModel(val resources: AndroidResources, context: Context, 
                 .subscribe({ orders ->
                                ordersViewModel.clear()
                                if (orders.isEmpty()) {
+                                   listener?.onDisplayEmptyState()
                                    emptyStateViewModel.set(EmptyStateViewModel(R.string.account_orders_no_history_main_text,
                                                                                R.drawable.ic_cart_empty,
                                                                                R.string.account_orders_no_history_secondary_text))
                                } else {
+                                   listener?.onDisplayOrders()
                                    val (onGoingOrders, finishedOrders) = orders.partition { it.isActive }
                                    ordersViewModel.apply {
                                        if (onGoingOrders.isNotEmpty()) add(ListHeaderViewModel(R.string.account_orders_ongoing))

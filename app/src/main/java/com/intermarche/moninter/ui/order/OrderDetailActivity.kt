@@ -8,6 +8,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendAccountOrderDetailViewTag
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.addEventToCalendar
@@ -30,6 +32,8 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
     }
 
     @Inject lateinit var viewModel: OrderDetailViewModel
+    @Inject lateinit var tagManager: TagManager
+
 
     private val disposables = CompositeDisposable()
     private var dialog: AlertDialog? = null
@@ -51,6 +55,11 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         }
         toolbar?.setNavigationOnClickListener { finish() }
         viewManager.setData(order)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        tagManager.sendAccountOrderDetailViewTag()
     }
 
     override fun onPause() {

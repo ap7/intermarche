@@ -10,6 +10,7 @@ import com.intermarche.moninter.tools.analytics.TagParam.SELECTED_STORE_PICKUP_M
 import com.intermarche.moninter.tools.analytics.TagParam.SELECTED_STORE_ZIP_CODE
 import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.ACTION_VIEW
 import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.NAVIGATION
+import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.TOUCH
 
 
 class AtTagFactory {
@@ -67,6 +68,12 @@ class AtTagFactory {
                   userCategId = -1,
                   customVarApps = defaultCustomVarApps),
 
+            AtTag(id = "Ref#14",
+                  level2 = 3,
+                  chapter1 = "accueil_mon_compte",
+                  name = "me_connecter",
+                  action = TOUCH),
+
             AtTag(id = "Ref#15",
                   level2 = 3,
                   name = "identification",
@@ -83,6 +90,12 @@ class AtTagFactory {
                   userId = "USER_ID",
                   userCategId = -1,
                   customVarApps = defaultCustomVarApps),
+
+            AtTag(id = "Ref#17",
+                  level2 = 3,
+                  chapter1 = "accueil_mon_compte",
+                  name = "me_deconnecter",
+                  action = TOUCH),
 
             AtTag(id = "Ref#18",
                   level2 = 3,
@@ -144,6 +157,25 @@ class AtTagFactory {
                   level2 = 3,
                   chapter1 = "commandes",
                   name = "liste_des_commandes_vide",
+                  action = ACTION_VIEW,
+                  userId = "USER_ID",
+                  userCategId = -1,
+                  customVarApps = defaultCustomVarApps),
+
+            AtTag(id = "Ref#24",
+                  level2 = 3,
+                  chapter1 = "commandes",
+                  name = "recapitulatif_commande",
+                  action = ACTION_VIEW,
+                  userId = "USER_ID",
+                  userCategId = -1,
+                  customVarApps = defaultCustomVarApps),
+
+            AtTag(id = "Ref#27",
+                  level2 = 3,
+                  chapter1 = "infos",
+                  chapter2 = "aide_et_contact",
+                  name = "accueil_aide_et_contact",
                   action = ACTION_VIEW,
                   userId = "USER_ID",
                   userCategId = -1,

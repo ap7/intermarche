@@ -16,6 +16,8 @@ class TagManager(private val tagSender: TagSender, private val tagContext: TagCo
 //================================================
 
 fun TagManager.sendAppLaunchTag() = this.send(TagReference.APP_LAUNCH)
+fun TagManager.sendAppGoesBackgroundTag() = this.send(TagReference.APP_GOES_BACKGROUND)
+fun TagManager.sendAppGoesForegroundTag() = this.send(TagReference.APP_GOES_FOREGROUND)
 fun TagManager.sendAccountAuthenticationViewTag() = this.send(TagReference.ACCOUNT_AUTHENTICATION_VIEW)
 fun TagManager.sendAuthenticationViewTag() = this.send(TagReference.AUTHENTICATION_VIEW)
 fun TagManager.sendAccountHomeViewTag() = this.send(TagReference.ACCOUNT_HOME_VIEW)

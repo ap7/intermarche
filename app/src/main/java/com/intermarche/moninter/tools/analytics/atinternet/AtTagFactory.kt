@@ -34,6 +34,22 @@ class AtTagFactory {
                   userCategId = -1,
                   customVarApps = defaultCustomVarApps),
 
+            AtTag(id = "Ref#3",
+                  level2 = 1,
+                  name = "arriere_plan",
+                  action = ACTION_VIEW,
+                  userId = "USER_ID",
+                  userCategId = -1,
+                  customVarApps = defaultCustomVarApps),
+
+            AtTag(id = "Ref#4",
+                  level2 = 1,
+                  name = "premier_plan",
+                  action = ACTION_VIEW,
+                  userId = "USER_ID",
+                  userCategId = -1,
+                  customVarApps = defaultCustomVarApps),
+
             AtTag(id = "Ref#7",
                   level2 = 7,
                   name = "bouton_magasin",

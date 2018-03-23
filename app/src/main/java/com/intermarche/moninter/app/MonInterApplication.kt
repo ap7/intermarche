@@ -6,6 +6,7 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
 import io.fabric.sdk.android.Fabric
@@ -30,6 +31,7 @@ class MonInterApplication : BuildTypeApplication() {
 
     inner class AppInitializer {
         @Inject lateinit var productCategoryRefreshStrategy: ProductCategoryRefreshStrategy
+        @Inject lateinit var tagManager: TagManager
 
         init {
             injector.appComponent().inject(this)
@@ -37,6 +39,7 @@ class MonInterApplication : BuildTypeApplication() {
 
         fun init() {
             productCategoryRefreshStrategy.refreshProductCategories()
+            registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
         }
     }
 }

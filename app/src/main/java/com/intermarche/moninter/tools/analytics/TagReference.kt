@@ -3,6 +3,8 @@ package com.intermarche.moninter.tools.analytics
 enum class TagReference(val id: String) {
     APP_LAUNCH("Ref#1"),
     CLOSE_APP("Ref#2"),
+    APP_GOES_BACKGROUND("Ref#3"),
+    APP_GOES_FOREGROUND("Ref#4"),
     BOTTOM_BAR_STORE_NAVIGATION("Ref#7"),
     BOTTOM_BAR_SHELVES_NAVIGATION("Ref#8"),
     BOTTOM_BAR_FAVOURITES_NAVIGATION("Ref#9"),

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.utils
 
 import android.app.Activity
+import android.app.DatePickerDialog
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
@@ -20,6 +21,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.ui.RouterActivity
+import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
+import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 
 
@@ -129,4 +132,19 @@ fun Context.addEventToCalendar(title: String, startDate: ZonedDateTime, endDate:
                           .putExtra(CalendarContract.Events.TITLE, title)
                           .putExtra(CalendarContract.Events.EVENT_LOCATION, location)
                           .putExtra(CalendarContract.Events.AVAILABILITY, availability))
+}
+
+fun Context.showLegalBirthDatePicker(listener: DatePickerDialog.OnDateSetListener, birthDate: LocalDate? = null): DatePickerDialog {
+    return (birthDate ?: legalSubscriptionBirthDate).let { date ->
+        DatePickerDialog(this,
+                         R.style.AppTheme_DatePickerDialog_Spinners,
+                         listener,
+                         date.year,
+                         date.monthValue.minus(1),
+                         date.dayOfMonth).apply {
+            setTitle(R.string.full_form_field_birthdate)
+            datePicker.maxDate = legalSubscriptionBirthDate.toEpochMilli()
+            show()
+        }
+    }
 }

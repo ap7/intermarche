@@ -41,6 +41,7 @@ class LoyaltyDeleteActivity : BaseActivity(R.layout.loyalty_delete) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
 
     override fun onResume() {
@@ -70,6 +71,8 @@ class LoyaltyDeleteActivity : BaseActivity(R.layout.loyalty_delete) {
         super.onPause()
         disposable?.dispose()
     }
+
+    override fun onSupportNavigateUp() = finish().let { true }
 }
 
 class LoyaltyDeleteViewModel @Inject constructor(private val loyaltyRepository: LoyaltyRepository,

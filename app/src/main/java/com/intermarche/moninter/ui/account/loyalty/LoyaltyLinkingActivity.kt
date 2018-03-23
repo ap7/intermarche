@@ -33,8 +33,8 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.showLegalBirthDatePicker
 import com.intermarche.moninter.utils.text
-import com.intermarche.moninter.utils.toEpochMilli
 import io.reactivex.disposables.CompositeDisposable
 import org.threeten.bp.Month
 import timber.log.Timber
@@ -74,6 +74,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
     private val compositeDisposable = CompositeDisposable()
     private var alertDialog: AlertDialog? = null
+    private var datePickerDialog: DatePickerDialog? = null
 
     //================================================
     // Lifecycle
@@ -113,6 +114,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     override fun onPause() {
         super.onPause()
         alertDialog?.dismiss()
+        datePickerDialog?.dismiss()
         compositeDisposable.clear()
     }
 
@@ -219,19 +221,8 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     }
 
     private fun showBirthDatePicker(listener: OnDateSetListener) {
-        val legalSubscriptionBirthDate = viewModel.legalSubscriptionBirthDate
-        val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(viewModel.form.birthDate!!) }
-
-        (birthDate ?: legalSubscriptionBirthDate).let { date ->
-            DatePickerDialog(this,
-                             listener,
-                             date.year,
-                             date.monthValue.minus(1),
-                             date.dayOfMonth).apply {
-                datePicker.maxDate = legalSubscriptionBirthDate.toEpochMilli()
-                show()
-            }
-        }
+        val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(it) }
+        datePickerDialog = showLegalBirthDatePicker(listener, birthDate)
     }
 
     private fun showStoreUpdatedDialog() {
@@ -243,13 +234,14 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     }
 }
 
-internal fun Throwable.toMessage(context: Context): String
-        = context.getString(when (this) {
-                                is LoyaltyException -> when (type) {
-                                    LoyaltyException.Type.BAD_MATCHING -> R.string.loyalty_form_error_dialog_verify_msg_bad_matching
-                                    LoyaltyException.Type.CANCELED -> R.string.loyalty_form_error_dialog_verify_msg_canceled
-                                    LoyaltyException.Type.UNKNOWN_CARD -> R.string.loyalty_form_error_dialog_verify_msg_wrong_car_number
-                                }
-                                is ServiceUnavailableException -> R.string.loyalty_form_error_dialog_verify_msg_unavailable
-                                else -> R.string.loyalty_form_error_dialog_verify_msg
-                            })
+internal fun Throwable.toMessage(context: Context): String {
+    return context.getString(when (this) {
+                                 is LoyaltyException -> when (type) {
+                                     LoyaltyException.Type.BAD_MATCHING -> R.string.loyalty_form_error_dialog_verify_msg_bad_matching
+                                     LoyaltyException.Type.CANCELED -> R.string.loyalty_form_error_dialog_verify_msg_canceled
+                                     LoyaltyException.Type.UNKNOWN_CARD -> R.string.loyalty_form_error_dialog_verify_msg_wrong_car_number
+                                 }
+                                 is ServiceUnavailableException -> R.string.loyalty_form_error_dialog_verify_msg_unavailable
+                                 else -> R.string.loyalty_form_error_dialog_verify_msg
+                             })
+}

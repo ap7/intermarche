@@ -3,8 +3,6 @@ package com.intermarche.moninter.ui.account.loyalty
 import android.app.DatePickerDialog
 import android.app.DatePickerDialog.OnDateSetListener
 import android.content.Context
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.view.MenuItem
 import android.widget.ArrayAdapter
@@ -33,14 +31,14 @@ import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.set
+import com.intermarche.moninter.utils.showLegalBirthDatePicker
 import com.intermarche.moninter.utils.text
-import com.intermarche.moninter.utils.toEpochMilli
 import org.threeten.bp.Month
 import java.util.Locale
 import javax.inject.Inject
 
 
-class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.full_form_layout) {
+class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activity) {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<LoyaltyFormActivity>()
@@ -71,12 +69,18 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.full_form_layout) {
     private val button by bindView<Button>(R.id.full_form_next_button)
 
     private val formValidator = FormValidator()
+    private var dialog: DatePickerDialog? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
         super.onCreate(savedInstanceState)
         formValidator.setFormRootView(scrollView)
         initFormFields()
+    }
+
+    override fun onPause() {
+        dialog?.dismiss()
+        super.onPause()
     }
 
     private fun initFormFields() {
@@ -218,20 +222,8 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.full_form_layout) {
     }
 
     private fun showBirthDatePicker(listener: OnDateSetListener) {
-        val legalSubscriptionBirthDate = viewModel.legalSubscriptionBirthDate
-        val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(viewModel.form.birthDate!!) }
-
-        (birthDate ?: legalSubscriptionBirthDate).let { date ->
-            DatePickerDialog(this,
-                             R.style.AppTheme_DatePickerDialog_Spinners,
-                             listener,
-                             date.year,
-                             date.monthValue.minus(1),
-                             date.dayOfMonth).apply {
-                datePicker.maxDate = legalSubscriptionBirthDate.toEpochMilli()
-                show()
-            }
-        }
+        val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(it) }
+        dialog = showLegalBirthDatePicker(listener, birthDate)
     }
 
     private fun attemptNext() {

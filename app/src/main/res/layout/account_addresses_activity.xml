@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:bind="http://schemas.android.com/apk/res-auto">
+        xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
 
@@ -31,7 +30,6 @@
         <android.support.v7.widget.RecyclerView
             autobind="@{model.addressItems}"
             itemDecoration="@{decorations}"
-            visible="@{model.emptyState == null}"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
@@ -45,16 +43,6 @@
             android:indeterminate="true"
             app:layout_anchor="@id/toolbar"
             app:layout_anchorGravity="bottom"/>
-
-        <!-- Empty states -->
-
-        <include
-            layout="@layout/commons_empty_state"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            bind:model="@{model.emptyState}"
-            />
 
     </android.support.design.widget.CoordinatorLayout>
 

@@ -4,8 +4,18 @@ import android.os.Parcelable
 import com.intermarche.moninter.domain.account.Account.Country
 import kotlinx.android.parcel.Parcelize
 
-data class UserAddresses(val billingAddresses: List<UserAddress>,
-                         val shippingAddresses: List<UserAddress>)
+data class UserAddresses(
+        @Deprecated("Use Account's nested address instead") val billingAddresses: List<UserAddress>,
+        val shippingAddresses: List<UserAddress>)
+
+@Parcelize
+data class BillingAddress(val address: String,
+                          val zipCode: String,
+                          val city: String,
+                          val country: Country,
+                          val building: String?,
+                          val sublocality: String?,
+                          val floor: Floor?) : Parcelable
 
 @Parcelize
 data class UserAddress(
@@ -15,6 +25,7 @@ data class UserAddress(
         val addressInfo: UserAddressInfo,
         val userInfo: UserInfo
 ) : Parcelable
+
 
 @Parcelize
 data class UserAddressInfo(

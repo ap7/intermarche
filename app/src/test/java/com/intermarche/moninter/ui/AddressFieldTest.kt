@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.Field.AddressField
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.ui.Field.AddressField
 import com.intermarche.moninter.utils.Either
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -30,5 +30,18 @@ class AddressFieldTest {
     fun should_exotic_address_be_invalid() {
         Truth.assertThat(AddressField.validate("#", true))
                 .isEqualTo(Either(false, R.string.signup_error_address))
+    }
+
+    @Test
+    fun should_address_be_valid_when_having_non_secable_spaces() {
+        // Given
+        val addressWithUnsecableSpaces = "60 RUE DE CHALIGNY" // Has unsecable chars
+
+        // When
+        val validated = AddressField.validate(addressWithUnsecableSpaces, true)
+
+        // Then
+        Truth.assertThat(validated.value).isTrue()
+
     }
 }

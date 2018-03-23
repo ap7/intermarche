@@ -4,6 +4,7 @@ import com.atinternet.tracker.ATInternet
 import com.atinternet.tracker.CustomVar.CustomVarType
 import com.atinternet.tracker.Gesture
 import com.atinternet.tracker.Screen
+import com.atinternet.tracker.SetConfigCallback
 import com.intermarche.moninter.tools.analytics.TagParam
 import com.intermarche.moninter.tools.analytics.TagProvider
 import com.intermarche.moninter.tools.analytics.TagReference
@@ -14,7 +15,7 @@ import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.TOUCH
 
 class AtTagProvider : TagProvider() {
 
-    private val tracker = ATInternet.getInstance().defaultTracker!!
+    private val tracker = ATInternet.getInstance().defaultTracker!!.apply { setConfig("enableCrashDetection", true, SetConfigCallback { }) }
     private val tagFactory = AtTagFactory()
 
     //================================================

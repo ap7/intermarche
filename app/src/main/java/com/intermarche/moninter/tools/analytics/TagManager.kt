@@ -30,6 +30,8 @@ fun TagManager.sendAccountOrdersEmptyViewTag() = this.send(TagReference.ACCOUNT_
 fun TagManager.sendAccountOrderDetailViewTag() = this.send(TagReference.ACCOUNT_ORDER_DETAIL_VIEW)
 fun TagManager.sendAccountHelpAndContactViewTag() = this.send(TagReference.ACCOUNT_HELP_CONTACT_VIEW)
 fun TagManager.sendPartAccountCreationPartViewTag() = this.send(TagReference.PART_ACCOUNT_CREATION_VIEW)
+fun TagManager.sendStep1ProAccountCreationViewTag() = send(TagReference.ACCOUNT_SIGN_UP_PRO_STEP1_VIEW)
+fun TagManager.sendStep2ProAccountCreationViewTag() = send(TagReference.ACCOUNT_SIGN_UP_PRO_STEP2_VIEW)
 fun TagManager.sendEmptyCartViewTag() = this.send(TagReference.CART_EMPTY_VIEW)
 fun TagManager.sendStoreDetailViewTag(id: String,
                                       name: String,
@@ -53,4 +55,9 @@ fun TagManager.sendShelvesBottomBarNavigationTag() = send(TagReference.BOTTOM_BA
 fun TagManager.sendFavouritesBottomBarNavigationTag() = send(TagReference.BOTTOM_BAR_FAVOURITES_NAVIGATION)
 fun TagManager.sendLoyaltyBottomBarNavigationTag() = send(TagReference.BOTTOM_BAR_LOYALTY_NAVIGATION)
 fun TagManager.sendAccountBottomBarNavigationTag() = send(TagReference.BOTTOM_BAR_ACCOUNT_NAVIGATION)
+fun TagManager.sendFirstSignUpCredentialsViewTag() = send(TagReference.ACCOUNT_SIGN_UP_CREDENTIALS_FIRST_VIEW)
+fun TagManager.sendSignUpCredentialsViewTag() = send(TagReference.ACCOUNT_SIGN_UP_CREDENTIALS_VIEW)
+fun TagManager.sendExistingSignUpCredentialsViewTag() = send(TagReference.ACCOUNT_SIGN_UP_CREDENTIALS_EXISTING_VIEW)
+fun TagManager.sendFirstValidSignUpCredentialsViewTag() = send(TagReference.ACCOUNT_SIGN_UP_CREDENTIALS_VALID_FIRST_VIEW)
+fun TagManager.sendValidSignUpCredentialsViewTag() = send(TagReference.ACCOUNT_SIGN_UP_CREDENTIALS_VALID_VIEW)
 

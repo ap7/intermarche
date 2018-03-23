@@ -17,7 +17,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendPartAccountCreationPartViewTag
 import com.intermarche.moninter.ui.Field.FirstNameField
 import com.intermarche.moninter.ui.Field.LastNameField
 import com.intermarche.moninter.ui.Field.PhoneField
@@ -138,7 +137,6 @@ class SignUpTypePartFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         disposable = CompositeDisposable()
-        tagManager.sendPartAccountCreationPartViewTag()
     }
 
 

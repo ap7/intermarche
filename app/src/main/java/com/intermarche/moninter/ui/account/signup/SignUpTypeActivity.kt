@@ -7,6 +7,9 @@ import android.support.design.widget.TabLayout.OnTabSelectedListener
 import android.support.design.widget.TabLayout.Tab
 import android.support.v4.view.ViewPager
 import com.intermarche.moninter.R
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendPartAccountCreationPartViewTag
+import com.intermarche.moninter.tools.analytics.sendStep1ProAccountCreationViewTag
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -23,6 +26,7 @@ class SignUpTypeActivity : SignUpFlowActivity(R.layout.signup_type_activity), On
     private val tabLayout by bindView<TabLayout>(R.id.signup_identity_tablayout)
 
     @Inject override lateinit var viewModel: SignUpViewModel
+    @Inject lateinit var tagManager: TagManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
@@ -36,6 +40,7 @@ class SignUpTypeActivity : SignUpFlowActivity(R.layout.signup_type_activity), On
 
     override fun onResume() {
         super.onResume()
+        sendDisplayTag()
         tabLayout.addOnTabSelectedListener(this)
     }
 
@@ -48,11 +53,16 @@ class SignUpTypeActivity : SignUpFlowActivity(R.layout.signup_type_activity), On
 
     override fun onTabSelected(tab: Tab) {
         viewModel.form.isPro = tab.position == 1
+        sendDisplayTag()
     }
 
     override fun onTabReselected(tab: Tab) {
     }
 
     override fun onTabUnselected(tab: Tab) {
+    }
+
+    private fun sendDisplayTag() {
+        tagManager.apply { if (tabLayout.selectedTabPosition == 1) sendStep1ProAccountCreationViewTag() else sendPartAccountCreationPartViewTag() }
     }
 }

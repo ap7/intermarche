@@ -106,15 +106,6 @@ class AtTagFactory {
                   userCategId = -1,
                   customVarApps = defaultCustomVarApps),
 
-            AtTag(id = "Ref#18",
-                  level2 = 3,
-                  chapter1 = "infos",
-                  name = "mes_infos",
-                  action = ACTION_VIEW,
-                  userId = "USER_ID",
-                  userCategId = -1,
-                  customVarApps = defaultCustomVarApps),
-
             AtTag(id = "Ref#19",
                   level2 = 3,
                   chapter1 = "infos",
@@ -181,9 +172,44 @@ class AtTagFactory {
                   userCategId = -1,
                   customVarApps = defaultCustomVarApps),
 
+            AtTag(id = "Ref#29",
+                  level2 = 5,
+                  name = "magasin_et_identifiant_bienvenue",
+                  action = ACTION_VIEW),
+
+            AtTag(id = "Ref#30",
+                  level2 = 5,
+                  name = "popin_adresse_deja_utilisee",
+                  action = ACTION_VIEW),
+
+            AtTag(id = "Ref#31",
+                  level2 = 5,
+                  name = "magasin_et_identifiant_bienvenue_ok_virtuelle",
+                  action = ACTION_VIEW),
+
+            AtTag(id = "Ref#32",
+                  level2 = 5,
+                  name = "magasin_et_identifiant",
+                  action = ACTION_VIEW),
+
+            AtTag(id = "Ref#34",
+                  level2 = 5,
+                  name = "magasin_et_identifiant_ok_virtuelle",
+                  action = ACTION_VIEW),
+
             AtTag(id = "Ref#35",
                   level2 = 5,
                   name = "identite_de_particulier",
+                  action = ACTION_VIEW),
+
+            AtTag(id = "Ref#36",
+                  level2 = 5,
+                  name = "identite_de_professionnel_1",
+                  action = ACTION_VIEW),
+
+            AtTag(id = "Ref#37",
+                  level2 = 5,
+                  name = "identite_de_professionnel_2",
                   action = ACTION_VIEW),
 
             AtTag(id = "Ref#67",

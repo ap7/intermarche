@@ -77,7 +77,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-                    app:isRequired="false">
+                    app:isRequired="false"
+                    fieldValidator="@{model.postBoxValidator}">
 
                     <android.support.design.widget.TextInputEditText
                         style="@style/AppTheme.TextAppearance.EditText"

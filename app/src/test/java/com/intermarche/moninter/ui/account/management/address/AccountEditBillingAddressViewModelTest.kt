@@ -10,6 +10,7 @@ import com.intermarche.moninter.ui.Field.BuildingField
 import com.intermarche.moninter.ui.Field.CityField
 import com.intermarche.moninter.ui.Field.CountryField
 import com.intermarche.moninter.ui.Field.PostCodeField
+import com.intermarche.moninter.ui.Field.SublocalityField
 import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressViewModel.Listener
@@ -69,6 +70,7 @@ class AccountEditBillingAddressViewModelTest {
         assertThat(viewModel.cityValidator).isInstanceOf(CityField::class.java)
         assertThat(viewModel.countryValidator).isInstanceOf(CountryField::class.java)
         assertThat(viewModel.zipCodeValidator).isInstanceOf(PostCodeField::class.java)
+        assertThat(viewModel.postBoxValidator).isInstanceOf(SublocalityField::class.java)
 
     }
 

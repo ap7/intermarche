@@ -17,6 +17,7 @@ import com.intermarche.moninter.ui.Field.BuildingField
 import com.intermarche.moninter.ui.Field.CityField
 import com.intermarche.moninter.ui.Field.CountryField
 import com.intermarche.moninter.ui.Field.PostCodeField
+import com.intermarche.moninter.ui.Field.SublocalityField
 import com.intermarche.moninter.ui.FormValidator
 import io.reactivex.disposables.CompositeDisposable
 
@@ -62,6 +63,7 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
     val cityValidator = CityField
     val countryValidator = CountryField(countries)
     val zipCodeValidator = PostCodeField(country::get)
+    val postBoxValidator = SublocalityField
 
     /* *********************************************
      * Validate

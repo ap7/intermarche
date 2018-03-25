@@ -7,11 +7,8 @@ import android.support.design.widget.Snackbar
 import android.widget.Button
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
-import com.intermarche.moninter.ui.account.signin.LegacySignInActivity
 import com.intermarche.moninter.ui.account.signin.SignInViewModel
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
@@ -22,15 +19,17 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.launchSignInActivity
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
 
     companion object {
-        fun createIntent(source: Activity): Intent {
-            return source.intentFor<WelcomeActivity>()
-        }
+        private const val AUTH_REQUEST_CODE = 150
+        private const val LEGACY_SIGN_IN_REQUEST_CODE = 250
+        private const val STORE_LOCATOR_REQUEST_CODE = 350
+        fun createIntent(source: Activity) = source.intentFor<WelcomeActivity>()
     }
 
     //================================================
@@ -44,8 +43,6 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
 
     @Inject lateinit var userPreferences: LocalPreferences
     @Inject lateinit var viewModel: SignInViewModel
-
-    private val isItmConnectActivated = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)
 
     //================================================
     // Lifecycle
@@ -62,11 +59,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
         }
 
         signInButton.setOnClickListener {
-            if (isItmConnectActivated) {
-                ItmConnectActivity.start(this, AUTH_REQUEST_CODE)
-            } else {
-                LegacySignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, OLD_SIGNIN_REQUEST_CODE)
-            }
+            launchSignInActivity(AUTH_REQUEST_CODE, LEGACY_SIGN_IN_REQUEST_CODE)
         }
         startShoppingButton.setOnClickListener { startShopping() }
 
@@ -81,9 +74,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
                 } else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
                     displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
                 }
-
-
-            OLD_SIGNIN_REQUEST_CODE ->
+            LEGACY_SIGN_IN_REQUEST_CODE ->
                 if (resultCode == RESULT_OK) {
                     goTo(SignUpCredentialsActivity.createIntent(this))
                 }
@@ -115,13 +106,8 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
             goTo(SignUpCredentialsActivity.createIntent(this))
             finish()
         } else {
-            StoreLocatorActivity.startForResult(this, STORE_LOCATOR_REQUEST_CODE)
+            goTo(StoreLocatorActivity.createIntent(this), STORE_LOCATOR_REQUEST_CODE)
         }
     }
 
 }
-
-const private val EXTRA_TOOLBAR_TITLE_RESOURCE = "EXTRA_TOOLBAR_TITLE_RESOURCE"
-private const val AUTH_REQUEST_CODE = 150
-private const val OLD_SIGNIN_REQUEST_CODE = 250
-private const val STORE_LOCATOR_REQUEST_CODE = 350

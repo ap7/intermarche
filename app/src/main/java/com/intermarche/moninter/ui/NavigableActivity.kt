@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui
 
-import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.CoordinatorLayout
 import android.support.design.widget.TabLayout
@@ -29,7 +28,7 @@ abstract class NavigableActivity(private val layoutId: Int,
                                  private val isRootActivity: Boolean = false,
                                  private val useNavigableCoordinatorLayout: Boolean = true) : BaseActivity(R.layout.navigable_activity), OnTabSelectedListener {
 
-    abstract protected var tagManager: TagManager
+    protected abstract var tagManager: TagManager
     private val bottomNavigationTab by bindView<TabLayout>(R.id.nav_bar_navigation_tab)
     protected val contentView by bindView<CoordinatorLayout>(R.id.navigable_coordinator_layout)
     protected val drawerLayout by bindView<DrawerLayout>(R.id.navigable_drawer_layout)
@@ -49,20 +48,16 @@ abstract class NavigableActivity(private val layoutId: Int,
                 .setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         initToolbar()
         initBottomBar()
-        overridePendingTransition(0, 0)
     }
 
-    override fun startActivity(intent: Intent) {
-        intent.apply {
-            addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-        }
-        super.startActivity(intent)
+    override fun onResume() {
+        super.onResume()
+        bottomNavigationTab.selectTabView(type)
     }
 
     override fun onTabSelected(tab: Tab) {
-        bottomNavigationTab.postDelayed({ NavigationBehaviour.changeTab(this, tab.position) }, 300)
-        tab.selectView()
         sendNavigationTag(tab.position)
+        if (type.index != tab.position) goToTab(tab)
     }
 
     override fun onTabReselected(tab: Tab) {
@@ -70,7 +65,7 @@ abstract class NavigableActivity(private val layoutId: Int,
     }
 
     override fun onTabUnselected(tab: Tab) {
-        tab.unSelectView()
+        tab.decorateWithUnselectedDrawable()
     }
 
     private fun createNavBarItem(viewId: Int, textResId: Int, imgResId: Int): TextView {
@@ -100,12 +95,27 @@ abstract class NavigableActivity(private val layoutId: Int,
             addOnTabSelectedListener(this@NavigableActivity)
         }
 
-        bottomNavigationTab.getTabAt(type.index)?.selectView()
+        bottomNavigationTab.getTabAt(type.index)?.decorateWithSelectedDrawable()
     }
 
-    private fun Tab.selectView() = updateView(R.color.accent)
 
-    private fun Tab.unSelectView() = updateView(R.color.text_light)
+    private fun goToTab(tab: Tab) {
+        bottomNavigationTab.postDelayed({ NavigationBehaviour.changeTab(this, tab.position)}, 150)
+        tab.decorateWithSelectedDrawable()
+    }
+
+
+    private fun Tab.decorateWithSelectedDrawable() = updateView(R.color.accent)
+
+    private fun TabLayout.selectTabView(type: Type) {
+        getTabAt(type.index)?.apply {
+            select()
+            decorateWithSelectedDrawable()
+        }
+        Type.values().forEach { if (it != type) getTabAt(it.index)?.decorateWithUnselectedDrawable() }
+    }
+
+    private fun Tab.decorateWithUnselectedDrawable() = updateView(R.color.text_light)
 
     private fun Tab.updateView(colorResId: Int) {
         (customView as TextView).apply {

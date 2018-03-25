@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
@@ -13,7 +14,8 @@ import com.intermarche.moninter.utils.intentFor
 class AccountCredentialsSuccessActivity : BaseActivity(R.layout.account_credentials_success_activity) {
 
     companion object {
-        fun createIntent(source: Activity, email: String) = source.intentFor<AccountCredentialsSuccessActivity>().putExtra(EMAIL_EXTRA, email)
+        private const val EMAIL_EXTRA = "email"
+        fun createIntent(source: Activity, email: String): Intent = source.intentFor<AccountCredentialsSuccessActivity>().putExtra(EMAIL_EXTRA, email)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,5 +32,3 @@ class AccountCredentialsSuccessActivity : BaseActivity(R.layout.account_credenti
         button.setOnClickListener { goTo(AccountInfoActivity.createIntent(this)) }
     }
 }
-
-private const val EMAIL_EXTRA = "email"

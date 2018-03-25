@@ -19,14 +19,14 @@ class LoyaltySetupActivity : NavigableActivity(R.layout.loyalty_setup_activity, 
     }
 
     @Inject override lateinit var tagManager: TagManager
-    val associateButton by bindView<TextView>(R.id.loyalty_association_button)
-    val creationCta by bindView<TextView>(R.id.loyalty_creation_cta)
+    private val linkingButton by bindView<TextView>(R.id.loyalty_association_button)
+    private val creationCta by bindView<TextView>(R.id.loyalty_creation_cta)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
 
-        associateButton.setOnClickListener {
+        linkingButton.setOnClickListener {
             goTo(LoyaltyLinkingActivity.createIntent(this, false))
         }
 

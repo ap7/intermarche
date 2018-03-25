@@ -25,6 +25,9 @@ class RouterActivity : BaseActivity() {
 
     companion object {
 
+        private const val EXTRA_INTENT = "intent"
+        private const val SIGN_IN_REQUEST_CODE = 1000
+
         private val securedActivities = setOf(
                 LoyaltyStoreActivity::class.java.name,
                 LoyaltyActivity::class.java.name,
@@ -46,7 +49,7 @@ class RouterActivity : BaseActivity() {
 
     @Inject lateinit var userSession: UserSession
 
-    private val targetActivity by unsafeLazy { intent!!.getParcelableExtra<Intent>(EXTRA_INTENT) }
+    private val targetActivityIntent by unsafeLazy { intent!!.getParcelableExtra<Intent>(EXTRA_INTENT) }
 
     private val isItmConnectActivated = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)
 
@@ -54,68 +57,46 @@ class RouterActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
-        val isActivityDestinationSecured = securedActivities.contains(targetActivity.component.className)
+        val isActivityDestinationSecured = securedActivities.contains(targetActivityIntent.component.className)
         if (!userSession.isSignedIn() && isActivityDestinationSecured) {
-            val titleResource: Int
-            val descResource: Int
-            when (targetActivity.component.className) {
+            when (targetActivityIntent.component.className) {
+                LoyaltyLinkingActivity::class.java.name,
                 LoyaltyStoreActivity::class.java.name -> {
-                    titleResource = R.string.loyalty_title
-                    descResource = R.string.loyalty_signin_desc
                     if (isItmConnectActivated) {
-                        LoyaltyAuthenticationActivity.start(this, titleResource, SIGNIN_REQUEST_CODE)
+                        startActivityForResult(LoyaltyAuthenticationActivity.createIntent(this), SIGN_IN_REQUEST_CODE)
                     } else {
-                        LegacySignInActivity.start(this, titleResource, descResource, SIGNIN_REQUEST_CODE)
+                        startActivityForResult(LegacySignInActivity.createIntent(this, R.string.loyalty_title, R.string.loyalty_signin_desc), SIGN_IN_REQUEST_CODE)
                     }
-                    finish()
-                }
-                LoyaltyLinkingActivity::class.java.name -> {
-                    titleResource = R.string.loyalty_title
-                    descResource = R.string.loyalty_signin_desc
-                    if (isItmConnectActivated) {
-                        LoyaltyAuthenticationActivity.start(this, titleResource, SIGNIN_REQUEST_CODE)
-                    } else {
-                        LegacySignInActivity.start(this, titleResource, descResource, SIGNIN_REQUEST_CODE)
-                    }
-                    finish()
                 }
                 LoyaltyActivity::class.java.name -> {
-                    startActivity(LoyaltySetupActivity.createIntent(this))
+                    startActivity(LoyaltySetupActivity.createIntent(this).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
                     finish()
                 }
+                AccountProfileActivity::class.java.name,
                 AccountActivity::class.java.name -> {
-                    val toolbarTitleResource = R.string.account_title
-                    startActivity(AccountAuthenticationActivity.createIntent(this, toolbarTitleResource))
-                    finish()
-                }
-                AccountProfileActivity::class.java.name -> {
-                    val toolbarTitleResource = R.string.account_title
-                    startActivity(AccountAuthenticationActivity.createIntent(this, toolbarTitleResource))
+                    startActivity(AccountAuthenticationActivity.createIntent(this).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT))
                     finish()
                 }
             }
         } else {
-            startActivity(targetActivity)
+            startActivity(targetActivityIntent)
             finish()
         }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == SIGNIN_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            val targetClassName = targetActivity.component.className
+        if (requestCode == SIGN_IN_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+            val targetClassName = targetActivityIntent.component.className
             when (targetClassName) {
-                LoyaltyActivity::class.java.name -> targetActivity.putExtra(LoyaltyActivity.NEED_STORE_UPDATED_NOTIFICATION, data?.getBooleanExtra(LegacySignInActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
+                LoyaltyActivity::class.java.name -> targetActivityIntent.putExtra(LoyaltyActivity.NEED_STORE_UPDATED_NOTIFICATION, data?.getBooleanExtra(LegacySignInActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
 
-                LoyaltyLinkingActivity::class.java.name -> targetActivity.putExtra(LoyaltyLinkingActivity.NEED_STORE_UPDATED_NOTIFICATION, data?.getBooleanExtra(LegacySignInActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
+                LoyaltyLinkingActivity::class.java.name -> targetActivityIntent.putExtra(LoyaltyLinkingActivity.NEED_STORE_UPDATED_NOTIFICATION, data?.getBooleanExtra(LegacySignInActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
 
             }
-            startActivity(targetActivity)
+            startActivity(targetActivityIntent)
         }
         finish()
     }
 }
-
-private const val EXTRA_INTENT = "intent"
-private const val SIGNIN_REQUEST_CODE = 1000
 

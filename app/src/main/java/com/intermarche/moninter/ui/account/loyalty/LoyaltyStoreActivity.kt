@@ -57,7 +57,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
 
         storeChange.apply {
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
-            setOnClickListener { StoreLocatorActivity.startForResult(this@LoyaltyStoreActivity, 1, StoreType.LOYALTY) }
+            setOnClickListener { goTo(StoreLocatorActivity.createIntent(this@LoyaltyStoreActivity, StoreType.LOYALTY)) }
         }
 
         storeInfoViewManager = StoreInfoViewManager(rootView)

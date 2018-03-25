@@ -28,7 +28,7 @@ import javax.inject.Inject
 class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activity, Type.SHELVES) {
 
     companion object {
-        private val ARG_CATEGORY = "x-category"
+        private const val ARG_CATEGORY = "x-category"
 
         fun createIntent(source: Activity, category: ProductCategory) = source.intentFor<ProductShelvesActivity>().apply {
             putExtra(ARG_CATEGORY, category)

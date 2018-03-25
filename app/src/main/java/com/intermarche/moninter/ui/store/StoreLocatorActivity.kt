@@ -69,17 +69,11 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         private const val DEFAULT_ZOOM = 5.2f
         private val DEFAULT_CENTER = LatLon(46.5, 2.0)
 
-        fun startForResult(source: Activity, requestCode: Int, storeType: StoreType = StoreType.DRIVE) {
-            val intent = source.intentFor<StoreLocatorActivity>().apply {
+        fun createIntent(source: Activity, storeType: StoreType = StoreType.DRIVE): Intent {
+            return source.intentFor<StoreLocatorActivity>().apply {
                 putExtra(EXTRA_STORE_TYPE, storeType.value)
             }
-            source.startActivityForResult(intent, requestCode)
         }
-
-        fun createIntent(source: Activity, storeType: StoreType = StoreType.DRIVE): Intent =
-                source.intentFor<StoreLocatorActivity>().apply {
-                    putExtra(EXTRA_STORE_TYPE, storeType.value)
-                }
     }
 
     private val coordinatorView by bindView<View>(R.id.store_locator_coordinator)

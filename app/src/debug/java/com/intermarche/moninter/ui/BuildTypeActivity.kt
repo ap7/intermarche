@@ -14,6 +14,7 @@ import com.intermarche.moninter.tools.featureflipping.Feature
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.inflate
 
 
@@ -43,7 +44,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
     }
 
 
-    private fun initializeFeatureToggleSection(debugContainerView:View) {
+    private fun initializeFeatureToggleSection(debugContainerView: View) {
         var i = 0
         val debugNavigationView = debugContainerView.findViewById<NavigationView>(R.id.debug_drawer_navigation)
         while (i < debugNavigationView.menu.size()) {
@@ -60,7 +61,7 @@ abstract class BuildTypeActivity : AppCompatActivity() {
                 menuItemSwitchView.isChecked = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.fromFeatureId(menuItem.itemId)!!)
             } else {
                 menuItem.setOnMenuItemClickListener { _ ->
-                    StoreLocatorActivity.startForResult(this, 10)
+                    goTo(StoreLocatorActivity.createIntent(this), 10)
                     true
                 }
             }

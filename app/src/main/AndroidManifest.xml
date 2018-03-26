@@ -28,6 +28,7 @@
                   android:theme="@style/AppTheme.NavigableActivity"/>
 
         <activity android:name=".ui.account.management.AccountAuthenticationActivity"
+                  android:label="@string/account_title"
                   android:launchMode="singleTask"
                   android:theme="@style/AppTheme.NavigableActivity"/>
 

@@ -38,7 +38,7 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
     @Inject override lateinit var tagManager: TagManager
 
     private val signInButton by bindView<LoadingButton>(R.id.sign_in_button)
-    private val signUprButton by bindView<LoadingButton>(R.id.sign_up_button)
+    private val signUpButton by bindView<LoadingButton>(R.id.sign_up_button)
 
     //================================================
     // Lifecycle
@@ -60,8 +60,6 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
 
         injector.appComponent().inject(this)
 
-        setTitle(R.string.account_title)
-
         initViews()
     }
 
@@ -80,7 +78,7 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
             signInButton.startAnimation()
             launchSignInActivity(AUTH_REQUEST_CODE, LEGACY_SIGN_IN_REQUEST_CODE)
         }
-        signUprButton.setOnClickListener { goTo(SignUpCredentialsActivity.createIntent(this)) }
+        signUpButton.setOnClickListener { goTo(SignUpCredentialsActivity.createIntent(this)) }
     }
 
 }

@@ -3,10 +3,10 @@ package com.intermarche.moninter.data.network.checkout
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
@@ -30,7 +30,7 @@ class MappingTest {
                                                     deliveryInstruction = "instructions",
                                                     slotId = 1234,
                                                     smsInfos = OrderRequestJson.SmsInfosJson(true, "0712985212"),
-                                                    deliveryMethodId = "DRIVE",
+                                                    deliveryMethodId = Store.AccessMode.DRIVE.value,
                                                     paymentOptionId = "ALABORNE",
                                                     orderTypeId = "COMMANDE")
         val orderPlacement = data.domain.orderPlacement
@@ -48,7 +48,7 @@ class MappingTest {
                                                     deliveryInstruction = "instructions",
                                                     slotId = 1234,
                                                     smsInfos = null,
-                                                    deliveryMethodId = "DRIVE",
+                                                    deliveryMethodId = Store.AccessMode.DRIVE.value,
                                                     paymentOptionId = "ALABORNE",
                                                     orderTypeId = "COMMANDE")
         val orderPlacement = data.domain.orderPlacement.copy(smsInfos = null)
@@ -74,26 +74,6 @@ class MappingTest {
     @Test
     fun should_map_payment_online_type_to_request_json() {
         Truth.assertThat(DeliveryMethod.PaymentOption.Type.ONLINE.toJson()).isEqualTo("ENLIGNE")
-    }
-
-    @Test
-    fun should_map_access_mode_drive_type_to_request_json() {
-        Truth.assertThat(Store.AccessMode.DRIVE.toJson()).isEqualTo("DRIVE")
-    }
-
-    @Test
-    fun should_map_access_mode_pickup_type_to_request_json() {
-        Truth.assertThat(Store.AccessMode.PICKUP.toJson()).isEqualTo("DRIVEPIETON")
-    }
-
-    @Test
-    fun should_map_access_mode_drive24_type_to_request_json() {
-        Truth.assertThat(Store.AccessMode.DRIVE24.toJson()).isEqualTo("DRIVE24")
-    }
-
-    @Test
-    fun should_map_access_mode_shipping_type_to_request_json() {
-        Truth.assertThat(Store.AccessMode.SHIPPING.toJson()).isEqualTo("DOMICILE")
     }
 
     @Test

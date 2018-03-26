@@ -11,6 +11,7 @@ data class StoreDeliveryJson(
         @SerializedName("retraitMagasin") val pickup: DeliveryMethodJson?)
 
 data class DeliveryMethodJson(
+        @SerializedName("typeLivraison") val deliveryType: String,
         @SerializedName("etatService") val serviceStatus: String?,
         @SerializedName("fraisVolume") val volumeFees: Double?,
         @SerializedName("fraisHabitation") val locationFees: Double?,

@@ -15,7 +15,8 @@ data class DeliveryMethods(
 @Parcelize
 data class DeliveryMethod(
         val accessMode: AccessMode,
-        val serviceStatus: String?,
+        val deliveryType: String,
+        val serviceStatus: ServiceStatus?,
         val volumeFees: Double,
         val locationFees: Double,
         val minAmount: Double,
@@ -39,6 +40,8 @@ data class DeliveryMethod(
         val daysList: List<Day>,
         val paymentsList: List<PaymentOption>,
         val hasMobileParking: Boolean) : Parcelable {
+
+    enum class ServiceStatus { ACTIVE, TEMPORARILY_UNAVAILABLE, IS_NOT_SERVED }
 
     @Parcelize
     data class PaymentOption(val method: Method,

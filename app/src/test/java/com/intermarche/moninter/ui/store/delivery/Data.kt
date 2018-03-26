@@ -3,11 +3,10 @@ package com.intermarche.moninter.ui.store.delivery
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.checkout.OrderPlacement
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
@@ -21,9 +20,9 @@ class Data {
 
 
     class Domain {
-        val date1 = LocalDate.parse("2017-11-22", DateTimeFormatter.ISO_LOCAL_DATE)
-        val date2 = LocalDate.parse("2017-11-23", DateTimeFormatter.ISO_LOCAL_DATE)
-        val payment = DeliveryMethod.PaymentOption(
+        private val date1 = LocalDate.parse("2017-11-22", DateTimeFormatter.ISO_LOCAL_DATE)
+        private val date2 = LocalDate.parse("2017-11-23", DateTimeFormatter.ISO_LOCAL_DATE)
+        private val payment = DeliveryMethod.PaymentOption(
                 method = DeliveryMethod.PaymentOption.Method.CARD,
                 type = DeliveryMethod.PaymentOption.Type.ONLINE,
                 isBlockingOrderAmount = false,
@@ -36,17 +35,17 @@ class Data {
                                          "VISA",
                                          "EUROCARD_MASTERCARD"))
 
-        val day1 by lazy {
+        private val day1 by lazy {
             DeliveryMethod.Day(date = LocalDate.parse("2017-11-22", DateTimeFormatter.ISO_LOCAL_DATE),
                                timeSlots = mutableListOf(slot11, slot12, slot13))
         }
 
-        val day2 by lazy {
+        private val day2 by lazy {
             DeliveryMethod.Day(date = date2,
                                timeSlots = mutableListOf(slot21, slot22, slot23))
         }
 
-        val slot11 by lazy {
+        private val slot11 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date1, LocalTime.of(8, 30), ZONE_ID_PARIS),
                                     end = ZonedDateTime.of(date1, LocalTime.of(10, 30), ZONE_ID_PARIS),
                                     id = 40010,
@@ -56,7 +55,7 @@ class Data {
                                     freeShipping = true)
         }
 
-        val slot12 by lazy {
+        private val slot12 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date1, LocalTime.of(10, 30), ZONE_ID_PARIS),
                                     end = ZonedDateTime.of(date1, LocalTime.of(12, 30), ZONE_ID_PARIS),
                                     id = 40011,
@@ -66,7 +65,7 @@ class Data {
                                     freeShipping = true)
         }
 
-        val slot13 by lazy {
+        private val slot13 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date1, LocalTime.of(12, 30), ZONE_ID_PARIS),
                                     end = ZonedDateTime.of(date1, LocalTime.of(14, 30), ZONE_ID_PARIS),
                                     id = 40012,
@@ -76,7 +75,7 @@ class Data {
                                     freeShipping = true)
         }
 
-        val slot21 by lazy {
+        private val slot21 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date2, LocalTime.of(8, 30), ZONE_ID_PARIS),
                                     end = ZonedDateTime.of(date2, LocalTime.of(10, 30), ZONE_ID_PARIS),
                                     id = 40056,
@@ -86,7 +85,7 @@ class Data {
                                     freeShipping = true)
         }
 
-        val slot22 by lazy {
+        private val slot22 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date2, LocalTime.of(10, 30), ZONE_ID_PARIS),
                                     end = ZonedDateTime.of(date2, LocalTime.of(12, 30), ZONE_ID_PARIS),
                                     id = 40057,
@@ -96,7 +95,7 @@ class Data {
                                     freeShipping = true)
         }
 
-        val slot23 by lazy {
+        private val slot23 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date2, LocalTime.of(12, 30), ZONE_ID_PARIS),
                                     end = ZonedDateTime.of(date2, LocalTime.of(14, 30), ZONE_ID_PARIS),
                                     id = 40058,
@@ -106,17 +105,17 @@ class Data {
                                     freeShipping = true)
         }
 
-        val day3 by lazy {
+        private val day3 by lazy {
             DeliveryMethod.Day(date = date1,
                                timeSlots = mutableListOf(slot31, slot32, slot33, slot34))
         }
 
-        val day4 by lazy {
+        private val day4 by lazy {
             DeliveryMethod.Day(date = date2,
                                timeSlots = mutableListOf(slot41, slot42, slot43))
         }
 
-        val slot31 by lazy {
+        private val slot31 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date1, LocalTime.of(9, 30), ZONE_ID_PARIS),
                                     end = ZonedDateTime.of(date1, LocalTime.of(11, 30), ZONE_ID_PARIS),
                                     id = 23008784,
@@ -125,7 +124,7 @@ class Data {
                                     status = DeliveryMethod.TimeSlot.Status.UNAVAILABLE,
                                     freeShipping = false)
         }
-        val slot32 by lazy {
+        private val slot32 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date1, LocalTime.of(11, 30), ZONE_ID_PARIS),
                                     end = ZonedDateTime.of(date1, LocalTime.of(13, 30), ZONE_ID_PARIS),
                                     id = 23008251,
@@ -134,7 +133,7 @@ class Data {
                                     status = DeliveryMethod.TimeSlot.Status.FULL,
                                     freeShipping = false)
         }
-        val slot33 by lazy {
+        private val slot33 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date1, LocalTime.of(13, 30), ZONE_ID_PARIS),
                                     end = ZonedDateTime.of(date1, LocalTime.of(15, 30), ZONE_ID_PARIS),
                                     id = 23008252,
@@ -144,7 +143,7 @@ class Data {
                                     freeShipping = false)
         }
 
-        val slot34 by lazy {
+        private val slot34 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date1, LocalTime.of(15, 30), ZONE_ID_PARIS),
                                     end = ZonedDateTime.of(date1, LocalTime.of(17, 30), ZONE_ID_PARIS),
                                     id = 23008253,
@@ -154,7 +153,7 @@ class Data {
                                     freeShipping = false)
         }
 
-        val slot41 by lazy {
+        private val slot41 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date2, LocalTime.of(9, 30), ZONE_ID_PARIS),
                                     end = ZonedDateTime.of(date2, LocalTime.of(11, 30), ZONE_ID_PARIS),
                                     id = 23024370,
@@ -163,7 +162,7 @@ class Data {
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                                     freeShipping = false)
         }
-        val slot42 by lazy {
+        private val slot42 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date2, LocalTime.of(11, 30), ZONE_ID_PARIS),
                                     end = ZonedDateTime.of(date2, LocalTime.of(13, 30), ZONE_ID_PARIS),
                                     id = 23023840,
@@ -172,7 +171,7 @@ class Data {
                                     status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
                                     freeShipping = false)
         }
-        val slot43 by lazy {
+        private val slot43 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date2, LocalTime.of(13, 30), ZONE_ID_PARIS),
                                     end = ZonedDateTime.of(date2, LocalTime.of(15, 30), ZONE_ID_PARIS),
                                     id = 23023841,
@@ -183,7 +182,8 @@ class Data {
         }
 
         val drive24Option = DeliveryMethod(accessMode = DRIVE24,
-                                           serviceStatus = "Actif",
+                                           deliveryType = "DRIVE24",
+                                           serviceStatus = DeliveryMethod.ServiceStatus.ACTIVE,
                                            volumeFees = 0.0,
                                            locationFees = 0.0,
                                            minAmount = 40.0,
@@ -208,7 +208,8 @@ class Data {
                                            paymentsList = listOf(payment),
                                            hasMobileParking = false)
         val shippingOption = DeliveryMethod(accessMode = SHIPPING,
-                                            serviceStatus = "Actif",
+                                            deliveryType = "DOMICILE",
+                                            serviceStatus = DeliveryMethod.ServiceStatus.ACTIVE,
                                             volumeFees = 0.0,
                                             locationFees = 0.0,
                                             minAmount = 60.0,
@@ -244,7 +245,7 @@ class Data {
                                             usingLoyalty = 0.0,
                                             discountId = 0,
                                             nif = null,
-                                            deliveryMethod = Store.AccessMode.DRIVE,
+                                            deliveryMethod = "DRIVE",
                                             orderTypeId = "COMMANDE",
                                             paymentType = DeliveryMethod.PaymentOption.Type.TERMINAL)
     }
@@ -272,7 +273,8 @@ class Data {
         }
 
         val responseDrive24 by lazy {
-            DeliveryMethodJson(serviceStatus = "Actif",
+            DeliveryMethodJson(serviceStatus = "ACTIF",
+                               deliveryType = "DRIVE24",
                                volumeFees = 0.0,
                                locationFees = 0.0,
                                minAmount = 40.0,
@@ -299,7 +301,8 @@ class Data {
         }
 
         val responseShipping by lazy {
-            DeliveryMethodJson(serviceStatus = "Actif",
+            DeliveryMethodJson(serviceStatus = "ACTIF",
+                               deliveryType = "DOMICILE",
                                volumeFees = 0.0,
                                locationFees = 0.0,
                                minAmount = 60.0,
@@ -325,63 +328,63 @@ class Data {
                                hasMobileParking = null)
         }
 
-        val day1 by lazy {
+        private val day1 by lazy {
             DeliveryMethodJson.DayJson(date = "2017-11-22",
                                        timeSlots = mutableListOf(slot11, slot12, slot13))
         }
 
-        val day2 by lazy {
+        private val day2 by lazy {
             DeliveryMethodJson.DayJson(date = "2017-11-23",
                                        timeSlots = mutableListOf(slot21, slot22, slot23))
         }
 
-        val slot11 by lazy {
+        private val slot11 by lazy {
             DeliveryMethodJson.TimeSlotJson(start = "08:30",
                                             end = "10:30",
                                             id = 40010,
                                             fees = 0.0,
-                                            type = "PeriodeNormale",
-                                            status = "Indisponible",
+                                            type = "NORMALE",
+                                            status = "INDISPONIBLE",
                                             freeShipping = true)
         }
 
-        val slot12 by lazy {
+        private val slot12 by lazy {
             DeliveryMethodJson.TimeSlotJson(start = "10:30",
                                             end = "12:30",
                                             id = 40011,
                                             fees = 0.0,
-                                            type = "PeriodeNormale",
-                                            status = "Complet",
+                                            type = "NORMALE",
+                                            status = "COMPLET",
                                             freeShipping = true)
         }
 
-        val slot13 by lazy {
+        private val slot13 by lazy {
             DeliveryMethodJson.TimeSlotJson(start = "12:30",
                                             end = "14:30",
                                             id = 40012,
                                             fees = 0.0,
-                                            type = "PeriodeNormale",
-                                            status = "Disponible",
+                                            type = "NORMALE",
+                                            status = "DISPONIBLE",
                                             freeShipping = true)
         }
 
-        val slot21 by lazy {
+        private val slot21 by lazy {
             DeliveryMethodJson.TimeSlotJson(start = "08:30",
                                             end = "10:30",
                                             id = 40056,
                                             fees = 0.0,
-                                            type = "PeriodeNormale",
-                                            status = "Disponible",
+                                            type = "NORMALE",
+                                            status = "DISPONIBLE",
                                             freeShipping = true)
         }
 
-        val slot22 by lazy {
+        private val slot22 by lazy {
             DeliveryMethodJson.TimeSlotJson(start = "10:30",
                                             end = "12:30",
                                             id = 40057,
                                             fees = 0.0,
-                                            type = "PeriodeNormale",
-                                            status = "Disponible",
+                                            type = "NORMALE",
+                                            status = "DISPONIBLE",
                                             freeShipping = true)
         }
 
@@ -390,15 +393,15 @@ class Data {
                                             end = "14:30",
                                             id = 40058,
                                             fees = 0.0,
-                                            type = "PeriodeNormale",
-                                            status = "Disponible",
+                                            type = "NORMALE",
+                                            status = "DISPONIBLE",
                                             freeShipping = true)
         }
 
-        val payment1 by lazy {
+        private val payment1 by lazy {
             DeliveryMethodJson.PaymentOptionJson(
                     paymentMethod = "CB",
-                    type = "EnLigne",
+                    type = "EN_LIGNE",
                     isBlockingOrderAmount = false,
                     maxOrderAmount = 9999.0,
                     isBlockingFirstOrderAmount = false,
@@ -411,79 +414,79 @@ class Data {
 
         }
 
-        val day3 by lazy {
+        private val day3 by lazy {
             DeliveryMethodJson.DayJson(date = "2017-11-22",
                                        timeSlots = mutableListOf(slot31, slot32, slot33, slot34))
         }
 
-        val day4 by lazy {
+        private val day4 by lazy {
             DeliveryMethodJson.DayJson(date = "2017-11-23",
                                        timeSlots = mutableListOf(slot41, slot42, slot43))
         }
 
-        val slot31 by lazy {
+        private val slot31 by lazy {
             DeliveryMethodJson.TimeSlotJson(start = "09:30",
                                             end = "11:30",
                                             id = 23008784,
                                             fees = 0.0,
-                                            type = "PeriodeNormale",
-                                            status = "Indisponible",
+                                            type = "NORMALE",
+                                            status = "INDISPONIBLE",
                                             freeShipping = false)
         }
-        val slot32 by lazy {
+        private val slot32 by lazy {
             DeliveryMethodJson.TimeSlotJson(start = "11:30",
                                             end = "13:30",
                                             id = 23008251,
                                             fees = 0.0,
-                                            type = "PeriodeNormale",
-                                            status = "Complet",
+                                            type = "NORMALE",
+                                            status = "COMPLET",
                                             freeShipping = false)
         }
-        val slot33 by lazy {
+        private val slot33 by lazy {
             DeliveryMethodJson.TimeSlotJson(start = "13:30",
                                             end = "15:30",
                                             id = 23008252,
                                             fees = 0.0,
-                                            type = "PeriodeNormale",
-                                            status = "Complet",
+                                            type = "NORMALE",
+                                            status = "COMPLET",
                                             freeShipping = false)
         }
 
-        val slot34 by lazy {
+        private val slot34 by lazy {
             DeliveryMethodJson.TimeSlotJson(start = "15:30",
                                             end = "17:30",
                                             id = 23008253,
                                             fees = 0.0,
-                                            type = "PeriodeNormale",
-                                            status = "Disponible",
+                                            type = "NORMALE",
+                                            status = "DISPONIBLE",
                                             freeShipping = false)
         }
 
-        val slot41 by lazy {
+        private val slot41 by lazy {
             DeliveryMethodJson.TimeSlotJson(start = "09:30",
                                             end = "11:30",
                                             id = 23024370,
                                             fees = 0.0,
-                                            type = "PeriodeNormale",
-                                            status = "Disponible",
+                                            type = "NORMALE",
+                                            status = "DISPONIBLE",
                                             freeShipping = false)
         }
-        val slot42 by lazy {
+        private val slot42 by lazy {
             DeliveryMethodJson.TimeSlotJson(start = "11:30",
                                             end = "13:30",
                                             id = 23023840,
                                             fees = 0.0,
-                                            type = "PeriodeNormale",
-                                            status = "Disponible",
+                                            type = "NORMALE",
+                                            status = "DISPONIBLE",
                                             freeShipping = false)
         }
-        val slot43 by lazy {
+        private val slot43 by lazy {
             DeliveryMethodJson.TimeSlotJson(start = "13:30",
                                             end = "15:30",
                                             id = 23023841,
                                             fees = 0.0,
-                                            type = "PeriodeNormale",
-                                            status = "Disponible",
+                                            type = "NORMALE",
+                                            status = "DISPONIBLE",
                                             freeShipping = false)
         }
     }

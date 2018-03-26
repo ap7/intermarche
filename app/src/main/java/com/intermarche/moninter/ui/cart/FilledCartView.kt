@@ -4,7 +4,6 @@ import android.support.v7.util.DiffUtil
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
-import android.support.v7.widget.RecyclerView.ViewHolder
 import android.support.v7.widget.helper.ItemTouchHelper
 import android.view.View
 import android.widget.TextView
@@ -16,6 +15,7 @@ import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.ui.utils.SwipeDismissCallbacks
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
@@ -45,9 +45,17 @@ class FilledCartView(private val view: RecyclerView,
         view.apply {
             layoutManager = LinearLayoutManager(context)
             addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
-            ItemTouchHelper(ItemTouchCallbacks(cartAdapter, deleteItem)).attachToRecyclerView(this)
+            ItemTouchHelper(SwipeDismissCallbacks(
+                    context = context,
+                    isDismissable = { position -> cartAdapter.getItem(position) is UiCartItem },
+                    deleteItem = { position ->
+                        deleteItem((cartAdapter.getItem(position) as UiCartItem).cartItem)
+                        cartAdapter.removeItemAt(position)
+                    }
+            )).attachToRecyclerView(this)
         }
     }
+
 
     fun hide() {
         view.hide(animated = true)
@@ -72,30 +80,6 @@ class FilledCartView(private val view: RecyclerView,
                     diff.dispatchUpdatesTo(it)
                 }
             }
-        }
-    }
-
-    /* *********************************************
-     * Item Touch Helper
-     * *********************************************/
-
-    private class ItemTouchCallbacks(private val adapter: ArrayAdapter<MixedDelegate.Item>,
-                                     private val deleteItem: (ShoppingCart.Item) -> Unit) : ItemTouchHelper.Callback() {
-
-        override fun getMovementFlags(recyclerView: RecyclerView?, viewHolder: ViewHolder): Int {
-            return if (adapter.getItem(viewHolder.adapterPosition) is UiCartItem) {
-                makeMovementFlags(0, ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT)
-            } else {
-                makeMovementFlags(0, 0)
-            }
-        }
-
-        override fun onMove(recyclerView: RecyclerView?, viewHolder: ViewHolder?, target: ViewHolder?): Boolean = false // Not handled
-
-        override fun onSwiped(viewHolder: ViewHolder, direction: Int) {
-            val item = adapter.getItem(viewHolder.adapterPosition) as UiCartItem
-            deleteItem(item.cartItem)
-            adapter.removeItemAt(viewHolder.adapterPosition)
         }
     }
 

@@ -1,7 +1,9 @@
 package com.intermarche.moninter.data.network.account.management
 
+import android.support.annotation.VisibleForTesting
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.BadRequestException
 import com.intermarche.moninter.data.network.UnexpectedException
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -12,9 +14,9 @@ import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountService
 import io.reactivex.Completable
 import io.reactivex.Single
-import java.util.Locale
 
 class NetworkAccountService(private val accountApi: AccountApi,
+                            private val authStateManager: AuthStateManager,
                             private val onlinePreferences: OnlinePreferences,
                             private val genders: List<Gender>,
                             private val countries: List<Country>,
@@ -28,10 +30,13 @@ class NetworkAccountService(private val accountApi: AccountApi,
         return accountApi.createAccount(platformHeader, account.toJson()).onErrorResumeNext(this::handleError)
     }
 
-    override fun updateAccount(accountId: String, account: AccountRequest): Completable {
-        return accountApi.updateAccount(accountId, account.toJson())
+    override fun updateAccount(accountId: String, accountRequest: AccountRequest): Completable {
+        return accountApi.updateAccount(accountId, accountRequest.toJson())
                 .andThen(accountApi.getAccount(accountId)
-                                 .doOnSuccess { accountJson -> onlinePreferences.saveAccount(accountJson.toAccount(genders, countries)) }
+                                 .doOnSuccess { accountJson ->
+                                     if (accountRequest.willInvalidateToken()) authStateManager.askForAFreshToken()
+                                     onlinePreferences.saveAccount(accountJson.toAccount(genders, countries))
+                                 }
                                  .toCompletable())
     }
 
@@ -55,3 +60,6 @@ class NetworkAccountService(private val accountApi: AccountApi,
     data class FieldValidationException(@SerializedName("err") val errors: List<FieldErrorJson>) : Exception()
     data class FieldErrorJson(val code: String, val message: String)
 }
+
+@VisibleForTesting
+fun AccountRequest.willInvalidateToken() = storeId != null

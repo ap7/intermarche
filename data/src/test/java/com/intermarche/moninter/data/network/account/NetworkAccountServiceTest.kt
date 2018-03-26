@@ -1,17 +1,22 @@
 package com.intermarche.moninter.data.network.account
 
+import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
+import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.network.UnexpectedException
 import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
+import com.intermarche.moninter.data.network.account.management.willInvalidateToken
 import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.once
 import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse
 import org.junit.After
@@ -19,6 +24,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -29,15 +35,16 @@ class NetworkAccountServiceTest {
     private lateinit var accountService: AccountService
     private lateinit var onLinePreferences: OnlinePreferences
     private lateinit var accountApi: AccountApi
-    @Mock lateinit var prefsStorage: PreferencesStorage
+    @Mock private lateinit var prefsStorage: PreferencesStorage
+    @Mock private lateinit var authStateManager: AuthStateManager
 
     @Before
     fun before() {
         mockServer = MockServer().apply { start() }
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
         onLinePreferences = IntermarcheOnlinePreferences(prefsStorage, Gson())
-        accountApi = httpApiFactory.createHttpAPi<AccountApi>()
-        accountService = NetworkAccountService(accountApi, onLinePreferences, listOf(), listOf(), Gson())
+        accountApi = httpApiFactory.createHttpAPi()
+        accountService = NetworkAccountService(accountApi, authStateManager, onLinePreferences, listOf(), listOf(), Gson())
     }
 
     @After
@@ -129,5 +136,57 @@ class NetworkAccountServiceTest {
         accountService.updateAccount("idAccount", AccountRequestBuilder.createAccount { }).subscribe(observer)
         observer.assertError(Exception::class.java)
 
+    }
+
+    @Test
+    fun should_ask_for_fresh_token_when_updating_store() {
+        //given
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(200).setBody("""
+                {
+                "civilite": "1",
+                "nom": "DUPONT",
+                "prenom": "Yop",
+                "dateN": "15/01/1982"
+                }
+            """)
+        }
+        val accountRequest = AccountRequestBuilder.createAccount { storeId = "aNewStore" }
+        //when
+        accountService.updateAccount("idAccount", accountRequest).test()
+        //then
+        verify(authStateManager, once()).askForAFreshToken()
+    }
+
+    @Test
+    fun should_not_ask_for_fresh_token_if_not_updating_store() {
+        //given
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(200).setBody("""
+                {
+                "civilite": "1",
+                "nom": "DUPONT",
+                "prenom": "Yop",
+                "dateN": "15/01/1982"
+                }
+            """)
+        }
+        val accountRequest = AccountRequestBuilder.createAccount { storeId = null }
+        //when
+        accountService.updateAccount("idAccount", accountRequest).test()
+        //then
+        verify(authStateManager, never()).askForAFreshToken()
+    }
+
+    @Test
+    fun should_an_update_store_request_invalidate_token() {
+        val accountRequest = AccountRequestBuilder.createAccount { storeId = "aStore" }
+        assertThat(accountRequest.willInvalidateToken()).isTrue()
+    }
+
+    @Test
+    fun should_an_update_request_without_store_not_invalidate_token() {
+        val accountRequest = AccountRequestBuilder.createAccount { storeId = null }
+        assertThat(accountRequest.willInvalidateToken()).isFalse()
     }
 }

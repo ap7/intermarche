@@ -6,8 +6,6 @@ import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.view.View
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.id
-import com.intermarche.moninter.R.layout
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendAccountInfoViewTag
 import com.intermarche.moninter.ui.NavigableActivity
@@ -18,7 +16,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class AccountInfoActivity : NavigableActivity(layout.account_info_activity, Type.ACCOUNT) {
+class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Type.ACCOUNT) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<AccountInfoActivity>()
@@ -40,13 +38,13 @@ class AccountInfoActivity : NavigableActivity(layout.account_info_activity, Type
         injector.appComponent().inject(this)
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        findViewById<View>(id.account_info_item_profile).setOnClickListener {
+        findViewById<View>(R.id.account_info_item_profile).setOnClickListener {
             goTo(AccountProfileActivity.createIntent(this),
                  AccountProfileActivity.PROFILE_REQUEST_CODE)
         }
-        findViewById<View>(id.account_info_item_addresses).setOnClickListener { goTo(AccountAddressesActivity.createIntent(this)) }
+        findViewById<View>(R.id.account_info_item_addresses).setOnClickListener { goTo(AccountAddressesActivity.createIntent(this)) }
 
-        findViewById<View>(id.account_info_item_credentials).setOnClickListener { goTo(AccountCredentialsActivity.createIntent(this)) }
+        findViewById<View>(R.id.account_info_item_credentials).setOnClickListener { goTo(AccountCredentialsActivity.createIntent(this)) }
     }
 
     override fun onResume() {
@@ -57,7 +55,7 @@ class AccountInfoActivity : NavigableActivity(layout.account_info_activity, Type
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (AccountProfileActivity.PROFILE_REQUEST_CODE == requestCode && Activity.RESULT_OK == resultCode) {
-            displaySnackbar(R.string.account_profile_update_success, Snackbar.LENGTH_LONG)
+            displaySnackbar(R.string.account_profile_update_success, Snackbar.LENGTH_LONG, contentView)
         }
     }
 }

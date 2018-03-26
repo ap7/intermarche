@@ -25,6 +25,10 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage) {
         return state
     }
 
+    fun askForAFreshToken() {
+        currentState.needsTokenRefresh = true
+    }
+
     fun removeAuthState() {
         currentAuthState.set(null)
         removeState()
@@ -90,7 +94,7 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage) {
 
     fun getEndSessionUrl(): String? {
         synchronized(this) {
-                return preferencesStorage.get(END_SESSION_URL)
+            return preferencesStorage.get(END_SESSION_URL)
         }
     }
 }

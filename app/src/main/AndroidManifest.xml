@@ -23,25 +23,37 @@
         android:theme="@style/AppTheme">
 
         <activity android:name=".ui.account.management.AccountActivity"
-                  android:label="@string/account_title"/>
+                  android:label="@string/account_title"
+                  android:launchMode="singleTask"
+                  android:theme="@style/AppTheme.NavigableActivity"/>
+
+        <activity android:name=".ui.account.management.AccountAuthenticationActivity"
+                  android:label="@string/account_title"
+                  android:launchMode="singleTask"
+                  android:theme="@style/AppTheme.NavigableActivity"/>
 
         <activity android:name=".ui.account.management.AccountInfoActivity"
                   android:label="@string/account_info_title"
-                  android:parentActivityName=".ui.account.management.AccountActivity"/>
+                  android:parentActivityName=".ui.account.management.AccountActivity"
+                  android:theme="@style/AppTheme.NavigableActivity"/>
 
         <activity android:name=".ui.account.management.AccountProfileActivity"
                   android:label="@string/account_profile_title"
                   android:parentActivityName=".ui.account.management.AccountInfoActivity"
+                  android:theme="@style/AppTheme.NavigableActivity"
                   android:windowSoftInputMode="adjustPan"/>
+
 
         <activity android:name=".ui.account.management.address.AccountAddressesActivity"
                   android:label="@string/account_info_addresses_title"
-                  android:parentActivityName=".ui.account.management.AccountInfoActivity"/>
+                  android:parentActivityName=".ui.account.management.AccountInfoActivity"
+                  android:theme="@style/AppTheme.NavigableActivity"/>
 
         <activity android:name=".ui.account.management.address.AccountEditBillingAddressActivity"
                   android:label="@string/account_address_edit_title"
                   android:parentActivityName=".ui.account.management.address.AccountAddressesActivity"
                   android:windowSoftInputMode="adjustResize"/>
+
 
         <activity android:name=".ui.account.management.address.AccountEditShippingAddressActivity"
                   android:label="@string/account_address_edit_title"
@@ -54,43 +66,60 @@
 
         <activity android:name=".ui.account.management.AccountHelpActivity"
                   android:label="@string/account_help_title"
-                  android:parentActivityName=".ui.account.management.AccountActivity"/>
+                  android:parentActivityName=".ui.account.management.AccountActivity"
+                  android:theme="@style/AppTheme.NavigableActivity"/>
 
         <activity android:name=".ui.account.management.AccountCredentialsActivity"
                   android:label="@string/account_credentials_title"
                   android:parentActivityName=".ui.account.management.AccountInfoActivity"
+                  android:theme="@style/AppTheme.NavigableActivity"
                   android:windowSoftInputMode="adjustPan"/>
 
         <activity android:name=".ui.account.management.AccountCredentialsSuccessActivity"
                   android:label="@string/account_credentials_success_title"/>
 
-        <activity android:name=".ui.account.loyalty.LoyaltyActivity"
-                  android:label="@string/loyalty_title"/>
+        <activity android:name=".ui.account.management.AccountOrdersActivity"
+                  android:label="@string/account_orders"
+                  android:parentActivityName=".ui.account.management.AccountActivity"/>
 
-        <activity android:name=".ui.account.loyalty.LoyaltyDeleteActivity"
-                  android:label="@string/loyalty_delete_title"/>
+        <activity android:name=".ui.account.management.ItmConnectActivity"
+                  android:theme="@style/AppTheme.Transparent"/>
+
+        <activity android:name=".ui.account.loyalty.LoyaltyActivity"
+                  android:label="@string/loyalty_title"
+                  android:launchMode="singleTask"
+                  android:theme="@style/AppTheme.NavigableActivity"/>
+
+        <activity android:name=".ui.account.loyalty.LoyaltyAuthenticationActivity"
+                  android:label="@string/loyalty_title"
+                  android:launchMode="singleTask"
+                  android:theme="@style/AppTheme.NavigableActivity"/>
+
         <activity android:name=".ui.account.loyalty.LoyaltyBarCodeScannerActivity"
                   android:label="@string/scan_loyalty_card_title"
                   android:parentActivityName=".ui.account.loyalty.LoyaltyLinkingActivity"/>
 
+        <activity android:name=".ui.account.loyalty.LoyaltyDeleteActivity"
+                  android:label="@string/loyalty_delete_title"/>
+
         <activity android:name=".ui.account.loyalty.LoyaltyFormActivity"
-                  android:label="@string/loyalty_form_title"
-                  android:launchMode="singleTop"/>
+                  android:label="@string/loyalty_form_title"/>
 
         <activity android:name=".ui.account.loyalty.LoyaltyLinkingActivity"
                   android:label="@string/associate_loyalty_card_title"
-                  android:launchMode="singleTop"
                   android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
 
         <activity android:name=".ui.account.loyalty.LoyaltyPendingActivity"
                   android:label="@string/loyalty_title"
-                  android:launchMode="singleTop"
-                  android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
+                  android:launchMode="singleTask"
+                  android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"
+                  android:theme="@style/AppTheme.NavigableActivity"/>
 
         <activity android:name=".ui.account.loyalty.LoyaltySetupActivity"
                   android:label="@string/loyalty_title"
-                  android:launchMode="singleTop"
-                  android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
+                  android:launchMode="singleTask"
+                  android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"
+                  android:theme="@style/AppTheme.NavigableActivity"/>
 
         <activity android:name=".ui.account.loyalty.LoyaltyStoreActivity"
                   android:label="@string/loyalty_store_title"
@@ -99,12 +128,10 @@
 
         <activity android:name=".ui.account.loyalty.LoyaltySuccessActivity"
                   android:label="@string/loyalty_success_title"
-                  android:launchMode="singleTop"
                   android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
 
         <activity android:name=".ui.account.loyalty.LoyaltyTosActivity"
                   android:label="@string/loyalty_tos_title"
-                  android:launchMode="singleTop"
                   android:parentActivityName=".ui.account.loyalty.LoyaltyFormActivity"/>
 
         <activity android:name=".ui.account.signin.LegacySignInActivity"/>
@@ -122,6 +149,11 @@
         <activity android:name=".ui.account.signup.SignUpTypeProActivity"
                   android:label="@string/signup_pro_title"/>
 
+        <activity android:name=".ui.cart.ShoppingCartActivity"
+                  android:label="@string/shopping_cart_title"
+                  android:launchMode="singleTask"
+                  android:theme="@style/AppTheme.Modal"/>
+
         <activity android:name=".ui.checkout.auth.CheckoutAuthenticationActivity"
                   android:label="@string/checkout_authentication_title"/>
 
@@ -129,6 +161,24 @@
                   android:label="@string/checkout_instructions_title"
                   android:theme="@style/AppTheme.Checkout"
                   android:windowSoftInputMode="adjustPan"/>
+
+        <activity android:name=".ui.checkout.OrderRecapActivity"
+                  android:theme="@style/AppTheme.Modal"/>
+
+        <activity android:name=".ui.checkout.shipping.SelectShippingAddressActivity"
+                  android:label="@string/shipping_addresses_title"/>
+
+        <activity android:name=".ui.checkout.signup.CheckoutSignUpCredentialsActivity"
+                  android:label="@string/signup_email_title"/>
+
+        <activity android:name=".ui.checkout.signup.CheckoutSignUpSuccessActivity"
+                  android:label="@string/signup_success_title"/>
+
+        <activity android:name=".ui.checkout.signup.CheckoutSignUpTypeActivity"
+                  android:label="@string/signup_type_title"/>
+
+        <activity android:name=".ui.checkout.signup.CheckoutSignUpTypeProActivity"
+                  android:label="@string/signup_pro_title"/>
 
         <activity android:name=".ui.checkout.DeliveryMethodsActivity"
                   android:label="@string/checkout_delivery_methods_title"/>
@@ -141,10 +191,34 @@
                   android:label="@string/payment_title"
                   android:theme="@style/AppTheme.Checkout"/>
 
-        <activity android:name=".ui.favourite.FavouriteActivity"/>
+        <activity android:name=".ui.favourite.FavouriteActivity"
+                  android:label="@string/favourite_title"
+                  android:launchMode="singleTask"
+                  android:theme="@style/AppTheme.NavigableActivity"/>
 
         <activity android:name=".ui.home.view.HomeActivity"
-                  android:theme="@style/AppTheme.Home"/>
+                  android:launchMode="singleTask"
+                  android:theme="@style/AppTheme.NavigableActivity.Home"/>
+
+        <activity android:name=".ui.order.OrderDetailActivity"/>
+
+        <activity android:name=".ui.product.families.view.ProductFamiliesActivity"
+                  android:parentActivityName=".ui.product.shelves.view.ProductShelvesActivity"
+                  android:theme="@style/AppTheme.NavigableActivity"/>
+
+        <activity android:name=".ui.product.shelves.view.ProductShelvesActivity"
+                  android:parentActivityName=".ui.product.universes.view.ProductUniversesActivity"
+                  android:theme="@style/AppTheme.NavigableActivity"/>
+
+        <activity android:name=".ui.product.universes.view.ProductUniversesActivity"
+                  android:launchMode="singleTask"
+                  android:theme="@style/AppTheme.NavigableActivity"/>
+
+        <activity android:name=".ui.RouterActivity"/>
+
+        <activity android:name=".ui.search.view.SearchActivity"
+                  android:theme="@style/AppTheme.NavigableActivity"
+                  android:windowSoftInputMode="adjustPan"/>
 
         <activity android:name=".ui.splash.view.SplashScreenActivity"
                   android:screenOrientation="userPortrait"
@@ -155,58 +229,15 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".ui.RouterActivity"/>
-
-        <activity android:name=".ui.search.view.SearchActivity"
-                  android:windowSoftInputMode="adjustPan"/>
-
         <activity android:name=".ui.store.StoreDetailActivity"/>
 
         <activity android:name=".ui.store.StoreLocatorActivity"/>
 
-        <activity android:name=".ui.welcome.WelcomeActivity"/>
-
-        <activity android:name=".ui.cart.ShoppingCartActivity"
-                  android:label="@string/shopping_cart_title"
-                  android:launchMode="singleTop"
-                  android:theme="@style/AppTheme.Modal"/>
-
-        <activity android:name=".ui.account.management.AccountAuthenticationActivity"/>
-
-        <activity android:name=".ui.product.universes.view.ProductUniversesActivity"/>
-
-        <activity android:name=".ui.product.shelves.view.ProductShelvesActivity"
-                  android:parentActivityName=".ui.product.universes.view.ProductUniversesActivity"/>
-
-        <activity android:name=".ui.product.families.view.ProductFamiliesActivity"
-                  android:parentActivityName=".ui.product.shelves.view.ProductShelvesActivity"/>
-
-        <activity android:name=".ui.account.management.ItmConnectActivity"
-                  android:theme="@style/AppTheme.Transparent"/>
-
-        <activity android:name=".ui.account.loyalty.LoyaltyAuthenticationActivity"
-                  android:label="@string/loyalty_title"/>
-        <activity android:name=".ui.checkout.OrderRecapActivity"
-                  android:theme="@style/AppTheme.Modal"/>
 
         <activity android:name=".ui.store.delivery.TimeSlotsActivity"
                   android:label="@string/time_slots_title"/>
-        <activity android:name=".ui.checkout.shipping.SelectShippingAddressActivity"
-                  android:label="@string/shipping_addresses_title"/>
 
-        <activity android:name=".ui.checkout.signup.CheckoutSignUpCredentialsActivity"
-                  android:label="@string/signup_email_title"/>
-        <activity android:name=".ui.checkout.signup.CheckoutSignUpTypeActivity"
-                  android:label="@string/signup_type_title"/>
-        <activity android:name=".ui.checkout.signup.CheckoutSignUpTypeProActivity"
-                  android:label="@string/signup_pro_title"/>
-        <activity android:name=".ui.checkout.signup.CheckoutSignUpSuccessActivity"
-                  android:label="@string/signup_success_title"/>
-        <activity android:name=".ui.order.OrderDetailActivity"/>
-
-        <activity android:name=".ui.account.management.AccountOrdersActivity"
-                  android:label="@string/account_orders"
-                  android:parentActivityName=".ui.account.management.AccountActivity"/>
+        <activity android:name=".ui.welcome.WelcomeActivity"/>
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"

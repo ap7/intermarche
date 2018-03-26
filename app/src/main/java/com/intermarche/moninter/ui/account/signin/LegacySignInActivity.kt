@@ -35,19 +35,11 @@ class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
         const val EXTRA_DESC_RESOURCE = "EXTRA_DESC_RESOURCE"
         const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
 
-
         fun createIntent(source: Activity, titleId: Int = R.string.signin_default_title, descId: Int = R.string.signin_default_desc): Intent {
             return source.intentFor<LegacySignInActivity>().apply {
                 putExtra(EXTRA_TITLE_RESOURCE, titleId)
                 putExtra(EXTRA_DESC_RESOURCE, descId)
             }
-
-        }
-
-        //FIXME Remove this
-        fun start(source: Activity, titleId: Int, descId: Int, requestCode: Int) {
-            val intent = createIntent(source, titleId, descId)
-            source.startActivityForResult(intent, requestCode)
         }
     }
 
@@ -135,17 +127,17 @@ class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
     }
 
     override fun onPause() {
-        super.onPause()
         alertDialog?.dismiss()
+        super.onPause()
     }
 
     override fun onStop() {
+        disposable.clear()
         super.onStop()
-        disposable.dispose()
     }
 
     override fun onDestroy() {
-        super.onDestroy()
         signInNextButton.dispose()
+        super.onDestroy()
     }
 }

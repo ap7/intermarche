@@ -8,11 +8,8 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
-import com.intermarche.moninter.ui.account.signin.LegacySignInActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpCredentialsActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
@@ -20,6 +17,7 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.launchSignInActivity
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
@@ -33,10 +31,8 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
     companion object {
         const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
         const val NEED_CART_CONTENT_CHANGED_NOTIFICATION = "NEED_CART_CONTENT_CHANGED_NOTIFICATION"
-
-        fun start(source: Activity, requestCode: Int) {
-            source.startActivityForResult(source.intentFor<CheckoutAuthenticationActivity>(), requestCode)
-        }
+        private const val AUTH_REQUEST_CODE = 150
+        private const val LEGACY_SIGN_IN_REQUEST_CODE = 250
 
         fun createIntent(source: Activity) = source.intentFor<CheckoutAuthenticationActivity>()
     }
@@ -49,8 +45,6 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
     private val signInDescription by bindView<TextView>(R.id.sign_in_description)
     private val signUpButton by bindView<LoadingButton>(R.id.sign_up_button)
     private val signUpDescription by bindView<TextView>(R.id.sign_up_description)
-
-    private val isItmConnectActivated = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)
 
     @Inject lateinit var viewModel: CheckoutAuthenticationViewModel
 
@@ -71,15 +65,15 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        signInButton.revertAnimation()
         when (requestCode) {
             AUTH_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
                     checkForStoreAndCartUpdates()
                 } else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
-                    signInButton.revertAnimation()
                     displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
                 }
-            OLD_SIGNIN_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) {
+            LEGACY_SIGN_IN_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) {
                 checkForStoreAndCartUpdates()
             }
             else -> super.onActivityResult(requestCode, resultCode, data)
@@ -102,12 +96,8 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
         signInDescription.setText(R.string.checkout_authentication_sign_in_description)
         signUpDescription.setText(R.string.checkout_authentication_sign_up_description)
         signInButton.setOnClickListener {
-            if (isItmConnectActivated) {
-                signInButton.startAnimation()
-                ItmConnectActivity.start(this, AUTH_REQUEST_CODE)
-            } else {
-                LegacySignInActivity.start(this, intent.getIntExtra(EXTRA_TOOLBAR_TITLE_RESOURCE, R.string.signin_default_title), R.string.signin_default_desc, OLD_SIGNIN_REQUEST_CODE)
-            }
+            signInButton.startAnimation()
+            launchSignInActivity(AUTH_REQUEST_CODE, LEGACY_SIGN_IN_REQUEST_CODE)
         }
         signUpButton.setOnClickListener {
             goTo(CheckoutSignUpCredentialsActivity.createIntent(this))
@@ -132,7 +122,3 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
         finish()
     }
 }
-
-private const val EXTRA_TOOLBAR_TITLE_RESOURCE = "EXTRA_TOOLBAR_TITLE_RESOURCE"
-private const val AUTH_REQUEST_CODE = 150
-private const val OLD_SIGNIN_REQUEST_CODE = 250

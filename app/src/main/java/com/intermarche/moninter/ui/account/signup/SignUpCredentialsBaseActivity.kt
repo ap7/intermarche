@@ -41,7 +41,7 @@ import javax.inject.Inject
 abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
 
     companion object {
-        private const val LOGIN_REQUEST_CODE = 1001
+        private const val SIGN_IN_REQUEST_CODE = 1001
         @JvmField
         val ARG_IS_FIRST_STARTUP = "arg-is-first-startup"
     }
@@ -109,7 +109,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
         }
         storeChange.apply {
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
-            setOnClickListener { StoreLocatorActivity.startForResult(this@SignUpCredentialsBaseActivity, 1) }
+            setOnClickListener { goTo(StoreLocatorActivity.createIntent(this@SignUpCredentialsBaseActivity)) }
         }
     }
 
@@ -124,7 +124,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (requestCode == LOGIN_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+        if (requestCode == SIGN_IN_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
             injector.releaseSignUpComponent()
             goTo(HomeActivity.createIntent(this@SignUpCredentialsBaseActivity))
             finish()
@@ -187,7 +187,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
                     setMessage(R.string.signup_email_error_dialog_already_exist_message)
                     setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ ->
                         dialog.dismiss()
-                        goTo(LegacySignInActivity.createIntent(this@SignUpCredentialsBaseActivity), LOGIN_REQUEST_CODE)
+                        goTo(LegacySignInActivity.createIntent(this@SignUpCredentialsBaseActivity), SIGN_IN_REQUEST_CODE)
                     }
                 }
                 if (isFirstStartup) tagManager.sendExistingSignUpCredentialsViewTag()

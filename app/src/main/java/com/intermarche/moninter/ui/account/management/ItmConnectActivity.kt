@@ -23,11 +23,9 @@ class ItmConnectActivity : AppCompatActivity() {
 
     companion object {
         const val FAIL_RESULT_CODE = 4
+        private const val AUTH_REQUEST_CODE = 150
 
-        fun start(source: Activity, requestCode: Int) {
-            val intent = source.intentFor<ItmConnectActivity>()
-            source.startActivityForResult(intent, requestCode)
-        }
+        fun createIntent(source: Activity) = source.intentFor<ItmConnectActivity>()
     }
 
     //===============================================
@@ -70,7 +68,7 @@ class ItmConnectActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        disposable.dispose()
+        disposable.clear()
         super.onDestroy()
     }
 
@@ -108,8 +106,5 @@ class ItmConnectActivity : AppCompatActivity() {
                 .subscribe({ setResult(Activity.RESULT_OK) },
                            { setResult(FAIL_RESULT_CODE) })
     }
-
 }
-
-const private val AUTH_REQUEST_CODE = 150
 

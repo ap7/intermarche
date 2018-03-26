@@ -33,8 +33,8 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -51,6 +51,8 @@ import javax.inject.Inject
 class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDialogInteractionListener {
 
     companion object {
+        private const val AUTH_REQUEST_CODE = 150
+        private const val COMPLETE_FORM_REQUEST_CODE = 15
         fun createIntent(source: Activity) = source.intentFor<ShoppingCartActivity>()
     }
 
@@ -329,7 +331,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     private fun attemptLogin() {
-        CheckoutAuthenticationActivity.start(this, AUTH_REQUEST_CODE)
+        goTo(CheckoutAuthenticationActivity.createIntent(this), AUTH_REQUEST_CODE)
     }
 
 }
@@ -338,6 +340,3 @@ private fun Collection<Item>.toUiItems(resources: AndroidResources, locale: Loca
 private fun Collection<Item>.toMockedUiItems(resources: AndroidResources, locale: Locale, currency: Currency) = mapIndexed { index, item ->
     UiCartItem(item, locale, currency, resources, index !in (0..1))
 }
-
-private const val AUTH_REQUEST_CODE = 150
-private const val COMPLETE_FORM_REQUEST_CODE = 15

@@ -20,7 +20,11 @@ import android.widget.Toast
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.NetworkInfo
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.RouterActivity
+import com.intermarche.moninter.ui.account.management.ItmConnectActivity
+import com.intermarche.moninter.ui.account.signin.LegacySignInActivity
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
@@ -146,5 +150,13 @@ fun Context.showLegalBirthDatePicker(listener: DatePickerDialog.OnDateSetListene
             datePicker.maxDate = legalSubscriptionBirthDate.toEpochMilli()
             show()
         }
+    }
+}
+
+fun Activity.launchSignInActivity(authRequestCode: Int, legacySignInRequestCode: Int) {
+    if (LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)) {
+        goTo(ItmConnectActivity.createIntent(this), authRequestCode)
+    } else {
+        goTo(LegacySignInActivity.createIntent(this), legacySignInRequestCode)
     }
 }

@@ -2,13 +2,13 @@ package com.intermarche.moninter.data.network.store.delivery
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.checkout.Data
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.junit.Before
 import org.junit.Test
@@ -82,6 +82,7 @@ class MappingTest {
     fun should_map_delivery_method_with_null_values() {
         // Given
         val json = DeliveryMethodJson(serviceStatus = null,
+                                      deliveryType = DRIVE24.value,
                                       volumeFees = null,
                                       locationFees = null,
                                       minAmount = 40.0,
@@ -106,7 +107,8 @@ class MappingTest {
                                       paymentsList = null,
                                       hasMobileParking = null)
         val expected = DeliveryMethod(accessMode = DRIVE24,
-                                      serviceStatus = null,
+                                      deliveryType = DRIVE24.value,
+                                      serviceStatus = DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE,
                                       volumeFees = 0.0,
                                       locationFees = 0.0,
                                       minAmount = 40.0,
@@ -145,22 +147,22 @@ class MappingTest {
 
     @Test
     fun should_map_time_slot_available_status() {
-        Truth.assertThat("Disponible".toSlotStatus()).isEqualTo(DeliveryMethod.TimeSlot.Status.AVAILABLE)
+        Truth.assertThat("DISPONIBLE".toSlotStatus()).isEqualTo(DeliveryMethod.TimeSlot.Status.AVAILABLE)
     }
 
     @Test
     fun should_map_time_slot_unavailable_status() {
-        Truth.assertThat("Indisponible".toSlotStatus()).isEqualTo(DeliveryMethod.TimeSlot.Status.UNAVAILABLE)
+        Truth.assertThat("INDISPONIBLE".toSlotStatus()).isEqualTo(DeliveryMethod.TimeSlot.Status.UNAVAILABLE)
     }
 
     @Test
     fun should_map_time_slot_full_status() {
-        Truth.assertThat("Complet".toSlotStatus()).isEqualTo(DeliveryMethod.TimeSlot.Status.FULL)
+        Truth.assertThat("COMPLET".toSlotStatus()).isEqualTo(DeliveryMethod.TimeSlot.Status.FULL)
     }
 
     @Test
     fun should_map_time_slot_holiday_status() {
-        Truth.assertThat("Ferie".toSlotStatus()).isEqualTo(DeliveryMethod.TimeSlot.Status.HOLIDAY)
+        Truth.assertThat("FERIE".toSlotStatus()).isEqualTo(DeliveryMethod.TimeSlot.Status.HOLIDAY)
     }
 
     @Test
@@ -175,17 +177,17 @@ class MappingTest {
 
     @Test
     fun should_map_time_slot_normal_type() {
-        Truth.assertThat("PeriodeNormale".toSlotType()).isEqualTo(DeliveryMethod.TimeSlot.PeriodType.NORMAL)
+        Truth.assertThat("NORMALE".toSlotType()).isEqualTo(DeliveryMethod.TimeSlot.PeriodType.NORMAL)
     }
 
     @Test
     fun should_map_time_slot_increased_type() {
-        Truth.assertThat("PeriodeMajoree".toSlotType()).isEqualTo(DeliveryMethod.TimeSlot.PeriodType.INCREASED)
+        Truth.assertThat("MAJOREE".toSlotType()).isEqualTo(DeliveryMethod.TimeSlot.PeriodType.INCREASED)
     }
 
     @Test
     fun should_map_time_slot_promo_type() {
-        Truth.assertThat("PeriodePromo".toSlotType()).isEqualTo(DeliveryMethod.TimeSlot.PeriodType.PROMO)
+        Truth.assertThat("PROMO".toSlotType()).isEqualTo(DeliveryMethod.TimeSlot.PeriodType.PROMO)
     }
 
     @Test
@@ -196,6 +198,31 @@ class MappingTest {
     @Test
     fun should_map_time_slot_exotic_type_to_normal() {
         Truth.assertThat("Caradoc".toSlotType()).isEqualTo(DeliveryMethod.TimeSlot.PeriodType.NORMAL)
+    }
+
+    @Test
+    fun should_map_active_service_status() {
+        Truth.assertThat("ACTIF".toServiceStatus()).isEqualTo(DeliveryMethod.ServiceStatus.ACTIVE)
+    }
+
+    @Test
+    fun should_map_unavailable_service_status() {
+        Truth.assertThat("TEMPORAIREMENT_INDISPO".toServiceStatus()).isEqualTo(DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE)
+    }
+
+    @Test
+    fun should_map_is_not_served_service_status() {
+        Truth.assertThat("NON_DESSERVI".toServiceStatus()).isEqualTo(DeliveryMethod.ServiceStatus.IS_NOT_SERVED)
+    }
+
+    @Test
+    fun should_map_null_service_status() {
+        Truth.assertThat(null.toServiceStatus()).isEqualTo(DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE)
+    }
+
+    @Test
+    fun should_map_exotic_service_status() {
+        Truth.assertThat("Caradoc".toServiceStatus()).isEqualTo(DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE)
     }
 
     @Test
@@ -221,22 +248,22 @@ class MappingTest {
 
     @Test
     fun should_map_payment_terminal_type() {
-        Truth.assertThat("ALaBorne".toPaymentType()).isEqualTo(DeliveryMethod.PaymentOption.Type.TERMINAL)
+        Truth.assertThat("BORNE".toPaymentType()).isEqualTo(DeliveryMethod.PaymentOption.Type.TERMINAL)
     }
 
     @Test
     fun should_map_payment_online_type() {
-        Truth.assertThat("EnLigne".toPaymentType()).isEqualTo(DeliveryMethod.PaymentOption.Type.ONLINE)
+        Truth.assertThat("EN_LIGNE".toPaymentType()).isEqualTo(DeliveryMethod.PaymentOption.Type.ONLINE)
     }
 
     @Test
     fun should_map_payment_pickup_type() {
-        Truth.assertThat("ALaReception".toPaymentType()).isEqualTo(DeliveryMethod.PaymentOption.Type.PICKUP)
+        Truth.assertThat("RECEPTION".toPaymentType()).isEqualTo(DeliveryMethod.PaymentOption.Type.PICKUP)
     }
 
     @Test
     fun should_map_payment_delivery_type() {
-        Truth.assertThat("ALaLivraison".toPaymentType()).isEqualTo(DeliveryMethod.PaymentOption.Type.DELIVERY)
+        Truth.assertThat("LIVRAISON".toPaymentType()).isEqualTo(DeliveryMethod.PaymentOption.Type.DELIVERY)
     }
 
     @Test
@@ -257,7 +284,7 @@ class MappingTest {
 
     @Test
     fun should_map_payment_check_method() {
-        Truth.assertThat("Cheque".toPaymentMethod()).isEqualTo(DeliveryMethod.PaymentOption.Method.CHECK)
+        Truth.assertThat("CHEQUE".toPaymentMethod()).isEqualTo(DeliveryMethod.PaymentOption.Method.CHECK)
     }
 
     @Test
@@ -278,7 +305,7 @@ class MappingTest {
                                                            id = 1223,
                                                            fees = 1.0,
                                                            type = null,
-                                                           status = "Disponible",
+                                                           status = "DISPONIBLE",
                                                            freeShipping = false)
 
         Truth.assertThat(timeSlotJson.toTimeSlot(date).status).isEqualTo(DeliveryMethod.TimeSlot.Status.UNAVAILABLE)
@@ -292,7 +319,7 @@ class MappingTest {
                                                            id = 1223,
                                                            fees = 1.0,
                                                            type = null,
-                                                           status = "Disponible",
+                                                           status = "DISPONIBLE",
                                                            freeShipping = false)
 
         Truth.assertThat(timeSlotJson.toTimeSlot(date).status).isEqualTo(DeliveryMethod.TimeSlot.Status.UNAVAILABLE)
@@ -306,7 +333,7 @@ class MappingTest {
                                                            id = 1223,
                                                            fees = 1.0,
                                                            type = null,
-                                                           status = "Disponible",
+                                                           status = "DISPONIBLE",
                                                            freeShipping = false)
 
         Truth.assertThat(timeSlotJson.toTimeSlot(date).start).isEqualTo(ZonedDateTime.of(date, LocalTime.of(0, 0), ZONE_ID_PARIS))
@@ -322,7 +349,7 @@ class MappingTest {
                                                            id = 1223,
                                                            fees = null,
                                                            type = null,
-                                                           status = "Disponible",
+                                                           status = "DISPONIBLE",
                                                            freeShipping = null)
         val expected = DeliveryMethod.TimeSlot(start = ZonedDateTime.of(LocalDate.of(2018, 1, 18), LocalTime.of(0, 0), ZONE_ID_PARIS),
                                                end = ZonedDateTime.of(LocalDate.of(2018, 1, 18), LocalTime.of(0, 0), ZONE_ID_PARIS),

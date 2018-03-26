@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.delivery.Amount
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -683,7 +684,7 @@ class CheckoutViewModelTest {
         val paymentOption = deepMock<UiPaymentOption>()
         val deliveryMethod = mock<DeliveryMethod>()
         given(paymentOption.value.type).willAnswer { DeliveryMethod.PaymentOption.Type.TERMINAL }
-        given(deliveryMethod.accessMode).willAnswer { Store.AccessMode.DRIVE }
+        given(deliveryMethod.deliveryType).willAnswer { Store.AccessMode.DRIVE.value }
         given(pickedSlot.timeSlot.id).willAnswer { 1234 }
         given(viewModel.form.driveStore.id).willAnswer { "storeId" }
         viewModel.form.checkoutInstructions = "instructions"
@@ -702,7 +703,7 @@ class CheckoutViewModelTest {
                                            usingLoyalty = 0.0,
                                            discountId = 0,
                                            nif = null,
-                                           deliveryMethod = Store.AccessMode.DRIVE,
+                                           deliveryMethod = DRIVE.value,
                                            orderTypeId = "COMMANDE",
                                            paymentType = DeliveryMethod.PaymentOption.Type.TERMINAL)
 
@@ -725,7 +726,7 @@ class CheckoutViewModelTest {
         val paymentOption = deepMock<UiPaymentOption>()
         val deliveryMethod = mock<DeliveryMethod>()
         given(paymentOption.value.type).willAnswer { DeliveryMethod.PaymentOption.Type.TERMINAL }
-        given(deliveryMethod.accessMode).willAnswer { Store.AccessMode.DRIVE }
+        given(deliveryMethod.deliveryType).willAnswer { Store.AccessMode.DRIVE.value }
         given(pickedSlot.timeSlot.id).willAnswer { 1234 }
         given(viewModel.form.driveStore.id).willAnswer { "storeId" }
         viewModel.form.checkoutInstructions = "instructions"
@@ -744,7 +745,7 @@ class CheckoutViewModelTest {
                                            usingLoyalty = 0.0,
                                            discountId = 0,
                                            nif = null,
-                                           deliveryMethod = Store.AccessMode.DRIVE,
+                                           deliveryMethod = DRIVE.value,
                                            orderTypeId = "COMMANDE",
                                            paymentType = DeliveryMethod.PaymentOption.Type.TERMINAL)
 

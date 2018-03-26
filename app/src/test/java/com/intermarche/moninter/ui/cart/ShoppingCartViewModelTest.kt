@@ -49,8 +49,8 @@ class ShoppingCartViewModelTest {
     private lateinit var userProfile: UserProfile
     private val locale = Locale.FRANCE
 
-    @Mock lateinit var sharedPreferencesStorage: PreferencesStorage
-    @Mock lateinit var userSession: UserSession
+    @Mock private lateinit var sharedPreferencesStorage: PreferencesStorage
+    @Mock private lateinit var userSession: UserSession
     @Mock lateinit var checkoutRepository: CheckoutRepository
     @Mock lateinit var appLifecycleSyncer: AppLifecycleSyncer
 
@@ -76,6 +76,7 @@ class ShoppingCartViewModelTest {
                               tradeNameLabel = "")
 
     private fun deliveryMethod(minAmount: Double) = DeliveryMethod(accessMode = SHIPPING,
+                                                                   deliveryType = SHIPPING.value,
                                                                    serviceStatus = null,
                                                                    volumeFees = 0.0,
                                                                    locationFees = 0.0,

@@ -1,12 +1,12 @@
 package com.intermarche.moninter.data.network.store.delivery
 
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
@@ -30,7 +30,8 @@ fun StoreDeliveryJson.toCheckoutMethods(): DeliveryMethods {
 
 internal fun DeliveryMethodJson.toDeliveryMethod(accessMode: AccessMode) = DeliveryMethod(
         accessMode = accessMode,
-        serviceStatus = serviceStatus,
+        deliveryType = deliveryType,
+        serviceStatus = serviceStatus.toServiceStatus(),
         volumeFees = volumeFees ?: 0.0,
         locationFees = locationFees ?: 0.0,
         minAmount = minAmount,
@@ -99,31 +100,38 @@ internal fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): Delive
 
 }
 
+internal fun String?.toServiceStatus(): DeliveryMethod.ServiceStatus = when (this) {
+    "ACTIF" -> DeliveryMethod.ServiceStatus.ACTIVE
+    "TEMPORAIREMENT_INDISPO" -> DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE
+    "NON_DESSERVI" -> DeliveryMethod.ServiceStatus.IS_NOT_SERVED
+    else -> DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE
+}
+
 internal fun String?.toSlotStatus(): DeliveryMethod.TimeSlot.Status = when (this) {
-    "Disponible" -> DeliveryMethod.TimeSlot.Status.AVAILABLE
-    "Indisponible" -> DeliveryMethod.TimeSlot.Status.UNAVAILABLE
-    "Complet" -> DeliveryMethod.TimeSlot.Status.FULL
-    "Ferie" -> DeliveryMethod.TimeSlot.Status.HOLIDAY
+    "DISPONIBLE" -> DeliveryMethod.TimeSlot.Status.AVAILABLE
+    "INDISPONIBLE" -> DeliveryMethod.TimeSlot.Status.UNAVAILABLE
+    "COMPLET" -> DeliveryMethod.TimeSlot.Status.FULL
+    "FERIE" -> DeliveryMethod.TimeSlot.Status.HOLIDAY
     else -> DeliveryMethod.TimeSlot.Status.UNAVAILABLE
 }
 
 internal fun String?.toSlotType(): DeliveryMethod.TimeSlot.PeriodType = when (this) {
-    "PeriodeNormale" -> DeliveryMethod.TimeSlot.PeriodType.NORMAL
-    "PeriodeMajoree" -> DeliveryMethod.TimeSlot.PeriodType.INCREASED
-    "PeriodePromo" -> DeliveryMethod.TimeSlot.PeriodType.PROMO
+    "NORMALE" -> DeliveryMethod.TimeSlot.PeriodType.NORMAL
+    "MAJOREE" -> DeliveryMethod.TimeSlot.PeriodType.INCREASED
+    "PROMO" -> DeliveryMethod.TimeSlot.PeriodType.PROMO
     else -> DeliveryMethod.TimeSlot.PeriodType.NORMAL
 }
 
 internal fun String?.toPaymentType(): DeliveryMethod.PaymentOption.Type = when (this) {
-    "ALaBorne" -> DeliveryMethod.PaymentOption.Type.TERMINAL
-    "EnLigne" -> DeliveryMethod.PaymentOption.Type.ONLINE
-    "ALaReception" -> DeliveryMethod.PaymentOption.Type.PICKUP
-    "ALaLivraison" -> DeliveryMethod.PaymentOption.Type.DELIVERY
+    "BORNE" -> DeliveryMethod.PaymentOption.Type.TERMINAL
+    "EN_LIGNE" -> DeliveryMethod.PaymentOption.Type.ONLINE
+    "RECEPTION" -> DeliveryMethod.PaymentOption.Type.PICKUP
+    "LIVRAISON" -> DeliveryMethod.PaymentOption.Type.DELIVERY
     else -> DeliveryMethod.PaymentOption.Type.ONLINE
 }
 
 internal fun String?.toPaymentMethod(): DeliveryMethod.PaymentOption.Method = when (this) {
     "CB" -> DeliveryMethod.PaymentOption.Method.CARD
-    "Cheque" -> DeliveryMethod.PaymentOption.Method.CHECK
+    "CHEQUE" -> DeliveryMethod.PaymentOption.Method.CHECK
     else -> DeliveryMethod.PaymentOption.Method.CARD
 }

@@ -165,7 +165,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
             deliveryInstruction = checkoutInstructions,
             slotId = pickedSlot!!.timeSlot.id,
             smsInfos = OrderPlacement.SmsInfos(orderPhoneOptin, orderPhoneNumber),
-            deliveryMethod = pickedDeliveryMethod!!.accessMode,
+            deliveryMethod = pickedDeliveryMethod!!.deliveryType,
             paymentType = paymentMethod!!.value.type)
 
 }

@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.account.signup
 
 import android.app.DatePickerDialog
-import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v4.app.Fragment
@@ -34,8 +33,8 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.set
+import com.intermarche.moninter.utils.showLegalBirthDatePicker
 import com.intermarche.moninter.utils.text
-import com.intermarche.moninter.utils.toEpochMilli
 import io.reactivex.Completable
 import io.reactivex.disposables.CompositeDisposable
 import org.threeten.bp.Month
@@ -78,6 +77,8 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
 
     private val compositeDisposable = CompositeDisposable()
 
+    private var dialog: DatePickerDialog? = null
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.full_form_layout, container, false)
     }
@@ -88,9 +89,10 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
         initFormFields()
     }
 
-    override fun onStop() {
-        compositeDisposable.dispose()
-        super.onStop()
+    override fun onPause() {
+        compositeDisposable.clear()
+        dialog?.dismiss()
+        super.onPause()
     }
 
     override fun onDestroy() {
@@ -260,19 +262,7 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     }
 
     private fun showBirthDatePicker(listener: DatePickerDialog.OnDateSetListener) {
-        val legalSubscriptionBirthDate = legalSubscriptionBirthDate
-        val birthDate = form.birthDate?.let { DateFormatter.parse(form.birthDate!!) }
-
-        (birthDate ?: legalSubscriptionBirthDate).let { date ->
-            DatePickerDialog(activity,
-                             R.style.AppTheme_DatePickerDialog_Spinners,
-                             listener,
-                             date.year,
-                             date.monthValue.minus(1),
-                             date.dayOfMonth).apply {
-                datePicker.maxDate = legalSubscriptionBirthDate.toEpochMilli()
-                show()
-            }
-        }
+        val birthDate = form.birthDate?.let { DateFormatter.parse(it) }
+        dialog = activity.showLegalBirthDatePicker(listener, birthDate)
     }
 }

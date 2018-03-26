@@ -27,10 +27,10 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.showLegalBirthDatePicker
 import com.intermarche.moninter.utils.text
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import org.threeten.bp.LocalDate
 import org.threeten.bp.Month
 import timber.log.Timber
 import java.util.Locale
@@ -63,6 +63,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
     private val formValidator = FormValidator()
     private val compositeDisposable = CompositeDisposable()
     private var alertDialog: AlertDialog? = null
+    private var datePickerDialog: DatePickerDialog? = null
 
     private var shouldShowSubmitButton = false
 
@@ -89,7 +90,9 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
     }
 
     override fun onStop() {
-        compositeDisposable.dispose()
+        compositeDisposable.clear()
+        datePickerDialog?.dismiss()
+        alertDialog?.dismiss()
         super.onStop()
     }
 
@@ -152,8 +155,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
             setOnClickListener { view ->
                 post { hideKeyboard(view) }
                 post {
-                    val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(viewModel.form.birthDate!!) }
-                    (birthDate ?: viewModel.legalSubscriptionBirthDate).let { date -> showBirthDatePicker(listener, date) }
+                    showBirthDatePicker(listener)
                 }
             }
             setOnFocusChangeListener { view, hasFocus ->
@@ -172,14 +174,9 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         submitButton.fadeIn()
     }
 
-    private fun showBirthDatePicker(listener: OnDateSetListener, birthDate: LocalDate) {
-
-        DatePickerDialog(this,
-                         listener,
-                         birthDate.year,
-                         birthDate.monthValue.minus(1),
-                         birthDate.dayOfMonth)
-                .show()
+    private fun showBirthDatePicker(listener: OnDateSetListener) {
+        val birthDate = viewModel.form.birthDate?.let { DateFormatter.parse(it) }
+        datePickerDialog = showLegalBirthDatePicker(listener, birthDate)
     }
 
     private fun submitForm() {

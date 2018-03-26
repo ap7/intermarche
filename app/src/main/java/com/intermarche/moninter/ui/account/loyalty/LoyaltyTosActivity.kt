@@ -8,7 +8,6 @@ import android.view.View
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.TextView
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -36,7 +35,6 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity) {
     private val webView by bindView<WebView>(R.id.loyalty_tos_webview)
     private val scrollView by bindView<NestedScrollView>(R.id.loyalty_tos_scrollview)
     private val button by bindView<LoadingButton>(R.id.loyalty_tos_accept_button)
-    private val msg by bindView<TextView>(R.id.loyalty_tos_msg)
     private var alertDialog: AlertDialog? = null
 
     private val compositeDisposable = CompositeDisposable()
@@ -62,7 +60,6 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity) {
 
             if (diff == 0 && button.visibility != View.VISIBLE) {
                 button.fadeIn()
-                msg.fadeIn()
             }
         }
 
@@ -99,7 +96,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity) {
     }
 
     override fun onStop() {
-        compositeDisposable.dispose()
+        compositeDisposable.clear()
         super.onStop()
     }
 

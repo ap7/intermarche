@@ -431,7 +431,8 @@
             android:layout_marginTop="@dimen/value_24dp"
             android:paddingEnd="@dimen/value_40dp"
             android:paddingStart="@dimen/value_40dp"
-            android:text="@string/full_form_terms_of_service"/>
+            android:visibility="gone"
+            tools:text="@string/full_form_terms_of_service"/>
 
         <com.intermarche.moninter.ui.widget.LoadingButton
             android:id="@+id/full_form_next_button"

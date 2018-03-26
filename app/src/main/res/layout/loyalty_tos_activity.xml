@@ -26,15 +26,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>
 
-            <TextView
-                android:id="@+id/loyalty_tos_msg"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="29dp"
-                android:text="@string/loyalty_tos_msg"
-                android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-                android:visibility="invisible"/>
-
             <com.intermarche.moninter.ui.widget.LoadingButton
                 android:id="@+id/loyalty_tos_accept_button"
                 android:layout_width="match_parent"

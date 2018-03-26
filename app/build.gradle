@@ -7,7 +7,7 @@ apply plugin: 'io.fabric'
 apply from: "$rootDir/gradle/jacoco.gradle"
 
 ext.versionMajor = 0
-ext.versionMinor = 21
+ext.versionMinor = 23
 ext.versionPatch = 0
 ext.versionClassifier = ""
 ext.appName = "Mon Inter"

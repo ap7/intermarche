@@ -19,7 +19,7 @@ sealed class Field<T> {
     protected inline fun validateRequired(value: T?, required: Boolean, f: (T) -> Either<Boolean, Int>): Either<Boolean, Int> {
         return when (value) {
             is String? -> {
-                val isEmpty = value?.isBlank() ?: false
+                val isEmpty = value?.isBlank() ?: true
 
                 if (!required && isEmpty) Either.OK
                 return if (isEmpty) {

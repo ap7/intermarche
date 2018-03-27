@@ -51,8 +51,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/signup_identity_part_field_firstname"
-                android:inputType="textPersonName"
                 android:imeOptions="actionNext"
+                android:inputType="textPersonName"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
                 />
@@ -73,8 +73,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/signup_identity_part_field_lastname"
-                android:inputType="textPersonName"
                 android:imeOptions="actionNext"
+                android:inputType="textPersonName"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
                 />
@@ -96,8 +96,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/signup_identity_part_field_phone"
-                android:inputType="phone"
                 android:imeOptions="actionNext"
+                android:inputType="phone"
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
                 />
@@ -111,64 +111,36 @@
             android:background="@color/light_grey"
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
-            android:paddingTop="24dp"
-            android:text="@string/signup_identity_part_field_optin_email"/>
-
-        <com.intermarche.moninter.ui.FormTextInputLayout
-            android:id="@+id/signup_identity_form_part_textinput_optin_email"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/light_grey"
-            android:paddingEnd="@dimen/form_horizontal_margin"
-            android:paddingStart="@dimen/form_horizontal_margin"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-            app:isRequired="true">
-
-            <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
-                android:id="@+id/signup_identity_form_optin_email_autocomplete"
-                style="@style/AppTheme.TextAppearance.EditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/signup_optin_spinner_hint"
-                android:inputType="none"
-                android:lineSpacingMultiplier="1.31"
-                android:maxLines="1"/>
-
-        </com.intermarche.moninter.ui.FormTextInputLayout>
-
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/light_grey"
-            android:paddingEnd="@dimen/form_horizontal_margin"
-            android:paddingStart="@dimen/form_horizontal_margin"
             android:paddingTop="@dimen/form_field_vertical_margin"
-            android:text="@string/signup_identity_part_field_optin_sms"/>
+            android:text="@string/signup_identity_part_field_optin_title"/>
 
-        <com.intermarche.moninter.ui.FormTextInputLayout
-            android:id="@+id/signup_identity_form_part_textinput_optin_sms"
+        <com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout
+            android:id="@+id/signup_identity_form_part_optin_email"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/light_grey"
+            android:paddingEnd="@dimen/form_horizontal_margin"
+            android:paddingStart="@dimen/form_horizontal_margin"
+            android:paddingTop="@dimen/value_24dp"
+            app:isRequired="true"
+            app:label="@string/signup_identity_part_field_optin_email">
+
+            <include layout="@layout/account_optin_content"/>
+        </com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout>
+
+        <com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout
+            android:id="@+id/signup_identity_form_part_optin_sms"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/light_grey"
             android:paddingBottom="@dimen/form_field_vertical_margin"
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-            app:isRequired="true">
+            app:isRequired="true"
+            app:label="@string/signup_identity_part_field_optin_sms">
 
-            <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
-                android:id="@+id/signup_identity_form_optin_sms_autocomplete"
-                style="@style/AppTheme.TextAppearance.EditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:hint="@string/signup_optin_spinner_hint"
-                android:inputType="none"
-                android:lineSpacingMultiplier="1.31"
-                android:maxLines="1"/>
-
-        </com.intermarche.moninter.ui.FormTextInputLayout>
+            <include layout="@layout/account_optin_content"/>
+        </com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout>
 
         <TextView
             android:id="@+id/signup_identity_form_part_terms_of_service"

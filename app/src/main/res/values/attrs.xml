@@ -3,9 +3,22 @@
 
     <attr name="progressButtonStyle" format="reference"/>
 
-    <declare-styleable name="FormTextInputLayout">
+    <declare-styleable name="GlobalCommonDeclaration">
         <attr name="isRequired" format="boolean"/>
+    </declare-styleable>
+
+    <declare-styleable name="FormTextInputLayout">
+        <attr name="isRequired"/>
         <attr name="hasStarSuffix" format="boolean"/>
+    </declare-styleable>
+
+    <declare-styleable name="FormRadioGroupLayout">
+        <attr name="isRequired"/>
+        <attr name="errorTextAppearance" format="reference"/>
+    </declare-styleable>
+
+    <declare-styleable name="OptinFormRadioGroupLayout">
+        <attr name="label" format="string"/>
     </declare-styleable>
 
     <declare-styleable name="LoadingButton">

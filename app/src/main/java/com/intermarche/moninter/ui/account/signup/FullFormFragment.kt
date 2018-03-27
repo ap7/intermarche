@@ -25,16 +25,20 @@ import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.ItmLinkSpan
 import com.intermarche.moninter.ui.account.configureForPostalCode
+import com.intermarche.moninter.ui.shared.views.FormRadioGroupLayout
+import com.intermarche.moninter.ui.shared.views.optinArrayOptionAdapter
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.findView
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.showLegalBirthDatePicker
 import com.intermarche.moninter.utils.text
+import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Completable
 import io.reactivex.disposables.CompositeDisposable
 import org.threeten.bp.Month
@@ -63,11 +67,10 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
     private val countrySpinner by bindView<AutoCompleteSpinner>(R.id.full_form_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_phone)
 
-    private val optinSmsInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_optin_sms)
-    private val optinSms by bindView<AutoCompleteSpinner>(R.id.full_form_optin_sms_autocomplete)
-    private val optinEmail by bindView<AutoCompleteSpinner>(R.id.full_form_optin_email_autocomplete)
-    private val optinMail by bindView<AutoCompleteSpinner>(R.id.full_form_optin_mail_autocomplete)
-    private val optinShareDetails by bindView<AutoCompleteSpinner>(R.id.full_form_optin_share_details_autocomplete)
+    private val optinSms by bindView<FormRadioGroupLayout>(R.id.full_form_optin_sms)
+    private val optinEmail by unsafeLazy { findView<FormRadioGroupLayout>(R.id.full_form_optin_email).radioGroup }
+    private val optinMail by unsafeLazy { findView<FormRadioGroupLayout>(R.id.full_form_optin_mail).radioGroup }
+    private val optinShareDetails by unsafeLazy { findView<FormRadioGroupLayout>(R.id.full_form_optin_share_details).radioGroup }
 
     private val termsOfServiceView by bindView<TextView>(R.id.full_form_part_terms_of_service)
 
@@ -125,30 +128,30 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
         genderSpinner.setOnItemClickListener { _, _, position, _ -> form.gender = genderAdapter.getItem(position) }
         form.gender?.let { genderSpinner.text.set(it.toString()) }
 
-        optinSmsInput.validator = SmsOptinField(form.optinValues.find { it.value }!!.label, { form.country }, { form.phone })::validate
-        val optinSmsAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, form.optinValues)
-        optinSms.setAdapter(optinSmsAdapter)
-        optinSms.setOnItemClickListener { _, _, position, _ ->
-            form.optinSms = optinSmsAdapter.getItem(position)
-            optinSmsInput.validate()
+        val optinValues = form.optinValues.map { Pair(it.label, it) }
+
+        optinSms.validator = SmsOptinField(form.optinValues.find { it.value }!!.toString(), { form.country }, { form.phone })::validate
+        optinSms.radioGroup.apply {
+            adapter = optinArrayOptionAdapter(optinValues)
+            addOnOptionChangeListener { _, value -> form.optinSms = value as OptinValue? }
+            form.optinSms?.let { selectOption(it) }
         }
-        form.optinSms?.let { optinSms.text.set(it.toString()) }
 
-        val optinEmailAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, form.optinValues)
-        optinEmail.setAdapter(optinEmailAdapter)
-        optinEmail.setOnItemClickListener { _, _, position, _ -> form.optinEmail = optinEmailAdapter.getItem(position) }
-        form.optinEmail?.let { optinEmail.text.set(it.toString()) }
-
-        val optinMailAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, form.optinValues)
-        optinMail.setAdapter(optinMailAdapter)
-        optinMail.setOnItemClickListener { _, _, position, _ -> form.optinMail = optinMailAdapter.getItem(position) }
-        form.optinMail?.let { optinMail.text.set(it.toString()) }
-
-        val optinShareDetailsAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, form.optinValues)
-        optinShareDetails.setAdapter(optinShareDetailsAdapter)
-        optinShareDetails.setOnItemClickListener { _, _, position, _ -> form.optinShareDetails = optinShareDetailsAdapter.getItem(position) }
-        form.optinShareDetails?.let { optinShareDetails.text.set(it.toString()) }
-
+        optinEmail.apply {
+            adapter = optinArrayOptionAdapter(optinValues)
+            addOnOptionChangeListener { _, value -> form.optinEmail = value as OptinValue? }
+            form.optinEmail?.let { selectOption(it) }
+        }
+        optinMail.apply {
+            adapter = optinArrayOptionAdapter(optinValues)
+            addOnOptionChangeListener { _, value -> form.optinMail = value as OptinValue? }
+            form.optinMail?.let { selectOption(it) }
+        }
+        optinShareDetails.apply {
+            adapter = optinArrayOptionAdapter(optinValues)
+            addOnOptionChangeListener { _, value -> form.optinShareDetails = value as OptinValue? }
+            form.optinShareDetails?.let { selectOption(it) }
+        }
 
         val countriesAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, form.countries)
         countrySpinner.setAdapter(countriesAdapter)
@@ -156,7 +159,7 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
             val country = countriesAdapter.getItem(position)
             form.country = country
             postCodeInput.configureForPostalCode(country)
-            optinSmsInput.validate(checkIfEmpty = false)
+            optinSms.validate(checkIfEmpty = false)
             postCodeInput.validate(checkIfEmpty = false)
         }
         form.country?.let {
@@ -187,7 +190,7 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
             text = form.phone
             textChangeListener = {
                 form.phone = it
-                optinSmsInput.validate(checkIfEmpty = false)
+                optinSms.validate(checkIfEmpty = false)
             }
             validator = { value, required -> Field.PhoneField(false, { form.country }).validate(value, required) }
         }

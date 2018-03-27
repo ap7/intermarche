@@ -2,18 +2,19 @@ package com.intermarche.moninter.ui
 
 import android.view.View
 import android.view.ViewGroup
+import com.intermarche.moninter.ui.shared.views.FormRadioGroupLayout
 import com.intermarche.moninter.utils.forEachChild
 
 class FormValidator {
 
-    private val fields = mutableListOf<FormTextInputLayout>()
+    private var fields = listOf<FormInputValidator>()
 
     fun validateForm(): Boolean {
         var fieldInError: View? = null
-        fields.forEach { view ->
-            if (!validateField(view) && fieldInError == null) {
-                if (view.hasFocus()) view.clearFocus()
-                fieldInError = view
+        fields.forEach { field ->
+            if (!validateField(field) && fieldInError == null) {
+                if (field.hasFocus()) field.view.clearFocus()
+                fieldInError = field.view
             }
         }
         fieldInError?.requestFocus()
@@ -21,35 +22,52 @@ class FormValidator {
     }
 
     fun setFormRootView(view: ViewGroup) {
-        fields.clear()
-        lookupAndFillFields(view)
+        fields = lookupAndFillFields(view).toList()
     }
 
-    fun getNextEmptyField(): FormTextInputLayout? {
-        return fields.find { it.isEmpty() }
+    fun getNextEmptyField(): View? {
+        return fields.find { it.isEmpty() }?.view
     }
 
-    fun validateFields(checkIfEmpty: Boolean, vararg views: FormTextInputLayout) {
+    fun validateFields(checkIfEmpty: Boolean, vararg views: FormInputValidator) {
         views.forEach { it.validate(checkIfEmpty) }
     }
 
-    fun validateField(view: FormTextInputLayout, checkIfEmpty: Boolean = true): Boolean {
+    private fun validateField(view: FormInputValidator, checkIfEmpty: Boolean = true): Boolean {
         return (!checkIfEmpty && view.isEmpty()) || view.validate()
     }
 
-    private fun lookupAndFillFields(view: ViewGroup) {
-        view.forEachChild { v ->
-            when (v) {
+    private fun lookupAndFillFields(view: ViewGroup,
+                                    acc: MutableList<FormInputValidator> = mutableListOf()): MutableList<FormInputValidator> {
+        var fields = acc
+        view.forEachChild { childView ->
+            when (childView) {
                 is FormTextInputLayout -> {
-                    fields.add(v)
-                    v.editText?.setOnFocusChangeListener { _, hasFocus ->
-                        if (!hasFocus && validateField(v)) {
-                            v.error = null
+                    fields.add(childView)
+                    childView.editText?.setOnFocusChangeListener { _, hasFocus ->
+                        if (!hasFocus && validateField(childView)) {
+                            childView.error = null
                         }
                     }
                 }
-                is ViewGroup -> lookupAndFillFields(v)
+                is FormRadioGroupLayout -> {
+                    fields.add(childView)
+                    childView.radioGroup.addOnOptionChangeListener { _, value ->
+                        if (validateField(childView)) {
+                            childView.error = null
+                        }
+                    }
+                }
+                is ViewGroup -> fields = lookupAndFillFields(childView)
             }
         }
+        return fields
     }
+}
+
+interface FormInputValidator {
+    fun hasFocus(): Boolean
+    fun isEmpty(): Boolean
+    fun validate(checkIfEmpty: Boolean = true): Boolean
+    val view: View
 }

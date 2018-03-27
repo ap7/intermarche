@@ -20,6 +20,7 @@
     <color name="grey_shade">#999999</color>
 
     <color name="home_prospectuses_validity">@color/grey_shade</color>
+    <color name="optin_radio_button">@color/text_normal_shade</color>
 
     <!-- Benefits -->
     <color name="benefit_immediate_reduction">#e30613</color>

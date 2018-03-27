@@ -23,6 +23,8 @@ import com.intermarche.moninter.ui.Field.SublocalityField
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.account.configureForPostalCode
+import com.intermarche.moninter.ui.shared.views.FormRadioGroupLayout
+import com.intermarche.moninter.ui.shared.views.optinArrayOptionAdapter
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -30,6 +32,7 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
+import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
@@ -53,11 +56,10 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
     private val countrySpinner by bindView<AutoCompleteSpinner>(R.id.signup_pro_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_phone)
 
-    private val optinSmsInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_optin_sms)
-    private val optinSms by bindView<AutoCompleteSpinner>(R.id.signup_pro_optin_sms_autocomplete)
-    private val optinEmail by bindView<AutoCompleteSpinner>(R.id.signup_pro_optin_email_autocomplete)
-    private val optinMail by bindView<AutoCompleteSpinner>(R.id.signup_pro_optin_mail_autocomplete)
-    private val optinShareDetails by bindView<AutoCompleteSpinner>(R.id.signup_pro_optin_share_details_autocomplete)
+    private val optinSms by bindView<FormRadioGroupLayout>(R.id.signup_pro_optin_sms)
+    private val optinEmail by unsafeLazy { findViewById<FormRadioGroupLayout>(R.id.signup_pro_optin_email).radioGroup }
+    private val optinMail by unsafeLazy { findViewById<FormRadioGroupLayout>(R.id.signup_pro_optin_mail).radioGroup }
+    private val optinShareDetails by unsafeLazy { findViewById<FormRadioGroupLayout>(R.id.signup_pro_optin_share_details).radioGroup }
 
     private val button by bindView<LoadingButton>(R.id.signup_pro_next_button)
 
@@ -82,30 +84,30 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
         genderSpinner.setOnItemClickListener { _, _, position, _ -> viewModel.form.gender = genderAdapter.getItem(position) }
         viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
 
-        optinSmsInput.validator = SmsOptinField(viewModel.form.optinValues.find { it.value }!!.label, { viewModel.form.country }, { viewModel.form.phone })::validate
-        val optinSmsAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.form.optinValues)
-        optinSms.setAdapter(optinSmsAdapter)
-        optinSms.setOnItemClickListener { _, _, position, _ ->
-            viewModel.form.optinSms = optinSmsAdapter.getItem(position)
-            optinSmsInput.validate()
+        val optinValues = viewModel.form.optinValues.map { Pair(it.label, it) }
+
+        optinSms.validator = SmsOptinField(viewModel.form.optinValues.find { it.value }!!.toString(), { viewModel.form.country }, { viewModel.form.phone })::validate
+        optinSms.radioGroup.apply {
+            adapter = optinArrayOptionAdapter(optinValues)
+            addOnOptionChangeListener { _, value -> viewModel.form.optinSms = value as OptinValue? }
+            viewModel.form.optinSms?.let { selectOption(it) }
         }
-        viewModel.form.optinSms?.let { optinSms.text.set(it.toString()) }
 
-        val optinEmailAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.form.optinValues)
-        optinEmail.setAdapter(optinEmailAdapter)
-        optinEmail.setOnItemClickListener { _, _, position, _ -> viewModel.form.optinEmail = optinEmailAdapter.getItem(position) }
-        viewModel.form.optinEmail?.let { optinEmail.text.set(it.toString()) }
-
-        val optinMailAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.form.optinValues)
-        optinMail.setAdapter(optinMailAdapter)
-        optinMail.setOnItemClickListener { _, _, position, _ -> viewModel.form.optinMail = optinMailAdapter.getItem(position) }
-        viewModel.form.optinMail?.let { optinMail.text.set(it.toString()) }
-
-        val optinShareDetailsAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.form.optinValues)
-        optinShareDetails.setAdapter(optinShareDetailsAdapter)
-        optinShareDetails.setOnItemClickListener { _, _, position, _ -> viewModel.form.optinShareDetails = optinShareDetailsAdapter.getItem(position) }
-        viewModel.form.optinShareDetails?.let { optinShareDetails.text.set(it.toString()) }
-
+        optinEmail.apply {
+            adapter = optinArrayOptionAdapter(optinValues)
+            addOnOptionChangeListener { _, value -> viewModel.form.optinEmail = value as OptinValue? }
+            viewModel.form.optinEmail?.let { selectOption(it) }
+        }
+        optinMail.apply {
+            adapter = optinArrayOptionAdapter(optinValues)
+            addOnOptionChangeListener { _, value -> viewModel.form.optinMail = value as OptinValue? }
+            viewModel.form.optinMail?.let { selectOption(it) }
+        }
+        optinShareDetails.apply {
+            adapter = optinArrayOptionAdapter(optinValues)
+            addOnOptionChangeListener { _, value -> viewModel.form.optinShareDetails = value as OptinValue? }
+            viewModel.form.optinShareDetails?.let { selectOption(it) }
+        }
 
         val countriesAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.form.countries)
         countrySpinner.setAdapter(countriesAdapter)
@@ -113,7 +115,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
             val country = countriesAdapter.getItem(position)
             viewModel.form.country = country
             postCodeInput.configureForPostalCode(country)
-            optinSmsInput.validate(checkIfEmpty = false)
+            optinSms.validate(checkIfEmpty = false)
             postCodeInput.validate(checkIfEmpty = false)
         }
         viewModel.form.country?.let {
@@ -150,7 +152,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
             text = viewModel.form.phone
             textChangeListener = {
                 viewModel.form.phone = it
-                optinSmsInput.validate(checkIfEmpty = false)
+                optinSms.validate(checkIfEmpty = false)
             }
             validator = { value, required -> PhoneField(false, { viewModel.form.country }).validate(value, required) }
         }

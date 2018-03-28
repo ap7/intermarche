@@ -35,7 +35,7 @@ class ProductSearchApiTest {
     fun should_parse_search_response() {
         mockServer.setDispatcher { request ->
             when {
-                request.path.startsWith("/rechercheproduits/v3/pdvs/pdvId/products/byKeywordAndCategory") -> {
+                request.path.startsWith("/produits/v2/pdvs/pdvId/products/byKeywordAndCategory") -> {
                     ProductSearchApiTest::class.java.classLoader.getResourceAsStream("product_search.json").use { stream ->
                         MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
                     }

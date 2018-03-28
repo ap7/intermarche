@@ -7,7 +7,7 @@ import retrofit2.http.Path
 
 interface ProductSearchApi {
 
-    @POST("rechercheproduits/v3/pdvs/{storeId}/products/byKeywordAndCategory")
+    @POST("produits/v2/pdvs/{storeId}/products/byKeywordAndCategory")
     fun search(@Path("storeId") posId: String,
                @Body body: ProductSearchRequestJson): Single<ProductsSearchResponseJson>
 }

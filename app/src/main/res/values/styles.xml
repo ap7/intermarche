@@ -261,4 +261,8 @@
         <item name="android:outlineProvider">background</item>
     </style>
 
+    <style name="AppTheme.Optin" parent="Widget.AppCompat.CompoundButton.RadioButton">
+        <item name="android:buttonTint">@color/optin_radio_button</item>
+    </style>
+
 </resources>

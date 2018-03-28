@@ -342,102 +342,47 @@
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:text="@string/signup_pro_optin_body"/>
 
-            <TextView
-                style="@style/AppTheme.TextAppearance"
+            <com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout
+                android:id="@+id/signup_pro_optin_email"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/light_grey"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="@dimen/form_field_vertical_margin"
-                android:text="@string/signup_pro_optin_email"/>
+                app:isRequired="true"
+                app:label="@string/signup_pro_optin_email">
 
-            <com.intermarche.moninter.ui.FormTextInputLayout
-                android:id="@+id/signup_pro_textinput_optin_email"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/light_grey"
-                android:paddingEnd="@dimen/form_horizontal_margin"
-                android:paddingStart="@dimen/form_horizontal_margin"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-                app:isRequired="true">
+                <include layout="@layout/account_optin_content"/>
+            </com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout>
 
-                <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
-                    android:id="@+id/signup_pro_optin_email_autocomplete"
-                    style="@style/AppTheme.TextAppearance.EditText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/signup_optin_spinner_hint"
-                    android:inputType="textPersonName"
-                    android:lineSpacingMultiplier="1.31"
-                    android:maxLines="1"/>
-
-            </com.intermarche.moninter.ui.FormTextInputLayout>
-
-            <TextView
-                style="@style/AppTheme.TextAppearance"
+            <com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout
+                android:id="@+id/signup_pro_optin_sms"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/light_grey"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="@dimen/form_field_vertical_margin"
-                android:text="@string/signup_pro_optin_sms"/>
+                app:isRequired="true"
+                app:label="@string/signup_pro_optin_sms">
 
-            <com.intermarche.moninter.ui.FormTextInputLayout
-                android:id="@+id/signup_pro_textinput_optin_sms"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/light_grey"
-                android:paddingEnd="@dimen/form_horizontal_margin"
-                android:paddingStart="@dimen/form_horizontal_margin"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-                app:isRequired="true">
+                <include layout="@layout/account_optin_content"/>
+            </com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout>
 
-                <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
-                    android:id="@+id/signup_pro_optin_sms_autocomplete"
-                    style="@style/AppTheme.TextAppearance.EditText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/signup_optin_spinner_hint"
-                    android:inputType="textPersonName"
-                    android:lineSpacingMultiplier="1.31"
-                    android:maxLines="1"/>
-
-            </com.intermarche.moninter.ui.FormTextInputLayout>
-
-            <TextView
-                style="@style/AppTheme.TextAppearance"
+            <com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout
+                android:id="@+id/signup_pro_optin_mail"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/light_grey"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="@dimen/form_field_vertical_margin"
-                android:text="@string/signup_pro_optin_mail"/>
+                app:isRequired="true"
+                app:label="@string/signup_pro_optin_mail">
 
-
-            <com.intermarche.moninter.ui.FormTextInputLayout
-                android:id="@+id/signup_pro_textinput_optin_mail"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/light_grey"
-                android:paddingEnd="@dimen/form_horizontal_margin"
-                android:paddingStart="@dimen/form_horizontal_margin"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-                app:isRequired="true">
-
-                <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
-                    android:id="@+id/signup_pro_optin_mail_autocomplete"
-                    style="@style/AppTheme.TextAppearance.EditText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/signup_optin_spinner_hint"
-                    android:inputType="textPersonName"
-                    android:lineSpacingMultiplier="1.31"
-                    android:maxLines="1"/>
-
-            </com.intermarche.moninter.ui.FormTextInputLayout>
+                <include layout="@layout/account_optin_content"/>
+            </com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout>
 
             <TextView
                 style="@style/AppTheme.TextAppearance"
@@ -449,28 +394,22 @@
                 android:paddingTop="@dimen/form_field_vertical_margin"
                 android:text="@string/signup_pro_optin_share_details"/>
 
-            <com.intermarche.moninter.ui.FormTextInputLayout
-                android:id="@+id/signup_pro_textinput_optin_share_details"
+            <com.intermarche.moninter.ui.shared.views.FormRadioGroupLayout
+                android:id="@+id/signup_pro_optin_share_details"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/light_grey"
-                android:paddingBottom="37dp"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                android:paddingTop="@dimen/form_field_vertical_margin"
+                android:paddingBottom="@dimen/value_40dp"
+                android:gravity="end"
                 app:isRequired="true">
 
-                <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
-                    android:id="@+id/signup_pro_optin_share_details_autocomplete"
-                    style="@style/AppTheme.TextAppearance.EditText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/signup_optin_spinner_hint"
-                    android:inputType="textPersonName"
-                    android:lineSpacingMultiplier="1.31"
-                    android:maxLines="1"/>
-
-            </com.intermarche.moninter.ui.FormTextInputLayout>
+                <com.intermarche.moninter.ui.shared.views.RadioGroupLayout android:layout_width="wrap_content"
+                                                                           android:layout_height="wrap_content"
+                                                                           android:orientation="horizontal"/>
+            </com.intermarche.moninter.ui.shared.views.FormRadioGroupLayout>
 
             <com.intermarche.moninter.ui.widget.LoadingButton
                 android:id="@+id/signup_pro_next_button"

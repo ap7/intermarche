@@ -18,6 +18,8 @@ import android.view.ViewStub
 import android.view.animation.Animation
 import android.view.animation.Animation.AnimationListener
 import android.view.animation.Transformation
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.TextView
 import com.intermarche.moninter.utils.AnimationDuration.MEDIUM
 import com.intermarche.moninter.utils.AnimationDuration.VERY_SHORT
@@ -227,6 +229,8 @@ fun ViewGroup.inflate(layoutId: Int): View = LayoutInflater.from(context).inflat
 
 fun ViewGroup.addView(layoutId: Int): View = inflate(layoutId).also { this.addView(it) }
 
+val ViewGroup.children: Sequence<View>
+    get() = if (childCount == 0) emptySequence() else (0..childCount).map { getChildAt(it) }.asSequence()
 
 fun <T : View> T.observeClicks(): Observable<T> {
     return Observable.create<T> { emitter ->
@@ -276,3 +280,8 @@ fun TextView.setQuantityText(@PluralsRes resId: Int, @StringRes zeroResId: Int? 
         resources.getQuantityString(resId, quantity, *args)
     }
 }
+
+// RadioGroup
+fun RadioGroup.clear() = check(-1)
+
+fun RadioGroup.optionAt(index: Int) = getChildAt(index) as RadioButton

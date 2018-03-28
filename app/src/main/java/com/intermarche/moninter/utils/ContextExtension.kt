@@ -35,6 +35,7 @@ inline fun <reified T : Activity> Context.startActivity() = startActivity(intent
 
 inline fun <reified T : View?> Activity.bindView(viewId: Int): Lazy<T> = unsafeLazy { findViewById<View>(viewId) as T }
 inline fun <reified T : View?> Fragment.bindView(viewId: Int): Lazy<T> = unsafeLazy { view?.findViewById<View>(viewId) as T }
+inline fun <reified T : View?> Fragment.findView(viewId: Int): T = view?.findViewById<View>(viewId) as T
 
 val Context.activityContext: Activity?
     get() = findActivityContext()

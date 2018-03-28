@@ -13,4 +13,5 @@
     <item name="shopping_cart_footer" type="id"/>
 
     <item name="navigable_coordinator_layout" type="id"/>
+    <item name="optin_label" type="id"/>
 </resources>

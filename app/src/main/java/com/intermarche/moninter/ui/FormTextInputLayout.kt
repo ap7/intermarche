@@ -5,6 +5,7 @@ import android.support.design.widget.TextInputLayout
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.AttributeSet
+import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.Field.RequiredField
 import com.intermarche.moninter.utils.Either
@@ -12,7 +13,7 @@ import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.use
 
 
-class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextInputLayout(context, attrs) {
+class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextInputLayout(context, attrs), FormInputValidator {
 
     private var isRequired: Boolean = false
 
@@ -20,6 +21,9 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextI
 
     var validator: (String, Boolean) -> Either<Boolean, Int> = RequiredField::validate
     var textChangeListener: ((String) -> Unit)? = null
+
+    override val view: View
+        get() = this
 
     init {
         context.obtainStyledAttributes(attrs, R.styleable.TextInputLayout, 0, 0).use {
@@ -34,7 +38,7 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextI
         }
     }
 
-    fun validate(checkIfEmpty: Boolean = true): Boolean {
+    override fun validate(checkIfEmpty: Boolean): Boolean {
         return (!checkIfEmpty && isEmpty()) || validator.invoke(text!!, isRequired).let { result ->
             error = if (result.value == true) null else context.getString(result.message)
             result.value
@@ -61,7 +65,7 @@ class FormTextInputLayout(context: Context, attrs: AttributeSet? = null) : TextI
         editText?.let { setTypeface(it.typeface) }
     }
 
-    fun isEmpty(): Boolean {
+    override fun isEmpty(): Boolean {
         return text!!.isBlank()
     }
 }

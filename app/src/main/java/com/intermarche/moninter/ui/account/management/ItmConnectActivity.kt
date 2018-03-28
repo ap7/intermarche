@@ -15,6 +15,7 @@ import net.openid.appauth.AuthorizationException
 import net.openid.appauth.AuthorizationResponse
 import javax.inject.Inject
 
+
 class ItmConnectActivity : AppCompatActivity() {
 
     //===============================================
@@ -41,15 +42,6 @@ class ItmConnectActivity : AppCompatActivity() {
     // Lifecycle
     //===============================================
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        setResult(Activity.RESULT_CANCELED)
-        if (requestCode == AUTH_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            handleItmConnectResponse(data!!)
-        } else {
-            finish()
-        }
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -60,11 +52,18 @@ class ItmConnectActivity : AppCompatActivity() {
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ intent -> startActivityForResult(intent, AUTH_REQUEST_CODE) },
                            {
-                               setResult(FAIL_RESULT_CODE)
-                               finish()
+                               finishWithResult(FAIL_RESULT_CODE)
                            })
 
         tagManager.sendAuthenticationViewTag()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (requestCode == AUTH_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+            handleItmConnectResponse(data!!)
+        } else {
+            finishWithResult(Activity.RESULT_CANCELED)
+        }
     }
 
     override fun onDestroy() {
@@ -94,7 +93,7 @@ class ItmConnectActivity : AppCompatActivity() {
                         }
                     })
         } else {
-            finish()
+            finishWithResult(Activity.RESULT_CANCELED)
         }
     }
 
@@ -102,9 +101,14 @@ class ItmConnectActivity : AppCompatActivity() {
         itmConnectProvider.loadUserInfo()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .doFinally { finish() }
-                .subscribe({ setResult(Activity.RESULT_OK) },
-                           { setResult(FAIL_RESULT_CODE) })
+                .subscribe({ finishWithResult(Activity.RESULT_OK) },
+                           { finishWithResult(FAIL_RESULT_CODE) })
+    }
+
+
+    private fun finishWithResult(resultCode: Int) {
+        setResult(resultCode)
+        finish()
     }
 }
 

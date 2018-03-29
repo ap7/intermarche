@@ -32,7 +32,6 @@ class SwipeDismissCallbacks(context: Context,
     private val drawableHeight = context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_height)
     private val drawableWidth = context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_width)
     private val hMargins = context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_hmargins)
-    private val materialElevation = context.resources.getDimension(dimen.value_8dp)
     private val bgRect = Rect()
     private val bgPaint = Paint().apply {
         color = ContextCompat.getColor(context, R.color.background_grey)
@@ -51,22 +50,6 @@ class SwipeDismissCallbacks(context: Context,
 
     override fun onSwiped(viewHolder: ViewHolder, direction: Int) {
         deleteItem(viewHolder.adapterPosition)
-    }
-
-    var latestElevatedItem: View? = null // sadly designed framework
-
-    override fun onSelectedChanged(viewHolder: ViewHolder?, actionState: Int) {
-        super.onSelectedChanged(viewHolder, actionState)
-        latestElevatedItem?.animate()?.translationZ(0f)?.start()
-        when (actionState) {
-            ItemTouchHelper.ACTION_STATE_SWIPE -> {
-                latestElevatedItem = viewHolder!!.itemView
-                viewHolder.itemView.animate().translationZ(materialElevation).start()
-            }
-            ItemTouchHelper.ACTION_STATE_IDLE -> {
-                latestElevatedItem = null
-            }
-        }
     }
 
     override fun onChildDraw(c: Canvas, recyclerView: RecyclerView, viewHolder: ViewHolder, dX: Float, dY: Float, actionState: Int, isCurrentlyActive: Boolean) {

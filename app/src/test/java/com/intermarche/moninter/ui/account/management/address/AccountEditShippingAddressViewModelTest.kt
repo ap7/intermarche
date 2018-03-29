@@ -1,0 +1,196 @@
+package com.intermarche.moninter.ui.account.management.address
+
+import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.ui.Field.AddressField
+import com.intermarche.moninter.ui.Field.BuildingField
+import com.intermarche.moninter.ui.Field.CityField
+import com.intermarche.moninter.ui.Field.ControlledLengthField
+import com.intermarche.moninter.ui.Field.PostCodeField
+import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModel.Listener
+import com.intermarche.moninter.ui.checkout.shipping.Data.fullAddress
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.argThat
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.inOrder
+import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.never
+import io.reactivex.Completable
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.ArgumentMatchers.isNull
+import org.mockito.Mock
+import org.mockito.Mockito.verify
+import org.mockito.junit.MockitoJUnitRunner
+
+@RunWith(MockitoJUnitRunner::class)
+class AccountEditShippingAddressViewModelTest {
+
+    @Mock private lateinit var formValidator: FormValidator
+    @Mock private lateinit var upsertShippingAddressInteractor: UpsertShippingAddressInteractor
+
+    private val countries = listOf(
+            Country("FRA", "France"),
+            Country("GER", "Deutschland"),
+            Country("UK", "England")
+    )
+
+    @Before
+    fun setUp() {
+        ItmSchedulers.initForTests()
+    }
+
+    @Test
+    fun should_trigger_form_validation_when_validate() {
+        // Given
+        val initialAddress = fullAddress
+        val viewModel = AccountEditShippingAddressViewModel(countries = countries, initialAddress = initialAddress, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor)
+        given(formValidator.validateForm()).willReturn(true)
+        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(Completable.complete())
+
+        // When
+        viewModel.validate()
+
+        // Then
+        assertThat(viewModel.addressValidator).isInstanceOf(AddressField::class.java)
+        assertThat(viewModel.buildingValidator).isInstanceOf(BuildingField::class.java)
+        assertThat(viewModel.cityValidator).isInstanceOf(CityField::class.java)
+        assertThat(viewModel.commentValidator).isInstanceOf(ControlledLengthField::class.java)
+        assertThat(viewModel.zipCodeValidator).isInstanceOf(PostCodeField::class.java)
+
+        verify(formValidator).validateForm()
+    }
+
+    @Test
+    fun should_be_prefilled_with_initialAddress_when_provided() {
+        // Given
+        val initialAddress = fullAddress
+
+        // When
+        val viewModel = AccountEditShippingAddressViewModel(countries = countries, initialAddress = initialAddress, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor)
+
+        // Then
+        assertThat(viewModel.advice.get()).isEqualTo(initialAddress.addressInfo.adviceForDeliveryMan)
+        assertThat(viewModel.building.get()).isEqualTo(initialAddress.addressInfo.building)
+        assertThat(viewModel.city.get()).isEqualTo(initialAddress.addressInfo.cityName)
+        assertThat(viewModel.country.get()).isEqualTo(initialAddress.addressInfo.country)
+        assertThat(viewModel.digicode.get()).isEqualTo(initialAddress.addressInfo.digiCode)
+        assertThat(viewModel.isFavorite.get()).isEqualTo(initialAddress.isMainAddress)
+        assertThat(viewModel.floor.get()).isEqualTo(initialAddress.addressInfo.floor)
+        assertThat(viewModel.hasElevator.get()).isEqualTo(initialAddress.addressInfo.hasElevator)
+        assertThat(viewModel.isFlat.get()).isEqualTo(initialAddress.addressInfo.isFlat)
+        assertThat(viewModel.label.get()).isEqualTo(initialAddress.label)
+        assertThat(viewModel.mainAddress.get()).isEqualTo(initialAddress.addressInfo.mainAddress)
+        assertThat(viewModel.postBox.get()).isEqualTo(initialAddress.addressInfo.postBox)
+        assertThat(viewModel.zipCode.get()).isEqualTo(initialAddress.addressInfo.zipCode)
+    }
+
+    @Test
+    fun should_upsert_through_interactor_when_validation_passes_with_no_modification() {
+        // Given
+        val initialAddress = fullAddress.copy(id = 12345)
+        given(formValidator.validateForm()).willReturn(true)
+        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(Completable.complete())
+        val viewModel = AccountEditShippingAddressViewModel(countries = countries, initialAddress = initialAddress, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor)
+        val listener = mock<Listener>()
+        viewModel.listener = listener
+
+        // When
+        viewModel.validate()
+
+        // Then
+        assertThat(viewModel.isSubmitting.get()).isFalse()
+        inOrder(upsertShippingAddressInteractor, listener) {
+            verify(upsertShippingAddressInteractor).execute(eq(12345), eq(initialAddress.label), eq(fullAddress.isMainAddress), any())
+            verify(listener).onAddressSaved()
+        }
+
+    }
+
+    @Test
+    fun should_not_invoke_interactor_when_address_is_not_validated() {
+        // Given
+        val viewModel = AccountEditShippingAddressViewModel(countries = countries, initialAddress = null, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor)
+        given(formValidator.validateForm()).willReturn(false)
+
+        // When
+        viewModel.validate()
+
+        // Then
+        assertThat(viewModel.isSubmitting.get()).isFalse()
+        verify(upsertShippingAddressInteractor, never()).execute(any(), any(), any(), any())
+    }
+
+    @Test
+    fun should_execute_interactor_with_null_id_when_initial_address_did_not_exist() {
+        // Given
+        val viewModel = AccountEditShippingAddressViewModel(countries = countries, initialAddress = null, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor)
+        given(formValidator.validateForm()).willReturn(true)
+        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(Completable.complete())
+
+        viewModel.label.set("Label")
+        viewModel.isFavorite.set(true)
+        viewModel.city.set("Paris")
+        viewModel.country.set(countries[0])
+        viewModel.zipCode.set("75011")
+        viewModel.mainAddress.set("34 rue du chemin vert")
+
+        val listener = mock<Listener>()
+        viewModel.listener = listener
+
+        // When
+        viewModel.validate()
+
+        // Then
+        assertThat(viewModel.isSubmitting.get()).isFalse()
+        verify(listener).onAddressSaved()
+        verify(upsertShippingAddressInteractor).execute(
+                isNull(),
+                eq("Label"),
+                eq(true),
+                argThat { it.cityName == "Paris" && it.mainAddress == "34 rue du chemin vert" && it.zipCode == "75011" }
+        )
+    }
+
+    @Test
+    fun should_not_be_submitting_when_error_happened() {
+        // Given
+        val viewModel = AccountEditShippingAddressViewModel(countries = countries, initialAddress = fullAddress, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor)
+        given(formValidator.validateForm()).willReturn(true)
+        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(Completable.error(RuntimeException("Test Error")))
+
+        val listener = mock<Listener>()
+        viewModel.listener = listener
+
+        // When
+        viewModel.validate()
+
+        // Then
+        assertThat(viewModel.isSubmitting.get()).isFalse()
+        verify(listener, never()).onAddressSaved()
+    }
+
+    @Test
+    fun should_be_submitting_when_completion_not_done_yet() {
+        // Given
+        val viewModel = AccountEditShippingAddressViewModel(countries = countries, initialAddress = fullAddress, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor)
+        given(formValidator.validateForm()).willReturn(true)
+        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(Completable.create { /* Will not complete */})
+
+        val listener = mock<Listener>()
+        viewModel.listener = listener
+
+        // When
+        viewModel.validate()
+
+        // Then
+        assertThat(viewModel.isSubmitting.get()).isTrue()
+        verify(listener, never()).onAddressSaved()
+    }
+}

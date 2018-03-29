@@ -139,7 +139,6 @@ internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): Use
                 mainAddress = address3,
                 postBox = address4,
                 cityName = cityName,
-                cityId = cityId,
                 zipCode = zipCode,
                 country = countryCode.toCountry(countries),
                 isGroundFloor = isGroundFloor
@@ -152,38 +151,28 @@ internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): Use
         userInfo = UserInfo(firstName, lastName, mobilePhoneNumber, homePhoneNumber)
 )
 
-/**
- * Create an incomplete user address taken from local (incomplete) account address (billing)
- */
-fun Account.asUserAddress(): UserAddress? {
-    val localAddress = this.address ?: return null
-    return UserAddress(
-            id = -1,
-            label = "",
-            isMainAddress = false,
-            addressInfo = UserAddressInfo(
-                    floor = localAddress.floor,
-                    building = localAddress.building?.nullIfEmpty(),
-                    mainAddress = localAddress.address,
-                    postBox = localAddress.sublocality,
-                    zipCode = localAddress.zipCode,
-                    cityName = localAddress.city,
-                    cityId = -1,
-                    digiCode = null,
-                    adviceForDeliveryMan = null,
-                    country = localAddress.country,
-                    hasElevator = false,
-                    isFlat = false,
-                    isGroundFloor = false
-            ),
-            userInfo = UserInfo(
-                    firstName = firstName ?: "",
-                    lastName = lastName ?: "",
-                    homePhoneNumber = phone,
-                    mobilePhoneNumber = cellPhone
-            )
-    )
-}
+internal fun UserAddress.toJson() = UserAddressJson(
+        id = id,
+        address1 = addressInfo.floor?.serverValue,
+        address2 = addressInfo.building,
+        address3 = addressInfo.mainAddress,
+        address4 = addressInfo.postBox,
+        isGroundFloor = addressInfo.isGroundFloor,
+        isFlat = addressInfo.isFlat,
+        adviceForDeliveryMan = addressInfo.adviceForDeliveryMan,
+        cityName = addressInfo.cityName,
+        countryCode = addressInfo.country.code,
+        hasElevator = addressInfo.hasElevator,
+        isMainAddress = isMainAddress,
+        digiCode = addressInfo.digiCode,
+        label = label,
+        zipCode = addressInfo.zipCode,
+        firstName = userInfo.firstName,
+        lastName = userInfo.lastName,
+        mobilePhoneNumber = userInfo.mobilePhoneNumber,
+        homePhoneNumber = userInfo.homePhoneNumber
+)
+
 
 private fun String.toCountry(countries: Map<String, Country>): Country =
         countries[this]

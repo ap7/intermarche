@@ -43,6 +43,7 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
+import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
@@ -455,8 +456,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideEditShippingAddressViewModelFactory(countries: List<Country>): AccountEditShippingAddressViewModelFactory {
-        return AccountEditShippingAddressViewModelFactory(countries)
+    fun provideEditShippingAddressViewModelFactory(countries: List<Country>, upsertShippingAddressInteractor: UpsertShippingAddressInteractor): AccountEditShippingAddressViewModelFactory {
+        return AccountEditShippingAddressViewModelFactory(countries, upsertShippingAddressInteractor)
     }
 
     @Provides

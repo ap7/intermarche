@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.account
 
+import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.Single
 
@@ -11,6 +12,11 @@ interface UserAddressesRepository {
      * Get all user configured addresses.
      */
     fun getUserAddresses(): Single<UserAddresses>
+
+    /**
+     * Insert or update a user address
+     */
+    fun upsertAddress(userAddress: UserAddress): Completable
 
     /**
      * Maybe get the user's favorite address, if available for the current store.

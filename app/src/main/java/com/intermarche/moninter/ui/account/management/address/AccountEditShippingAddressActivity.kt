@@ -5,11 +5,14 @@ import android.content.Context
 import android.content.Intent
 import android.databinding.DataBindingUtil
 import android.os.Bundle
+import android.support.design.widget.Snackbar
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressEditActivityBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -23,7 +26,7 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
     companion object {
         const val INITIAL_ADDRESS_EXTRA = "INITIAL_ADDRESS_EXTRA"
 
-        fun createIntent(source: Context, address: UserAddress?): Intent =
+        fun createIntent(source: Context, address: UserAddress? = null): Intent =
                 source.intentFor<AccountEditShippingAddressActivity>().apply {
                     address?.let { putExtra(INITIAL_ADDRESS_EXTRA, address) }
                 }
@@ -47,7 +50,11 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
     }
 
     val listener = object : AccountEditShippingAddressViewModel.Listener {
-        override fun onFormValidated() {
+        override fun onSaveFailed(throwable: Throwable) {
+            displaySnackbar(throwable.toCommonErrorStringRes(isWriteOperation = true), Snackbar.LENGTH_LONG)
+        }
+
+        override fun onAddressSaved() {
             setResult(Activity.RESULT_OK)
             finish()
         }

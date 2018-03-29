@@ -19,6 +19,7 @@ import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.checkout.shipping.UserAddressViewModel
 import com.intermarche.moninter.ui.mapState
+import com.intermarche.moninter.ui.shared.viewmodel.ActionListHeaderViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
@@ -70,7 +71,7 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
         }
 
         // Shipping addresses or empty
-        addressItems.add(ListHeaderViewModel(R.string.account_addresses_delivery_addresses))
+        addressItems.add(ActionListHeaderViewModel(string.account_addresses_delivery_addresses, R.drawable.ic_add, ::onNewShippingAddress))
         addressItems.addAll(
                 when {
                     state.success -> state.asSuccess().data.toSuccessViewModels()
@@ -113,8 +114,8 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
         listener?.onEditShippingAddress(userAddress)
     }
 
-    private fun onClickCompleteAccount() {
-        listener?.onGotoCompleteAccount()
+    private fun onNewShippingAddress() {
+        listener?.onNewShippingAddress()
     }
 
     /* *********************************************
@@ -138,6 +139,7 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
         fun onGotoCompleteAccount()
         fun onEditBillingAddress(billingAddress: BillingAddress)
         fun onEditShippingAddress(userAddress: UserAddress)
+        fun onNewShippingAddress()
     }
 }
 

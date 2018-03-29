@@ -93,8 +93,11 @@ class AccountAddressesActivity : NavigableActivity(R.layout.account_addresses_ac
         override fun onEditShippingAddress(userAddress: UserAddress) {
             goTo(AccountEditShippingAddressActivity.createIntent(this@AccountAddressesActivity, userAddress), EDIT_ADDRESS_REQUEST_CODE)
         }
-    }
 
+        override fun onNewShippingAddress() {
+            goTo(AccountEditShippingAddressActivity.createIntent(this@AccountAddressesActivity), EDIT_ADDRESS_REQUEST_CODE)
+        }
+    }
 }
 
 private const val COMPLETE_FORM_REQUEST_CODE = 15

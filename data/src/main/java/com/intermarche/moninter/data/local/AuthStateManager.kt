@@ -19,6 +19,10 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage) {
             return currentAuthState.get() ?: readState().also { currentAuthState.set(it) }
         }
 
+    fun saveCurrent() {
+        writeState(currentState)
+    }
+
     fun replace(state: AuthState): AuthState {
         writeState(state)
         currentAuthState.set(state)

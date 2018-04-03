@@ -722,4 +722,27 @@ VOTRE CARTE</item>
     <string name="benefit_prospectus_text_right"><![CDATA[<font color="#000000">EN<br/>PROSPECTUS</font>]]></string>
     <string name="benefit_prospectus_description">"Offre valable jusqu'au %s."</string>
 
+    <string name="payment_security">Sécurité</string>
+    <string name="payment_security_see_more">En savoir plus</string>
+    <string name="payment_security_3d_secure_main">Pour votre sécurité, nous avons mis en place le dispositif de paiement 3D-SECURE.
+        En fonction de votre banque, un code vous a été, soit attribué directement, soit il vous sera demandé lors de votre premier paiement par carte sur internet.</string>
+    <string name="payment_security_3d_secure_description">3D-secure est un processus de paiement sécurisé sur internet permettant une identification du porteur de la carte, afin d\'éviter les fraudes,
+        notamment suite à un vol de carte bancaire.\n
+        3D-secure ne concerne que les paiements par carte bancaire. Lorsque vous effectuez un achat sur internet, après avoir renseigné les informations concernant votre carte bancaire, vous êtes alors redirigé vers le site de votre banque. La procédure est alors spécifique à chaque banque. Selon votre banque, il vous faudra renseigner l\'un des éléments suivants :\n
+        \nVotre code personnel
+        \nVotre date de naissance
+        \nUn code que la banque vous envoie par SMS, pour chaque transaction.</string>
+    <string name="payment_choose_payment_card">Choisissez votre carte de paiement</string>
+    <string name="payment_choose_payment_card_error">Merci de choisir votre carte de paiement avant de confirmer votre commande</string>
+
+    <string name="payment_card_info_title">Paiement CB</string>
+    <string name="payment_card_info_desc"><![CDATA[La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées)
+        peuvent faire varier le montant final de votre commande. Un <b>email récapitulatif</b> avec le montant réellement débité <b>vous sera envoyé</b>
+        dès la fin de la préparation par nos équipes.]]></string>
+
+    <string name="payment_cb_content_desc">Carte bleue</string>
+    <string name="payment_visa_content_desc">Visa</string>
+    <string name="payment_mastercard_content_desc">Mastercard</string>
+    <string name="payment_amex_content_desc">American Express</string>
+
 </resources>

@@ -76,7 +76,7 @@ internal fun DeliveryMethodJson.PaymentOptionJson.toPaymentOption() = DeliveryMe
         maxFirstOrderAmount = maxFirstOrderAmount ?: 0.0,
         isBlockingAlcoholOrderAmount = isBlockingAlcoholOrderAmount ?: false,
         maxAlcoholOrderAmount = maxAlcoholOrderAmount ?: 0.0,
-        paymentCardList = paymentCardList ?: listOf())
+        paymentCardsList = paymentCardsList?.mapNotNull { it.toPaymentCard() } ?: listOf())
 
 private var timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
@@ -134,4 +134,12 @@ internal fun String?.toPaymentMethod(): DeliveryMethod.PaymentOption.Method = wh
     "CB" -> DeliveryMethod.PaymentOption.Method.CARD
     "CHEQUE" -> DeliveryMethod.PaymentOption.Method.CHECK
     else -> DeliveryMethod.PaymentOption.Method.CARD
+}
+
+internal fun String?.toPaymentCard(): DeliveryMethod.PaymentOption.PaymentCard? = when (this) {
+    "CB" -> DeliveryMethod.PaymentOption.PaymentCard.CB
+    "VISA" -> DeliveryMethod.PaymentOption.PaymentCard.VISA
+    "EUROCARD_MASTERCARD" -> DeliveryMethod.PaymentOption.PaymentCard.MASTERCARD
+    "AMEX" -> DeliveryMethod.PaymentOption.PaymentCard.AMEX
+    else -> null
 }

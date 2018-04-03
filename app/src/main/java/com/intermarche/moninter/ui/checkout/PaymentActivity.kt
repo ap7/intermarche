@@ -7,8 +7,6 @@ import android.support.v7.app.AlertDialog
 import android.view.Menu
 import android.view.ViewGroup
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.network.NetworkUnavailableException
-import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.FormValidator
@@ -28,11 +26,19 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         fun createIntent(source: Context) = source.intentFor<PaymentActivity>()
     }
 
+    //================================================
+    // Fields
+    //================================================
+
     @Inject override lateinit var viewModel: CheckoutViewModel
     lateinit var viewManager: PaymentViewManager
     private val disposables = CompositeDisposable()
     private val formValidator = FormValidator()
     private var dialog: AlertDialog? = null
+
+    //================================================
+    // Lifecycle
+    //================================================
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
@@ -41,10 +47,29 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         initCheckoutFooter(actionNameResource = R.string.payment_footer_action,
                            isDisplayingCartSummary = false) { validate() }
         formValidator.setFormRootView(rootView as ViewGroup)
-        viewManager = PaymentViewManager(rootView,
+        viewManager = PaymentViewManager(view = rootView,
                                          model = viewModel.paymentSummary(),
-                                         defaultPaymentOption = viewModel.form.paymentMethod) { viewModel.form.paymentMethod = it }
+                                         defaultPaymentOption = viewModel.form.paymentMethod,
+                                         paymentSelectionAction = {
+                                             viewModel.form.paymentMethod = it
+                                         })
     }
+
+    override fun onPause() {
+        dialog?.dismiss()
+        super.onPause()
+    }
+
+    override fun onSupportNavigateUp() = finish().let { true }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.checkout_menu, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    //================================================
+    // Private methods
+    //================================================
 
     private fun validate() {
         if (!formValidator.validateForm()) return
@@ -66,7 +91,6 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                             displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
                                             messageResId = message,
                                             duration = Snackbar.LENGTH_SHORT)
-
                         }
                 )
     }
@@ -83,17 +107,5 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
             }
             false
         }
-    }
-
-    override fun onSupportNavigateUp() = finish().let { true }
-
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.checkout_menu, menu)
-        return super.onCreateOptionsMenu(menu)
-    }
-
-    override fun onPause() {
-        dialog?.dismiss()
-        super.onPause()
     }
 }

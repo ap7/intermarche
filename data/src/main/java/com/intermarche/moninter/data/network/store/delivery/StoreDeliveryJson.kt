@@ -46,7 +46,7 @@ data class DeliveryMethodJson(
                                  @SerializedName("montantMaxPremiereCommande") val maxFirstOrderAmount: Double?,
                                  @SerializedName("blocageMontantAlcoolActif") val isBlockingAlcoholOrderAmount: Boolean?,
                                  @SerializedName("montantMaxAlcool") val maxAlcoholOrderAmount: Double?,
-                                 @SerializedName("cartesDisponibles") val paymentCardList: List<String>?)
+                                 @SerializedName("cartesDisponibles") val paymentCardsList: List<String>?)
 
     data class DayJson(@SerializedName("date") val date: String, @SerializedName("creneaux") val timeSlots: List<TimeSlotJson>?)
 

@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.junit.Before
@@ -234,14 +235,14 @@ class MappingTest {
                                            maxFirstOrderAmount = null,
                                            isBlockingAlcoholOrderAmount = null,
                                            maxAlcoholOrderAmount = null,
-                                           paymentCardList = null)
+                                           paymentCardsList = null)
         val expected = data.domain.payment.copy(isBlockingOrderAmount = false,
                                                 maxOrderAmount = 0.0,
                                                 isBlockingFirstOrderAmount = false,
                                                 maxFirstOrderAmount = 0.0,
                                                 isBlockingAlcoholOrderAmount = false,
                                                 maxAlcoholOrderAmount = 0.0,
-                                                paymentCardList = listOf())
+                                                paymentCardsList = listOf())
         // Then
         Truth.assertThat(json.toPaymentOption()).isEqualTo(expected)
     }
@@ -276,7 +277,6 @@ class MappingTest {
         Truth.assertThat("Caradoc".toPaymentType()).isEqualTo(DeliveryMethod.PaymentOption.Type.ONLINE)
     }
 
-
     @Test
     fun should_map_payment_card_method() {
         Truth.assertThat("CB".toPaymentMethod()).isEqualTo(DeliveryMethod.PaymentOption.Method.CARD)
@@ -295,6 +295,16 @@ class MappingTest {
     @Test
     fun should_map_payment_exotic_method_to_cb() {
         Truth.assertThat("Caradoc".toPaymentMethod()).isEqualTo(DeliveryMethod.PaymentOption.Method.CARD)
+    }
+
+    @Test
+    fun should_map_payment_cards() {
+        // Given
+        val json = data.json.payment1.copy(paymentCardsList = listOf("CB", "AMEX", "VISA", "EUROCARD_MASTERCARD"))
+        val expected = data.domain.payment.copy(paymentCardsList = listOf(PaymentCard.CB, PaymentCard.AMEX, PaymentCard.VISA, PaymentCard.MASTERCARD))
+
+        // Then
+        Truth.assertThat(json.toPaymentOption().paymentCardsList).isEqualTo(expected.paymentCardsList)
     }
 
     @Test

@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
@@ -31,9 +32,9 @@ class Data {
                 maxFirstOrderAmount = 9999.0,
                 isBlockingAlcoholOrderAmount = false,
                 maxAlcoholOrderAmount = 9999.0,
-                paymentCardList = listOf("CB",
-                                         "VISA",
-                                         "EUROCARD_MASTERCARD"))
+                paymentCardsList = listOf(PaymentCard.CB,
+                                          PaymentCard.VISA,
+                                          PaymentCard.MASTERCARD))
 
         private val day1 by lazy {
             DeliveryMethod.Day(date = LocalDate.parse("2017-11-22", DateTimeFormatter.ISO_LOCAL_DATE),
@@ -408,9 +409,9 @@ class Data {
                     maxFirstOrderAmount = 9999.0,
                     isBlockingAlcoholOrderAmount = false,
                     maxAlcoholOrderAmount = 9999.0,
-                    paymentCardList = listOf("CB",
-                                             "VISA",
-                                             "EUROCARD_MASTERCARD"))
+                    paymentCardsList = listOf("CB",
+                                              "VISA",
+                                              "MASTERCARD"))
 
         }
 

@@ -52,9 +52,10 @@ data class DeliveryMethod(
                              val maxFirstOrderAmount: Double,
                              val isBlockingAlcoholOrderAmount: Boolean,
                              val maxAlcoholOrderAmount: Double,
-                             val paymentCardList: List<String>) : Parcelable {
+                             val paymentCardsList: List<PaymentCard>) : Parcelable {
         enum class Type { TERMINAL, ONLINE, PICKUP, DELIVERY }
         enum class Method { CARD, CHECK }
+        enum class PaymentCard { CB, VISA, MASTERCARD, AMEX}
     }
 
     @Parcelize

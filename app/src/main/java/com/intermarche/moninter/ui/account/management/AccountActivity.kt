@@ -2,6 +2,8 @@ package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
 import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.support.customtabs.CustomTabsCallback
@@ -163,7 +165,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                               customTabsLogoutHelper.startCustomTabsForLogout()
+                               customTabsLogoutHelper.startCustomTabsForLogout(this)
                                finish()
                            },
                            { error ->
@@ -195,7 +197,7 @@ class CustomTabsLogoutHelper(val activity: Activity,
         val applicationContext = activity.applicationContext
         customTabsServiceConnection = object : CustomTabsServiceConnection() {
             override fun onCustomTabsServiceConnected(name: ComponentName, client: CustomTabsClient) {
-                client.warmup(0)
+                client.warmup(0L)
                 customTabsClient = client
                 customTabsSession = client.newSession(null)
             }
@@ -213,7 +215,7 @@ class CustomTabsLogoutHelper(val activity: Activity,
     }
 
 
-    fun startCustomTabsForLogout() {
+    fun startCustomTabsForLogout(context: Context) {
 
         if (endSessionUrl == null || !customTabsOk) return
 
@@ -241,7 +243,10 @@ class CustomTabsLogoutHelper(val activity: Activity,
             }
         })
 
-        val customTabsIntent = Builder(session).build()
-        customTabsIntent.launchUrl(activity, Uri.parse(endSessionUrl))
+        Builder(session)
+                .setStartAnimations(context, R.anim.fade_in, 0)
+                .build()
+                .apply { intent.flags = Intent.FLAG_ACTIVITY_NO_HISTORY }
+                .launchUrl(activity, Uri.parse(endSessionUrl))
     }
 }

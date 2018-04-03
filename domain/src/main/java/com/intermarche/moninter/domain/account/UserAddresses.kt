@@ -19,12 +19,16 @@ data class BillingAddress(val address: String,
 
 @Parcelize
 data class UserAddress(
-        val id: Int,
+        val id: Int = ID_ADDRESS_IN_CREATION,
         val label: String,
         val isMainAddress: Boolean,
         val addressInfo: UserAddressInfo,
         val userInfo: UserInfo
-) : Parcelable
+) : Parcelable {
+    companion object {
+        const val ID_ADDRESS_IN_CREATION = 0
+    }
+}
 
 
 @Parcelize
@@ -34,7 +38,6 @@ data class UserAddressInfo(
         val mainAddress: String? = null,
         val postBox: String? = null,
         val cityName: String,
-        val cityId: Int = 0,
         val zipCode: String,
         val country: Country,
         val isGroundFloor: Boolean = false,

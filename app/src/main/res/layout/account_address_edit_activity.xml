@@ -273,9 +273,9 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/account_address_edit_comment"
-                        android:inputType="textAutoCorrect"
+                        android:inputType="textMultiLine"
+                        android:minLines="2"
                         android:maxLines="5"
-                        android:lines="5"
                         android:text="@={model.advice}"
                         />
                 </com.intermarche.moninter.ui.FormTextInputLayout>
@@ -288,12 +288,13 @@
                     android:checked="@={model.isFavorite()}"
                     />
 
-                <Button
+                <com.intermarche.moninter.ui.widget.LoadingButton
                     android:layout_width="match_parent"
                     style="@style/AppTheme.Button"
                     android:layout_height="wrap_content"
                     android:text="@string/account_address_edit_save"
-                    android:onClick="@{() -> model.validate()}"/>
+                    android:onClick="@{() -> model.validate()}"
+                    loading="@{model.isSubmitting}"/>
 
             </LinearLayout>
         </android.support.v4.widget.NestedScrollView>

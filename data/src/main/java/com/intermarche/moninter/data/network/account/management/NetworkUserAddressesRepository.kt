@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddresses
 import com.intermarche.moninter.domain.account.UserAddressesRepository
+import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.Single
 
@@ -23,6 +24,15 @@ class NetworkUserAddressesRepository(private val accountApi: AccountApi,
                 accountApi.getUserAddresses(it.accountId).map { it.toUserAddresses(countries) }
             }
             ?: Single.error(IllegalStateException("An auth profile should be defined to fetch user addresses."))
+
+
+    override fun upsertAddress(userAddress: UserAddress): Completable = onlinePreferences.getAuthProfile()?.let {authProfile ->
+        if (userAddress.id == UserAddress.ID_ADDRESS_IN_CREATION) {
+            accountApi.createUserAddress(authProfile.accountId, userAddress.toJson())
+        } else {
+            accountApi.updateUserAddress(authProfile.accountId, userAddress.id, userAddress.toJson())
+        }
+    } ?: Completable.error(IllegalStateException("An auth profile should be defined to fetch user addresses."))
 
 
     override fun getFirstShippingAddressForUserStore(): Maybe<UserAddress> {
@@ -46,5 +56,4 @@ class NetworkUserAddressesRepository(private val accountApi: AccountApi,
                 }
                 ?: Single.error<Boolean>(IllegalStateException("A Store ID should be set at this point"))
     }
-
 }

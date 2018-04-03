@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+    <data>
+        <variable name="model" type="com.intermarche.moninter.ui.shared.viewmodel.ActionListHeaderViewModel"/>
+    </data>
+
+    <Button
+        android:id="@+id/orders_list_header"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
+        style="@style/AppTheme.Button.Flattened.Header"
+        android:gravity="start|center_vertical"
+        textRes="@{model.title}"
+        drawableRightRes="@{model.drawableRes}"
+        tools:drawableRight="@drawable/ic_add"
+        tools:text="Commandes en cours"
+        android:onClick="@{() -> model.onClick.invoke()}"/>
+
+</layout>

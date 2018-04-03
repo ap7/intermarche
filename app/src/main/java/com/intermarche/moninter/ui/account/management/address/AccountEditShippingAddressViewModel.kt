@@ -7,7 +7,11 @@ import android.databinding.ObservableField
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Floor
+import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.UserAddressInfo
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.Field.AddressField
 import com.intermarche.moninter.ui.Field.BuildingField
 import com.intermarche.moninter.ui.Field.CityField
@@ -15,22 +19,32 @@ import com.intermarche.moninter.ui.Field.ControlledLengthField
 import com.intermarche.moninter.ui.Field.CountryField
 import com.intermarche.moninter.ui.Field.PostCodeField
 import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.utils.nullIfEmpty
+import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
 
-class AccountEditShippingAddressViewModelFactory(private val countries: List<Country>) {
-    fun supply(initialAddress: UserAddress?) = AccountEditShippingAddressViewModel(countries, initialAddress)
+class AccountEditShippingAddressViewModelFactory(private val countries: List<Country>, private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor) {
+    fun supply(initialAddress: UserAddress?) = AccountEditShippingAddressViewModel(countries, upsertShippingAddressInteractor, initialAddress)
 }
 
 /**
  * Edit a user address.
  */
 class AccountEditShippingAddressViewModel(private val countries: List<Country>,
+                                          private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
                                           private val initialAddress: UserAddress?,
                                           val validator: FormValidator = FormValidator()) : ViewModel() {
+
+    private val disposables = CompositeDisposable()
+
+    /* *********************************************
+     * Exposed
+     * *********************************************/
 
     val advice = ObservableField<String>(initialAddress?.addressInfo?.adviceForDeliveryMan)
     val building = ObservableField<String>(initialAddress?.addressInfo?.building)
     val city = ObservableField<String>(initialAddress?.addressInfo?.cityName)
-    val country = ObservableField<Country>(initialAddress?.addressInfo?.country)
+    val country = ObservableField<Country>(initialAddress?.addressInfo?.country ?: countries.firstOrNull { it.code == Country.FRANCE_CODE })
     val digicode = ObservableField<String>(initialAddress?.addressInfo?.digiCode)
     val floor = ObservableField<Floor>(initialAddress?.addressInfo?.floor)
     val hasElevator = ObservableBoolean(initialAddress?.addressInfo?.hasElevator ?: false)
@@ -40,6 +54,8 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
     val mainAddress = ObservableField<String>(initialAddress?.addressInfo?.mainAddress)
     val postBox = ObservableField<String>(initialAddress?.addressInfo?.postBox)
     val zipCode = ObservableField<String>(initialAddress?.addressInfo?.zipCode)
+
+    val isSubmitting = ObservableBoolean(false)
 
     /* *********************************************
      * Validators
@@ -51,13 +67,42 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
     val buildingValidator = BuildingField
     val addressValidator = AddressField
     val countryValidator = CountryField(countries)
-    val commentValidator = ControlledLengthField(maxLength = 128, maxLengthMessage = R.string.account_address_edit_comment_error_message)
+    val commentValidator = ControlledLengthField(maxLength = 256, maxLengthMessage = R.string.account_address_edit_comment_error_message)
 
+    /**
+     * Validate the form then save results into account.
+     */
     fun validate() {
-        if (validator.validateForm()) {
-            // TODO invoke UpsertAddressInteractor when service exists
-            // listener?.onFormValidated()
-        }
+        if (!validator.validateForm()) return
+        disposables += upsertShippingAddressInteractor.execute(
+                id = initialAddress?.id,
+                label = label.get(),
+                isMainAddress = isFavorite.get(),
+                addressInfo = UserAddressInfo(
+                        floor = if (isFlat.get()) floor.get() else null,
+                        building = building.get().nullIfEmpty(),
+                        mainAddress = mainAddress.get(),
+                        postBox = postBox.get().nullIfEmpty(),
+                        cityName = city.get(),
+                        country = country.get(),
+                        isGroundFloor = !isFlat.get() || floor.get() == Floor.GROUND,
+                        isFlat = isFlat.get(),
+                        adviceForDeliveryMan = advice.get().nullIfEmpty(),
+                        hasElevator = hasElevator.get(),
+                        digiCode = digicode.get().nullIfEmpty(),
+                        zipCode = zipCode.get()
+                ))
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe { isSubmitting.set(true) }
+                .doFinally { isSubmitting.set(false) }
+                .subscribe(
+                        { listener?.onAddressSaved() },
+                        { throwable ->
+                            Timber.e(throwable, "Saving address failed")
+                            listener?.onSaveFailed(throwable)
+                        }
+                )
     }
 
     /* *********************************************
@@ -78,6 +123,12 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
     var listener: Listener? = null
 
     interface Listener {
-        fun onFormValidated()
+        fun onAddressSaved()
+        fun onSaveFailed(throwable: Throwable)
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        disposables.clear()
     }
 }

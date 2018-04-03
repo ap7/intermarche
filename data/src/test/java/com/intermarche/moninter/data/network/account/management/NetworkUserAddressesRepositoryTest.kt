@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.account.management
 
+import com.intermarche.moninter.data.network.account.management.Data.address
 import com.intermarche.moninter.data.network.account.management.Data.address1Json
 import com.intermarche.moninter.data.network.account.management.Data.address2Json
 import com.intermarche.moninter.data.network.store.SigmaStoreDetailJson
@@ -7,15 +8,19 @@ import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import io.reactivex.Completable
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -161,6 +166,33 @@ class NetworkUserAddressesRepositoryTest {
                 .assertValueAt(0) { it == true }
     }
 
+    @Test
+    fun should_create_a_userAddress_when_its_id_is_CREATE() {
+        // Given
+        given(userProfile.getAuthProfile()).willReturn(authProfile)
+        given(accountApi.createUserAddress(any(), any())).willReturn(Completable.complete())
+        val createdAddress = address.copy(id = UserAddress.ID_ADDRESS_IN_CREATION)
+
+        // When
+        userAddressesRepository.upsertAddress(createdAddress)
+
+        // Then
+        verify(accountApi).createUserAddress(eq(authProfile.accountId), any())
+    }
+
+    @Test
+    fun should_update_a_userAddress_when_its_id_exists() {
+        // Given
+        given(userProfile.getAuthProfile()).willReturn(authProfile)
+        given(accountApi.updateUserAddress(any(), any(), any())).willReturn(Completable.complete())
+        val createdAddress = address.copy(id = 12345)
+
+        // When
+        userAddressesRepository.upsertAddress(createdAddress)
+
+        // Then
+        verify(accountApi).updateUserAddress(eq(authProfile.accountId), eq(12345), any())
+    }
 }
 
 private val authProfile = AuthProfile("accessToken", "accountId")

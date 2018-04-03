@@ -1,9 +1,11 @@
 package com.intermarche.moninter.data.network.account.management
 
 import com.intermarche.moninter.data.network.ItmInterceptor
+import com.intermarche.moninter.data.network.account.management.UserAddressesJson.UserAddressJson
 import io.reactivex.Completable
 import io.reactivex.Single
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
@@ -24,8 +26,21 @@ interface AccountApi {
     @PUT("gestiondecompte/v1/moncompte/{accountId}")
     fun updateAccount(@Path("accountId") accountId: String, @Body account: AccountJson): Completable
 
+    /* *********************************************
+     * Addresses
+     * *********************************************/
+
     @GET("gestiondecompte/v1/moncompte/{accountId}/adresses")
     fun getUserAddresses(@Path("accountId") accountId: String): Single<UserAddressesJson>
+
+    @POST("gestiondecompte/v1/moncompte/{accountId}/adresses")
+    fun createUserAddress(@Path("accountId") accountId: String, @Body userAddress: UserAddressJson): Completable
+
+    @PUT("gestiondecompte/v1/moncompte/{accountId}/adresses/{addressId}")
+    fun updateUserAddress(@Path("accountId") accountId: String, @Path("addressId") addressId: Int, @Body userAddress: UserAddressJson): Completable
+
+    @DELETE("gestiondecompte/v1/moncompte/{accountId}/adresses/{addressId}")
+    fun deleteUserAddress(@Path("accountId") accountId: String, @Path("addressId") addressId: Int): Completable
 }
 
 

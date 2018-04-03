@@ -12,6 +12,7 @@ import com.intermarche.moninter.ui.account.management.address.AccountAddressesVi
 import com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel
 import com.intermarche.moninter.ui.account.management.address.ShippingUserAddressViewModel
 import com.intermarche.moninter.ui.checkout.shipping.Data.address
+import com.intermarche.moninter.ui.shared.viewmodel.ActionListHeaderViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
 import com.intermarche.moninter.utils.given
@@ -57,8 +58,8 @@ class AccountAddressesViewModelTest {
         assertThat(viewModel.addressItems[1]).isInstanceOf(BillingUserAddressViewModel::class.java)
         assertThat((viewModel.addressItems[1] as BillingUserAddressViewModel).rawAddress).isEqualTo(Data.onlineAccount.address)
 
-        assertThat(viewModel.addressItems[2]).isInstanceOf(ListHeaderViewModel::class.java)
-        assertThat((viewModel.addressItems[2] as ListHeaderViewModel).title).isEqualTo(R.string.account_addresses_delivery_addresses)
+        assertThat(viewModel.addressItems[2]).isInstanceOf(ActionListHeaderViewModel::class.java)
+        assertThat((viewModel.addressItems[2] as ActionListHeaderViewModel).title).isEqualTo(R.string.account_addresses_delivery_addresses)
 
         assertThat(viewModel.addressItems[3]).isInstanceOf(EmptyStateViewModel::class.java)
 
@@ -86,8 +87,8 @@ class AccountAddressesViewModelTest {
         assertThat(viewModel.addressItems[1]).isInstanceOf(BillingUserAddressViewModel::class.java)
         assertThat((viewModel.addressItems[1] as BillingUserAddressViewModel).rawAddress).isEqualTo(Data.onlineAccount.address)
 
-        assertThat(viewModel.addressItems[2]).isInstanceOf(ListHeaderViewModel::class.java)
-        assertThat((viewModel.addressItems[2] as ListHeaderViewModel).title).isEqualTo(R.string.account_addresses_delivery_addresses)
+        assertThat(viewModel.addressItems[2]).isInstanceOf(ActionListHeaderViewModel::class.java)
+        assertThat((viewModel.addressItems[2] as ActionListHeaderViewModel).title).isEqualTo(R.string.account_addresses_delivery_addresses)
 
         assertThat(viewModel.addressItems[3]).isInstanceOf(ShippingUserAddressViewModel::class.java)
         assertThat((viewModel.addressItems[3] as ShippingUserAddressViewModel).address.rawAddress).isEqualTo(address2)
@@ -140,8 +141,8 @@ class AccountAddressesViewModelTest {
         assertThat(viewModel.addressItems[1]).isInstanceOf(BillingUserAddressViewModel::class.java)
         assertThat((viewModel.addressItems[1] as BillingUserAddressViewModel).rawAddress).isEqualTo(Data.onlineAccount.address)
 
-        assertThat(viewModel.addressItems[2]).isInstanceOf(ListHeaderViewModel::class.java)
-        assertThat((viewModel.addressItems[2] as ListHeaderViewModel).title).isEqualTo(R.string.account_addresses_delivery_addresses)
+        assertThat(viewModel.addressItems[2]).isInstanceOf(ActionListHeaderViewModel::class.java)
+        assertThat((viewModel.addressItems[2] as ActionListHeaderViewModel).title).isEqualTo(R.string.account_addresses_delivery_addresses)
 
         assertThat(viewModel.addressItems[3]).isInstanceOf(EmptyStateViewModel::class.java)
         assertThat((viewModel.addressItems[3] as EmptyStateViewModel).titleRes).isEqualTo(R.string.error_unexpected)

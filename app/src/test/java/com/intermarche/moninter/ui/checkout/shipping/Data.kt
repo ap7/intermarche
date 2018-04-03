@@ -32,8 +32,7 @@ object Data {
                                                    zipCode = "75001",
                                                    postBox = "BP447",
                                                    digiCode = "12345",
-                                                   adviceForDeliveryMan = "Beware, wet floor !",
-                                                   cityId = 1
+                                                   adviceForDeliveryMan = "Beware, wet floor !"
                                            ),
                                            userInfo = UserInfo(
                                                    firstName = "Marcel",

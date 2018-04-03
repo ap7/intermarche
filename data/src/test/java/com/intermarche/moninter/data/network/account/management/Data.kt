@@ -1,6 +1,11 @@
 package com.intermarche.moninter.data.network.account.management
 
 import com.intermarche.moninter.data.network.account.management.UserAddressesJson.UserAddressJson
+import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.Floor
+import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.UserAddressInfo
+import com.intermarche.moninter.domain.account.UserInfo
 
 /**
  * Created by alegianq on 06/03/18.
@@ -19,7 +24,6 @@ object Data {
             adviceForDeliveryMan = "Beware wet soil",
             digiCode = "d161c0de",
             id = 12345,
-            cityId = 75001,
             label = "My Home",
             mobilePhoneNumber = "0623456789",
             homePhoneNumber = "0623456789",
@@ -43,7 +47,6 @@ object Data {
             adviceForDeliveryMan = null,
             digiCode = null,
             id = 78945,
-            cityId = 11111,
             label = "Maison de campagne",
             mobilePhoneNumber = "0623456789",
             homePhoneNumber = "0600000000",
@@ -54,4 +57,28 @@ object Data {
             isMainAddress = false
     )
 
+    val address = UserAddress(
+        label = "Principal",
+        isMainAddress = true,
+        addressInfo = UserAddressInfo(
+                floor = Floor.FLOOR_2,
+                zipCode = "75001",
+                digiCode = "Digicode",
+                hasElevator = true,
+                cityName = "Paris",
+                adviceForDeliveryMan = "Caution !",
+                isFlat = true,
+                isGroundFloor = false,
+                building = "Bat G1",
+                country = Country("FRA", "France"),
+                mainAddress = "33 rue du chemin vert",
+                postBox = "BP 467"
+        ),
+        userInfo = UserInfo(
+                firstName = "Marcèle",
+                lastName = "Michu",
+                mobilePhoneNumber = "0600000000",
+                homePhoneNumber = "0100000000"
+        )
+    )
 }

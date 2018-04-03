@@ -16,6 +16,7 @@
     </data>
 
     <com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+        setExpanded="@{model.isExpanded}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/product_cell_min_height"
@@ -85,10 +86,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="10dp"
             android:layout_marginStart="10dp"
-            android:maxLines="@{model.descriptionMaxLines}"
             android:text="@{model.description}"
-            app:layout_constraintEnd_toEndOf="@{model.descriptionEndToEnd}"
-            app:layout_constraintEnd_toStartOf="@{model.descriptionEndToStart}"
             app:layout_constraintStart_toEndOf="@+id/search_result_cell_image"
             app:layout_constraintTop_toTopOf="@+id/search_result_cell_image"
             app:layout_constraintVertical_chainStyle="packed"
@@ -107,15 +105,25 @@
             app:layout_constraintTop_toBottomOf="@+id/search_result_cell_description"
             tools:text="La barquette de 100g"/>
 
+        <!-- Voir plus... -->
+        <TextView android:id="@+id/search_result_cell_more_details_cta"
+                  style="@style/AppTheme.TextAppearence.ProductCell.MoreDetails"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:background="@drawable/product_more_details_label_shape"
+                  android:text="@string/search_product_see_details"
+                  android:visibility="gone"
+                  app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
+                  app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"/>
+
         <!-- Promo -->
         <include android:id="@+id/search_result_cell_benefit"
                  style="@style/AppTheme.Benefit"
                  layout="@layout/benefit_view"
-                 android:visibility="invisible"
-                 app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
-                 app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"
-                 bind:benefit="@{model.cellModel.benefit}"
-            />
+                 bind:model="@{model}"
+                 tools:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
+                 tools:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"
+                 android:visibility="invisible"/>
 
 
         <!-- PRICE -->
@@ -234,7 +242,6 @@
         <TextView
             android:id="@+id/search_result_cell_benefit_description"
             style="@style/AppTheme.TextAppearence.ProductCell.BenefitDescription"
-            visible="@{model.isBenefitDescriptionVisible}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/value_16dp"
@@ -263,7 +270,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            app:layout_constraintGuide_begin="@{model.imageVerticalGuidelineBegin}"
             tools:layout_constraintGuide_begin="@dimen/product_cell_image_normal_width"/>
 
         <!-- Used to align product Image & Volume on bottom -->
@@ -272,7 +278,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            app:layout_constraintGuide_begin="@{model.imageHorizontalGuidelineBegin}"
             tools:layout_constraintGuide_begin="@dimen/product_cell_image_normal_height"/>
 
         <!-- Used to align description on right -->

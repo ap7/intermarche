@@ -5,8 +5,6 @@ import android.content.Context
 import android.databinding.ObservableArrayList
 import android.databinding.ObservableBoolean
 import android.databinding.ObservableField
-import android.databinding.ObservableInt
-import android.support.constraint.ConstraintLayout
 import android.support.v7.widget.DividerItemDecoration
 import android.view.View
 import com.intermarche.moninter.BR
@@ -36,7 +34,6 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import java.util.Locale
-import kotlin.properties.Delegates
 
 
 class UsualProductsViewModel(
@@ -81,7 +78,7 @@ class UsualProductsViewModel(
     init {
         if (userSession.isSignedIn()) {
             emptyStateViewModel.set(null)
-            usualProducts()
+            getUsualProducts()
         } else {
             emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.usual_products_not_signed_state_msg,
                                                         imageRes = R.drawable.ic_cart_empty,
@@ -110,7 +107,7 @@ class UsualProductsViewModel(
     fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
 
 
-    private fun usualProducts() {
+    private fun getUsualProducts() {
         compositeDisposable += usualProductsRepository.usualProducts(accountId = userProfile.getAuthProfile()!!.accountId,
                                                                      storeId = userProfile.getDriveStore()!!.id)
                 .subscribeOn(ItmSchedulers.io())
@@ -119,31 +116,30 @@ class UsualProductsViewModel(
                 .doFinally { isLoading.set(false) }
                 .toObservable()
                 .switchMap { it.combineWithShoppingCart(shoppingCart = shoppingCart, resources = resources, locale = Locale.getDefault()) }
-                .subscribe({ productCellModels ->
-                               //                               val diff = DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(productsViewModel.map { (it as UsualProductViewModel).cellModel }, productCellModels))
-//                               updateData(productCellModels, diff)
-                               productsViewModel.clear()
-                               if (productCellModels.isEmpty()) {
-                                   emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.usual_products_empty_state_title,
-                                                                               imageRes = R.drawable.ic_cart_empty,
-                                                                               infoRes = R.string.usual_products_empty_state_msg))
-                               } else {
-                                   productsViewModel.addAll(productCellModels.map {
-                                       UsualProductViewModel(cellModel = it,
-                                                             isExpanded = ObservableBoolean(viewsExpanded.contains(it.product.ean13)),
-                                                             resources = resources,
-                                                             listener = listener)
-                                   })
-                                   emptyStateViewModel.set(null)
-                               }
-                           },
-                           {
-                               Timber.e(it)
-                               emptyStateViewModel.set(EmptyStateViewModel(it.toCommonErrorStringRes(),
-                                                                           actions = listOf(
-                                                                                   ActionViewModel(actionRes = R.string.retry, onClick = { usualProducts() })
-                                                                           )))
-                           })
+                .subscribe(::updateProducts, ::handleError)
+    }
+
+    private fun updateProducts(productCellModels: List<ProductCellLayout.Model>) {
+        productsViewModel.clear()
+        if (productCellModels.isEmpty()) {
+            emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.usual_products_empty_state_title,
+                                                        imageRes = R.drawable.ic_cart_empty,
+                                                        infoRes = R.string.usual_products_empty_state_msg))
+        } else {
+            productsViewModel.addAll(productCellModels.map {
+                UsualProductViewModel(cellModel = it,
+                                      isExpanded = ObservableBoolean(viewsExpanded.contains(it.product.ean13)),
+                                      resources = resources,
+                                      listener = listener)
+            })
+            emptyStateViewModel.set(null)
+        }
+    }
+
+    private fun handleError(error: Throwable) {
+        Timber.e(error)
+        emptyStateViewModel.set(EmptyStateViewModel(error.toCommonErrorStringRes(),
+                                                    actions = listOf(ActionViewModel(actionRes = R.string.retry, onClick = { getUsualProducts() }))))
     }
 
     //================================================
@@ -169,17 +165,6 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     // Exposed data
     //================================================
 
-    private var expansion: Boolean by Delegates.observable(isExpanded.get()) { _, _, new ->
-        when (new) {
-            true -> {
-                expand()
-            }
-            false -> {
-                collapse()
-            }
-        }
-    }
-
     var isInCart = ObservableBoolean(cellModel.quantity != 0)
     var quantityLabel: String = cellModel.quantityLabel
     val description: CharSequence = cellModel.description
@@ -194,19 +179,6 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val hasVolume: Boolean? = !cellModel.product.toVolumeLabel().isNullOrBlank()
     val conditioning: CharSequence = cellModel.product.conditioning
 
-
-    val isBenefitDescriptionVisible = ObservableBoolean(isExpanded.get() && cellModel.benefitDescription != null)
-    val imageVerticalGuidelineBegin = ObservableInt()
-    val imageHorizontalGuidelineBegin = ObservableInt()
-
-    val descriptionMaxLines = ObservableInt()
-    val descriptionEndToStart = ObservableInt()
-    val descriptionEndToEnd = ObservableInt()
-
-    init {
-        expansion = isExpanded.get()
-    }
-
     fun onShoppingCartQuantityClick(view: View) {
         listener?.onShoppingCartQuantityClick(cellModel)
     }
@@ -218,39 +190,14 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     fun onQuickViewOpen(view: View) {
 //        (view as ViewGroup).layoutTransition.enableTransitionType(LayoutTransition.CHANGING)
         listener?.onQuickViewOpen(cellModel.product.ean13)
-        expansion = true
+        isExpanded.set(true)
     }
 
     fun onQuickViewClose(view: View) {
         listener?.onQuickViewClose(cellModel.product.ean13)
-        expansion = false
-    }
-
-    private fun expand() {
-        imageVerticalGuidelineBegin.set(resources.getDimension(R.dimen.product_cell_image_expanded_width))
-        imageHorizontalGuidelineBegin.set(resources.getDimension(R.dimen.product_cell_image_expanded_height))
-        expandDescription()
-        isExpanded.set(true)
-    }
-
-    private fun collapse() {
-        imageVerticalGuidelineBegin.set(resources.getDimension(R.dimen.product_cell_image_normal_width))
-        imageHorizontalGuidelineBegin.set(resources.getDimension(R.dimen.product_cell_image_normal_height))
-        collapseDescription()
         isExpanded.set(false)
     }
 
-    private fun expandDescription() {
-        descriptionMaxLines.set(3)
-        descriptionEndToStart.set(ConstraintLayout.LayoutParams.UNSET)
-        descriptionEndToEnd.set(ConstraintLayout.LayoutParams.PARENT_ID)
-    }
-
-    private fun collapseDescription() {
-        descriptionMaxLines.set(2)
-        descriptionEndToStart.set(R.id.search_result_cell_description_guideline)
-        descriptionEndToEnd.set(ConstraintLayout.LayoutParams.UNSET)
-    }
 }
 
 class UsualProductsViewModelFactory(val resources: AndroidResources,

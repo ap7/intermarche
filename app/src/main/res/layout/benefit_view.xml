@@ -1,22 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android">
+<layout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
 
         <variable
-            name="benefit"
-            type="com.intermarche.moninter.ui.shared.views.benefit.UiBenefit"/>
+            name="model"
+            type="com.intermarche.moninter.ui.favourite.UsualProductViewModel"/>
 
     </data>
 
     <com.intermarche.moninter.ui.shared.views.benefit.BenefitView style="@style/AppTheme.Benefit"
-                                                                  benefitView="@{benefit}"
-                                                                  visible="@{benefit != null}"
+                                                                  benefitView="@{model.cellModel.benefit}"
+                                                                  visible="@{model.hasBenefit}"
+                                                                  whenNotVisible='@{"invisible"}'
                                                                   android:layout_width="match_parent"
                                                                   android:layout_height="match_parent"
                                                                   android:orientation="horizontal">
-        <!--xmlns:android="http://schemas.android.com/apk/res/android"-->
-        <!--benefit="@{benefit}"-->
 
         <TextView android:id="@+id/benefit_left"
                   style="@style/AppTheme.Benefit.Text.Left"/>

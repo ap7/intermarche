@@ -69,72 +69,102 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
     }
 
-    private var isExpanded: Boolean by Delegates.observable(false) { _, _, new ->
+    var isExpanded: Boolean by Delegates.observable(false) { _, _, new ->
         when (new) {
             true -> {
-                quickViewPromoLabel.show()
-                closeQuickView.show()
-                moreDetailsCtaTextView.show()
-                descriptionTextView.maxLines = 3
-                (descriptionTextView.layoutParams as ConstraintLayout.LayoutParams).apply {
-                    endToStart = ConstraintLayout.LayoutParams.UNSET
-                    endToEnd = ConstraintLayout.LayoutParams.PARENT_ID
-                    descriptionTextView.layoutParams = this
-
-                }
-                (imageVerGuideline.layoutParams as ConstraintLayout.LayoutParams).apply {
-                    guideBegin = context.resources.getDimension(R.dimen.product_cell_image_expanded_width).toInt()
-                    imageVerGuideline.layoutParams = this
-                }
-
-                (imageHorGuideline.layoutParams as ConstraintLayout.LayoutParams).apply {
-                    guideBegin = context.resources.getDimension(R.dimen.product_cell_image_expanded_height).toInt()
-                    imageHorGuideline.layoutParams = this
-                }
-                benefitView.layoutParams = (benefitView.layoutParams as ConstraintLayout.LayoutParams).apply {
-                    topToBottom = R.id.search_result_cell_image
-                    bottomToBottom = ConstraintLayout.LayoutParams.UNSET
-                    startToStart = ConstraintLayout.LayoutParams.PARENT_ID
-                    topMargin = resources.getDimensionPixelSize(R.dimen.value_16dp)
-                    leftMargin = resources.getDimensionPixelSize(R.dimen.value_8dp)
-                }
-                benefitDescriptionView.apply {
-                    if (text.isNullOrEmpty()) {
-                        go()
-                    } else {
-                        show()
-                    }
-                }
+                expand(context)
             }
             false -> {
-                quickViewPromoLabel.visibility = View.GONE
-                closeQuickView.visibility = View.GONE
-                moreDetailsCtaTextView.visibility = View.GONE
-                descriptionTextView.maxLines = 2
-                (descriptionTextView.layoutParams as ConstraintLayout.LayoutParams).apply {
-                    endToStart = R.id.search_result_cell_description_guideline
-                    endToEnd = ConstraintLayout.LayoutParams.UNSET
-                    descriptionTextView.layoutParams = this
-                }
-                (imageVerGuideline.layoutParams as ConstraintLayout.LayoutParams).apply {
-                    guideBegin = context.resources.getDimension(R.dimen.product_cell_image_normal_width).toInt()
-                    imageVerGuideline.layoutParams = this
-                }
-
-                (imageHorGuideline.layoutParams as ConstraintLayout.LayoutParams).apply {
-                    guideBegin = context.resources.getDimension(R.dimen.product_cell_image_normal_height).toInt()
-                    imageHorGuideline.layoutParams = this
-                }
-                benefitView.layoutParams = (benefitView.layoutParams as ConstraintLayout.LayoutParams).apply {
-                    topToBottom = -1
-                    bottomToBottom = R.id.search_result_cell_image_hor_guideline
-                    startToStart = R.id.search_result_cell_description
-                    topMargin = 0
-                    leftMargin = 0
-                }
-                benefitDescriptionView.go()
+                collapse(context)
             }
         }
+    }
+
+    private fun expand(context: Context) {
+        closeQuickView.show()
+        expandDescription()
+        expandImage(context)
+        expandBenefit()
+    }
+
+    private fun expandImage(context: Context) {
+        (imageVerGuideline.layoutParams as LayoutParams).apply {
+            guideBegin = context.resources.getDimension(R.dimen.product_cell_image_expanded_width).toInt()
+            imageVerGuideline.layoutParams = this
+        }
+
+        (imageHorGuideline.layoutParams as LayoutParams).apply {
+            guideBegin = context.resources.getDimension(R.dimen.product_cell_image_expanded_height).toInt()
+            imageHorGuideline.layoutParams = this
+        }
+    }
+
+    private fun expandDescription() {
+        descriptionTextView.maxLines = 3
+        (descriptionTextView.layoutParams as LayoutParams).apply {
+            endToStart = LayoutParams.UNSET
+            endToEnd = LayoutParams.PARENT_ID
+            descriptionTextView.layoutParams = this
+
+        }
+    }
+
+    private fun expandBenefit() {
+        quickViewPromoLabel.show()
+        benefitView.layoutParams = (benefitView.layoutParams as LayoutParams).apply {
+            topToBottom = R.id.search_result_cell_image
+            bottomToBottom = LayoutParams.UNSET
+            startToStart = LayoutParams.PARENT_ID
+            topMargin = resources.getDimensionPixelSize(R.dimen.value_16dp)
+            leftMargin = resources.getDimensionPixelSize(R.dimen.value_8dp)
+        }
+        benefitDescriptionView.apply {
+            if (text.isNullOrEmpty()) {
+                go()
+            } else {
+                show()
+            }
+        }
+    }
+
+    private fun collapse(context: Context) {
+        closeQuickView.go()
+        collapseDescription()
+        collapseImage(context)
+        collapseBenefit()
+    }
+
+    private fun collapseDescription() {
+        descriptionTextView.maxLines = 2
+        (descriptionTextView.layoutParams as LayoutParams).apply {
+            endToStart = R.id.search_result_cell_description_guideline
+            endToEnd = LayoutParams.UNSET
+            descriptionTextView.layoutParams = this
+        }
+    }
+
+    private fun collapseImage(context: Context) {
+        (imageVerGuideline.layoutParams as LayoutParams).apply {
+            guideBegin = context.resources.getDimension(R.dimen.product_cell_image_normal_width).toInt()
+            imageVerGuideline.layoutParams = this
+        }
+
+        (imageHorGuideline.layoutParams as LayoutParams).apply {
+            guideBegin = context.resources.getDimension(R.dimen.product_cell_image_normal_height).toInt()
+            imageHorGuideline.layoutParams = this
+        }
+    }
+
+    private fun collapseBenefit() {
+        quickViewPromoLabel.go()
+        benefitView.layoutParams = (benefitView.layoutParams as LayoutParams).apply {
+            topToBottom = LayoutParams.UNSET
+            bottomToBottom = R.id.search_result_cell_image_hor_guideline
+            startToStart = R.id.search_result_cell_description
+            topMargin = 0
+            leftMargin = 0
+        }
+        benefitDescriptionView.go()
     }
 
     fun bind(model: Model, isExpanded: Boolean) {

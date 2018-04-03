@@ -1,5 +1,6 @@
 package com.intermarche.moninter.utils
 
+import org.threeten.bp.Instant
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.LocalTime
@@ -24,7 +25,15 @@ fun ZonedDateTime.format(formatter: DateTimeFormatter,
 fun LocalDateTime.format(formatter: DateTimeFormatter,
                          zoneId: ZoneId): String = atZone(zoneId).format(formatter)
 
-fun String.toZonedDateTime(formatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME): ZonedDateTime = ZonedDateTime.parse(this, formatter)
+fun String.toZonedDateTime(formatter: DateTimeFormatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME): ZonedDateTime {
+    return try {
+        ZonedDateTime.parse(this, formatter)
+    } catch (e: Exception) {
+        millisToZonedDateTime()
+    }
+}
+
+fun String.millisToZonedDateTime(): ZonedDateTime = ZonedDateTime.ofInstant(Instant.ofEpochMilli(split(".")[0].toLong()), ZONE_ID_PARIS)
 fun String.toLocalDate(formatter: DateTimeFormatter = DateTimeFormatter.ISO_LOCAL_DATE): LocalDate = LocalDate.parse(this, formatter)
 
 private val uiFormatter = DateTimeFormatter.ofPattern("HH:mm")

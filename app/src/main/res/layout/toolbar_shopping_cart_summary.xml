@@ -1,45 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary android:id="@id/toolbar_shopping_cart_summary"
-                                                                     xmlns:android="http://schemas.android.com/apk/res/android"
-                                                                     xmlns:tools="http://schemas.android.com/tools"
-                                                                     android:layout_width="76dp"
-                                                                     android:layout_height="@dimen/value_56dp"
-                                                                     android:background="?colorAccent"
-                                                                     android:foreground="?selectableItemBackground"
-                                                                     tools:context=".ui.home.view.HomeActivity">
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <TextView
-        android:id="@+id/cart_summary_price"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:drawablePadding="4dp"
-        android:drawableTop="@drawable/ic_cart_summary"
-        android:fontFamily="@font/intermarche_bold"
-        android:gravity="center_horizontal"
-        android:textColor="@color/white"
-        android:textSize="12sp"
-        android:textStyle="bold"
-        android:visibility="invisible"
-        tools:text="167,99 €"
-        tools:visibility="visible"/>
+    <data>
 
-    <View
-        android:id="@+id/cart_summary_circular_effect_layer"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/shopping_cart_reveal_effect"
-        android:visibility="gone"/>
+        <variable
+            name="shoppingCartInfo"
+            type="com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model"/>
 
-    <TextSwitcher
-        android:id="@+id/cart_summary_item_count"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:layout_gravity="end"
-        android:layout_marginEnd="18dp"
-        android:layout_marginTop="4dp"
-        android:background="@drawable/bg_cart_item_count"
-        android:visibility="invisible"
-        tools:visibility="visible" />
+    </data>
 
-</com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary>
+    <com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+        android:id="@id/toolbar_shopping_cart_summary"
+        shoppingCartInfo="@{shoppingCartInfo}"
+        android:layout_width="76dp"
+        android:layout_height="@dimen/value_56dp"
+        android:background="?colorAccent"
+        android:foreground="?selectableItemBackground"
+        tools:context=".ui.home.view.HomeActivity">
+
+        <TextView
+            android:id="@+id/cart_summary_price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:drawablePadding="4dp"
+            android:drawableTop="@drawable/ic_cart_summary"
+            android:fontFamily="@font/intermarche_bold"
+            android:gravity="center_horizontal"
+            android:textColor="@color/white"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="invisible"
+            tools:text="167,99 €"
+            tools:visibility="visible"/>
+
+        <View
+            android:id="@+id/cart_summary_circular_effect_layer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/shopping_cart_reveal_effect"
+            android:visibility="gone"/>
+
+        <TextSwitcher
+            android:id="@+id/cart_summary_item_count"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="end"
+            android:layout_marginEnd="18dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_cart_item_count"
+            android:visibility="invisible"
+            tools:visibility="visible"/>
+
+    </com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary>
+</layout>

@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/tools"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:animateLayoutChanges="true"
+    >
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.favourite.UsualProductViewModel"/>
+
+    </data>
+
+    <com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/product_cell_min_height"
+        android:onClick="@{model::onQuickViewOpen}"
+        android:paddingBottom="@dimen/value_8dp"
+        android:paddingStart="@dimen/value_8dp">
+
+
+        <!-- Close Quick View -->
+        <ImageView
+            android:id="@+id/search_result_cell_quickview_close"
+            visible="@{model.isExpanded}"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="3dp"
+            android:background="?attr/actionBarItemBackground"
+            android:clickable="true"
+            android:contentDescription="@null"
+            android:focusable="true"
+            android:onClick="@{model::onQuickViewClose}"
+            android:paddingEnd="8dp"
+            android:paddingStart="8dp"
+            android:paddingTop="8dp"
+            android:scaleType="center"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_close"
+            tools:visibility="visible"/>
+
+
+        <!-- IMAGE -->
+
+        <!-- Product Image-->
+        <ImageView
+            android:id="@+id/search_result_cell_image"
+            imageUrl="@{model.imageUrl}"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:contentDescription="@null"
+            app:layout_constraintBottom_toTopOf="@+id/search_result_cell_image_hor_guideline"
+            app:layout_constraintEnd_toStartOf="@+id/search_result_cell_image_ver_guideline"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/search_result_cell_quickview_close"
+            app:layout_goneMarginTop="10dp"/>
+
+        <!-- Volume -->
+        <TextView
+            android:id="@+id/search_result_cell_volume"
+            style="@style/AppTheme.TextAppearence.ProductCell.Volume"
+            visible="@{model.hasVolume}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/volume_textview_shape"
+            android:text="@{model.volume}"
+            app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
+            app:layout_constraintEnd_toEndOf="@+id/search_result_cell_image_ver_guideline"
+            tools:text="6x50cl"/>
+
+
+        <!-- DESCRIPTION -->
+
+        <!-- Description -->
+        <TextView
+            android:id="@+id/search_result_cell_description"
+            style="@style/AppTheme.TextAppearence.ProductCell.Description"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:layout_marginStart="10dp"
+            android:maxLines="@{model.descriptionMaxLines}"
+            android:text="@{model.description}"
+            app:layout_constraintEnd_toEndOf="@{model.descriptionEndToEnd}"
+            app:layout_constraintEnd_toStartOf="@{model.descriptionEndToStart}"
+            app:layout_constraintStart_toEndOf="@+id/search_result_cell_image"
+            app:layout_constraintTop_toTopOf="@+id/search_result_cell_image"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette"/>
+
+        <!-- Packaging -->
+        <TextView
+            android:id="@+id/search_result_cell_conditioning"
+            style="@style/AppTheme.TextAppearence.ProductCell.Conditioning"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="@{model.conditioning}"
+            app:layout_constraintEnd_toEndOf="@+id/search_result_cell_description"
+            app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
+            app:layout_constraintTop_toBottomOf="@+id/search_result_cell_description"
+            tools:text="La barquette de 100g"/>
+
+        <!-- Promo -->
+        <include android:id="@+id/search_result_cell_benefit"
+                 style="@style/AppTheme.Benefit"
+                 layout="@layout/benefit_view"
+                 android:visibility="invisible"
+                 app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
+                 app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"
+                 bind:benefit="@{model.cellModel.benefit}"
+            />
+
+
+        <!-- PRICE -->
+
+        <!-- Initial price -->
+        <TextView
+            android:id="@+id/search_result_cell_origin_price"
+            style="@style/AppTheme.TextAppearence.ProductCell.OriginPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{model.priceOrigin}"
+            app:layout_constraintBottom_toBottomOf="@+id/origin_price_space"
+            app:layout_constraintEnd_toEndOf="@+id/search_result_cell_price"
+            tools:text="5,45 €"/>
+
+        <!-- Price -->
+        <TextView
+            android:id="@+id/search_result_cell_price"
+            style="@style/AppTheme.TextAppearence.ProductCell.Price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:layout_marginStart="10dp"
+            android:text="@{model.price}"
+            app:layout_constraintBottom_toTopOf="@+id/search_result_cell_volume_price"
+            app:layout_constraintEnd_toStartOf="@id/search_result_cell_description_guideline"
+            tools:text="3,60 €"/>
+
+        <!-- Volume Price -->
+        <TextView
+            android:id="@+id/search_result_cell_volume_price"
+            style="@style/AppTheme.TextAppearence.ProductCell.VolumePrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:text="@{model.pricePerUnit}"
+            app:layout_constraintBottom_toTopOf="@+id/search_result_cell_benefit_description"
+            app:layout_constraintEnd_toEndOf="@+id/search_result_cell_price"
+            tools:text="36,00 €/Kg"/>
+
+        <!-- Shopping Cart Button -->
+        <ImageButton
+            android:id="@+id/search_result_cell_cart_button"
+            visible="@{!model.isInCart}"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:background="@drawable/cart_button_shape"
+            android:contentDescription="@null"
+            android:foreground="?attr/selectableItemBackground"
+            android:onClick="@{model::onShoppingCartClick}"
+            app:layout_constraintBottom_toTopOf="@+id/search_result_cell_benefit_description"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:srcCompat="@drawable/ic_cart_add"
+            tools:visibility="invisible"/>
+
+        <!-- Shopping Cart Button / Quantity -->
+        <TextView
+            android:id="@+id/search_result_cell_quantity"
+            style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
+            visible="@{model.isInCart}"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:background="@drawable/cart_textview_shape"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:onClick="@{model::onShoppingCartQuantityClick}"
+            android:paddingEnd="10dp"
+            android:paddingStart="2dp"
+            android:text="@{model.quantityLabel}"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@+id/search_result_cell_benefit_description"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:text="10"
+            tools:visibility="visible"/>
+
+        <!-- Shopping Cart Button / Up & Down -->
+        <ImageView
+            android:id="@+id/search_result_cell_up_down_button"
+            visible="@{model.isInCart}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@null"
+            android:padding="4dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_quantity"
+            app:layout_constraintEnd_toEndOf="@+id/search_result_cell_quantity"
+            app:layout_constraintTop_toTopOf="@+id/search_result_cell_quantity"
+            app:srcCompat="@drawable/ic_up_down"
+            tools:visibility="visible"/>
+
+
+        <!-- UNAVAILABLE -->
+
+        <TextView
+            android:id="@+id/search_result_cell_unavailable_product"
+            style="@style/AppTheme.TextAppearence.ProductCell.UnavailableProduct"
+            visible="@{model.cellModel.product.stock == 0}"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/product_unavailable_label_shape"
+            android:gravity="center"
+            android:text="@string/search_product_unavailable"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/search_result_cell_description"
+            app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
+            app:layout_constraintTop_toTopOf="@+id/search_result_cell_cart_button"
+            tools:visibility="gone"/>
+
+
+        <!-- PROMO DESCRIPTION -->
+
+        <TextView
+            android:id="@+id/search_result_cell_benefit_description"
+            style="@style/AppTheme.TextAppearence.ProductCell.BenefitDescription"
+            visible="@{model.isBenefitDescriptionVisible}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_16dp"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:paddingTop="@dimen/value_16dp"
+            android:text="@{model.benefitDescription}"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@+id/search_result_cell_benefit"
+            tools:text="Soit 2,55 euros de remise immédiate jusqu'au 20/04/1982. Le prix affiché tient compte de la réduction."
+            tools:visibility="visible"/>
+
+        <!-- SPACES & GUIDELINES -->
+
+        <!-- Used to expand cell -->
+        <Space android:id="@+id/space_quickview_promo_label"
+               visible="@{model.isExpanded}"
+               android:layout_width="100dp"
+               android:layout_height="50dp"
+               app:layout_constraintBottom_toBottomOf="parent"
+               app:layout_constraintStart_toStartOf="parent"
+               app:layout_constraintTop_toBottomOf="@+id/search_result_cell_image"/>
+
+        <!-- Used to align product Image & Volume on right -->
+        <android.support.constraint.Guideline
+            android:id="@+id/search_result_cell_image_ver_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_begin="@{model.imageVerticalGuidelineBegin}"
+            tools:layout_constraintGuide_begin="@dimen/product_cell_image_normal_width"/>
+
+        <!-- Used to align product Image & Volume on bottom -->
+        <android.support.constraint.Guideline
+            android:id="@+id/search_result_cell_image_hor_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_begin="@{model.imageHorizontalGuidelineBegin}"
+            tools:layout_constraintGuide_begin="@dimen/product_cell_image_normal_height"/>
+
+        <!-- Used to align description on right -->
+        <android.support.constraint.Guideline
+            android:id="@+id/search_result_cell_description_guideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_end="50dp"/>
+
+        <!-- Used to position initial price -->
+        <Space
+            android:id="@+id/origin_price_space"
+            android:layout_width="60dp"
+            android:layout_height="7dp"
+            app:layout_constraintStart_toStartOf="@id/search_result_cell_price"
+            app:layout_constraintTop_toTopOf="@+id/search_result_cell_price"/>
+
+
+    </com.intermarche.moninter.ui.shared.views.product.ProductCellLayout>
+</layout>

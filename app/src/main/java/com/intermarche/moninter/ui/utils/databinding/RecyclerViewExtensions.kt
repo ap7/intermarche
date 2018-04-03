@@ -5,6 +5,7 @@ import android.databinding.BindingAdapter
 import android.databinding.DataBindingUtil
 import android.databinding.ViewDataBinding
 import android.support.annotation.LayoutRes
+import android.support.v7.util.DiffUtil
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.support.v7.widget.RecyclerView.ItemDecoration
@@ -32,8 +33,11 @@ fun setViewAndModels(recycler: RecyclerView, @LayoutRes contentViewLayout: Int, 
     }
 }
 
-@BindingAdapter("autobind")
-fun autobind(recycler: RecyclerView, autobindedViewModels: List<AutobindedViewModel>?) {
+@BindingAdapter("autobind", "diffUtilCallback", requireAll = false)
+//fun autobind(recycler: RecyclerView, autobindedViewModels: List<AutobindedViewModel>?, diffCallback: ((List<AutobindedViewModel>, List<AutobindedViewModel>) -> DiffUtil.Callback)?) {
+fun autobind(recycler: RecyclerView,
+             new: List<AutobindedViewModel>?,
+             diffCallback: ((List<AutobindedViewModel>, List<AutobindedViewModel>) -> DiffUtil.Callback)? = null) {
     if (recycler.layoutManager == null) {
         recycler.layoutManager = LinearLayoutManager(recycler.context, VERTICAL, false)
     }
@@ -41,7 +45,9 @@ fun autobind(recycler: RecyclerView, autobindedViewModels: List<AutobindedViewMo
         recycler.adapter = AutobindedViewModelAdapter(recycler.context)
     }
     (recycler.adapter!! as AutobindedViewModelAdapter).apply {
-        replaceData(autobindedViewModels.orEmpty())
+        replaceData(new.orEmpty(), null)/*diffCallback?.let {
+            DiffUtil.calculateDiff(it(viewModels, new.orEmpty()), false)
+        })*/
     }
 }
 
@@ -109,10 +115,10 @@ class AutobindedViewModelAdapter(context: Context) : RecyclerView.Adapter<Generi
         holder.data = viewModels[position]
     }
 
-    fun replaceData(contentModels: List<AutobindedViewModel>) {
+    fun replaceData(contentModels: List<AutobindedViewModel>, diff: DiffUtil.DiffResult? = null) {
         viewModels.clear()
         viewModels.addAll(contentModels)
-        notifyDataSetChanged()
+        diff?.apply { dispatchUpdatesTo(this@AutobindedViewModelAdapter) } ?: notifyDataSetChanged()
     }
 }
 

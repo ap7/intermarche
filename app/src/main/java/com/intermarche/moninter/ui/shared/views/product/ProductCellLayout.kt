@@ -93,7 +93,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 }
                 benefitView.layoutParams = (benefitView.layoutParams as ConstraintLayout.LayoutParams).apply {
                     topToBottom = R.id.search_result_cell_image
-                    bottomToBottom = -1
+                    bottomToBottom = ConstraintLayout.LayoutParams.UNSET
                     startToStart = ConstraintLayout.LayoutParams.PARENT_ID
                     topMargin = resources.getDimensionPixelSize(R.dimen.value_16dp)
                     leftMargin = resources.getDimensionPixelSize(R.dimen.value_8dp)
@@ -143,7 +143,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             descriptionTextView.text = description
             conditioningTextView.text = product.conditioning
             priceTextView.text = price
-            volumePriceTextView.text = unitMeasurePrice
+            volumePriceTextView.text = pricePerUnit
             product.toVolumeLabel()?.let {
                 volumeTextView.apply {
                     text = it
@@ -237,7 +237,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                      val description: CharSequence,
                      val price: CharSequence,
                      val priceOrigin: CharSequence?,
-                     val unitMeasurePrice: CharSequence,
+                     val pricePerUnit: CharSequence,
                      val benefit: UiBenefit?,
                      val benefitDescription: String?) {
 

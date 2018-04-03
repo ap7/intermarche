@@ -35,5 +35,9 @@ fun observeShoppingCartForToolbar(userPreferences: LocalPreferences,
                 emitter.onNext(if (error is StoreNotFoundException) UnavailableCart else EmptyCart)
             }
         }
+//        .publish()
+        .replay(1)
+        .refCount()
+//        .autoConnect()
 
 private class StoreNotFoundException : Exception()

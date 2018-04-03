@@ -211,13 +211,13 @@
         style="@style/AppTheme.TextAppearence.ProductCell.BenefitDescription"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingTop="@dimen/value_16dp"
-        android:layout_marginStart="@dimen/value_8dp"
         android:layout_marginEnd="@dimen/value_16dp"
+        android:layout_marginStart="@dimen/value_8dp"
+        android:paddingTop="@dimen/value_16dp"
         android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@+id/search_result_cell_benefit"
-        tools:visibility="visible"
-        tools:text="Soit 2,55 euros de remise immédiate jusqu'au 20/04/1982. Le prix affiché tient compte de la réduction."/>
+        tools:text="Soit 2,55 euros de remise immédiate jusqu'au 20/04/1982. Le prix affiché tient compte de la réduction."
+        tools:visibility="visible"/>
 
     <!-- SPACES & GUIDELINES -->
 

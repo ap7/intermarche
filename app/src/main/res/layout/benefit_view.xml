@@ -1,14 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.intermarche.moninter.ui.shared.views.benefit.BenefitView style="@style/AppTheme.Benefit"
-                                                              xmlns:android="http://schemas.android.com/apk/res/android"
-                                                              android:layout_width="match_parent"
-                                                              android:layout_height="match_parent"
-                                                              android:orientation="horizontal">
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <TextView android:id="@+id/benefit_left"
-              style="@style/AppTheme.Benefit.Text.Left"/>
+    <data>
 
-    <TextView android:id="@+id/benefit_right"
-              style="@style/AppTheme.Benefit.Text.Right"/>
+        <variable
+            name="benefit"
+            type="com.intermarche.moninter.ui.shared.views.benefit.UiBenefit"/>
 
-</com.intermarche.moninter.ui.shared.views.benefit.BenefitView>
+    </data>
+
+    <com.intermarche.moninter.ui.shared.views.benefit.BenefitView style="@style/AppTheme.Benefit"
+                                                                  benefitView="@{benefit}"
+                                                                  visible="@{benefit != null}"
+                                                                  android:layout_width="match_parent"
+                                                                  android:layout_height="match_parent"
+                                                                  android:orientation="horizontal">
+        <!--xmlns:android="http://schemas.android.com/apk/res/android"-->
+        <!--benefit="@{benefit}"-->
+
+        <TextView android:id="@+id/benefit_left"
+                  style="@style/AppTheme.Benefit.Text.Left"/>
+
+        <TextView android:id="@+id/benefit_right"
+                  style="@style/AppTheme.Benefit.Text.Right"/>
+
+    </com.intermarche.moninter.ui.shared.views.benefit.BenefitView>
+
+</layout>

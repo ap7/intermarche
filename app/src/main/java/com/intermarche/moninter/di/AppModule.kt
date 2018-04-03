@@ -86,6 +86,7 @@ import com.intermarche.moninter.ui.checkout.PaymentViewModelFactory
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
+import com.intermarche.moninter.ui.favourite.UsualProductsViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
@@ -532,5 +533,16 @@ class AppModule(private val application: Application) {
     @Provides
     fun providePaymentViewModelFactory(userProfile: UserProfile) : PaymentViewModelFactory {
         return PaymentViewModelFactory(userProfile)
+    }
+
+    @Provides
+    fun provideUsualProductsViewModelFactory(resources: AndroidResources,
+                                             context: Context,
+                                             userProfile: UserProfile,
+                                             userSession: UserSession,
+                                             shoppingCart: ShoppingCart,
+                                             localPreferences: LocalPreferences,
+                                             usualProductsRepository: ProductSearchRepository): UsualProductsViewModelFactory {
+        return UsualProductsViewModelFactory(resources, context, userProfile, userSession, shoppingCart, localPreferences, usualProductsRepository)
     }
 }

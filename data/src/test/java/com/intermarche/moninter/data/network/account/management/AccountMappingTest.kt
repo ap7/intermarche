@@ -1,13 +1,15 @@
 package com.intermarche.moninter.data.network.account.management
 
+import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.network.account.management.Data.address1Json
 import com.intermarche.moninter.data.network.account.management.Data.address2Json
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Floor
 import org.junit.Test
 
-class AccountMappingKtTest {
+class AccountMappingTest {
 
     private val france = Country("FRA", "France")
     private val england = Country("UK", "England")
@@ -79,5 +81,23 @@ class AccountMappingKtTest {
         assertThat(shippingAddresses[0].userInfo.homePhoneNumber).isEqualTo(address2Json.homePhoneNumber)
         assertThat(shippingAddresses[0].userInfo.mobilePhoneNumber).isEqualTo(address2Json.mobilePhoneNumber)
 
+    }
+
+    @Test
+    fun should_map_optins_json_to_domain() {
+        // Given
+        val optinsJson = listOf(AccountJson.OptinJson("courrier", true),
+                                AccountJson.OptinJson("email", true),
+                                AccountJson.OptinJson("fixe", false),
+                                AccountJson.OptinJson("mobile", false),
+                                AccountJson.OptinJson("partenaires", true))
+        val expected = Account.Optins(email = true,
+                                      mail = true,
+                                      sms = false,
+                                      shareDetails = true)
+        // When
+        val optins = optinsJson.toOptIns()
+        // Then
+        Truth.assertThat(optins).isEqualTo(expected)
     }
 }

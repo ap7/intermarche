@@ -19,10 +19,10 @@ data class Account(val isPro: Boolean,
                    val isLoyaltyPending: Boolean,
                    val loyaltyCard: LoyaltyCard?) {
 
-    data class Optins(val email: Boolean,
-                      val sms: Boolean,
-                      val mail: Boolean,
-                      val shareDetails: Boolean)
+    data class Optins(val email: Boolean?,
+                      val sms: Boolean?,
+                      val mail: Boolean?,
+                      val shareDetails: Boolean?)
 
     data class Gender(val value: Int, val label: String) {
         override fun toString() = label

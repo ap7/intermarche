@@ -3,6 +3,7 @@ package com.intermarche.moninter.di
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
@@ -59,5 +60,11 @@ class DomainModule {
     @Singleton
     fun provideUpsertShippingAddressInteractor(userAddressesRepository: UserAddressesRepository, onlinePreferences: OnlinePreferences): UpsertShippingAddressInteractor {
         return UpsertShippingAddressInteractor(userAddressesRepository, onlinePreferences)
+    }
+
+    @Provides
+    fun provideUpdateOptInsUseCase(accountService: AccountService,
+                                   onlinePreferences: OnlinePreferences): UpdateOptInsUseCase {
+        return UpdateOptInsUseCase(accountService, onlinePreferences)
     }
 }

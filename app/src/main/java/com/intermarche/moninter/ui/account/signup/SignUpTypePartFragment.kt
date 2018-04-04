@@ -25,7 +25,7 @@ import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.ItmLinkSpan
 import com.intermarche.moninter.ui.shared.views.FormRadioGroupLayout
-import com.intermarche.moninter.ui.shared.views.optinArrayOptionAdapter
+import com.intermarche.moninter.ui.shared.views.optInArrayOptionAdapter
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -103,13 +103,13 @@ class SignUpTypePartFragment : Fragment() {
 
         optinSms.validator = SmsOptinField(viewModel.form.optinValues.find { it.value }!!.toString(), { viewModel.form.countries.france }, { viewModel.form.phone })::validate
         optinSms.radioGroup.apply {
-            adapter = optinArrayOptionAdapter(optinValues)
+            adapter = optInArrayOptionAdapter(optinValues)
             addOnOptionChangeListener { _, value -> viewModel.form.optinSms = value as OptinValue? }
             viewModel.form.optinSms?.let { selectOption(it) }
         }
 
         optinEmail.apply {
-            adapter = optinArrayOptionAdapter(optinValues)
+            adapter = optInArrayOptionAdapter(optinValues)
             addOnOptionChangeListener { _, value -> viewModel.form.optinEmail = value as OptinValue? }
             viewModel.form.optinEmail?.let { selectOption(it) }
         }

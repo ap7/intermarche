@@ -17,7 +17,6 @@ class SignUpViewModel(private val accountService: AccountService,
                       val form: FullFormModel,
                       var shouldResetSignUpFlow: Boolean) {
 
-
     fun observePreferredStore(): Maybe<Store> {
         return Maybe.create { emitter -> userPreferences.getDriveStore()?.let { emitter.onSuccess(it) }.also { emitter.onComplete() } }
     }

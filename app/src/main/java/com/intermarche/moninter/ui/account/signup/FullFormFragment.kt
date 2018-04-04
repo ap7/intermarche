@@ -26,7 +26,7 @@ import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.ItmLinkSpan
 import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.shared.views.FormRadioGroupLayout
-import com.intermarche.moninter.ui.shared.views.optinArrayOptionAdapter
+import com.intermarche.moninter.ui.shared.views.optInArrayOptionAdapter
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.DateFormatter
@@ -132,23 +132,23 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
 
         optinSms.validator = SmsOptinField(form.optinValues.find { it.value }!!.toString(), { form.country }, { form.phone })::validate
         optinSms.radioGroup.apply {
-            adapter = optinArrayOptionAdapter(optinValues)
+            adapter = optInArrayOptionAdapter(optinValues)
             addOnOptionChangeListener { _, value -> form.optinSms = value as OptinValue? }
             form.optinSms?.let { selectOption(it) }
         }
 
         optinEmail.apply {
-            adapter = optinArrayOptionAdapter(optinValues)
+            adapter = optInArrayOptionAdapter(optinValues)
             addOnOptionChangeListener { _, value -> form.optinEmail = value as OptinValue? }
             form.optinEmail?.let { selectOption(it) }
         }
         optinMail.apply {
-            adapter = optinArrayOptionAdapter(optinValues)
+            adapter = optInArrayOptionAdapter(optinValues)
             addOnOptionChangeListener { _, value -> form.optinMail = value as OptinValue? }
             form.optinMail?.let { selectOption(it) }
         }
         optinShareDetails.apply {
-            adapter = optinArrayOptionAdapter(optinValues)
+            adapter = optInArrayOptionAdapter(optinValues)
             addOnOptionChangeListener { _, value -> form.optinShareDetails = value as OptinValue? }
             form.optinShareDetails?.let { selectOption(it) }
         }

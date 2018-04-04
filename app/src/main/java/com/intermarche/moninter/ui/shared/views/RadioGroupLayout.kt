@@ -25,10 +25,6 @@ class RadioGroupLayout(context: Context,
     }
 
     var selectedOption: Any? = null
-        private set(value) {
-            field = value
-            onOptionChangeListeners.forEach { it.invoke(this@RadioGroupLayout, value) }
-        }
 
     var adapter: OptionAdapter = EmptyAdapter()
         set(value) {
@@ -46,7 +42,13 @@ class RadioGroupLayout(context: Context,
         onOptionChangeListeners -= listener
     }
 
+    private fun onOptionSelected(value: Any) {
+        selectedOption = value
+        onOptionChangeListeners.forEach { it.invoke(this@RadioGroupLayout, value) }
+    }
+
     fun selectOption(value: Any?) {
+        selectedOption = value
         value?.let {
             adapter.getItemValuePosition(it)?.let { position ->
                 optionAt(position).isChecked = true
@@ -60,13 +62,9 @@ class RadioGroupLayout(context: Context,
     }
 
     private fun addOption(layoutResId: Int, label: String, value: Any) {
-        (addView(layoutResId) as RadioButton).let {
-            it.text = label
-            it.setOnCheckedChangeListener { _, checked ->
-                if (checked) {
-                    selectedOption = value
-                }
-            }
+        (addView(layoutResId) as RadioButton).let { option ->
+            option.text = label
+            option.setOnClickListener { if (option.isChecked) onOptionSelected(value) }
         }
     }
 }
@@ -74,7 +72,7 @@ class RadioGroupLayout(context: Context,
 typealias OnOptionChangedListener = (radioGroupLayout: RadioGroupLayout, value: Any?) -> Unit
 
 
-fun optinArrayOptionAdapter(items: List<Pair<String, OptinValue>>) = ArrayOptionAdapter(items) { list, position ->
+fun optInArrayOptionAdapter(items: List<Pair<String, OptinValue>>) = ArrayOptionAdapter(items) { list, position ->
     if (position < list.size - 1) R.layout.account_radio_button else R.layout.account_radio_button_last
 }
 

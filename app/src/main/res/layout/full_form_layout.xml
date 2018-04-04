@@ -255,6 +255,7 @@
             android:id="@+id/full_form_textinput_phone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/value_48dp"
             android:layout_marginTop="@dimen/value_32dp"
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
@@ -273,95 +274,7 @@
 
         </com.intermarche.moninter.ui.FormTextInputLayout>
 
-        <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="50dp"
-            android:background="@color/light_grey"
-            android:paddingEnd="@dimen/form_horizontal_margin"
-            android:paddingStart="@dimen/form_horizontal_margin"
-            android:paddingTop="@dimen/value_40dp"
-            android:text="@string/full_form_optin_title"/>
-
-
-        <TextView
-            style="@style/AppTheme.TextAppearance"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/light_grey"
-            android:paddingEnd="@dimen/form_horizontal_margin"
-            android:paddingStart="@dimen/form_horizontal_margin"
-            android:text="@string/full_form_optin_body"/>
-
-        <com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout
-            android:id="@+id/full_form_optin_email"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/light_grey"
-            android:paddingEnd="@dimen/form_horizontal_margin"
-            android:paddingStart="@dimen/form_horizontal_margin"
-            android:paddingTop="@dimen/form_field_vertical_margin"
-            app:isRequired="true"
-            app:label="@string/full_form_optin_email">
-
-            <include layout="@layout/account_optin_content"/>
-        </com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout>
-
-        <com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout
-            android:id="@+id/full_form_optin_sms"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/light_grey"
-            android:paddingEnd="@dimen/form_horizontal_margin"
-            android:paddingStart="@dimen/form_horizontal_margin"
-            android:paddingTop="@dimen/form_field_vertical_margin"
-            app:isRequired="true"
-            app:label="@string/full_form_optin_sms">
-
-            <include layout="@layout/account_optin_content"/>
-        </com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout>
-
-        <com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout
-            android:id="@+id/full_form_optin_mail"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/light_grey"
-            android:paddingEnd="@dimen/form_horizontal_margin"
-            android:paddingStart="@dimen/form_horizontal_margin"
-            android:paddingTop="@dimen/form_field_vertical_margin"
-            app:isRequired="true"
-            app:label="@string/full_form_optin_mail">
-
-            <include layout="@layout/account_optin_content"/>
-        </com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout>
-
-        <TextView
-            style="@style/AppTheme.TextAppearance"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/light_grey"
-            android:paddingEnd="@dimen/form_horizontal_margin"
-            android:paddingStart="@dimen/form_horizontal_margin"
-            android:paddingTop="@dimen/value_32dp"
-            android:text="@string/full_form_optin_share_details"/>
-
-        <com.intermarche.moninter.ui.shared.views.FormRadioGroupLayout
-            android:id="@+id/full_form_optin_share_details"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/light_grey"
-            android:paddingEnd="@dimen/form_horizontal_margin"
-            android:paddingStart="@dimen/form_horizontal_margin"
-            android:paddingTop="@dimen/form_field_vertical_margin"
-            android:paddingBottom="@dimen/value_40dp"
-            android:gravity="end"
-            app:isRequired="true">
-
-            <com.intermarche.moninter.ui.shared.views.RadioGroupLayout android:layout_width="wrap_content"
-                                                                       android:layout_height="wrap_content"
-                                                                       android:orientation="horizontal"/>
-        </com.intermarche.moninter.ui.shared.views.FormRadioGroupLayout>
+        <include layout="@layout/account_form_optins"/>
 
         <TextView
             android:id="@+id/full_form_part_terms_of_service"

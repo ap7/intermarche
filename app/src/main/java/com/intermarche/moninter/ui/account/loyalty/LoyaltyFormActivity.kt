@@ -25,7 +25,7 @@ import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.account.signup.OptinValue
 import com.intermarche.moninter.ui.shared.views.FormRadioGroupLayout
-import com.intermarche.moninter.ui.shared.views.optinArrayOptionAdapter
+import com.intermarche.moninter.ui.shared.views.optInArrayOptionAdapter
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.bindView
@@ -129,23 +129,23 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
 
         optinSms.validator = SmsOptinField(viewModel.form.optinValues.find { it.value }!!.toString(), { viewModel.form.country }, { viewModel.form.phone })::validate
         optinSms.radioGroup.apply {
-            adapter = optinArrayOptionAdapter(optinValues)
+            adapter = optInArrayOptionAdapter(optinValues)
             addOnOptionChangeListener { _, value -> viewModel.form.optinSms = value as OptinValue? }
             viewModel.form.optinSms?.let { selectOption(it) }
         }
 
         optinEmail.apply {
-            adapter = optinArrayOptionAdapter(optinValues)
+            adapter = optInArrayOptionAdapter(optinValues)
             addOnOptionChangeListener { _, value -> viewModel.form.optinEmail = value as OptinValue? }
             viewModel.form.optinEmail?.let { selectOption(it) }
         }
         optinMail.apply {
-            adapter = optinArrayOptionAdapter(optinValues)
+            adapter = optInArrayOptionAdapter(optinValues)
             addOnOptionChangeListener { _, value -> viewModel.form.optinMail = value as OptinValue? }
             viewModel.form.optinMail?.let { selectOption(it) }
         }
         optinShareDetails.apply {
-            adapter = optinArrayOptionAdapter(optinValues)
+            adapter = optInArrayOptionAdapter(optinValues)
             addOnOptionChangeListener { _, value -> viewModel.form.optinShareDetails = value as OptinValue? }
             viewModel.form.optinShareDetails?.let { selectOption(it) }
         }

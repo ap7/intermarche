@@ -1,8 +1,6 @@
 package com.intermarche.moninter.di
 
-import android.content.Context
 import com.google.android.gms.vision.barcode.Barcode
-import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -13,11 +11,11 @@ import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel
-import com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountCompletionViewModel
 import com.intermarche.moninter.ui.account.management.AccountCredentialsViewModel
 import com.intermarche.moninter.ui.account.management.AccountProfileViewModel
 import com.intermarche.moninter.ui.account.management.AccountProfileViewModel.AccountProfileFormModel
+import com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModelFactory
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.ui.account.signup.OptinValue
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel
@@ -27,13 +25,6 @@ import io.reactivex.subjects.PublishSubject
 
 @Module
 class SignUpModule {
-
-    @SignUpScope
-    @Provides
-    fun provideFullFormOptins(context: Context): List<OptinValue> {
-        return context.resources.getIntArray(R.array.optins_code)
-                .zip(context.resources.getStringArray(R.array.optins_label)) { code, label -> OptinValue(code == 1, label) }
-    }
 
     @SignUpScope
     @Provides

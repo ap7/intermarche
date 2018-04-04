@@ -42,6 +42,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
@@ -76,6 +77,8 @@ import com.intermarche.moninter.ui.account.management.AccountViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectProvider
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressViewModelFactory
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModelFactory
+import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
+import com.intermarche.moninter.ui.account.signup.OptinValue
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
@@ -497,4 +500,19 @@ class AppModule(private val application: Application) {
                                              ordersPlacedRepository: OrdersPlacedRepository,
                                              userProfile: UserProfile) =
             AccountOrdersViewModelFactory(resources, context, userProfile, ordersPlacedRepository)
+
+    @Provides
+    @Singleton
+    fun provideFullFormOptins(context: Context): List<OptinValue> {
+        return context.resources.getIntArray(R.array.optins_code)
+                .zip(context.resources.getStringArray(R.array.optins_label)) { code, label -> OptinValue(code == 1, label) }
+    }
+
+    @Provides
+    fun provideNotificationsViewModelFactory(updateOptInsUseCase: UpdateOptInsUseCase,
+                                             userPreferences: OnlinePreferences,
+                                             optInValues: List<OptinValue>): NotificationsViewModelFactory {
+        return NotificationsViewModelFactory(updateOptInsUseCase, userPreferences, optInValues)
+    }
+
 }

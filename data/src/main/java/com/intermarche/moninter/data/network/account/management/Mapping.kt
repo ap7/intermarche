@@ -47,7 +47,7 @@ internal fun AccountJson.toAccount(genders: List<Account.Gender>, countries: Lis
             email = email,
             password = password,
             address = address,
-            optins = optins?.let { Account.Optins(optins[0].value, optins[1].value, optins[2].value, optins[3].value) },
+            optins = optins?.toOptIns(),
             corporation = corporationLocal,
             isPro = corporationLocal != null && birthDate != null,
             gender = genders.find { it.value == gender },
@@ -80,11 +80,10 @@ internal fun AccountRequest.toJson() = AccountJson(
         isCreatingLoyaltyCard = isCreatingLoyaltyCard,
         loyaltyCardStatus = loyaltyCardStatus,
         optins = optins?.run {
-            listOf(AccountJson.OptinJson("email", email),
-                   AccountJson.OptinJson("mobile", sms),
-                   AccountJson.OptinJson("courrier", mail),
-                   AccountJson.OptinJson("partenaires", shareDetails),
-                   AccountJson.OptinJson("fixe", false))
+            listOfNotNull(email?.let { AccountJson.OptinJson(OPTIN_EMAIL, it) },
+                          sms?.let { AccountJson.OptinJson(OPTIN_SMS, it) },
+                          mail?.let { AccountJson.OptinJson(OPTIN_MAIL, it) },
+                          shareDetails?.let { AccountJson.OptinJson(OPTIN_SHARE, it) })
         },
         corporation = corporation?.let { AccountJson.CorporationJson(companyName = it.companyName, siren = it.siren) }
 )
@@ -178,7 +177,18 @@ private fun String.toCountry(countries: Map<String, Country>): Country =
         countries[this]
                 ?: Country(this, this).also { Timber.w("Unknown country with code $this") }
 
+internal fun List<AccountJson.OptinJson>.toOptIns() = Account.Optins(email = find { it.name == OPTIN_EMAIL }?.value,
+                                                                     sms = find { it.name == OPTIN_SMS }?.value,
+                                                                     mail = find { it.name == OPTIN_MAIL }?.value,
+                                                                     shareDetails = find { it.name == OPTIN_SHARE }?.value)
+
 private const val STATUS_CARD_ON_GOING = 1
 private const val STATUS_CARD_OK = 2
 private const val STATUS_CARD_ASKED = 3
 private const val STATUS_CARD_FAILED = 10
+
+private const val OPTIN_EMAIL = "email"
+private const val OPTIN_MAIL = "courrier"
+private const val OPTIN_SMS = "mobile"
+private const val OPTIN_SHARE = "partenaires"
+

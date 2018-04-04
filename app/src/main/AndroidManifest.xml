@@ -27,6 +27,16 @@
                   android:launchMode="singleTask"
                   android:theme="@style/AppTheme.NavigableActivity"/>
 
+        <activity android:name=".ui.account.management.preferences.PreferencesActivity"
+                  android:label="@string/preferences_title"
+                  android:parentActivityName=".ui.account.management.AccountActivity"
+                  android:theme="@style/AppTheme.NavigableActivity"/>
+
+        <activity android:name=".ui.account.management.preferences.NotificationsActivity"
+                  android:label="@string/preferences_notifications_title"
+                  android:parentActivityName=".ui.account.management.preferences.PreferencesActivity"
+                  android:theme="@style/AppTheme.NavigableActivity"/>
+
         <activity android:name=".ui.account.management.AccountAuthenticationActivity"
                   android:label="@string/account_title"
                   android:launchMode="singleTask"

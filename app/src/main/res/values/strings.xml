@@ -24,10 +24,12 @@
     <string name="account_item_info_title">Mes infos</string>
     <string name="account_item_help_subtitle">Vos questions et vos remarques</string>
     <string name="account_item_help_title">Aide et contact</string>
-    <string name="account_item_param_subtitle">Vos préférences de contact et de notifications</string>
-    <string name="account_item_param_title">Mes préférences</string>
+    <string name="account_item_param_subtitle">Préférences de contact et notifications</string>
+    <string name="account_item_param_title">@string/preferences_title</string>
     <string name="account_item_orders_subtitle">Votre historique et vos commandes en cours</string>
     <string name="account_item_orders_title">Mes commandes</string>
+    <string name="account_item_preferences_subtitle">Vos préférences de contact et de notifications</string>
+    <string name="account_item_preferences_title">@string/preferences_title</string>
     <string name="account_menu_general_sales_conditions">CGV</string>
     <string name="account_menu_terms_of_service">CGU</string>
     <string name="account_menu_legal_notice">Mentions légales</string>
@@ -51,6 +53,12 @@
 
     <string name="account_title">Mon compte</string>
     <string name="account_welcome_msg">Bonjour et bienvenue</string>
+
+    <!-- Preferences -->
+    <string name="preferences_title">Mes préférences</string>
+    <string name="preferences_subtitle">Pour être contacté où vous voulez, quand vous voulez. Et pour personnaliser votre application.</string>
+    <string name="preferences_notifications">@string/preferences_notifications_title</string>
+    <string name="preferences_notifications_title">Mes abonnements et notifications</string>
 
     <string name="full_form_title">Mon compte</string>
     <string name="full_form_cta">@string/signup_create_account_cta</string>
@@ -672,6 +680,7 @@
     <string name="account_credentials_password_new">Nouveau mot de passe</string>
 
     <string name="account_completion_cta">Mettre à jour</string>
+
 
     <!--  Universes -->
     <string name="universes_empty">Aucun Résultat</string>

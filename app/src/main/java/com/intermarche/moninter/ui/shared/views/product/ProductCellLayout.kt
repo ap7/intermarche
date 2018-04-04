@@ -5,7 +5,9 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.drawable.GradientDrawable
 import android.support.constraint.ConstraintLayout
+import android.support.constraint.ConstraintSet
 import android.support.constraint.Guideline
+import android.support.transition.TransitionManager
 import android.util.AttributeSet
 import android.view.View
 import android.widget.ImageButton
@@ -45,7 +47,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private val closeQuickView by bindView<ImageView>(R.id.search_result_cell_quickview_close)
     private val imageVerGuideline by bindView<Guideline>(R.id.search_result_cell_image_ver_guideline)
     private val imageHorGuideline by bindView<Guideline>(R.id.search_result_cell_image_hor_guideline)
-    private val quickViewPromoLabel by bindView<Space>(R.id.space_quickview_promo_label)
+    private val benefitViewVerticalPositionSpace by bindView<Space>(R.id.space_quickview_promo_label)
     private val benefitView by bindView<BenefitView>(R.id.search_result_cell_benefit)
     private val benefitDescriptionView by bindView<TextView>(R.id.search_result_cell_benefit_description)
 
@@ -72,10 +74,12 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     var isExpanded: Boolean by Delegates.observable(false) { _, _, new ->
         when (new) {
             true -> {
-                expand(context)
+//                expand(context)
+                expand2(context)
             }
             false -> {
-                collapse(context)
+//                collapse(context)
+                collapse2(context)
             }
         }
     }
@@ -87,7 +91,39 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         expandBenefit()
     }
 
+    private fun expand2(context: Context) {
+        closeQuickView.show()
+        val constraintSet1 = ConstraintSet()
+        constraintSet1.clone(this)
+
+        val constraintSetExpanded = ConstraintSet()
+        constraintSetExpanded.apply {
+            clone(this)
+            setGuidelineBegin(R.id.search_result_cell_image_ver_guideline, context.resources.getDimension(R.dimen.product_cell_image_expanded_width).toInt())
+            setGuidelineBegin(R.id.search_result_cell_image_hor_guideline, context.resources.getDimension(R.dimen.product_cell_image_expanded_height).toInt())
+//            clear(R.id.search_result_cell_description, ConstraintSet.END)
+            connect(R.id.search_result_cell_description, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END)
+            connect(R.id.search_result_cell_benefit, ConstraintSet.TOP, R.id.search_result_cell_image, ConstraintSet.BOTTOM, resources.getDimensionPixelSize(R.dimen.value_16dp))
+            connect(R.id.search_result_cell_description, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START, resources.getDimensionPixelSize(R.dimen.value_8dp))
+
+        }
+        descriptionTextView.maxLines = 3
+        benefitViewVerticalPositionSpace.show()
+        benefitDescriptionView.apply {
+            if (text.isNullOrEmpty()) {
+                go()
+            } else {
+                show()
+            }
+        }
+
+        TransitionManager.beginDelayedTransition(this)
+        constraintSetExpanded.applyTo(this)
+    }
+
     private fun expandImage(context: Context) {
+
+
         (imageVerGuideline.layoutParams as LayoutParams).apply {
             guideBegin = context.resources.getDimension(R.dimen.product_cell_image_expanded_width).toInt()
             imageVerGuideline.layoutParams = this
@@ -96,6 +132,12 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         (imageHorGuideline.layoutParams as LayoutParams).apply {
             guideBegin = context.resources.getDimension(R.dimen.product_cell_image_expanded_height).toInt()
             imageHorGuideline.layoutParams = this
+        }
+        (imageView.layoutParams as ConstraintLayout.LayoutParams).apply {
+            bottomToTop = R.id.search_result_cell_image_hor_guideline
+            endToStart = R.id.search_result_cell_image_ver_guideline
+            bottomToBottom = LayoutParams.UNSET
+            imageView.layoutParams = this
         }
     }
 
@@ -110,7 +152,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     }
 
     private fun expandBenefit() {
-        quickViewPromoLabel.show()
+        benefitViewVerticalPositionSpace.show()
         benefitView.layoutParams = (benefitView.layoutParams as LayoutParams).apply {
             topToBottom = R.id.search_result_cell_image
             bottomToBottom = LayoutParams.UNSET
@@ -134,6 +176,37 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         collapseBenefit()
     }
 
+    private fun collapse2(context: Context) {
+        closeQuickView.go()
+
+        val constraintSet1 = ConstraintSet()
+        constraintSet1.clone(this)
+
+        val constraintSetCollapsed = ConstraintSet()
+        constraintSetCollapsed.apply {
+            clone(this)
+
+//            clear(R.id.search_result_cell_description, ConstraintSet.END)
+           /* connect(R.id.search_result_cell_description, ConstraintSet.END, R.id.search_result_cell_description_guideline, ConstraintSet.START)
+            descriptionTextView.maxLines = 2
+
+            clear(R.id.search_result_cell_benefit, ConstraintSet.END)
+            setMargin(R.id.search_result_cell_benefit, ConstraintSet.TOP, 0)
+            connect(R.id.search_result_cell_benefit, ConstraintSet.BOTTOM, R.id.search_result_cell_image_hor_guideline, ConstraintSet.BOTTOM)
+            connect(R.id.search_result_cell_benefit, ConstraintSet.START, R.id.search_result_cell_description, ConstraintSet.START, 0)
+*/
+        }
+
+
+        constraintSetCollapsed.setGuidelineBegin(R.id.search_result_cell_image_ver_guideline, context.resources.getDimension(R.dimen.product_cell_image_normal_width).toInt())
+        constraintSetCollapsed.setGuidelineBegin(R.id.search_result_cell_image_hor_guideline, context.resources.getDimension(R.dimen.product_cell_image_normal_height).toInt())
+        benefitViewVerticalPositionSpace.go()
+        benefitDescriptionView.go()
+
+        TransitionManager.beginDelayedTransition(this)
+        constraintSetCollapsed.applyTo(this)
+    }
+
     private fun collapseDescription() {
         descriptionTextView.maxLines = 2
         (descriptionTextView.layoutParams as LayoutParams).apply {
@@ -153,10 +226,16 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             guideBegin = context.resources.getDimension(R.dimen.product_cell_image_normal_height).toInt()
             imageHorGuideline.layoutParams = this
         }
+        /*(imageView.layoutParams as ConstraintLayout.LayoutParams).apply {
+            bottomToBottom = LayoutParams.PARENT_ID
+            bottomToTop = LayoutParams.UNSET
+            endToStart = R.id.search_result_cell_image_ver_guideline
+            imageView.layoutParams = this
+        }*/
     }
 
     private fun collapseBenefit() {
-        quickViewPromoLabel.go()
+        benefitViewVerticalPositionSpace.go()
         benefitView.layoutParams = (benefitView.layoutParams as LayoutParams).apply {
             topToBottom = LayoutParams.UNSET
             bottomToBottom = R.id.search_result_cell_image_hor_guideline

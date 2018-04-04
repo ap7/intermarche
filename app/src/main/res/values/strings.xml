@@ -732,6 +732,7 @@ VOTRE CARTE</item>
     <string name="benefit_prospectus_text_right"><![CDATA[<font color="#000000">EN<br/>PROSPECTUS</font>]]></string>
     <string name="benefit_prospectus_description">"Offre valable jusqu'au %s."</string>
 
+    <string name="payment_billing_address">Votre adresse de facturation</string>
     <string name="payment_security">Sécurité</string>
     <string name="payment_security_see_more">En savoir plus</string>
     <string name="payment_security_3d_secure_main">Pour votre sécurité, nous avons mis en place le dispositif de paiement 3D-SECURE.

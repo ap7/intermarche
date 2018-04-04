@@ -164,4 +164,56 @@ class IntermarcheOnlinePreferencesTest {
         }
     }
 
+
+    @Test
+    fun should_observe_account_when_it_was_changed() {
+        // Given
+        val preferenceStorage = MemoryPreferenceStorage()
+        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson())
+        val test = onlinePreferences.observeAccount().test()
+
+        // When
+        onlinePreferences.saveAccount(account)
+
+        // Then
+        test.assertValueCount(1)
+                .assertValueAt(0) { it === account }
+    }
+
+    @Test
+    fun should_observe_latest_account_when_it_was_already_present() {
+        // Given
+        val preferenceStorage = MemoryPreferenceStorage()
+        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson())
+        onlinePreferences.saveAccount(account)
+
+        // When
+        val test = onlinePreferences.observeAccount().test()
+
+        // Then
+        test.assertValueCount(1)
+                .assertValueAt(0) { it == account }
+    }
+
+    @Test
+    fun should_not_observe_account_when_it_was_deleted() {
+        // Given
+        val preferenceStorage = MemoryPreferenceStorage()
+        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson())
+
+        onlinePreferences.saveAccount(account)
+        val beforeRemove = onlinePreferences.observeAccount().test()
+
+        // When
+        onlinePreferences.saveAccount(account.copy(email = "myNewEmail@yopmail.com"))
+        onlinePreferences.removeAccount()
+
+        val afterRemove = onlinePreferences.observeAccount().test()
+
+        // Then
+        beforeRemove.assertValueCount(2)
+                .assertValueAt(0) { it == account }
+                .assertValueAt(1) { it.email == "myNewEmail@yopmail.com" }
+        afterRemove.assertValueCount(0)
+    }
 }

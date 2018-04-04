@@ -6,6 +6,10 @@
     <data>
 
         <variable
+            name="title"
+            type="String"/>
+
+        <variable
             name="model"
             type="com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel"/>
     </data>
@@ -18,12 +22,26 @@
         android:background="?selectableItemBackground">
 
         <TextView
+            android:id="@+id/account_address_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@{title}"
+            visible="@{title != null}"
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toLeftOf="@+id/account_address_modify"
+            tools:text="Adresse de facturation"/>
+
+        <TextView
             android:id="@+id/account_address"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
             android:text="@{model.address}"
+            app:layout_constraintTop_toBottomOf="@id/account_address_title"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toLeftOf="@+id/account_address_modify"
             tools:text="33 rue du Chemin Vert"/>

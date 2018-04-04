@@ -1,15 +1,22 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.app.Activity
 import android.content.Context
+import android.content.Intent
+import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.view.Menu
 import android.view.ViewGroup
 import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.PaymentActivityBinding
+import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
+import com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
@@ -24,17 +31,22 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<PaymentActivity>()
+
+        private const val EDIT_ADDRESS_REQUEST_CODE = 1
     }
 
     //================================================
     // Fields
     //================================================
 
-    @Inject override lateinit var viewModel: CheckoutViewModel
+    @Inject
+    override lateinit var viewModel: CheckoutViewModel
     lateinit var viewManager: PaymentViewManager
     private val disposables = CompositeDisposable()
     private val formValidator = FormValidator()
     private var dialog: AlertDialog? = null
+
+    private lateinit var bindings: PaymentActivityBinding
 
     //================================================
     // Lifecycle
@@ -53,11 +65,31 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                                          paymentSelectionAction = {
                                              viewModel.form.paymentMethod = it
                                          })
+
+        bindings = DataBindingUtil.bind(findViewById(R.id.payment_activity))
+    }
+
+    override fun onResume() {
+        super.onResume()
+        disposables += viewModel.observeBillingAddress()
+                .map { address -> BillingUserAddressViewModel(address, ::onEditBillingAddress) }
+                .subscribe { bindings.billingAddressModel = it }
     }
 
     override fun onPause() {
         dialog?.dismiss()
+        disposables.clear()
         super.onPause()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (resultCode != Activity.RESULT_OK) return
+
+        when (requestCode) {
+            EDIT_ADDRESS_REQUEST_CODE -> {
+                displaySnackbar(R.string.full_form_submit_success_message, Snackbar.LENGTH_LONG)
+            }
+        }
     }
 
     override fun onSupportNavigateUp() = finish().let { true }
@@ -107,5 +139,9 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
             }
             false
         }
+    }
+
+    private fun onEditBillingAddress(address: BillingAddress) {
+        goTo(AccountEditBillingAddressActivity.createIntent(this, address), EDIT_ADDRESS_REQUEST_CODE)
     }
 }

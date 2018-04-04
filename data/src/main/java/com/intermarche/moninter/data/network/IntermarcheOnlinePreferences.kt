@@ -6,6 +6,9 @@ import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.Store
+import io.reactivex.Observable
+import io.reactivex.rxkotlin.toMaybe
+import io.reactivex.subjects.PublishSubject
 
 
 class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesStorage,
@@ -50,6 +53,7 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
     override fun saveAccount(account: Account) {
         synchronized(this) {
             preferencesStorage.save(USER_ACCOUNT_KEY, gson.toJson(account))
+            accountObservable.onNext(account)
         }
     }
 
@@ -64,6 +68,12 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
             }
         }
     }
+
+    private val accountObservable = PublishSubject.create<Account>()
+
+    override fun observeAccount(): Observable<Account> =
+            getAccount().toMaybe().toObservable().concatWith(accountObservable)
+
 
     private fun signOut() {
         removeAccount()

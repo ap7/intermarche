@@ -23,10 +23,10 @@ internal fun OrderPlacement.toJson(shoppingCart: LastSynchronizedShoppingCartJso
 internal fun OrderPlacement.SmsInfos.toJson(): OrderRequestJson.SmsInfosJson? = if (optin) OrderRequestJson.SmsInfosJson(optin = optin, phoneNumber = phoneNumber) else null
 
 internal fun DeliveryMethod.PaymentOption.Type.toJson(): String = when (this) {
-    Type.TERMINAL -> "ALABORNE"
-    Type.ONLINE -> "ENLIGNE"
-    Type.PICKUP -> "ALARECEPTION"
-    Type.DELIVERY -> "ALALIVRAISON"
+    Type.TERMINAL -> "BORNE"
+    Type.ONLINE -> "EN_LIGNE"
+    Type.PICKUP -> "RECEPTION"
+    Type.DELIVERY -> "LIVRAISON"
 }
 
 internal fun OrderResponseJson.toOrderRecap() = OrderRecap(orderNumber = orderNumber)

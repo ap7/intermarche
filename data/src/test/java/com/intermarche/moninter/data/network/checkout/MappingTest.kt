@@ -31,7 +31,7 @@ class MappingTest {
                                                     slotId = 1234,
                                                     smsInfos = OrderRequestJson.SmsInfosJson(true, "0712985212"),
                                                     deliveryMethodId = Store.AccessMode.DRIVE.value,
-                                                    paymentOptionId = "ALABORNE",
+                                                    paymentOptionId = "BORNE",
                                                     orderTypeId = "COMMANDE")
         val orderPlacement = data.domain.orderPlacement
         //then
@@ -49,7 +49,7 @@ class MappingTest {
                                                     slotId = 1234,
                                                     smsInfos = null,
                                                     deliveryMethodId = Store.AccessMode.DRIVE.value,
-                                                    paymentOptionId = "ALABORNE",
+                                                    paymentOptionId = "BORNE",
                                                     orderTypeId = "COMMANDE")
         val orderPlacement = data.domain.orderPlacement.copy(smsInfos = null)
         //then
@@ -58,22 +58,22 @@ class MappingTest {
 
     @Test
     fun should_map_payment_terminal_type_to_request_json() {
-        Truth.assertThat(DeliveryMethod.PaymentOption.Type.TERMINAL.toJson()).isEqualTo("ALABORNE")
+        Truth.assertThat(DeliveryMethod.PaymentOption.Type.TERMINAL.toJson()).isEqualTo("BORNE")
     }
 
     @Test
     fun should_map_payment_pickup_type_to_request_json() {
-        Truth.assertThat(DeliveryMethod.PaymentOption.Type.PICKUP.toJson()).isEqualTo("ALARECEPTION")
+        Truth.assertThat(DeliveryMethod.PaymentOption.Type.PICKUP.toJson()).isEqualTo("RECEPTION")
     }
 
     @Test
     fun should_map_payment_delivery_type_to_request_json() {
-        Truth.assertThat(DeliveryMethod.PaymentOption.Type.DELIVERY.toJson()).isEqualTo("ALALIVRAISON")
+        Truth.assertThat(DeliveryMethod.PaymentOption.Type.DELIVERY.toJson()).isEqualTo("LIVRAISON")
     }
 
     @Test
     fun should_map_payment_online_type_to_request_json() {
-        Truth.assertThat(DeliveryMethod.PaymentOption.Type.ONLINE.toJson()).isEqualTo("ENLIGNE")
+        Truth.assertThat(DeliveryMethod.PaymentOption.Type.ONLINE.toJson()).isEqualTo("EN_LIGNE")
     }
 
     @Test

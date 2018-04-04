@@ -412,7 +412,7 @@ class Data {
                     maxAlcoholOrderAmount = 9999.0,
                     paymentCardsList = listOf("CB",
                                               "VISA",
-                                              "MASTERCARD"))
+                                              "EUROCARD_MASTERCARD"))
 
         }
 

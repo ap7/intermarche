@@ -7,7 +7,6 @@ import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.cart.ReactivePersistedShoppingCartEventRepository
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
 import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
-import com.intermarche.moninter.data.local.sqlite.MonInterSQliteOpenHelper
 import com.intermarche.moninter.data.local.sqlite.Transaction
 import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
@@ -40,9 +39,7 @@ class DataModule {
     @Provides
     @Singleton
     fun provideDatabase(application: Application): MonInterDatabase {
-        System.loadLibrary("sqliteX")
         return Room.databaseBuilder(application, MonInterDatabase::class.java, "MonInterDatabase")
-                .openHelperFactory { MonInterSQliteOpenHelper(it.context, it.name, it.callback) }
                 .addMigrations(*provideSQLiteMigrations().map { it.toRoomMigration() }.toTypedArray())
                 .build()
     }

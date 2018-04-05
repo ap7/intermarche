@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.cart
+package com.intermarche.moninter.ui.cart.view
 
 import android.app.Activity
 import android.content.Intent
@@ -24,8 +24,10 @@ import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MOCK_PRODUCT_A
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
-import com.intermarche.moninter.ui.cart.ShoppingCartView.State.FILLED
+import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
+import com.intermarche.moninter.ui.cart.toUiCartItem
+import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
@@ -127,12 +129,13 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         super.onResume()
         disposables += viewModel.observeShoppingCart()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (price, count, items) ->
+                .subscribe { (price, count, items, universes) ->
                     view.setData(price,
                                  resources.getQuantityString(R.plurals.shopping_cart_item_count, count, count),
                                  items.let {
                                      if (shouldMockUnavailableProducts) it.toMockedUiItems(androidResources, locale, currency) else it.toUiItems(androidResources, locale, currency)
                                  },
+                                 universes,
                                  viewModel.eCommerceAvailable)
 
                     if (items.isEmpty()) tagManager.sendEmptyCartViewTag()
@@ -340,7 +343,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
 }
 
-private fun Collection<Item>.toUiItems(resources: AndroidResources, locale: Locale, currency: Currency) = map { UiCartItem(it, locale, currency, resources) }
+private fun Collection<Item>.toUiItems(resources: AndroidResources, locale: Locale, currency: Currency) = map { it.toUiCartItem(locale, currency, resources) }
 private fun Collection<Item>.toMockedUiItems(resources: AndroidResources, locale: Locale, currency: Currency) = mapIndexed { index, item ->
-    UiCartItem(item, locale, currency, resources, index !in (0..1))
+    item.toUiCartItem(locale, currency, resources, index !in (0..1))
 }

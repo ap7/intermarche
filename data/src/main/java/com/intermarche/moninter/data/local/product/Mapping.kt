@@ -16,7 +16,8 @@ internal fun Product.toProductEntity() = ProductEntity(ean13 = ean13,
                                                        priceUnitLabel = priceUnitLabel,
                                                        unitRatio = unitRatio,
                                                        imageUrl = imageUrl,
-                                                       privateData = privateData)
+                                                       privateData = privateData,
+                                                       universeId = universeId)
 
 internal fun ProductEntity.toProduct() = Product(ean13 = ean13,
                                                  brand = brand,
@@ -33,6 +34,7 @@ internal fun ProductEntity.toProduct() = Product(ean13 = ean13,
                                                  unitRatio = unitRatio,
                                                  imageUrl = imageUrl,
                                                  privateData = privateData,
-                                                 benefits = listOf())
+                                                 benefits = listOf(),
+                                                 universeId = universeId)
 
 

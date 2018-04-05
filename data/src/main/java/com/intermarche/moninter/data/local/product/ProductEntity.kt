@@ -20,4 +20,5 @@ data class ProductEntity(
         @ColumnInfo(name = "price_unit_label") val priceUnitLabel: String,
         @ColumnInfo(name = "unit_ratio") val unitRatio: Int,
         @ColumnInfo(name = "image_url") val imageUrl: String?,
-        @ColumnInfo(name = "private_data") val privateData: String?)
+        @ColumnInfo(name = "private_data") val privateData: String?,
+        @ColumnInfo(name = "universe_id") val universeId: Int)

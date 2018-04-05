@@ -1,0 +1,30 @@
+package com.intermarche.moninter.data.local.sqlite
+
+class ItmMigration_3_4 : SQLiteMigration(3, 4) {
+    override fun migrate(): List<String> {
+        return arrayListOf<String>().apply {
+
+            add("CREATE TABLE IF NOT EXISTS new_product (" +
+                        "product_id TEXT NOT NULL," +
+                        "brand TEXT," +
+                        "label TEXT NOT NULL," +
+                        "conditioning TEXT NOT NULL," +
+                        "volume INTEGER NOT NULL," +
+                        "initial_price REAL NOT NULL," +
+                        "min_quantity INTEGER NOT NULL," +
+                        "max_quantity INTEGER NOT NULL," +
+                        "quantity_interval INTEGER NOT NULL," +
+                        "stock INTEGER NOT NULL," +
+                        "type TEXT NOT NULL," +
+                        "price_unit_label TEXT NOT NULL," +
+                        "unit_ratio INTEGER NOT NULL," +
+                        "image_url TEXT," +
+                        "private_data TEXT," +
+                        "universe_id INTEGER NOT NULL," +
+                        "PRIMARY KEY(product_id))")
+
+            add("DROP TABLE product")
+            add("ALTER TABLE new_product RENAME TO product")
+        }
+    }
+}

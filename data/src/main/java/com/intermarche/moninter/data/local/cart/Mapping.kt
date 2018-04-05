@@ -21,7 +21,8 @@ internal fun ShoppingCartItemDao.ProductWithQuantity.toPair(): Pair<Product, Int
                    unitRatio = unitRatio,
                    imageUrl = imageUrl,
                    privateData = privateData,
-                   benefits = listOf()) to shoppingCartQuantity
+                   benefits = emptyList(),
+                   universeId = universeId) to shoppingCartQuantity
 }
 
 // ShoppingCart.Item

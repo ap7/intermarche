@@ -41,8 +41,8 @@ class Data {
                             minWeight = null,
                             stock = 4000,
                             unitRatio = null,
-                            benefits = emptyList()
-                    ),
+                            benefits = emptyList(),
+                            universeId = 12),
                     quantity = 4
             )
         }
@@ -69,8 +69,8 @@ class Data {
                             minWeight = null,
                             stock = 344,
                             unitRatio = null,
-                            benefits = emptyList()
-                    ),
+                            benefits = emptyList(),
+                            universeId = 13),
                     quantity = 1)
         }
 

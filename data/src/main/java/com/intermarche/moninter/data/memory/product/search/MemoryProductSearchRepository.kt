@@ -48,7 +48,8 @@ private val product = Product(ean13 = "3571492480009",
                               unitRatio = 1000,
                               imageUrl = "http://webresizer.com/images2/bird1_before.jpg",
                               privateData = "private data",
-                              benefits = listOf())
+                              benefits = listOf(),
+                              universeId = 1)
 private val productList = listOf(percentageImmediateReduction,
                                  amountImmediateReduction,
                                  percentageLoyaltyCardBenefit,

@@ -1,5 +1,9 @@
 package com.intermarche.moninter.ui.cart
 
+import com.intermarche.moninter.ui.cart.view.EmptyCartView
+import com.intermarche.moninter.ui.cart.view.FilledCartView
+import com.intermarche.moninter.ui.cart.view.NoEcommerceCartView
+import com.intermarche.moninter.ui.cart.view.ShoppingCartView
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
@@ -30,7 +34,7 @@ class ShoppingCartViewTest {
     @Test
     fun should_display_empty_view() {
         // When
-        cartView.setData("0 €", "0", listOf(), true)
+        cartView.setData("0 €", "0", listOf(), emptyList(), true)
 
         // Then
         then(emptyView).should(once()).show()
@@ -46,7 +50,7 @@ class ShoppingCartViewTest {
     @Test
     fun should_display_no_ecommerce_view() {
         // When
-        cartView.setData("0 €", "0", listOf(), false)
+        cartView.setData("0 €", "0", listOf(), emptyList(), false)
 
         // Then
         then(noEcommerceView).should(never()).hide()
@@ -62,7 +66,7 @@ class ShoppingCartViewTest {
     @Test
     fun should_display_filled_view() {
         // When
-        cartView.setData("3,14 €", "1 article", listOf(mock()), true)
+        cartView.setData("3,14 €", "1 article", listOf(mock()), emptyList(), true)
 
         // Then
         then(filledView).should(once()).show()

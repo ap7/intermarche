@@ -10,7 +10,7 @@
     android:paddingBottom="@dimen/value_4dp"
     android:paddingStart="@dimen/value_8dp"
     android:paddingTop="@dimen/value_8dp"
-    tools:context=".ui.cart.ShoppingCartActivity">
+    tools:context=".ui.cart.view.ShoppingCartActivity">
 
     <!-- Groups -->
     <android.support.constraint.Group

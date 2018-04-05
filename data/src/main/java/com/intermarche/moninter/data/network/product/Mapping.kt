@@ -43,7 +43,8 @@ internal fun ProductJson.toProduct(): Product {
                    unitRatio = (unitRatio ?: 0).let { if (it == 0) 1000 else it },
                    imageUrl = imageUrls?.firstOrNull(),
                    privateData = privateData,
-                   benefits = benefits)
+                   benefits = benefits,
+                   universeId = universeId)
 }
 
 internal fun ProductJson.ProductTypeJson.toType() = when (code) {

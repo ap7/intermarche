@@ -14,7 +14,7 @@ import android.widget.TextSwitcher
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.RouterActivity
-import com.intermarche.moninter.ui.cart.ShoppingCartActivity
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.EmptyCart
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.FilledCart
 import com.intermarche.moninter.utils.activityContext

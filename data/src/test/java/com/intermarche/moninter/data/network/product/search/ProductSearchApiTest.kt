@@ -5,7 +5,6 @@ import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceTypeJson
 import com.intermarche.moninter.data.utils.MockServer
-import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse
 import okio.Buffer
 import org.junit.After
@@ -43,37 +42,78 @@ class ProductSearchApiTest {
                 else -> MockResponse().setResponseCode(404)
             }
         }
-        val observer = TestObserver<ProductsSearchResponseJson>()
-        api.search("pdvId", anyRequestBody).subscribe(observer)
-        observer.assertValue { (metadata) -> metadata.totalProductCount == 135 }
-        observer.assertValue { value -> value.products.size == 20 }
-        observer.assertValue { value ->
-            value.products[0] == ProductJson(itm8 = null,
-                                             ean13 = "3250391518494",
-                                             productId = "3250391518494",
-                                             type = ProductTypeJson("PUP", "Pièce avec poids"),
-                                             unitSalesPriceType = UnitSalesPriceTypeJson(null, "€/Kg"),
-                                             pviIncrement = 1,
-                                             measureUnit = null,
-                                             weightVolume = 126,
-                                             unitRatio = null,
-                                             minWeight = null,
-                                             maxAmount = 99,
-                                             brand = "Bio Planteur des Tropiques",
-                                             label = "Dosettes café BIO d'Amérique Centrale",
-                                             packaging = "les 18 dosettes de 7 Gr",
-                                             price = 1.95,
-                                             strikethroughPrice = 0.0,
-                                             stock = 999999,
-                                             privateData = "{\"nfProductId\":39512}",
-                                             imageUrls = listOf(
-                                                     "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/E40EB69A4A04D12619C366068D966ACD.jpg",
-                                                     "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/8E527070109DEF4C54388C4DE1192AB9.jpg"
-                                             ),
-                                             benefits = emptyList(),
-                                             universeId = 12)
+        api.search("pdvId", anyRequestBody).test()
+                .assertValue { (metadata) -> metadata.totalProductCount == 135 }
+                .assertValue { value -> value.products.size == 20 }
+                .assertValue { value ->
+                    value.products[0] == ProductJson(itm8 = null,
+                                                     ean13 = "3250391518494",
+                                                     productId = "3250391518494",
+                                                     type = ProductTypeJson("PUP", "Pièce avec poids"),
+                                                     unitSalesPriceType = UnitSalesPriceTypeJson(null, "€/Kg"),
+                                                     pviIncrement = 1,
+                                                     measureUnit = null,
+                                                     weightVolume = 126,
+                                                     unitRatio = null,
+                                                     minWeight = null,
+                                                     maxAmount = 99,
+                                                     brand = "Bio Planteur des Tropiques",
+                                                     label = "Dosettes café BIO d'Amérique Centrale",
+                                                     packaging = "les 18 dosettes de 7 Gr",
+                                                     price = 1.95,
+                                                     strikethroughPrice = 0.0,
+                                                     stock = 999999,
+                                                     privateData = "{\"nfProductId\":39512}",
+                                                     imageUrls = listOf(
+                                                             "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/E40EB69A4A04D12619C366068D966ACD.jpg",
+                                                             "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/8E527070109DEF4C54388C4DE1192AB9.jpg"
+                                                     ),
+                                                     benefits = emptyList(),
+                                                     universeId = 12)
+                }
+                .assertComplete()
+    }
+
+    @Test
+    fun should_parse_usual_products_response() {
+        mockServer.setDispatcher { request ->
+            when {
+                request.path.startsWith("/produits/v2/consommateurs/idAccount/pdvs/pdvId/produits-favoris") -> {
+                    ProductSearchApiTest::class.java.classLoader.getResourceAsStream("usual_products_response.json").use { stream ->
+                        MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
+                    }
+                }
+                else -> MockResponse().setResponseCode(404)
+            }
         }
-        observer.assertComplete()
+        api.usualProducts("idAccount", "pdvId").test()
+                .assertValue { products -> products.size == 1 }
+                .assertValue { products ->
+                    products[0] == ProductJson(itm8 = null,
+                                               ean13 = "3250390564843",
+                                               productId = "3250390564843",
+                                               type = ProductTypeJson("PUP", "Pièce avec poids"),
+                                               unitSalesPriceType = UnitSalesPriceTypeJson(null, "€/Kg"),
+                                               pviIncrement = 1,
+                                               measureUnit = null,
+                                               weightVolume = 400,
+                                               unitRatio = null,
+                                               minWeight = 400,
+                                               maxAmount = 3,
+                                               brand = "Fiorini",
+                                               label = "Di Pierra - Pizza Royale jambon/champignons/mozzarella",
+                                               packaging = "la pizza de 400 g",
+                                               price = 0.8900,
+                                               strikethroughPrice = 1.88,
+                                               stock = 999999,
+                                               privateData = "{\"nfProductId\":19431}",
+                                               imageUrls = listOf(
+                                                       "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/23AB506D93A0137E7A12B129C0FB7FC6.jpg"
+                                               ),
+                                               benefits = listOf(ProductJson.BenefitJson("RI", "DEVISE", null, 0.99, "1577919599", null, 3)),
+                                               universeId = 262)
+                }
+                .assertComplete()
     }
 }
 

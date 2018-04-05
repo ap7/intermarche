@@ -541,8 +541,12 @@ class AppModule(private val application: Application) {
                                              userProfile: UserProfile,
                                              userSession: UserSession,
                                              shoppingCart: ShoppingCart,
-                                             localPreferences: LocalPreferences,
                                              usualProductsRepository: ProductSearchRepository): UsualProductsViewModelFactory {
-        return UsualProductsViewModelFactory(resources, context, userProfile, userSession, shoppingCart, localPreferences, usualProductsRepository)
+        return UsualProductsViewModelFactory(resources = resources,
+                                             context = context,
+                                             userProfile = userProfile,
+                                             userSession = userSession,
+                                             shoppingCart = shoppingCart,
+                                             usualProductsRepository = usualProductsRepository)
     }
 }

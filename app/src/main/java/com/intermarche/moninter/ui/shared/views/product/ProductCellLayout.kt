@@ -6,15 +6,14 @@ import android.graphics.Paint
 import android.graphics.drawable.GradientDrawable
 import android.support.constraint.ConstraintLayout
 import android.support.constraint.ConstraintSet
-import android.support.constraint.Guideline
 import android.support.transition.TransitionManager
 import android.util.AttributeSet
 import android.view.View
 import android.widget.ImageButton
 import android.widget.ImageView
-import android.widget.Space
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.dimen
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
@@ -45,9 +44,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private val unavailableProductTextView by bindView<TextView>(R.id.search_result_cell_unavailable_product)
     private val moreDetailsCtaTextView by bindView<TextView>(R.id.search_result_cell_more_details_cta)
     private val closeQuickView by bindView<ImageView>(R.id.search_result_cell_quickview_close)
-    private val imageVerGuideline by bindView<Guideline>(R.id.search_result_cell_image_ver_guideline)
-    private val imageHorGuideline by bindView<Guideline>(R.id.search_result_cell_image_hor_guideline)
-    private val benefitViewVerticalPositionSpace by bindView<Space>(R.id.space_quickview_promo_label)
     private val benefitView by bindView<BenefitView>(R.id.search_result_cell_benefit)
     private val benefitDescriptionView by bindView<TextView>(R.id.search_result_cell_benefit_description)
 
@@ -74,181 +70,18 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     var isExpanded: Boolean by Delegates.observable(false) { _, _, new ->
         when (new) {
             true -> {
-//                expand(context)
-                expand2(context)
+                expand()
             }
             false -> {
-//                collapse(context)
-                collapse2(context)
+                collapse()
             }
         }
     }
 
-    private fun expand(context: Context) {
-        closeQuickView.show()
-        expandDescription()
-        expandImage(context)
-        expandBenefit()
-    }
-
-    private fun expand2(context: Context) {
-        closeQuickView.show()
-        val constraintSet1 = ConstraintSet()
-        constraintSet1.clone(this)
-
-        val constraintSetExpanded = ConstraintSet()
-        constraintSetExpanded.apply {
-            clone(this)
-            setGuidelineBegin(R.id.search_result_cell_image_ver_guideline, context.resources.getDimension(R.dimen.product_cell_image_expanded_width).toInt())
-            setGuidelineBegin(R.id.search_result_cell_image_hor_guideline, context.resources.getDimension(R.dimen.product_cell_image_expanded_height).toInt())
-//            clear(R.id.search_result_cell_description, ConstraintSet.END)
-            connect(R.id.search_result_cell_description, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END)
-            connect(R.id.search_result_cell_benefit, ConstraintSet.TOP, R.id.search_result_cell_image, ConstraintSet.BOTTOM, resources.getDimensionPixelSize(R.dimen.value_16dp))
-            connect(R.id.search_result_cell_description, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START, resources.getDimensionPixelSize(R.dimen.value_8dp))
-
-        }
-        descriptionTextView.maxLines = 3
-        benefitViewVerticalPositionSpace.show()
-        benefitDescriptionView.apply {
-            if (text.isNullOrEmpty()) {
-                go()
-            } else {
-                show()
-            }
-        }
-
-        TransitionManager.beginDelayedTransition(this)
-        constraintSetExpanded.applyTo(this)
-    }
-
-    private fun expandImage(context: Context) {
-
-
-        (imageVerGuideline.layoutParams as LayoutParams).apply {
-            guideBegin = context.resources.getDimension(R.dimen.product_cell_image_expanded_width).toInt()
-            imageVerGuideline.layoutParams = this
-        }
-
-        (imageHorGuideline.layoutParams as LayoutParams).apply {
-            guideBegin = context.resources.getDimension(R.dimen.product_cell_image_expanded_height).toInt()
-            imageHorGuideline.layoutParams = this
-        }
-        (imageView.layoutParams as ConstraintLayout.LayoutParams).apply {
-            bottomToTop = R.id.search_result_cell_image_hor_guideline
-            endToStart = R.id.search_result_cell_image_ver_guideline
-            bottomToBottom = LayoutParams.UNSET
-            imageView.layoutParams = this
-        }
-    }
-
-    private fun expandDescription() {
-        descriptionTextView.maxLines = 3
-        (descriptionTextView.layoutParams as LayoutParams).apply {
-            endToStart = LayoutParams.UNSET
-            endToEnd = LayoutParams.PARENT_ID
-            descriptionTextView.layoutParams = this
-
-        }
-    }
-
-    private fun expandBenefit() {
-        benefitViewVerticalPositionSpace.show()
-        benefitView.layoutParams = (benefitView.layoutParams as LayoutParams).apply {
-            topToBottom = R.id.search_result_cell_image
-            bottomToBottom = LayoutParams.UNSET
-            startToStart = LayoutParams.PARENT_ID
-            topMargin = resources.getDimensionPixelSize(R.dimen.value_16dp)
-            leftMargin = resources.getDimensionPixelSize(R.dimen.value_8dp)
-        }
-        benefitDescriptionView.apply {
-            if (text.isNullOrEmpty()) {
-                go()
-            } else {
-                show()
-            }
-        }
-    }
-
-    private fun collapse(context: Context) {
-        closeQuickView.go()
-        collapseDescription()
-        collapseImage(context)
-        collapseBenefit()
-    }
-
-    private fun collapse2(context: Context) {
-        closeQuickView.go()
-
-        val constraintSet1 = ConstraintSet()
-        constraintSet1.clone(this)
-
-        val constraintSetCollapsed = ConstraintSet()
-        constraintSetCollapsed.apply {
-            clone(this)
-
-//            clear(R.id.search_result_cell_description, ConstraintSet.END)
-           /* connect(R.id.search_result_cell_description, ConstraintSet.END, R.id.search_result_cell_description_guideline, ConstraintSet.START)
-            descriptionTextView.maxLines = 2
-
-            clear(R.id.search_result_cell_benefit, ConstraintSet.END)
-            setMargin(R.id.search_result_cell_benefit, ConstraintSet.TOP, 0)
-            connect(R.id.search_result_cell_benefit, ConstraintSet.BOTTOM, R.id.search_result_cell_image_hor_guideline, ConstraintSet.BOTTOM)
-            connect(R.id.search_result_cell_benefit, ConstraintSet.START, R.id.search_result_cell_description, ConstraintSet.START, 0)
-*/
-        }
-
-
-        constraintSetCollapsed.setGuidelineBegin(R.id.search_result_cell_image_ver_guideline, context.resources.getDimension(R.dimen.product_cell_image_normal_width).toInt())
-        constraintSetCollapsed.setGuidelineBegin(R.id.search_result_cell_image_hor_guideline, context.resources.getDimension(R.dimen.product_cell_image_normal_height).toInt())
-        benefitViewVerticalPositionSpace.go()
-        benefitDescriptionView.go()
-
-        TransitionManager.beginDelayedTransition(this)
-        constraintSetCollapsed.applyTo(this)
-    }
-
-    private fun collapseDescription() {
-        descriptionTextView.maxLines = 2
-        (descriptionTextView.layoutParams as LayoutParams).apply {
-            endToStart = R.id.search_result_cell_description_guideline
-            endToEnd = LayoutParams.UNSET
-            descriptionTextView.layoutParams = this
-        }
-    }
-
-    private fun collapseImage(context: Context) {
-        (imageVerGuideline.layoutParams as LayoutParams).apply {
-            guideBegin = context.resources.getDimension(R.dimen.product_cell_image_normal_width).toInt()
-            imageVerGuideline.layoutParams = this
-        }
-
-        (imageHorGuideline.layoutParams as LayoutParams).apply {
-            guideBegin = context.resources.getDimension(R.dimen.product_cell_image_normal_height).toInt()
-            imageHorGuideline.layoutParams = this
-        }
-        /*(imageView.layoutParams as ConstraintLayout.LayoutParams).apply {
-            bottomToBottom = LayoutParams.PARENT_ID
-            bottomToTop = LayoutParams.UNSET
-            endToStart = R.id.search_result_cell_image_ver_guideline
-            imageView.layoutParams = this
-        }*/
-    }
-
-    private fun collapseBenefit() {
-        benefitViewVerticalPositionSpace.go()
-        benefitView.layoutParams = (benefitView.layoutParams as LayoutParams).apply {
-            topToBottom = LayoutParams.UNSET
-            bottomToBottom = R.id.search_result_cell_image_hor_guideline
-            startToStart = R.id.search_result_cell_description
-            topMargin = 0
-            leftMargin = 0
-        }
-        benefitDescriptionView.go()
-    }
-
-    fun bind(model: Model, isExpanded: Boolean) {
+    fun bind(model: Model, isExpanded: Boolean){
         model.apply {
             tag = this
+            this@ProductCellLayout.quantity = quantity
             descriptionTextView.text = description
             conditioningTextView.text = product.conditioning
             priceTextView.text = price
@@ -302,6 +135,60 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             }
         }
 
+    }
+
+    private fun collapse() {
+        closeQuickView.go()
+        benefitDescriptionView.go()
+        descriptionTextView.maxLines = 2
+
+        TransitionManager.beginDelayedTransition(this)
+        updateConstraintSet(isExpanded = false).applyTo(this)
+    }
+
+    private fun expand() {
+        closeQuickView.show()
+        descriptionTextView.maxLines = 3
+        benefitDescriptionView.apply {
+            if (text.isNullOrEmpty()) {
+                go()
+            } else {
+                show()
+            }
+        }
+
+        TransitionManager.beginDelayedTransition(this)
+        updateConstraintSet(isExpanded = true).applyTo(this)
+    }
+
+    private fun updateConstraintSet(isExpanded: Boolean): ConstraintSet {
+        return when (isExpanded) {
+            true -> ConstraintSet().apply {
+                clone(this@ProductCellLayout)
+                setGuidelineBegin(R.id.search_result_cell_image_ver_guideline, resources.getDimensionPixelSize(dimen.product_cell_image_expanded_width))
+                setGuidelineBegin(R.id.search_result_cell_image_hor_guideline, resources.getDimensionPixelSize(dimen.product_cell_image_expanded_height))
+
+                connect(R.id.search_result_cell_description, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END)
+
+                clear(R.id.search_result_cell_benefit, ConstraintSet.BOTTOM)
+                connect(R.id.search_result_cell_benefit, ConstraintSet.TOP, R.id.search_result_cell_image, ConstraintSet.BOTTOM, resources.getDimensionPixelSize(dimen.value_16dp))
+                connect(R.id.search_result_cell_benefit, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START, resources.getDimensionPixelSize(dimen.value_8dp))
+            }
+            false -> ConstraintSet().apply {
+                clone(this@ProductCellLayout)
+
+                setGuidelineBegin(R.id.search_result_cell_image_ver_guideline, resources.getDimensionPixelSize(R.dimen.product_cell_image_normal_width))
+                setGuidelineBegin(R.id.search_result_cell_image_hor_guideline, resources.getDimensionPixelSize(R.dimen.product_cell_image_normal_height))
+
+                clear(R.id.search_result_cell_description, ConstraintSet.END)
+                connect(R.id.search_result_cell_description, ConstraintSet.END, R.id.search_result_cell_description_guideline, ConstraintSet.START)
+
+                clear(R.id.search_result_cell_benefit, ConstraintSet.END)
+                setMargin(R.id.search_result_cell_benefit, ConstraintSet.TOP, 0)
+                connect(R.id.search_result_cell_benefit, ConstraintSet.BOTTOM, R.id.search_result_cell_image_hor_guideline, ConstraintSet.BOTTOM)
+                connect(R.id.search_result_cell_benefit, ConstraintSet.START, R.id.search_result_cell_conditioning, ConstraintSet.START, 0)
+            }
+        }
     }
 
     private fun setProductAvailable(model: Model, isAvailable: Boolean) {

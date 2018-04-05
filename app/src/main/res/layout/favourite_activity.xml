@@ -32,7 +32,8 @@
                     android:gravity="center_vertical|end"
                     android:orientation="horizontal">
                     <!-- Search View -->
-                    <include layout="@layout/toolbar_search"/>
+                    <include layout="@layout/toolbar_search"
+                             visible="@{model.isSearchAvailable}"/>
                     <!-- Shopping Cart -->
                     <include layout="@layout/toolbar_shopping_cart_summary"
                              bind:shoppingCartInfo="@{model.shoppingCartInfo}"/>
@@ -58,7 +59,6 @@
         <android.support.v7.widget.RecyclerView
             android:id="@+id/usual_products_lists"
             autobind="@{model.productsViewModel}"
-            diffUtilCallback="@{model.diffUtilCallback}"
             itemDecoration="@{model.itemDecoration}"
             visible="@{!model.isLoading}"
             android:layout_width="match_parent"

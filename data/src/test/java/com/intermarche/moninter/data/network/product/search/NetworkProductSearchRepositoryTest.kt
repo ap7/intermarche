@@ -1,7 +1,7 @@
 package com.intermarche.moninter.data.network.product.search
 
+import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.fullMock
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
@@ -11,7 +11,7 @@ import org.junit.Test
 class NetworkProductSearchRepositoryTest {
     private lateinit var api: ProductSearchApi
     private lateinit var repository: NetworkProductSearchRepository
-    private lateinit var data : Data
+    private lateinit var data: Data
 
     @Before
     fun before() {
@@ -28,6 +28,18 @@ class NetworkProductSearchRepositoryTest {
         repository.searchProduct(data.domain.query)
                 .test()
                 .assertValue(data.domain.productList)
+                .assertNoErrors()
+                .assertComplete()
+    }
+
+    @Test
+    fun should_get_usual_products() {
+        // Given
+        given(api.usualProducts(any(), any())).willReturn(Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(data.json.ussualProducsResponse) })
+        // Then
+        repository.usualProducts("accountid", "storeId")
+                .test()
+                .assertValue(data.domain.usualProductList)
                 .assertNoErrors()
                 .assertComplete()
     }

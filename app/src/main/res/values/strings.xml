@@ -535,8 +535,8 @@
     <!-- Usual products -->
     <string name="usual_products_empty_state_msg">Ici, vous retrouverez vos produits habituels</string>
     <string name="usual_products_empty_state_title">Vous n\'avez pas encore de produit habituels.</string>
-    <string name="usual_products_not_signed_state_msg">Ici, vous retrouverez vos produits habituels</string>
-    <string name="usual_products_not_signed_state_title">Connectez vous àvotre compte pour retrouver vos produits habituels.</string>
+    <string name="usual_products_not_signed_state_title">Ici, vous retrouverez vos produits habituels</string>
+    <string name="usual_products_not_signed_state_msg">Connectez vous àvotre compte pour retrouver vos produits habituels.</string>
 
     <!-- Validation -->
     <string name="validation_error_country">Veuillez sélectionner un pays dans la liste</string>

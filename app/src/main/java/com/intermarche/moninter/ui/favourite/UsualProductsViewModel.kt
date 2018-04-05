@@ -11,7 +11,6 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.core.update
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -21,6 +20,7 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
@@ -38,18 +38,18 @@ import java.util.Locale
 
 class UsualProductsViewModel(
         context: Context,
-        val resources: AndroidResources,
-        val userProfile: UserProfile,
-        val userSession: UserSession,
-        val shoppingCart: ShoppingCart,
-        private val localPreferences: LocalPreferences,
-        private val usualProductsRepository: ProductSearchRepository) : ViewModel() {
+        userSession: UserSession,
+        private val resources: AndroidResources,
+        private val userProfile: UserProfile,
+        private val shoppingCart: ShoppingCart,
+        private val usualProductsRepository: ProductSearchRepository,
+        private val locale: Locale = Locale.getDefault()) : ViewModel() {
 
     //================================================
     // Listener
     //================================================
 
-    interface ProductClickListener {
+    interface UsualProductsListener {
         fun onQuickViewOpen(productId: String)
         fun onQuickViewClose(productId: String)
         fun onShoppingCartClick(model: ProductCellLayout.Model)
@@ -63,28 +63,27 @@ class UsualProductsViewModel(
     val productsViewModel = ObservableArrayList<AutobindedViewModel>()
     val emptyStateViewModel = ObservableField<EmptyStateViewModel>()
     val itemDecoration = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
-    var diffUtilCallback = { old: List<AutobindedViewModel>, new: List<AutobindedViewModel> ->
-        ProductListAdapter.DiffUtilCallback(oldItems = old.map { (it as UsualProductViewModel).cellModel }, newItems = new.map { (it as UsualProductViewModel).cellModel })
-    }
     val isLoading = ObservableBoolean(false)
+    val isSearchAvailable = ObservableBoolean(true)
     var shoppingCartInfo = ObservableField<ToolbarShoppingCartSummary.Model>()
 
-    var listener: ProductClickListener? = null
+    var listener: UsualProductsListener? = null
 
     private val viewsExpanded = mutableSetOf<String>()
 
     val compositeDisposable = CompositeDisposable()
 
     init {
+        observeSearchAvailability()
+        observeShoppingCart()
         if (userSession.isSignedIn()) {
             emptyStateViewModel.set(null)
             getUsualProducts()
         } else {
-            emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.usual_products_not_signed_state_msg,
+            emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.usual_products_not_signed_state_title,
                                                         imageRes = R.drawable.ic_cart_empty,
-                                                        infoRes = R.string.usual_products_not_signed_state_title))
+                                                        infoRes = R.string.usual_products_not_signed_state_msg))
         }
-        observeShoppingCart()
     }
 
     fun expandView(productId: String) {
@@ -95,15 +94,23 @@ class UsualProductsViewModel(
         viewsExpanded.remove(productId)
     }
 
+    private fun observeSearchAvailability() {
+        compositeDisposable += observeSearchAvailability(userProfile)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ isSearchAvailable.set(it) },
+                           { error -> Timber.w(error) })
+    }
+
     fun observeShoppingCart() {
-        compositeDisposable += observeShoppingCartForToolbar(localPreferences, shoppingCart)
+        compositeDisposable += observeShoppingCartForToolbar(userProfile, shoppingCart, locale)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ cart -> shoppingCartInfo.set(cart) },
                            { error -> Timber.w(error) })
     }
 
-    fun addOrUpdateShoppingCart(product: Product, newQuantity: Int) = shoppingCart.update(product, newQuantity)
+    fun updateShoppingCart(product: Product, newQuantity: Int) = shoppingCart.update(product, newQuantity)
     fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
 
 
@@ -115,7 +122,7 @@ class UsualProductsViewModel(
                 .doOnSubscribe { isLoading.set(true) }
                 .doFinally { isLoading.set(false) }
                 .toObservable()
-                .switchMap { it.combineWithShoppingCart(shoppingCart = shoppingCart, resources = resources, locale = Locale.getDefault()) }
+                .switchMap { it.combineWithShoppingCart(shoppingCart = shoppingCart, resources = resources, locale = locale) }
                 .subscribe(::updateProducts, ::handleError)
     }
 
@@ -129,7 +136,6 @@ class UsualProductsViewModel(
             productsViewModel.addAll(productCellModels.map {
                 UsualProductViewModel(cellModel = it,
                                       isExpanded = ObservableBoolean(viewsExpanded.contains(it.product.ean13)),
-                                      resources = resources,
                                       listener = listener)
             })
             emptyStateViewModel.set(null)
@@ -153,10 +159,9 @@ class UsualProductsViewModel(
 
 
 }
-
+@Suppress("UNUSED_PARAMETER")
 class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
-                            val resources: AndroidResources,
-                            val listener: UsualProductsViewModel.ProductClickListener?,
+                            val listener: UsualProductsViewModel.UsualProductsListener?,
                             val isExpanded: ObservableBoolean,
                             override val layout: Int = R.layout.usual_product_list_item,
                             override val variable: Int = BR.model) : AutobindedViewModel {
@@ -165,7 +170,7 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     // Exposed data
     //================================================
 
-    var isInCart = ObservableBoolean(cellModel.quantity != 0)
+    var isProductInCart = ObservableBoolean(cellModel.quantity != 0)
     var quantityLabel: String = cellModel.quantityLabel
     val description: CharSequence = cellModel.description
     val price: CharSequence = cellModel.price
@@ -174,28 +179,30 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val benefit: UiBenefit? = cellModel.benefit
     val hasBenefit: Boolean = cellModel.product.hasBenefit
     val benefitDescription: String? = cellModel.benefitDescription
+    var isBenefitDescriptionVisible = ObservableBoolean(!cellModel.benefitDescription.isNullOrBlank() && isExpanded.get())
     val imageUrl: String? = cellModel.product.imageUrl
     val volume: String? = cellModel.product.toVolumeLabel()
-    val hasVolume: Boolean? = !cellModel.product.toVolumeLabel().isNullOrBlank()
+    val hasVolume: Boolean? = !cellModel.product.toVolumeLabel().isNullOrEmpty()
     val conditioning: CharSequence = cellModel.product.conditioning
 
-    fun onShoppingCartQuantityClick(view: View) {
+    fun onShoppingCartQuantityClick(view: View? = null) {
         listener?.onShoppingCartQuantityClick(cellModel)
     }
 
-    fun onShoppingCartClick(view: View) {
+    fun onShoppingCartClick(view: View? = null) {
         listener?.onShoppingCartClick(cellModel)
     }
 
-    fun onQuickViewOpen(view: View) {
-//        (view as ViewGroup).layoutTransition.enableTransitionType(LayoutTransition.CHANGING)
+    fun onQuickViewOpen(view: View? = null) {
         listener?.onQuickViewOpen(cellModel.product.ean13)
         isExpanded.set(true)
+        isBenefitDescriptionVisible.set(!cellModel.benefitDescription.isNullOrBlank())
     }
 
-    fun onQuickViewClose(view: View) {
+    fun onQuickViewClose(view: View? = null) {
         listener?.onQuickViewClose(cellModel.product.ean13)
         isExpanded.set(false)
+        isBenefitDescriptionVisible.set(false)
     }
 
 }
@@ -205,13 +212,11 @@ class UsualProductsViewModelFactory(val resources: AndroidResources,
                                     val userProfile: UserProfile,
                                     val userSession: UserSession,
                                     val shoppingCart: ShoppingCart,
-                                    val localPreferences: LocalPreferences,
                                     private val usualProductsRepository: ProductSearchRepository) {
     fun supply() = UsualProductsViewModel(context = context,
                                           resources = resources,
                                           userProfile = userProfile,
                                           userSession = userSession,
                                           shoppingCart = shoppingCart,
-                                          localPreferences = localPreferences,
                                           usualProductsRepository = usualProductsRepository)
 }

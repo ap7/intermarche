@@ -1,27 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        tools:showIn="@layout/product_list_item">
 
     <data>
 
         <variable
-            name="model"
-            type="com.intermarche.moninter.ui.favourite.UsualProductViewModel"/>
+            name="benefitView"
+            type="com.intermarche.moninter.ui.shared.views.benefit.UiBenefit"/>
+
+        <variable
+            name="hasBenefit"
+            type="Boolean"/>
 
     </data>
 
     <com.intermarche.moninter.ui.shared.views.benefit.BenefitView style="@style/AppTheme.Benefit"
-                                                                  benefitView="@{model.cellModel.benefit}"
-                                                                  visible="@{model.hasBenefit}"
+                                                                  benefitView="@{benefitView}"
+                                                                  visible="@{hasBenefit}"
                                                                   whenNotVisible='@{"invisible"}'
                                                                   android:layout_width="match_parent"
                                                                   android:layout_height="match_parent"
-                                                                  android:orientation="horizontal">
+                                                                  android:orientation="horizontal"
+                                                                  tools:background="@color/benefit_immediate_reduction">
 
         <TextView android:id="@+id/benefit_left"
-                  style="@style/AppTheme.Benefit.Text.Left"/>
+                  style="@style/AppTheme.Benefit.Text.Left"
+                  tools:layout_width="@dimen/benefit_text_left_width_immediate_reduction"
+                  android:padding="@dimen/value_4dp"
+                  tools:text="3,50 €"/>
 
         <TextView android:id="@+id/benefit_right"
-                  style="@style/AppTheme.Benefit.Text.Right"/>
+                  style="@style/AppTheme.Benefit.Text.Right"
+                  tools:text="@string/benefit_immediate_reduction_text"/>
 
     </com.intermarche.moninter.ui.shared.views.benefit.BenefitView>
 

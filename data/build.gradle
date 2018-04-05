@@ -55,7 +55,6 @@ android {
 dependencies {
     implementation project(':domain')
     implementation project(':commons')
-    implementation project(':sqlite-android-3200100')
     api "android.arch.persistence.room:runtime:$room_version"
     implementation "android.arch.persistence.room:rxjava2:$room_version"
     kapt "android.arch.persistence.room:compiler:$room_version"

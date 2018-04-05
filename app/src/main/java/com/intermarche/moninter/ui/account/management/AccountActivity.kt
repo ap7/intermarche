@@ -91,6 +91,12 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     override fun onResume() {
         super.onResume()
         tagManager.sendAccountHomeViewTag()
+
+        disposable += viewModel.requestSync()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({},
+                           {Timber.w(it, "Failed to sync account")})
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

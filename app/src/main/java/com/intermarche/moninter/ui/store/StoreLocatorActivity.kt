@@ -27,6 +27,7 @@ import com.google.android.gms.location.places.Places
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
@@ -89,6 +90,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     @Inject lateinit var networkStoreRepository: StoreRepository
     @Inject lateinit var saveLoyaltyStore: SaveUserLoyaltyStoreInteractor
     @Inject lateinit var saveDriveStore: SaveUserDriveStoreInteractor
+    @Inject lateinit var syncAccountInteractor: SyncAccountInteractor
 
     private val viewModel by unsafeLazy {
         StoreLocatorViewModel(
@@ -103,6 +105,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 storeRepository = networkStoreRepository,
                 userProfile = userProfile,
                 locale = Locale.getDefault(),
+                syncAccountInteractor = syncAccountInteractor,
                 saveUserDriveStoreInteractor = saveDriveStore,
                 saveUserLoyaltyStoreInteractor = saveLoyaltyStore)
     }
@@ -323,6 +326,12 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
             shouldCenterMap = false
             goTo(StoreDetailActivity.createIntent(this@StoreLocatorActivity, it.store, storeType))
         }
+
+        compositeDisposable += viewModel.requestAccountSync()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({},
+                           { Timber.e(it, "Failed to sync account") })
     }
 
     override fun onPause() {

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.management
 
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
@@ -20,6 +21,8 @@ class AccountViewModelTest {
 
     @Mock private lateinit var userSession: UserSession
     @Mock private lateinit var userProfile: UserProfile
+    @Mock
+    private lateinit var syncAccountInteractor: SyncAccountInteractor
     @Mock private lateinit var appLifecycleSyncer: AppLifecycleSyncer
     @Mock private lateinit var itmConnectProvider: ItmConnectProvider
 
@@ -27,7 +30,7 @@ class AccountViewModelTest {
 
     @Before
     fun before() {
-        viewModel = AccountViewModel(userSession, userProfile, appLifecycleSyncer, itmConnectProvider)
+        viewModel = AccountViewModel(userSession, userProfile, appLifecycleSyncer, itmConnectProvider, syncAccountInteractor)
     }
 
     @Test
@@ -58,6 +61,19 @@ class AccountViewModelTest {
         viewModel.signOut()
         //then
         then(userSession).should(once()).signOut()
+    }
+
+    @Test
+    fun should_fire_and_forget_accountSync_when_requestAccountSync() {
+        // Given
+        given(syncAccountInteractor.doSync()).willReturn(Completable.complete())
+
+        // When
+        viewModel.requestSync().test()
+
+        // Then
+        verify(syncAccountInteractor).doSync()
+
     }
 
 }

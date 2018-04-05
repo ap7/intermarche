@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.account
 
 import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.Account.Corporation
 import com.intermarche.moninter.domain.auth.AuthProfile
 
 object Data {
@@ -28,5 +29,24 @@ object Data {
                     mobilePhoneNumber = "0600000000",
                     homePhoneNumber = "0100000000"
             )
+    )
+    val billingAddress = BillingAddress("34 rue du chemin vert", "75011", "Paris", Country(Country.FRANCE_CODE, "France"), null, null, Floor.FLOOR_2)
+
+    val proAccount = Account(
+            isPro = true,
+            email = "pro@pro.fr",
+            password = "password",
+            gender = Account.Gender(1, "Unknown"),
+            address = billingAddress,
+            birthDate = null,
+            cellPhone = null,
+            corporation = Corporation("DigitasLBI", "123456789"),
+            firstName = "FirstName",
+            lastName = "LastName",
+            isLoyaltyPending = false,
+            loyaltyCard = null,
+            optins = null,
+            phone = "0100000000",
+            storeId = "StoreId"
     )
 }

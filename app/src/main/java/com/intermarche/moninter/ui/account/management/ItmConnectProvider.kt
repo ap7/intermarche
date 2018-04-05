@@ -4,7 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.data.local.AuthStateManager
-import com.intermarche.moninter.data.network.account.ItmConnectService
+import com.intermarche.moninter.domain.account.ItmConnectService
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import io.reactivex.Completable
 import io.reactivex.Single

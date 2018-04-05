@@ -1,18 +1,30 @@
 package com.intermarche.moninter.data.network
 
+import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.network.ItmInterceptor.Config
+import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.argThat
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.twice
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertNull
+import okhttp3.Interceptor.Chain
 import okhttp3.OkHttpClient
+import okhttp3.Protocol.HTTP_2
 import okhttp3.Request
+import okhttp3.Response
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
 
@@ -24,8 +36,8 @@ class ItmInterceptorTest {
     private lateinit var appVersion: String
     private lateinit var platformId: String
 
-    lateinit var itmInterceptor: ItmInterceptor
-    @Mock lateinit var tokenProvider: ItmInterceptor.TokenProvider
+    private lateinit var itmInterceptor: ItmInterceptor
+    @Mock private lateinit var tokenProvider: ItmInterceptor.TokenProvider
 
 
     @Before
@@ -83,6 +95,53 @@ class ItmInterceptorTest {
 
         val request = mockServer.takeRequest()
         assertNull(request.getHeader("Authorization"))
+    }
+
+    @Test
+    fun should_retry_with_new_token_when_API_call_received_401() {
+        // Given
+        val tokenProvider: TokenProvider = mock()
+        val config = ItmInterceptor.Config("platformId", "appVersion")
+        val interceptor = ItmInterceptor(tokenProvider, config)
+        val chain: Chain = mock()
+        val request = Request.Builder().url("http://any.com").build()
+        val response401 = Response.Builder().code(401).request(request).protocol(HTTP_2).message("").build()
+        val response200 = Response.Builder().code(200).request(request).protocol(HTTP_2).message("").build()
+
+        given(tokenProvider.getAccessToken(eq(false))).willReturn("token1")
+        given(tokenProvider.getAccessToken(eq(true))).willReturn("token2")
+        given(chain.request()).willReturn(request)
+        given(chain.proceed(argThat { it.url() != null && it.header("Authorization") == "Bearer token1" })).willReturn(response401)
+        given(chain.proceed(argThat { it.header("Authorization") == "Bearer token2" })).willReturn(response200)
+
+        // When
+        val finalResponse = interceptor.intercept(chain)
+
+        // Then
+        assertThat(finalResponse).isEqualTo(response200)
+        verify(chain, twice()).proceed(any())
+    }
+
+    @Test
+    fun should_not_retry_with_new_token_after_401_when_token_did_not_change() {
+        // Given
+        val tokenProvider: TokenProvider = mock()
+        val config = ItmInterceptor.Config("platformId", "appVersion")
+        val interceptor = ItmInterceptor(tokenProvider, config)
+        val chain: Chain = mock()
+        val request = Request.Builder().url("http://any.com").build()
+        val response401 = Response.Builder().code(401).request(request).protocol(HTTP_2).message("").build()
+
+        given(tokenProvider.getAccessToken(any())).willReturn("token1") // Whatever happens, token will always be the same
+        given(chain.request()).willReturn(request)
+        given(chain.proceed(argThat { it.header("Authorization") == "Bearer token1" })).willReturn(response401)
+
+        // When
+        val finalResponse = interceptor.intercept(chain)
+
+        // Then
+        assertThat(finalResponse).isEqualTo(response401)
+        verify(chain, once()).proceed(any())
     }
 }
 

@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.account.management
 
 import com.intermarche.moninter.data.local.AuthStateManager
-import com.intermarche.moninter.data.network.account.ItmConnectService
+import com.intermarche.moninter.domain.account.ItmConnectService
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given

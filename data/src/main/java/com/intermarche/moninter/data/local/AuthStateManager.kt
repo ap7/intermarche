@@ -1,6 +1,8 @@
 package com.intermarche.moninter.data.local
 
 import com.intermarche.moninter.domain.PreferencesStorage
+import io.reactivex.Observable
+import io.reactivex.subjects.BehaviorSubject
 import net.openid.appauth.AuthState
 import net.openid.appauth.AuthorizationException
 import net.openid.appauth.AuthorizationResponse
@@ -19,13 +21,17 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage) {
             return currentAuthState.get() ?: readState().also { currentAuthState.set(it) }
         }
 
+    private val stateObservable = BehaviorSubject.create<AuthState>()
+
     fun saveCurrent() {
         writeState(currentState)
+        stateObservable.onNext(currentState)
     }
 
     fun replace(state: AuthState): AuthState {
         writeState(state)
         currentAuthState.set(state)
+        stateObservable.onNext(state)
         return state
     }
 
@@ -101,6 +107,8 @@ class AuthStateManager(private val preferencesStorage: PreferencesStorage) {
             return preferencesStorage.get(END_SESSION_URL)
         }
     }
+
+    fun observeState(): Observable<AuthState> = stateObservable
 }
 
 private const val KEY_STATE = "state"

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.home
 
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
@@ -14,6 +15,7 @@ import com.intermarche.moninter.ui.mapStateWithRetry
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.jakewharton.rxrelay2.PublishRelay
+import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 
@@ -22,6 +24,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val prospectusRepository: ProspectusRepository,
                     private val orderPlacedRepository: OrdersPlacedRepository,
                     private val userSession: UserSession,
+                    private val syncAccountInteractor: SyncAccountInteractor,
                     private val androidResources: AndroidResources) {
 
     private val retry = PublishRelay.create<Unit>()
@@ -66,9 +69,12 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                 }
     }
 
+    fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
+
     fun retry(): Unit = retry.accept(Unit)
 
     class NoStoreSelectedException : Exception()
     class NoPendingOrderException : Exception("No pending orders")
     class NotSignedInException : Exception()
+
 }

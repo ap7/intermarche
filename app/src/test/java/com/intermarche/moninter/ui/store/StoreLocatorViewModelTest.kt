@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.store
 
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
@@ -53,11 +54,21 @@ class StoreLocatorViewModelTest {
     private var userProfilePref: UserProfile = mock()
     private var saveUserDrive: SaveUserDriveStoreInteractor = mock()
     private var saveUserLoyalty: SaveUserLoyaltyStoreInteractor = mock()
+    private var syncAccountInteractor: SyncAccountInteractor = mock()
     private val locale = Locale.FRANCE
 
     @Before
     fun before() {
-        viewModel = StoreLocatorViewModel(locationSource, placeSearch, storeRepository, locale, userProfilePref, saveUserDrive, saveUserLoyalty)
+        viewModel = StoreLocatorViewModel(
+                locationSource = locationSource,
+                placeSearch = placeSearch,
+                storeRepository = storeRepository,
+                locale = locale,
+                userProfile = userProfilePref,
+                saveUserDriveStoreInteractor = saveUserDrive,
+                saveUserLoyaltyStoreInteractor = saveUserLoyalty,
+                syncAccountInteractor = syncAccountInteractor
+        )
         ItmSchedulers.initForTests()
     }
 
@@ -300,6 +311,18 @@ class StoreLocatorViewModelTest {
         verify(saveUserLoyalty, once()).execute(eq(store))
     }
 
+    @Test
+    fun should_trigger_sync_when_requestSync() {
+        // Given
+        given(syncAccountInteractor.doSync()).willReturn(Completable.complete())
+
+        // When
+        viewModel.requestAccountSync().test()
+
+        // Then
+        verify(syncAccountInteractor).doSync()
+
+    }
 }
 
 private val mockAddress = Store.Address("address", "additional", LatLon(0.0, 0.0), "postCode", "townLabel")

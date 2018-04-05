@@ -1,10 +1,14 @@
 package com.intermarche.moninter.ui.store
 
 import android.Manifest.permission
+import android.arch.lifecycle.Lifecycle
+import android.arch.lifecycle.LifecycleObserver
+import android.arch.lifecycle.OnLifecycleEvent
 import android.arch.lifecycle.ViewModel
 import android.content.Context
 import android.content.pm.PackageManager
 import android.databinding.ObservableBoolean
+import android.databinding.ObservableInt
 import android.support.annotation.DrawableRes
 import android.support.annotation.StringRes
 import android.support.v4.content.ContextCompat
@@ -12,6 +16,7 @@ import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
@@ -19,6 +24,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.isPhysical
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.ItmSchedulers.io
 import com.intermarche.moninter.ext.rx.ItmSchedulers.mainThread
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -39,9 +45,10 @@ import java.util.concurrent.TimeUnit
  */
 class StoreDetailViewModelFactory(private val locationSource: LocationSource,
                                   private val userProfile: UserProfile,
+                                  private val syncAccountInteractor: SyncAccountInteractor,
                                   private val saveDriveStore: SaveUserDriveStoreInteractor,
                                   private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor) {
-    fun supply(store: Store, storeType: StoreType) = StoreDetailViewModel(locationSource, userProfile, saveDriveStore, saveLoyaltyStore, store, storeType)
+    fun supply(store: Store, storeType: StoreType) = StoreDetailViewModel(locationSource, userProfile, saveDriveStore, saveLoyaltyStore, syncAccountInteractor, store, storeType)
 }
 
 /**
@@ -51,8 +58,9 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
                            userProfile: UserProfile,
                            private val saveDriveStore: SaveUserDriveStoreInteractor,
                            private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
+                           private val syncAccountInteractor: SyncAccountInteractor,
                            private val store: Store,
-                           private val storeType: StoreType) : ViewModel() {
+                           private val storeType: StoreType) : ViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Listeners
@@ -70,23 +78,25 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
      * Private
      * *********************************************/
 
-    private var compositeDisposables = CompositeDisposable()
-    private val userStoreId = when (storeType) {
-        DRIVE -> userProfile.getDriveStore()?.id
-        LOYALTY -> userProfile.getAccount()?.loyaltyCard?.storeId
+    private val compositeDisposables = CompositeDisposable()
+
+    private fun driveStoreChanged(userStore: Store) {
+        val storeIsUserStore = userStore.id == store.id
+        canChoose.set(!storeIsUserStore)
+        screenTitle.set(if (storeIsUserStore) R.string.store_detail_store_title else R.string.store_detail_choose_title)
     }
 
     /* *********************************************
      * Exposed interfaces
      * *********************************************/
-    fun getScreenTitle(context: Context): CharSequence = context.getString(if (canChoose) R.string.store_detail_choose_title else R.string.store_detail_store_title)
+
+    val screenTitle = ObservableInt(R.string.store_detail_store_title)
+    val canChoose = ObservableBoolean(false)
 
     val title: CharSequence = store.fullStoreName
     val address = store.address.toString()
     val phoneNumber = store.contact?.tel
     val hasPhoneNumber = !store.contact?.tel.isNullOrBlank()
-
-    val canChoose = store.id != userStoreId
 
     val openingsViewModel = StoreOpeningViewModel(store.openingDays)
     val servicesViewModel = StoreServicesViewModel(store.services)
@@ -162,9 +172,31 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
         }
     }
 
+
     /* *********************************************
      * Lifecycle
      * *********************************************/
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
+    fun refreshAccountIfNeeded() {
+        compositeDisposables += syncAccountInteractor.doSync()
+                .subscribeOn(ItmSchedulers.io())
+                .subscribe({}, Timber::e)
+    }
+
+    init {
+        when (storeType) {
+            DRIVE -> {
+                compositeDisposables += userProfile.observeStore()
+                        .subscribeOn(ItmSchedulers.computation())
+                        .subscribe(::driveStoreChanged)
+            }
+            LOYALTY -> {
+                canChoose.set(!isMyFidelityStore)
+                screenTitle.set(if (isMyFidelityStore) R.string.store_detail_store_title else R.string.store_detail_choose_title)
+            }
+        }
+    }
 
     override fun onCleared() {
         super.onCleared()

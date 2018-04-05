@@ -8,9 +8,10 @@ import timber.log.Timber
 import java.util.concurrent.CountDownLatch
 
 
-class ItmConnectTokenProvider(val authStateManager: AuthStateManager, val authorizationService: AuthorizationService) : TokenProvider {
-    override fun getAccessToken(): String? {
+class ItmConnectTokenProvider(val authStateManager: AuthStateManager, private val authorizationService: AuthorizationService) : TokenProvider {
+    override fun getAccessToken(forceNewToken: Boolean): String? {
         return if (authStateManager.containsState()) {
+            if (forceNewToken) authStateManager.currentState.needsTokenRefresh = true
             refreshTokenIfNeeded()
             authStateManager.currentState.accessToken
         } else
@@ -38,5 +39,5 @@ class ItmConnectTokenProvider(val authStateManager: AuthStateManager, val author
 }
 
 class OldAuthenticationTokenProvider(private val onlinePreferences: OnlinePreferences) : TokenProvider {
-    override fun getAccessToken() = if (onlinePreferences.containsAuthProfile()) onlinePreferences.getAuthProfile()?.accessToken else null
+    override fun getAccessToken(forceNewToken: Boolean) = if (onlinePreferences.containsAuthProfile()) onlinePreferences.getAuthProfile()?.accessToken else null
 }

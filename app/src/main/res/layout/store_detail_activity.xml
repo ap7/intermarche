@@ -24,7 +24,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:popupTheme="@style/AppTheme.PopupOverlay"
-            app:title="@{model.getScreenTitle(context)}"/>
+            titleRes="@{model.screenTitle}"/>
 
         <ScrollView
             android:layout_width="match_parent"

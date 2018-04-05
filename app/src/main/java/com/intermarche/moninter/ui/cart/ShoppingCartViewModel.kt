@@ -5,6 +5,7 @@ import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.ShoppingCartOpening
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -12,11 +13,11 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.utils.PriceFormatter
+import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import java.util.Locale
@@ -26,6 +27,7 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                             private val userProfile: UserProfile,
                             private val userSession: UserSession,
                             private val locale: Locale,
+                            private val syncAccountInteractor: SyncAccountInteractor,
                             appLifecycleSyncer: AppLifecycleSyncer) {
     init {
         if (isUserSignedIn()) appLifecycleSyncer.processLifecycleEvent(ShoppingCartOpening())
@@ -76,4 +78,6 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     fun observeAccount(): Observable<Account> {
         return Observable.create<Account> { emitter -> emitter.onNext(userProfile.getAccount()!!) }
     }
+
+    fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
 }

@@ -18,7 +18,7 @@ import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.cart.PersistedShoppingCart
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
-import com.intermarche.moninter.data.network.account.ItmConnectService
+import com.intermarche.moninter.data.network.account.NetworkItmConnectService
 import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
 import com.intermarche.moninter.data.network.account.management.NetworkUserAddressesRepository
@@ -43,6 +43,8 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
+import com.intermarche.moninter.domain.account.ItmConnectService
+import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
@@ -258,12 +260,13 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideShoppingCartViewModel(shoppingCart: ShoppingCart, appLifeCycleSyncer: NetworkShoppingCartSyncer, checkoutRepository: CheckoutRepository,
-                                     userProfile: UserProfile, userSession: UserSession, locale: Locale): ShoppingCartViewModel {
+                                     userProfile: UserProfile, userSession: UserSession, locale: Locale, syncAccountInteractor: SyncAccountInteractor): ShoppingCartViewModel {
         return ShoppingCartViewModel(shoppingCart = shoppingCart,
                                      appLifecycleSyncer = appLifeCycleSyncer,
                                      checkoutRepository = checkoutRepository,
                                      userProfile = userProfile,
                                      userSession = userSession,
+                                     syncAccountInteractor = syncAccountInteractor,
                                      locale = locale)
     }
 
@@ -273,12 +276,14 @@ class AppModule(private val application: Application) {
                              prospectusRepository: ProspectusRepository,
                              ordersPlacedRepository: OrdersPlacedRepository,
                              userSession: UserSession,
+                             syncAccountInteractor: SyncAccountInteractor,
                              androidResources: AndroidResources): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
                              userProfile = userProfile,
                              prospectusRepository = prospectusRepository,
                              orderPlacedRepository = ordersPlacedRepository,
                              userSession = userSession,
+                             syncAccountInteractor = syncAccountInteractor,
                              androidResources = androidResources)
     }
 
@@ -290,8 +295,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideAccountViewModel(userSession: UserSession, userProfile: UserProfile, appLifeCycleSyncer: AppLifecycleSyncer, itmConnectProvider: ItmConnectProvider): AccountViewModel {
-        return AccountViewModel(userSession, userProfile, appLifeCycleSyncer, itmConnectProvider)
+    fun provideAccountViewModel(userSession: UserSession, userProfile: UserProfile, appLifeCycleSyncer: AppLifecycleSyncer, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor): AccountViewModel {
+        return AccountViewModel(userSession, userProfile, appLifeCycleSyncer, itmConnectProvider, syncAccountInteractor)
     }
 
     @Provides
@@ -331,12 +336,12 @@ class AppModule(private val application: Application) {
                                  authStateManager: AuthStateManager,
                                  localPreferences: LocalPreferences): ItmConnectService {
 
-        return ItmConnectService(accountService = accountService,
-                                 storeApi = storeApi,
-                                 onlinePreferences = onlinePreferences,
-                                 localPreferences = localPreferences,
-                                 authStateManager = authStateManager,
-                                 gson = gson)
+        return NetworkItmConnectService(accountService = accountService,
+                                             storeApi = storeApi,
+                                             onlinePreferences = onlinePreferences,
+                                             localPreferences = localPreferences,
+                                             authStateManager = authStateManager,
+                                             gson = gson)
     }
 
 
@@ -473,9 +478,10 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideStoreDetailViewModelSupplier(locationSource: LocationSource,
                                             userProfile: UserProfile,
+                                            syncAccountInteractor: SyncAccountInteractor,
                                             saveDriveStore: SaveUserDriveStoreInteractor,
                                             saveLoyaltyStore: SaveUserLoyaltyStoreInteractor): StoreDetailViewModelFactory {
-        return StoreDetailViewModelFactory(locationSource, userProfile, saveDriveStore, saveLoyaltyStore)
+        return StoreDetailViewModelFactory(locationSource, userProfile, syncAccountInteractor, saveDriveStore, saveLoyaltyStore)
     }
 
     @Singleton

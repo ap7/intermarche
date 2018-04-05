@@ -3,6 +3,8 @@ package com.intermarche.moninter.di
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.ItmConnectService
+import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
@@ -36,6 +38,10 @@ class DomainModule {
         return VerifyLoyaltyCardUseCase(repository, now)
     }
 
+    /* *********************************************
+     * Store
+     * *********************************************/
+
     @Provides
     @Singleton
     fun provideSaveUserDriveStoreInteractor(userProfile: UserProfile, accountService: AccountService, appLifecycleSyncer: AppLifecycleSyncer)
@@ -48,6 +54,16 @@ class DomainModule {
     fun provideSaveLoyaltyDriveStoreInteractor(userProfile: UserProfile)
             : SaveUserLoyaltyStoreInteractor {
         return SaveUserLoyaltyStoreInteractor(userProfile)
+    }
+
+    /* *********************************************
+     * Account
+     * *********************************************/
+
+    @Provides
+    @Singleton
+    fun provideSyncAccountInteractor(itmConnectService: ItmConnectService) : SyncAccountInteractor {
+        return SyncAccountInteractor(itmConnectService)
     }
 
     @Provides

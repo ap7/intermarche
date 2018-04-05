@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.store
 
 import com.intermarche.moninter.core.decorateStoreNameWithBold
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
@@ -31,7 +32,8 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                             private val locale: Locale,
                             private val userProfile: UserProfile,
                             private val saveUserDriveStoreInteractor: SaveUserDriveStoreInteractor,
-                            private val saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor) {
+                            private val saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor,
+                            private val syncAccountInteractor: SyncAccountInteractor) {
 
     private val DEFAULT_BOUNDARIES = LatLonBounds(northEast = LatLon(49.668785, 5.217207),
                                                   southWest = LatLon(43.322318, -1.588831))
@@ -132,4 +134,6 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
             LOYALTY -> userProfile.getLoyaltyStore()
         }
     }
+
+    fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
 }

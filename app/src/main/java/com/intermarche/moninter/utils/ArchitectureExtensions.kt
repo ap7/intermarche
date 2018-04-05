@@ -1,5 +1,6 @@
 package com.intermarche.moninter.utils
 
+import android.arch.lifecycle.LifecycleObserver
 import android.arch.lifecycle.ViewModel
 import android.arch.lifecycle.ViewModelProvider
 import android.arch.lifecycle.ViewModelProviders
@@ -11,7 +12,11 @@ import android.support.v7.app.AppCompatActivity
  * @param f the factory closure that will instantiate the ViewModel when it does not exist already.
  */
 internal inline fun <reified T : ViewModel> AppCompatActivity.getViewModel(crossinline f: () -> T): T {
-    return ViewModelProviders.of(this, factory(f)).get(T::class.java)
+    return ViewModelProviders.of(this, factory(f)).get(T::class.java).also {
+        if (it is LifecycleObserver) {
+            lifecycle.addObserver(it)
+        }
+    }
 }
 
 /**
@@ -19,7 +24,11 @@ internal inline fun <reified T : ViewModel> AppCompatActivity.getViewModel(cross
  * @param f the factory closure that will instantiate the ViewModel when it does not exist already.
  */
 internal inline fun <reified T : ViewModel> Fragment.getViewModel(crossinline f: () -> T): T {
-    return ViewModelProviders.of(this, factory(f)).get(T::class.java)
+    return ViewModelProviders.of(this, factory(f)).get(T::class.java).also {
+        if (it is LifecycleObserver) {
+            lifecycle.addObserver(it)
+        }
+    }
 }
 
 

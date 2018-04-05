@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -32,12 +33,14 @@ import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.then
+import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 import java.util.Locale
 
@@ -52,6 +55,8 @@ class ShoppingCartViewModelTest {
     @Mock private lateinit var sharedPreferencesStorage: PreferencesStorage
     @Mock private lateinit var userSession: UserSession
     @Mock lateinit var checkoutRepository: CheckoutRepository
+    @Mock
+    lateinit var syncAccInteractor: SyncAccountInteractor
     @Mock lateinit var appLifecycleSyncer: AppLifecycleSyncer
 
     private fun checkoutMethods(deliveryMethod: Map<AccessMode, DeliveryMethod>) = DeliveryMethods(isDiscountActive = false,
@@ -112,7 +117,8 @@ class ShoppingCartViewModelTest {
                                           userProfile = userProfile,
                                           userSession = userSession,
                                           checkoutRepository = checkoutRepository,
-                                          appLifecycleSyncer = appLifecycleSyncer)
+                                          appLifecycleSyncer = appLifecycleSyncer,
+                                          syncAccountInteractor = syncAccInteractor)
     }
 
     @Test
@@ -125,6 +131,7 @@ class ShoppingCartViewModelTest {
                               userProfile = mock(),
                               userSession = userSession,
                               checkoutRepository = mock(),
+                              syncAccountInteractor = syncAccInteractor,
                               appLifecycleSyncer = appLifecycleSyncer)
         //then
         then(appLifecycleSyncer).should(once()).processLifecycleEvent(any(AppLifecycleSyncer.Event.ShoppingCartOpening()))
@@ -140,6 +147,7 @@ class ShoppingCartViewModelTest {
                               userProfile = mock(),
                               userSession = userSession,
                               checkoutRepository = mock(),
+                              syncAccountInteractor = syncAccInteractor,
                               appLifecycleSyncer = appLifecycleSyncer)
         //then
         then(appLifecycleSyncer).should(never()).processLifecycleEvent(any(AppLifecycleSyncer.Event.ShoppingCartOpening()))
@@ -276,6 +284,7 @@ class ShoppingCartViewModelTest {
                                               locale = locale,
                                               userProfile = userProfile,
                                               userSession = userSession,
+                                              syncAccountInteractor = syncAccInteractor,
                                               checkoutRepository = checkoutRepository,
                                               appLifecycleSyncer = appLifecycleSyncer)
         //when
@@ -286,4 +295,16 @@ class ShoppingCartViewModelTest {
                 .assertValueAt(0) { it == account }
     }
 
+    @Test
+    fun should_trigger_account_sync_when_requestAccountSync() {
+        // Given
+        given(syncAccInteractor.doSync()).willReturn(Completable.complete())
+
+        // When
+        viewModel.requestAccountSync().test()
+
+        // Then
+        verify(syncAccInteractor).doSync()
+
+    }
 }

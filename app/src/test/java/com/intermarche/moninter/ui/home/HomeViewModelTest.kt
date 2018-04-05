@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.home
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -17,12 +18,14 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import io.reactivex.Completable
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.`when`
+import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -40,11 +43,12 @@ class HomeViewModelTest {
     private lateinit var productData: productData
     private lateinit var storeData: storeData
     private lateinit var orderData: orderData
+    @Mock
+    private lateinit var syncInteractor: SyncAccountInteractor
     @Mock private lateinit var userProfile: UserProfile
     @Mock private lateinit var userSession: UserSession
     @Mock private lateinit var prospectusRepository: ProspectusRepository
     @Mock private lateinit var orderPlacedRepository: OrdersPlacedRepository
-
 
     @Before
     fun before() {
@@ -54,7 +58,7 @@ class HomeViewModelTest {
         storeData = storeData()
         orderData = orderData()
         shoppingCart = MemoryShoppingCart(listOf())
-        viewModel = HomeViewModel(shoppingCart, userProfile, prospectusRepository, orderPlacedRepository, userSession, AndroidResources(RuntimeEnvironment.application))
+        viewModel = HomeViewModel(shoppingCart, userProfile, prospectusRepository, orderPlacedRepository, userSession, syncInteractor, AndroidResources(RuntimeEnvironment.application))
     }
 
     @Test
@@ -204,6 +208,19 @@ class HomeViewModelTest {
                 .test()
                 // Then
                 .assertError { it is HomeViewModel.NoPendingOrderException }
+    }
+
+    @Test
+    fun should_trigger_sync_when_requestAccountSync() {
+        // Given
+        given(syncInteractor.doSync()).willReturn(Completable.complete())
+
+        // When
+        viewModel.requestAccountSync().test()
+
+        // Then
+        verify(syncInteractor).doSync()
+
     }
 }
 

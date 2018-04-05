@@ -137,6 +137,10 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
                     if (items.isEmpty()) tagManager.sendEmptyCartViewTag()
                 }
+        disposables += viewModel.requestAccountSync()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({}, { Timber.w(it, "Account sync failed") })
     }
 
     override fun onPause() {
@@ -320,7 +324,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun tokenRefreshFailedLogOutUser() {
         toast(R.string.error_not_authorized)
-        viewModel.signOut().subscribeOn(ItmSchedulers.io())
+        disposables += viewModel.signOut().subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ finish() },
                            { error ->

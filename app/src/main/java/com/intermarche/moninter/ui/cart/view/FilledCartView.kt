@@ -1,5 +1,6 @@
-package com.intermarche.moninter.ui.cart
+package com.intermarche.moninter.ui.cart.view
 
+import android.content.Context
 import android.support.v7.util.DiffUtil
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
@@ -9,7 +10,8 @@ import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.ui.cart.FilledCartView.Header
+import com.intermarche.moninter.ui.cart.UiCartItem
+import com.intermarche.moninter.ui.cart.UiUniverse
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
@@ -65,39 +67,36 @@ class FilledCartView(private val view: RecyclerView,
         view.show(animated = true)
     }
 
-    fun setData(items: Collection<UiCartItem>) {
-        items.partition { it.isAvailable }.apply {
-            first.toMutableList<Item>().apply {
-                with(second.size) {
-                    if (this > 0) {
-                        add(Header(computeUnavailableHeaderLabel(this)))
-                        addAll(second)
-                    }
-                }
-                cartAdapter.let {
-                    val diff = DiffUtil.calculateDiff(DiffUtilCallback(it.getItems(), this))
-                    it.setItems(this, notifyChanges = false)
-                    diff.dispatchUpdatesTo(it)
-                }
+    fun setData(items: Collection<UiCartItem>,
+                universes: List<UiUniverse>) {
+        processData(items, universes, view.context).let { list ->
+            cartAdapter.apply {
+                val diff = DiffUtil.calculateDiff(DiffUtilCallback(getItems(), list))
+                setItems(list, notifyChanges = false)
+                diff.dispatchUpdatesTo(this)
             }
         }
     }
+}
 
-
-    /* ***************** */
-    /*       Header      */
-    /* ***************** */
-
-    private fun computeUnavailableHeaderLabel(count: Int) = view.context.getString(R.string.shopping_cart_list_header_unavailable, count)
-
-    data class Header(val text: CharSequence) : Item {
-        override val viewType = R.id.type_shopping_cart_header
-    }
-
-    class HeaderView(override val view: View) : ViewHolderDelegate<Header> {
-        private val textView = view as TextView
-        override fun bindItem(item: Header) {
-            textView.text = item.text
+internal fun processData(items: Collection<UiCartItem>,
+                         universes: List<UiUniverse>,
+                         context: Context): List<Item> = items.partition { it.isAvailable }.run {
+    val availableItems = first.groupBy { it.cartItem.product.universeId }
+    universes.fold(mutableListOf<Item>()) { acc, universe ->
+        // list all available products grouped by universe
+        acc.apply {
+            availableItems[universe.id]?.let {
+                add(Header(universe.name, context.computeAvailableHeaderLabel(universe.name, it.size)))
+                addAll(it)
+            }
+        }
+    }.apply {
+        with(second.size) {
+            if (this > 0) {
+                add(Header(HEADER_UNAVAILABLE_ID, context.computeUnavailableHeaderLabel(this)))
+                addAll(second)
+            }
         }
     }
 }
@@ -110,7 +109,7 @@ private class DiffUtilCallback(private val oldItems: List<Item>,
         val newItem = newItems[newItemPosition]
 
         if (oldItem is Header && newItem is Header) {
-            return oldItem == newItem
+            return oldItem.id == newItem.id
         }
         if (oldItem is UiCartItem && newItem is UiCartItem) {
             return oldItem.id == newItem.id
@@ -127,3 +126,25 @@ private class DiffUtilCallback(private val oldItems: List<Item>,
 
     override fun getNewListSize() = newItems.size
 }
+
+/* ***************** */
+/*       Header      */
+/* ***************** */
+
+internal fun Context.computeAvailableHeaderLabel(universe: String, count: Int) = getString(R.string.shopping_cart_list_header_available, universe, count)
+
+internal fun Context.computeUnavailableHeaderLabel(count: Int) = getString(R.string.shopping_cart_list_header_unavailable, count)
+
+data class Header(val id: String,
+                  val text: CharSequence) : Item {
+    override val viewType = R.id.type_shopping_cart_header
+}
+
+class HeaderView(override val view: View) : ViewHolderDelegate<Header> {
+    private val textView = view as TextView
+    override fun bindItem(item: Header) {
+        textView.text = item.text
+    }
+}
+
+private const val HEADER_UNAVAILABLE_ID = "x-unavailable_products"

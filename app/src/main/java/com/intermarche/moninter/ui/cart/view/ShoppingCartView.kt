@@ -1,9 +1,11 @@
-package com.intermarche.moninter.ui.cart
+package com.intermarche.moninter.ui.cart.view
 
-import com.intermarche.moninter.ui.cart.ShoppingCartView.State.EMPTY
-import com.intermarche.moninter.ui.cart.ShoppingCartView.State.FILLED
-import com.intermarche.moninter.ui.cart.ShoppingCartView.State.NO_ECOMMERCE
-import com.intermarche.moninter.ui.cart.ShoppingCartView.State.UNDEFINED
+import com.intermarche.moninter.ui.cart.UiCartItem
+import com.intermarche.moninter.ui.cart.UiUniverse
+import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.EMPTY
+import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.FILLED
+import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.NO_ECOMMERCE
+import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.UNDEFINED
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 
 class ShoppingCartView(private val filledView: FilledCartView,
@@ -12,13 +14,21 @@ class ShoppingCartView(private val filledView: FilledCartView,
                        private val footerView: FooterCartView,
                        private val onStateChange: (State) -> Unit) {
 
-    var state = State.UNDEFINED
+    var state = UNDEFINED
 
-    fun setData(price: String, count: String, items: Collection<UiCartItem>, eCommerceAvailable: Boolean) {
-        updateViews(price, count, items, eCommerceAvailable)
+    fun setData(price: String,
+                count: String,
+                items: Collection<UiCartItem>,
+                universes: List<UiUniverse>,
+                eCommerceAvailable: Boolean) {
+        updateViews(price, count, items, universes, eCommerceAvailable)
     }
 
-    private fun updateViews(price: String, count: String, items: Collection<UiCartItem>, eCommerceAvailable: Boolean) {
+    private fun updateViews(price: String,
+                            count: String,
+                            items: Collection<UiCartItem>,
+                            universes: List<UiUniverse>,
+                            eCommerceAvailable: Boolean) {
 
         if (!eCommerceAvailable) changeState(NO_ECOMMERCE)
         else if (items.isEmpty()) changeState(EMPTY)
@@ -28,10 +38,10 @@ class ShoppingCartView(private val filledView: FilledCartView,
             NO_ECOMMERCE -> showNoEcommerce()
             EMPTY -> showEmptyState()
             FILLED -> showShoppingCartContent()
-            UNDEFINED -> {}
+            UNDEFINED -> Unit
         }
 
-        filledView.setData(items)
+        filledView.setData(items, universes)
         footerView.update(price, count)
     }
 

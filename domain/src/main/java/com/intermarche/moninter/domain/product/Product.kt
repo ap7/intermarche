@@ -26,7 +26,8 @@ data class Product(
         val unitRatio: Int,
         val imageUrl: String?,
         val privateData: String?,
-        val benefits: List<Benefit>) : Parcelable {
+        val benefits: List<Benefit>,
+        val universeId: Int) : Parcelable {
 
     @Transient
     val measureUnitCalculated: MeasureUnitCalculated = {

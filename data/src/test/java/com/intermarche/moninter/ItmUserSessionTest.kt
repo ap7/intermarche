@@ -65,7 +65,8 @@ class ItmUserSessionTest {
                                         unitRatio = 1000,
                                         imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
                                         privateData = "private data",
-                                        benefits = emptyList())
+                                        benefits = emptyList(),
+                                        universeId = 12)
 
         private val pviProduct = Product(ean13 = "3571492480010",
                                          brand = null,
@@ -82,7 +83,8 @@ class ItmUserSessionTest {
                                          unitRatio = 1000,
                                          imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480010.jpg",
                                          privateData = "private data",
-                                         benefits = emptyList())
+                                         benefits = emptyList(),
+                                         universeId = 12)
     }
 
 

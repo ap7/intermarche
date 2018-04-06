@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
+import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -58,6 +59,7 @@ class ShoppingCartViewModelTest {
     @Mock
     lateinit var syncAccInteractor: SyncAccountInteractor
     @Mock lateinit var appLifecycleSyncer: AppLifecycleSyncer
+    @Mock lateinit var universeRepository: ProductCategoryRepository
 
     private fun checkoutMethods(deliveryMethod: Map<AccessMode, DeliveryMethod>) = DeliveryMethods(isDiscountActive = false,
                                                                                                    isLoyaltyActive = false,
@@ -118,7 +120,8 @@ class ShoppingCartViewModelTest {
                                           userSession = userSession,
                                           checkoutRepository = checkoutRepository,
                                           appLifecycleSyncer = appLifecycleSyncer,
-                                          syncAccountInteractor = syncAccInteractor)
+                                          syncAccountInteractor = syncAccInteractor,
+                                          productCategoryRepository = universeRepository)
     }
 
     @Test
@@ -132,7 +135,8 @@ class ShoppingCartViewModelTest {
                               userSession = userSession,
                               checkoutRepository = mock(),
                               syncAccountInteractor = syncAccInteractor,
-                              appLifecycleSyncer = appLifecycleSyncer)
+                              appLifecycleSyncer = appLifecycleSyncer,
+                              productCategoryRepository = universeRepository)
         //then
         then(appLifecycleSyncer).should(once()).processLifecycleEvent(any(AppLifecycleSyncer.Event.ShoppingCartOpening()))
     }
@@ -148,7 +152,8 @@ class ShoppingCartViewModelTest {
                               userSession = userSession,
                               checkoutRepository = mock(),
                               syncAccountInteractor = syncAccInteractor,
-                              appLifecycleSyncer = appLifecycleSyncer)
+                              appLifecycleSyncer = appLifecycleSyncer,
+                              productCategoryRepository = universeRepository)
         //then
         then(appLifecycleSyncer).should(never()).processLifecycleEvent(any(AppLifecycleSyncer.Event.ShoppingCartOpening()))
     }
@@ -286,7 +291,8 @@ class ShoppingCartViewModelTest {
                                               userSession = userSession,
                                               syncAccountInteractor = syncAccInteractor,
                                               checkoutRepository = checkoutRepository,
-                                              appLifecycleSyncer = appLifecycleSyncer)
+                                              appLifecycleSyncer = appLifecycleSyncer,
+                                              productCategoryRepository = universeRepository)
         //when
         viewModel.observeAccount().test()
                 //then

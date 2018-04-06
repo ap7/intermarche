@@ -8,7 +8,7 @@
     android:background="@color/white"
     android:minHeight="@dimen/product_cell_min_height"
     android:padding="@dimen/value_8dp"
-    tools:context=".ui.cart.ShoppingCartActivity">
+    tools:context=".ui.cart.view.ShoppingCartActivity">
 
     <!-- Guide Lines -->
     <android.support.constraint.Guideline

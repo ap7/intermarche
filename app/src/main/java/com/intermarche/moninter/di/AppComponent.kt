@@ -17,7 +17,7 @@ import com.intermarche.moninter.ui.account.management.address.AccountEditBilling
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
-import com.intermarche.moninter.ui.cart.ShoppingCartActivity
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpSuccessActivity

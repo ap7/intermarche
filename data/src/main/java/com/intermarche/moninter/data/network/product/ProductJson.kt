@@ -22,7 +22,8 @@ data class ProductJson(
         @SerializedName("stock") val stock: Int,
         @SerializedName("baseUnit") val unitRatio: Int?,
         @SerializedName("privateData") val privateData: String? = null,
-        @SerializedName("avantages") val benefits: List<BenefitJson>?) {
+        @SerializedName("avantages") val benefits: List<BenefitJson>?,
+        @SerializedName("idUnivers") val universeId: Int) {
 
     data class ProductTypeJson(val code: String, val value: String)
     data class UnitSalesPriceTypeJson(val code: String? = null, val value: String)

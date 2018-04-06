@@ -48,7 +48,8 @@ class Data {
                                   pviIncrement = 1,
                                   imageUrls = listOf("http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg"),
                                   privateData = "private data",
-                                  benefits = listOf(amountImmediateReduction))
+                                  benefits = listOf(amountImmediateReduction),
+                                  universeId = 12)
     }
 
     class Domain {
@@ -77,7 +78,8 @@ class Data {
                               unitRatio = 1000,
                               imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
                               privateData = "private data",
-                              benefits = listOf(amountImmediateReduction))
+                              benefits = listOf(amountImmediateReduction),
+                              universeId = 12)
     }
 }
 

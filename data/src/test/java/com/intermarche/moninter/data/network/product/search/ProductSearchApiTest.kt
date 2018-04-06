@@ -70,7 +70,8 @@ class ProductSearchApiTest {
                                                      "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/E40EB69A4A04D12619C366068D966ACD.jpg",
                                                      "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/8E527070109DEF4C54388C4DE1192AB9.jpg"
                                              ),
-                                             benefits = emptyList())
+                                             benefits = emptyList(),
+                                             universeId = 12)
         }
         observer.assertComplete()
     }

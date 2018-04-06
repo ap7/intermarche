@@ -45,7 +45,8 @@ private val product = Product(ean13 = "3571492480009",
                               unitRatio = 1000,
                               imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
                               privateData = "private data",
-                              benefits = emptyList())
+                              benefits = emptyList(),
+                              universeId = 12)
 private val cartItem = ShoppingCart.Item.create(product, 12)
 private val expectedItem = LastSynchronizedShoppingCartJson.ItemJson(
         LastSynchronizedShoppingCartJson.ItemJson.ProductJson("3571492480009", "private data"),

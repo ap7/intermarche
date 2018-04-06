@@ -6,7 +6,7 @@ import android.view.MenuItem
 import com.intermarche.moninter.R
 import com.intermarche.moninter.di.DaggerInjectionException
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.cart.ShoppingCartActivity
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector

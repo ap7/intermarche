@@ -42,9 +42,9 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.ItmConnectService
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
@@ -259,15 +259,22 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideShoppingCartViewModel(shoppingCart: ShoppingCart, appLifeCycleSyncer: NetworkShoppingCartSyncer, checkoutRepository: CheckoutRepository,
-                                     userProfile: UserProfile, userSession: UserSession, locale: Locale, syncAccountInteractor: SyncAccountInteractor): ShoppingCartViewModel {
+    fun provideShoppingCartViewModel(shoppingCart: ShoppingCart,
+                                     appLifeCycleSyncer: NetworkShoppingCartSyncer,
+                                     checkoutRepository: CheckoutRepository,
+                                     userProfile: UserProfile,
+                                     userSession: UserSession,
+                                     locale: Locale,
+                                     productCategoryRepository: ProductCategoryRepository,
+                                     syncAccountInteractor: SyncAccountInteractor): ShoppingCartViewModel {
         return ShoppingCartViewModel(shoppingCart = shoppingCart,
                                      appLifecycleSyncer = appLifeCycleSyncer,
                                      checkoutRepository = checkoutRepository,
                                      userProfile = userProfile,
                                      userSession = userSession,
                                      syncAccountInteractor = syncAccountInteractor,
-                                     locale = locale)
+                                     locale = locale,
+                                     productCategoryRepository = productCategoryRepository)
     }
 
     @Provides
@@ -337,11 +344,11 @@ class AppModule(private val application: Application) {
                                  localPreferences: LocalPreferences): ItmConnectService {
 
         return NetworkItmConnectService(accountService = accountService,
-                                             storeApi = storeApi,
-                                             onlinePreferences = onlinePreferences,
-                                             localPreferences = localPreferences,
-                                             authStateManager = authStateManager,
-                                             gson = gson)
+                                        storeApi = storeApi,
+                                        onlinePreferences = onlinePreferences,
+                                        localPreferences = localPreferences,
+                                        authStateManager = authStateManager,
+                                        gson = gson)
     }
 
 

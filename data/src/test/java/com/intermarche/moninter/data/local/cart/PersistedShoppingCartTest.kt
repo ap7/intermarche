@@ -138,5 +138,6 @@ private fun newProduct(ean: Int = 1): Product {
                    unitRatio = 1000,
                    imageUrl = null,
                    privateData = null,
-                   benefits = emptyList())
+                   benefits = emptyList(),
+                   universeId = 12)
 }

@@ -1,11 +1,9 @@
-package com.intermarche.moninter.ui.cart
+package com.intermarche.moninter.ui.cart.view
 
 import android.view.View
-import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 
 class NoEcommerceCartView(view: View, onCallToActionClick: () -> Unit) {

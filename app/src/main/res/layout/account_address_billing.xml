@@ -6,10 +6,6 @@
     <data>
 
         <variable
-            name="title"
-            type="String"/>
-
-        <variable
             name="model"
             type="com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel"/>
     </data>
@@ -27,8 +23,8 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="@{title}"
-            visible="@{title != null}"
+            textRes="@{model.title}"
+            visible="@{model.hasTitle}"
             style="@style/AppTheme.TextAppearance.Title.H4"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toLeftOf="@+id/account_address_modify"

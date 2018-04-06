@@ -7,7 +7,6 @@ import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPlacement
@@ -24,7 +23,6 @@ import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.rxkotlin.toMaybe
 import io.reactivex.subjects.BehaviorSubject
 import java.util.Locale
 
@@ -67,9 +65,6 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     val isShippingEmptyState = shippingDeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
 
     var orderRecap: OrderRecap? = null
-
-    fun observeBillingAddress(): Observable<BillingAddress> = userProfile.observeAccount()
-            .flatMapMaybe { it.address.toMaybe() }
 
     fun observeDriveStore(): Single<Store> {
         return Single.create { emitter -> emitter.onSuccess(userProfile.getDriveStore()!!) }
@@ -152,6 +147,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                 .map { orderRecap = it }
                 .toCompletable()
     }
+
 
     class CheckoutFormModel(val driveStore: Store, var orderPhoneNumber: String?, val country: Account.Country) {
         var checkoutInstructions: String? = null

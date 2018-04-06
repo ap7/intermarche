@@ -16,10 +16,10 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
-import com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -39,14 +39,14 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     // Fields
     //================================================
 
-    @Inject
-    override lateinit var viewModel: CheckoutViewModel
+    @Inject override lateinit var viewModel: CheckoutViewModel
+    @Inject lateinit var paymentViewModelFactory: PaymentViewModelFactory
+
+    lateinit var paymentViewModel: PaymentViewModel
     lateinit var viewManager: PaymentViewManager
     private val disposables = CompositeDisposable()
     private val formValidator = FormValidator()
     private var dialog: AlertDialog? = null
-
-    private lateinit var bindings: PaymentActivityBinding
 
     //================================================
     // Lifecycle
@@ -65,20 +65,22 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                                          paymentSelectionAction = {
                                              viewModel.form.paymentMethod = it
                                          })
+        paymentViewModel = getViewModel { paymentViewModelFactory.supply() }
 
-        bindings = DataBindingUtil.bind(findViewById(R.id.payment_activity))
+        DataBindingUtil.bind<PaymentActivityBinding>(findViewById(R.id.payment_activity)).apply {
+            viewModel = paymentViewModel
+        }
     }
 
     override fun onResume() {
         super.onResume()
-        disposables += viewModel.observeBillingAddress()
-                .map { address -> BillingUserAddressViewModel(address, ::onEditBillingAddress) }
-                .subscribe { bindings.billingAddressModel = it }
+        paymentViewModel.listener = paymentListener
     }
 
     override fun onPause() {
         dialog?.dismiss()
         disposables.clear()
+        paymentViewModel.listener = null
         super.onPause()
     }
 
@@ -141,7 +143,12 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         }
     }
 
-    private fun onEditBillingAddress(address: BillingAddress) {
-        goTo(AccountEditBillingAddressActivity.createIntent(this, address), EDIT_ADDRESS_REQUEST_CODE)
+    /* *********************************************
+     * Listener
+     * *********************************************/
+    private val paymentListener = object : PaymentViewModel.Listener {
+        override fun onEditBillingAddress(address: BillingAddress) {
+            goTo(AccountEditBillingAddressActivity.createIntent(this@PaymentActivity, address), EDIT_ADDRESS_REQUEST_CODE)
+        }
     }
 }

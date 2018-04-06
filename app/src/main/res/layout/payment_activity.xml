@@ -8,8 +8,8 @@
     <data>
 
         <variable
-            name="billingAddressModel"
-            type="com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel"/>
+            name="viewModel"
+            type="com.intermarche.moninter.ui.checkout.PaymentViewModel"/>
     </data>
 
     <RelativeLayout
@@ -196,10 +196,13 @@
                     layout="@layout/account_address_billing"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    bind:model="@{billingAddressModel}"
-                    bind:title="@{@string/payment_billing_address}"
+                    bind:model="@{viewModel.billingAddress}"
                     app:layout_constraintTop_toBottomOf="@+id/payment_group_fees"
                     />
+
+                <View
+                    style="@style/separatorHorizontal"
+                    app:layout_constraintBottom_toBottomOf="@+id/payment_billing_address"/>
 
                 <!-- Payment -->
                 <android.support.constraint.Group

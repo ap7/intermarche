@@ -62,15 +62,14 @@ class UsualProductsViewModelTest {
         given(userProfile.getDriveStore()).willReturn(store)
         given(userSession.isSignedIn()).willReturn(true)
 
+        viewModel = instantiateUsualProductsViewModel()
+
     }
 
     @Test
     fun should_observe_usual_products() {
-        //given
-        given(usualProductsRepository.usualProducts(any(), any()))
-                .willAnswer { Single.just(listOf(product)) }
         //when
-        viewModel = instantiateUsualProductsViewModel()
+        viewModel.initContent()
 
         //then
         assertThat(viewModel.productsViewModel).hasSize(1)
@@ -85,12 +84,31 @@ class UsualProductsViewModelTest {
         given(usualProductsRepository.usualProducts(any(), any()))
                 .willAnswer { Single.just(emptyList<Product>()) }
         //when
-        viewModel = instantiateUsualProductsViewModel()
+        viewModel.initContent()
         //then
         assertThat(viewModel.productsViewModel).hasSize(0)
         assertThat(viewModel.emptyStateViewModel.get().titleRes).isEqualTo(R.string.usual_products_empty_state_title)
-        assertThat(viewModel.emptyStateViewModel.get().imageRes).isEqualTo(R.drawable.ic_cart_empty)
+        assertThat(viewModel.emptyStateViewModel.get().imageRes).isEqualTo(R.drawable.img_usual_products)
         assertThat(viewModel.emptyStateViewModel.get().infoRes).isEqualTo(R.string.usual_products_empty_state_msg)
+        assertThat(viewModel.emptyStateViewModel.get().actions.size).isEqualTo(1)
+        assertThat(viewModel.emptyStateViewModel.get().actions[0].actionRes).isEqualTo(R.string.usual_products_empty_state_action)
+    }
+
+    @Test
+    fun should_be_in_a_not_signed_state() {
+        //given
+        given(userSession.isSignedIn()).willReturn(false)
+        //when
+        viewModel.initContent()
+        //then
+        assertThat(viewModel.productsViewModel).hasSize(0)
+        assertThat(viewModel.emptyStateViewModel.get().titleRes).isEqualTo(R.string.usual_products_not_signed_state_title)
+        assertThat(viewModel.emptyStateViewModel.get().imageRes).isEqualTo(R.drawable.img_usual_products)
+        assertThat(viewModel.emptyStateViewModel.get().infoRes).isEqualTo(R.string.usual_products_not_signed_state_msg)
+        assertThat(viewModel.emptyStateViewModel.get().actions.size).isEqualTo(2)
+        assertThat(viewModel.emptyStateViewModel.get().actions[0].actionRes).isEqualTo(R.string.usual_products_not_signed_state_sign_in)
+        assertThat(viewModel.emptyStateViewModel.get().actions[1].actionRes).isEqualTo(R.string.usual_products_not_signed_state_sign_up)
+        assertThat(viewModel.emptyStateViewModel.get().actions[1].actionDescriptionRes).isEqualTo(R.string.usual_products_not_signed_state_sign_up_desc)
     }
 
     @Test
@@ -99,7 +117,7 @@ class UsualProductsViewModelTest {
         given(usualProductsRepository.usualProducts(any(), any()))
                 .willAnswer { Single.error<List<Product>>(Exception()) }
         //when
-        viewModel = instantiateUsualProductsViewModel()
+        viewModel.initContent()
         //then
         assertThat(viewModel.productsViewModel).hasSize(0)
         assertThat(viewModel.emptyStateViewModel.get().titleRes).isEqualTo(R.string.error_unexpected)
@@ -166,7 +184,6 @@ class UsualProductsViewModelTest {
     @Test
     fun should_update_shopping_cart() {
         //given
-        viewModel = instantiateUsualProductsViewModel()
         val product = product.copy(ean13 = "newProductId", initialPrice = 5.0, type = PU)
         //when
         viewModel.updateShoppingCart(product, 2)
@@ -182,7 +199,6 @@ class UsualProductsViewModelTest {
         val product = product.copy(ean13 = "newProductId", initialPrice = 5.0, type = PU)
         val expectedItem = ShoppingCart.Item(product, 10.00, 2)
         shoppingCart.addOrUpdate(product, 2)
-        viewModel = instantiateUsualProductsViewModel()
         //when
         val item = viewModel.getShoppingCartItem("newProductId")
         //then
@@ -195,7 +211,7 @@ class UsualProductsViewModelTest {
         val product = product.copy(ean13 = "newProductId", initialPrice = 5.0, type = PU)
         given(usualProductsRepository.usualProducts(any(), any()))
                 .willAnswer { Single.just(listOf(product)) }
-        viewModel = instantiateUsualProductsViewModel()
+        viewModel.initContent()
 
         //when
         viewModel.expandView(product.ean13)
@@ -211,7 +227,7 @@ class UsualProductsViewModelTest {
         val product = product.copy(ean13 = "newProductId", initialPrice = 5.0, type = PU)
         given(usualProductsRepository.usualProducts(any(), any()))
                 .willAnswer { Single.just(listOf(product)) }
-        viewModel = instantiateUsualProductsViewModel()
+        viewModel.initContent()
 
         //when
         viewModel.collapseView(product.ean13)
@@ -219,6 +235,27 @@ class UsualProductsViewModelTest {
 
         //then
         assertThat((viewModel.productsViewModel[0] as UsualProductViewModel).isExpanded.get()).isEqualTo(false)
+    }
+
+    @Test
+    fun should_track_shopping_cart_changes() {
+        //given
+        viewModel.initContent()
+        //when
+        viewModel.updateShoppingCart(product, 6)
+        //then
+        assertThat((viewModel.productsViewModel[0] as UsualProductViewModel).quantityLabel).isEqualTo("6")
+    }
+
+    @Test
+    fun should_clearing_usual_products_disposable_stop_tracking_shopping_cart_changes() {
+        //given
+        viewModel.initContent()
+        //when
+        viewModel.clearUsualProductsObserver()
+        viewModel.updateShoppingCart(product, 6)
+        //then
+        assertThat((viewModel.productsViewModel[0] as UsualProductViewModel).quantityLabel).isNotEqualTo("6")
     }
 
     private fun instantiateUsualProductsViewModel(): UsualProductsViewModel {

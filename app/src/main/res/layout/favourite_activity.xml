@@ -31,6 +31,19 @@
                     android:layout_height="match_parent"
                     android:gravity="center_vertical|end"
                     android:orientation="horizontal">
+
+                    <!-- Logo -->
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@null"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_logo_intermarche"/>
+                    <!-- View (fake one to fill space and push search and shopping cart to right) -->
+                    <android.support.v4.widget.Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1.0"/>
                     <!-- Search View -->
                     <include layout="@layout/toolbar_search"
                              visible="@{model.isSearchAvailable}"/>

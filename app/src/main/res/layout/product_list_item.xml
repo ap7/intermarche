@@ -30,7 +30,6 @@
         app:srcCompat="@drawable/ic_close"
         tools:visibility="visible"/>
 
-
     <!-- IMAGE -->
 
     <!-- Product Image-->
@@ -39,11 +38,12 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:contentDescription="@null"
-        app:layout_constraintBottom_toTopOf="@+id/search_result_cell_image_hor_guideline"
-        app:layout_constraintEnd_toStartOf="@+id/search_result_cell_image_ver_guideline"
+        app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
+        app:layout_constraintEnd_toEndOf="@+id/search_result_cell_image_ver_guideline"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/search_result_cell_quickview_close"
-        app:layout_goneMarginTop="10dp"/>
+        app:layout_goneMarginTop="10dp"
+        tools:src="@android:drawable/ic_menu_gallery"/>
 
     <!-- Volume -->
     <TextView
@@ -92,6 +92,7 @@
               android:layout_height="wrap_content"
               android:background="@drawable/product_more_details_label_shape"
               android:text="@string/search_product_see_details"
+              android:visibility="gone"
               app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
               app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"/>
 
@@ -99,9 +100,8 @@
     <include android:id="@+id/search_result_cell_benefit"
              style="@style/AppTheme.Benefit"
              layout="@layout/benefit_view"
-             android:visibility="invisible"
-             app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
-             app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"/>
+             tools:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
+             tools:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"/>
 
 
     <!-- PRICE -->
@@ -128,7 +128,7 @@
         app:layout_constraintEnd_toStartOf="@id/search_result_cell_description_guideline"
         tools:text="3,60 €"/>
 
-    <!-- Volume Price -->
+    <!-- Price / Unit -->
     <TextView
         android:id="@+id/search_result_cell_volume_price"
         style="@style/AppTheme.TextAppearence.ProductCell.VolumePrice"
@@ -149,7 +149,8 @@
         android:foreground="?attr/selectableItemBackground"
         app:layout_constraintBottom_toTopOf="@+id/search_result_cell_benefit_description"
         app:layout_constraintEnd_toEndOf="parent"
-        app:srcCompat="@drawable/ic_cart_add"/>
+        app:srcCompat="@drawable/ic_cart_add"
+        tools:visibility="invisible"/>
 
     <!-- Shopping Cart Button / Quantity -->
     <TextView
@@ -201,7 +202,7 @@
         app:layout_constraintStart_toStartOf="@id/search_result_cell_description"
         app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
         app:layout_constraintTop_toTopOf="@+id/search_result_cell_cart_button"
-        tools:visibility="visible"/>
+        tools:visibility="gone"/>
 
 
     <!-- PROMO DESCRIPTION -->
@@ -211,24 +212,15 @@
         style="@style/AppTheme.TextAppearence.ProductCell.BenefitDescription"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingTop="@dimen/value_16dp"
-        android:layout_marginStart="@dimen/value_8dp"
         android:layout_marginEnd="@dimen/value_16dp"
+        android:layout_marginStart="@dimen/value_8dp"
+        android:paddingTop="@dimen/value_16dp"
         android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@+id/search_result_cell_benefit"
-        tools:visibility="visible"
-        tools:text="Soit 2,55 euros de remise immédiate jusqu'au 20/04/1982. Le prix affiché tient compte de la réduction."/>
+        tools:text="Soit 2,55 euros de remise immédiate jusqu'au 20/04/1982. Le prix affiché tient compte de la réduction."
+        tools:visibility="visible"/>
 
     <!-- SPACES & GUIDELINES -->
-
-    <!-- Used to expand cell -->
-    <Space android:id="@+id/space_quickview_promo_label"
-           android:layout_width="100dp"
-           android:layout_height="50dp"
-           android:visibility="gone"
-           app:layout_constraintBottom_toBottomOf="parent"
-           app:layout_constraintStart_toStartOf="parent"
-           app:layout_constraintTop_toBottomOf="@+id/search_result_cell_image"/>
 
     <!-- Used to align product Image & Volume on right -->
     <android.support.constraint.Guideline
@@ -236,7 +228,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        app:layout_constraintGuide_begin="@dimen/product_cell_image_normal_width"/>
+        tools:layout_constraintGuide_begin="@dimen/product_cell_image_normal_width"/>
 
     <!-- Used to align product Image & Volume on bottom -->
     <android.support.constraint.Guideline
@@ -244,7 +236,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_begin="@dimen/product_cell_image_normal_height"/>
+        tools:layout_constraintGuide_begin="@dimen/product_cell_image_normal_height"/>
 
     <!-- Used to align description on right -->
     <android.support.constraint.Guideline

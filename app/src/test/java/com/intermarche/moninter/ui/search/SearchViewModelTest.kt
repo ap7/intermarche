@@ -32,7 +32,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
 import org.mockito.BDDMockito.never
-import org.mockito.BDDMockito.times
 import org.mockito.BDDMockito.verify
 import org.mockito.Mock
 import org.mockito.Mockito
@@ -207,7 +206,7 @@ class SearchViewModelTest {
             value[0].run {
                 description.toString() == "labeyrie - Saumon fumé BIO"
                         && price.toString() == "7,43 €"
-                        && unitMeasurePrice == "7,43 €/Kilo"
+                        && pricePerUnit == "7,43 €/Kilo"
             }
         }
         observer.assertNotComplete()

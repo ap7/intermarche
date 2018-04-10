@@ -16,7 +16,7 @@ import java.util.Locale
 
 
 fun observeShoppingCartForToolbar(userPreferences: LocalPreferences,
-                                  shoppingCart: ShoppingCart): Observable<ToolbarShoppingCartSummary.Model> = Observable.create<Store> { emitter ->
+                                  shoppingCart: ShoppingCart, locale: Locale = Locale.getDefault()): Observable<ToolbarShoppingCartSummary.Model> = Observable.create<Store> { emitter ->
     userPreferences.getDriveStore()?.let(emitter::onNext) ?: emitter.onError(StoreNotFoundException())
 }
         .flatMap { store ->
@@ -24,7 +24,7 @@ fun observeShoppingCartForToolbar(userPreferences: LocalPreferences,
                 shoppingCart.asObservable()
                         .map { (price, count, _) ->
                             if (count == 0) EmptyCart
-                            else FilledCart(PriceFormatter.format(Locale.getDefault(), currency, price), count)
+                            else FilledCart(PriceFormatter.format(locale, currency, price), count)
                         }
             } else {
                 Observable.just(UnavailableCart)

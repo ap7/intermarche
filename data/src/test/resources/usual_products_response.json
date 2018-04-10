@@ -1,0 +1,63 @@
+[
+{  
+      "idProduit":"3250390564843",
+      "produitEan13":"3250390564843",
+      "typeProduit":{  
+         "code":"PUP",
+         "value":"Pièce avec poids"
+      },
+      "unitePrixVente":{  
+         "value":"€/Kg"
+      },
+      "pviIncrement":1,
+      "capacite":400,
+      "qteMaxPanier":3,
+      "marque":"Fiorini",
+      "libelle":"Di Pierra - Pizza Royale jambon/champignons/mozzarella",
+      "conditionnement":"la pizza de 400 g",
+      "prix":0.8900,
+      "images":[  
+         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/23AB506D93A0137E7A12B129C0FB7FC6.jpg"
+      ],
+      "privateData":"{\"nfProductId\":19431}",
+      "prixBarre":1.8800,
+      "prixKg":2.2300,
+      "stock":999999,
+      "favori":false,
+      "precommande":false,
+      "collectorPartenaire":false,
+      "libelleVignette":null,
+      "vignetteCollector":0,
+      "pictoCollector":null,
+      "origine":null,
+      "grammage":null,
+      "pictogrammes":[  
+         {  
+            "idPicto":7636,
+            "idCategorie":10,
+            "libelleCategorie":"Type de stockage",
+            "image":"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/9617.png",
+            "idZone":1,
+            "infoBulle":"A conserver au congélateur"
+         }
+      ],
+      "avantages":[  
+         {  
+            "id":null,
+            "dateFin":1577919599,
+            "remise":0.9900,
+            "maxDeclenchement":3,
+            "dateDebut":1451602800,
+            "categorie":"RI",
+            "type":"DEVISE"
+         }
+      ],
+      "poidsMinimum":400,
+      "idUnivers":262,
+      "idRayon":2775,
+      "idFamille":3497,
+      "idSousFamille":0,
+      "compatibleConsigne":true,
+      "titreCategorie":"Dans mon congélo"
+   }
+]

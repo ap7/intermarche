@@ -31,17 +31,8 @@ fun List<Product>.combineWithShoppingCart(shoppingCart: ShoppingCart, locale: Lo
             .doOnNext { Timber.i("New ShoppingCart ") }
     return Observables.combineLatest(shoppingCartObservable, Observable.just(this))
             .flatMap { (shoppingCart, products) ->
-                val models = products.map { product ->
-                    val item = shoppingCart[product.ean13]
-                    val quantity = item?.quantityIncrementCount ?: 0
-                    val quantityLabel = item?.getQuantityLabel(locale) ?: ""
-                    val description = product.decorateLabel
-                    val initialPrice = if (product.hasUnitDiscount) PriceFormatter.format(locale, currency, product.initialPrice) else null
-                    val price = product.decoratePrice(resources, locale)
-                    val unitMeasurePrice = product.toPricePerUnitLabel(locale)
-                    val benefit = product.benefit?.toUiBenefit(resources, locale, currency)
-                    val benefitDescription = product.benefit?.toDescription(locale, resources)
-                    ProductCellLayout.Model(product, quantity, quantityLabel, description, price, initialPrice, unitMeasurePrice, benefit, benefitDescription)
+                val models = products.map {
+                    it.toCellModel(shoppingCart[it.ean13], locale = locale, resources = resources)
                 }
                 Observable.just(models)
             }
@@ -74,4 +65,16 @@ fun Benefit.toDescription(locale: Locale, resources: AndroidResources): String =
     is ProspectusBenefit -> resources.getString(R.string.benefit_prospectus_description,
                                                 DateFormatter.format(expirationDate))
     else -> throw IllegalArgumentException("Unknown Benefit type $this")
+}
+
+fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resources: AndroidResources): ProductCellLayout.Model {
+    return ProductCellLayout.Model(this,
+                                   quantity = item?.quantityIncrementCount ?: 0,
+                                   quantityLabel = item?.getQuantityLabel(locale) ?: "",
+                                   description = decorateLabel,
+                                   price = decoratePrice(resources, locale),
+                                   priceOrigin = if (hasUnitDiscount) PriceFormatter.format(locale, currency, initialPrice) else null,
+                                   pricePerUnit = toPricePerUnitLabel(locale),
+                                   benefit = benefit?.toUiBenefit(resources, locale, currency),
+                                   benefitDescription = benefit?.toDescription(locale, resources))
 }

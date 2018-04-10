@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.utils.databinding
 
 import android.databinding.BindingAdapter
+import android.databinding.BindingMethod
+import android.databinding.BindingMethods
 import android.graphics.Typeface
 import android.support.annotation.ColorRes
 import android.support.annotation.DrawableRes
@@ -16,7 +18,7 @@ fun setBold(view: TextView, bold: Boolean) {
 
 @BindingAdapter("textRes")
 fun setTextResource(view: TextView, @StringRes stringRes: Int) {
-    if(stringRes == 0) {
+    if (stringRes == 0) {
         view.text = ""
     } else {
         view.setText(stringRes)
@@ -32,3 +34,7 @@ fun drawableRes(view: TextView, @DrawableRes left: Int?, @DrawableRes top: Int?,
 fun textColorRes(view: TextView, @ColorRes colorRes: Int) {
     view.setTextColor(ContextCompat.getColor(view.context, colorRes))
 }
+
+
+@BindingMethods(BindingMethod(type = TextView::class, attribute = "maxLines", method = "setMaxLines"))
+class TextViewExtensionsExtensions

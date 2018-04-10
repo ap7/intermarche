@@ -1,5 +1,8 @@
 package com.intermarche.moninter.ui.favourite
 
+import android.arch.lifecycle.Lifecycle
+import android.arch.lifecycle.LifecycleObserver
+import android.arch.lifecycle.OnLifecycleEvent
 import android.arch.lifecycle.ViewModel
 import android.content.Context
 import android.databinding.ObservableArrayList
@@ -37,12 +40,12 @@ import java.util.Locale
 
 class UsualProductsViewModel(
         context: Context,
-        val userSession: UserSession,
+        private val userSession: UserSession,
         private val resources: AndroidResources,
         private val userProfile: UserProfile,
         private val shoppingCart: ShoppingCart,
         private val usualProductsRepository: ProductSearchRepository,
-        private val locale: Locale = Locale.getDefault()) : ViewModel() {
+        private val locale: Locale = Locale.getDefault()) : ViewModel(), LifecycleObserver {
 
     //================================================
     // Listener
@@ -82,6 +85,7 @@ class UsualProductsViewModel(
         observeShoppingCart()
     }
 
+    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun initContent() {
         if (userSession.isSignedIn()) observesUalProducts() else displayNotSignedInState()
     }
@@ -140,7 +144,7 @@ class UsualProductsViewModel(
 
     private fun handleError(error: Throwable) {
         Timber.e(error)
-        emptyStateViewModel.set(EmptyStateViewModel(error.toCommonErrorStringRes(),
+        emptyStateViewModel.set(EmptyStateViewModel(titleRes = error.toCommonErrorStringRes(),
                                                     actions = listOf(ActionViewModel(actionRes = R.string.retry, onClick = { observesUalProducts() }))))
     }
 
@@ -177,6 +181,7 @@ class UsualProductsViewModel(
         productsViewModel.clear()
     }
 
+    @OnLifecycleEvent(Lifecycle.Event.ON_PAUSE)
     fun clearUsualProductsObserver() {
         usualProductsDisposable.clear()
     }

@@ -9,45 +9,39 @@
             type="com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel"/>
     </data>
 
-    <ScrollView
+    <LinearLayout
+        visible="@{model != null}"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/value_24dp">
 
-        <LinearLayout
-            visible="@{model != null}"
+        <TextView
+            drawableTopRes="@{model.imageRes}"
+            textRes="@{model.titleRes}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="@dimen/value_24dp">
+            android:drawablePadding="@dimen/value_24dp"
+            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+            tools:drawableTop="@drawable/img_warning"
+            tools:text="État vide : pas de données"/>
 
-            <TextView
-                drawableTopRes="@{model.imageRes}"
-                textRes="@{model.titleRes}"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:drawablePadding="@dimen/value_24dp"
-                android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-                tools:drawableTop="@drawable/img_warning"
-                tools:text="État vide : pas de données"/>
+        <TextView
+            textRes="@{model.infoRes}"
+            visible="@{model.infoRes != null}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_8dp"
+            tools:text="Il n'y a pas de données pour le moment."/>
 
-            <TextView
-                textRes="@{model.infoRes}"
-                visible="@{model.infoRes != null}"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/value_8dp"
-                tools:text="Il n'y a pas de données pour le moment."/>
+        <LinearLayout
+            autobind="@{model.actions}"
+            visible="{!model.actions.isEmpty()}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_40dp"
+            android:orientation="vertical"/>
 
-            <LinearLayout
-                autobind="@{model.actions}"
-                visible="{!model.actions.isEmpty()}"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/value_40dp"
-                android:orientation="vertical"/>
-
-        </LinearLayout>
-
-    </ScrollView>
+    </LinearLayout>
 
 </layout>

@@ -73,7 +73,6 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
 
     override fun onResume() {
         super.onResume()
-        viewModel.initContent()
         viewModel.listener = listener
         tagManager.sendFavouritesBottomBarNavigationTag()
     }
@@ -82,7 +81,6 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
         dialog?.dismiss()
         dialog = null
         viewModel.listener = null
-        viewModel.clearUsualProductsObserver()
         super.onPause()
     }
 

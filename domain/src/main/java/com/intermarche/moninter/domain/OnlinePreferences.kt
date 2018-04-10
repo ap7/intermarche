@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.Store
+import io.reactivex.Observable
 
 interface OnlinePreferences {
 
@@ -13,6 +14,7 @@ interface OnlinePreferences {
 
     fun saveAccount(account: Account)
     fun getAccount(): Account?
+    fun observeAccount(): Observable<Account>
     fun removeAccount()
     fun containsAccount(): Boolean
 

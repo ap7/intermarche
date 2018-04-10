@@ -148,6 +148,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                 .toCompletable()
     }
 
+
     class CheckoutFormModel(val driveStore: Store, var orderPhoneNumber: String?, val country: Account.Country) {
         var checkoutInstructions: String? = null
         var orderPhoneOptin: Boolean = false

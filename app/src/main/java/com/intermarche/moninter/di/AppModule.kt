@@ -82,6 +82,7 @@ import com.intermarche.moninter.ui.account.management.address.AccountEditShippin
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
 import com.intermarche.moninter.ui.account.signup.OptinValue
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
+import com.intermarche.moninter.ui.checkout.PaymentViewModelFactory
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
@@ -528,4 +529,8 @@ class AppModule(private val application: Application) {
         return NotificationsViewModelFactory(updateOptInsUseCase, userPreferences, optInValues)
     }
 
+    @Provides
+    fun providePaymentViewModelFactory(userProfile: UserProfile) : PaymentViewModelFactory {
+        return PaymentViewModelFactory(userProfile)
+    }
 }

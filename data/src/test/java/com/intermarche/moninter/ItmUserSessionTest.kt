@@ -22,6 +22,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import io.reactivex.Observable
 import io.reactivex.schedulers.Schedulers
 import io.reactivex.subjects.BehaviorSubject
 import net.openid.appauth.AuthState
@@ -200,6 +201,10 @@ class ItmUserSessionTest {
 
         override fun getAccount(): Account? {
             TODO("not implemented getAccount") //To change body of created functions use File | Settings | File Templates.
+        }
+
+        override fun observeAccount(): Observable<Account> {
+            throw IllegalStateException("Not implemented !")
         }
 
         override fun removeAccount() {

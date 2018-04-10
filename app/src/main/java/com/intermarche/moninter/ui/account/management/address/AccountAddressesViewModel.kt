@@ -3,8 +3,6 @@ package com.intermarche.moninter.ui.account.management.address
 import android.arch.lifecycle.ViewModel
 import android.databinding.ObservableArrayList
 import android.databinding.ObservableBoolean
-import android.support.annotation.VisibleForTesting
-import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.R.string
@@ -17,7 +15,6 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
-import com.intermarche.moninter.ui.checkout.shipping.UserAddressViewModel
 import com.intermarche.moninter.ui.mapState
 import com.intermarche.moninter.ui.shared.viewmodel.ActionListHeaderViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
@@ -143,18 +140,3 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
     }
 }
 
-class BillingUserAddressViewModel(@VisibleForTesting val rawAddress: BillingAddress, private val onEditAddress: (BillingAddress) -> Unit,
-                                  override val layout: Int = R.layout.account_address_billing, override val variable: Int = BR.model) : AutobindedViewModel {
-    val address = rawAddress.address
-    val city = rawAddress.city
-    val country = rawAddress.country.label
-
-    fun onEditAddress() = onEditAddress(rawAddress)
-}
-
-class ShippingUserAddressViewModel(private val rawAddress: UserAddress, private val onEditAddress: (UserAddress) -> Unit,
-                                   override val layout: Int = R.layout.account_address_shipping, override val variable: Int = BR.model) : AutobindedViewModel {
-    val address: UserAddressViewModel = UserAddressViewModel(rawAddress)
-
-    fun onEditAddress() = onEditAddress(rawAddress)
-}

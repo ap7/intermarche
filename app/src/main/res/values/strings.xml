@@ -533,10 +533,14 @@
     <string name="store_locator_store_update_toast">Votre magasin préféré a été mis à jour</string>
 
     <!-- Usual products -->
-    <string name="usual_products_empty_state_msg">Ici, vous retrouverez vos produits habituels</string>
-    <string name="usual_products_empty_state_title">Vous n\'avez pas encore de produit habituels.</string>
-    <string name="usual_products_not_signed_state_title">Ici, vous retrouverez vos produits habituels</string>
-    <string name="usual_products_not_signed_state_msg">Connectez vous àvotre compte pour retrouver vos produits habituels.</string>
+    <string name="usual_products_empty_state_action">Commencer mes courses</string>
+    <string name="usual_products_empty_state_msg">Ici, retrouvez la liste des produits que vous achetez le plus souvent et gagnez du temps sur vos prochaines courses</string>
+    <string name="usual_products_empty_state_title">Mes produits habituels</string>
+    <string name="usual_products_not_signed_state_title">Mes produits habituels</string>
+    <string name="usual_products_not_signed_state_sign_in">Me connecter</string>
+    <string name="usual_products_not_signed_state_sign_up">Créer un compte</string>
+    <string name="usual_products_not_signed_state_sign_up_desc">Pas encore de compte\u00a0?</string>
+    <string name="usual_products_not_signed_state_msg">Ici, retrouvez la liste des produits que vous achetez le plus souvent et gagnez du temps sur vos prochaines courses.</string>
 
     <!-- Validation -->
     <string name="validation_error_country">Veuillez sélectionner un pays dans la liste</string>

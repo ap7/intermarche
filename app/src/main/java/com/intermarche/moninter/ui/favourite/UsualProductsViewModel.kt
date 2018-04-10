@@ -27,7 +27,6 @@ import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
-import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
@@ -38,7 +37,7 @@ import java.util.Locale
 
 class UsualProductsViewModel(
         context: Context,
-        userSession: UserSession,
+        val userSession: UserSession,
         private val resources: AndroidResources,
         private val userProfile: UserProfile,
         private val shoppingCart: ShoppingCart,
@@ -54,6 +53,9 @@ class UsualProductsViewModel(
         fun onQuickViewClose(productId: String)
         fun onShoppingCartClick(model: ProductCellLayout.Model)
         fun onShoppingCartQuantityClick(model: ProductCellLayout.Model)
+        fun onSignInClick()
+        fun onSignUpClick()
+        fun onStartShoppingClick()
     }
 
     //================================================
@@ -71,19 +73,17 @@ class UsualProductsViewModel(
 
     private val viewsExpanded = mutableSetOf<String>()
 
-    val compositeDisposable = CompositeDisposable()
+    private val compositeDisposable = CompositeDisposable()
+
+    private val usualProductsDisposable = CompositeDisposable()
 
     init {
         observeSearchAvailability()
         observeShoppingCart()
-        if (userSession.isSignedIn()) {
-            emptyStateViewModel.set(null)
-            getUsualProducts()
-        } else {
-            emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.usual_products_not_signed_state_title,
-                                                        imageRes = R.drawable.ic_cart_empty,
-                                                        infoRes = R.string.usual_products_not_signed_state_msg))
-        }
+    }
+
+    fun initContent() {
+        if (userSession.isSignedIn()) observesUalProducts() else displayNotSignedInState()
     }
 
     fun expandView(productId: String) {
@@ -110,16 +110,15 @@ class UsualProductsViewModel(
                            { error -> Timber.w(error) })
     }
 
-    fun updateShoppingCart(product: Product, newQuantity: Int) = shoppingCart.update(product, newQuantity)
-    fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
-
-
-    private fun getUsualProducts() {
-        compositeDisposable += usualProductsRepository.usualProducts(accountId = userProfile.getAuthProfile()!!.accountId,
-                                                                     storeId = userProfile.getDriveStore()!!.id)
+    private fun observesUalProducts() {
+        usualProductsDisposable.clear()
+        usualProductsDisposable += usualProductsRepository.usualProducts(accountId = userProfile.getAuthProfile()!!.accountId,
+                                                                         storeId = userProfile.getDriveStore()!!.id)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .doOnSubscribe { isLoading.set(true) }
+                .doOnSubscribe {
+                    isLoading.set(true)
+                }
                 .doFinally { isLoading.set(false) }
                 .toObservable()
                 .switchMap { it.combineWithShoppingCart(shoppingCart = shoppingCart, resources = resources, locale = locale) }
@@ -127,38 +126,73 @@ class UsualProductsViewModel(
     }
 
     private fun updateProducts(productCellModels: List<ProductCellLayout.Model>) {
-        productsViewModel.clear()
         if (productCellModels.isEmpty()) {
-            emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.usual_products_empty_state_title,
-                                                        imageRes = R.drawable.ic_cart_empty,
-                                                        infoRes = R.string.usual_products_empty_state_msg))
+            displayEmptyState()
         } else {
+            clearContent()
             productsViewModel.addAll(productCellModels.map {
                 UsualProductViewModel(cellModel = it,
                                       isExpanded = ObservableBoolean(viewsExpanded.contains(it.product.ean13)),
                                       listener = listener)
             })
-            emptyStateViewModel.set(null)
         }
     }
 
     private fun handleError(error: Throwable) {
         Timber.e(error)
         emptyStateViewModel.set(EmptyStateViewModel(error.toCommonErrorStringRes(),
-                                                    actions = listOf(ActionViewModel(actionRes = R.string.retry, onClick = { getUsualProducts() }))))
+                                                    actions = listOf(ActionViewModel(actionRes = R.string.retry, onClick = { observesUalProducts() }))))
     }
 
+    fun updateShoppingCart(product: Product, newQuantity: Int) = shoppingCart.update(product, newQuantity)
+
+    fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
+
+    private fun displayEmptyState() {
+        productsViewModel.clear()
+        emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.usual_products_empty_state_title,
+                                                    imageRes = R.drawable.img_usual_products,
+                                                    infoRes = R.string.usual_products_empty_state_msg,
+                                                    actions = listOf(ActionViewModel(actionRes = R.string.usual_products_empty_state_action,
+                                                                                     onClick = { listener?.onStartShoppingClick() },
+                                                                                     isPrimary = true))))
+    }
+
+    private fun displayNotSignedInState() {
+        productsViewModel.clear()
+        emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.usual_products_not_signed_state_title,
+                                                    imageRes = R.drawable.img_usual_products,
+                                                    infoRes = R.string.usual_products_not_signed_state_msg,
+                                                    actions = listOf(ActionViewModel(actionRes = R.string.usual_products_not_signed_state_sign_in,
+                                                                                     onClick = { listener?.onSignInClick() },
+                                                                                     isPrimary = true),
+                                                                     ActionViewModel(actionRes = R.string.usual_products_not_signed_state_sign_up,
+                                                                                     onClick = { listener?.onSignUpClick() },
+                                                                                     isPrimary = false,
+                                                                                     actionDescriptionRes = R.string.usual_products_not_signed_state_sign_up_desc))))
+    }
+
+    private fun clearContent() {
+        emptyStateViewModel.set(null)
+        productsViewModel.clear()
+    }
+
+    fun clearUsualProductsObserver() {
+        usualProductsDisposable.clear()
+    }
     //================================================
     // Lifecycle
     //================================================
 
     override fun onCleared() {
-        super.onCleared()
+        usualProductsDisposable.clear()
         compositeDisposable.clear()
+        super.onCleared()
     }
 
 
 }
+
 @Suppress("UNUSED_PARAMETER")
 class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
                             val listener: UsualProductsViewModel.UsualProductsListener?,
@@ -198,6 +232,7 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
         isExpanded.set(true)
         isBenefitDescriptionVisible.set(!cellModel.benefitDescription.isNullOrBlank())
     }
+
 
     fun onQuickViewClose(view: View? = null) {
         listener?.onQuickViewClose(cellModel.product.ean13)

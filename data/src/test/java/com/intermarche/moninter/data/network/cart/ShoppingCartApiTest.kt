@@ -39,7 +39,9 @@ class ShoppingCartApiTest {
         mockServer.setDispatcher { request -> dispatchSynchronize(request, "shopping_cart_synchronize_response.json") }
         val observer = TestObserver<ShoppingCartSynchronizeResponseJson.ShoppingCartJson>()
         // When
-        api.synchronize(ShoppingCartSynchronizeRequestJson(shoppingCart = null, events = listOf())).subscribe(observer)
+        api.synchronize(ShoppingCartSynchronizeRequestJson(shoppingCart = null,
+                                                           events = listOf(),
+                                                           valorize = true)).subscribe(observer)
         // Then
         observer.assertValueCount(1)
         observer.assertValue { response -> response == data.json.responseCart1 }
@@ -58,7 +60,8 @@ class ShoppingCartApiTest {
         // When
         api.synchronize(ShoppingCartSynchronizeRequestJson(
                 shoppingCart = data.json.requestShoppingCart1,
-                events = listOf(data.json.event1, data.json.event2, data.json.event3, data.json.event4))).subscribe(observer)
+                events = listOf(data.json.event1, data.json.event2, data.json.event3, data.json.event4),
+                valorize = true)).subscribe(observer)
         // Then
         val requestBody = request?.body?.readUtf8()
         JSONAssert.assertEquals(readStringContentFile("shopping_cart_synchronize_request.json"), requestBody, true)

@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.cart.view
 
-import com.intermarche.moninter.ui.cart.UiCartItem
+import com.intermarche.moninter.ui.cart.UiCart
 import com.intermarche.moninter.ui.cart.UiUniverse
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.EMPTY
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.FILLED
@@ -16,22 +16,18 @@ class ShoppingCartView(private val filledView: FilledCartView,
 
     var state = UNDEFINED
 
-    fun setData(price: String,
-                count: String,
-                items: Collection<UiCartItem>,
+    fun setData(shoppingCart: UiCart,
                 universes: List<UiUniverse>,
                 eCommerceAvailable: Boolean) {
-        updateViews(price, count, items, universes, eCommerceAvailable)
+        updateViews(shoppingCart, universes, eCommerceAvailable)
     }
 
-    private fun updateViews(price: String,
-                            count: String,
-                            items: Collection<UiCartItem>,
+    private fun updateViews(shoppingCart: UiCart,
                             universes: List<UiUniverse>,
                             eCommerceAvailable: Boolean) {
 
         if (!eCommerceAvailable) changeState(NO_ECOMMERCE)
-        else if (items.isEmpty()) changeState(EMPTY)
+        else if (shoppingCart.items.isEmpty()) changeState(EMPTY)
         else changeState(FILLED)
 
         when (state) {
@@ -41,8 +37,8 @@ class ShoppingCartView(private val filledView: FilledCartView,
             UNDEFINED -> Unit
         }
 
-        filledView.setData(items, universes)
-        footerView.update(price, count)
+        filledView.setData(shoppingCart, universes)
+        footerView.update(shoppingCart.price, shoppingCart.itemCount)
     }
 
     private fun showShoppingCartContent() {

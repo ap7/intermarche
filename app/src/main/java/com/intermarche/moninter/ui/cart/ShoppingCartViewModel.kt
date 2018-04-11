@@ -9,13 +9,13 @@ import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.ShoppingCartOpening
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Completable
@@ -31,27 +31,26 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                             private val locale: Locale,
                             private val syncAccountInteractor: SyncAccountInteractor,
                             appLifecycleSyncer: AppLifecycleSyncer,
-                            private val productCategoryRepository: ProductCategoryRepository) {
+                            private val productCategoryRepository: ProductCategoryRepository,
+                            private val androidResources: AndroidResources) {
 
     init {
         if (isUserSignedIn()) appLifecycleSyncer.processLifecycleEvent(ShoppingCartOpening())
     }
 
-    fun observeShoppingCart(): Observable<ShoppingCartModel> = Observables.combineLatest(shoppingCart.asObservable(),
-                                                                                         productCategoryRepository.observeUniverses())
+    fun observeShoppingCart(): Observable<Pair<UiCart, List<UiUniverse>>> = Observables.combineLatest(shoppingCart.asObservable(),
+                                                                                                      productCategoryRepository.observeUniverses())
             .map { (shoppingCart, universes) ->
-                ShoppingCartModel(PriceFormatter.format(locale, currency, shoppingCart.price),
-                                  shoppingCart.itemCount,
-                                  shoppingCart.products,
-                                  universes.map { it.toUiUniverse() })
+                Pair(shoppingCart.toUiCart(locale, currency, androidResources, userProfile.hasLoyaltyCard()),
+                     universes.map { it.toUiUniverse() })
             }
 
     fun deleteFromShoppingCart(product: Product) {
-        shoppingCart.delete(product)
+        shoppingCart.delete(product, needsValorization = true)
     }
 
     fun addOrUpdateToShoppingCart(product: Product, quantity: Int) {
-        shoppingCart.addOrUpdate(product, quantity)
+        shoppingCart.addOrUpdate(product, quantity, needsValorization = true)
     }
 
     fun clearShoppingCart() {
@@ -79,11 +78,6 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
         return ShoppingCartSummary(shoppingCart.totalPrice,
                                    shoppingCart.countTotal)
     }
-
-    data class ShoppingCartModel(val priceLabel: String,
-                                 val itemCount: Int,
-                                 val products: Collection<Item>,
-                                 val universes: List<UiUniverse>)
 
     class MinimumOrderAmountNotReachedException(minDeliveryAmount: String) : BusinessException(minDeliveryAmount)
     class NoDeliveryOptionsException : BusinessException()

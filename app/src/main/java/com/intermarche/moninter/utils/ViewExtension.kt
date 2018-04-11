@@ -3,6 +3,7 @@ package com.intermarche.moninter.utils
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.content.res.TypedArray
+import android.graphics.drawable.Drawable
 import android.support.annotation.DrawableRes
 import android.support.annotation.PluralsRes
 import android.support.annotation.StringRes
@@ -246,25 +247,50 @@ fun <T : View> T.observeClicks(): Observable<T> {
 fun Toolbar.removeNavigationOnClickListener() = setNavigationOnClickListener(null)
 
 // TextView
-fun TextView.setDrawableLeft(@DrawableRes drawableRes: Int) {
-    val compoundDrawables = compoundDrawables
-    setCompoundDrawablesWithIntrinsicBounds(context.getDrawable(drawableRes), compoundDrawables[1], compoundDrawables[2], compoundDrawables[3])
+
+fun TextView.setDrawableLeft(@DrawableRes drawableRes: Int?) {
+    drawableLeft = drawableRes?.let { context.getDrawable(it) }
 }
 
-fun TextView.setDrawableTop(@DrawableRes drawableRes: Int) {
-    val compoundDrawables = compoundDrawables
-    setCompoundDrawablesWithIntrinsicBounds(compoundDrawables[0], context.getDrawable(drawableRes), compoundDrawables[2], compoundDrawables[3])
+var TextView.drawableLeft: Drawable?
+    get() = compoundDrawables[0]
+    set(value) {
+        val compoundDrawables = compoundDrawables
+        setCompoundDrawablesWithIntrinsicBounds(value, compoundDrawables[1], compoundDrawables[2], compoundDrawables[3])
+    }
+
+fun TextView.setDrawableTop(@DrawableRes drawableRes: Int?) {
+    drawableTop = drawableRes?.let { context.getDrawable(it) }
 }
 
-fun TextView.setDrawableRight(@DrawableRes drawableRes: Int) {
-    val compoundDrawables = compoundDrawables
-    setCompoundDrawablesWithIntrinsicBounds(compoundDrawables[0], compoundDrawables[1], context.getDrawable(drawableRes), compoundDrawables[3])
+var TextView.drawableTop: Drawable?
+    get() = compoundDrawables[1]
+    set(value) {
+        val compoundDrawables = compoundDrawables
+        setCompoundDrawablesWithIntrinsicBounds(compoundDrawables[0], value, compoundDrawables[2], compoundDrawables[3])
+    }
+
+fun TextView.setDrawableRight(@DrawableRes drawableRes: Int?) {
+    drawableRight = drawableRes?.let { context.getDrawable(it) }
 }
 
-fun TextView.setDrawableBottom(@DrawableRes drawableRes: Int) {
-    val compoundDrawables = compoundDrawables
-    setCompoundDrawablesWithIntrinsicBounds(compoundDrawables[0], compoundDrawables[1], compoundDrawables[2], context.getDrawable(drawableRes))
+var TextView.drawableRight: Drawable?
+    get() = compoundDrawables[2]
+    set(value) {
+        val compoundDrawables = compoundDrawables
+        setCompoundDrawablesWithIntrinsicBounds(compoundDrawables[0], compoundDrawables[1], value, compoundDrawables[3])
+    }
+
+fun TextView.setDrawableBottom(@DrawableRes drawableRes: Int?) {
+    drawableBottom = drawableRes?.let { context.getDrawable(it) }
 }
+
+var TextView.drawableBottom: Drawable?
+    get() = compoundDrawables[3]
+    set(value) {
+        val compoundDrawables = compoundDrawables
+        setCompoundDrawablesWithIntrinsicBounds(compoundDrawables[0], compoundDrawables[1], compoundDrawables[2], value)
+    }
 
 /**
  * Apply a quantity string to the [TextView], with the patch of zero value.

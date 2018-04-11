@@ -59,5 +59,13 @@
       },
       "quantity": 1
     }
-  ]
+  ],
+  "valorisation": {
+    "montantTotalBRI": 2.02,
+    "statutCalculBRI": "SUCCESS",
+    "montantTotalFID": 1.01,
+    "statutCalculFID": "SUCCESS",
+    "collectors": [],
+    "statutCalculCollectors": "SUCCESS"
+  }
 }

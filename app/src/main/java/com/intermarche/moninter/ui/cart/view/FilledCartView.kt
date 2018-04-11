@@ -10,6 +10,8 @@ import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.ui.cart.UiBenefits
+import com.intermarche.moninter.ui.cart.UiCart
 import com.intermarche.moninter.ui.cart.UiCartItem
 import com.intermarche.moninter.ui.cart.UiUniverse
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
@@ -18,13 +20,18 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.SwipeDismissCallbacks
+import com.intermarche.moninter.utils.drawableLeft
+import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.tint
 import com.intermarche.moninter.utils.unsafeLazy
 
 class FilledCartView(private val view: RecyclerView,
                      modifyItemQuantity: (ShoppingCart.Item) -> Unit,
-                     deleteItem: (ShoppingCart.Item) -> Unit) {
+                     deleteItem: (ShoppingCart.Item) -> Unit,
+                     showLoyaltyDialog: () -> Unit) {
 
     private val cartAdapter by unsafeLazy {
         val itemViewCallbacks = object : CartItemView.Callbacks {
@@ -34,12 +41,13 @@ class FilledCartView(private val view: RecyclerView,
         ArrayAdapter<Item>(MixedDelegate(
                 Binder<Item, UiCartItem>(R.id.type_shopping_cart_item,
                                          R.layout.shopping_cart_list_item,
-                                         { view -> CartItemView(view, itemViewCallbacks) }
-                ),
+                                         { view -> CartItemView(view, itemViewCallbacks) }),
                 Binder<Item, Header>(R.id.type_shopping_cart_header,
                                      R.layout.shopping_cart_list_header,
-                                     { view -> HeaderView(view) }
-                )
+                                     ::HeaderView),
+                Binder<Item, UiBenefits>(R.id.type_shopping_cart_benefits,
+                                         R.layout.shopping_cart_list_benefits,
+                                         { view -> BenefitsView(view, showLoyaltyDialog) })
         )).also { view.adapter = it }
     }
 
@@ -58,7 +66,6 @@ class FilledCartView(private val view: RecyclerView,
         }
     }
 
-
     fun hide() {
         view.hide(animated = true)
     }
@@ -67,9 +74,9 @@ class FilledCartView(private val view: RecyclerView,
         view.show(animated = true)
     }
 
-    fun setData(items: Collection<UiCartItem>,
+    fun setData(shoppingCart: UiCart,
                 universes: List<UiUniverse>) {
-        processData(items, universes, view.context).let { list ->
+        processList(shoppingCart, universes, view.context).let { list ->
             cartAdapter.apply {
                 val diff = DiffUtil.calculateDiff(DiffUtilCallback(getItems(), list))
                 setItems(list, notifyChanges = false)
@@ -79,11 +86,12 @@ class FilledCartView(private val view: RecyclerView,
     }
 }
 
-internal fun processData(items: Collection<UiCartItem>,
+internal fun processList(shoppingCart: UiCart,
                          universes: List<UiUniverse>,
-                         context: Context): List<Item> = items.partition { it.isAvailable }.run {
+                         context: Context): List<Item> = shoppingCart.items.partition { it.isAvailable }.run {
     val availableItems = first.groupBy { it.cartItem.product.universeId }
-    universes.fold(mutableListOf<Item>()) { acc, universe ->
+    val list = mutableListOf<Item>().apply { shoppingCart.benefits?.let { add(it) } }
+    universes.fold(list) { acc, universe ->
         // list all available products grouped by universe
         acc.apply {
             availableItems[universe.id]?.let {
@@ -108,13 +116,12 @@ private class DiffUtilCallback(private val oldItems: List<Item>,
         val oldItem = oldItems[oldItemPosition]
         val newItem = newItems[newItemPosition]
 
-        if (oldItem is Header && newItem is Header) {
-            return oldItem.id == newItem.id
+        return when {
+            oldItem is Header && newItem is Header -> oldItem.id == newItem.id
+            oldItem is UiCartItem && newItem is UiCartItem -> oldItem.id == newItem.id
+            oldItem is UiBenefits && newItem is UiBenefits -> true
+            else -> false
         }
-        if (oldItem is UiCartItem && newItem is UiCartItem) {
-            return oldItem.id == newItem.id
-        }
-        return false
     }
 
     override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int) = oldItems[oldItemPosition] == newItems[newItemPosition]
@@ -126,6 +133,57 @@ private class DiffUtilCallback(private val oldItems: List<Item>,
 
     override fun getNewListSize() = newItems.size
 }
+
+
+/* ***************** */
+/*      Benefits     */
+/* ***************** */
+
+class BenefitsView(override val view: View,
+                   showLoyaltyDialog: () -> Unit) : ViewHolderDelegate<UiBenefits> {
+
+    private val loyaltyCardView = view.findViewById<View>(R.id.cart_benefit_loyalty_card) // .apply { setOnClickListener { showLoyaltyDialog() } }  TODO later
+    private val priceLoyaltyCardView = loyaltyCardView.findViewById<TextView>(R.id.cart_benefit_loyalty_card_price)
+    private val discountView = view.findViewById<View>(R.id.cart_benefit_discount).apply { isEnabled = false }
+    private val priceDiscountView = discountView.findViewById<TextView>(R.id.cart_benefit_discount_price)
+    private val spacerView = view.findViewById<View>(R.id.cart_benefit_spacer)
+
+    override fun bindItem(item: UiBenefits) {
+        item.totalLoyaltyCardBenefit?.let {
+            priceLoyaltyCardView.text = it
+            loyaltyCardView.show()
+        } ?: loyaltyCardView.go()
+
+        item.totalDiscount?.let {
+            priceDiscountView.text = it
+            discountView.show()
+        } ?: discountView.go()
+
+        if (item.userHasLoyaltyCard) {
+            loyaltyCardView.apply {
+                isEnabled = false
+                // isClickable = false  TODO later
+            }
+            priceLoyaltyCardView.apply {
+                drawableLeft = drawableLeft?.tint(context.getColorCompat(R.color.shopping_cart_benefit_loyalty))
+                // setDrawableRight(null)  TODO later
+            }
+        } else {
+            loyaltyCardView.apply {
+                isEnabled = true
+                // isClickable = true  TODO later
+            }
+
+            priceLoyaltyCardView.apply {
+                drawableLeft = drawableLeft?.tint(context.getColorCompat(R.color.grey_shade))
+                // setDrawableRight(R.drawable.ic_info_loyalty)  TODO later
+            }
+        }
+
+        spacerView.apply { if (item.totalLoyaltyCardBenefit == null || item.totalDiscount == null) go() else show() }
+    }
+}
+
 
 /* ***************** */
 /*       Header      */

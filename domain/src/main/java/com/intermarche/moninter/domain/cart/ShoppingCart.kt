@@ -10,15 +10,20 @@ interface ShoppingCart : Iterable<Item> {
     val countTotal: Int
     val hasContentChanged: Boolean
 
+    val totalLoyaltyCardBenefit: Double?
+    val totalDiscount: Double?
+
     fun clear()
 
-    fun setItems(items: Collection<Item>)
+    fun setItems(items: Collection<Item>,
+                 totalLoyaltyCardBenefit: Double? = null,
+                 totalDiscount: Double? = null)
 
     fun getItems(): Collection<Item>
 
-    fun addOrUpdate(product: Product, units: Int): Item
+    fun addOrUpdate(product: Product, units: Int, needsValorization: Boolean = false): Item
 
-    fun delete(product: Product)
+    fun delete(product: Product, needsValorization: Boolean = true)
 
     operator fun get(ean13: String): Item?
 

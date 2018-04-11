@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.cart
 
+import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -9,6 +10,7 @@ import com.intermarche.moninter.utils.defaultZone
 import com.intermarche.moninter.utils.format
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZoneId
+import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
 // Event
@@ -43,3 +45,11 @@ internal fun Product.toJson() = LastSynchronizedShoppingCartJson.ItemJson.Produc
 internal fun LocalDateTime.toJson(zoneId: ZoneId = defaultZone): String = format(DateTimeFormatter.ISO_OFFSET_DATE_TIME,
                                                                                  zoneId)
 
+// SynchronizedItems
+internal fun ShoppingCartSynchronizeResponseJson.ShoppingCartJson.toSynchronizedItems() = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(
+        lastSynchronizedDateTime = ZonedDateTime.parse(lastSynchronizedDate).toLocalDateTime(),
+        items = products.map { ShoppingCart.Item.create(it.product.toProduct(), it.quantity) },
+        totalLoyaltyCardBenefit = if (valorization?.totalLoyaltyCardBenefitStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null,
+        totalDiscount = if (valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null)
+
+private const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"

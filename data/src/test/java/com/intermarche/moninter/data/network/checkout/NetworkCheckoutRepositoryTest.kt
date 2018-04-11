@@ -35,7 +35,10 @@ class NetworkCheckoutRepositoryTest {
     @Test
     fun should_use_observed_cart_snapshot_in_delivery_methods_call() {
         //given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                                                             items = emptyList(),
+                                                                                             totalLoyaltyCardBenefit = 1.01,
+                                                                                             totalDiscount = 2.02)
         given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
             BehaviorSubject.createDefault(synchronizedItems)
         }
@@ -95,7 +98,10 @@ class NetworkCheckoutRepositoryTest {
     @Test
     fun should_use_observed_cart_snapshot_in_placing_order_call() {
         //given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                                                             items = emptyList(),
+                                                                                             totalLoyaltyCardBenefit = 1.01,
+                                                                                             totalDiscount = 2.02)
         given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
             BehaviorSubject.createDefault(synchronizedItems)
         }
@@ -114,7 +120,10 @@ class NetworkCheckoutRepositoryTest {
     @Test
     fun should_handle_exceptions_in_placing_order_call() {
         //given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                                                             items = emptyList(),
+                                                                                             totalLoyaltyCardBenefit = 1.01,
+                                                                                             totalDiscount = 2.02)
         given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
             BehaviorSubject.createDefault(synchronizedItems)
         }

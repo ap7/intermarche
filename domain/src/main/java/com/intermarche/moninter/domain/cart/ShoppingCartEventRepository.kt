@@ -16,6 +16,6 @@ interface ShoppingCartEventRepository {
     data class Event(val productId: String,
                      val productPrivateData: String?,
                      val quantityDiff: Int,
+                     val needsValorization: Boolean,
                      val date: LocalDateTime = LocalDateTime.now())
-
 }

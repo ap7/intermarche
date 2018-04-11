@@ -15,7 +15,7 @@ class CheckoutAuthenticationViewModel(private val shoppingCart: ShoppingCart,
     private fun observeLifecycleEventResults() = appLifeCycleSyncer.observeLifecycleEventResult()
 
     private fun observeShoppingCartSyncChanges(): Observable<Boolean> = shoppingCart.asObservable()
-            .map { (_, _, _, hasContentChanged) -> hasContentChanged }
+            .map { (_, _, _, _, _, hasContentChanged) -> hasContentChanged }
 
     fun observeStoreOrCartUpdates(): Observable<Pair<Boolean, Boolean>> {
         return observeLifecycleEventResults()

@@ -3,7 +3,6 @@ package com.intermarche.moninter.data.network.cart
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.cart.ShoppingCartSynchronizeResponseJson.ShoppingCartJson
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.ShoppingCartEvent
@@ -13,7 +12,6 @@ import com.intermarche.moninter.network.CurrentThreadExecutor
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import io.reactivex.Single
-import io.reactivex.observers.TestObserver
 import io.reactivex.schedulers.Schedulers
 import org.junit.Before
 import org.junit.Test
@@ -31,7 +29,12 @@ class NetworkShoppingCartSyncerTest {
     private lateinit var eventRepository: MemoryShoppingCartEventRepository
 
     private val successResponse = Single.create<ShoppingCartJson> {
-        it.onSuccess(ShoppingCartJson(FilledSynchronizedItems(LocalDateTime.now(), listOf()).lastSynchronizedDateTime.toJson(), listOf()))
+        it.onSuccess(ShoppingCartJson(LocalDateTime.now().toJson(),
+                                      emptyList(),
+                                      ShoppingCartJson.ValorizationJson(totalDiscount = 2.02,
+                                                                        totalDiscountStatus = "SUCCESS",
+                                                                        totalLoyaltyCardBenefit = 1.01,
+                                                                        totalLoyaltyCardBenefitStatus = "SUCCESS")))
     }
     private val errorSignal = Single.create<ShoppingCartJson> { it.onError(Exception()) }
 
@@ -88,23 +91,20 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun should_new_event_update_cart_after_failure() {
         // Given
-        val synchronizedItems = FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                        items = listOf(),
+                                                        totalLoyaltyCardBenefit = 1.01,
+                                                        totalDiscount = 2.02)
 
-        given(api.synchronize(ShoppingCartSynchronizeRequestJson(null, listOf(event1).map { it.toJson() })))
+        given(api.synchronize(any()))
                 .willAnswer { errorSignal }
 
-        given(api.synchronize(ShoppingCartSynchronizeRequestJson(null, listOf<Event>().map { it.toJson() })))
-                .willAnswer { errorSignal }
+        given(api.synchronize(ShoppingCartSynchronizeRequestJson(null,
+                                                                 listOf(event1, event2).map { it.toJson() },
+                                                                 true)))
+                .willAnswer { successResponse }
 
-        given(api.synchronize(ShoppingCartSynchronizeRequestJson(null, listOf(event1, event2).map { it.toJson() })))
-                .willAnswer {
-                    Single.create<ShoppingCartJson> {
-                        it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
-                    }
-                }
-
-        val observer = TestObserver<Collection<Item>>()
-        syncer.observeSynchronizedItems().map { it.items }.subscribe(observer)
+        val observer = syncer.observeSynchronizedItems().map { it.items }.test()
         // When
         syncer.newShoppingCartEvent(ShoppingCartEvent(event1))
         syncer.newShoppingCartEvent(ShoppingCartEvent(event2))
@@ -134,11 +134,19 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun should_observe_last_cart_snapshot() {
         // Given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                                                             items = listOf(),
+                                                                                             totalLoyaltyCardBenefit = 1.01,
+                                                                                             totalDiscount = 2.02)
 
         given(api.synchronize(any())).willAnswer {
             Single.create<ShoppingCartJson> {
-                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
+                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(),
+                                              listOf(),
+                                              ShoppingCartJson.ValorizationJson(totalDiscount = 2.02,
+                                                                                totalDiscountStatus = "SUCCESS",
+                                                                                totalLoyaltyCardBenefit = 1.01,
+                                                                                totalLoyaltyCardBenefitStatus = "SUCCESS")))
             }
         }
         syncer.observeSynchronizedItems().test()
@@ -222,10 +230,18 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun should_sign_out_event_flush_last_cart_snapshot() {
         // Given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                                                             items = emptyList(),
+                                                                                             totalLoyaltyCardBenefit = 1.01,
+                                                                                             totalDiscount = 2.02)
         given(api.synchronize(any())).willAnswer {
             Single.create<ShoppingCartJson> {
-                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(), listOf()))
+                it.onSuccess(ShoppingCartJson(synchronizedItems.lastSynchronizedDateTime.toJson(),
+                                              listOf(),
+                                              ShoppingCartJson.ValorizationJson(totalDiscount = 2.02,
+                                                                                totalDiscountStatus = "SUCCESS",
+                                                                                totalLoyaltyCardBenefit = 1.01,
+                                                                                totalLoyaltyCardBenefitStatus = "SUCCESS")))
             }
         }
 
@@ -337,8 +353,141 @@ class NetworkShoppingCartSyncerTest {
                 .assertValueAt(1) { it is AppLifecycleSyncer.Event.SignIn && it.isDone }
     }
 
+    @Test
+    fun should_valorize_when_events_need() {
+
+    }
+
+    @Test
+    fun should_valorize_when_opening_shopping_cart_screen() {
+        //given
+        val date = LocalDateTime.now().toJson()
+        given(api.synchronize(ShoppingCartSynchronizeRequestJson(null,
+                                                                 emptyList(),
+                                                                 false)))
+                .willAnswer {
+                    Single.create<ShoppingCartJson> {
+                        it.onSuccess(ShoppingCartJson(date,
+                                                      emptyList(),
+                                                      null))
+                    }
+                }
+        given(api.synchronize(ShoppingCartSynchronizeRequestJson(LastSynchronizedShoppingCartJson(date, emptyList()),
+                                                                 emptyList(),
+                                                                 true)))
+                .willAnswer { successResponse }
+        val observer = syncer.observeSynchronizedItems().test()
+        observer.assertValueCount(1)
+        //when
+        syncer.processLifecycleEvent(AppLifecycleSyncer.Event.ShoppingCartOpening())
+        //then
+        observer.assertValueCount(2)
+                .assertValueAt(1) { synchronizedItems ->
+                    synchronizedItems.totalLoyaltyCardBenefit == 1.01 && synchronizedItems.totalDiscount == 2.02
+                }
+    }
+
+    @Test
+    fun should_not_valorize_when_sign_out() {
+        //given
+        val date = LocalDateTime.now().toJson()
+        given(api.synchronize(ShoppingCartSynchronizeRequestJson(null,
+                                                                 emptyList(),
+                                                                 false)))
+                .willAnswer {
+                    Single.create<ShoppingCartJson> {
+                        it.onSuccess(ShoppingCartJson(date,
+                                                      emptyList(),
+                                                      null))
+                    }
+                }
+        given(api.synchronize(ShoppingCartSynchronizeRequestJson(LastSynchronizedShoppingCartJson(date, emptyList()),
+                                                                 emptyList(),
+                                                                 false)))
+                .willAnswer {
+                    Single.create<ShoppingCartJson> {
+                        it.onSuccess(ShoppingCartJson(date,
+                                                      emptyList(),
+                                                      null))
+                    }
+                }
+        val observer = syncer.observeSynchronizedItems().test()
+        observer.assertValueCount(1)
+        //when
+        syncer.processLifecycleEvent(AppLifecycleSyncer.Event.SignOut())
+        //then
+        observer.assertValueCount(2)
+                .assertValueAt(1) { synchronizedItems ->
+                    synchronizedItems.totalLoyaltyCardBenefit == null && synchronizedItems.totalDiscount == null
+                }
+    }
+
+    @Test
+    fun should_valorize_when_event_with_valorize() {
+        //given
+        val date = LocalDateTime.now().toJson()
+        given(api.synchronize(ShoppingCartSynchronizeRequestJson(null,
+                                                                 emptyList(),
+                                                                 false)))
+                .willAnswer {
+                    Single.create<ShoppingCartJson> {
+                        it.onSuccess(ShoppingCartJson(date,
+                                                      emptyList(),
+                                                      null))
+                    }
+                }
+        given(api.synchronize(ShoppingCartSynchronizeRequestJson(LastSynchronizedShoppingCartJson(date, emptyList()),
+                                                                 listOf(event1).map { it.toJson() },
+                                                                 true)))
+                .willAnswer { successResponse }
+        val observer = syncer.observeSynchronizedItems().test()
+        observer.assertValueCount(1)
+        //when
+        syncer.newShoppingCartEvent(ShoppingCartEvent(event1))
+        //then
+        observer.assertValueCount(2)
+                .assertValueAt(1) { synchronizedItems ->
+                    synchronizedItems.totalLoyaltyCardBenefit == 1.01 && synchronizedItems.totalDiscount == 2.02
+                }
+    }
+
+    @Test
+    fun should_not_valorize_when_event_with_no_valorize() {
+        //given
+        val date = LocalDateTime.now().toJson()
+        given(api.synchronize(ShoppingCartSynchronizeRequestJson(null,
+                                                                 emptyList(),
+                                                                 false)))
+                .willAnswer {
+                    Single.create<ShoppingCartJson> {
+                        it.onSuccess(ShoppingCartJson(date,
+                                                      emptyList(),
+                                                      null))
+                    }
+                }
+        given(api.synchronize(ShoppingCartSynchronizeRequestJson(LastSynchronizedShoppingCartJson(date, emptyList()),
+                                                                 listOf(event2).map { it.toJson() },
+                                                                 false))).willAnswer {
+            Single.create<ShoppingCartJson> {
+                it.onSuccess(ShoppingCartJson(date,
+                                              emptyList(),
+                                              null))
+            }
+        }
+
+        val observer = syncer.observeSynchronizedItems().test()
+        observer.assertValueCount(1)
+        //when
+        syncer.newShoppingCartEvent(ShoppingCartEvent(event2))
+        //then
+        observer.assertValueCount(2)
+                .assertValueAt(1) { synchronizedItems ->
+                    synchronizedItems.totalLoyaltyCardBenefit == null && synchronizedItems.totalDiscount == null
+                }
+    }
+
     companion object {
-        val event1 = Event("id1", "privateData1", 1)
-        val event2 = Event("id2", "privateData2", 2)
+        val event1 = Event("id1", "privateData1", 1, true)
+        val event2 = Event("id2", "privateData2", 2, false)
     }
 }

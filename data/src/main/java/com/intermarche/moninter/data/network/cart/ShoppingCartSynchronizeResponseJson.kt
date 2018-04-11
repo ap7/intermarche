@@ -7,10 +7,17 @@ class ShoppingCartSynchronizeResponseJson {
 
     data class ShoppingCartJson(
             @SerializedName("lastSynchronizedDate") val lastSynchronizedDate: String,
-            @SerializedName("products") val products: List<ItemJson>) {
+            @SerializedName("products") val products: List<ItemJson>,
+            @SerializedName("valorisation") val valorization: ValorizationJson?) {
 
         data class ItemJson(
                 @SerializedName("product") val product: ProductJson,
                 @SerializedName("quantity") val quantity: Int)
+
+        data class ValorizationJson(
+                @SerializedName("montantTotalBRI") val totalDiscount: Double,
+                @SerializedName("statutCalculBRI") val totalDiscountStatus: String,
+                @SerializedName("montantTotalFID") val totalLoyaltyCardBenefit: Double,
+                @SerializedName("statutCalculFID") val totalLoyaltyCardBenefitStatus: String)
     }
 }

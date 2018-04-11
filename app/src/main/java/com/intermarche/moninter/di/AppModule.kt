@@ -268,7 +268,8 @@ class AppModule(private val application: Application) {
                                      userSession: UserSession,
                                      locale: Locale,
                                      productCategoryRepository: ProductCategoryRepository,
-                                     syncAccountInteractor: SyncAccountInteractor): ShoppingCartViewModel {
+                                     syncAccountInteractor: SyncAccountInteractor,
+                                     androidResources: AndroidResources): ShoppingCartViewModel {
         return ShoppingCartViewModel(shoppingCart = shoppingCart,
                                      appLifecycleSyncer = appLifeCycleSyncer,
                                      checkoutRepository = checkoutRepository,
@@ -276,7 +277,8 @@ class AppModule(private val application: Application) {
                                      userSession = userSession,
                                      syncAccountInteractor = syncAccountInteractor,
                                      locale = locale,
-                                     productCategoryRepository = productCategoryRepository)
+                                     productCategoryRepository = productCategoryRepository,
+                                     androidResources = androidResources)
     }
 
     @Provides

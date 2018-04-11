@@ -8,7 +8,6 @@ import android.support.v7.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.domain.account.isMinimal
@@ -20,13 +19,11 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendEmptyCartViewTag
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.MOCK_PRODUCT_AVAILABILITY
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
-import com.intermarche.moninter.ui.cart.toUiCartItem
 import com.intermarche.moninter.ui.cart.view.ShoppingCartView.State.FILLED
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
@@ -46,7 +43,6 @@ import com.intermarche.moninter.utils.toast
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
-import java.util.Currency
 import java.util.Locale
 import javax.inject.Inject
 
@@ -68,7 +64,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         rootView.let {
             ShoppingCartView(FilledCartView(it.findViewById(R.id.filled_view),
                                             { showQuantityPicker(it) },
-                                            ::onDeleteProduct),
+                                            ::onDeleteProduct,
+                                            ::showLoyaltyDialog),
                              EmptyCartView(it,
                                            { goTo(FavouriteActivity.createIntent(this)) }),
                              NoEcommerceCartView(it,
@@ -83,9 +80,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     private var dialog: AlertDialog? = null
 
     private val disposables = CompositeDisposable()
-
-    private val shouldMockUnavailableProducts = LocalFeatureFlipping.isFeatureActivated(MOCK_PRODUCT_AVAILABILITY)
-
 
     /* ***************** */
     /*     Life cycle    */
@@ -129,16 +123,12 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         super.onResume()
         disposables += viewModel.observeShoppingCart()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (price, count, items, universes) ->
-                    view.setData(price,
-                                 resources.getQuantityString(R.plurals.shopping_cart_item_count, count, count),
-                                 items.let {
-                                     if (shouldMockUnavailableProducts) it.toMockedUiItems(androidResources, locale, currency) else it.toUiItems(androidResources, locale, currency)
-                                 },
+                .subscribe { (shoppingCart, universes) ->
+                    view.setData(shoppingCart,
                                  universes,
                                  viewModel.eCommerceAvailable)
 
-                    if (items.isEmpty()) tagManager.sendEmptyCartViewTag()
+                    if (shoppingCart.items.isEmpty()) tagManager.sendEmptyCartViewTag()
                 }
         disposables += viewModel.requestAccountSync()
                 .subscribeOn(ItmSchedulers.io())
@@ -232,6 +222,20 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                         messageResId = R.string.shopping_cart_account_completion_failed,
                         actionResId = R.string.retry,
                         duration = Snackbar.LENGTH_LONG) { startAccountCompletionFlow() }
+    }
+
+    private fun showLoyaltyDialog() {
+        dialog = showAlertDialog {
+            setTitle(R.string.shopping_cart_loyalty_dialog_title)
+            setMessage(R.string.shopping_cart_loyalty_dialog_message)
+            setPositiveButton(R.string.shopping_cart_loyalty_dialog_go) { dialog, _ ->
+                goTo(LoyaltyActivity.createIntent(this@ShoppingCartActivity))
+                dialog.dismiss()
+            }
+            setNegativeButton(R.string.shopping_cart_loyalty_dialog_cancel) { dialog, _ ->
+                dialog.dismiss()
+            }
+        }
     }
 
     /* ******************* */
@@ -341,9 +345,4 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         goTo(CheckoutAuthenticationActivity.createIntent(this), AUTH_REQUEST_CODE)
     }
 
-}
-
-private fun Collection<Item>.toUiItems(resources: AndroidResources, locale: Locale, currency: Currency) = map { it.toUiCartItem(locale, currency, resources) }
-private fun Collection<Item>.toMockedUiItems(resources: AndroidResources, locale: Locale, currency: Currency) = mapIndexed { index, item ->
-    item.toUiCartItem(locale, currency, resources, index !in (0..1))
 }

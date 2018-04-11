@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.cart
 
 import com.google.common.truth.Truth
 import com.google.gson.Gson
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
@@ -24,6 +25,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
 import com.intermarche.moninter.ui.product.Data
@@ -42,10 +44,14 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
-import org.mockito.junit.MockitoJUnitRunner
+import org.mockito.MockitoAnnotations
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 import java.util.Locale
 
-@RunWith(MockitoJUnitRunner::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class ShoppingCartViewModelTest {
 
     private lateinit var shoppingCart: ShoppingCart
@@ -56,10 +62,10 @@ class ShoppingCartViewModelTest {
     @Mock private lateinit var sharedPreferencesStorage: PreferencesStorage
     @Mock private lateinit var userSession: UserSession
     @Mock lateinit var checkoutRepository: CheckoutRepository
-    @Mock
-    lateinit var syncAccInteractor: SyncAccountInteractor
+    @Mock lateinit var syncAccInteractor: SyncAccountInteractor
     @Mock lateinit var appLifecycleSyncer: AppLifecycleSyncer
     @Mock lateinit var universeRepository: ProductCategoryRepository
+    private lateinit var resources: AndroidResources
 
     private fun checkoutMethods(deliveryMethod: Map<AccessMode, DeliveryMethod>) = DeliveryMethods(isDiscountActive = false,
                                                                                                    isLoyaltyActive = false,
@@ -111,9 +117,11 @@ class ShoppingCartViewModelTest {
 
     @Before
     fun before() {
+        MockitoAnnotations.initMocks(this)
         shoppingCart = MemoryShoppingCart(listOf())
         userProfile = IntermarcheUserProfile(IntermarcheLocalPreferences(sharedPreferencesStorage, Gson()),
                                              IntermarcheOnlinePreferences(sharedPreferencesStorage, Gson()))
+        resources = AndroidResources(RuntimeEnvironment.application)
         viewModel = ShoppingCartViewModel(shoppingCart = shoppingCart,
                                           locale = locale,
                                           userProfile = userProfile,
@@ -121,7 +129,8 @@ class ShoppingCartViewModelTest {
                                           checkoutRepository = checkoutRepository,
                                           appLifecycleSyncer = appLifecycleSyncer,
                                           syncAccountInteractor = syncAccInteractor,
-                                          productCategoryRepository = universeRepository)
+                                          productCategoryRepository = universeRepository,
+                                          androidResources = resources)
     }
 
     @Test
@@ -136,7 +145,8 @@ class ShoppingCartViewModelTest {
                               checkoutRepository = mock(),
                               syncAccountInteractor = syncAccInteractor,
                               appLifecycleSyncer = appLifecycleSyncer,
-                              productCategoryRepository = universeRepository)
+                              productCategoryRepository = universeRepository,
+                              androidResources = resources)
         //then
         then(appLifecycleSyncer).should(once()).processLifecycleEvent(any(AppLifecycleSyncer.Event.ShoppingCartOpening()))
     }
@@ -153,7 +163,8 @@ class ShoppingCartViewModelTest {
                               checkoutRepository = mock(),
                               syncAccountInteractor = syncAccInteractor,
                               appLifecycleSyncer = appLifecycleSyncer,
-                              productCategoryRepository = universeRepository)
+                              productCategoryRepository = universeRepository,
+                              androidResources = resources)
         //then
         then(appLifecycleSyncer).should(never()).processLifecycleEvent(any(AppLifecycleSyncer.Event.ShoppingCartOpening()))
     }
@@ -292,7 +303,8 @@ class ShoppingCartViewModelTest {
                                               syncAccountInteractor = syncAccInteractor,
                                               checkoutRepository = checkoutRepository,
                                               appLifecycleSyncer = appLifecycleSyncer,
-                                              productCategoryRepository = universeRepository)
+                                              productCategoryRepository = universeRepository,
+                                              androidResources = resources)
         //when
         viewModel.observeAccount().test()
                 //then

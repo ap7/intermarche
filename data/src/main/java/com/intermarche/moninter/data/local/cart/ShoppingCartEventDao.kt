@@ -9,13 +9,13 @@ import android.arch.persistence.room.Transaction
 @Dao
 abstract class ShoppingCartEventDao {
 
-    @Query("SELECT * FROM sce_shopping_cart_event")
+    @Query("SELECT * FROM shopping_cart_event")
     abstract fun getEvents(): List<ShoppingCartEventEntity>
 
     @Delete
     abstract fun deleteEvents(events: List<ShoppingCartEventEntity>)
 
-    @Query("DELETE FROM sce_shopping_cart_event")
+    @Query("DELETE FROM shopping_cart_event")
     abstract fun deleteEvents()
 
     @Insert

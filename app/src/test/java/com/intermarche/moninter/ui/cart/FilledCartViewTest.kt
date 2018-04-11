@@ -5,8 +5,9 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.cart.view.Header
-import com.intermarche.moninter.ui.cart.view.processData
+import com.intermarche.moninter.ui.cart.view.processList
 import com.intermarche.moninter.ui.product.Data
+import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
@@ -29,7 +30,7 @@ class FilledCartViewTest {
     }
 
     @Test
-    fun should_process_data() {
+    fun should_process_items() {
         // Given
         val item1 = createUiItem("1", 102, true)
         val item2 = createUiItem("2", 100, false)
@@ -47,6 +48,10 @@ class FilledCartViewTest {
                                item6,
                                item7,
                                item8)
+        val cart = UiCart(price = "1.0",
+                          itemCount = "12",
+                          items = cartItems,
+                          benefits = null)
         val universes = listOf(UiUniverse(100, "nom1"),
                                UiUniverse(101, "nom2"),
                                UiUniverse(102, "nom3"))
@@ -63,7 +68,36 @@ class FilledCartViewTest {
                                    item2,
                                    item5)
         // When
-        val processedItems = processData(cartItems, universes, context)
+        val processedItems = processList(cart, universes, context)
+        // Then
+        Truth.assertThat(processedItems).isEqualTo(expectedItems)
+    }
+
+    @Test
+    fun should_process_benefits() {
+        // Given
+        val benefits = UiBenefits("1", "2", true)
+        val expectedItems = listOf(benefits)
+        val cart = UiCart(price = "1.0",
+                          itemCount = "12",
+                          items = emptyList(),
+                          benefits = benefits)
+        // When
+        val processedItems = processList(cart, emptyList(), context)
+        // Then
+        Truth.assertThat(processedItems).isEqualTo(expectedItems)
+    }
+
+    @Test
+    fun should_process_no_benefits() {
+        // Given
+        val expectedItems = emptyList<MixedDelegate.Item>()
+        val cart = UiCart(price = "1.0",
+                          itemCount = "12",
+                          items = emptyList(),
+                          benefits = null)
+        // When
+        val processedItems = processList(cart, emptyList(), context)
         // Then
         Truth.assertThat(processedItems).isEqualTo(expectedItems)
     }

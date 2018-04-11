@@ -1,9 +1,7 @@
 package com.intermarche.moninter.data.network.cart
 
-import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.IdleEvent
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -14,7 +12,6 @@ import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
 import io.reactivex.subjects.PublishSubject
-import org.threeten.bp.ZonedDateTime
 import java.util.concurrent.Executor
 
 class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
@@ -47,13 +44,10 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
                             events: Collection<Event>,
                             triggerSyncEvent: AppLifecycleSyncer.Event): Observable<SynchronizedItems.FilledSynchronizedItems> {
 
-        return shoppingCartApi.synchronize(ShoppingCartSynchronizeRequestJson(items.toJson(), events.map { it.toJson() }))
-                .map { response ->
-                    SynchronizedItems.FilledSynchronizedItems(
-                            ZonedDateTime.parse(response.lastSynchronizedDate).toLocalDateTime(),
-                            response.products.map { Item.create(it.product.toProduct(), it.quantity) }
-                    )
-                }
+        return shoppingCartApi.synchronize(ShoppingCartSynchronizeRequestJson(items.toJson(),
+                                                                              events.map { it.toJson() },
+                                                                              valorize = events.needsValorization || triggerSyncEvent is AppLifecycleSyncer.Event.ShoppingCartOpening && !triggerSyncEvent.isDone))
+                .map { response -> response.toSynchronizedItems() }
                 .doOnSuccess {
                     eventRepository.deleteEvents(events)
                     synchronizedItemsSubject.onNext(it)
@@ -120,5 +114,8 @@ class MemoryShoppingCartEventRepository : ShoppingCartEventRepository {
     }
 
 }
+
+private val Collection<Event>.needsValorization: Boolean
+    get() = any { it.needsValorization }
 
 

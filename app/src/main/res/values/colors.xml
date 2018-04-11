@@ -34,6 +34,10 @@
     <color name="order_status_canceled">@color/grey_shade</color>
     <color name="order_status_contact_store">@color/accent</color>
 
+    <!-- Shopping cart -->
+    <color name="shopping_cart_benefit_loyalty">#00b324</color>
+    <color name="shopping_cart_benefit_discount">@color/intermarche_red</color>
+
     <!-- Shopping cart effect -->
     <color name="shopping_cart_reveal_effect">#55ffffff</color>
 

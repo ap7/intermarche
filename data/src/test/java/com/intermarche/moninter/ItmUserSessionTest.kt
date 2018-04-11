@@ -105,7 +105,10 @@ class ItmUserSessionTest {
                                      lifecycleSyncer,
                                      shoppingCart)
 
-        synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf())
+        synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                                                         items = emptyList(),
+                                                                                         totalLoyaltyCardBenefit = 1.01,
+                                                                                         totalDiscount = 2.02)
     }
 
     @Test

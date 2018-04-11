@@ -31,7 +31,10 @@ class SyncedShoppingCartTest {
     @Before
     fun before() {
         mockedItems = listOf(mock())
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), mockedItems)
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                                                             items = mockedItems,
+                                                                                             totalLoyaltyCardBenefit = 2.02,
+                                                                                             totalDiscount = 1.01)
         given(syncer.observeSynchronizedItems()).willAnswer { BehaviorSubject.createDefault(synchronizedItems) }
         networkBehavior = BehaviorSubject.createDefault(NetworkInfo(isConnected = true))
         given(networkInfoStream.observeNetworkInfo()).willAnswer { networkBehavior }
@@ -119,7 +122,7 @@ class SyncedShoppingCartTest {
                                                 syncer,
                                                 lifecycleSyncer)
         //then
-        then(shoppingCart).should(once()).setItems(mockedItems)
+        then(shoppingCart).should(once()).setItems(mockedItems, 2.02, 1.01)
     }
 
     @Test
@@ -132,6 +135,7 @@ class SyncedShoppingCartTest {
                                                 syncer,
                                                 lifecycleSyncer)
         //then
-        then(shoppingCart).should(never()).setItems(any())
+        then(shoppingCart).should(never()).setItems(any(), any(), any())
     }
+
 }

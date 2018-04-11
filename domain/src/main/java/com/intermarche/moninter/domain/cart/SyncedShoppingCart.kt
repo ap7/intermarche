@@ -12,11 +12,31 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
                          private val syncer: ShoppingCartSyncer,
                          private val lifecycleSyncer: AppLifecycleSyncer) : ShoppingCart by shoppingCart, OnShoppingCartChangeListener {
 
+    private var needsValorization: Boolean = false
 
     init {
         shoppingCart.addListener(this)
-        networkInfoStream.observeNetworkInfo().filter { it.isConnected }.subscribe { lifecycleSyncer.processLifecycleEvent(AppLifecycleSyncer.Event.NetworkIsBack()) }
-        syncer.observeSynchronizedItems().map { it.items }.subscribe(this::setItems)
+        networkInfoStream.observeNetworkInfo()
+                .filter { it.isConnected }
+                .subscribe { lifecycleSyncer.processLifecycleEvent(AppLifecycleSyncer.Event.NetworkIsBack()) }
+        syncer.observeSynchronizedItems()
+                .subscribe {
+                    setItems(items = it.items,
+                             totalLoyaltyCardBenefit = it.totalLoyaltyCardBenefit,
+                             totalDiscount = it.totalDiscount)
+                }
+    }
+
+    override fun addOrUpdate(product: Product,
+                             units: Int,
+                             needsValorization: Boolean): Item {
+        this.needsValorization = needsValorization
+        return shoppingCart.addOrUpdate(product, units, needsValorization)
+    }
+
+    override fun delete(product: Product, needsValorization: Boolean) {
+        this.needsValorization = needsValorization
+        shoppingCart.delete(product, needsValorization)
     }
 
     override fun onProductAdded(product: Product, quantity: Int) {
@@ -36,7 +56,10 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
     }
 
     private fun syncEvent(product: Product, quantity: Int) {
-        syncer.newShoppingCartEvent(ShoppingCartEvent(Event(product.ean13, product.privateData, quantity)))
+        val event = Event(product.ean13, product.privateData, quantity, needsValorization)
+        needsValorization = false
+        syncer.newShoppingCartEvent(ShoppingCartEvent(event))
     }
 }
+
 

@@ -600,6 +600,12 @@
     <string name="shopping_cart_no_ecommerce_message">Rendez-vous dans votre Intermarché, ou sélectionnez un magasin qui propose ce service.</string>
     <string name="shopping_cart_no_ecommerce_action_label">Changer de magasin</string>
 
+    <string name="shopping_cart_benefit_loyalty_text">en avantages carte</string>
+    <string name="shopping_cart_benefit_discount_text">"d'économies"</string>
+    <string name="shopping_cart_loyalty_dialog_title">"Par ici les avantages fidélité\u00a0!"</string>
+    <string name="shopping_cart_loyalty_dialog_message">"Bénéficiez sans plus attendre des avantages exclusifs fidélité en associant votre carte à votre compte. Ou créez-la en quelques secondes seulement."</string>
+    <string name="shopping_cart_loyalty_dialog_go">"Créer ou associer ma carte"</string>
+    <string name="shopping_cart_loyalty_dialog_cancel">@string/cancel</string>
 
     <!-- Account -->
     <string name="account_login_title">Déjà enregistré\u00a0?</string>

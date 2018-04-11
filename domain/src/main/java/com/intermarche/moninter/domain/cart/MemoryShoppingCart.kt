@@ -20,6 +20,11 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
     private val items = ConcurrentHashMap<String, Item>()
     private val lock = ReentrantReadWriteLock()
 
+    override var totalDiscount: Double? = null
+        private set
+    override var totalLoyaltyCardBenefit: Double? = null
+        private set
+
     override var totalPrice: Double = 0.0
         private set(value) {
             field = Math.round(value * 100.0) / 100.0
@@ -42,7 +47,7 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
 
     override fun contains(ean13: String) = lock.read { get(ean13) != null }
 
-    override fun addOrUpdate(product: Product, units: Int): Item {
+    override fun addOrUpdate(product: Product, units: Int, needsValorization: Boolean): Item {
         require(units > 0) { "Units should be 1 or greater. If you want to remove a product use 'delete()'" }
 
         val (oldItem, newItem) = lock.write {
@@ -59,7 +64,7 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
         return newItem
     }
 
-    override fun delete(product: Product) {
+    override fun delete(product: Product, needsValorization: Boolean) {
         lock.write { removeProduct(product.ean13) }?.also { oldItem ->
             listeners.forEach { it.onProductUpdated(product, oldItem.quantityIncrementCount, 0) }
         }
@@ -67,11 +72,15 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
 
     override fun getItems(): Collection<Item> = lock.read { items.values.toList() }
 
-    override fun setItems(items: Collection<Item>) {
+    override fun setItems(items: Collection<Item>,
+                          totalLoyaltyCardBenefit: Double?,
+                          totalDiscount: Double?) {
         lock.write {
             val previousItems = reset()
             hasContentChanged = !previousItems.isEqualTo(items)
             items.forEach { item -> addOrUpdateProduct(item.product, item.quantityIncrementCount) }
+            this.totalLoyaltyCardBenefit = totalLoyaltyCardBenefit
+            this.totalDiscount = totalDiscount
             listeners.forEach { it.onReset(items) }
         }
     }

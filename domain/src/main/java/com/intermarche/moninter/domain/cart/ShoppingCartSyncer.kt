@@ -9,11 +9,14 @@ interface ShoppingCartSyncer {
     fun observeSynchronizedItems(): Observable<SynchronizedItems.FilledSynchronizedItems>
 
     data class ShoppingCartEvent(val shoppingCartEvent: Event)
+
     sealed class SynchronizedItems {
         object Empty : SynchronizedItems()
 
         data class FilledSynchronizedItems(
                 val lastSynchronizedDateTime: LocalDateTime,
-                val items: Collection<ShoppingCart.Item>) : SynchronizedItems()
+                val items: Collection<ShoppingCart.Item>,
+                val totalLoyaltyCardBenefit: Double?,
+                val totalDiscount: Double?) : SynchronizedItems()
     }
 }

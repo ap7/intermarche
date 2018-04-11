@@ -32,9 +32,9 @@ internal fun ShoppingCart.Item.toShoppingCartItemEntity(): ShoppingCartItemEntit
 
 // ShoppingCartEventRepository.Event
 internal fun ShoppingCartEventRepository.Event.toEventEntity(): ShoppingCartEventEntity {
-    return ShoppingCartEventEntity(productId, productPrivateData, quantityDiff, date)
+    return ShoppingCartEventEntity(productId, productPrivateData, quantityDiff, date, needsValorization)
 }
 
 internal fun ShoppingCartEventEntity.toEvent(): ShoppingCartEventRepository.Event {
-    return ShoppingCartEventRepository.Event(productId, productPrivateData, quantityDiff, date)
+    return ShoppingCartEventRepository.Event(productId, productPrivateData, quantityDiff, needsValorization, date)
 }

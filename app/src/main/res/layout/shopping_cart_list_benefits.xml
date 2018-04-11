@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:id="@+id/cart_benefits"
+              xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="horizontal"
+              android:paddingBottom="@dimen/value_12dp"
+              android:paddingEnd="16dp"
+              android:paddingStart="16dp"
+              android:paddingTop="@dimen/value_12dp">
+
+    <!-- Loyalty -->
+    <LinearLayout android:id="@+id/cart_benefit_loyalty_card"
+                  style="@style/AppTheme.Cart.Benefit">
+
+        <TextView android:id="@+id/cart_benefit_loyalty_card_price"
+                  style="@style/AppTheme.Cart.Benefit.Price.Loyalty"/>
+
+        <TextView
+            style="@style/AppTheme.Cart.Benefit.Text"
+            android:text="@string/shopping_cart_benefit_loyalty_text"/>
+    </LinearLayout>
+
+    <!-- Spacer -->
+    <Space android:id="@+id/cart_benefit_spacer"
+           android:layout_width="@dimen/value_12dp"
+           android:layout_height="match_parent"/>
+
+    <!-- Discount -->
+    <LinearLayout android:id="@+id/cart_benefit_discount"
+                  style="@style/AppTheme.Cart.Benefit">
+
+        <TextView android:id="@+id/cart_benefit_discount_price"
+                  style="@style/AppTheme.Cart.Benefit.Price.Discount"/>
+
+        <TextView
+            style="@style/AppTheme.Cart.Benefit.Text"
+            android:text="@string/shopping_cart_benefit_discount_text"/>
+    </LinearLayout>
+</LinearLayout>

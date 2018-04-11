@@ -34,7 +34,7 @@ class ShoppingCartViewTest {
     @Test
     fun should_display_empty_view() {
         // When
-        cartView.setData("0 €", "0", listOf(), emptyList(), true)
+        cartView.setData(UiCart("0 €", "0", listOf(), null), emptyList(), true)
 
         // Then
         then(emptyView).should(once()).show()
@@ -50,7 +50,8 @@ class ShoppingCartViewTest {
     @Test
     fun should_display_no_ecommerce_view() {
         // When
-        cartView.setData("0 €", "0", listOf(), emptyList(), false)
+
+        cartView.setData(UiCart("0 €", "0", emptyList(), null), emptyList(), false)
 
         // Then
         then(noEcommerceView).should(never()).hide()
@@ -66,7 +67,7 @@ class ShoppingCartViewTest {
     @Test
     fun should_display_filled_view() {
         // When
-        cartView.setData("3,14 €", "1 article", listOf(mock()), emptyList(), true)
+        cartView.setData(UiCart("3,14 €", "1 article", listOf(mock()), null), emptyList(), true)
 
         // Then
         then(filledView).should(once()).show()

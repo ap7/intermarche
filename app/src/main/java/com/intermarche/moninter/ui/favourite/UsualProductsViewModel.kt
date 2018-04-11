@@ -115,6 +115,7 @@ class UsualProductsViewModel(
     }
 
     private fun observesUalProducts() {
+        clearContent()
         usualProductsDisposable.clear()
         usualProductsDisposable += usualProductsRepository.usualProducts(accountId = userProfile.getAuthProfile()!!.accountId,
                                                                          storeId = userProfile.getDriveStore()!!.id)
@@ -133,7 +134,6 @@ class UsualProductsViewModel(
         if (productCellModels.isEmpty()) {
             displayEmptyState()
         } else {
-            clearContent()
             productsViewModel.addAll(productCellModels.map {
                 UsualProductViewModel(cellModel = it,
                                       isExpanded = ObservableBoolean(viewsExpanded.contains(it.product.ean13)),
@@ -143,6 +143,7 @@ class UsualProductsViewModel(
     }
 
     private fun handleError(error: Throwable) {
+        productsViewModel.clear()
         Timber.e(error)
         emptyStateViewModel.set(EmptyStateViewModel(titleRes = error.toCommonErrorStringRes(),
                                                     actions = listOf(ActionViewModel(actionRes = R.string.retry, onClick = { observesUalProducts() }))))

@@ -5,9 +5,14 @@ import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.network.cart.toJson
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
+import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.then
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import io.reactivex.subjects.BehaviorSubject
@@ -110,8 +115,10 @@ class NetworkCheckoutRepositoryTest {
                 it.onSuccess(data.json.responseOrder)
             }
         }
+        //when
         checkoutStoreRepository.placeOrder(data.domain.orderPlacement)
                 .test()
+                //then
                 .assertValueCount(1)
                 .assertComplete()
                 .assertNoErrors()
@@ -132,8 +139,50 @@ class NetworkCheckoutRepositoryTest {
         }
         checkoutStoreRepository.placeOrder(data.domain.orderPlacement)
                 .test()
+                //then
                 .assertNoValues()
                 .assertNotComplete()
                 .assertError(Exception::class.java)
+    }
+
+    @Test
+    fun should_trigger_sync_on_placing_order_success() {
+        //given
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                                                             items = emptyList(),
+                                                                                             totalLoyaltyCardBenefit = 1.01,
+                                                                                             totalDiscount = 2.02)
+        given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
+            BehaviorSubject.createDefault(synchronizedItems)
+        }
+        given(checkoutApi.placeOrder(data.domain.orderPlacement.toJson(synchronizedItems.toJson()!!))).willAnswer {
+            Single.create<OrderResponseJson> {
+                it.onSuccess(data.json.responseOrder)
+            }
+        }
+        //when
+        checkoutStoreRepository.placeOrder(data.domain.orderPlacement)
+                .test()
+        //then
+        then(cartSyncer).should(once()).processLifecycleEvent(any(AppLifecycleSyncer.Event.OrderPlaced()))
+    }
+
+    @Test
+    fun should_not_trigger_sync_on_placing_order_failure() {
+        //given
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                                                             items = emptyList(),
+                                                                                             totalLoyaltyCardBenefit = 1.01,
+                                                                                             totalDiscount = 2.02)
+        given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
+            BehaviorSubject.createDefault(synchronizedItems)
+        }
+        given(checkoutApi.placeOrder(data.domain.orderPlacement.toJson(synchronizedItems.toJson()!!))).willAnswer {
+            Single.error<OrderResponseJson>(BadRequestException(ResponseBody.create(null, "")))
+        }
+        checkoutStoreRepository.placeOrder(data.domain.orderPlacement)
+                .test()
+        //then
+        then(cartSyncer).should(never()).processLifecycleEvent(any(AppLifecycleSyncer.Event.OrderPlaced()))
     }
 }

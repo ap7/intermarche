@@ -12,6 +12,7 @@ interface AppLifecycleSyncer {
         class ShoppingCartOpening(isDone: Boolean = false) : Event(isDone)
         class StoreUpdated(isDone: Boolean = false) : Event(isDone)
         class NetworkIsBack(isDone: Boolean = false) : Event(isDone)
+        class OrderPlaced(isDone: Boolean = false) : Event(isDone)
         object IdleEvent : Event()
     }
 

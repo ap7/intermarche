@@ -134,6 +134,7 @@ class UsualProductsViewModel(
         if (productCellModels.isEmpty()) {
             displayEmptyState()
         } else {
+            clearContent()
             productsViewModel.addAll(productCellModels.map {
                 UsualProductViewModel(cellModel = it,
                                       isExpanded = ObservableBoolean(viewsExpanded.contains(it.product.ean13)),

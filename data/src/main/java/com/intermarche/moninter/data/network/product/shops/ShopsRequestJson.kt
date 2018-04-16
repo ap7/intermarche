@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.product.shops
 
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.ProductJson
+import com.intermarche.moninter.data.network.product.search.ProductsSearchResponseJson
 
 data class ShopsLightJson(@SerializedName("boutiques") val shops: List<ShopLightJson>)
 
@@ -24,6 +25,7 @@ data class ShopJson(
     data class CategoryJson(
             @SerializedName("id") val id: String,
             @SerializedName("titre") val title: String,
-            @SerializedName("produits") val products: List<ProductJson>)
+            @SerializedName("produits") val products: List<ProductJson>,
+            @SerializedName("searchResultsMetaData") val metadata: ProductsSearchResponseJson.MetadataJson?)
 }
 

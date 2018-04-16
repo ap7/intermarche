@@ -3,7 +3,6 @@ package com.intermarche.moninter.core.product
 import com.intermarche.moninter.core.product.Sort.DEFAULT
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
-import com.intermarche.moninter.domain.store.Store
 
 /**
  * Simple holder for query parameters.
@@ -19,4 +18,13 @@ enum class Sort(val value: Int, val criteria: Query.SortCriteria, val order: Que
     PRICE_DESCENDING(2, Query.SortCriteria.PRICE, Query.SortOrder.DESCENDING),
     PRICE_PER_KILO_ASCENDING(3, Query.SortCriteria.PRICE_PER_KILO, Query.SortOrder.ASCENDING),
     PRICE_PER_KILO_DESCENDING(4, Query.SortCriteria.PRICE_PER_KILO, Query.SortOrder.DESCENDING)
+}
+
+fun Query.toSort() = when {
+    sortCriteria == Query.SortCriteria.RELEVANCE && sortOrder == Query.SortOrder.ASCENDING -> DEFAULT
+    sortCriteria == Query.SortCriteria.PRICE && sortOrder == Query.SortOrder.ASCENDING -> Sort.PRICE_ASCENDING
+    sortCriteria == Query.SortCriteria.PRICE && sortOrder == Query.SortOrder.DESCENDING -> Sort.PRICE_DESCENDING
+    sortCriteria == Query.SortCriteria.PRICE_PER_KILO && sortOrder == Query.SortOrder.ASCENDING -> Sort.PRICE_PER_KILO_ASCENDING
+    sortCriteria == Query.SortCriteria.PRICE_PER_KILO && sortOrder == Query.SortOrder.DESCENDING -> Sort.PRICE_PER_KILO_DESCENDING
+    else -> throw IllegalArgumentException("Unknown sort sortCriteria=$sortCriteria sortOrder=$sortOrder")
 }

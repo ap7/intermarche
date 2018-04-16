@@ -81,7 +81,8 @@ class Data {
 
         val shopProductsByCategory = ShopJson.CategoryJson(id = "2875",
                                                            title = "Beauté & hygiène",
-                                                           products = listOf(product))
+                                                           products = listOf(product),
+                                                           metadata = null)
 
 
     }

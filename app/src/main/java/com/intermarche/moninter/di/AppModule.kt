@@ -570,7 +570,8 @@ class AppModule(private val application: Application) {
     fun provideShopProductListViewModel(productsByCategoryUseCase: GetProductsByCategoryUseCase,
                                         shoppingCart: ShoppingCart,
                                         locale: Locale,
-                                        resources: AndroidResources): com.intermarche.moninter.ui.store.shop.ProductListViewModel {
-        return com.intermarche.moninter.ui.store.shop.ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources)
+                                        resources: AndroidResources,
+                                        exceptionReporter: ExceptionReporter): com.intermarche.moninter.ui.store.shop.ProductListViewModel {
+        return com.intermarche.moninter.ui.store.shop.ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, exceptionReporter)
     }
 }

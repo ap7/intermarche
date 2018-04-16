@@ -11,7 +11,7 @@
 
     <TextView style="@style/AppTheme.TextAppearance.Title.H5"
               android:layout_width="match_parent"
-              android:layout_height="@dimen/value_48dp"
+              android:layout_height="@dimen/value_40dp"
               android:background="@color/off_white"
               android:gravity="start|center_vertical"
               android:paddingEnd="@dimen/value_16dp"

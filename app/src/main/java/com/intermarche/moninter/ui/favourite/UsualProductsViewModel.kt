@@ -93,7 +93,7 @@ class UsualProductsViewModel(
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun initContent() {
-        if (userSession.isSignedIn()) fillUsualProductsData() else displayNotSignedInState()
+        if (userSession.isSignedIn()) observeUsualProducts() else displayNotSignedInState()
     }
 
     fun expandView(productId: String) {
@@ -120,15 +120,7 @@ class UsualProductsViewModel(
                            { error -> Timber.w(error) })
     }
 
-    private fun fillUsualProductsData() {
-        clearContent()
-        usualProductsDisposable.clear()
-        usualProductsDisposable += Observables.combineLatest(observeUsualProducts(), productCategoryRepository.observeUniverses())
-                .map { (products, universes) -> products to universes.map { it.toUiUniverse() } }
-                .subscribe(::updateProducts, ::handleError)
-    }
-
-    private fun observeUsualProducts(): Observable<List<ProductCellLayout.Model>> {
+    private fun fetchUsualProducts(): Observable<List<ProductCellLayout.Model>> {
         return usualProductsRepository.usualProducts(accountId = userProfile.getAuthProfile()!!.accountId,
                                                      storeId = userProfile.getDriveStore()!!.id)
                 .subscribeOn(ItmSchedulers.io())
@@ -141,60 +133,61 @@ class UsualProductsViewModel(
                 .switchMap { it.combineWithShoppingCart(shoppingCart = shoppingCart, resources = resources, locale = locale) }
     }
 
-    private fun updateProducts(pair: Pair<List<ProductCellLayout.Model>, List<UiUniverse>>) {
+    private fun observeUsualProducts() {
         clearContent()
+        usualProductsDisposable.clear()
+        usualProductsDisposable += Observables.combineLatest(fetchUsualProducts(), productCategoryRepository.observeUniverses())
+                .map { (products, universes) -> products to universes.map { it.toUiUniverse() } }
+                .subscribe(::updateContent, ::handleError)
+    }
 
+    private fun updateContent(pair: Pair<List<ProductCellLayout.Model>, List<UiUniverse>>) {
+        clearContent()
         if (pair.first.isEmpty()) {
             displayEmptyState()
         } else {
-            computeItemsList(pair.first, pair.second)
+            productsViewModel.addAll(computeItemList(pair.first, pair.second))
         }
     }
 
-    private fun computeItemsList(productCellModels: List<ProductCellLayout.Model>, universes: List<UiUniverse>) {
-
-
+    private fun computeItemList(productCellModels: List<ProductCellLayout.Model>, universes: List<UiUniverse>): MutableList<AutobindedViewModel> {
         productCellModels.partition { cell -> universes.any { it.id == cell.product.universeId } }.run {
-            val grouped = first.groupBy { it.product.universeId }
-            val other = second
-            val list = mutableListOf<AutobindedViewModel>()
-            universes.fold(list) { acc, universe ->
-                // list all available products grouped by universe
+            val productsGrouped = first.groupBy { it.product.universeId }
+            val productsWithoutUniverses = second
+            val resultList = mutableListOf<AutobindedViewModel>()
+            universes.fold(resultList) { acc, universe ->
+                //list all available products grouped by universe
                 acc.apply {
-                    grouped[universe.id]?.let {
+                    productsGrouped[universe.id]?.let {
                         add(UsualProductHeaderViewModel(resources.getString(R.string.usual_products_list_header, universe.name, it.size)))
-                        addAll(getUsualViewModelsFromCells(it))
+                        addAll(it.toUsualProductViewModel())
                     }
                 }
             }.apply {
-                with(other.size) {
+                with(productsWithoutUniverses.size) {
                     if (this > 0) {
-                        add(UsualProductHeaderViewModel(resources.getString(R.string.usual_products_list_header_other_categroy, this)))
-                        addAll(getUsualViewModelsFromCells(other))
+                        add(UsualProductHeaderViewModel(resources.getString(R.string.usual_products_list_header_other_categories, this)))
+                        addAll(productsWithoutUniverses.toUsualProductViewModel())
                     }
                 }
             }
-            productsViewModel.addAll(list)
-
+            return resultList
         }
-
-
     }
 
-    private fun getUsualViewModelsFromCells(it: List<ProductCellLayout.Model>): List<UsualProductViewModel> {
-        return it.map {
+    private fun List<ProductCellLayout.Model>.toUsualProductViewModel(): List<UsualProductViewModel> {
+        return this.map {
             UsualProductViewModel(cellModel = it,
                                   isExpanded = ObservableBoolean(viewsExpanded.contains(it.product.ean13)),
                                   listener = listener)
         }
     }
 
-
     private fun handleError(error: Throwable) {
         productsViewModel.clear()
         Timber.e(error)
         emptyStateViewModel.set(EmptyStateViewModel(titleRes = error.toCommonErrorStringRes(),
-                                                    actions = listOf(ActionViewModel(actionRes = R.string.retry, onClick = { fillUsualProductsData() }))))
+                                                    actions = listOf(ActionViewModel(actionRes = R.string.retry, onClick = { observeUsualProducts() }))))
     }
 
     fun updateShoppingCart(product: Product, newQuantity: Int) = shoppingCart.update(product, newQuantity)

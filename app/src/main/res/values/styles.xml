@@ -261,7 +261,6 @@
     <style name="AppTheme.Liftable">
         <item name="android:background">@drawable/white_background</item>
         <item name="android:outlineProvider">background</item>
-        <item name="android:elevation">@dimen/value_4dp</item>
     </style>
 
     <style name="AppTheme.Optin" parent="Widget.AppCompat.CompoundButton.RadioButton">

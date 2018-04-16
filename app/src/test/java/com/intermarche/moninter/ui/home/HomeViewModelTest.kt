@@ -11,6 +11,8 @@ import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
+import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
@@ -49,6 +51,7 @@ class HomeViewModelTest {
     @Mock private lateinit var userSession: UserSession
     @Mock private lateinit var prospectusRepository: ProspectusRepository
     @Mock private lateinit var orderPlacedRepository: OrdersPlacedRepository
+    @Mock private lateinit var getHomeShopsUseCase: GetHomeShopsUseCase
 
     @Before
     fun before() {
@@ -58,7 +61,14 @@ class HomeViewModelTest {
         storeData = storeData()
         orderData = orderData()
         shoppingCart = MemoryShoppingCart(listOf())
-        viewModel = HomeViewModel(shoppingCart, userProfile, prospectusRepository, orderPlacedRepository, userSession, syncInteractor, AndroidResources(RuntimeEnvironment.application))
+        viewModel = HomeViewModel(shoppingCart,
+                                  userProfile,
+                                  prospectusRepository,
+                                  orderPlacedRepository,
+                                  getHomeShopsUseCase,
+                                  userSession,
+                                  syncInteractor,
+                                  AndroidResources(RuntimeEnvironment.application))
     }
 
     @Test
@@ -134,7 +144,7 @@ class HomeViewModelTest {
         given(userProfile.getDriveStore()).willReturn(storeData.domain.store)
         val observable = viewModel.observeProspectuses().test()
         // When
-        viewModel.retry()
+        viewModel.retryProspectusesLoad()
         // Then
         observable.assertNoErrors()
                 .assertValueCount(4)
@@ -222,5 +232,52 @@ class HomeViewModelTest {
         verify(syncInteractor).doSync()
 
     }
-}
 
+
+    @Test
+    fun should_observe_shops() {
+        // Given
+        val store = storeData.domain.store
+        given(getHomeShopsUseCase.execute()).willReturn(Single.create { emitter -> emitter.onSuccess(HomeShops(listOf())) })
+        // Then
+        viewModel.observeShops()
+                .test()
+                .assertComplete()
+                .assertNoErrors()
+                .assertValueCount(2)
+                .assertValueAt(0) { value -> value.loading }
+                .assertValueAt(1) { value -> value.success }
+    }
+
+    @Test
+    fun should_observe_shops_with_error() {
+        // Given
+        given(getHomeShopsUseCase.execute()).willReturn(Single.create { emitter -> emitter.onError(mock()) })
+        // Then
+        viewModel.observeShops()
+                .test()
+                .assertNoErrors()
+                .assertNotComplete()
+                .assertValueCount(2)
+                .assertValueAt(0) { value -> value.loading }
+                .assertValueAt(1) { value -> value.error }
+    }
+
+    @Test
+    fun should_retry_shops() {
+        // Given
+        `when`(getHomeShopsUseCase.execute())
+                .thenReturn(Single.error(Exception()))
+                .thenReturn(Single.just(HomeShops(listOf())))
+        val observable = viewModel.observeShops().test()
+        // When
+        viewModel.retryShopsLoad()
+        // Then
+        observable.assertNoErrors()
+                .assertValueCount(4)
+                .assertValueAt(0) { value -> value.loading }
+                .assertValueAt(1) { value -> value.error }
+                .assertValueAt(2) { value -> value.loading }
+//                .assertValueAt(3) { value -> value.success }
+    }
+}

@@ -1,0 +1,29 @@
+package com.intermarche.moninter.data.network.product.shops
+
+import com.intermarche.moninter.data.network.product.toProduct
+import com.intermarche.moninter.domain.product.search.ProductList
+import com.intermarche.moninter.domain.store.shop.HomeShop
+import com.intermarche.moninter.domain.store.shop.HomeShops
+import com.intermarche.moninter.domain.store.shop.Shop
+
+fun ShopsLightJson.toHomeShops() = HomeShops(shops = shops.map { it.toHomeShop() })
+
+fun ShopLightJson.toHomeShop() = HomeShop(shopId = shopId,
+                                          title = title,
+                                          description = if (description.isNullOrBlank()) null else description,
+                                          imageUrl = imageUrls?.firstOrNull())
+
+fun ShopJson.toShop(imageUrl: String?) = Shop(shopId = shopId,
+                                              title = title,
+                                              imageUrl = imageUrl,
+                                              categories = categories.map { it.toCategory() },
+                                              defaultCategoryProducts = defaultCategoryProducts.map { it.toProduct() })
+
+
+fun ShopJson.CategoryLightJson.toCategory() = Shop.Category(id = id, title = title)
+
+fun ShopJson.CategoryJson.toProductList() = ProductList(totalCount = products.size,
+                                                        lastPageIndex = 1,
+                                                        totalPageCount = 1,
+                                                        products = products.map { it.toProduct() },
+                                                        filters = emptyList())

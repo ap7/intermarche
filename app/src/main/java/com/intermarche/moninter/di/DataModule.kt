@@ -16,6 +16,7 @@ import com.intermarche.moninter.data.network.product.category.NetworkProductCate
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.search.NetworkProductSearchRepository
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
+import com.intermarche.moninter.data.network.product.shops.NetworkShopRepository
 import com.intermarche.moninter.data.network.store.NetworkStoreRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusRepository
@@ -28,6 +29,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import dagger.Module
 import dagger.Provides
@@ -98,6 +100,11 @@ class DataModule {
     @Provides
     fun provideProductRepository(productSearchApi: ProductSearchApi): ProductSearchRepository {
         return NetworkProductSearchRepository(productSearchApi)
+    }
+
+    @Provides
+    fun provideShopRepository(productApi: ProductSearchApi): ShopRepository {
+        return NetworkShopRepository(productApi)
     }
 
 }

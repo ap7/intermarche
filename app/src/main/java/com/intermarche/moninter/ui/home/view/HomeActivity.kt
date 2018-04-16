@@ -21,6 +21,7 @@ import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
@@ -51,12 +52,19 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private val prospectusesViewManager by lazy {
         ProspectusesViewManager(findViewById<View>(R.id.home_prospectuses),
                                 { uiProspectus -> openCustomTab(uiProspectus.catalogUrl) },
-                                { viewModel.retry() })
+                                { viewModel.retryProspectusesLoad() })
     }
 
     private val pendingOrderViewManager by lazy {
         PendingOrderViewManager(findViewById<View>(R.id.home_pending_order),
                                 { goTo(OrderDetailActivity.createIntent(this, it)) })
+    }
+
+    private val shopsViewManager by lazy {
+        ShopsViewManager(findViewById<View>(R.id.home_shops),
+                         { shop -> goTo(ShopActivity.createIntent(this@HomeActivity, shop.shopId, shop.imageUrl!!)) },
+                         { viewModel.retryShopsLoad() }
+        )
     }
 
     private val disposables = CompositeDisposable()
@@ -79,12 +87,12 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({},
-                           { Timber.e(it, "Account sync failed")})
+                           { Timber.e(it, "Account sync failed") })
 
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ shoppintCartInfos -> shoppingCartView.update(shoppintCartInfos) },
+                .subscribe({ shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
                            { error -> Timber.w(error) })
 
         disposables += viewModel.observeSearchAvailability()
@@ -141,6 +149,26 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                        exceptionReporter.reportException(error)
                                    }
                                }
+                           })
+
+        disposables += viewModel.observeShops()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({ state ->
+                               when {
+                                   state.success -> {
+                                       shopsViewManager.bindShops(state.asSuccess().data)
+                                   }
+                                   state.loading -> {
+                                       shopsViewManager.onLoading()
+                                   }
+                                   state.error -> {
+                                       shopsViewManager.onError()
+                                   }
+                               }
+                           },
+                           { error ->
+                               exceptionReporter.reportException(error)
                            })
     }
 

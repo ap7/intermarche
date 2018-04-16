@@ -9,8 +9,8 @@ import io.reactivex.Single
 
 
 class NetworkProductSearchRepository(private val productSearchApi: ProductSearchApi) : ProductSearchRepository {
-    override fun searchProduct(query: Query): Single<ProductList> {
-        return productSearchApi.search(query.storeId, query.toJson()).map(ProductsSearchResponseJson::toProductList)
+    override fun searchProduct(storeId: String, query: Query): Single<ProductList> {
+        return productSearchApi.search(storeId, query.toJson()).map(ProductsSearchResponseJson::toProductList)
     }
 
     override fun usualProducts(accountId: String, storeId: String): Single<List<Product>> {

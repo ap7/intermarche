@@ -8,8 +8,7 @@ import com.intermarche.moninter.domain.store.Store
 /**
  * Simple holder for query parameters.
  */
-data class ProductQueryParameters(val store: Store,
-                                  val page: Int = 1,
+data class ProductQueryParameters(val page: Int = 1,
                                   val filters: List<Filter> = emptyList(),
                                   val sort: Sort = DEFAULT,
                                   val searchText: String = "")

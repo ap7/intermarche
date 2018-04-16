@@ -4,6 +4,7 @@ import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceTypeJson
+import com.intermarche.moninter.data.network.product.shops.Data
 import com.intermarche.moninter.data.utils.MockServer
 import okhttp3.mockwebserver.MockResponse
 import okio.Buffer
@@ -12,6 +13,8 @@ import org.junit.Before
 import org.junit.Test
 
 class ProductSearchApiTest {
+
+    private val data = Data()
 
     private lateinit var mockServer: MockServer
     private lateinit var httpApiFactory: HttpApiFactory
@@ -110,10 +113,59 @@ class ProductSearchApiTest {
                                                imageUrls = listOf(
                                                        "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/23AB506D93A0137E7A12B129C0FB7FC6.jpg"
                                                ),
-                                               benefits = listOf(ProductJson.BenefitJson("RI", "DEVISE", null, 0.99, "1577919599", null, 3)),
+                                               benefits = listOf(ProductJson.BenefitJson("RI",
+                                                                                         "DEVISE",
+                                                                                         null,
+                                                                                         0.99,
+                                                                                         "1577919599",
+                                                                                         null,
+                                                                                         3)),
                                                universeId = 262)
                 }
                 .assertComplete()
+    }
+
+    @Test
+    fun should_parse_shops_light_response() {
+        mockServer.setDispatcher { request ->
+            when {
+                request.path.startsWith("/produits/v1/pdvs/storeId/boutiques") -> {
+                    ProductSearchApiTest::class.java.classLoader.getResourceAsStream("shops_light_response.json").use { stream ->
+                        MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
+                    }
+                }
+                else -> MockResponse().setResponseCode(404)
+            }
+        }
+        api.shopsLight("storeId").test()
+                .assertValue { shopsResponse -> shopsResponse.shops.size == 3 }
+                .assertValue { shopsResponse -> shopsResponse.shops[0] == data.json.benefits }
+                .assertValue { shopsResponse -> shopsResponse.shops[1] == data.json.newProducts }
+                .assertValue { shopsResponse -> shopsResponse.shops[2] == data.json.organic }
+                .assertComplete()
+    }
+
+    @Test
+    fun should_parse_shop_response() {
+        mockServer.setDispatcher { request ->
+            when {
+                request.path.startsWith("/produits/v1/pdvs/storeId/boutiques/PROMOTIONS") -> {
+                    ProductSearchApiTest::class.java.classLoader.getResourceAsStream("shop_response.json").use { stream ->
+                        MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
+                    }
+                }
+                else -> MockResponse().setResponseCode(404)
+            }
+        }
+
+        api.shop("storeId", shopId = "PROMOTIONS").test()
+                .assertValue { shopResponse -> shopResponse.shopId == "PROMOTIONS" }
+                .assertValue { shopResponse -> shopResponse.title == "Toutes nos promotions" }
+                .assertValue { shopResponse -> shopResponse.categories.size == 5 }
+                .assertValue { shopResponse -> shopResponse.categories == data.json.categories }
+                .assertValue { shopResponse -> shopResponse.defaultCategoryProducts[0] == data.json.product }
+                .assertComplete()
+
     }
 }
 

@@ -33,7 +33,7 @@ fun String.toZonedDateTime(formatter: DateTimeFormatter = DateTimeFormatter.ISO_
     }
 }
 
-fun String.millisToZonedDateTime(): ZonedDateTime = ZonedDateTime.ofInstant(Instant.ofEpochMilli(split(".")[0].toLong()), ZONE_ID_PARIS)
+fun String.millisToZonedDateTime(): ZonedDateTime = ZonedDateTime.ofInstant(Instant.ofEpochSecond(split(".")[0].toLong()), ZONE_ID_PARIS)
 fun String.toLocalDate(formatter: DateTimeFormatter = DateTimeFormatter.ISO_LOCAL_DATE): LocalDate = LocalDate.parse(this, formatter)
 
 private val uiFormatter = DateTimeFormatter.ofPattern("HH:mm")

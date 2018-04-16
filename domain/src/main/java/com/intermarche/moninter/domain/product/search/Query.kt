@@ -1,8 +1,8 @@
 package com.intermarche.moninter.domain.product.search
 
-data class Query(val storeId: String,
-                 val text: String? = null,
+data class Query(val text: String? = null,
                  val categoryId: Int? = null,
+                 val shopCategory: ShopCategory? = null,
                  val pageIndex: Int = 0,
                  val pageSize: Int = 20,
                  val sortCriteria: SortCriteria = SortCriteria.RELEVANCE,
@@ -34,4 +34,7 @@ data class Query(val storeId: String,
             CATEGORY("category")
         }
     }
+
+    data class ShopCategory(val shopId: String,
+                            val categoryId: String)
 }

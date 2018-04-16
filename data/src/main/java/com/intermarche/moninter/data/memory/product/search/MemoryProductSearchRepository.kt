@@ -19,7 +19,7 @@ class MemoryProductSearchRepository() : ProductSearchRepository {
         return Single.just(listOf())
     }
 
-    override fun searchProduct(query: Query): Single<ProductList> = benefitProductList(query)
+    override fun searchProduct(storeId: String, query: Query): Single<ProductList> = benefitProductList(query)
 
 
     private fun benefitProductList(query: Query) = Single.create<ProductList> { emitter ->

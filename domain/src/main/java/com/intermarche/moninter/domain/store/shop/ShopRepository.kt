@@ -1,0 +1,14 @@
+package com.intermarche.moninter.domain.store.shop
+
+import com.intermarche.moninter.domain.product.search.ProductList
+import com.intermarche.moninter.domain.product.search.Query
+import io.reactivex.Single
+
+
+interface ShopRepository {
+
+    fun getHomeShops(storeId: String): Single<HomeShops>
+    fun getShop(storeId: String, shopId: String, imageUrl: String?): Single<Shop>
+    fun getProductsByCategory(storeId: String, query: Query): Single<ProductList>
+
+}

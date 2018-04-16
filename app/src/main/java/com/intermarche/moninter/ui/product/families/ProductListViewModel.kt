@@ -10,9 +10,9 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
@@ -36,7 +36,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                            private val exceptionReporter: ExceptionReporter) {
 
     private val store = localPreferences.getDriveStore() ?: throw IllegalStateException("A drive store should be selected at this point !")
-    private val queryParams = BehaviorRelay.createDefault<ProductQueryParameters>(ProductQueryParameters(store = store))
+    private val queryParams = BehaviorRelay.createDefault<ProductQueryParameters>(ProductQueryParameters())
     private val errorsRelay = PublishRelay.create<Throwable>()
     private val retry = PublishRelay.create<Unit>()
 
@@ -56,10 +56,9 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
      */
     fun observeProductList(category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<ProductListResult> {
         if (!lastSuccessfulResultRelay.hasValue()) {
-            queryParams.map { (store, page, filters, sort) ->
+            queryParams.map { (page, filters, sort) ->
                 Pair(filters,
-                     Query(storeId = store.id,
-                           categoryId = category.id,
+                     Query(categoryId = category.id,
                            pageIndex = page,
                            sortCriteria = sort.criteria,
                            sortOrder = sort.order,
@@ -68,7 +67,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                     .doOnNext { currentStateSubject.onNext(State.Loading()) }
                     .switchMap { (filters, query) ->
                         Timber.v("Requested $query")
-                        productSearchRepository.searchProduct(query).toObservable()
+                        productSearchRepository.searchProduct(store.id, query).toObservable()
                                 .subscribeOn(scheduler)
                                 .doOnError {
                                     errorsRelay.accept(it)

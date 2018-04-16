@@ -1,0 +1,29 @@
+package com.intermarche.moninter.domain.store.shop
+
+import android.os.Parcelable
+import com.intermarche.moninter.domain.product.Product
+import kotlinx.android.parcel.Parcelize
+
+data class HomeShops(private val shops: List<HomeShop>) {
+    val promotionShop: HomeShop? = shops.firstOrNull { it.shopId == PROMOTION_SHOP_ID }
+    val regularShops: List<HomeShop> = shops.filter { it.shopId != PROMOTION_SHOP_ID }
+}
+
+data class HomeShop(val shopId: String,
+                    val title: String,
+                    val description: String?,
+                    val imageUrl: String?)
+
+@Parcelize
+data class Shop(val shopId: String,
+                val title: String,
+                val imageUrl: String?,
+                val categories: List<Category>,
+                val defaultCategoryProducts: List<Product>) : Parcelable {
+
+    @Parcelize
+    data class Category(val id: String,
+                        val title: String) : Parcelable
+}
+
+private const val PROMOTION_SHOP_ID = "PROMOTIONS"

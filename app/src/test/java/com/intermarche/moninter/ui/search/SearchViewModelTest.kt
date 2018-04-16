@@ -13,14 +13,15 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.inOrder
 import com.intermarche.moninter.utils.once
 import io.reactivex.Observable
@@ -88,7 +89,7 @@ class SearchViewModelTest {
 
     @Test
     fun should_compute_search_when_new_query_is_set() {
-        given(productSearchRepository.searchProduct(any())).will {
+        given(productSearchRepository.searchProduct(any(), any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
                                               lastPageIndex = 1,
@@ -108,7 +109,7 @@ class SearchViewModelTest {
 
     @Test
     fun should_compute_search_with_sort_order_default_when_no_sort_order_set() {
-        given(productSearchRepository.searchProduct(any())).will {
+        given(productSearchRepository.searchProduct(any(), any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
                                               lastPageIndex = 1,
@@ -132,7 +133,7 @@ class SearchViewModelTest {
         val priceAscList2 = mutableListOf<Product>(mockedRandomProductFixedEan(2))
         val capDescList3 = mutableListOf<Product>(mockedRandomProductFixedEan(3))
 
-        given(productSearchRepository.searchProduct(argThat { it.storeId == "pdvId" && it.text == "query" })).willReturn(
+        given(productSearchRepository.searchProduct(eq("pdvId"), argThat { it.text == "query" })).willReturn(
                 Single.create<ProductList> { emitter ->
                     emitter.onSuccess(ProductList(totalCount = 0,
                                                   lastPageIndex = 1,
@@ -141,7 +142,7 @@ class SearchViewModelTest {
                                                   filters = listOf()))
                 }
         )
-        given(productSearchRepository.searchProduct(argThat { it.storeId == "pdvId" && it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE && it.sortOrder == Query.SortOrder.ASCENDING })).willReturn(
+        given(productSearchRepository.searchProduct(eq("pdvId"), argThat { it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE && it.sortOrder == Query.SortOrder.ASCENDING })).willReturn(
                 Single.create<ProductList> { emitter ->
                     emitter.onSuccess(ProductList(totalCount = 0,
                                                   lastPageIndex = 1,
@@ -150,7 +151,7 @@ class SearchViewModelTest {
                                                   filters = listOf()))
                 }
         )
-        given(productSearchRepository.searchProduct(argThat { it.storeId == "pdvId" && it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE_PER_KILO && it.sortOrder == Query.SortOrder.DESCENDING })).willReturn(
+        given(productSearchRepository.searchProduct(eq("pdvId"), argThat { it.text == "query" && it.sortCriteria == Query.SortCriteria.PRICE_PER_KILO && it.sortOrder == Query.SortOrder.DESCENDING })).willReturn(
                 Single.create<ProductList> { emitter ->
                     emitter.onSuccess(ProductList(totalCount = 0,
                                                   lastPageIndex = 1,
@@ -189,7 +190,7 @@ class SearchViewModelTest {
                                                  unitRatio = 1000,
                                                  type = Product.ProductType.PU,
                                                  benefits = emptyList())
-        given(productSearchRepository.searchProduct(any())).will {
+        given(productSearchRepository.searchProduct(any(), any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 1,
                                               lastPageIndex = 1,
@@ -214,7 +215,7 @@ class SearchViewModelTest {
 
     @Test
     fun should_observe_error_when_error_in_search() {
-        given(productSearchRepository.searchProduct(any())).will {
+        given(productSearchRepository.searchProduct(any(), any())).will {
             Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
         }
 
@@ -235,7 +236,7 @@ class SearchViewModelTest {
 
     @Test
     fun should_retry_search() {
-        given(productSearchRepository.searchProduct(any())).will {
+        given(productSearchRepository.searchProduct(any(), any())).will {
             Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
         }
 
@@ -306,7 +307,7 @@ class SearchViewModelTest {
     @Test
     fun should_emit_last_results_whenever_an_observer_subscribes() {
         // Given
-        given(productSearchRepository.searchProduct(any())).will {
+        given(productSearchRepository.searchProduct(any(), any())).will {
             Single.create<List<Product>> { emitter -> emitter.onSuccess(listOf()) }
         }
         searchViewModel.setSearchQuery("Any Query")
@@ -324,11 +325,11 @@ class SearchViewModelTest {
         val product1 = product.copy(ean13 = "firstProduct")
         val product2 = product.copy(ean13 = "secondProduct")
         val product3 = product.copy(ean13 = "thirdProduct")
-        given(productSearchRepository.searchProduct(argThat { it.pageIndex == 1 }))
+        given(productSearchRepository.searchProduct(any(), argThat { it.pageIndex == 1 }))
                 .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 1, filters = emptyList(), totalPageCount = 3, products = listOf(product1))))
-        given(productSearchRepository.searchProduct(argThat { it.pageIndex == 2 }))
+        given(productSearchRepository.searchProduct(any(), argThat { it.pageIndex == 2 }))
                 .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 2, filters = emptyList(), totalPageCount = 3, products = listOf(product2))))
-        given(productSearchRepository.searchProduct(argThat { it.pageIndex == 3 }))
+        given(productSearchRepository.searchProduct(any(), argThat { it.pageIndex == 3 }))
                 .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 3, filters = emptyList(), totalPageCount = 3, products = listOf(product3))))
 
         val errors = searchViewModel.observeErrors().test()
@@ -350,7 +351,7 @@ class SearchViewModelTest {
     @Test
     fun should_succeed_with_latest_page_and_report_bug_silently_when_a_page_error_happens() {
         // Given
-        given(productSearchRepository.searchProduct(argThat { it.text == "query" })).willReturn(Single.just(
+        given(productSearchRepository.searchProduct(any(), argThat { it.text == "query" })).willReturn(Single.just(
                 ProductList(
                         totalCount = 1,
                         lastPageIndex = 2,
@@ -377,7 +378,7 @@ class SearchViewModelTest {
     @Test
     fun should_reset_paging_when_new_query_text() {
         // Given
-        given(productSearchRepository.searchProduct(argThat { it.pageIndex == 1})).willReturn(Single.just(
+        given(productSearchRepository.searchProduct(any(), argThat { it.pageIndex == 1 })).willReturn(Single.just(
                 ProductList(
                         totalCount = 1,
                         lastPageIndex = 1,
@@ -386,7 +387,7 @@ class SearchViewModelTest {
                         filters = emptyList()
                 ))
         )
-        given(productSearchRepository.searchProduct(argThat { it.pageIndex == 2 })).willReturn(Single.just(
+        given(productSearchRepository.searchProduct(any(), argThat { it.pageIndex == 2 })).willReturn(Single.just(
                 ProductList(
                         totalCount = 1,
                         lastPageIndex = 2,
@@ -412,9 +413,9 @@ class SearchViewModelTest {
         errors.assertValueCount(0)
                 .assertNoErrors()
         inOrder(productSearchRepository) {
-            verify(productSearchRepository).searchProduct(argThat { it.pageIndex == 1 && it.text == "query" })
-            verify(productSearchRepository).searchProduct(argThat { it.pageIndex == 2 && it.text == "query" })
-            verify(productSearchRepository).searchProduct(argThat { it.pageIndex == 1 && it.text == "other" })
+            verify(productSearchRepository).searchProduct(any(), argThat { it.pageIndex == 1 && it.text == "query" })
+            verify(productSearchRepository).searchProduct(any(), argThat { it.pageIndex == 2 && it.text == "query" })
+            verify(productSearchRepository).searchProduct(any(), argThat { it.pageIndex == 1 && it.text == "other" })
             verifyNoMoreInteractions()
         }
         verify(errorReporter, never()).reportError(any())

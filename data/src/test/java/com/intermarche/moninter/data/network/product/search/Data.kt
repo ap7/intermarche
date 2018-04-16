@@ -17,7 +17,7 @@ class Data {
                                                   listOf(filter))
         val query = ProductSearchRequestJson("text", 1, 2, 3, "PRIXKG", "DECROISSANT", listOf(filter))
 
-        val ussualProducsResponse = listOf(productData.json.product)
+        val usualProductsResponse = listOf(productData.json.product)
     }
 
     class Domain(productData: productData) {
@@ -29,6 +29,6 @@ class Data {
                                       listOf(filter))
 
         val usualProductList = listOf(productData.domain.product)
-        val query = Query("storeId", "text", 1, 2, 3, Query.SortCriteria.PRICE_PER_KILO, Query.SortOrder.DESCENDING, listOf(filter))
+        val query = Query("text", 1, Query.ShopCategory("12", "13"), 2, 3, Query.SortCriteria.PRICE_PER_KILO, Query.SortOrder.DESCENDING, listOf(filter))
     }
 }

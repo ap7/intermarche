@@ -1,5 +1,6 @@
 package com.intermarche.moninter.di
 
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
@@ -14,6 +15,10 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
+import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
+import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
+import com.intermarche.moninter.domain.store.shop.GetShopUseCase
+import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.utils.DefaultNow
 import com.intermarche.moninter.domain.utils.Now
 import dagger.Module
@@ -62,7 +67,7 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideSyncAccountInteractor(itmConnectService: ItmConnectService) : SyncAccountInteractor {
+    fun provideSyncAccountInteractor(itmConnectService: ItmConnectService): SyncAccountInteractor {
         return SyncAccountInteractor(itmConnectService)
     }
 
@@ -82,5 +87,20 @@ class DomainModule {
     fun provideUpdateOptInsUseCase(accountService: AccountService,
                                    onlinePreferences: OnlinePreferences): UpdateOptInsUseCase {
         return UpdateOptInsUseCase(accountService, onlinePreferences)
+    }
+
+    @Provides
+    fun provideGetHomeShopsUseCase(shopRepository: ShopRepository, localPreferences: LocalPreferences): GetHomeShopsUseCase {
+        return GetHomeShopsUseCase(shopRepository, localPreferences)
+    }
+
+    @Provides
+    fun provideGetShopUseCase(shopRepository: ShopRepository, localPreferences: LocalPreferences): GetShopUseCase {
+        return GetShopUseCase(shopRepository, localPreferences)
+    }
+
+    @Provides
+    fun provideGetGetProductsByCategoryUseCase(shopRepository: ShopRepository, localPreferences: LocalPreferences): GetProductsByCategoryUseCase {
+        return GetProductsByCategoryUseCase(shopRepository, localPreferences)
     }
 }

@@ -1,0 +1,146 @@
+package com.intermarche.moninter.data.network.product.shops
+
+import com.intermarche.moninter.data.network.product.ProductJson
+import com.intermarche.moninter.domain.product.BenefitType
+import com.intermarche.moninter.domain.product.ImmediateReduction
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.search.ProductList
+import com.intermarche.moninter.domain.store.shop.HomeShop
+import com.intermarche.moninter.domain.store.shop.HomeShops
+import com.intermarche.moninter.domain.store.shop.Shop
+import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import org.threeten.bp.LocalDateTime
+import org.threeten.bp.ZonedDateTime
+import com.intermarche.moninter.data.network.product.Data as productData
+
+class Data {
+
+    val domain by lazy { Domain() }
+    val json by lazy { Json() }
+
+    class Json {
+
+        val product = ProductJson(itm8 = null,
+                                  ean13 = "1111000000008",
+                                  productId = "1111000000008",
+                                  type = ProductJson.ProductTypeJson("PU", "Pièce unitaire"),
+                                  unitSalesPriceType = ProductJson.UnitSalesPriceTypeJson(null, "€/Pièce"),
+                                  pviIncrement = 1,
+                                  measureUnit = null,
+                                  weightVolume = null,
+                                  unitRatio = null,
+                                  minWeight = 0,
+                                  maxAmount = 3,
+                                  brand = "Paquito",
+                                  label = "Lv hétérogène peu de coupon - 1111000000008 - Paquito",
+                                  packaging = "Le lot",
+                                  price = 6.3100,
+                                  strikethroughPrice = 7.4100,
+                                  stock = 999999,
+                                  privateData = "{\"nfProductId\":102778}",
+                                  imageUrls = listOf(
+                                          "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/DDD979BD7DEE818CA05BAF8C3A4B76FD.jpg"
+                                  ),
+                                  benefits = listOf(ProductJson.BenefitJson("RI", "DEVISE",
+                                                                            null,
+                                                                            1.1000,
+                                                                            "1577919599",
+                                                                            null,
+                                                                            3)),
+                                  universeId = 159)
+
+        val benefits = ShopLightJson(shopId = "PROMOTIONS",
+                                     title = "Economisez du temps et de l'argent !",
+                                     description = "",
+                                     imageUrls = listOf("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png"))
+        val newProducts = ShopLightJson(shopId = "985",
+                                        title = "Les nouveautés",
+                                        description = "",
+                                        imageUrls = listOf("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12552.png"))
+        val organic = ShopLightJson(shopId = "222",
+                                    title = "Notre sélection Bio",
+                                    description = "",
+                                    imageUrls = listOf("http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12477.png"))
+
+        val shopsLightResponse = ShopsLightJson(shops = listOf(benefits, newProducts, organic))
+
+        private val categoryAll = ShopJson.CategoryLightJson(id = "-1", title = "Tous")
+        val categoryBeauty = ShopJson.CategoryLightJson(id = "2875", title = "Beauté & hygiène")
+        private val categoryDrinks = ShopJson.CategoryLightJson(id = "159", title = "Boissons")
+        private val categoryMaintenance = ShopJson.CategoryLightJson(id = "2215", title = "Entretien")
+        private val categoryFresh = ShopJson.CategoryLightJson(id = "2217", title = "Mon marché frais")
+
+        val categories = listOf(categoryAll, categoryBeauty, categoryDrinks, categoryMaintenance, categoryFresh)
+
+        val shopResponse = ShopJson(shopId = "PROMOTIONS",
+                                    title = "Toutes nos promotions",
+                                    description = null,
+                                    categories = categories,
+                                    defaultCategoryProducts = listOf(product))
+
+
+        val shopProductsByCategory = ShopJson.CategoryJson(id = "2875",
+                                                           title = "Beauté & hygiène",
+                                                           products = listOf(product))
+
+
+    }
+
+    class Domain {
+
+        private val expirationDate = ZonedDateTime.of(LocalDateTime.of(2020, 1, 1, 23, 59, 59, 0), ZONE_ID_PARIS)
+        val product = Product(ean13 = "1111000000008",
+                              brand = "Paquito",
+                              label = "Lv hétérogène peu de coupon - 1111000000008 - Paquito",
+                              conditioning = "Le lot",
+                              volume = 1,
+                              initialPrice = 7.4100,
+                              firstQuantityIncrement = 1,
+                              quantityIncrement = 1,
+                              maxQuantityIncrementCount = 3,
+                              stock = 999999,
+                              type = Product.ProductType.PU,
+                              priceUnitLabel = "€/Pièce",
+                              unitRatio = 1000,
+                              imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/DDD979BD7DEE818CA05BAF8C3A4B76FD.jpg",
+                              privateData = "{\"nfProductId\":102778}",
+                              benefits = listOf(ImmediateReduction(BenefitType.AMOUNT, 1.1, 1.1, 3, expirationDate)),
+                              universeId = 159)
+
+
+        val benefits = HomeShop(shopId = "PROMOTIONS",
+                                title = "Economisez du temps et de l'argent !",
+                                description = null,
+                                imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png")
+        private val newProducts = HomeShop(shopId = "985",
+                                           title = "Les nouveautés",
+                                           description = null,
+                                           imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12552.png")
+        private val organic = HomeShop(shopId = "222",
+                                       title = "Notre sélection Bio",
+                                       description = null,
+                                       imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/12477.png")
+
+        val homeShops = HomeShops(shops = listOf(benefits, newProducts, organic))
+
+        private val categoryAll = Shop.Category(id = "-1", title = "Tous")
+        val categoryBeauty = Shop.Category(id = "2875", title = "Beauté & hygiène")
+        private val categoryDrinks = Shop.Category(id = "159", title = "Boissons")
+        private val categoryMaintenance = Shop.Category(id = "2215", title = "Entretien")
+        private val categoryFresh = Shop.Category(id = "2217", title = "Mon marché frais")
+
+        val categories = listOf(categoryAll, categoryBeauty, categoryDrinks, categoryMaintenance, categoryFresh)
+        val shop = Shop(shopId = "PROMOTIONS",
+                        title = "Toutes nos promotions",
+                        categories = categories,
+                        defaultCategoryProducts = listOf(product),
+                        imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publicationMcommerce/9725.png")
+
+        val productList = ProductList(1,
+                                      1,
+                                      1,
+                                      listOf(product),
+                                      emptyList())
+
+    }
+}

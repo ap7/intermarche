@@ -11,9 +11,9 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
@@ -35,7 +35,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       private val exceptionReporter: ExceptionReporter) {
 
     private val store = localPreferences.getDriveStore() ?: throw IllegalStateException("A drive store should be selected at this point !")
-    private val queryParams = BehaviorSubject.createDefault<ProductQueryParameters>(ProductQueryParameters(store = store))
+    private val queryParams = BehaviorSubject.createDefault<ProductQueryParameters>(ProductQueryParameters())
     private val errorsRelay = PublishRelay.create<Throwable>()
     private val retry = PublishRelay.create<Unit>()
 
@@ -46,16 +46,15 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
     fun observeSearchResults(scheduler: Scheduler = ItmSchedulers.io()): Observable<SearchResult> {
         if (!productsRelay.hasValue()) {
             queryParams
-                    .filter{ it.searchText.isNotBlank() }
+                    .filter { it.searchText.isNotBlank() }
                     .map { query ->
-                Query(storeId = query.store.id,
-                      text = query.searchText,
-                      pageIndex = query.page,
-                      sortCriteria = query.sort.criteria,
-                      sortOrder = query.sort.order)
-            }
+                        Query(text = query.searchText,
+                              pageIndex = query.page,
+                              sortCriteria = query.sort.criteria,
+                              sortOrder = query.sort.order)
+                    }
                     .switchMap { query ->
-                        productSearchRepository.searchProduct(query).toObservable()
+                        productSearchRepository.searchProduct(store.id, query).toObservable()
                                 .subscribeOn(scheduler)
                                 .doOnError { errorsRelay.accept(it) }
                                 .retryWhen { retry }

@@ -1,0 +1,168 @@
+package com.intermarche.moninter.ui.store.shop.view
+
+import android.app.Activity
+import android.os.Bundle
+import android.support.design.widget.Snackbar
+import android.support.v4.view.ViewPager
+import android.view.View
+import android.widget.ImageView
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.asError
+import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.search.view.SearchActivity
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
+import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+import com.intermarche.moninter.ui.shared.views.loadUrl
+import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
+import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
+import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
+import com.intermarche.moninter.ui.store.shop.ShopViewModel
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.SnackbarType
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.rootView
+import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.unsafeLazy
+import io.reactivex.Observable
+import io.reactivex.disposables.CompositeDisposable
+import timber.log.Timber
+import javax.inject.Inject
+
+class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHELVES, useNavigableCoordinatorLayout = false),
+        QuantityPickerDialog.OnDialogInteractionListener,
+        ShopCategoryFragment.Delegate {
+
+    companion object {
+        private val ARG_SHOP_ID = "x-shop_id"
+        private val ARG_SHOP_IMAGE_URL = "x-image_url"
+
+        fun createIntent(source: Activity, shopId: String, imageUrl: String) = source.intentFor<ShopActivity>().apply {
+            putExtra(ARG_SHOP_ID, shopId)
+            putExtra(ARG_SHOP_IMAGE_URL, imageUrl)
+        }
+    }
+
+    @Inject override lateinit var tagManager: TagManager
+    @Inject lateinit var viewModel: ShopViewModel
+    private val viewManager by unsafeLazy { ShopViewManager(rootView, supportFragmentManager) }
+    private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
+    private val searchView by lazy {
+        findViewById<View>(R.id.toolbar_search).apply {
+            setOnClickListener { goTo(SearchActivity.createIntent(this@ShopActivity)) }
+        }
+    }
+
+    private val viewPager by unsafeLazy { findViewById<ViewPager>(R.id.families_pager) }
+    private val filterDrawerManager by unsafeLazy {
+        FilterDrawerManager(drawerLayout,
+                            navigationDrawerContentView,
+                            onFiltersSelectionUpdate = { viewManager.currentFragment?.applyFilters(it) })
+    }
+
+    private val sortDrawerManager by unsafeLazy {
+        SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
+            onSortChangedListener = { sort -> viewManager.currentFragment?.applySort(sort) }
+        }
+    }
+
+    private val disposables = CompositeDisposable()
+    private lateinit var shopId: String
+    private lateinit var shopImageUrl: String
+
+    /* ***************** */
+    /*     Life cycle    */
+    /* ***************** */
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        injector.appComponent().inject(this)
+        shopId = intent.extras.getString(ARG_SHOP_ID)
+        shopImageUrl = intent.extras.getString(ARG_SHOP_IMAGE_URL)
+        findViewById<ImageView>(R.id.shop_image).loadUrl(shopImageUrl)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        disposables += viewModel.observeShop(shopId, shopImageUrl)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { state ->
+                    when {
+                        state.success -> state.asSuccess().data.let { shop ->
+                            viewManager.setShop(shop)
+                            title = shop.title
+                        }
+                        state.error -> displaySnackbar(messageResId = state.asError().throwable.toCommonErrorStringRes(),
+                                                       actionResId = R.string.retry,
+                                                       duration = Snackbar.LENGTH_LONG,
+                                                       snackbarType = SnackbarType.ERROR,
+                                                       view = viewPager,
+                                                       action = { viewModel.retry() })
+                    }
+                }
+
+        disposables += viewModel.observeShoppingCart()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(
+                        { shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
+                        { error -> Timber.w(error) })
+
+        disposables += viewModel.observeSearchAvailability()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(
+                        { isAvailable -> searchView.apply { if (isAvailable) show() else go() } },
+                        { error -> Timber.w(error) })
+    }
+
+    override fun onPause() {
+        disposables.clear()
+        super.onPause()
+    }
+
+    override fun onBackPressed() {
+        if (filterDrawerManager.isOpen()) filterDrawerManager.close()
+        else super.onBackPressed()
+    }
+
+    override fun onSupportNavigateUp() = finish().let { true }
+
+
+/* ***************** */
+/*  Quantity Picker  */
+/* ***************** */
+
+    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
+        viewModel.addOrUpdateShoppingCart(product, newQuantity)
+    }
+
+    override fun showQuantityPicker(product: Product) {
+        QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.ean13)?.quantityIncrementCount)
+    }
+
+/* ***************** */
+/*       Filters     */
+/* ***************** */
+
+    override fun showFilters(filters: List<UiFilterGroup>, productCountObservable: Observable<State<Int>>) {
+        filterDrawerManager.bind(filters, productCountObservable)
+    }
+
+    override fun showSort() {
+        sortDrawerManager.openDrawer()
+    }
+
+}

@@ -62,6 +62,9 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
+import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
+import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.ApplicationInfos
@@ -101,6 +104,7 @@ import com.intermarche.moninter.ui.store.LocationProvider
 import com.intermarche.moninter.ui.store.LocationSource
 import com.intermarche.moninter.ui.store.StoreDetailViewModelFactory
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsViewModel
+import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.utils.buildGson
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
@@ -286,6 +290,7 @@ class AppModule(private val application: Application) {
                              userProfile: UserProfile,
                              prospectusRepository: ProspectusRepository,
                              ordersPlacedRepository: OrdersPlacedRepository,
+                             getHomeShopsUseCase: GetHomeShopsUseCase,
                              userSession: UserSession,
                              syncAccountInteractor: SyncAccountInteractor,
                              androidResources: AndroidResources): HomeViewModel {
@@ -293,6 +298,7 @@ class AppModule(private val application: Application) {
                              userProfile = userProfile,
                              prospectusRepository = prospectusRepository,
                              orderPlacedRepository = ordersPlacedRepository,
+                             getHomeShopsUseCase = getHomeShopsUseCase,
                              userSession = userSession,
                              syncAccountInteractor = syncAccountInteractor,
                              androidResources = androidResources)
@@ -533,7 +539,7 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun providePaymentViewModelFactory(userProfile: UserProfile) : PaymentViewModelFactory {
+    fun providePaymentViewModelFactory(userProfile: UserProfile): PaymentViewModelFactory {
         return PaymentViewModelFactory(userProfile)
     }
 
@@ -550,5 +556,21 @@ class AppModule(private val application: Application) {
                                              userSession = userSession,
                                              shoppingCart = shoppingCart,
                                              usualProductsRepository = usualProductsRepository)
+    }
+
+    @Provides
+    fun provideShopViewModel(getShopUseCase: GetShopUseCase,
+                             shoppingCart: ShoppingCart,
+                             userPreferences: LocalPreferences,
+                             locale: Locale): ShopViewModel {
+        return ShopViewModel(getShopUseCase, shoppingCart, userPreferences, locale)
+    }
+
+    @Provides
+    fun provideShopProductListViewModel(productsByCategoryUseCase: GetProductsByCategoryUseCase,
+                                        shoppingCart: ShoppingCart,
+                                        locale: Locale,
+                                        resources: AndroidResources): com.intermarche.moninter.ui.store.shop.ProductListViewModel {
+        return com.intermarche.moninter.ui.store.shop.ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources)
     }
 }

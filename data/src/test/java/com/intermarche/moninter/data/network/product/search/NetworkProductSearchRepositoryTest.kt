@@ -25,7 +25,7 @@ class NetworkProductSearchRepositoryTest {
         // Given
         given(api.search(any(), any())).willReturn(Single.create<ProductsSearchResponseJson> { emitter -> emitter.onSuccess(data.json.response) })
         // Then
-        repository.searchProduct(data.domain.query)
+        repository.searchProduct("1", data.domain.query)
                 .test()
                 .assertValue(data.domain.productList)
                 .assertNoErrors()
@@ -35,9 +35,9 @@ class NetworkProductSearchRepositoryTest {
     @Test
     fun should_get_usual_products() {
         // Given
-        given(api.usualProducts(any(), any())).willReturn(Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(data.json.ussualProducsResponse) })
+        given(api.usualProducts(any(), any())).willReturn(Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(data.json.usualProductsResponse) })
         // Then
-        repository.usualProducts("accountid", "storeId")
+        repository.usualProducts("accountId", "storeId")
                 .test()
                 .assertValue(data.domain.usualProductList)
                 .assertNoErrors()

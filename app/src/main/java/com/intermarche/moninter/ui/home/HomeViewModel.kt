@@ -8,6 +8,10 @@ import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
+
+import com.intermarche.moninter.domain.store.shop.HomeShops
+
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
@@ -23,11 +27,13 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val userProfile: UserProfile,
                     private val prospectusRepository: ProspectusRepository,
                     private val orderPlacedRepository: OrdersPlacedRepository,
+                    private val getHomeShopsUseCase: GetHomeShopsUseCase,
                     private val userSession: UserSession,
                     private val syncAccountInteractor: SyncAccountInteractor,
                     private val androidResources: AndroidResources) {
 
-    private val retry = PublishRelay.create<Unit>()
+    private val prospectusesRetry = PublishRelay.create<Unit>()
+    private val shopsRetry = PublishRelay.create<Unit>()
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(userProfile, shoppingCart)
 
@@ -46,7 +52,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                         .subscribeOn(ItmSchedulers.io())
                         .map { list -> list.map { prospectus -> prospectus.toUiProspectus(androidResources) } }
             }
-            .mapStateWithRetry(retry)
+            .mapStateWithRetry(prospectusesRetry)
 
     fun observePendingOrders(): Single<UiPendingOrder> {
         return Single.create<Boolean> { emitter -> emitter.onSuccess(userSession.isSignedIn()) }
@@ -69,9 +75,17 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                 }
     }
 
+    fun observeShops(): Observable<State<HomeShops>> {
+        return getHomeShopsUseCase.execute()
+                .toObservable()
+                .subscribeOn(ItmSchedulers.io())
+                .mapStateWithRetry(shopsRetry)
+    }
+
     fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
 
-    fun retry(): Unit = retry.accept(Unit)
+    fun retryProspectusesLoad(): Unit = prospectusesRetry.accept(Unit)
+    fun retryShopsLoad(): Unit = shopsRetry.accept(Unit)
 
     class NoStoreSelectedException : Exception()
     class NoPendingOrderException : Exception("No pending orders")

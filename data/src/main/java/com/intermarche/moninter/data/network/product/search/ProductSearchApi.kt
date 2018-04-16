@@ -1,19 +1,36 @@
 package com.intermarche.moninter.data.network.product.search
 
 import com.intermarche.moninter.data.network.product.ProductJson
+import com.intermarche.moninter.data.network.product.shops.ShopJson
+import com.intermarche.moninter.data.network.product.shops.ShopsLightJson
 import io.reactivex.Single
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface ProductSearchApi {
 
     @POST("produits/v2/pdvs/{storeId}/products/byKeywordAndCategory")
-    fun search(@Path("storeId") posId: String,
+    fun search(@Path("storeId") storeId: String,
                @Body body: ProductSearchRequestJson): Single<ProductsSearchResponseJson>
 
-    @GET("produits/v2/consommateurs/{idAccount}/pdvs/{pdvId}/produits-favoris")
-    fun usualProducts(@Path("idAccount") accountId: String,
-                      @Path("pdvId") storeId: String): Single<List<ProductJson>>
+    @GET("produits/v2/consommateurs/{accountId}/pdvs/{storeId}/produits-favoris")
+    fun usualProducts(@Path("accountId") accountId: String,
+                      @Path("storeId") storeId: String): Single<List<ProductJson>>
+
+    @GET("produits/v1/pdvs/{storeId}/boutiques")
+    fun shopsLight(@Path("storeId") storeId: String): Single<ShopsLightJson>
+
+    @GET("produits/v1/pdvs/{storeId}/boutiques/{shopId}")
+    fun shop(@Path("storeId") storeId: String,
+             @Path("shopId") shopId: String): Single<ShopJson>
+
+    @GET("produits/v1/pdvs/{storeId}/boutiques/{shopId}/rubriques/{categoryId}")
+    fun shopProductsByCategory(@Path("storeId") storeId: String,
+                               @Path("shopId") shopId: String,
+                               @Path("categoryId") categoryId: String,
+                               @Query("page") pageIndex: Int,
+                               @Query("size") pageSize: Int): Single<ShopJson.CategoryJson>
 }

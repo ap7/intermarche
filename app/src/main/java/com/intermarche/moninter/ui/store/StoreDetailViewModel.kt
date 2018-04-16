@@ -91,7 +91,7 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
      * *********************************************/
 
     val screenTitle = ObservableInt(R.string.store_detail_store_title)
-    val canChoose = ObservableBoolean(false)
+    val canChoose = ObservableBoolean(true)
 
     val title: CharSequence = store.fullStoreName
     val address = store.address.toString()

@@ -76,6 +76,18 @@ class StoreDetailViewModelTest {
     }
 
     @Test
+    fun should_store_be_chooseable_when_no_store_already_choosen() {
+        // Given
+        given(userProfile.observeStore()).willReturn(Observable.never())
+
+        // When
+        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store, StoreType.DRIVE)
+
+        // Then
+        Truth.assertThat(viewModel.canChoose.get()).isEqualTo(true)
+    }
+
+    @Test
     fun should_store_not_be_chooseable_when_store_already_is_loyalty_store() {
         // Given
         val loyaltyCard = LoyaltyCard("cardNumber", "loyaltyStoreId")

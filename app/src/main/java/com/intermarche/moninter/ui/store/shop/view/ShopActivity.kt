@@ -106,7 +106,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
                         }
                         state.error -> displaySnackbar(messageResId = state.asError().throwable.toCommonErrorStringRes(),
                                                        actionResId = R.string.retry,
-                                                       duration = Snackbar.LENGTH_LONG,
+                                                       duration = Snackbar.LENGTH_INDEFINITE,
                                                        snackbarType = SnackbarType.ERROR,
                                                        view = viewPager,
                                                        action = { viewModel.retry() })
@@ -141,9 +141,9 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     override fun onSupportNavigateUp() = finish().let { true }
 
 
-/* ***************** */
-/*  Quantity Picker  */
-/* ***************** */
+    /* ***************** */
+    /*  Quantity Picker  */
+    /* ***************** */
 
     override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
         viewModel.addOrUpdateShoppingCart(product, newQuantity)
@@ -153,9 +153,10 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         QuantityPickerDialog.show(this, product, viewModel.getShoppingCartItem(product.ean13)?.quantityIncrementCount)
     }
 
-/* ***************** */
-/*       Filters     */
-/* ***************** */
+
+    /* ***************** */
+    /*   Filters & Sort  */
+    /* ***************** */
 
     override fun showFilters(filters: List<UiFilterGroup>, productCountObservable: Observable<State<Int>>) {
         filterDrawerManager.bind(filters, productCountObservable)

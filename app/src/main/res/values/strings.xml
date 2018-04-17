@@ -778,7 +778,7 @@ VOTRE CARTE</item>
     <string name="payment_visa_content_desc">Visa</string>
     <string name="payment_mastercard_content_desc">Mastercard</string>
     <string name="payment_amex_content_desc">American Express</string>
-    <string name="home_shop_title">En ce moment</string>
+    <string name="home_shop_title">Exclu web</string>
     <string name="home_shop_promotions">Toutes nos promotions</string>
 
 </resources>

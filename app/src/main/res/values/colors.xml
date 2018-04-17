@@ -6,7 +6,7 @@
     <color name="accent">@color/intermarche_red</color>
 
     <color name="transparent">#00000000</color>
-    <color name="transparent_white">#77ffffff</color>
+    <color name="transparent_white">#00ffffff</color>
 
     <color name="intermarche_basket_red">@color/intermarche_red</color>
     <color name="light_border">#E7E7E7</color>

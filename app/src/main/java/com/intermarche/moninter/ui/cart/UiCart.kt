@@ -57,10 +57,10 @@ data class UiBenefits(val totalLoyaltyCardBenefit: String?,
 fun ShoppingCartModel.toUiCart(locale: Locale,
                                currency: Currency,
                                resources: AndroidResources,
-                               userHasLoyalTyCard: Boolean) = UiCart(PriceFormatter.format(locale, currency, price),
+                               userHasLoyaltyCard: Boolean) = UiCart(PriceFormatter.format(locale, currency, price),
                                                                      resources.getPluralString(R.plurals.shopping_cart_item_count, itemCount, itemCount),
                                                                      products.map { it.toUiCartItem(locale, currency, resources) },
-                                                                     toUiBenefits(locale, currency, userHasLoyalTyCard))
+                                                                     toUiBenefits(locale, currency, userHasLoyaltyCard))
 
 fun ShoppingCartModel.toUiBenefits(locale: Locale,
                                    currency: Currency,

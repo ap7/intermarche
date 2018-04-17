@@ -41,7 +41,10 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     fun observeShoppingCart(): Observable<Pair<UiCart, List<UiUniverse>>> = Observables.combineLatest(shoppingCart.asObservable(),
                                                                                                       productCategoryRepository.observeUniverses())
             .map { (shoppingCart, universes) ->
-                Pair(shoppingCart.toUiCart(locale, currency, androidResources, userProfile.hasLoyaltyCard()),
+                Pair(shoppingCart.toUiCart(locale,
+                                           currency,
+                                           androidResources,
+                                           userHasLoyaltyCard = userProfile.containsAccount() && userProfile.hasLoyaltyCard()),
                      universes.map { it.toUiUniverse() })
             }
 

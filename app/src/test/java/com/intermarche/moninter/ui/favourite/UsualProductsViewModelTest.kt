@@ -10,6 +10,8 @@ import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
+import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -20,6 +22,7 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.any
+import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
@@ -39,8 +42,9 @@ import com.intermarche.moninter.ui.store.Data as StoreData
 class UsualProductsViewModelTest {
 
     @Mock private lateinit var usualProductsRepository: ProductSearchRepository
-    @Mock lateinit var userProfile: UserProfile
-    @Mock lateinit var userSession: UserSession
+    @Mock private lateinit var userProfile: UserProfile
+    @Mock private lateinit var userSession: UserSession
+    @Mock private lateinit var productCategoryRepository: ProductCategoryRepository
     private val resources = AndroidResources(RuntimeEnvironment.application)
     private val context = RuntimeEnvironment.application
     lateinit var shoppingCart: ShoppingCart
@@ -58,6 +62,9 @@ class UsualProductsViewModelTest {
         given(usualProductsRepository.usualProducts(any(), any()))
                 .willAnswer { Single.just(listOf(product)) }
 
+        given(productCategoryRepository.observeUniverses())
+                .willAnswer { Observable.just(listOf(ProductCategory(12, "promotions", "imageUrl2", 3, false))) }
+
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("access_token", "account_id"))
         given(userProfile.getDriveStore()).willReturn(store)
         given(userSession.isSignedIn()).willReturn(true)
@@ -72,10 +79,21 @@ class UsualProductsViewModelTest {
         viewModel.initContent()
 
         //then
-        assertThat(viewModel.productsViewModel).hasSize(1)
-        assertThat(viewModel.productsViewModel[0]).isInstanceOf(UsualProductViewModel::class.java)
-        assertThat((viewModel.productsViewModel[0] as UsualProductViewModel).cellModel).isEqualTo(productCellModel)
+        assertThat(viewModel.productsViewModel).hasSize(2)
+        assertThat(viewModel.productsViewModel[1]).isInstanceOf(UsualProductViewModel::class.java)
+        assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).cellModel).isEqualTo(productCellModel)
         assertThat(viewModel.emptyStateViewModel.get()).isNull()
+    }
+
+    @Test
+    fun should_add_header_item_to_products() {
+        //when
+        viewModel.initContent()
+
+        //then
+        assertThat(viewModel.productsViewModel).hasSize(2)
+        assertThat(viewModel.productsViewModel[0]).isInstanceOf(UsualProductHeaderViewModel::class.java)
+        assertThat((viewModel.productsViewModel[0] as UsualProductHeaderViewModel).title).isEqualTo("promotions (1)")
     }
 
     @Test
@@ -218,7 +236,7 @@ class UsualProductsViewModelTest {
         viewModel.updateShoppingCart(product, 2)
 
         //then
-        assertThat((viewModel.productsViewModel[0] as UsualProductViewModel).isExpanded.get()).isEqualTo(true)
+        assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).isExpanded.get()).isEqualTo(true)
     }
 
     @Test
@@ -234,7 +252,7 @@ class UsualProductsViewModelTest {
         viewModel.updateShoppingCart(product, 2)
 
         //then
-        assertThat((viewModel.productsViewModel[0] as UsualProductViewModel).isExpanded.get()).isEqualTo(false)
+        assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).isExpanded.get()).isEqualTo(false)
     }
 
     @Test
@@ -244,7 +262,7 @@ class UsualProductsViewModelTest {
         //when
         viewModel.updateShoppingCart(product, 6)
         //then
-        assertThat((viewModel.productsViewModel[0] as UsualProductViewModel).quantityLabel).isEqualTo("6")
+        assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).quantityLabel).isEqualTo("6")
     }
 
     @Test
@@ -255,7 +273,7 @@ class UsualProductsViewModelTest {
         viewModel.clearUsualProductsObserver()
         viewModel.updateShoppingCart(product, 6)
         //then
-        assertThat((viewModel.productsViewModel[0] as UsualProductViewModel).quantityLabel).isNotEqualTo("6")
+        assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).quantityLabel).isNotEqualTo("6")
     }
 
     private fun instantiateUsualProductsViewModel(): UsualProductsViewModel {
@@ -265,6 +283,7 @@ class UsualProductsViewModelTest {
                                       userSession = userSession,
                                       shoppingCart = shoppingCart,
                                       usualProductsRepository = usualProductsRepository,
+                                      productCategoryRepository = productCategoryRepository,
                                       locale = Locale.FRANCE)
     }
 

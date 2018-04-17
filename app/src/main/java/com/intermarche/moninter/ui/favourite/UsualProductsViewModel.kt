@@ -18,11 +18,14 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.cart.UiUniverse
+import com.intermarche.moninter.ui.cart.toUiUniverse
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
@@ -33,7 +36,9 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.Observables
 import timber.log.Timber
 import java.util.Locale
 
@@ -45,6 +50,7 @@ class UsualProductsViewModel(
         private val userProfile: UserProfile,
         private val shoppingCart: ShoppingCart,
         private val usualProductsRepository: ProductSearchRepository,
+        private val productCategoryRepository: ProductCategoryRepository,
         private val locale: Locale = Locale.getDefault()) : ViewModel(), LifecycleObserver {
 
     //================================================
@@ -87,7 +93,7 @@ class UsualProductsViewModel(
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun initContent() {
-        if (userSession.isSignedIn()) observesUalProducts() else displayNotSignedInState()
+        if (userSession.isSignedIn()) observeUsualProducts() else displayNotSignedInState()
     }
 
     fun expandView(productId: String) {
@@ -114,11 +120,9 @@ class UsualProductsViewModel(
                            { error -> Timber.w(error) })
     }
 
-    private fun observesUalProducts() {
-        clearContent()
-        usualProductsDisposable.clear()
-        usualProductsDisposable += usualProductsRepository.usualProducts(accountId = userProfile.getAuthProfile()!!.accountId,
-                                                                         storeId = userProfile.getDriveStore()!!.id)
+    private fun fetchUsualProducts(): Observable<List<ProductCellLayout.Model>> {
+        return usualProductsRepository.usualProducts(accountId = userProfile.getAuthProfile()!!.accountId,
+                                                     storeId = userProfile.getDriveStore()!!.id)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {
@@ -127,19 +131,55 @@ class UsualProductsViewModel(
                 .doFinally { isLoading.set(false) }
                 .toObservable()
                 .switchMap { it.combineWithShoppingCart(shoppingCart = shoppingCart, resources = resources, locale = locale) }
-                .subscribe(::updateProducts, ::handleError)
     }
 
-    private fun updateProducts(productCellModels: List<ProductCellLayout.Model>) {
-        if (productCellModels.isEmpty()) {
+    private fun observeUsualProducts() {
+        clearContent()
+        usualProductsDisposable.clear()
+        usualProductsDisposable += Observables.combineLatest(fetchUsualProducts(), productCategoryRepository.observeUniverses())
+                .map { (products, universes) -> products to universes.map { it.toUiUniverse() } }
+                .subscribe(::updateContent, ::handleError)
+    }
+
+    private fun updateContent(pair: Pair<List<ProductCellLayout.Model>, List<UiUniverse>>) {
+        clearContent()
+        if (pair.first.isEmpty()) {
             displayEmptyState()
         } else {
-            clearContent()
-            productsViewModel.addAll(productCellModels.map {
-                UsualProductViewModel(cellModel = it,
-                                      isExpanded = ObservableBoolean(viewsExpanded.contains(it.product.ean13)),
-                                      listener = listener)
-            })
+            productsViewModel.addAll(computeItemList(pair.first, pair.second))
+        }
+    }
+
+    private fun computeItemList(productCellModels: List<ProductCellLayout.Model>, universes: List<UiUniverse>): MutableList<AutobindedViewModel> {
+        productCellModels.partition { cell -> universes.any { it.id == cell.product.universeId } }.run {
+            val productsGrouped = first.groupBy { it.product.universeId }
+            val productsWithoutUniverses = second
+            val resultList = mutableListOf<AutobindedViewModel>()
+            universes.fold(resultList) { acc, universe ->
+                //list all available products grouped by universe
+                acc.apply {
+                    productsGrouped[universe.id]?.let {
+                        add(UsualProductHeaderViewModel(resources.getString(R.string.usual_products_list_header, universe.name, it.size)))
+                        addAll(it.toUsualProductViewModel())
+                    }
+                }
+            }.apply {
+                with(productsWithoutUniverses.size) {
+                    if (this > 0) {
+                        add(UsualProductHeaderViewModel(resources.getString(R.string.usual_products_list_header_other_categories, this)))
+                        addAll(productsWithoutUniverses.toUsualProductViewModel())
+                    }
+                }
+            }
+            return resultList
+        }
+    }
+
+    private fun List<ProductCellLayout.Model>.toUsualProductViewModel(): List<UsualProductViewModel> {
+        return this.map {
+            UsualProductViewModel(cellModel = it,
+                                  isExpanded = ObservableBoolean(viewsExpanded.contains(it.product.ean13)),
+                                  listener = listener)
         }
     }
 
@@ -147,7 +187,7 @@ class UsualProductsViewModel(
         productsViewModel.clear()
         Timber.e(error)
         emptyStateViewModel.set(EmptyStateViewModel(titleRes = error.toCommonErrorStringRes(),
-                                                    actions = listOf(ActionViewModel(actionRes = R.string.retry, onClick = { observesUalProducts() }))))
+                                                    actions = listOf(ActionViewModel(actionRes = R.string.retry, onClick = { observeUsualProducts() }))))
     }
 
     fun updateShoppingCart(product: Product, newQuantity: Int) = shoppingCart.update(product, newQuantity)
@@ -200,6 +240,10 @@ class UsualProductsViewModel(
 
 }
 
+class UsualProductHeaderViewModel(val title: String,
+                                  override val layout: Int = R.layout.universe_list_header,
+                                  override val variable: Int = BR.model) : AutobindedViewModel
+
 @Suppress("UNUSED_PARAMETER")
 class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
                             val listener: UsualProductsViewModel.UsualProductsListener?,
@@ -249,16 +293,18 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
 
 }
 
-class UsualProductsViewModelFactory(val resources: AndroidResources,
-                                    val context: Context,
-                                    val userProfile: UserProfile,
-                                    val userSession: UserSession,
-                                    val shoppingCart: ShoppingCart,
+class UsualProductsViewModelFactory(private val resources: AndroidResources,
+                                    private val context: Context,
+                                    private val userProfile: UserProfile,
+                                    private val userSession: UserSession,
+                                    private val shoppingCart: ShoppingCart,
+                                    private val productCategoryRepository: ProductCategoryRepository,
                                     private val usualProductsRepository: ProductSearchRepository) {
     fun supply() = UsualProductsViewModel(context = context,
                                           resources = resources,
                                           userProfile = userProfile,
                                           userSession = userSession,
                                           shoppingCart = shoppingCart,
+                                          productCategoryRepository = productCategoryRepository,
                                           usualProductsRepository = usualProductsRepository)
 }

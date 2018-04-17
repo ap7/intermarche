@@ -24,6 +24,7 @@ class PaymentViewManager(val view: View,
                          defaultPaymentOption: UiPaymentOption? = null,
                          paymentSelectionAction: (pickedPaymentOption: UiPaymentOption) -> Unit) {
 
+    private val slotFeesGroupView by view.bindView<Group>(R.id.payment_group_fees_slot)
     private val slotFeesView by view.bindView<TextView>(R.id.payment_fees_slot_value)
     private val slotFeesLabelView by view.bindView<TextView>(R.id.payment_fees_slot)
     private val floorFeesView by view.bindView<TextView>(R.id.payment_fees_floor_value)
@@ -41,23 +42,27 @@ class PaymentViewManager(val view: View,
     private val paymentCardInfoDesc by view.bindView<TextView>(R.id.payment_card_info_desc)
 
     init {
-        model.fees.forEach {
-            when (it.type) {
-                Fee.Type.PREPARATION -> {
-                    slotFeesLabelView.setText(R.string.payment_fees_preparation)
-                    slotFeesView.text = it.value
-                }
-                Fee.Type.DELIVERY -> {
-                    slotFeesLabelView.setText(R.string.payment_fees_shipping)
-                    slotFeesView.text = it.value
-                }
-                Fee.Type.VOLUME -> {
-                    liquidFeesGroupView.visibility = View.VISIBLE
-                    liquidFeesView.text = it.value
-                }
-                Fee.Type.LOCATION -> {
-                    floorFeesView.text = it.value
-                    floorFeesGroupView.visibility = View.VISIBLE
+        model.fees.takeUnless { it.isEmpty() }?.let {
+            it.forEach {
+                when (it.type) {
+                    Fee.Type.PREPARATION -> {
+                        slotFeesLabelView.setText(R.string.payment_fees_preparation)
+                        slotFeesView.text = it.value
+                        slotFeesGroupView.visibility = View.VISIBLE
+                    }
+                    Fee.Type.DELIVERY -> {
+                        slotFeesLabelView.setText(R.string.payment_fees_shipping)
+                        slotFeesView.text = it.value
+                        slotFeesGroupView.visibility = View.VISIBLE
+                    }
+                    Fee.Type.VOLUME -> {
+                        liquidFeesGroupView.visibility = View.VISIBLE
+                        liquidFeesView.text = it.value
+                    }
+                    Fee.Type.LOCATION -> {
+                        floorFeesView.text = it.value
+                        floorFeesGroupView.visibility = View.VISIBLE
+                    }
                 }
             }
         }

@@ -78,7 +78,9 @@
                     android:id="@+id/payment_group_fees_slot"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:constraint_referenced_ids="payment_fees_slot, payment_fees_slot_value"/>
+                    android:visibility="gone"
+                    app:constraint_referenced_ids="payment_fees_slot, payment_fees_slot_value"
+                    tools:visibility="visible"/>
 
                 <TextView
                     android:id="@+id/payment_fees_slot"
@@ -107,7 +109,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:visibility="gone"
-                    app:constraint_referenced_ids="payment_fees_liquid, payment_fess_liquid_value"
+                    app:constraint_referenced_ids="payment_fees_liquid, payment_fees_liquid_value"
                     tools:visibility="visible"/>
 
                 <TextView
@@ -167,7 +169,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_8dp"
-                    android:paddingBottom="@dimen/value_24dp"
+                    android:paddingBottom="@dimen/value_16dp"
                     android:text="@string/payment_total_payable"
                     android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
                     app:layout_constraintBottom_toBottomOf="@id/payment_group_fees"
@@ -211,7 +213,7 @@
                     android:layout_height="0dp"
                     android:layout_marginEnd="@dimen/value_24dp"
                     android:layout_marginStart="@dimen/value_24dp"
-                    app:constraint_referenced_ids="payment_method_title, payment_input"
+                    app:constraint_referenced_ids="payment_method_title, payment_method_input_layout"
                     app:layout_constraintBottom_toBottomOf="@+id/payment_tos"
                     app:layout_constraintEnd_toEndOf="@+id/guideline_right"
                     app:layout_constraintStart_toStartOf="@+id/guideline_left"

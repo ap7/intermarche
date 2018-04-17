@@ -27,7 +27,7 @@ val DeliveryMethod.dayWithAvailableSlotsList
 val DeliveryMethods.isSingleMode: Boolean
     get () = deliveryMethods.size == 1
 
-fun DeliveryMethods.sortedAccessModeList() : List<AccessMode> {
+fun DeliveryMethods.sortedAccessModeList(): List<AccessMode> {
     val sortedAccessModeList = mutableListOf<AccessMode>()
     deliveryMethods.apply {
         if (containsKey(AccessMode.DRIVE)) sortedAccessModeList.add(AccessMode.DRIVE)
@@ -57,7 +57,7 @@ fun ZonedDateTime.formatDay(locale: Locale = Locale.getDefault()): String = toLo
 fun LocalDate.formatDay(locale: Locale = Locale.getDefault()): String = format(fullDateFormatter.withLocale(locale))
 
 fun DeliveryMethod.getFees(timeSlot: TimeSlot): List<Fee> = mutableListOf<Fee>().apply {
-    this += Fee(accessMode.toFeeType(), Amount(timeSlot.fees, timeSlot.freeShipping))
+    if (timeSlot.fees > 0.0 || timeSlot.freeShipping) this += Fee(accessMode.toFeeType(), Amount(timeSlot.fees, timeSlot.freeShipping))
     volumeFees.let { if (it > 0.0) this += Fee(VOLUME, Amount(it)) }
     locationFees.let { if (it > 0.0) this += Fee(LOCATION, Amount(it)) }
 }.toList()

@@ -48,7 +48,7 @@ interface ShoppingCart : Iterable<Item> {
     interface OnShoppingCartChangeListener {
         fun onProductAdded(product: Product, quantity: Int)
         fun onProductUpdated(product: Product, previousQuantity: Int, newQuantity: Int)
-        fun onClear(items: Collection<Item>)
+        fun onClear()
         fun onReset(items: Collection<Item>)
     }
 

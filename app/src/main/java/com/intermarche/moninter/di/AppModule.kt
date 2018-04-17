@@ -177,10 +177,15 @@ class AppModule(private val application: Application) {
     fun provideShoppingCart(syncer: NetworkShoppingCartSyncer,
                             networkInfoStream: NetworkInfoStream,
                             db: MonInterDatabase,
+                            userProfile: UserProfile,
                             lifecycleSyncer: AppLifecycleSyncer): ShoppingCart {
         val memoryShoppingCart = MemoryShoppingCart(listOf())
         val persistedShoppingCart = PersistedShoppingCart(memoryShoppingCart, db.productDao(), db.shoppingCartItemDao(), Executors.newSingleThreadExecutor())
-        val syncedShoppingCart = SyncedShoppingCart(persistedShoppingCart, networkInfoStream, syncer, lifecycleSyncer)
+        val syncedShoppingCart = SyncedShoppingCart(shoppingCart = persistedShoppingCart,
+                                                    networkInfoStream = networkInfoStream,
+                                                    syncer = syncer,
+                                                    userProfile = userProfile,
+                                                    lifecycleSyncer = lifecycleSyncer)
         return ObservableShoppingCart(syncedShoppingCart)
     }
 

@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.ShoppingCartEvent
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SynchronizedItems
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
@@ -17,6 +18,9 @@ import java.util.concurrent.Executor
 class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
                                 private val eventRepository: ShoppingCartEventRepository,
                                 private val executor: Executor) : ShoppingCartSyncer, AppLifecycleSyncer {
+    override fun clearShoppingCart(accountId: String): Completable {
+        return shoppingCartApi.clear(accountId)
+    }
 
     private val triggerSyncSubject = BehaviorSubject.create<AppLifecycleSyncer.Event>()
 
@@ -46,7 +50,9 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
 
         return shoppingCartApi.synchronize(ShoppingCartSynchronizeRequestJson(items.toJson(),
                                                                               events.map { it.toJson() },
-                                                                              valorize = events.needsValorization || triggerSyncEvent is AppLifecycleSyncer.Event.ShoppingCartOpening && !triggerSyncEvent.isDone))
+                                                                              valorize = events.needsValorization
+                                                                                      || triggerSyncEvent is AppLifecycleSyncer.Event.ShoppingCartOpening
+                                                                                      && !triggerSyncEvent.isDone))
                 .map { response -> response.toSynchronizedItems() }
                 .doOnSuccess {
                     eventRepository.deleteEvents(events)

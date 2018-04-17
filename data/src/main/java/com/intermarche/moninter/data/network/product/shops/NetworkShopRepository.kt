@@ -23,6 +23,7 @@ class NetworkShopRepository(private val productApi: ProductSearchApi) : ShopRepo
                                                  shopId = query.shopCategory!!.shopId,
                                                  categoryId = query.shopCategory!!.categoryId,
                                                  pageIndex = query.pageIndex,
-                                                 pageSize = query.pageSize).map { it.toProductList() }
+                                                 pageSize = query.pageSize)
+                .map { it.toProductList() }
     }
 }

@@ -10,13 +10,15 @@ import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.schedulers.Schedulers
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -37,11 +39,9 @@ class ProductListViewModelTest {
 
     @Before
     fun before() {
-        ItmSchedulers.init(computation = Schedulers.trampoline(),
-                           io = Schedulers.trampoline(),
-                           mainThread = Schedulers.trampoline())
+        ItmSchedulers.initForTests()
         resources = AndroidResources(RuntimeEnvironment.application)
-        viewModel = ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources)
+        viewModel = ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, mock())
     }
 
     @Test
@@ -138,12 +138,48 @@ class ProductListViewModelTest {
     @Test
     fun should_add_or_update_shopping_cart_item() {
         // Given
-        viewModel.addOrUpdateShoppingCart(product, 2)
+        given(productsByCategoryUseCase.execute(any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
+        val observer = viewModel.observeProductList(shop, "12").test()
         // When
-        val cartItem = shoppingCart["3571492480009"]
+        viewModel.addOrUpdateShoppingCart(product, 2)
         // Then
+        val cartItem = shoppingCart["3571492480009"]
         Truth.assertThat(cartItem).isNotNull()
         Truth.assertThat(cartItem!!.product).isEqualTo(product)
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(3)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.success }
+                .assertValueAt(2) { it.success }
+    }
+
+
+    @Test
+    fun should_add_pages_when_invoking_next_page() {
+        // Given
+        val product1 = product
+        val product2 = product.copy(ean13 = "anotherOne")
+        val product3 = product.copy(ean13 = "yetAnotherOne")
+        given(productsByCategoryUseCase.execute(any(), argThat { it.pageIndex == 1 })).willReturn(Single.just(ProductList(21, 1, 3, listOf(product1), emptyList())))
+        given(productsByCategoryUseCase.execute(any(), argThat { it.pageIndex == 2 })).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList())))
+        given(productsByCategoryUseCase.execute(any(), argThat { it.pageIndex == 3 })).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList())))
+        val testObserver = viewModel.observeProductList(shop, "12").test()
+
+        // When
+        viewModel.nextPage() // Will load page 2
+        viewModel.nextPage() // Will load page 3
+
+        // Then
+        testObserver.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(6)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.asSuccess().data.products.map { it.product } == listOf(product1) }
+                .assertValueAt(2) { it.loading }
+                .assertValueAt(3) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2) }
+                .assertValueAt(4) { it.loading }
+                .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2, product3) }
     }
 }
 

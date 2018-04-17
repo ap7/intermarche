@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.shared.views.product
 
 import android.content.Context
 import android.graphics.Color
-import android.graphics.Paint
 import android.graphics.drawable.GradientDrawable
 import android.support.constraint.ConstraintLayout
 import android.support.constraint.ConstraintSet
@@ -38,11 +37,9 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     private val volumePriceTextView by bindView<TextView>(R.id.search_result_cell_volume_price)
     private val imageView by bindView<ImageView>(R.id.search_result_cell_image)
     private val shoppingCartView by bindView<ImageButton>(R.id.search_result_cell_cart_button)
-    private val upDownShoppingCartView by bindView<ImageView>(R.id.search_result_cell_up_down_button)
     private val quantityTextView by bindView<TextView>(R.id.search_result_cell_quantity)
     private val volumeTextView by bindView<TextView>(R.id.search_result_cell_volume)
     private val unavailableProductTextView by bindView<TextView>(R.id.search_result_cell_unavailable_product)
-    private val moreDetailsCtaTextView by bindView<TextView>(R.id.search_result_cell_more_details_cta)
     private val closeQuickView by bindView<ImageView>(R.id.search_result_cell_quickview_close)
     private val benefitView by bindView<BenefitView>(R.id.search_result_cell_benefit)
     private val benefitDescriptionView by bindView<TextView>(R.id.search_result_cell_benefit_description)
@@ -56,12 +53,10 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         when {
             new > old && old == 0 -> {
                 shoppingCartView.go()
-                upDownShoppingCartView.show()
                 quantityTextView.show()
             }
             new == 0 && old > new -> {
                 shoppingCartView.show()
-                upDownShoppingCartView.go()
                 quantityTextView.go()
             }
         }
@@ -78,7 +73,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
     }
 
-    fun bind(model: Model, isExpanded: Boolean){
+    fun bind(model: Model, isExpanded: Boolean) {
         model.apply {
             tag = this
             this@ProductCellLayout.quantity = quantity
@@ -93,12 +88,11 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 }
             } ?: volumeTextView.hide()
 
-            if (priceOrigin != null) {
-                originPriceTextView.paintFlags = originPriceTextView.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
-                originPriceTextView.text = priceOrigin
-                originPriceTextView.show()
-            } else {
-                originPriceTextView.go()
+            originPriceTextView.apply {
+                priceOrigin?.let {
+                    text = it
+                    show()
+                } ?: go()
             }
             priceTextView.setTextColor(context.getColorCompat(if (benefit == null) R.color.text_black else R.color.intermarche_basket_red))
             this@ProductCellLayout.isExpanded = isExpanded

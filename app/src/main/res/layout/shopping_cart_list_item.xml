@@ -7,9 +7,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:minHeight="@dimen/product_cell_min_height"
+    android:padding="@dimen/value_8dp"
     android:paddingBottom="@dimen/value_4dp"
-    android:paddingStart="@dimen/value_8dp"
-    android:paddingTop="@dimen/value_8dp"
     tools:context=".ui.cart.view.ShoppingCartActivity">
 
     <!-- Groups -->
@@ -163,8 +162,7 @@
         android:focusable="true"
         android:foreground="?attr/selectableItemBackground"
         android:gravity="center"
-        android:paddingEnd="@dimen/value_4dp"
-        android:paddingStart="2dp"
+        android:padding="@dimen/value_4dp"
         app:layout_constraintBottom_toBottomOf="@id/guideline_bottom"
         app:layout_constraintEnd_toEndOf="parent"
         tools:text="10"/>

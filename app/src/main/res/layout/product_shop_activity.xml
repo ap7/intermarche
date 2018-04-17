@@ -27,6 +27,8 @@
                 android:layout_height="match_parent"
                 android:foreground="@color/transparent_white"
                 android:scaleType="centerCrop"
+                android:layout_marginTop="@dimen/value_56dp"
+                android:layout_marginBottom="@dimen/min_touch"
                 app:layout_collapseMode="parallax"/>
 
             <!-- Toolbar -->
@@ -36,7 +38,7 @@
                 android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
                 android:layout_gravity="top"
                 android:layout_marginBottom="@dimen/min_touch"
-                android:background="@drawable/bg_toolbar_shop"
+                android:background="@color/white"
                 android:elevation="0dp"
                 app:layout_collapseMode="pin">
 
@@ -60,7 +62,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/min_touch"
                 android:layout_gravity="bottom"
-                android:background="@drawable/bg_tabbar_shop"
+                android:background="@color/white"
                 app:tabGravity="center"
                 app:tabMode="scrollable"/>
 

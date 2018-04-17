@@ -20,11 +20,11 @@
         android:minHeight="@dimen/product_cell_min_height"
         android:onClick="@{model::onQuickViewOpen}"
         android:paddingBottom="@dimen/value_8dp"
+        android:paddingEnd="@dimen/value_8dp"
         android:paddingStart="@dimen/value_8dp">
 
 
         <!-- Close Quick View -->
-        <!--visible="@{model.isExpanded}"-->
         <ImageView
             android:id="@+id/search_result_cell_quickview_close"
             android:layout_width="32dp"
@@ -189,34 +189,18 @@
             android:layout_height="50dp"
             android:background="@drawable/cart_textview_shape"
             android:clickable="true"
+            android:drawableEnd="@drawable/ic_up_down"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
             android:gravity="center"
             android:onClick="@{model::onShoppingCartQuantityClick}"
-            android:paddingEnd="10dp"
-            android:paddingStart="2dp"
+            android:padding="@dimen/value_4dp"
             android:text="@{model.quantityLabel}"
             android:visibility="gone"
             app:layout_constraintBottom_toTopOf="@+id/search_result_cell_benefit_description"
             app:layout_constraintEnd_toEndOf="parent"
             tools:text="10"
             tools:visibility="visible"/>
-
-        <!-- Shopping Cart Button / Up & Down -->
-        <ImageView
-            android:id="@+id/search_result_cell_up_down_button"
-            visible="@{model.isProductInCart}"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:contentDescription="@null"
-            android:padding="4dp"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_quantity"
-            app:layout_constraintEnd_toEndOf="@+id/search_result_cell_quantity"
-            app:layout_constraintTop_toTopOf="@+id/search_result_cell_quantity"
-            app:srcCompat="@drawable/ic_up_down"
-            tools:visibility="visible"/>
-
 
         <!-- UNAVAILABLE -->
 

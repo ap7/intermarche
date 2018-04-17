@@ -4,6 +4,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.decorateLabel
 import com.intermarche.moninter.core.decoratePrice
+import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -73,7 +74,7 @@ fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resourc
                                    quantityLabel = item?.getQuantityLabel(locale) ?: "",
                                    description = decorateLabel,
                                    price = decoratePrice(resources, locale),
-                                   priceOrigin = if (hasUnitDiscount) PriceFormatter.format(locale, currency, initialPrice) else null,
+                                   priceOrigin = if (hasUnitDiscount)  decoratePriceBeforeDiscount(locale, currency, 1) else null,
                                    pricePerUnit = toPricePerUnitLabel(locale),
                                    benefit = benefit?.toUiBenefit(resources, locale, currency),
                                    benefitDescription = benefit?.toDescription(locale, resources))

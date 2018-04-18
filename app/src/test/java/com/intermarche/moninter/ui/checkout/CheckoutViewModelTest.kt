@@ -655,7 +655,7 @@ class CheckoutViewModelTest {
     fun should_create_payment_summary_ui_model() {
         //given
         val formModel = deepMock<CheckoutViewModel.CheckoutFormModel>()
-        val expected = UiPaymentSummary("45,00 €", "45,00 €", listOf(), listOf())
+        val expected = UiPaymentSummary(listOf())
         given(shoppingCartSummary.price).willAnswer { 45.0 }
         given(formModel.pickedDeliveryMethod?.paymentsList).willAnswer { listOf<DeliveryMethod.PaymentOption>() }
         val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, userProfile, formModel, true, stringResource)

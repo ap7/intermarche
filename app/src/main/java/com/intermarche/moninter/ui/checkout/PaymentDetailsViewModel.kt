@@ -1,0 +1,54 @@
+package com.intermarche.moninter.ui.checkout
+
+import android.content.Context
+import android.support.annotation.VisibleForTesting
+import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.domain.store.delivery.Amount
+import com.intermarche.moninter.domain.store.delivery.Fee
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.DELIVERY
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
+import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
+import com.intermarche.moninter.utils.PriceFormatter
+import java.util.Locale
+
+class PaymentDetailsViewModel(cartPrice: Double, fees: List<Fee>, cashbackValue: Double) {
+
+    private val sortedFees = fees.associateBy { it.type }
+
+    val cartTotal = cartPrice.toPriceLabel()
+
+    val hasLoyaltyCashback = cashbackValue > 0
+    val loyaltyCashback = (-cashbackValue).toPriceLabel()
+
+    val hasReduction = hasLoyaltyCashback
+
+    val hasFees = fees.isNotEmpty()
+
+    val hasPreparationFees = sortedFees[PREPARATION] != null
+    fun getPreparationFeeAmount(context: Context) = sortedFees[PREPARATION]?.amount?.toLabel(context)
+
+    val hasDeliveryFees = sortedFees[DELIVERY] != null
+    fun getDeliveryFeeAmount(context: Context) = sortedFees[DELIVERY]?.amount?.toLabel(context)
+
+    val hasLiquidFees = sortedFees[VOLUME] != null
+    fun getLiquidFeeAmount(context: Context) = sortedFees[VOLUME]?.amount?.toLabel(context)
+
+    val hasFloorFees = sortedFees[LOCATION] != null
+    fun getFloorFeeAmount(context: Context) = sortedFees[LOCATION]?.amount?.toLabel(context)
+
+    @VisibleForTesting val totalPrice = cartPrice + fees.sumByDouble { it.amount.value } - cashbackValue
+    val total = totalPrice.toPriceLabel()
+
+    val isValid = totalPrice >= 1.0
+}
+
+private fun Double.toPriceLabel(): String = PriceFormatter.format(Locale.getDefault(), currency, this)
+
+private fun Amount.toLabel(context: Context): String =
+        if (isFree) {
+            context.getString(R.string.free)
+        } else {
+            PriceFormatter.format(Locale.getDefault(), currency, this.value)
+        }

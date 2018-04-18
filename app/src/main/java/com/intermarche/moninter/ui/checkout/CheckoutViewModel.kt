@@ -45,8 +45,12 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
 
     private val deliverySlotObservable = BehaviorSubject.create<TimeSlotInfo>()
 
-    var totalPayable: Double = shoppingCartSummary.price
-        private set
+    val cartPrice = shoppingCartSummary.price
+
+    var cashbackAmount: Double = 0.0
+
+    val totalPayable: Double
+        get() = shoppingCartSummary.price + fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value } - cashbackAmount
 
     val deliveryMethods = checkoutMethods.deliveryMethods
 
@@ -106,15 +110,9 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
 
     fun pickDeliveryMethod(deliveryMethod: DeliveryMethod) {
         form.pickedDeliveryMethod = deliveryMethod
-        fees.forEach {
-            if (!it.amount.isFree) totalPayable += it.amount.value
-        }
     }
 
-    fun paymentSummary(locale: Locale = Locale.getDefault()): UiPaymentSummary = UiPaymentSummary(totalCartLabel = shoppingCartSummary.toPriceLabel(locale),
-                                                                                                  totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
-                                                                                                  fees = fees.map { it.toUiPaymentFee(androidResources) },
-                                                                                                  paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(androidResources) })
+    fun paymentSummary(locale: Locale = Locale.getDefault()): UiPaymentSummary = UiPaymentSummary(paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(androidResources) })
 
     fun orderSummary(locale: Locale = Locale.getDefault()): UiOrderSummary? = orderRecap?.let {
         UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, it.orderNumber),
@@ -167,13 +165,14 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
             slotId = pickedSlot!!.timeSlot.id,
             smsInfos = OrderPlacement.SmsInfos(orderPhoneOptin, orderPhoneNumber),
             deliveryMethod = pickedDeliveryMethod!!.deliveryType,
-            paymentType = paymentMethod!!.value.type)
+            paymentType = paymentMethod!!.value.type,
+            usingLoyalty = cashbackAmount)
 
 }
 
 internal fun DeliveryMethod.isAvailable(amountCart: Double): Boolean = minAmount <= amountCart
 
-data class UiPaymentSummary(val totalCartLabel: String, val totalPayableLabel: String, val fees: List<UiPaymentFee>, val paymentOptions: List<UiPaymentOption>)
+data class UiPaymentSummary(val paymentOptions: List<UiPaymentOption>)
 
 data class UiOrderSummary(val orderNumber: String,
                           val totalPayableLabel: String,

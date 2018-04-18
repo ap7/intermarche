@@ -539,8 +539,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun providePaymentViewModelFactory(userProfile: UserProfile): PaymentViewModelFactory {
-        return PaymentViewModelFactory(userProfile)
+    fun providePaymentViewModelFactory(userProfile: UserProfile, loyaltyRepository: LoyaltyRepository): PaymentViewModelFactory {
+        return PaymentViewModelFactory(userProfile, loyaltyRepository)
     }
 
     @Provides

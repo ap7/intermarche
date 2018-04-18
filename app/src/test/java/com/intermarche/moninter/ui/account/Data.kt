@@ -3,11 +3,15 @@ package com.intermarche.moninter.ui.account
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.BillingAddress
+import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.Service
+import com.intermarche.moninter.utils.now
+import org.threeten.bp.LocalDate
 
 object Data {
     val baseAccount = Account(
@@ -62,5 +66,16 @@ object Data {
             optins = Account.Optins(true, true, true, true),
             phone = "phone",
             storeId = "storeId"
+    )
+
+    val cancelledLoyaltyState = LoyaltyState(
+            infos = null,
+            status = LoyaltyState.Status.CANCELED
+    )
+
+    val loyaltyState = LoyaltyState(
+            infos = LoyaltyState.Infos("12345", 2, 4, 2, 5, 1245, "storeId", now(),
+                                       BalanceReset(1, LocalDate.now(), LocalDate.now().plusDays(1))),
+            status = LoyaltyState.Status.OK
     )
 }

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="paymentDetails"
+            type="com.intermarche.moninter.ui.checkout.PaymentDetailsViewModel"/>
+    </data>
+
+    <TableLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/off_white"
+        android:padding="@dimen/value_16dp"
+        android:shrinkColumns="0"
+        android:stretchColumns="0">
+
+        <!-- Cart Total -->
+        <TableRow android:layout_marginBottom="@dimen/value_8dp">
+
+            <TextView
+                style="@style/AppTheme.TextAppearance.Black"
+                android:text="@string/payment_total_cart"/>
+
+            <TextView
+                android:gravity="end"
+                android:text="@{paymentDetails.cartTotal}"
+                tools:text="89,90 €"/>
+        </TableRow>
+
+
+        <!-- Reductions -->
+        <View
+            style="@style/separatorHorizontal"
+            visible="@{paymentDetails.hasReduction}"
+            android:layout_marginBottom="@dimen/value_4dp"/>
+
+        <TextView
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            visible="@{paymentDetails.hasReduction}"
+            android:text="@string/payment_reduction"/>
+
+        <TableRow
+            visible="@{paymentDetails.hasLoyaltyCashback}"
+            android:layout_marginBottom="@dimen/value_4dp">
+
+            <TextView android:text="@string/payment_fidelity_cashback"/>
+
+            <TextView
+                style="@style/AppTheme.TextAppearance.Reduction"
+                android:gravity="end"
+                tools:text="-8€"
+                android:text="@{paymentDetails.loyaltyCashback}"/>
+        </TableRow>
+
+        <!-- Fees -->
+        <View
+            style="@style/separatorHorizontal"
+            visible="@{paymentDetails.hasFees}"
+            android:layout_marginBottom="@dimen/value_4dp"/>
+
+        <TextView
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            visible="@{paymentDetails.hasFees}"
+            android:layout_marginBottom="@dimen/value_4dp"
+            android:text="@string/payment_fees"/>
+
+        <!-- Preparation fees -->
+        <TableRow android:layout_marginBottom="@dimen/value_4dp"
+            visible="@{paymentDetails.hasPreparationFees}">
+
+            <TextView
+                style="@style/AppTheme.TextAppearance.Black"
+                android:text="@string/payment_fees_preparation"/>
+
+            <TextView
+                android:gravity="end"
+                tools:text="189,90 €"
+                android:text="@{paymentDetails.getPreparationFeeAmount(context)}"/>
+        </TableRow>
+
+        <TableRow android:layout_marginBottom="@dimen/value_4dp"
+            visible="@{paymentDetails.hasDeliveryFees}">
+
+            <TextView
+                style="@style/AppTheme.TextAppearance.Black"
+                android:text="@string/payment_fees_shipping"/>
+
+            <TextView
+                android:gravity="end"
+                tools:text="327,90 €"
+                android:text="@{paymentDetails.getDeliveryFeeAmount(context)}"/>
+        </TableRow>
+
+        <!-- Liquid fees (if any) -->
+        <TableRow android:layout_marginBottom="@dimen/value_4dp" visible="@{paymentDetails.hasLiquidFees}">
+
+            <TextView
+                style="@style/AppTheme.TextAppearance.Black"
+                android:text="@string/payment_fees_liquid"
+                />
+
+            <TextView
+                android:gravity="end"
+                tools:text="12,90 €"
+                android:text="@{paymentDetails.getLiquidFeeAmount(context)}"
+                />
+        </TableRow>
+
+        <!-- Floor fees (if any) -->
+        <TableRow android:layout_marginBottom="@dimen/value_4dp" visible="@{paymentDetails.hasFloorFees}">
+
+            <TextView
+                style="@style/AppTheme.TextAppearance.Black"
+                android:text="@string/payment_fees_floor"
+                />
+
+            <TextView
+                android:gravity="end"
+                tools:text="9,90 €"
+                android:text="@{paymentDetails.getFloorFeeAmount(context)}"
+                />
+        </TableRow>
+
+        <!-- Grand total -->
+        <TableRow android:layout_marginTop="@dimen/value_4dp">
+
+            <TextView
+                android:text="@string/payment_total_payable"
+                android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
+                />
+
+            <TextView
+                android:gravity="end"
+                android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
+                tools:text="622,50 €"
+                android:text="@{paymentDetails.total}"
+                android:textColor="@{paymentDetails.isValid ? @color/black : @color/intermarche_red}"/>
+        </TableRow>
+
+        <TextView
+            style="@style/AppTheme.TextAppearance.Warning"
+            android:text="@string/payment_total_error_must_be_positive"
+            visible="@{!paymentDetails.isValid}"/>
+
+    </TableLayout>
+</layout>

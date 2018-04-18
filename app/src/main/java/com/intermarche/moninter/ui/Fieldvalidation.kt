@@ -243,5 +243,9 @@ sealed class Field<T> {
             }
         }
     }
+
+    class DelegatedField(private val delegate: (String?) -> Either<Boolean, Int>) : Field<String>() {
+        override fun validate(value: String?, required: Boolean): Either<Boolean, Int> = delegate(value)
+    }
 }
 

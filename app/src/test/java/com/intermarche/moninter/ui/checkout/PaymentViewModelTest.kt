@@ -3,10 +3,13 @@ package com.intermarche.moninter.ui.checkout
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
@@ -18,14 +21,18 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class PaymentViewModelTest {
 
-    @Mock lateinit var userProfile: UserProfile
+    @Mock private lateinit var loyaltyRepository: LoyaltyRepository
+    @Mock private lateinit var userProfile: UserProfile
+    @Mock private lateinit var checkoutViewModel: CheckoutViewModel
+    @Mock
+    private lateinit var validator: FormValidator
     lateinit var viewModel: PaymentViewModel
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
         given(userProfile.observeAccount()).willReturn(Observable.empty())
-        viewModel = PaymentViewModel(userProfile)
+        viewModel = PaymentViewModel(checkoutViewModel, userProfile, loyaltyRepository, validator)
     }
 
     @Test
@@ -42,4 +49,58 @@ class PaymentViewModelTest {
         assertThat(viewModel.billingAddress.get().rawAddress).isEqualTo(onlineAccount.address)
     }
 
+    @Test
+    fun should_update_payment_details_when_cashback_value_changed() {
+        // Given
+        val olderDetails = viewModel.paymentDetails.get()
+
+        // When
+        viewModel.cashback.validatedAmount.onNext(14.5)
+
+        // Then
+        val newerDetails = viewModel.paymentDetails.get()
+        assertThat(newerDetails).isNotSameAs(olderDetails)
+    }
+
+    @Test
+    fun should_not_be_valid_when_validator_says_it_is_not() {
+        // Given
+        given(validator.validateForm()).willReturn(false)
+
+        // When
+        val result = viewModel.validate()
+
+        // Then
+        assertThat(result).isFalse()
+    }
+
+    @Test
+    fun should_be_valid_when_validator_says_it_is_valid_and_details_are_valid_too() {
+        // Given
+        given(validator.validateForm()).willReturn(true)
+        val paymentDetails = mock<PaymentDetailsViewModel>()
+        given(paymentDetails.isValid).willReturn(true)
+        viewModel.paymentDetails.set(paymentDetails)
+
+        // When
+        val result = viewModel.validate()
+
+        // Then
+        assertThat(result).isTrue()
+    }
+
+    @Test
+    fun should_not_be_valid_when_validator_says_it_is_valid_but_details_are_not_valid() {
+        // Given
+        given(validator.validateForm()).willReturn(true)
+        val paymentDetails = mock<PaymentDetailsViewModel>()
+        given(paymentDetails.isValid).willReturn(false)
+        viewModel.paymentDetails.set(paymentDetails)
+
+        // When
+        val result = viewModel.validate()
+
+        // Then
+        assertThat(result).isFalse()
+    }
 }

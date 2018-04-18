@@ -199,7 +199,8 @@
 
         <activity android:name=".ui.checkout.PaymentActivity"
                   android:label="@string/payment_title"
-                  android:theme="@style/AppTheme.Checkout"/>
+                  android:theme="@style/AppTheme.Checkout"
+                  android:windowSoftInputMode="adjustPan"/>
 
         <activity android:name=".ui.favourite.FavouriteActivity"
                   android:label="@string/favourite_title"

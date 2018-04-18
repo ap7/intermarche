@@ -39,11 +39,10 @@ class FormValidator {
 
     private fun lookupAndFillFields(view: ViewGroup,
                                     acc: MutableList<FormInputValidator> = mutableListOf()): MutableList<FormInputValidator> {
-        var fields = acc
         view.forEachChild { childView ->
             when (childView) {
                 is FormTextInputLayout -> {
-                    fields.add(childView)
+                    acc.add(childView)
                     childView.editText?.setOnFocusChangeListener { _, hasFocus ->
                         if (!hasFocus && validateField(childView)) {
                             childView.error = null
@@ -51,17 +50,17 @@ class FormValidator {
                     }
                 }
                 is FormRadioGroupLayout -> {
-                    fields.add(childView)
+                    acc.add(childView)
                     childView.radioGroup.addOnOptionChangeListener { _, value ->
                         if (validateField(childView)) {
                             childView.error = null
                         }
                     }
                 }
-                is ViewGroup -> fields = lookupAndFillFields(childView)
+                is ViewGroup -> lookupAndFillFields(childView, acc)
             }
         }
-        return fields
+        return acc
     }
 }
 

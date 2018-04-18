@@ -89,6 +89,14 @@
 
     <string name="associate_loyalty_card_title">Associer ma carte</string>
 
+    <!-- Cashback -->
+    <string name="cashback_activate">Utiliser mon solde fidélité</string>
+    <string name="cashback_balance">%1$s disponibles</string>
+    <string name="cashback_maximum_value">Il doit rester minimum 1€ à payer sur votre commande après utilisation de votre solde Fidélité</string>
+    <string name="cashback_no_balance">Pas de solde disponible</string>
+    <string name="cashback_not_my_fid_store">Rappel : vous ne pouvez utiliser votre carte de fidélité que dans votre magasin %1$s</string>
+    <string name="cashback_update_amount">Modifier le montant à utiliser</string>
+
     <!-- Checkout -->
     <string name="checkout_authentication_title">Connexion</string>
     <string name="checkout_authentication_sign_in_description">Connectez-vous à votre compte pour retrouver vos adresses favorites, utiliser votre solde Fidélité et vos bons d\'achat.</string>
@@ -774,11 +782,19 @@ VOTRE CARTE</item>
         peuvent faire varier le montant final de votre commande. Un <b>email récapitulatif</b> avec le montant réellement débité <b>vous sera envoyé</b>
         dès la fin de la préparation par nos équipes.]]></string>
 
+    <string name="payment_amex_content_desc">American Express</string>
     <string name="payment_cb_content_desc">Carte bleue</string>
+    <string name="payment_fees">Frais</string>
     <string name="payment_visa_content_desc">Visa</string>
     <string name="payment_mastercard_content_desc">Mastercard</string>
-    <string name="payment_amex_content_desc">American Express</string>
+
     <string name="home_shop_title">Exclu web</string>
     <string name="home_shop_promotions">Toutes nos promotions</string>
+
+    <string name="payment_reduction">Mes réductions</string>
+    <string name="payment_fidelity_cashback">Fidélité</string>
+    <string name="cashback_error_not_a_valid_amount">Veuillez renseigner un montant valide</string>
+    <string name="cashback_error_not_enough_balance">Veuillez saisir un montant inférieur à votre solde</string>
+    <string name="payment_total_error_must_be_positive">Le montant à payer doit être supérieur à 1€</string>
 
 </resources>

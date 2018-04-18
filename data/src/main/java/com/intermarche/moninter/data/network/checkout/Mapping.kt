@@ -4,8 +4,6 @@ import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJs
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
-import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 
@@ -18,7 +16,8 @@ internal fun OrderPlacement.toJson(shoppingCart: LastSynchronizedShoppingCartJso
         smsInfos = smsInfos?.toJson(),
         deliveryMethodId = deliveryMethod,
         paymentOptionId = paymentType.toJson(),
-        orderTypeId = orderTypeId)
+        orderTypeId = orderTypeId,
+        usingLoyalty = usingLoyalty)
 
 internal fun OrderPlacement.SmsInfos.toJson(): OrderRequestJson.SmsInfosJson? = if (optin) OrderRequestJson.SmsInfosJson(optin = optin, phoneNumber = phoneNumber) else null
 

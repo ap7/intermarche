@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.local;
+package com.intermarche.moninter.data.local
 
 import com.google.gson.Gson
 import com.intermarche.moninter.domain.LocalPreferences

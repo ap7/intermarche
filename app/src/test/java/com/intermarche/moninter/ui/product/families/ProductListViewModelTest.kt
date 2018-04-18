@@ -195,21 +195,6 @@ class ProductListViewModelTest {
     }
 
     @Test
-    fun should_convert_to_selected_filters() {
-        // Given
-        val data = Data()
-        val filters = Data().all.toUiModel(Mode.SEARCH).apply {
-            forEach { it.filters.forEach { if (it.name in listOf(data.filter12.name, data.filter41.name)) it.isSelected = true } }
-        }
-        // When
-        val selectedFilters = filters.toSelectedFilters()
-        // Then
-        Truth.assertThat(selectedFilters).hasSize(2)
-        Truth.assertThat(selectedFilters).contains(data.filter12)
-        Truth.assertThat(selectedFilters).contains(data.filter41)
-    }
-
-    @Test
     fun should_add_or_update_shopping_cart_item() {
         // Given
         viewModel.addOrUpdateShoppingCart(product, 2)

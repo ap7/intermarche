@@ -19,6 +19,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+import com.intermarche.moninter.ui.shared.views.product.filter.clone
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
@@ -170,6 +171,39 @@ class SearchViewModelTest {
         observer.assertValueAt(1, { (it, _, _) -> it[0].product.ean13 == priceAscList2[0].ean13 })
         observer.assertValueAt(2, { (it, _, _) -> it[0].product.ean13 == capDescList3[0].ean13 })
         observer.assertNotComplete()
+    }
+
+    @Test
+    fun should_compute_search_when_new_filters_are_set() {
+        // Given
+        val data = com.intermarche.moninter.ui.shared.views.product.filter.Data()
+        val filters = data.domain.all
+        val uiFilters = data.ui.allInSearch
+        val uiSelectedFilters = uiFilters.clone().apply {
+            forEach { it.filters.forEach { if (it.name in listOf(data.ui.filter12.name, data.ui.filter41.name)) it.isSelected = true } }
+        }
+        val expected = uiFilters.clone().apply {
+            forEach { it.filters.forEach { if (it.name in listOf(data.ui.filter12.name, data.ui.filter41.name)) it.isSelected = true } }
+        }
+        given(productSearchRepository.searchProduct(any(), any())).will {
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(ProductList(totalCount = 0,
+                                              lastPageIndex = 1,
+                                              totalPageCount = 1,
+                                              products = listOf(),
+                                              filters = filters))
+            }
+        }
+        val observer = searchViewModel.observeSearchResults().test()
+        // When
+        searchViewModel.setSearchQuery("query")
+        searchViewModel.setFilters(uiSelectedFilters)
+        // Then
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(2)
+                .assertValueAt(0) { it.filters == uiFilters }
+                .assertValueAt(1) { it.filters == expected }
     }
 
     @Test

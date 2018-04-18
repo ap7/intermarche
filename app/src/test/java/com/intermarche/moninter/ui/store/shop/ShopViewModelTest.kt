@@ -10,10 +10,6 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.ui.product.families.mapWithSelections
-import com.intermarche.moninter.ui.shared.views.product.filter.Data
-import com.intermarche.moninter.ui.shared.views.product.filter.Mode
-import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -96,19 +92,6 @@ class ShopViewModelTest {
         // Then
         Truth.assertThat(cartItem).isNotNull()
         Truth.assertThat(cartItem!!.product).isEqualTo(product)
-    }
-
-    @Test
-    fun should_apply_selections_to_filters() {
-        // Given
-        val data = Data()
-        val filters = data.all.toUiModel(Mode.SEARCH).map { it.clone() }
-        val selected = listOf(data.filter12, data.filter41)
-        val expected = data.all.toUiModel(Mode.SEARCH).map { it.clone() }.apply {
-            forEach { it.filters.forEach { if (it.name in listOf(data.filter12.name, data.filter41.name)) it.isSelected = true } }
-        }
-        // Then
-        Truth.assertThat(filters.mapWithSelections(selected)).isEqualTo(expected)
     }
 
     @Test

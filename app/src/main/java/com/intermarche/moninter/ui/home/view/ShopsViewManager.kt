@@ -7,7 +7,7 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.HomeShops
-import com.intermarche.moninter.ui.store.shop.thumbnailResId
+import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
@@ -87,8 +87,7 @@ private class ShopViewManager(view: View,
     private val titleView by view.bindView<TextView>(R.id.home_shop_title)
 
     init {
-        // imageView.loadUrl(homeShop.imageUrl)
-        imageView.setImageResource(thumbnailResId(homeShop.shopId) ?: 0)
+        imageView.loadUrl(homeShop.imageUrl)
         titleView.text = homeShop.title
         view.setOnClickListener { onShopSelected(homeShop) }
     }

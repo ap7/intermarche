@@ -18,11 +18,11 @@ import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
-import com.intermarche.moninter.ui.store.shop.headerResId
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.bindView
@@ -89,8 +89,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         injector.appComponent().inject(this)
         shopId = intent.extras.getString(ARG_SHOP_ID)
         shopImageUrl = intent.extras.getString(ARG_SHOP_IMAGE_URL)
-        // findViewById<ImageView>(R.id.shop_image).loadUrl(shopImageUrl)
-        findViewById<ImageView>(R.id.shop_image).setImageResource(headerResId(shopId) ?: 0)
+        findViewById<ImageView>(R.id.shop_image).loadUrl(shopImageUrl)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
 

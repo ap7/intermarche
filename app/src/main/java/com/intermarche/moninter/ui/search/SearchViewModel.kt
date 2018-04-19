@@ -14,9 +14,14 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
+import com.intermarche.moninter.ui.product.families.mapWithSelections
+import com.intermarche.moninter.ui.product.families.toSelectedFilters
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
+import com.intermarche.moninter.ui.shared.views.product.filter.Mode
+import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
+import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
 import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
@@ -51,21 +56,23 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                         Query(text = query.searchText,
                               pageIndex = query.page,
                               sortCriteria = query.sort.criteria,
-                              sortOrder = query.sort.order)
+                              sortOrder = query.sort.order,
+                              filters = query.filters)
                     }
                     .switchMap { query ->
                         productSearchRepository.searchProduct(store.id, query).toObservable()
                                 .subscribeOn(scheduler)
                                 .doOnError { errorsRelay.accept(it) }
                                 .retryWhen { retry }
+                                .map { Pair(query.filters, it) }
                     }
-                    .scan(ProductList.EMPTY_PRODUCT_LIST, { old, new ->
-                        val oldPage = old.lastPageIndex
-                        val newPage = new.lastPageIndex
+                    .scan(emptyList<Query.Filter>() to ProductList.EMPTY_PRODUCT_LIST, { old, new ->
+                        val oldPage = old.second.lastPageIndex
+                        val newPage = new.second.lastPageIndex
 
                         when (newPage) {
                             1 -> new
-                            oldPage + 1 -> new.copy(products = old.products + new.products)
+                            oldPage + 1 -> new.first to new.second.copy(products = old.second.products + new.second.products)
                             else -> {
                                 // Simply report error when unexpected page was found. This may be due to a server error.
                                 exceptionReporter.reportError("Paging problem, requested $newPage when previous page was $oldPage. Query = ${queryParams.value}")
@@ -73,10 +80,15 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                             }
                         }
                     })
-                    .filter { it.lastPageIndex > 0 }
-                    .switchMap { productList ->
+                    .filter { it.second.lastPageIndex > 0 }
+                    .switchMap { (currentFilters, productList) ->
                         productList.products.combineWithShoppingCart(shoppingCart, locale, resources)
-                                .map { SearchResult(it, productList.totalCount, productList.lastPageIndex) }
+                                .map {
+                                    SearchResult(it,
+                                                 productList.totalCount,
+                                                 productList.lastPageIndex,
+                                                 productList.filters.toUiModel(Mode.SEARCH).mapWithSelections(currentFilters))
+                                }
                     }
                     .subscribe(productsRelay)
         }
@@ -107,7 +119,14 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
         queryParams.onNext(currentParams.copy(page = lastPage + 1))
     }
 
+    fun setFilters(filters: List<UiFilterGroup>) {
+        queryParams.onNext(queryParams.value.copy(filters = filters.toSelectedFilters(), page = 1))
+    }
+
 }
 
 
-data class SearchResult(val models: List<ProductCellLayout.Model>, val totalProductCount: Int, val lastPageIndex: Int)
+data class SearchResult(val models: List<ProductCellLayout.Model>,
+                        val totalProductCount: Int,
+                        val lastPageIndex: Int,
+                        val filters: List<UiFilterGroup>)

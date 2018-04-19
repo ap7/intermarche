@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
@@ -18,7 +19,10 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
+import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
+import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
+import com.intermarche.moninter.ui.toState
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
@@ -26,8 +30,10 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -43,13 +49,27 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     private val disposables = CompositeDisposable()
 
+    private var filters = listOf<UiFilterGroup>()
+    private val productCount = BehaviorSubject.create<State<Int>>()
+
     private lateinit var sortOrderDrawerManager: SortOrderDrawerManager
     private val searchView by bindView<SearchView>(R.id.search_toolbar_searchview)
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
+    private val filterDrawerManager by unsafeLazy {
+        FilterDrawerManager(drawerLayout,
+                            navigationDrawerContentView,
+                            onFiltersSelectionUpdate = { viewModel.setFilters(it) })
+    }
 
     private val snackbars = arrayListOf<Snackbar>()
 
-    private lateinit var productListViewManager: ProductListViewManager
+    private val productListViewManager by unsafeLazy {
+        ProductListViewManager(findViewById(R.id.search_recyclerview),
+                               findViewById(R.id.search_emptyview),
+                               findViewById(R.id.product_list_header),
+                               findViewById(R.id.search_progressbar),
+                               this)
+    }
     private var dialog: AlertDialog? = null
 
 
@@ -61,13 +81,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-
-        productListViewManager = ProductListViewManager(findViewById(R.id.search_recyclerview),
-                                                        findViewById(R.id.search_emptyview),
-                                                        findViewById(R.id.product_list_header),
-                                                        findViewById(R.id.search_progressbar),
-                                                        this,
-                                                        filterEnabled = false)
 
         searchView.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
@@ -107,10 +120,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
         disposables += viewModel.observeSearchResults()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (results, totalCount, _) ->
+                .subscribe { (results, totalCount, _, filters) ->
                     snackbars.forEach { it.dismiss() }
+                    this.filters = filters
+                    productCount.onNext(totalCount.toState())
                     productListViewManager.setData(totalItemCount = totalCount,
-                                                   filterCount = 0,
+                                                   filterCount = filters.size,
                                                    items = results)
                 }
 
@@ -149,6 +164,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun onBackPressed() {
         if (sortOrderDrawerManager.isDrawerOpen()) sortOrderDrawerManager.closeDrawer()
+        else if (filterDrawerManager.isOpen()) filterDrawerManager.close()
         else super.onBackPressed()
     }
 
@@ -190,7 +206,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     override fun onFilterClick() {
-        // TODO Not implemented yet
+        filterDrawerManager.bind(filters, productCount)
     }
 
     override fun onNextPageRequested() {
@@ -201,4 +217,3 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         viewModel.retrySearch()
     }
 }
-

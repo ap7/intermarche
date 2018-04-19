@@ -51,7 +51,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         val accessMode = viewModel.sortedAccessModeList[layoutManager.activeTabIndex]
         val validationResult = viewModel.validateDeliveryMethod(accessMode)
         if (validationResult.value) {
-            viewModel.pickDeliveryMethod(viewModel.deliveryMethods[accessMode]!!)
+            viewModel.updateDeliveryMethod(viewModel.deliveryMethods[accessMode]!!)
             goTo(CheckoutInstructionsActivity.createIntent(this@DeliveryMethodsActivity))
         } else {
             dialog = showAlertDialog {

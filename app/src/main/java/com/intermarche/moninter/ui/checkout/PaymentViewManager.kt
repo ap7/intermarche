@@ -2,27 +2,35 @@ package com.intermarche.moninter.ui.checkout
 
 import android.support.constraint.Group
 import android.support.v7.widget.GridLayout
-import android.support.v7.widget.GridLayout.LayoutParams
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.ImageView
+import android.widget.ScrollView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.ONLINE_PAYMENT
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
+import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.collapse
 import com.intermarche.moninter.utils.expand
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.setContentDescription
 import com.intermarche.moninter.utils.setDrawableRight
+import com.intermarche.moninter.utils.show
 
 class PaymentViewManager(val view: View,
                          model: UiPaymentSummary,
                          defaultPaymentOption: UiPaymentOption? = null,
-                         paymentSelectionAction: (pickedPaymentOption: UiPaymentOption) -> Unit) {
+                         paymentSelectionAction: (pickedPaymentOption: UiPaymentOption) -> Unit,
+                         private val paymentCardSelectionAction: (paymentCard: PaymentCard?) -> Unit) {
 
+    private val paymentScrollView by view.bindView<ScrollView>(R.id.payment_scroll_view)
     private val paymentMethodSpinner by view.bindView<AutoCompleteSpinner>(R.id.payment_method_spinner)
     private val paymentMethodLayout by view.bindView<FormTextInputLayout>(R.id.payment_method_input_layout)
     private val paymentCardGroup by view.bindView<Group>(R.id.payment_card_group)
@@ -30,11 +38,23 @@ class PaymentViewManager(val view: View,
     private val paymentCardSeeMoreSecurityView by view.bindView<TextView>(R.id.payment_security_3d_secure_see_more)
     private val paymentCardSeeMoreSecurityContentView by view.bindView<TextView>(R.id.payment_security_3d_secure_desc)
     private val paymentCardInfoDesc by view.bindView<TextView>(R.id.payment_card_info_desc)
+    private val paymentCardError by view.bindView<TextView>(R.id.payment_card_error)
+
+    private val cardsView = mutableListOf<ImageView>()
 
     init {
-        val paymentModesAdapter = ArrayAdapter<UiPaymentOption>(view.context,
-                                                                android.R.layout.simple_spinner_item,
-                                                                model.paymentOptions)
+        val paymentModesAdapter = if (!LocalFeatureFlipping.isFeatureActivated(ONLINE_PAYMENT)) {
+            val payments = model.paymentOptions.filter { it.value.type != PaymentOption.Type.ONLINE }
+            ArrayAdapter<UiPaymentOption>(view.context,
+                                          android.R.layout.simple_spinner_item,
+                                          payments)
+        }
+        else {
+            ArrayAdapter<UiPaymentOption>(view.context,
+                                          android.R.layout.simple_spinner_item,
+                                          model.paymentOptions)
+        }
+
         paymentMethodSpinner.setAdapter(paymentModesAdapter)
         paymentMethodSpinner.setOnItemClickListener { _, _, position, _ ->
             paymentSelectionAction(paymentModesAdapter.getItem(position))
@@ -43,23 +63,30 @@ class PaymentViewManager(val view: View,
                 paymentCardGroup.visibility = View.VISIBLE
             } else {
                 paymentCardGroup.visibility = View.GONE
+                clearPaymentCardSelection()
             }
         }
         paymentMethodSpinner.setText(defaultPaymentOption?.label)
-        handlePaymentCardsDisplay(model)
+        handlePaymentCardsDisplay(model.paymentOptions)
     }
 
-    private fun handlePaymentCardsDisplay(model: UiPaymentSummary) {
-        val paymentCardsList = model.paymentOptions.firstOrNull { it.value.type == PaymentOption.Type.ONLINE }?.value?.paymentCardsList
+    fun showCardSelectionError(show: Boolean) {
+        if (show) {
+            paymentScrollView.smoothScrollTo(0, paymentCardGroup.top - 50)
+            paymentCardError.show(animated = true)
+        } else {
+            paymentCardError.go(animated = true)
+        }
+    }
+
+    private fun handlePaymentCardsDisplay(paymentOptions: List<UiPaymentOption>) {
+        val paymentCardsList = paymentOptions.firstOrNull { it.value.type == PaymentOption.Type.ONLINE }?.value?.paymentCardsList
 
         // Payment Cards GridLayout
         paymentCardsLayout.apply {
             columnCount = computePaymentCardsColumnCount(paymentCardsList)
 
-            if (paymentCardsList?.contains(PaymentCard.CB) == true) addPaymentCardToLayout(R.drawable.img_logo_cb)
-            if (paymentCardsList?.contains(PaymentCard.VISA) == true) addPaymentCardToLayout(R.drawable.img_logo_visa)
-            if (paymentCardsList?.contains(PaymentCard.MASTERCARD) == true) addPaymentCardToLayout(R.drawable.img_logo_mastercard)
-            if (paymentCardsList?.contains(PaymentCard.AMEX) == true) addPaymentCardToLayout(R.drawable.img_logo_amex)
+            paymentCardsList?.forEach { addPaymentCardToLayout(it) }
         }
 
         // Payment Card Security
@@ -78,19 +105,46 @@ class PaymentViewManager(val view: View,
         paymentCardInfoDesc.text = view.resources.getString(R.string.payment_card_info_desc).toHtmlSpanned()
     }
 
-    // 3 columns to displays payment cards if we have 3 cards else we'll display it with a 2 columns layout
     private fun computePaymentCardsColumnCount(paymentCardsList: List<PaymentCard>?) =
             if (paymentCardsList?.size == 3) 3 else 2
 
-    // Add a payment card image view to cards gridlayout with weight = 1, top and bottom padding
-    private fun GridLayout.addPaymentCardToLayout(paymentCardResId: Int) {
-        addView(ImageView(view.context).apply {
-            setImageResource(paymentCardResId)
-            layoutParams = LayoutParams().apply {
-                columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f)
-                val padding = resources.getDimensionPixelSize(R.dimen.value_16dp)
-                setPadding(0, padding, 0, padding)
-            }
-        })
+    private fun GridLayout.addPaymentCardToLayout(paymentCard: PaymentCard) {
+
+        addView(R.layout.payment_activity_card)
+                .findViewById<ImageView>(R.id.payment_card)
+                .apply {
+                    cardsView.add(this)
+                    setImageResource(paymentCard.paymentCardResId())
+                    setContentDescription(paymentCard.contentDescResId())
+                    setOnClickListener {
+                        clearPaymentCardSelection()
+                        paymentCardSelectionAction(paymentCard)
+                        paymentCardError.go(animated = true)
+                        isSelected = true
+                    }
+                }
+    }
+
+
+    private fun clearPaymentCardSelection() {
+        paymentCardSelectionAction(null)
+        paymentCardError.go(animated = true)
+        cardsView.forEach {
+            it.isSelected = false
+        }
+    }
+
+    private fun PaymentCard.paymentCardResId() = when (this) {
+        PaymentCard.CB -> R.drawable.img_logo_cb
+        PaymentCard.VISA -> R.drawable.img_logo_visa
+        PaymentCard.MASTERCARD -> R.drawable.img_logo_mastercard
+        PaymentCard.AMEX -> R.drawable.img_logo_amex
+    }
+
+    private fun PaymentCard.contentDescResId() = when (this) {
+        PaymentCard.CB -> R.string.payment_cb_content_desc
+        PaymentCard.VISA -> R.string.payment_visa_content_desc
+        PaymentCard.MASTERCARD -> R.string.payment_mastercard_content_desc
+        PaymentCard.AMEX -> R.string.payment_amex_content_desc
     }
 }

@@ -34,8 +34,8 @@ class Data {
                 isBlockingAlcoholOrderAmount = false,
                 maxAlcoholOrderAmount = 9999.0,
                 paymentCardsList = listOf(PaymentCard.CB,
-                                         PaymentCard.VISA,
-                                         PaymentCard.MASTERCARD))
+                                          PaymentCard.VISA,
+                                          PaymentCard.MASTERCARD))
 
         val day1 by lazy {
             DeliveryMethod.Day(date = LocalDate.parse("2017-11-22", DateTimeFormatter.ISO_LOCAL_DATE),
@@ -254,7 +254,7 @@ class Data {
 
     class Json {
 
-        val responseOrder by lazy { OrderResponseJson("1234") }
+        val responseOrder by lazy { OrderResponseJson("1234", url = "url") }
 
         val responseCheckout by lazy {
             StoreDeliveryJson(isLoyaltyActive = true,

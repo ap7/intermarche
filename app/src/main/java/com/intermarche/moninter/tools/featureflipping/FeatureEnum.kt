@@ -8,7 +8,8 @@ import com.intermarche.moninter.R
 enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = false) {
     SYNC_CART(R.id.feature_cart),
     ITM_CONNECT(R.id.feature_itm_connect, isActivatedByDefault = true),
-    AT_DEBUGGER(R.id.feature_at_debugger);
+    AT_DEBUGGER(R.id.feature_at_debugger),
+    ONLINE_PAYMENT(R.id.feature_online_payment);
 
 
     companion object {

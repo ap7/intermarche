@@ -6,12 +6,14 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
+import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.delivery.Amount
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
@@ -527,7 +529,7 @@ class CheckoutViewModelTest {
     }
 
     @Test
-    fun should_reject_online_payment_option() {
+    fun should_accept_online_payment_option() {
         //given
         val onlinePaymentOption = mock<DeliveryMethod.PaymentOption>()
         given(onlinePaymentOption.type).willAnswer { DeliveryMethod.PaymentOption.Type.ONLINE }
@@ -535,8 +537,7 @@ class CheckoutViewModelTest {
         //when
         val isValid = viewModel.validatePaymentOption()
         //then
-        Truth.assertThat(isValid.value).isFalse()
-        Truth.assertThat(isValid.message).isEqualTo(R.string.payment_validation_error_msg)
+        Truth.assertThat(isValid.value).isTrue()
     }
 
     @Test
@@ -564,7 +565,7 @@ class CheckoutViewModelTest {
         //given
         val selectedDeliveryMethod = mock<DeliveryMethod>()
         //when
-        viewModel.pickDeliveryMethod(selectedDeliveryMethod)
+        viewModel.updateDeliveryMethod(selectedDeliveryMethod)
         //then
         Truth.assertThat(viewModel.form.pickedDeliveryMethod).isEqualTo(selectedDeliveryMethod)
     }
@@ -580,7 +581,7 @@ class CheckoutViewModelTest {
                                 Fee(VOLUME, Amount(1.9, false)),
                                 Fee(LOCATION, Amount(2.1, false)))
         //when
-        viewModel.pickDeliveryMethod(selectedDeliveryMethod)
+        viewModel.updateDeliveryMethod(selectedDeliveryMethod)
         //then
         Truth.assertThat(viewModel.totalPayable).isEqualTo(51.0)
     }
@@ -778,6 +779,50 @@ class CheckoutViewModelTest {
                 .assertNotComplete()
                 .assertNoValues()
                 .assertError(Exception::class.java)
+    }
+
+    @Test
+    fun should_observe_placing_order_with_payment() {
+        //given
+        val orderPaymentRedirection = OrderPaymentRedirection("url")
+        val pickedSlot = deepMock<TimeSlotInfo>()
+        val paymentOption = deepMock<UiPaymentOption>()
+        val deliveryMethod = mock<DeliveryMethod>()
+        given(paymentOption.value.type).willAnswer { DeliveryMethod.PaymentOption.Type.ONLINE }
+        given(deliveryMethod.deliveryType).willAnswer { Store.AccessMode.DRIVE.value }
+        given(pickedSlot.timeSlot.id).willAnswer { 1234 }
+        given(viewModel.form.driveStore.id).willAnswer { "storeId" }
+        viewModel.form.checkoutInstructions = "instructions"
+        viewModel.form.orderPhoneOptin = true
+        viewModel.form.orderPhoneNumber = "0712985212"
+        viewModel.form.paymentMethod = paymentOption
+        viewModel.form.pickedSlot = pickedSlot
+        viewModel.form.pickedDeliveryMethod = deliveryMethod
+        viewModel.form.paymentCard = PaymentCard.CB
+
+        val orderExpected = OrderPlacement(storeId = "storeId",
+                                           usedCreditNote = false,
+                                           deliveryInstruction = "instructions",
+                                           acceptsSubstitution = false,
+                                           slotId = 1234,
+                                           smsInfos = OrderPlacement.SmsInfos(optin = true, phoneNumber = "0712985212"),
+                                           usingLoyalty = 0.0,
+                                           discountId = 0,
+                                           nif = null,
+                                           deliveryMethod = DRIVE.value,
+                                           orderTypeId = "COMMANDE",
+                                           paymentType = DeliveryMethod.PaymentOption.Type.ONLINE,
+                                           paymentCard = PaymentCard.CB)
+
+        given(checkoutRepository.placeOrderWithPayment(orderExpected)).will {
+            Single.create<OrderPaymentRedirection> { emitter -> emitter.onSuccess(orderPaymentRedirection) }
+        }
+        //when
+        val observer = TestObserver<OrderRecap>()
+        viewModel.observePlacingOrderWithPayment().subscribe(observer)
+        //then
+        observer.assertComplete()
+                .assertNoErrors()
     }
 
 }

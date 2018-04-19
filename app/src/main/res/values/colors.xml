@@ -42,4 +42,6 @@
     <!-- Shopping cart effect -->
     <color name="shopping_cart_reveal_effect">#55ffffff</color>
 
+    <color name="payment_card_selected">#FF8CBD32</color>
+
 </resources>

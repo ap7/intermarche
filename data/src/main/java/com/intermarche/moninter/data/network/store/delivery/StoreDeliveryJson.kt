@@ -60,6 +60,7 @@ data class DeliveryMethodJson(
 }
 
 
-data class OrderResponseJson(@SerializedName("numeroCommande") val orderNumber: String)
+data class OrderResponseJson(@SerializedName("numeroCommande") val orderNumber: String?,
+                             @SerializedName("url") val url: String?)
 
 

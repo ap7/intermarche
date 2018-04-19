@@ -55,6 +55,11 @@ class CheckoutInstructionsActivity : CheckoutFlowActivity(R.layout.checkout_inst
             validator = { value, required -> Field.PhoneField(true, { viewModel.form.country }).validate(value, required) }
         }
 
+        smsCheckBox.apply {
+            isChecked = viewModel.form.orderPhoneNumber != null
+            viewModel.form.orderPhoneOptin = isChecked
+        }
+
         smsCheckBox.setOnCheckedChangeListener { _, isChecked ->
             phoneInputLayout.apply {
                 if (isChecked) {

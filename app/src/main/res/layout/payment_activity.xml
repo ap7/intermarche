@@ -22,6 +22,7 @@
         <include layout="@layout/toolbar"/>
 
         <ScrollView
+            android:id="@+id/payment_scroll_view"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_above="@+id/shopping_cart_footer"
@@ -138,7 +139,7 @@
                     android:layout_width="0dp"
                     android:layout_height="0dp"
                     android:visibility="gone"
-                    app:constraint_referenced_ids="payment_card_title, payment_card_paybox, payment_cards_layout, payment_card_security_group"
+                    app:constraint_referenced_ids="payment_card_paybox, payment_card_title, payment_cards_layout, payment_card_security_group"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
@@ -185,10 +186,11 @@
                     android:layout_height="wrap_content"
                     android:paddingBottom="@dimen/value_12dp"
                     android:paddingTop="@dimen/value_16dp"
-                    app:columnCount="2"
+                    android:paddingLeft="@dimen/value_8dp"
+                    android:paddingRight="@dimen/value_8dp"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/payment_card_paybox"/>
+                    app:layout_constraintTop_toBottomOf="@id/payment_card_paybox" />
 
                 <TextView
                     android:id="@+id/payment_card_error"

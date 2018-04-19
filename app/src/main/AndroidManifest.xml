@@ -254,6 +254,7 @@
                   android:label="@string/time_slots_title"/>
 
         <activity android:name=".ui.welcome.WelcomeActivity"/>
+        <activity android:name=".ui.checkout.PaymentWebViewActivity"/>
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"

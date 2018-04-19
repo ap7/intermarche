@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.checkout
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
+import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.store.Store
@@ -91,6 +92,11 @@ class MappingTest {
 
     @Test
     fun should_map_order_reponse_to_order_recap() {
-        Truth.assertThat(OrderResponseJson("orderNumber").toOrderRecap()).isEqualTo(OrderRecap("orderNumber"))
+        Truth.assertThat(OrderResponseJson("orderNumber", url = null).toOrderRecap()).isEqualTo(OrderRecap("orderNumber"))
+    }
+
+    @Test
+    fun should_map_order_reponse_to_order_payment_redirection() {
+        Truth.assertThat(OrderResponseJson(null, url = "uneurl").toOrderPaymentRedirection()).isEqualTo(OrderPaymentRedirection("uneurl"))
     }
 }

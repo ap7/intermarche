@@ -322,7 +322,7 @@
     <string name="payment_type_online">Paiement en ligne</string>
     <string name="payment_type_pickup">Paiement à la réception</string>
     <string name="payment_type_delivery">Paiement à la livraison</string>
-    <string name="payment_validation_error_msg">Le paiement en ligne n\’est pas encore disponible dans la version que vous testez. Nous vous invitons à choisir une autre modalité de paiement ou changer de magasin.</string>
+    <string name="payment_validation_error_msg">Merci de choisir votre carte de paiement avant de confirmer votre commande.</string>
     <string name="payment_validation_error_ok">@string/ok</string>
     <string name="payment_validation_error_title">Fonctionnalité en cours de création</string>
 

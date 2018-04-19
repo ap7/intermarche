@@ -9,11 +9,13 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
+import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.delivery.getFees
@@ -69,12 +71,35 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     val isShippingEmptyState = shippingDeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
 
     var orderRecap: OrderRecap? = null
+    var orderPaymentRedirection: OrderPaymentRedirection? = null
+
+
+    //================================================
+    // Fields observer
+    //================================================
 
     fun observeDriveStore(): Single<Store> {
         return Single.create { emitter -> emitter.onSuccess(userProfile.getDriveStore()!!) }
     }
 
     fun observeSelectedSlot(): Observable<TimeSlotInfo> = deliverySlotObservable
+
+    fun observePlacingOrder(): Completable {
+        return checkoutRepository.placeOrder(form.toOrderPlacement())
+                .map { orderRecap = it }
+                .toCompletable()
+    }
+
+    fun observePlacingOrderWithPayment(): Completable {
+        return checkoutRepository.placeOrderWithPayment(form.toOrderPlacement())
+                .map { orderPaymentRedirection = it }
+                .toCompletable()
+    }
+
+
+    //================================================
+    // Form update
+    //================================================
 
     fun updateSlot(method: AccessMode, timeSlot: DeliveryMethod.TimeSlot) {
         fees = deliveryMethods[method]!!.getFees(timeSlot)
@@ -87,6 +112,31 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     fun updateShippingAddress(address: UserAddress) {
         form.pickedShippingAddress = address
     }
+
+    fun updateDeliveryMethod(deliveryMethod: DeliveryMethod) {
+        form.pickedDeliveryMethod = deliveryMethod
+    }
+
+    fun paymentSummary(locale: Locale = Locale.getDefault()): UiPaymentSummary = UiPaymentSummary(paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(androidResources) })
+
+    fun orderSummary(locale: Locale = Locale.getDefault()): UiOrderSummary? = orderRecap?.let {
+        UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, it.orderNumber),
+                       totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
+                       cartItemCountLabel = shoppingCartSummary.toItemCountLabel(androidResources),
+                       slotLabel = form.pickedSlot!!.toLabel(locale),
+                       accessModeLabel = form.pickedSlot!!.method.toLabel(androidResources),
+                       accesModeImageRes = form.pickedSlot!!.method.toImageRes(),
+                       storeLabel = form.driveStore.tradeNameLabel,
+                       storeAddressLabel = form.driveStore.fullAddress,
+                       paymentOptionLabel = form.paymentMethod!!.label)
+    }
+
+    fun cartFooter(locale: Locale = Locale.getDefault()): UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
+
+
+    //================================================
+    // Validation
+    //================================================
 
     fun validateDeliveryMethod(accessMode: AccessMode): Either<Boolean, Int> {
         val isSlotOk = form.pickedSlot?.method == accessMode
@@ -108,49 +158,29 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
         }
     }
 
-    fun pickDeliveryMethod(deliveryMethod: DeliveryMethod) {
-        form.pickedDeliveryMethod = deliveryMethod
-    }
 
-    fun paymentSummary(locale: Locale = Locale.getDefault()): UiPaymentSummary = UiPaymentSummary(paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(androidResources) })
-
-    fun orderSummary(locale: Locale = Locale.getDefault()): UiOrderSummary? = orderRecap?.let {
-        UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, it.orderNumber),
-                       totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
-                       cartItemCountLabel = shoppingCartSummary.toItemCountLabel(androidResources),
-                       slotLabel = form.pickedSlot!!.toLabel(locale),
-                       accessModeLabel = form.pickedSlot!!.method.toLabel(androidResources),
-                       accesModeImageRes = form.pickedSlot!!.method.toImageRes(),
-                       storeLabel = form.driveStore.tradeNameLabel,
-                       storeAddressLabel = form.driveStore.fullAddress,
-                       paymentOptionLabel = form.paymentMethod!!.label)
-    }
-
-    fun cartFooter(locale: Locale = Locale.getDefault()): UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
-
-    /**
-     * Online payment not supported in MVP1
-     */
     fun validatePaymentOption(): Either<Boolean, Int> {
         if (form.paymentMethod == null) return Either(false, 0)
-        return if (form.paymentMethod!!.value.type != DeliveryMethod.PaymentOption.Type.ONLINE) {
-            Either.OK
-        } else {
-            Either(false, R.string.payment_validation_error_msg)
+        return Either.OK
+    }
+
+    fun validatePaymentCard(): Either<Boolean, Int> {
+        if (form.paymentMethod?.value?.type == DeliveryMethod.PaymentOption.Type.ONLINE && form.paymentCard == null) {
+            return Either(false, 0)
         }
+        return Either.OK
     }
 
-    fun observePlacingOrder(): Completable {
-        return checkoutRepository.placeOrder(form.toOrderPlacement())
-                .map { orderRecap = it }
-                .toCompletable()
-    }
 
+    //================================================
+    // Form
+    //================================================
 
     class CheckoutFormModel(val driveStore: Store, var orderPhoneNumber: String?, val country: Account.Country) {
         var checkoutInstructions: String? = null
         var orderPhoneOptin: Boolean = false
         var paymentMethod: UiPaymentOption? = null
+        var paymentCard: PaymentCard? = null
         var pickedSlot: TimeSlotInfo? = null
         var pickedDeliveryMethod: DeliveryMethod? = null
         /**
@@ -166,7 +196,8 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
             smsInfos = OrderPlacement.SmsInfos(orderPhoneOptin, orderPhoneNumber),
             deliveryMethod = pickedDeliveryMethod!!.deliveryType,
             paymentType = paymentMethod!!.value.type,
-            usingLoyalty = cashbackAmount)
+            usingLoyalty = cashbackAmount,
+            paymentCard = paymentCard)
 
 }
 

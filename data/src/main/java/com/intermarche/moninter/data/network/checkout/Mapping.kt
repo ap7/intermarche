@@ -2,9 +2,11 @@ package com.intermarche.moninter.data.network.checkout
 
 import com.intermarche.moninter.data.network.cart.LastSynchronizedShoppingCartJson
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
+import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 
 
@@ -17,6 +19,7 @@ internal fun OrderPlacement.toJson(shoppingCart: LastSynchronizedShoppingCartJso
         deliveryMethodId = deliveryMethod,
         paymentOptionId = paymentType.toJson(),
         orderTypeId = orderTypeId,
+        paymentCard = paymentCard?.toJson(),
         usingLoyalty = usingLoyalty)
 
 internal fun OrderPlacement.SmsInfos.toJson(): OrderRequestJson.SmsInfosJson? = if (optin) OrderRequestJson.SmsInfosJson(optin = optin, phoneNumber = phoneNumber) else null
@@ -28,4 +31,13 @@ internal fun DeliveryMethod.PaymentOption.Type.toJson(): String = when (this) {
     Type.DELIVERY -> "LIVRAISON"
 }
 
-internal fun OrderResponseJson.toOrderRecap() = OrderRecap(orderNumber = orderNumber)
+internal fun OrderResponseJson.toOrderRecap() = OrderRecap(orderNumber = orderNumber!!)
+
+internal fun OrderResponseJson.toOrderPaymentRedirection() = OrderPaymentRedirection(url = url!!)
+
+internal fun PaymentCard.toJson(): String = when (this) {
+    DeliveryMethod.PaymentOption.PaymentCard.CB -> "CB"
+    DeliveryMethod.PaymentOption.PaymentCard.VISA -> "VISA"
+    DeliveryMethod.PaymentOption.PaymentCard.MASTERCARD -> "EUROCARD_MASTERCARD"
+    DeliveryMethod.PaymentOption.PaymentCard.AMEX -> "AMEX"
+}

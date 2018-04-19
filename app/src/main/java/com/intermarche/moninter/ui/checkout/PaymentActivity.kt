@@ -11,10 +11,10 @@ import android.view.Menu
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.PaymentActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
-import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -62,6 +62,9 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                                          defaultPaymentOption = viewModel.form.paymentMethod,
                                          paymentSelectionAction = {
                                              viewModel.form.paymentMethod = it
+                                         },
+                                         paymentCardSelectionAction = {
+                                             viewModel.form.paymentCard = it
                                          })
         paymentViewModel = getViewModel { paymentViewModelFactory.supply(viewModel) }
 
@@ -105,7 +108,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
     private fun validate() {
         if (!paymentViewModel.validate()) return
-        if (isPaymentOptionValid()) placeOrder()
+        if (isPaymentValid()) placeOrder()
     }
 
     private fun placeOrder() {
@@ -127,18 +130,29 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                 )
     }
 
-    private fun isPaymentOptionValid(): Boolean {
+    private fun placeOrderWithPayment() {
+        disposables += viewModel.observePlacingOrderWithPayment()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe { footerView?.startLoading() }
+                .doFinally { footerView?.stopLoading() }
+                .subscribe(
+                        {
+                            startActivity(PaymentWebViewActivity.createIntent(this, viewModel.orderPaymentRedirection!!.url))
+                        },
+                        { throwable ->
+                            val message = throwable.toCommonErrorStringRes()
+                            displaySnackbar(view = rootView.findViewById(R.id.payment_snackbar_container),
+                                            messageResId = message,
+                                            duration = Snackbar.LENGTH_SHORT)
+                        }
+                )
+    }
+
+    private fun isPaymentValid(): Boolean {
         val validationResult = viewModel.validatePaymentOption()
-        return if (validationResult.value) {
-            true
-        } else {
-            dialog = showAlertDialog {
-                setTitle(R.string.payment_validation_error_title)
-                setMessage(validationResult.message)
-                setPositiveButton(R.string.delivery_fragment_validation_err_dialog_ok) { dialog, _ -> dialog.dismiss() }
-            }
-            false
-        }
+        val paymentCardResult = viewModel.validatePaymentCard().apply { viewManager.showCardSelectionError(!value) }
+        return validationResult.value && paymentCardResult.value
     }
 
     /* *********************************************

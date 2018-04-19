@@ -253,7 +253,7 @@ class Data {
 
     class Json {
 
-        val responseOrder by lazy { OrderResponseJson("1234") }
+        val responseOrder by lazy { OrderResponseJson("1234", "url") }
 
         val responseCheckout by lazy {
             StoreDeliveryJson(isLoyaltyActive = true,

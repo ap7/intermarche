@@ -174,12 +174,17 @@ class NetworkCheckoutRepositoryTest {
                                                                                              items = emptyList(),
                                                                                              totalLoyaltyCardBenefit = 1.01,
                                                                                              totalDiscount = 2.02)
-        given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
-            BehaviorSubject.createDefault(synchronizedItems)
-        }
-        given(checkoutApi.placeOrder(data.domain.orderPlacement.toJson(synchronizedItems.toJson()!!))).willAnswer {
-            Single.error<OrderResponseJson>(BadRequestException(ResponseBody.create(null, "")))
-        }
+        checkoutStoreRepository.placeOrderWithPayment(data.domain.orderPlacement)
+                .test()
+                .assertValueCount(1)
+                .assertComplete()
+                .assertNoErrors()
+    }
+
+    @Test
+    fun should_handle_exceptions_in_placing_order_with_payment_call() {
+        //given
+        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf(), 2.0, 1.0)
         checkoutStoreRepository.placeOrder(data.domain.orderPlacement)
                 .test()
         //then

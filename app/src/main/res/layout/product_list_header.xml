@@ -39,18 +39,34 @@
           android:layout_width="1dp"
           android:layout_height="@dimen/value_16dp"/>
 
-    <TextView android:id="@+id/product_list_header_filter"
-              style="@style/AppTheme.TextAppearance.Title.H4"
-              android:layout_width="wrap_content"
-              android:layout_height="match_parent"
-              android:background="?selectableItemBackground"
-              android:clickable="true"
-              android:focusable="true"
-              android:gravity="center_vertical"
-              android:paddingEnd="@dimen/value_16dp"
-              android:paddingStart="@dimen/value_16dp"
-              android:text="@string/product_list_header_filter"
-              android:visibility="gone"
-              tools:visibility="visible"/>
+    <LinearLayout android:id="@+id/product_list_header_filter"
+                  android:layout_width="wrap_content"
+                  android:layout_height="match_parent"
+                  android:background="?selectableItemBackground"
+                  android:clickable="true"
+                  android:focusable="true"
+                  android:gravity="center"
+                  android:orientation="horizontal"
+                  android:paddingEnd="@dimen/value_16dp"
+                  android:paddingStart="@dimen/value_16dp"
+                  android:visibility="gone"
+                  tools:visibility="visible">
+
+        <TextView style="@style/AppTheme.TextAppearance.Title.H4"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:gravity="center_vertical"
+                  android:text="@string/product_list_header_filter"/>
+
+        <TextView android:id="@+id/product_list_header_filter_count"
+                  style="@style/AppTheme.TextAppearance.Filter.Count"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:gravity="center"
+                  android:layout_marginStart="6dp"
+                  android:text="@string/product_list_header_filter"
+                  android:background="@drawable/bg_filter_count"
+                  tools:text="2"/>
+    </LinearLayout>
 
 </LinearLayout>

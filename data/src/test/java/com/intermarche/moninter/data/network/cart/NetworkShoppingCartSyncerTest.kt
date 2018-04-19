@@ -11,6 +11,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.network.CurrentThreadExecutor
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
+import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.schedulers.Schedulers
 import org.junit.Before
@@ -485,6 +486,29 @@ class NetworkShoppingCartSyncerTest {
                     synchronizedItems.totalLoyaltyCardBenefit == null && synchronizedItems.totalDiscount == null
                 }
     }
+
+    @Test
+    fun should_clear_cart_succeed() {
+        //given
+        given(api.clear("accountId")).willAnswer { Completable.complete() }
+        //when
+        syncer.clearShoppingCart("accountId")
+                .test()
+                //then
+                .assertComplete()
+    }
+
+    @Test
+    fun should_clear_cart_fail() {
+        //given
+        given(api.clear("accountId")).willAnswer { Completable.error(Exception()) }
+        //when
+        syncer.clearShoppingCart("accountId")
+                .test()
+                //then
+                .assertError { it is Exception }
+    }
+
 
     companion object {
         val event1 = Event("id1", "privateData1", 1, true)

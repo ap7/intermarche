@@ -1,15 +1,19 @@
 package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.NetworkInfoStream
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCart.OnShoppingCartChangeListener
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.ShoppingCartEvent
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import timber.log.Timber
 
 class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
                          networkInfoStream: NetworkInfoStream,
                          private val syncer: ShoppingCartSyncer,
+                         private val userProfile: UserProfile,
                          private val lifecycleSyncer: AppLifecycleSyncer) : ShoppingCart by shoppingCart, OnShoppingCartChangeListener {
 
     private var needsValorization: Boolean = false
@@ -47,8 +51,15 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
         syncEvent(product, newQuantity - previousQuantity)
     }
 
-    override fun onClear(items: Collection<Item>) {
-        items.forEach { syncEvent(it.product, 0 - it.quantityIncrementCount) }
+    override fun onClear() {
+        if (userProfile.containsAccount()) {
+            syncer.clearShoppingCart(userProfile.getAuthProfile()!!.accountId)
+                    .subscribeOn(ItmSchedulers.io())
+                    .subscribe({
+                                   //nothing to do
+                               },
+                               { Timber.e(it, "Failed to clear cart") })
+        }
     }
 
     override fun onReset(items: Collection<Item>) {

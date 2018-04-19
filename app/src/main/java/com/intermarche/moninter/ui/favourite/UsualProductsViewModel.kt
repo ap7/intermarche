@@ -112,7 +112,7 @@ class UsualProductsViewModel(
                            { error -> Timber.w(error) })
     }
 
-    fun observeShoppingCart() {
+    private fun observeShoppingCart() {
         compositeDisposable += observeShoppingCartForToolbar(userProfile, shoppingCart, locale)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

@@ -67,6 +67,42 @@ class ShoppingCartApiTest {
         JSONAssert.assertEquals(readStringContentFile("shopping_cart_synchronize_request.json"), requestBody, true)
     }
 
+    @Test
+    fun should_dispatch_clear_response() {
+        // Given
+        mockServer.setDispatcher { request ->
+            when {
+                request.path.startsWith("/panier/v2/consommateurs/accountId/panier") -> {
+                    MockResponse().setResponseCode(200)
+                }
+                else -> MockResponse().setResponseCode(404)
+            }
+        }
+        // When
+        api.clear("accountId")
+                .test()
+                // Then
+                .assertComplete()
+    }
+
+    @Test
+    fun should_fail_clear() {
+        // Given
+        mockServer.setDispatcher { request ->
+            when {
+                request.path.startsWith("/panier/v2/consommateurs/accountId/panier") -> {
+                    MockResponse().setResponseCode(401)
+                }
+                else -> MockResponse().setResponseCode(404)
+            }
+        }
+        // When
+        api.clear("accountId")
+                .test()
+                // Then
+                .assertError { it is Exception }
+    }
+
     private fun dispatchSynchronize(request: RecordedRequest, fileName: String) = when {
         request.path.startsWith("/panier/v2/paniers/synchronize") -> {
             ProductSearchApiTest::class.java.classLoader.getResourceAsStream(fileName).use { stream ->

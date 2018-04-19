@@ -1,12 +1,14 @@
 package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
+import io.reactivex.Completable
 import io.reactivex.Observable
 import org.threeten.bp.LocalDateTime
 
 interface ShoppingCartSyncer {
     fun newShoppingCartEvent(event: ShoppingCartEvent)
     fun observeSynchronizedItems(): Observable<SynchronizedItems.FilledSynchronizedItems>
+    fun clearShoppingCart(accountId: String): Completable
 
     data class ShoppingCartEvent(val shoppingCartEvent: Event)
 

@@ -41,7 +41,7 @@ class PersistedShoppingCart(private val shoppingCart: ShoppingCart,
         }
     }
 
-    override fun onClear(items: Collection<Item>) {
+    override fun onClear() {
         executor.execute {
             shoppingCartItemDao.deleteAll()
         }

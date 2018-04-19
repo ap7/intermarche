@@ -86,8 +86,8 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
     }
 
     override fun clear() {
-        val previousState = lock.write { reset() }
-        listeners.forEach { it.onClear(previousState) }
+        lock.write { reset() }
+        listeners.forEach { it.onClear() }
     }
 
     override fun iterator(): Iterator<Item> = items.values.iterator()

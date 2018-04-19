@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.cart
 
 import com.google.common.truth.Truth
+import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.currency
@@ -17,6 +18,7 @@ import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
@@ -61,10 +63,10 @@ class ShoppingCartViewModelTest {
 
     @Mock private lateinit var sharedPreferencesStorage: PreferencesStorage
     @Mock private lateinit var userSession: UserSession
-    @Mock lateinit var checkoutRepository: CheckoutRepository
-    @Mock lateinit var syncAccInteractor: SyncAccountInteractor
-    @Mock lateinit var appLifecycleSyncer: AppLifecycleSyncer
-    @Mock lateinit var universeRepository: ProductCategoryRepository
+    @Mock private lateinit var checkoutRepository: CheckoutRepository
+    @Mock private lateinit var syncAccInteractor: SyncAccountInteractor
+    @Mock private lateinit var appLifecycleSyncer: AppLifecycleSyncer
+    @Mock private lateinit var universeRepository: ProductCategoryRepository
     private lateinit var resources: AndroidResources
 
     private fun checkoutMethods(deliveryMethod: Map<AccessMode, DeliveryMethod>) = DeliveryMethods(isDiscountActive = false,
@@ -131,6 +133,31 @@ class ShoppingCartViewModelTest {
                                           syncAccountInteractor = syncAccInteractor,
                                           productCategoryRepository = universeRepository,
                                           androidResources = resources)
+    }
+
+    @Test
+    fun should_clear_cart() {
+        val product = Data().domain.product.copy(ean13 = "newProductId", initialPrice = 5.0, type = Product.ProductType.PU)
+        shoppingCart.add(product)
+        //when
+        viewModel.clearShoppingCart()
+        //then
+        assertThat(shoppingCart.iterator().hasNext()).isEqualTo(false)
+        assertThat(shoppingCart.countUnique).isEqualTo(0)
+        assertThat(shoppingCart.countTotal).isEqualTo(0)
+        assertThat(shoppingCart.totalPrice).isEqualTo(0.0)
+    }
+
+    @Test
+    fun should_update_shopping_cart() {
+        //given
+        val product = Data().domain.product.copy(ean13 = "newProductId", initialPrice = 5.0, type = Product.ProductType.PU)
+        //when
+        viewModel.addOrUpdateToShoppingCart(product, 2)
+        //then
+        assertThat(shoppingCart.countTotal).isEqualTo(2)
+        assertThat(shoppingCart.countUnique).isEqualTo(1)
+        assertThat(shoppingCart["newProductId"]).isEqualTo(ShoppingCart.Item(product, 10.00, 2))
     }
 
     @Test

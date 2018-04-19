@@ -1,6 +1,9 @@
 package com.intermarche.moninter.ui.order
 
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.fullAddress
+import com.intermarche.moninter.core.fullStoreName
+import com.intermarche.moninter.core.postCodeCity
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption
 import com.intermarche.moninter.system.AndroidResources
@@ -16,6 +19,7 @@ data class UiOrderDetailsRecap(val recapItem: OrderPlaced,
                                val accessModeLabel: String,
                                val accessModeImageRes: Int,
                                val storeLabel: String,
+                               val storeAddress: String,
                                val paymentLabel: String,
                                val cartDetails: String,
                                val shouldShowCancellationStatus: Boolean,
@@ -40,3 +44,9 @@ internal fun OrderPlaced.toCartDetails(androidResources: AndroidResources, local
     return androidResources.getPluralString(R.plurals.shopping_cart_item_count, itemCount, itemCount) + " - " +
             PriceFormatter.format(locale, currency, totalPayable)
 }
+
+val OrderPlaced.storeLabel: String
+    get() = fullStoreName(store.model, store.tradeName, store.city)
+
+val OrderPlaced.storeAddress: String
+    get() = fullAddress(store.address, postCodeCity(store.zipCode, store.city))

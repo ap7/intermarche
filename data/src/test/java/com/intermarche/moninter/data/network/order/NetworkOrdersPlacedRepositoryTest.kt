@@ -22,17 +22,17 @@ class NetworkOrdersPlacedRepositoryTest {
         MockitoAnnotations.initMocks(this)
         data = Data()
         ordersPlacedRepository = NetworkOrdersPlacedRepository(ordersPlacedApi)
-        given(ordersPlacedApi.ordersPlaced(any(), any(), any(), any(), any(), any())).willAnswer { Single.create<OrdersPlacedResponse> { it.onSuccess(data.json.response) } }
+        given(ordersPlacedApi.ordersPlaced(any(), any(), any(), any(), any(), any(), any())).willAnswer { Single.create<OrdersPlacedResponse> { it.onSuccess(data.json.response) } }
     }
 
     @Test
     fun should_observe_orders_placed_and_complete() {
         //when
         ordersPlacedRepository.placedOrders("accountId",
-                                            hasOnGoing = true,
-                                            hasFulfilled = true,
-                                            hasBillingAddress = true,
-                                            hasProductDetails = false,
+                                            withOnGoing = true,
+                                            withFulfilled = true,
+                                            withBillingAddress = true,
+                                            withProductDetails = false,
                                             resultCount = 10).test()
                 //then
                 .assertComplete()
@@ -43,10 +43,10 @@ class NetworkOrdersPlacedRepositoryTest {
     fun should_map_response_to_orders() {
         //when
         ordersPlacedRepository.placedOrders("accountId",
-                                            hasOnGoing = true,
-                                            hasFulfilled = true,
-                                            hasBillingAddress = true,
-                                            hasProductDetails = false,
+                                            withOnGoing = true,
+                                            withFulfilled = true,
+                                            withBillingAddress = true,
+                                            withProductDetails = false,
                                             resultCount = 10).test()
                 //then
                 .assertValue { it[0] == data.domain.orders[0] }

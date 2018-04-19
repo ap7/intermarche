@@ -9,6 +9,7 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
     data class OrderPlacedJson(
             @SerializedName("numeroCommande") val orderNumber: String,
             @SerializedName("nomMagasin") val storeName: String,
+            @SerializedName("pdv") val store: StoreInfoJson,
             @SerializedName("typeLivraison") val deliveryMethod: String,
             @SerializedName("statutCommande") val orderStatus: String,
             @SerializedName("dateCreation") val creationDateTime: ZonedDateTime,
@@ -25,6 +26,14 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
         data class TimeSlotJson(@SerializedName("date") val date: String,
                                 @SerializedName("heureDebut") val start: String,
                                 @SerializedName("heureFin") val end: String)
+
+        data class StoreInfoJson(@SerializedName("identifiantPdv") val storeId: String,
+                                 @SerializedName("adresse1") val address: String,
+                                 @SerializedName("codePostal") val zipCode: String,
+                                 @SerializedName("commune") val city: String,
+                                 @SerializedName("region") val region: String,
+                                 @SerializedName("enseigne") val tradeName: String,
+                                 @SerializedName("vocation") val model: String)
 
         data class ItemJson(
                 @SerializedName("accepteSubstitution") val isProductReplacementOn: Boolean,

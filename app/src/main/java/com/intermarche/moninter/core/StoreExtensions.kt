@@ -24,16 +24,23 @@ import java.util.Locale
 
 
 val Store.postCodeCity
-    get() = address.postCode?.let { "${address.postCode} ${address.townLabel}" } ?: address.townLabel
+    get() = postCodeCity(address.postCode, address.townLabel)
+
+fun postCodeCity(postCode: String?, townLabel: String?) = postCode?.let { "$it $townLabel" } ?: townLabel
 
 val Store.longAddress
     get() = address.additionalAddress?.let { "${address.address} $it" } ?: address.address
 
 val Store.fullAddress
-    get() = "$longAddress, $postCodeCity"
+    get() = fullAddress(longAddress, postCodeCity)
+
+fun fullAddress(longAddress: String?, postCodeCity: String?) = "$longAddress, $postCodeCity"
 
 val Store.fullStoreName
-    get() = "$modelLabel $tradeNameLabel ${address.townLabel ?: ""}"
+    get() = fullStoreName(modelLabel, tradeNameLabel, address.townLabel)
+
+fun fullStoreName(modelLabel: String, tradeNameLabel: String, town: String?) =
+        "$modelLabel $tradeNameLabel ${town ?: ""}"
 
 
 private val outTimePattern = DateTimeFormatter.ofPattern("HH:mm")

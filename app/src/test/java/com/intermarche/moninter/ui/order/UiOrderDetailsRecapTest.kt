@@ -15,25 +15,35 @@ import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
-class UiOrderDetailsRecapTest {
+class UiOrderDetailsRecapTest() {
 
-    val data = Data()
+    private val data = Data()
+    private val orderPlaced = data.domain.orders[0]
     private val resources = AndroidResources(RuntimeEnvironment.application)
 
     @Test
     fun should_format_pickup_date_time_label() {
         //given
-        val order = data.domain.orders[0]
+        val order = orderPlaced
         val expected = "Lundi 06/03 à 10:00"
 
         //then
         Truth.assertThat(order.toPickUpDateTimeLabel(Locale.FRANCE)).isEqualTo(expected)
     }
 
+
+    @Test
+    fun should_format_store_name() {
+        //given
+        val order = orderPlaced.copy(store = data.domain.store.copy(tradeName = "Intermarché", model = "Express", city = "Paris"))
+        //then
+        Truth.assertThat(order.storeLabel).isEqualTo("Express Intermarché Paris")
+    }
+
     @Test
     fun should_format_terminal_payment_label() {
         //given
-        val order = data.domain.orders[0].copy(paymentOption = PaymentOption(Method.CARD, Type.TERMINAL))
+        val order = orderPlaced.copy(paymentOption = PaymentOption(Method.CARD, Type.TERMINAL))
         val expected = "Paiement à la borne"
 
         //then
@@ -43,7 +53,7 @@ class UiOrderDetailsRecapTest {
     @Test
     fun should_format_online_payment_label() {
         //given
-        val order = data.domain.orders[0].copy(paymentOption = PaymentOption(Method.CARD, Type.ONLINE))
+        val order = orderPlaced.copy(paymentOption = PaymentOption(Method.CARD, Type.ONLINE))
         val expected = "Paiement en ligne"
 
         //then
@@ -53,7 +63,7 @@ class UiOrderDetailsRecapTest {
     @Test
     fun should_format_pickup_payment_label() {
         //given
-        val order = data.domain.orders[0].copy(paymentOption = PaymentOption(Method.CARD, Type.PICKUP))
+        val order = orderPlaced.copy(paymentOption = PaymentOption(Method.CARD, Type.PICKUP))
         val expected = "Paiement à la réception"
 
         //then
@@ -63,7 +73,7 @@ class UiOrderDetailsRecapTest {
     @Test
     fun should_format_delivery_payment_label() {
         //given
-        val order = data.domain.orders[0].copy(paymentOption = PaymentOption(Method.CARD, Type.DELIVERY))
+        val order = orderPlaced.copy(paymentOption = PaymentOption(Method.CARD, Type.DELIVERY))
         val expected = "Paiement à la livraison"
 
         //then
@@ -73,7 +83,7 @@ class UiOrderDetailsRecapTest {
     @Test
     fun should_format_cart_details() {
         //given
-        val order = data.domain.orders[0]
+        val order = orderPlaced
         val expected = "10 articles - 35,95 €"
 
         //then

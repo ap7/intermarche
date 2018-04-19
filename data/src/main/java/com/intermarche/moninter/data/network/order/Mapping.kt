@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.order
 import com.intermarche.moninter.data.network.order.OrdersPlacedResponse.OrderPlacedJson
 import com.intermarche.moninter.data.network.order.OrdersPlacedResponse.OrderPlacedJson.TimeSlotJson
 import com.intermarche.moninter.data.network.product.toProduct
+import com.intermarche.moninter.data.network.store.firstWord
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
@@ -23,6 +24,7 @@ fun OrdersPlacedResponse.toOrders(): List<OrderPlaced> = orders.map { it.toOrder
 fun OrderPlacedJson.toOrderPlaced() = OrderPlaced(
         orderNumber = orderNumber,
         storeName = storeName,
+        store = store.toStoreInfo(),
         deliveryMethod = deliveryMethod.toAccessMode(),
         status = orderStatus.toStatus(),
         creationDateTime = creationDateTime,
@@ -34,6 +36,15 @@ fun OrderPlacedJson.toOrderPlaced() = OrderPlaced(
         isCancelable = isCancelable,
         items = items.map { it.toItem() },
         currency = Currency.getInstance(currency))
+
+fun OrderPlacedJson.StoreInfoJson.toStoreInfo() = OrderPlaced.StoreInfo(
+        storeId = storeId,
+        address = address,
+        zipCode = zipCode,
+        city = city,
+        region = region,
+        tradeName = tradeName.firstWord().toLowerCase().capitalize(),
+        model = model.firstWord().toLowerCase().capitalize())
 
 
 internal fun OrderPlacedJson.ItemJson.toItem(): OrderPlaced.Item {

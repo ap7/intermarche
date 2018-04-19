@@ -24,8 +24,17 @@ class Data {
                 price = 43.23,
                 quantityIncrementCount = 5)
 
+        val store = OrderPlaced.StoreInfo(storeId = "storeId",
+                                          address = "34 rue du chemin pourpre",
+                                          zipCode = "75011",
+                                          city = "Bastille",
+                                          region = "region",
+                                          tradeName = "Intermarché",
+                                          model = "Express")
+
         private val order1 = OrderPlaced(orderNumber = "orderNumber",
                                          storeName = "storeName",
+                                         store = store,
                                          deliveryMethod = Store.AccessMode.DRIVE,
                                          status = Status.CONFIRMED,
                                          creationDateTime = ZonedDateTime.parse("2017-03-04T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
@@ -41,6 +50,7 @@ class Data {
 
         private val order2 = OrderPlaced(orderNumber = "orderNumber",
                                          storeName = "storeName",
+                                         store = store,
                                          deliveryMethod = Store.AccessMode.DRIVE,
                                          status = Status.CONFIRMED,
                                          creationDateTime = ZonedDateTime.parse("2017-03-05T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
@@ -56,6 +66,7 @@ class Data {
 
         private val order3 = OrderPlaced(orderNumber = "orderNumber",
                                          storeName = "storeName",
+                                         store = store,
                                          deliveryMethod = Store.AccessMode.DRIVE,
                                          status = Status.CONFIRMED,
                                          creationDateTime = ZonedDateTime.parse("2017-03-06T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),

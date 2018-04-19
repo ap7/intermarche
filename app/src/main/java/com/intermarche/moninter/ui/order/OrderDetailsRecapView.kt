@@ -24,6 +24,7 @@ class OrderDetailsRecapView(override val view: View,
     private val cancelButtonView = view.findViewById<LoadingButton>(R.id.order_details_cancel_button)
 
     private val storeLabelView = view.findViewById<TextView>(R.id.order_detail_store_label)
+    private val storeAddressView = view.findViewById<TextView>(R.id.order_detail_store_address)
 
     private val paymentLabelView = view.findViewById<TextView>(R.id.order_detail_cart_payment)
     private val cartRecapView = view.findViewById<TextView>(R.id.order_detail_cart_recap)
@@ -35,6 +36,7 @@ class OrderDetailsRecapView(override val view: View,
         accessModeImageView.setImageResource(item.accessModeImageRes)
         accessModeLabelView.text = item.accessModeLabel
         storeLabelView.text = item.storeLabel
+        storeAddressView.text = item.storeAddress
         paymentLabelView.text = item.paymentLabel
         cartRecapView.text = item.cartDetails
         statusView.apply {

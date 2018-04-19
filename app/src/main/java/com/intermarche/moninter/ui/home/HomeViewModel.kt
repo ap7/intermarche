@@ -9,9 +9,7 @@ import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
-
 import com.intermarche.moninter.domain.store.shop.HomeShops
-
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
@@ -20,6 +18,7 @@ import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Completable
+import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Single
 
@@ -54,23 +53,23 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
             }
             .mapStateWithRetry(prospectusesRetry)
 
-    fun observePendingOrders(): Single<UiPendingOrder> {
+    fun observePendingOrders(): Maybe<UiPendingOrder> {
         return Single.create<Boolean> { emitter -> emitter.onSuccess(userSession.isSignedIn()) }
-                .flatMap { userIsSignedIn ->
-                    if (userIsSignedIn) {
-                        orderPlacedRepository.placedOrders(accountId = userProfile.getAuthProfile()!!.accountId,
-                                                           hasOnGoing = true,
-                                                           hasProductDetails = true,
-                                                           resultCount = 10)
-                                .map {
-                                    if (it.isNotEmpty()) {
-                                        it.nearestPickupTimeOrder()!!.toUiPendingOrder(androidResources)
-                                    } else {
-                                        throw NoPendingOrderException()
-                                    }
+                .flatMapMaybe { userIsSignedIn ->
+                    when {
+                        userIsSignedIn -> orderPlacedRepository.placedOrders(accountId = userProfile.getAuthProfile()!!.accountId,
+                                                                             withOnGoing = true,
+                                                                             withProductDetails = true,
+                                                                             withStoreDetails = true,
+                                                                             resultCount = 10)
+                                .flatMapMaybe { orderList ->
+                                    orderList.nearestPickupTimeOrder()?.let { order ->
+                                        Maybe.create<UiPendingOrder> {
+                                            it.onSuccess(order.toUiPendingOrder(androidResources))
+                                        }
+                                    } ?: Maybe.create<UiPendingOrder> { it.onComplete() }
                                 }
-                    } else {
-                        throw NotSignedInException()
+                        else -> Maybe.create<UiPendingOrder> { it.onComplete() }
                     }
                 }
     }
@@ -88,7 +87,4 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun retryShopsLoad(): Unit = shopsRetry.accept(Unit)
 
     class NoStoreSelectedException : Exception()
-    class NoPendingOrderException : Exception("No pending orders")
-    class NotSignedInException : Exception()
-
 }

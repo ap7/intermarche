@@ -50,7 +50,7 @@ class AccountOrdersViewModelTest {
 
     @Test
     fun should_have_only_one_order_history() {
-        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any()))
+        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any()))
                 .willAnswer { Single.just(listOf(order.copy(status = Status.DELIVERED))) }
         viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
 
@@ -62,7 +62,7 @@ class AccountOrdersViewModelTest {
 
     @Test
     fun should_have_only_one_ongoing_order() {
-        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any()))
+        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any()))
                 .willAnswer { Single.just(listOf(order.copy(status = Status.READY))) }
         viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
 
@@ -78,7 +78,7 @@ class AccountOrdersViewModelTest {
         orders.add(order.copy(status = Status.READY))
         orders.add(order.copy(status = Status.DELIVERED))
 
-        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any()))
+        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any()))
                 .willAnswer { Single.just(orders) }
         viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
 
@@ -99,7 +99,7 @@ class AccountOrdersViewModelTest {
     @Test
     fun should_have_no_order_history() {
 
-        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any()))
+        given(ordersPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any()))
                 .willAnswer { Single.just<List<OrderPlaced>>(emptyList()) }
         viewModel = AccountOrdersViewModel(resources, context, userProfile, ordersPlacedRepository)
 

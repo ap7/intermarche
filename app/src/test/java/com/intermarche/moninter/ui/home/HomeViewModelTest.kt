@@ -184,7 +184,7 @@ class HomeViewModelTest {
         // Given
         given(userSession.isSignedIn()).willReturn(true)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
-        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any()))
+        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any()))
                 .willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(orderData.domain.orders) })
         // Then
         viewModel.observePendingOrders()
@@ -195,29 +195,29 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun should_observe_not_signed_in_exception() {
+    fun should_complete_observe_pending_orders_when_not_signed() {
         // Given
         given(userSession.isSignedIn()).willReturn(false)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
-        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any())).willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(orderData.domain.orders) })
+        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any())).willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(orderData.domain.orders) })
         // When
         viewModel.observePendingOrders()
                 .test()
                 // Then
-                .assertError { it is HomeViewModel.NotSignedInException }
+                .assertComplete()
     }
 
     @Test
-    fun should_observe_no_pending_orders_exception() {
+    fun should_complete_observe_pending_orders_when_none() {
         // Given
         given(userSession.isSignedIn()).willReturn(true)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
-        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any())).willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(listOf()) })
+        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any())).willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(listOf()) })
         // When
         viewModel.observePendingOrders()
                 .test()
                 // Then
-                .assertError { it is HomeViewModel.NoPendingOrderException }
+                .assertComplete()
     }
 
     @Test

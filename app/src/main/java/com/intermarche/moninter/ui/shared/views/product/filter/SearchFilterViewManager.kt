@@ -134,15 +134,13 @@ class HeaderViewManager(private val toolbar: Toolbar,
         toolbar.setTitle(title)
     }
 
-    fun enableResetAction(@StringRes featureTitle: Int, onItemClicked: () -> Unit) {
+    fun setResetAction(@StringRes featureTitle: Int, isEnabled: Boolean, onItemClicked: () -> Unit) {
+        toolbar.menu.clear()
         toolbar.menu
                 .add(featureTitle)
+                .setEnabled(isEnabled)
                 .setOnMenuItemClickListener { onItemClicked().let { true } }
                 .setShowAsAction(SHOW_AS_ACTION_ALWAYS)
-    }
-
-    fun disableResetAction() {
-        toolbar.menu.clear()
     }
 
     fun enableBack() {
@@ -183,11 +181,9 @@ class FilterGroupListViewManager(private val header: HeaderViewManager,
     }
 
     private fun updateFilterButton() {
-        if (filterGroups.any { it.filters.any { it.isSelected } }) {
-            header.enableResetAction(string.search_filter_deselect_all, ::deleteAllFilters)
-        } else {
-            header.disableResetAction()
-        }
+        header.setResetAction(string.search_filter_deselect_all,
+                              filterGroups.any { it.filters.any { it.isSelected } },
+                              ::deleteAllFilters)
     }
 
     private fun deleteAllFilters() {
@@ -221,23 +217,32 @@ class FilterGroupListViewManager(private val header: HeaderViewManager,
 /*  Filter ViewManager  */
 /* ******************** */
 
-class FilterListViewManager(header: HeaderViewManager,
-                            recyclerView: RecyclerView,
+class FilterListViewManager(private val header: HeaderViewManager,
+                            private val recyclerView: RecyclerView,
                             filterGroupName: Int,
-                            filters: List<UiFilter>,
-                            onFilterSelectionChange: () -> Unit) {
+                            private val filters: List<UiFilter>,
+                            private val onFilterSelectionChange: () -> Unit) {
     init {
         header.setTitle(filterGroupName)
-        header.enableResetAction(R.string.search_filter_deselect) {
-            val selectedFilters = filters.filter { it.isSelected }
-            if (selectedFilters.isEmpty()) return@enableResetAction // avoid reloading data if nothing changed
-            selectedFilters.forEach { it.isSelected = false }
-            recyclerView.adapter.notifyDataSetChanged()
-            onFilterSelectionChange()
-        }
+        updateClearAction()
         header.enableBack()
         recyclerView.adapter = ArrayAdapter(SimpleDelegate(R.layout.search_filter_item,
-                                                           { view -> FilterView(view, onFilterSelectionChange) })).apply { setItems(filters) }
+                                                           { view -> FilterView(view, ::onFilterChange) })).apply { setItems(filters) }
+    }
+
+    private fun updateClearAction() {
+        header.setResetAction(R.string.search_filter_deselect, isEnabled = filters.any { it.isSelected }) {
+            val selectedFilters = filters.filter { it.isSelected }
+            if (selectedFilters.isEmpty()) return@setResetAction // avoid reloading data if nothing changed
+            selectedFilters.forEach { it.isSelected = false }
+            recyclerView.adapter.notifyDataSetChanged()
+            onFilterChange()
+        }
+    }
+
+    private fun onFilterChange() {
+        updateClearAction()
+        onFilterSelectionChange()
     }
 
     class FilterView(override val view: View,

@@ -4,6 +4,8 @@ import android.arch.lifecycle.Lifecycle.Event
 import android.arch.lifecycle.LifecycleObserver
 import android.arch.lifecycle.OnLifecycleEvent
 import android.arch.lifecycle.ViewModel
+import android.databinding.Observable
+import android.databinding.Observable.OnPropertyChangedCallback
 import android.databinding.ObservableField
 import android.support.annotation.VisibleForTesting
 import com.intermarche.moninter.R
@@ -14,8 +16,10 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel
+import com.intermarche.moninter.ui.utils.databinding.observe
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.toMaybe
+import io.reactivex.subjects.BehaviorSubject
 
 class PaymentViewModelFactory(private val userProfile: UserProfile, private val loyaltyRepository: LoyaltyRepository) {
     fun supply(checkoutViewModel: CheckoutViewModel) = PaymentViewModel(checkoutViewModel, userProfile, loyaltyRepository)
@@ -62,12 +66,18 @@ class PaymentViewModel(
         }
     }
 
+    @VisibleForTesting
+    fun subscribeToCashbackActivationChanges() {
+        compositeDisposable += cashback.isCashbackActive.observe().subscribe { listener?.onCashbackActivation(it) }
+    }
+
     /* *********************************************
      * Lifecycle
      * *********************************************/
     init {
         subscribeToBillingAddressChanges()
         subscribeToReductionChanges()
+        subscribeToCashbackActivationChanges()
     }
 
     @OnLifecycleEvent(Event.ON_RESUME)
@@ -88,5 +98,6 @@ class PaymentViewModel(
 
     interface Listener {
         fun onEditBillingAddress(address: BillingAddress)
+        fun onCashbackActivation(isActive: Boolean)
     }
 }

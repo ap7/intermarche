@@ -778,15 +778,23 @@ VOTRE CARTE</item>
     <string name="payment_choose_payment_card_error">Merci de choisir votre carte de paiement avant de confirmer votre commande</string>
 
     <string name="payment_card_info_title">Paiement CB</string>
-    <string name="payment_card_info_desc"><![CDATA[La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées)
+
+    <string name="payment_info_online_and_cashback"><![CDATA[La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées)
+        peuvent faire varier le montant final de votre commande ainsi que le montant déduit de vos avantages fidélité. Un <b>email récapitulatif</b> avec le montant réellement débité <b>vous sera envoyé</b>
+        dès la fin de la préparation par nos équipes.]]></string>
+
+    <string name="payment_info_online"><![CDATA[La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées)
         peuvent faire varier le montant final de votre commande. Un <b>email récapitulatif</b> avec le montant réellement débité <b>vous sera envoyé</b>
         dès la fin de la préparation par nos équipes.]]></string>
 
-    <string name="payment_amex_content_desc">American Express</string>
-    <string name="payment_cb_content_desc">Carte bleue</string>
+    <string name="payment_info">La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées) peuvent faire varier le montant final de votre commande.</string>
+
     <string name="payment_fees">Frais</string>
+
+    <string name="payment_cb_content_desc">Carte bleue</string>
     <string name="payment_visa_content_desc">Visa</string>
     <string name="payment_mastercard_content_desc">Mastercard</string>
+    <string name="payment_amex_content_desc">American Express</string>
 
     <string name="home_shop_title">Exclu web</string>
     <string name="home_shop_promotions">Toutes nos promotions</string>

@@ -37,10 +37,13 @@ class PaymentViewManager(val view: View,
     private val paymentCardsLayout by view.bindView<GridLayout>(R.id.payment_cards_layout)
     private val paymentCardSeeMoreSecurityView by view.bindView<TextView>(R.id.payment_security_3d_secure_see_more)
     private val paymentCardSeeMoreSecurityContentView by view.bindView<TextView>(R.id.payment_security_3d_secure_desc)
-    private val paymentCardInfoDesc by view.bindView<TextView>(R.id.payment_card_info_desc)
+    private val paymentInfoDesc by view.bindView<TextView>(R.id.payment_info_desc)
     private val paymentCardError by view.bindView<TextView>(R.id.payment_card_error)
 
     private val cardsView = mutableListOf<ImageView>()
+
+    private var paymentType: PaymentOption.Type? = null
+    private var isCashbackActive: Boolean = false
 
     init {
         val paymentModesAdapter = if (!LocalFeatureFlipping.isFeatureActivated(ONLINE_PAYMENT)) {
@@ -57,15 +60,20 @@ class PaymentViewManager(val view: View,
 
         paymentMethodSpinner.setAdapter(paymentModesAdapter)
         paymentMethodSpinner.setOnItemClickListener { _, _, position, _ ->
-            paymentSelectionAction(paymentModesAdapter.getItem(position))
+            paymentModesAdapter.getItem(position).apply {
+                paymentSelectionAction(this)
+                paymentType = value.type
+            }
             paymentMethodLayout.error = null
-            if (paymentModesAdapter.getItem(position).value.type == PaymentOption.Type.ONLINE) {
+            if (paymentType == PaymentOption.Type.ONLINE) {
                 paymentCardGroup.visibility = View.VISIBLE
             } else {
                 paymentCardGroup.visibility = View.GONE
                 clearPaymentCardSelection()
             }
+            updatePaymentInfoDescription()
         }
+        updatePaymentInfoDescription()
         paymentMethodSpinner.setText(defaultPaymentOption?.label)
         handlePaymentCardsDisplay(model.paymentOptions)
     }
@@ -77,6 +85,11 @@ class PaymentViewManager(val view: View,
         } else {
             paymentCardError.go(animated = true)
         }
+    }
+
+    fun updateCashbackActivation(isActive: Boolean) {
+        isCashbackActive = isActive
+        updatePaymentInfoDescription()
     }
 
     private fun handlePaymentCardsDisplay(paymentOptions: List<UiPaymentOption>) {
@@ -102,14 +115,24 @@ class PaymentViewManager(val view: View,
                 }
             }
         }
-        paymentCardInfoDesc.text = view.resources.getString(R.string.payment_card_info_desc).toHtmlSpanned()
+    }
+
+    private fun updatePaymentInfoDescription() {
+        if (paymentType == PaymentOption.Type.ONLINE && isCashbackActive) {
+            paymentInfoDesc.text = view.resources.getString(R.string.payment_info_online_and_cashback).toHtmlSpanned()
+        }
+        else if (paymentType == PaymentOption.Type.ONLINE) {
+            paymentInfoDesc.text = view.resources.getString(R.string.payment_info_online).toHtmlSpanned()
+        }
+        else {
+            paymentInfoDesc.text = view.resources.getString(R.string.payment_info).toHtmlSpanned()
+        }
     }
 
     private fun computePaymentCardsColumnCount(paymentCardsList: List<PaymentCard>?) =
             if (paymentCardsList?.size == 3) 3 else 2
 
     private fun GridLayout.addPaymentCardToLayout(paymentCard: PaymentCard) {
-
         addView(R.layout.payment_activity_card)
                 .findViewById<ImageView>(R.id.payment_card)
                 .apply {
@@ -124,8 +147,7 @@ class PaymentViewManager(val view: View,
                     }
                 }
     }
-
-
+    
     private fun clearPaymentCardSelection() {
         paymentCardSelectionAction(null)
         paymentCardError.go(animated = true)

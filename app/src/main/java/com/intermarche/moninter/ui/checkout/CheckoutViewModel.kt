@@ -133,7 +133,6 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
 
     fun cartFooter(locale: Locale = Locale.getDefault()): UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
 
-
     //================================================
     // Validation
     //================================================
@@ -157,7 +156,6 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                 }
         }
     }
-
 
     fun validatePaymentOption(): Either<Boolean, Int> {
         if (form.paymentMethod == null) return Either(false, 0)

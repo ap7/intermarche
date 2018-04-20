@@ -159,6 +159,10 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
      * Listener
      * *********************************************/
     private val paymentListener = object : PaymentViewModel.Listener {
+        override fun onCashbackActivation(isActive: Boolean) {
+            viewManager.updateCashbackActivation(isActive)
+        }
+
         override fun onEditBillingAddress(address: BillingAddress) {
             goTo(AccountEditBillingAddressActivity.createIntent(this@PaymentActivity, address), EDIT_ADDRESS_REQUEST_CODE)
         }

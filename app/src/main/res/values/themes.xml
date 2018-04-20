@@ -90,7 +90,7 @@
 
     <style name="AppTheme.Panel" parent="AppTheme">
         <item name="toolbarStyle">@style/AppTheme.Toolbar</item>
-        <item name="android:actionMenuTextColor">?colorAccent</item>
+        <item name="android:actionMenuTextColor">@color/text_filter_clear</item>
         <item name="android:actionMenuTextAppearance">@style/AppTheme.TextAppearance.ActionMenu</item>
     </style>
 

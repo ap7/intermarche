@@ -18,7 +18,7 @@ interface StoreApi {
                @Query("lat") lat: Double,
                @Query("lon") long: Double): Single<Response<StoresSearchResponseJson>>
 
-    @GET("pdvs/v1/pdvs/{idStore}")
+    @GET("pdvs/v2/pdvs/{idStore}")
     fun storeDetails(@Path("idStore") id: String): Single<StoreDetailsJson>
 
     @GET("creneaux/v1/pdvs/{storeId}/creneaux")

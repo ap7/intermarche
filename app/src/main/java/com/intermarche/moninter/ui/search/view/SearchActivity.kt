@@ -12,6 +12,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.product.families.toSelectedFilters
 import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
@@ -126,6 +127,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                     productCount.onNext(totalCount.toState())
                     productListViewManager.setData(totalItemCount = totalCount,
                                                    filterCount = filters.size,
+                                                   selectedFilterCount = filters.toSelectedFilters().size,
                                                    items = results)
                 }
 

@@ -320,4 +320,10 @@
         <item name="android:duplicateParentState">true</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.Filter.Count" parent="">
+        <item name="android:fontFamily">@font/opensans_regular</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
 </resources>

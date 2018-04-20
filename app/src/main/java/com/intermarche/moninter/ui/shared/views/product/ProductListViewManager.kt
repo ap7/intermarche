@@ -51,14 +51,17 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
         }
     }
 
-    fun setData(totalItemCount: Int, filterCount: Int, items: List<ProductCellLayout.Model>) {
+    fun setData(totalItemCount: Int,
+                filterCount: Int,
+                selectedFilterCount: Int,
+                items: List<ProductCellLayout.Model>) {
         progressBar.hide()
         productsAdapter.updateData(items, DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(productsAdapter.getItems(), items)))
         pagingAdapter.maxItems = totalItemCount
         if (items.isEmpty()) {
             recyclerView.emptyView = emptyView.apply { setText(R.string.search_zero_results) }
         }
-        headerViewManager.bind(totalItemCount, filterCount)
+        headerViewManager.bind(totalItemCount, filterCount, selectedFilterCount)
     }
 
     fun onLoading() {
@@ -134,15 +137,18 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
                             private val onSortClick: (() -> Unit)?) {
 
         private val countView by view.bindView<TextView>(R.id.product_list_header_count)
-        private val sortView by view.bindView<TextView>(R.id.product_list_header_sort)
-        private val filterView by view.bindView<TextView>(R.id.product_list_header_filter)
+        private val sortView by view.bindView<View>(R.id.product_list_header_sort)
+        private val filterView by view.bindView<View>(R.id.product_list_header_filter)
+        private val filterCountView by view.bindView<TextView>(R.id.product_list_header_filter_count)
         private val separatorView by view.bindView<View>(R.id.product_list_header_separator)
 
-        fun bind(resultsCount: Int, filterCount: Int) {
+        fun bind(resultsCount: Int,
+                 totalFilterCount: Int,
+                 selectedFilterCount: Int) {
             view.show()
             countView.text = countView.context.resources.getQuantityString(R.plurals.product_list_header_results_nbr, resultsCount, resultsCount)
             val shouldShowSortView = resultsCount >= 2 && onSortClick != null
-            val shouldShowFilterView = filterCount > 0 && onFilterClick != null
+            val shouldShowFilterView = totalFilterCount > 0 && onFilterClick != null
             if (shouldShowSortView) {
                 sortView.apply {
                     show()
@@ -158,6 +164,14 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
                 filterView.apply {
                     show()
                     setOnClickListener { onFilterClick!!() }
+                }
+                filterCountView.apply {
+                    if (selectedFilterCount == 0) {
+                        go()
+                    } else {
+                        text = "$selectedFilterCount"
+                        show()
+                    }
                 }
             } else {
                 filterView.apply {

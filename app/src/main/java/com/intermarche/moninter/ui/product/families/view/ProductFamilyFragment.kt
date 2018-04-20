@@ -16,6 +16,7 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.families.ProductListResult
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
+import com.intermarche.moninter.ui.product.families.toSelectedFilters
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
@@ -94,6 +95,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
                     this.filters = filters
                     productListViewManager.setData(totalItemCount = totalCount,
                                                    filterCount = filters.size,
+                                                   selectedFilterCount = filters.toSelectedFilters().size,
                                                    items = results)
                 }
 

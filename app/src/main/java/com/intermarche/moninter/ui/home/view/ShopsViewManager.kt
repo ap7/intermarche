@@ -35,12 +35,12 @@ class ShopsViewManager(private val view: View,
             shopPromotion.setOnClickListener { onShopSelected(homeShops.promotionShop!!) }
             shopPromotion.show(animated = true)
         } else {
-            view.hide(animated = true)
-            shopPromotion.hide(animated = true)
+            view.go(animated = true)
+            return
         }
 
         if (homeShops.regularShops.isEmpty()) {
-            listContainer.hide(animated = true)
+            listContainer.go(animated = true)
         } else {
             listContainer.show(animated = true)
             // Fill views

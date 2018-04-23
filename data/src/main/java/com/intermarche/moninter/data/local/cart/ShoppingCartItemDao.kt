@@ -21,13 +21,13 @@ abstract class ShoppingCartItemDao {
                    "product.conditioning AS conditioning, " +
                    "product.volume AS volume, " +
                    "product.initial_price AS initialPrice, " +
+                   "product.price_per_unit AS pricePerUnit, " +
                    "product.min_quantity AS minQuantity, " +
                    "product.max_quantity AS maxQuantity, " +
                    "product.quantity_interval AS quantityInterval, " +
                    "product.stock AS stock, " +
                    "product.type AS type, " +
-                   "product.price_unit_label AS priceUnitLabel, " +
-                   "product.unit_ratio AS unitRatio, " +
+                   "product.price_unit_label AS pricePerUnitLabel, " +
                    "product.image_url AS imageUrl, " +
                    "product.private_data AS privateData, " +
                    "product.universe_id AS universeId, " +
@@ -54,13 +54,13 @@ abstract class ShoppingCartItemDao {
                                    val conditioning: String,
                                    val volume: Int,
                                    val initialPrice: Double,
+                                   val pricePerUnit: Double,
                                    val minQuantity: Int,
                                    val maxQuantity: Int,
                                    val quantityInterval: Int,
                                    val stock: Int,
                                    val type: String,
-                                   val priceUnitLabel: String,
-                                   val unitRatio: Int,
+                                   val pricePerUnitLabel: String,
                                    val imageUrl: String?,
                                    val privateData: String?,
                                    val universeId: Int,

@@ -34,17 +34,19 @@ internal fun ProductJson.toProduct(): Product {
                    conditioning = packaging,
                    volume = weightVolume ?: 1,
                    initialPrice = initialPrice,
-                   firstQuantityIncrement = (minWeight ?: 0).let { if (it == 0 || productType != PVI) pviIncrement else it },
+                   pricePerUnit = pricePerUnit,
+                   firstQuantityIncrement = (minWeight
+                           ?: 0).let { if (it == 0 || productType != PVI) pviIncrement else it },
                    quantityIncrement = pviIncrement,
                    maxQuantityIncrementCount = maxAmount,
                    stock = stock,
                    type = productType,
                    priceUnitLabel = unitSalesPriceType.value,
-                   unitRatio = (unitRatio ?: 0).let { if (it == 0) 1000 else it },
                    imageUrl = imageUrls?.firstOrNull(),
-                   privateData = privateData,
                    benefits = benefits,
-                   universeId = universeId)
+                   privateData = privateData,
+                   universeId = universeId,
+                   isCumbersome = isDrive24Compatible?.let { !isDrive24Compatible } ?: false)
 }
 
 internal fun ProductJson.ProductTypeJson.toType() = when (code) {
@@ -65,13 +67,15 @@ internal fun ProductJson.BenefitJson.toBenefit(productPrice: Double) = when (cat
 }
 
 private fun ProductJson.BenefitJson.toImmediateReduction(productPrice: Double) = ImmediateReduction(type = type.toType(),
-                                                                                                    value = value ?: discount,
+                                                                                                    value = value
+                                                                                                            ?: discount,
                                                                                                     amount = discount,
                                                                                                     maxAllowedCount = maxAllowedCount,
                                                                                                     expirationDate = endDate.toZonedDateTime())
 
 private fun ProductJson.BenefitJson.toLoyaltyCardBenefit(productPrice: Double) = LoyaltyCardBenefit(type = type.toType(),
-                                                                                                    value = value ?: discount,
+                                                                                                    value = value
+                                                                                                            ?: discount,
                                                                                                     amount = discount,
                                                                                                     maxAllowedCount = maxAllowedCount,
                                                                                                     expirationDate = endDate.toZonedDateTime())

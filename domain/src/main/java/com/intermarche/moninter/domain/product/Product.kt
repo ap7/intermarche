@@ -1,11 +1,7 @@
 package com.intermarche.moninter.domain.product
 
 import android.os.Parcelable
-import com.intermarche.moninter.domain.product.Product.ProductType.PPV
-import com.intermarche.moninter.domain.product.Product.ProductType.PU
-import com.intermarche.moninter.domain.product.Product.ProductType.PUP
-import com.intermarche.moninter.domain.product.Product.ProductType.PUV
-import com.intermarche.moninter.domain.product.Product.ProductType.PVI
+import kotlinx.android.parcel.IgnoredOnParcel
 import kotlinx.android.parcel.Parcelize
 
 // TODO : Normaliser l'appellation "Quantity"
@@ -17,28 +13,20 @@ data class Product(
         val conditioning: String,
         val volume: Int,
         val initialPrice: Double,
+        val pricePerUnit: Double,
+        val priceUnitLabel: String,
         val firstQuantityIncrement: Int,
         val quantityIncrement: Int,
         val maxQuantityIncrementCount: Int,
         val stock: Int,
         val type: ProductType,
-        val priceUnitLabel: String,
-        val unitRatio: Int,
         val imageUrl: String?,
         val privateData: String?,
         val benefits: List<Benefit>,
+        val isCumbersome: Boolean = false,
         val universeId: Int) : Parcelable {
 
-    @Transient
-    val measureUnitCalculated: MeasureUnitCalculated = {
-        val roundedMeasureUnitPrice = when (type) {
-            PU -> Math.round(100.0 * price) / 100.0
-            PVI, PUP, PUV, PPV -> Math.round(100.0 * (price * unitRatio / volume)) / 100.0
-        }
-        MeasureUnitCalculated(priceUnitLabel, unitRatio, roundedMeasureUnitPrice)
-    }.invoke()
-
-    @Transient
+    @IgnoredOnParcel @Transient
     val stockFlag: Boolean = true
 
     enum class ProductType {
@@ -53,12 +41,6 @@ data class Product(
         /**Product sold by piece / variable weight*/
         PPV
     }
-
-    @Parcelize
-    data class MeasureUnitCalculated(
-            val label: String,
-            val ratio: Int,
-            val price: Double) : Parcelable
 
     @Parcelize
     data class CountdownDiscount(val countdown: Int,

@@ -38,14 +38,13 @@ class Data {
                             label = "Pommes rissolées",
                             packaging = "le sachet de 1 kg",
                             price = 0.79,
+                            pricePerUnit = 0.79,
                             strikethroughPrice = 0.0,
                             imageUrls = listOf("http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/CDC468EC5CD0ED83B4A164FCAC6D9A27.jpg"),
-                            itm8 = null,
-                            measureUnit = null,
                             minWeight = null,
                             stock = 4000,
-                            unitRatio = null,
                             benefits = emptyList(),
+                            isDrive24Compatible = false,
                             universeId = 12),
                     quantity = 4
             )
@@ -66,14 +65,13 @@ class Data {
                             label = "Pitch - Beignets pomme",
                             packaging = "les 8 beignets de 43,75 g",
                             price = 2.0,
+                            pricePerUnit = 2.0,
                             strikethroughPrice = 0.0,
                             imageUrls = listOf("http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/B148ADF4D74D395AE3F3ACF20B05F394.jpg"),
-                            itm8 = null,
-                            measureUnit = null,
                             minWeight = null,
                             stock = 344,
-                            unitRatio = null,
                             benefits = emptyList(),
+                            isDrive24Compatible = false,
                             universeId = 13),
                     quantity = 1)
         }

@@ -43,16 +43,17 @@ class MemoryShopRepository : ShopRepository {
                                   conditioning = "La barquette de 4 tranches ",
                                   volume = 130,
                                   initialPrice = 17.49,
+                                  pricePerUnit = 17.49,
                                   firstQuantityIncrement = 1,
                                   quantityIncrement = 1,
                                   maxQuantityIncrementCount = 99,
                                   stock = 500,
                                   type = Product.ProductType.PUP,
                                   priceUnitLabel = "€/Kilo",
-                                  unitRatio = 1000,
                                   imageUrl = "http://webresizer.com/images2/bird1_before.jpg",
                                   privateData = "private data",
                                   benefits = listOf(),
+                                  isCumbersome = false,
                                   universeId = 1)
 
 

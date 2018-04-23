@@ -129,15 +129,16 @@ private fun newProduct(ean: Int = 1): Product {
                    conditioning = "Conditionning ${random.nextInt(100)}",
                    volume = 1,
                    initialPrice = random.nextDouble(),
+                   pricePerUnit = random.nextDouble(),
                    firstQuantityIncrement = 1,
                    quantityIncrement = 1,
                    maxQuantityIncrementCount = 99,
                    stock = 5000,
                    type = PU,
                    priceUnitLabel = "€/Kilo",
-                   unitRatio = 1000,
                    imageUrl = null,
                    privateData = null,
+                   isCumbersome = false,
                    benefits = emptyList(),
                    universeId = 12)
 }

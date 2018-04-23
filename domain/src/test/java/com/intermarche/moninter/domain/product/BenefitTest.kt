@@ -17,7 +17,7 @@ class BenefitTest {
     @Test
     fun should_product_with_immediate_reduction_get_discount() {
         // Given
-        val product = data.product.copy(benefits = data.discountList1)
+        val product = data.puProduct.copy(benefits = data.discountList1)
         // Then
         Truth.assertThat(product.discount).isNotNull()
         Truth.assertThat(product.hasDiscount).isTrue()
@@ -27,7 +27,7 @@ class BenefitTest {
     @Test
     fun should_product_with_only_benefits_get_no_discount() {
         // Given
-        val product = data.product.copy(benefits = listOf(TestBenefit()))
+        val product = data.puProduct.copy(benefits = listOf(TestBenefit()))
         // Then
         Truth.assertThat(product.discount).isNull()
         Truth.assertThat(product.hasDiscount).isFalse()
@@ -37,7 +37,7 @@ class BenefitTest {
     @Test
     fun should_product_with_no_benefits_get_no_discount() {
         // Given
-        val product = data.product.copy(benefits = emptyList())
+        val product = data.puProduct.copy(benefits = emptyList())
         // Then
         Truth.assertThat(product.discount).isNull()
         Truth.assertThat(product.hasDiscount).isFalse()
@@ -47,7 +47,7 @@ class BenefitTest {
     @Test
     fun should_product_with_no_benefits_get_no_benefit() {
         // Given
-        val product = data.product.copy(benefits = emptyList())
+        val product = data.puProduct.copy(benefits = emptyList())
         // Then
         Truth.assertThat(product.benefit).isNull()
         Truth.assertThat(product.hasDiscount).isFalse()
@@ -57,7 +57,7 @@ class BenefitTest {
     @Test
     fun should_product_with_immediate_reduction_get_benefit() {
         // Given
-        val product = data.product.copy(benefits = data.discountList1)
+        val product = data.puProduct.copy(benefits = data.discountList1)
         // Then
         Truth.assertThat(product.benefit).isNotNull()
     }
@@ -65,7 +65,7 @@ class BenefitTest {
     @Test
     fun should_product_with_loyalty_card_benefit_get_benefit() {
         // Given
-        val product = data.product.copy(benefits = data.benefitList1)
+        val product = data.puProduct.copy(benefits = data.benefitList1)
         // Then
         Truth.assertThat(product.benefit).isNotNull()
     }
@@ -73,8 +73,8 @@ class BenefitTest {
     @Test
     fun should_product_with_benefit_have_a_price_equal_to_initial_price() {
         // Given
-        val product = data.product.copy(initialPrice = 10.0,
-                                        benefits = listOf(data.amountLoyaltyCardBenefit))
+        val product = data.puProduct.copy(initialPrice = 10.0,
+                                          benefits = listOf(data.amountLoyaltyCardBenefit))
         // Then
         Truth.assertThat(product.price).isEqualTo(product.initialPrice)
     }
@@ -82,8 +82,8 @@ class BenefitTest {
     @Test
     fun should_product_with_no_benefit_have_a_price_equal_to_initial_price() {
         // Given
-        val product = data.product.copy(initialPrice = 10.0,
-                                        benefits = listOf())
+        val product = data.puProduct.copy(initialPrice = 10.0,
+                                          benefits = listOf())
         // Then
         Truth.assertThat(product.price).isEqualTo(product.initialPrice)
     }
@@ -92,8 +92,8 @@ class BenefitTest {
     fun should_product_with_reduction_have_a_price_equal_to_initial_price_minus_discount() {
         // Given
         val discount = 2.0
-        val product = data.product.copy(initialPrice = 10.0,
-                                        benefits = listOf(data.amountImmediateReduction.copy(amount = discount)))
+        val product = data.puProduct.copy(initialPrice = 10.0,
+                                          benefits = listOf(data.amountImmediateReduction.copy(amount = discount)))
         // Then
         Truth.assertThat(product.price).isEqualTo(product.initialPrice - discount)
     }
@@ -101,7 +101,7 @@ class BenefitTest {
     @Test
     fun should_product_with_bundle_discount_get_discount() {
         // Given
-        val product = data.product.copy(benefits = listOf(data.amountBundleDiscount))
+        val product = data.puProduct.copy(benefits = listOf(data.amountBundleDiscount))
         // Then
         Truth.assertThat(product.discount).isNotNull()
     }
@@ -110,8 +110,8 @@ class BenefitTest {
     fun should_product_with_bundle_discount_have_a_price_equal_to_initial_price() {
         // Given
         val discount = 2.0
-        val product = data.product.copy(initialPrice = 10.0,
-                                        benefits = listOf(data.amountBundleDiscount.copy(amount = discount)))
+        val product = data.puProduct.copy(initialPrice = 10.0,
+                                          benefits = listOf(data.amountBundleDiscount.copy(amount = discount)))
         // Then
         Truth.assertThat(product.price).isEqualTo(product.initialPrice)
     }
@@ -119,7 +119,7 @@ class BenefitTest {
     @Test
     fun should_product_with_bundle_discount_have_no_unit_discount() {
         // Given
-        val product = data.product.copy(benefits = listOf(data.amountBundleDiscount))
+        val product = data.puProduct.copy(benefits = listOf(data.amountBundleDiscount))
         // Then
         Truth.assertThat(product.hasUnitDiscount).isFalse()
     }
@@ -127,7 +127,7 @@ class BenefitTest {
     @Test
     fun should_product_with_immediate_reduction_have_unit_discount() {
         // Given
-        val product = data.product.copy(benefits = listOf(data.amountImmediateReduction))
+        val product = data.puProduct.copy(benefits = listOf(data.amountImmediateReduction))
         // Then
         Truth.assertThat(product.hasUnitDiscount).isTrue()
     }

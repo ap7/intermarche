@@ -61,7 +61,6 @@ class QuantityContentTest {
                                    stock = 999999,
                                    quantityIncrement = 500,
                                    priceUnitLabel = "€/Kilo",
-                                   unitRatio = 1000,
                                    type = PVI,
                                    benefits = emptyList())
         val list = quantityContent.getItems(product, locale)

@@ -30,7 +30,7 @@ import org.threeten.bp.format.DateTimeFormatter
 
 abstract class MonInterDatabase : RoomDatabase(), DaoProvider {
     companion object {
-        const val VERSION = 5
+        const val VERSION = 6
     }
 }
 

@@ -24,7 +24,7 @@ class ProductSearchApiTest {
     fun before() {
         mockServer = MockServer().apply { start() }
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
-        api = httpApiFactory.createHttpAPi<ProductSearchApi>()
+        api = httpApiFactory.createHttpAPi()
     }
 
     @After
@@ -49,21 +49,19 @@ class ProductSearchApiTest {
                 .assertValue { (metadata) -> metadata.totalProductCount == 135 }
                 .assertValue { value -> value.products.size == 20 }
                 .assertValue { value ->
-                    value.products[0] == ProductJson(itm8 = null,
-                                                     ean13 = "3250391518494",
+                    value.products[0] == ProductJson(ean13 = "3250391518494",
                                                      productId = "3250391518494",
                                                      type = ProductTypeJson("PUP", "Pièce avec poids"),
                                                      unitSalesPriceType = UnitSalesPriceTypeJson(null, "€/Kg"),
                                                      pviIncrement = 1,
-                                                     measureUnit = null,
                                                      weightVolume = 126,
-                                                     unitRatio = null,
                                                      minWeight = null,
                                                      maxAmount = 99,
                                                      brand = "Bio Planteur des Tropiques",
                                                      label = "Dosettes café BIO d'Amérique Centrale",
                                                      packaging = "les 18 dosettes de 7 Gr",
                                                      price = 1.95,
+                                                     pricePerUnit = 1.95,
                                                      strikethroughPrice = 0.0,
                                                      stock = 999999,
                                                      privateData = "{\"nfProductId\":39512}",
@@ -72,6 +70,7 @@ class ProductSearchApiTest {
                                                              "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/8E527070109DEF4C54388C4DE1192AB9.jpg"
                                                      ),
                                                      benefits = emptyList(),
+                                                     isDrive24Compatible = false,
                                                      universeId = 12)
                 }
                 .assertComplete()
@@ -92,35 +91,35 @@ class ProductSearchApiTest {
         api.usualProducts("idAccount", "pdvId").test()
                 .assertValue { products -> products.size == 1 }
                 .assertValue { products ->
-                    products[0] == ProductJson(itm8 = null,
-                                               ean13 = "3250390564843",
-                                               productId = "3250390564843",
-                                               type = ProductTypeJson("PUP", "Pièce avec poids"),
-                                               unitSalesPriceType = UnitSalesPriceTypeJson(null, "€/Kg"),
-                                               pviIncrement = 1,
-                                               measureUnit = null,
-                                               weightVolume = 400,
-                                               unitRatio = null,
-                                               minWeight = 400,
-                                               maxAmount = 3,
-                                               brand = "Fiorini",
-                                               label = "Di Pierra - Pizza Royale jambon/champignons/mozzarella",
-                                               packaging = "la pizza de 400 g",
-                                               price = 0.8900,
-                                               strikethroughPrice = 1.88,
-                                               stock = 999999,
-                                               privateData = "{\"nfProductId\":19431}",
-                                               imageUrls = listOf(
-                                                       "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/23AB506D93A0137E7A12B129C0FB7FC6.jpg"
-                                               ),
-                                               benefits = listOf(ProductJson.BenefitJson("RI",
-                                                                                         "DEVISE",
-                                                                                         null,
-                                                                                         0.99,
-                                                                                         "1577919599",
-                                                                                         null,
-                                                                                         3)),
-                                               universeId = 262)
+                    products[0] == ProductJson(
+                            ean13 = "3250390564843",
+                            productId = "3250390564843",
+                            type = ProductTypeJson("PUP", "Pièce avec poids"),
+                            unitSalesPriceType = UnitSalesPriceTypeJson(null, "€/Kg"),
+                            pviIncrement = 1,
+                            weightVolume = 400,
+                            minWeight = 400,
+                            maxAmount = 3,
+                            brand = "Fiorini",
+                            label = "Di Pierra - Pizza Royale jambon/champignons/mozzarella",
+                            packaging = "la pizza de 400 g",
+                            price = 0.8900,
+                            pricePerUnit = 0.8900,
+                            strikethroughPrice = 1.88,
+                            stock = 999999,
+                            privateData = "{\"nfProductId\":19431}",
+                            imageUrls = listOf(
+                                    "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/23AB506D93A0137E7A12B129C0FB7FC6.jpg"
+                            ),
+                            benefits = listOf(ProductJson.BenefitJson("RI",
+                                                                      "DEVISE",
+                                                                      null,
+                                                                      0.99,
+                                                                      "1577919599",
+                                                                      null,
+                                                                      3)),
+                            isDrive24Compatible = false,
+                            universeId = 262)
                 }
                 .assertComplete()
     }

@@ -25,10 +25,10 @@ class Data {
         val productList = ProductList(1,
                                       3,
                                       4,
-                                      listOf(productData.domain.product),
+                                      listOf(productData.domain.puProduct),
                                       listOf(filter))
 
-        val usualProductList = listOf(productData.domain.product)
+        val usualProductList = listOf(productData.domain.puProduct)
         val query = Query("text", 1, Query.ShopCategory("12", "13"), 2, 3, Query.SortCriteria.PRICE_PER_KILO, Query.SortOrder.DESCENDING, listOf(filter))
     }
 }

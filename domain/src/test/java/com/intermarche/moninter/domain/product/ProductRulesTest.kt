@@ -67,7 +67,7 @@ class ProductRulesTest {
     fun should_compute_discount_equal_0_if_no_discounts() {
         // Given
         val expected = 0.0
-        val product = data.product.copy(benefits = emptyList())
+        val product = data.puProduct.copy(benefits = emptyList())
         // When
         val discount = product.computeDiscount(3)
         // Then
@@ -78,7 +78,7 @@ class ProductRulesTest {
     fun should_compute_discount_equal_compute_discount_from_discount() {
         // Given
         val expected = 18.0
-        val product = data.product.copy(benefits = listOf(data.percentageImmediateReduction.copy(amount = 6.0)))
+        val product = data.puProduct.copy(benefits = listOf(data.percentageImmediateReduction.copy(amount = 6.0)))
         // When
         val discount = product.computeDiscount(3)
         // Then
@@ -89,8 +89,8 @@ class ProductRulesTest {
     fun should_compute_price_with_discount() {
         // Given
         val expected = 42.0
-        val product = data.product.copy(initialPrice = 20.0,
-                                        benefits = listOf(data.percentageImmediateReduction.copy(amount = 6.0)))
+        val product = data.puProduct.copy(initialPrice = 20.0,
+                                          benefits = listOf(data.percentageImmediateReduction.copy(amount = 6.0)))
         // When
         val price = product.computePrice(3)
         // Then

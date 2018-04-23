@@ -12,15 +12,16 @@ internal fun ShoppingCartItemDao.ProductWithQuantity.toPair(): Pair<Product, Int
                    conditioning = conditioning,
                    volume = volume,
                    initialPrice = initialPrice,
+                   pricePerUnit = pricePerUnit,
                    firstQuantityIncrement = minQuantity,
                    quantityIncrement = quantityInterval,
                    maxQuantityIncrementCount = maxQuantity,
                    stock = stock,
                    type = Product.ProductType.valueOf(type),
-                   priceUnitLabel = priceUnitLabel,
-                   unitRatio = unitRatio,
+                   priceUnitLabel = pricePerUnitLabel,
                    imageUrl = imageUrl,
                    privateData = privateData,
+                   isCumbersome = false,
                    benefits = emptyList(),
                    universeId = universeId) to shoppingCartQuantity
 }

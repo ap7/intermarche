@@ -77,6 +77,27 @@ class StoreExtensionsTest {
         Truth.assertThat(postCodeCity).isEqualTo("Paris")
     }
 
+
+    @Test
+    fun should_format_post_code_city() {
+        // When
+        val postCodeCity = postCodeCity("75011", "Paris")
+        // Then
+        Truth.assertThat(postCodeCity).isEqualTo("75011 Paris")
+    }
+
+    @Test
+    fun should_use_city_when_post_code_null() {
+        // Given
+        val store = deepMock<Store>()
+        given(store.address.postCode).willAnswer { null }
+        given(store.address.townLabel).willAnswer { "Paris" }
+        // When
+        val postCodeCity = postCodeCity(null, "Paris")
+        // Then
+        Truth.assertThat(postCodeCity).isEqualTo("Paris")
+    }
+
     @Test
     fun should_display_only_address_when_no_additional_address() {
         // Given
@@ -123,6 +144,14 @@ class StoreExtensionsTest {
     }
 
     @Test
+    fun should_format_full_address() {
+        // When
+        val fullAddress = fullAddress("34 Rue du chemin pourpre", "75011 Paris")
+        // Then
+        Truth.assertThat(fullAddress).isEqualTo("34 Rue du chemin pourpre, 75011 Paris")
+    }
+
+    @Test
     fun should_display_full_store_name() {
         // Given
         val store = deepMock<Store>()
@@ -136,6 +165,14 @@ class StoreExtensionsTest {
         val postCodeCity = store.fullStoreName
         // Then
         Truth.assertThat(postCodeCity).isEqualTo("$modelLablel $tradeNameLabel $townLabel")
+    }
+
+    @Test
+    fun should_format_store_name() {
+        // When
+        val postCodeCity = fullStoreName("Express", "Intermarché", "Paris")
+        // Then
+        Truth.assertThat(postCodeCity).isEqualTo("Express Intermarché Paris")
     }
 
     @Test

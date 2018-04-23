@@ -1,5 +1,4 @@
 package com.intermarche.moninter.domain.order
-
 import org.threeten.bp.ZonedDateTime
 
 fun Collection<OrderPlaced>.nearestPickupTimeOrder(): OrderPlaced? {
@@ -26,9 +25,3 @@ val OrderPlaced.isActive: Boolean
         OrderPlaced.Status.DELIVERED -> false
         else -> true
     }
-
-/**
- * Temporary rule, until store details/address are added in the ws response
- */
-val OrderPlaced.storeLabel: String
-    get() = "Intermarché $storeName"

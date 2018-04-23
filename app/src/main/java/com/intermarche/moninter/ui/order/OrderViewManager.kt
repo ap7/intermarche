@@ -11,7 +11,6 @@ import com.intermarche.moninter.core.toStatusLabel
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.order.isActive
-import com.intermarche.moninter.domain.order.storeLabel
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
@@ -85,6 +84,7 @@ fun OrderPlaced.toUiOrderDetailsRecap(resources: AndroidResources,
                             accessModeLabel = deliveryMethod.toLabel(resources),
                             accessModeImageRes = deliveryMethod.toImageRes(),
                             storeLabel = storeLabel,
+                            storeAddress = storeAddress,
                             paymentLabel = toPaymentLabel(resources),
                             cartDetails = toCartDetails(resources, locale),
                             shouldShowCancellationStatus = isActive,
@@ -105,6 +105,7 @@ fun OrderPlaced.Item.toProduct(locale: Locale, currency: Currency, resources: An
                                  currency = currency,
                                  resources = resources)
 }
+
 
 internal val OrderPlaced.canHaveReminder: Boolean
     get() = when (status) {

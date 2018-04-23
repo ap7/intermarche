@@ -139,16 +139,11 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         disposables += viewModel.observePendingOrders()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
+                .doOnComplete { pendingOrderViewManager.hide() }
                 .subscribe({ pendingOrderViewManager.bindOrder(it) },
                            { error ->
                                pendingOrderViewManager.hide()
-                               when (error) {
-                                   is HomeViewModel.NotSignedInException,
-                                   is HomeViewModel.NoPendingOrderException -> Timber.i(error)
-                                   else -> {
-                                       exceptionReporter.reportException(error)
-                                   }
-                               }
+                               exceptionReporter.reportException(error)
                            })
 
         disposables += viewModel.observeShops()

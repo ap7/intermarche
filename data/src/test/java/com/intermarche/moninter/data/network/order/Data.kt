@@ -18,9 +18,18 @@ class Data {
 
     class Domain {
 
+        val store = OrderPlaced.StoreInfo(storeId = "storeId",
+                                          address = "34 rue du chemin pourpre",
+                                          zipCode = "75011",
+                                          city = "Bastille",
+                                          region = "region",
+                                          tradeName = "Intermarché",
+                                          model = "Express")
+
         private val order1 = OrderPlaced(
                 orderNumber = "orderNumber",
                 storeName = "storeName",
+                store = store,
                 deliveryMethod = Store.AccessMode.DRIVE,
                 status = Status.CONFIRMED,
                 creationDateTime = ZonedDateTime.parse("2017-03-04T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
@@ -37,6 +46,7 @@ class Data {
         private val order2 = OrderPlaced(
                 orderNumber = "orderNumber",
                 storeName = "storeName",
+                store = store,
                 deliveryMethod = Store.AccessMode.DRIVE,
                 status = Status.CONFIRMED,
                 creationDateTime = ZonedDateTime.parse("2017-03-05T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
@@ -53,6 +63,7 @@ class Data {
         private val order3 = OrderPlaced(
                 orderNumber = "orderNumber",
                 storeName = "storeName",
+                store = store,
                 deliveryMethod = Store.AccessMode.DRIVE,
                 status = Status.CONFIRMED,
                 creationDateTime = ZonedDateTime.parse("2017-03-06T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
@@ -66,14 +77,23 @@ class Data {
                 items = listOf(),
                 currency = Currency.getInstance("EUR"))
 
-        val orders = listOf<OrderPlaced>(order1, order2, order3)
+        val orders = listOf(order1, order2, order3)
     }
 
     class Json {
 
+        val store = OrdersPlacedResponse.OrderPlacedJson.StoreInfoJson(storeId = "storeId",
+                                                                       address = "34 rue du chemin pourpre",
+                                                                       zipCode = "75011",
+                                                                       city = "Bastille",
+                                                                       region = "region",
+                                                                       tradeName = "Intermarché",
+                                                                       model = "Express")
+
         private val orderJson1 = OrdersPlacedResponse.OrderPlacedJson(
                 orderNumber = "orderNumber",
                 storeName = "storeName",
+                store = store,
                 deliveryMethod = "DRIVE",
                 orderStatus = "VALIDEE",
                 creationDateTime = ZonedDateTime.parse("2017-03-04T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
@@ -90,6 +110,7 @@ class Data {
         private val orderJson2 = OrdersPlacedResponse.OrderPlacedJson(
                 orderNumber = "orderNumber",
                 storeName = "storeName",
+                store = store,
                 deliveryMethod = "DRIVE",
                 orderStatus = "VALIDEE",
                 creationDateTime = ZonedDateTime.parse("2017-03-05T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
@@ -106,6 +127,7 @@ class Data {
         private val orderJson3 = OrdersPlacedResponse.OrderPlacedJson(
                 orderNumber = "orderNumber",
                 storeName = "storeName",
+                store = store,
                 deliveryMethod = "DRIVE",
                 orderStatus = "VALIDEE",
                 creationDateTime = ZonedDateTime.parse("2017-03-06T10:30:00+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),

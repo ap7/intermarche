@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.mock
 import org.junit.Before
 import org.junit.Test
 import org.mockito.MockitoAnnotations
@@ -35,7 +36,7 @@ class OrderPlacedTest {
 
         val order3 = orderPlaced.copy(pickupTimeSlot = orderPlaced.pickupTimeSlot.copy(start = start3))
 
-        val orders = listOf<OrderPlaced>(order3, order2, order1)
+        val orders = listOf(order3, order2, order1)
 
         Truth.assertThat(orders.nearestPickupTimeOrder()).isEqualTo(order1)
     }
@@ -212,14 +213,6 @@ class OrderPlacedTest {
     }
 
     @Test
-    fun should_suffix_store_name_with_intermarche() {
-        //given
-        val order = orderPlaced.copy(storeName = "a_store_name")
-        //then
-        Truth.assertThat(order.storeLabel).isEqualTo("Intermarché a_store_name")
-    }
-
-    @Test
     fun should_order_be_inactive_for_canceled_order_status() {
         val order = orderPlaced.copy(status = OrderPlaced.Status.CANCELED)
 
@@ -281,11 +274,11 @@ class OrderPlacedTest {
 
         Truth.assertThat(order.isActive).isTrue()
     }
-    
 
     private val orderPlaced = OrderPlaced(
             orderNumber = "orderNumber",
             storeName = "a_store_name",
+            store = mock(),
             deliveryMethod = Store.AccessMode.DRIVE,
             status = Status.CONFIRMED,
             creationDateTime = ZonedDateTime.of(LocalDateTime.of(2017, 3, 1, 9, 30), ZONE_ID_PARIS),

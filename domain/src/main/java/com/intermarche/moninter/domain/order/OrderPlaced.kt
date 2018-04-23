@@ -18,6 +18,7 @@ data class OrderPlaced(
         val pickupTimeSlot: TimeSlot,
         val deliveryDateTime: ZonedDateTime?,
         val paymentOption: PaymentOption,
+        val store: StoreInfo,
         val totalPayable: Double,
         val isCancelable: Boolean,
         val items: List<Item>,
@@ -51,6 +52,15 @@ data class OrderPlaced(
         enum class Type { TERMINAL, ONLINE, PICKUP, DELIVERY }
         enum class Method { CARD, CHECK, NONE }
     }
+
+    @Parcelize
+    data class StoreInfo(val storeId: String,
+                         val address: String?,
+                         val zipCode: String?,
+                         val city: String?,
+                         val region: String?,
+                         val tradeName: String,
+                         val model: String) : Parcelable
 
     enum class Status {
         PENDING_VALIDATION,

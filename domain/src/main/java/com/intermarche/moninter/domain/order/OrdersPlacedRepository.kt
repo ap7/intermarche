@@ -7,10 +7,11 @@ import io.reactivex.Single
 interface OrdersPlacedRepository {
 
     fun placedOrders(accountId: String,
-                     hasOnGoing: Boolean = true,
-                     hasFulfilled: Boolean = false,
-                     hasProductDetails: Boolean = false,
-                     hasBillingAddress: Boolean = false,
+                     withOnGoing: Boolean = true,
+                     withFulfilled: Boolean = false,
+                     withProductDetails: Boolean = false,
+                     withStoreDetails: Boolean = false,
+                     withBillingAddress: Boolean = false,
                      resultCount: Int): Single<List<OrderPlaced>>
 
     fun cancelOrder(accountId: String, orderNumber: String): Completable

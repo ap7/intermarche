@@ -16,11 +16,11 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.isActive
-import com.intermarche.moninter.domain.order.storeLabel
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModel.Listener
+import com.intermarche.moninter.ui.order.storeLabel
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ListHeaderViewModel
@@ -68,10 +68,11 @@ class AccountOrdersViewModel(val resources: AndroidResources, context: Context, 
 
     fun loadOrders() {
         compositeDisposable += ordersPlacedRepository.placedOrders(userProfile.getAuthProfile()!!.accountId,
-                                                                   hasOnGoing = true,
-                                                                   hasFulfilled = true,
-                                                                   hasProductDetails = true,
-                                                                   hasBillingAddress = false,
+                                                                   withOnGoing = true,
+                                                                   withFulfilled = true,
+                                                                   withProductDetails = true,
+                                                                   withStoreDetails = true,
+                                                                   withBillingAddress = false,
                                                                    resultCount = 20)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())

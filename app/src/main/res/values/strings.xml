@@ -804,5 +804,8 @@ VOTRE CARTE</item>
     <string name="cashback_error_not_a_valid_amount">Veuillez renseigner un montant valide</string>
     <string name="cashback_error_not_enough_balance">Veuillez saisir un montant inférieur à votre solde</string>
     <string name="payment_total_error_must_be_positive">Le montant à payer doit être supérieur à 1€</string>
+    <string name="usual_products_tutorial_title">Les habitudes, ça a du bon</string>
+    <string name="usual_products_tutorial_contents">Ici retrouvez la liste des produits que vous achetez le plus souvent et gagnez du temps sur vos prochaines courses.</string>
+    <string name="usual_product_dismiss">Ne plus afficher ce message à l\'avenir</string>
 
 </resources>

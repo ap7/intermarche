@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.favourite.UsualProductTutorialViewModel"/>
+    </data>
+
+    <android.support.constraint.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/usual_product_tutorial_title"
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_32dp"
+            android:layout_marginStart="@dimen/value_32dp"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:text="@string/usual_products_tutorial_title"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/value_16dp"
+            android:layout_marginEnd="@dimen/value_32dp"
+            android:layout_marginStart="@dimen/value_32dp"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:text="@string/usual_products_tutorial_contents"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/usual_product_tutorial_title"/>
+
+        <ImageButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_close"
+            style="@style/AppTheme.ImageButton.NoBg"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:layout_marginEnd="@dimen/value_8dp"
+            android:contentDescription="@string/usual_product_dismiss"
+            android:onClick="@{() -> model.onDismiss()}"/>
+    </android.support.constraint.ConstraintLayout>
+
+</layout>

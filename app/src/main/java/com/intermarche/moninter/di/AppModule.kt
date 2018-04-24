@@ -57,6 +57,7 @@ import com.intermarche.moninter.domain.cart.SyncedShoppingCart
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
+import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
@@ -555,14 +556,16 @@ class AppModule(private val application: Application) {
                                              userSession: UserSession,
                                              shoppingCart: ShoppingCart,
                                              productCategoryRepository: ProductCategoryRepository,
-                                             usualProductsRepository: ProductSearchRepository): UsualProductsViewModelFactory {
+                                             usualProductsRepository: ProductSearchRepository,
+                                             productLocalPreferences: ProductLocalPreferences): UsualProductsViewModelFactory {
         return UsualProductsViewModelFactory(resources = resources,
                                              context = context,
                                              userProfile = userProfile,
                                              userSession = userSession,
                                              shoppingCart = shoppingCart,
                                              productCategoryRepository = productCategoryRepository,
-                                             usualProductsRepository = usualProductsRepository)
+                                             usualProductsRepository = usualProductsRepository,
+                                             productLocalPreferences = productLocalPreferences)
     }
 
     @Provides

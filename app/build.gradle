@@ -65,9 +65,10 @@ android {
             versionNameSuffix = "-debug"
             resValue 'string', 'app_name', "debug-" + generateVersionName()
             minifyEnabled false
-            ext.enableCrashlytics = true
             signingConfig signingConfigs.debug
             matchingFallbacks = ['debug']
+
+            buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
         }
 
         delivery {
@@ -77,6 +78,8 @@ android {
             versionNameSuffix = "-delivery"
             resValue 'string', 'app_name', appName + "-" + generateVersion()
             minifyEnabled false
+
+            buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
         }
 
         latest {
@@ -85,12 +88,15 @@ android {
             versionClassifier = "latest"
             versionNameSuffix = "-latest"
             resValue 'string', 'app_name', "Latest-" + generateVersionName()
-            ext.enableCrashlytics = true
+
+            buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
         }
 
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
+            buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
         }
     }
     signingConfigs {

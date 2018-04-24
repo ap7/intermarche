@@ -22,7 +22,11 @@ class MonInterApplication : BuildTypeApplication() {
     override fun onCreate() {
         super.onCreate()
         Fabric.with(this,
-                    Crashlytics.Builder().core(CrashlyticsCore.Builder().disabled(false).build()).build())
+                    Crashlytics.Builder().core(
+                            CrashlyticsCore.Builder()
+                                    .disabled(!BuildConfig.CRASHLYTICS_ENABLED)
+                                    .build()
+                    ).build())
         AndroidThreeTen.init(this)
         ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())

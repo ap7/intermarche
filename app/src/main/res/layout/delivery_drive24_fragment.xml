@@ -11,6 +11,16 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
+        <!-- FILLED VIEW GROUP -->
+        <android.support.constraint.Group
+            android:id="@+id/delivery_filled_view_group"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:constraint_referenced_ids="delivery_time_slot_detail, delivery_slots_header,
+            store_description, delivery_store_icon, delivery_store_header,
+            delivery_detail, delivery_title, delivery_icon"
+            tools:visibility="invisible"/>
+
         <!-- DELIVERY METHOD DESCRIPTION -->
         <ImageView
             android:id="@+id/delivery_icon"
@@ -108,8 +118,8 @@
             app:layout_constraintTop_toBottomOf="@+id/store_description"/>
 
         <!-- SLOT DETAIL -->
-        <include layout="@layout/time_slot_detail"
-                 android:id="@+id/delivery_time_slot_detail"
+        <include android:id="@+id/delivery_time_slot_detail"
+                 layout="@layout/time_slot_detail"
                  android:layout_width="match_parent"
                  android:layout_height="wrap_content"
                  app:layout_constraintTop_toBottomOf="@+id/delivery_slots_header"/>
@@ -125,17 +135,16 @@
             android:orientation="vertical"
             app:layout_constraintGuide_begin="@dimen/value_64dp"/>
 
+        <!-- EMPTY VIEW -->
         <include layout="@layout/delivery_empty_view"
                  android:visibility="gone"/>
 
-        <android.support.constraint.Group
-            android:id="@+id/delivery_filled_view_group"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:constraint_referenced_ids="delivery_time_slot_detail, delivery_slots_header, store_description
-        ,delivery_store_icon, delivery_store_header, delivery_detail, delivery_title
-        ,delivery_icon"
-            tools:visibility="invisible"/>
+        <!-- CUMBERSOME LIST -->
+        <android.support.v7.widget.RecyclerView
+            android:id="@+id/delivery_cumbersome_products_list"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
 
     </android.support.constraint.ConstraintLayout>
 </ScrollView>

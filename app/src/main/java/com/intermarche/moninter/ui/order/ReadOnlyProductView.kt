@@ -10,7 +10,7 @@ import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 
-class OrderDetailsProductView(override val view: View) : ViewHolderDelegate<UiOrderDetailsProduct> {
+class ReadOnlyProductView(override val view: View) : ViewHolderDelegate<UiReadOnlyProduct> {
     private val descriptionView = view.findViewById<TextView>(R.id.order_product_description)
     private val conditioningView = view.findViewById<TextView>(R.id.order_product_conditioning)
     private val benefitView = view.findViewById<BenefitView>(R.id.order_product_benefit)
@@ -21,7 +21,7 @@ class OrderDetailsProductView(override val view: View) : ViewHolderDelegate<UiOr
     private val totalInitialPriceView = view.findViewById<TextView>(R.id.order_product_total_initial_price)
     private val quantityView = view.findViewById<TextView>(R.id.order_product_quantity)
 
-    override fun bindItem(item: UiOrderDetailsProduct) {
+    override fun bindItem(item: UiReadOnlyProduct) {
         item.apply {
             descriptionView.text = description
             conditioningView.text = conditioning

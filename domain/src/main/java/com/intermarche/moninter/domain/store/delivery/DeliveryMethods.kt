@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.store.delivery
 
 import android.os.Parcelable
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SynchronizedItems
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.LocalDate
@@ -9,7 +10,8 @@ import org.threeten.bp.ZonedDateTime
 data class DeliveryMethods(
         val isLoyaltyActive: Boolean,
         val isDiscountActive: Boolean,
-        val deliveryMethods: Map<AccessMode, DeliveryMethod>
+        val deliveryMethods: Map<AccessMode, DeliveryMethod>,
+        val cartSnapshot: SynchronizedItems = SynchronizedItems.Empty
 )
 
 @Parcelize
@@ -55,7 +57,7 @@ data class DeliveryMethod(
                              val paymentCardsList: List<PaymentCard>) : Parcelable {
         enum class Type { TERMINAL, ONLINE, PICKUP, DELIVERY }
         enum class Method { CARD, CHECK }
-        enum class PaymentCard { CB, VISA, MASTERCARD, AMEX}
+        enum class PaymentCard { CB, VISA, MASTERCARD, AMEX }
     }
 
     @Parcelize

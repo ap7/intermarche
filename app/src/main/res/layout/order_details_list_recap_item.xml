@@ -75,7 +75,8 @@
         android:id="@+id/order_detail_store_details_group"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:constraint_referenced_ids="order_detail_store, order_detail_address, order_detail_store_ic"
+        app:constraint_referenced_ids="order_detail_store_label,
+        order_detail_store_address, order_detail_store_ic"
         app:layout_constraintBottom_toTopOf="@+id/order_detail_cart_group"
         app:layout_constraintEnd_toEndOf="@id/guideline_right"
         app:layout_constraintStart_toStartOf="@id/guideline_left"

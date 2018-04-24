@@ -37,8 +37,10 @@ class NetworkCheckoutRepository(private val checkoutApi: CheckoutApi, private va
         return cartSyncer.observeLastSynchronizationResult()
                 .firstOrError()
                 .flatMap { cartSnapshot ->
-                    checkoutApi.getDeliveryMethods(CheckoutRequestJson(ShoppingCartJson(cartSnapshot.toJson(), listOf()), storeId)).map { response ->
-                        response.toCheckoutMethods()
+                    checkoutApi.getDeliveryMethods(CheckoutRequestJson(ShoppingCartJson(cartSnapshot.toJson(),
+                                                                                        listOf()),
+                                                                       storeId)).map { response ->
+                        response.toCheckoutMethods(cartSnapshot)
                     }
                 }
     }

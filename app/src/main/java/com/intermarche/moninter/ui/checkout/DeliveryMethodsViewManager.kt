@@ -9,6 +9,7 @@ import android.support.v4.view.ViewPager
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.ui.checkout.drive24.DeliveryDrive24Fragment
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 

@@ -14,7 +14,11 @@
 
     <item name="type_order_details_recap_item" type="id"/>
     <item name="type_order_details_product_header" type="id"/>
-    <item name="type_order_details_product_item" type="id"/>
+
+    <item name="type_cumbersome_recap_item" type="id"/>
+    <item name="type_cumbersome_product_header" type="id"/>
+
+    <item name="type_read_only_product_item" type="id"/>
 
     <item name="type_universe_regular" type="id"/>
     <item name="type_universe_promotions" type="id"/>

@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
@@ -24,6 +25,7 @@ import com.intermarche.moninter.domain.store.delivery.getFees
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -47,6 +49,15 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
             if (containsKey(AccessMode.SHIPPING)) add(AccessMode.SHIPPING)
         }
     }.toList()
+
+    val cumbersomeProducts: List<ShoppingCart.Item> by unsafeLazy {
+        checkoutMethods.cartSnapshot.let {
+            when (it) {
+                is SynchronizedItems.Empty -> emptyList()
+                is SynchronizedItems.FilledSynchronizedItems -> it.items.extractCumbersome()
+            }
+        }
+    }
 
     private val deliverySlotObservable = BehaviorSubject.create<TimeSlotInfo>()
 
@@ -204,9 +215,17 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
             usingLoyalty = cashbackAmount,
             paymentCard = paymentCard)
 
+    fun deleteCumbersomeProducts() {
+        //TODO
+    }
+
 }
 
 internal fun DeliveryMethod.isAvailable(amountCart: Double): Boolean = minAmount <= amountCart
+
+fun Collection<ShoppingCart.Item>.extractCumbersome(): List<ShoppingCart.Item> {
+    return filter { it.product.isCumbersome }
+}
 
 data class UiPaymentSummary(val paymentOptions: List<UiPaymentOption>)
 

@@ -2,7 +2,7 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ui.checkout.CheckoutInstructionsActivity
-import com.intermarche.moninter.ui.checkout.DeliveryDrive24Fragment
+import com.intermarche.moninter.ui.checkout.drive24.DeliveryDrive24Fragment
 import com.intermarche.moninter.ui.checkout.DeliveryDriveFragment
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.DeliveryPickupFragment

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.drive24
 
 import android.app.Activity
 import android.content.Context
@@ -13,6 +13,12 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.DeliverySlotPickerActivity
+import com.intermarche.moninter.ui.checkout.EmptyDeliveryView
+import com.intermarche.moninter.ui.checkout.SlotInfoView
+import com.intermarche.moninter.ui.checkout.drive24.cumbersome.CumbersomeViewManager
+import com.intermarche.moninter.ui.checkout.minAmountLabel
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
@@ -22,13 +28,13 @@ class DeliveryDrive24Fragment : Fragment() {
 
     @Inject lateinit var viewModel: CheckoutViewModel
 
-    private lateinit var viewManager: DeliveryTabViewManager
+    private lateinit var viewManager: DeliveryTabDrive24ViewManager
 
     private val disposable = CompositeDisposable()
 
 
     companion object {
-        private val SLOT_PICKER_REQUEST_CODE = Activity.RESULT_FIRST_USER + 1
+        private const val SLOT_PICKER_REQUEST_CODE = Activity.RESULT_FIRST_USER + 1
 
         fun newInstance() = DeliveryDrive24Fragment()
     }
@@ -44,22 +50,29 @@ class DeliveryDrive24Fragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewManager = DeliveryTabViewManager(view = view,
-                                             storeInfoViewManager = StoreInfoViewManager(view),
-                                             slotInfoView = SlotInfoView(view.findViewById(R.id.delivery_time_slot_detail),
-                                                                         viewModel.drive24DeliveryMethod!!) {
-                                                 startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.DRIVE24),
-                                                                        SLOT_PICKER_REQUEST_CODE)
-                                             },
-                                             emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
-                                                                           R.drawable.img_drive24, viewModel.drive24DeliveryMethod!!.minAmountLabel()))
+        viewManager = DeliveryTabDrive24ViewManager(view = view,
+                                                    storeInfoViewManager = StoreInfoViewManager(view),
+                                                    slotInfoView = SlotInfoView(view.findViewById(R.id.delivery_time_slot_detail),
+                                                                                viewModel.drive24DeliveryMethod!!) {
+                                                        startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.DRIVE24),
+                                                                               SLOT_PICKER_REQUEST_CODE)
+                                                    },
+                                                    emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
+                                                                                  R.drawable.img_drive24, viewModel.drive24DeliveryMethod!!.minAmountLabel()),
+                                                    cumbersomeViewManager = CumbersomeViewManager(view = view.findViewById(R.id.delivery_cumbersome_products_list),
+                                                                                                  products = viewModel.cumbersomeProducts,
+                                                                                                  onDeleteProductsClicked = { viewModel.deleteCumbersomeProducts() }))
 
         if (viewModel.isDrive24EmptyState) {
             viewManager.showEmptyView()
         } else {
-            if (viewModel.isSingleMode) viewManager.setSubtitle(getString(R.string.delivery_fragment_full_title,
-                                                                          getString(R.string.delivery_drive24_fragment_title),
-                                                                          getString(R.string.delivery_drive24_fragment_subtitle)))
+            if (viewModel.cumbersomeProducts.isNotEmpty()) {
+                viewManager.showCumbersomeView()
+            } else {
+                if (viewModel.isSingleMode) viewManager.setSubtitle(getString(R.string.delivery_fragment_full_title,
+                                                                              getString(R.string.delivery_drive24_fragment_title),
+                                                                              getString(R.string.delivery_drive24_fragment_subtitle)))
+            }
         }
     }
 

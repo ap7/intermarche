@@ -32,10 +32,10 @@ data class AccountRequest(val isPro: Boolean,
 class AccountRequestBuilder private constructor() {
 
     class OptinBuilder {
-        var email: Boolean = false
-        var mail: Boolean = false
-        var sms: Boolean = false
-        var shareDetails: Boolean = false
+        var email: Boolean? = null
+        var mail: Boolean? = null
+        var sms: Boolean? = null
+        var shareDetails: Boolean? = null
     }
 
     class CorporationBuilder {

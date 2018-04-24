@@ -17,6 +17,7 @@ import com.intermarche.moninter.ui.account.management.address.AccountEditBilling
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
+import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
@@ -80,6 +81,7 @@ interface AppComponent {
     fun inject(activity: NotificationsActivity)
     fun inject(activity: ShopActivity)
     fun inject(activity: ShopCategoryFragment)
+    fun inject(fragment: RequestCellPhoneDialogFragment)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

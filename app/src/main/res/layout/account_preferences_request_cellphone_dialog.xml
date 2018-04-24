@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModel"/>
+    </data>
+
+    <android.support.constraint.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="@dimen/value_24dp"
+        validateWith="@{model.validator}">
+
+        <TextView
+            android:id="@+id/account_prefs_cellphone_title"
+            style="@style/AppTheme.TextAppearance.Title.H3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/account_preferences_request_cellphone_title"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            />
+
+        <TextView
+            android:id="@+id/account_prefs_cellphone_body"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/account_preferences_request_cellphone_contents"
+            android:layout_marginTop="@dimen/value_16dp"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/account_prefs_cellphone_title"
+            style="@style/AppTheme.TextAppearance"
+            />
+
+        <com.intermarche.moninter.ui.FormTextInputLayout
+            android:id="@+id/account_prefs_input"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/account_prefs_cellphone_body"
+            android:layout_marginTop="@dimen/value_16dp"
+            fieldValidator="@{model.phoneField}">
+
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="phone"
+                android:hint="@string/account_prefs_cellphone_hint"
+                android:importantForAutofill="yes"
+                android:inputType="phone"
+                android:text="@={model.cellphone}"/>
+
+            <TextView
+                style="@style/AppTheme.TextAppearance.Warning"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                textRes="@{model.serverError}"
+                visible="@{model.serverError != 0}"
+                tools:text="Une erreur inattendue s'est produite"/>
+        </com.intermarche.moninter.ui.FormTextInputLayout>
+
+        <ProgressBar
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/account_prefs_input"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            visible="@{model.isLoading}"
+            android:layout_marginTop="@dimen/value_16dp"/>
+
+
+        <Button
+            android:id="@+id/account_prefs_confirm"
+            style="@style/AppTheme.Button.Borderless"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{model.serverError == 0 ? @string/common_continue : @string/retry}"
+            tools:text="@string/common_continue"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/account_prefs_input"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:onClick="@{() -> model.validate()}"
+            visible="@{!model.isLoading}"
+            />
+
+        <Button
+            android:id="@+id/account_prefs_cancel"
+            style="@style/AppTheme.Button.Borderless"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/cancel"
+            app:layout_constraintEnd_toStartOf="@+id/account_prefs_confirm"
+            app:layout_constraintTop_toTopOf="@+id/account_prefs_confirm"
+            android:onClick="@{() -> model.cancel()}"
+            visible="@{!model.isLoading}"
+            />
+
+    </android.support.constraint.ConstraintLayout>
+
+</layout>

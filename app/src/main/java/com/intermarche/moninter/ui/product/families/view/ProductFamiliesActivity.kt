@@ -11,11 +11,13 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
+import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewManager
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
 import com.intermarche.moninter.utils.bindView
@@ -128,8 +130,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     /*       Filters     */
     /* ***************** */
 
-    override fun showFilters(filters: List<UiFilterGroup>, productCountObservable: Observable<State<Int>>) {
-        filterDrawerManager.bind(filters, productCountObservable)
+    override fun showFilters(data: Observable<State<Pair<List<UiFilterGroup>, Int>>>) {
+        filterDrawerManager.bind(data.map { state -> state.map { SearchFilterViewManager.Model(it.first, it.second) } })
     }
 
     override fun showSort() {

@@ -1,7 +1,10 @@
 package com.intermarche.moninter.ui.product.families
 
-import com.intermarche.moninter.core.product.ProductQueryParameters
+import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
+import com.intermarche.moninter.core.product.addPage
+import com.intermarche.moninter.core.product.mapWithSelections
+import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.core.update
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -14,7 +17,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+import com.intermarche.moninter.ui.mapStateWithRetry
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
@@ -22,8 +25,6 @@ import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
 import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
-import io.reactivex.Scheduler
-import io.reactivex.functions.BiFunction
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
 import java.util.Locale
@@ -36,115 +37,74 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                            private val exceptionReporter: ExceptionReporter) {
 
     private val store = localPreferences.getDriveStore() ?: throw IllegalStateException("A drive store should be selected at this point !")
-    private val queryParams = BehaviorRelay.createDefault<ProductQueryParameters>(ProductQueryParameters())
-    private val errorsRelay = PublishRelay.create<Throwable>()
-    private val retry = PublishRelay.create<Unit>()
-
-    /**
-     * Used to keep a state when pager returns to current fragment, to avoid reloading all data.
-     */
-    private val lastSuccessfulResultRelay = BehaviorRelay.create<ProductListResult>()
-
-    /**
-     * Subject to observe current state (loading, error, success).
-     */
-    private val currentStateSubject = BehaviorSubject.create<State<ProductListResult>>()
 
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
      * return the latest result when re-subscribing to it.
      */
-    fun observeProductList(category: ProductCategory, scheduler: Scheduler = ItmSchedulers.io()): Observable<ProductListResult> {
-        if (!lastSuccessfulResultRelay.hasValue()) {
-            queryParams.map { (page, filters, sort) ->
-                Pair(filters,
-                     Query(categoryId = category.id,
-                           pageIndex = page,
-                           sortCriteria = sort.criteria,
-                           sortOrder = sort.order,
-                           filters = filters))
-            }
-                    .doOnNext { currentStateSubject.onNext(State.Loading()) }
-                    .switchMap { (filters, query) ->
-                        Timber.v("Requested $query")
-                        productSearchRepository.searchProduct(store.id, query).toObservable()
-                                .subscribeOn(scheduler)
-                                .doOnError {
-                                    errorsRelay.accept(it)
-                                    currentStateSubject.onNext(State.Error(it))
-                                }
-                                .retryWhen { errors ->
-                                    errors.zipWith(retry, BiFunction<Throwable, Unit, Throwable> { error, _ -> error })
-                                }
-                                .map { Pair(filters, it) }
-                    }
-                    .scan(emptyList<Query.Filter>() to ProductList.EMPTY_PRODUCT_LIST, { old, new ->
-                        val (_, oldLastPage, _, oldProducts, _) = old.second
-                        val (_, newLastPage, _, newProducts, _) = new.second
+    private val productListSubject = BehaviorSubject.create<State<ProductListResult>>()
+    val productList: Observable<State<ProductListResult>> = productListSubject
+    private var lastProductList = ProductList.EMPTY_PRODUCT_LIST
 
-                        when {
-                            newLastPage == 1 -> new
-                            oldLastPage == newLastPage - 1 -> new.first to new.second.copy(products = oldProducts + newProducts)
-                            else -> {
-                                // Paging unexpected error : the ongoing page is not what it should be. Anyway, show result to user
-                                exceptionReporter.reportError("Paging problem, requested $newLastPage when previous page was $oldLastPage. Query = ${queryParams.value}")
-                                new
+    private val queryParams = BehaviorRelay.createDefault<QueryParams>(QueryParams.INVALID).also {
+        it.filter { it.isValid }
+                .map { (page, filters, sort, category) ->
+                    Query(categoryId = category!!.id,
+                          pageIndex = page,
+                          sortCriteria = sort.criteria,
+                          sortOrder = sort.order,
+                          filters = filters)
+                }
+                .switchMap { query ->
+                    Timber.v("Requested $query")
+                    productSearchRepository.searchProduct(store.id, query)
+                            .toObservable()
+                            .subscribeOn(ItmSchedulers.io())
+                            .map { lastProductList.addPage(it, exceptionReporter) }
+                            .doOnNext { productList -> lastProductList = productList }
+                            .switchMap { productList ->
+                                productList.products
+                                        .combineWithShoppingCart(shoppingCart, locale, resources)
+                                        .map { products ->
+                                            ProductListResult(products = products,
+                                                              filters = productList.filters.toUiModel(Mode.CATEGORY).mapWithSelections(query.filters),
+                                                              totalProductCount = productList.totalCount,
+                                                              lastPageIndex = productList.lastPageIndex
+                                            )
+                                        }
                             }
-                        }
-                    })
-                    .doOnError {
-                        Timber.w(it, "Error while loading products")
-                        errorsRelay.accept(it)
-                        currentStateSubject.onNext(State.Error(it))
-                    }
-                    .filter { (_, products) -> products.lastPageIndex > 0 }
-                    .switchMap { (currentFilters, productList) ->
-                        productList.products.combineWithShoppingCart(shoppingCart, locale, resources)
-                                .map { products ->
-                                    ProductListResult(products = products,
-                                                      filters = productList.filters.toUiModel(Mode.CATEGORY).mapWithSelections(currentFilters),
-                                                      totalProductCount = productList.totalCount,
-                                                      lastPageIndex = productList.lastPageIndex
-                                    )
-                                }
-                    }
-                    .doOnNext { currentStateSubject.onNext(State.Success(it)) }
-                    .subscribe(lastSuccessfulResultRelay)
-        }
-        return lastSuccessfulResultRelay
+                            .mapStateWithRetry(retry)
+                }
+                .subscribe(productListSubject)
     }
 
+    private val retry = PublishRelay.create<Unit>()
+
+    fun setCategory(category: ProductCategory) {
+        if (category != queryParams.value.category) {
+            queryParams.accept(QueryParams(category = category))
+        }
+    }
 
     fun retrySearch(): Unit = retry.accept(Unit)
 
     fun setSort(sort: Sort): Unit = queryParams.accept(queryParams.value.copy(sort = sort, page = 1))
 
-    fun setFilters(filters: List<UiFilterGroup>) {
-        queryParams.accept(queryParams.value.copy(filters = filters.toSelectedFilters(), page = 1))
-    }
-
-    fun observeErrors(): Observable<Throwable> = errorsRelay
+    fun setFilters(filters: List<UiFilterGroup>): Unit = queryParams.accept(queryParams.value.copy(filters = filters.toSelectedFilters(), page = 1))
 
     fun addOrUpdateShoppingCart(product: Product, newQuantity: Int): Unit = shoppingCart.update(product, newQuantity)
 
-    fun nextPage(): Unit {
-        val currentParams = queryParams.value
-        val lastPage = if (lastSuccessfulResultRelay.hasValue()) {
-            lastSuccessfulResultRelay.value.lastPageIndex
-        } else {
-            Timber.w("Next page was requested when latest result never existed...")
-            0
-        }
-        queryParams.accept(currentParams.copy(page = lastPage + 1))
+    fun nextPage(): Unit = queryParams.accept(queryParams.value.copy(page = lastProductList.lastPageIndex + 1))
+}
+
+private data class QueryParams(val page: Int = 1,
+                               val filters: List<Query.Filter> = emptyList(),
+                               val sort: Sort = Sort.DEFAULT,
+                               val category: ProductCategory? = null) {
+
+    val isValid: Boolean = category != null
+
+    companion object {
+        val INVALID = QueryParams()
     }
-
-    fun observeProductSearchLifecycle(): Observable<State<ProductListResult>> = currentStateSubject
 }
-
-internal fun List<UiFilterGroup>.mapWithSelections(selectedFilters: List<Query.Filter>) = this.toList().apply {
-    forEach { group -> group.filters.forEach { it.apply { if (selectedFilters.contains(it.filter)) it.isSelected = true } } }
-}
-
-internal fun List<UiFilterGroup>.toSelectedFilters() = flatMap { it.filters }.filter { it.isSelected }.map { it.filter }
-
-data class ProductListResult(val products: List<ProductCellLayout.Model>, val filters: List<UiFilterGroup>, val totalProductCount: Int, val lastPageIndex: Int)

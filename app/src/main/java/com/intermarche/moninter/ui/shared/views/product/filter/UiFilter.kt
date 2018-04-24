@@ -15,7 +15,8 @@ data class UiFilter(val filter: Query.Filter,
                            isSelected)
 }
 
-data class UiFilterGroup(val name: Int,
+data class UiFilterGroup(val id: Int,
+                         val name: Int,
                          val filters: List<UiFilter>) {
 
     val selectedFilters: String?
@@ -25,8 +26,9 @@ data class UiFilterGroup(val name: Int,
         )
 
 
-    fun clone() = UiFilterGroup(name,
-                                filters.map { it.clone() })
+    fun clone() = UiFilterGroup(id = id,
+                                name = name,
+                                filters = filters.map { it.clone() })
 }
 
 fun Collection<UiFilterGroup>.clone() = map { it.clone() }

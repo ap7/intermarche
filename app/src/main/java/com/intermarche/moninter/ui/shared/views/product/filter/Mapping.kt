@@ -10,7 +10,10 @@ fun Collection<Query.Filter>.toUiModel(mode: Mode): List<UiFilterGroup> {
     return filterTypeOrder.fold(mutableListOf<UiFilterGroup>(), { acc, type ->
         acc.apply {
             filterMap[type]?.let { filters ->
-                add(UiFilterGroup(type.toName(mode), filters.map { it.toUiModel() }))
+                val name = type.toName(mode)
+                add(UiFilterGroup(id = name,
+                                  name = name,
+                                  filters = filters.map { it.toUiModel() }))
             }
         }
     }).toList()

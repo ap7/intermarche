@@ -16,10 +16,9 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.R.style
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.SimpleDelegate
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
@@ -31,15 +30,12 @@ import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.removeNavigationOnClickListener
 import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.setQuantityText
+import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
-import io.reactivex.Observable
-import io.reactivex.disposables.CompositeDisposable
 
 class SearchFilterViewManager(private val view: View,
                               private val onFiltersSelectionUpdate: (List<UiFilterGroup>) -> Unit,
                               private val onFinished: () -> Unit) {
-
-    private val compositeDisposable = CompositeDisposable()
 
     private val recyclerView by unsafeLazy {
         view.findViewById<RecyclerView>(R.id.search_filter_list).apply {
@@ -49,15 +45,31 @@ class SearchFilterViewManager(private val view: View,
     }
     private val headerViewManager = HeaderViewManager(view.findViewById(R.id.search_filter_header),
                                                       ::onBack)
+    private val filterGroupListViewManager = FilterGroupListViewManager(headerViewManager,
+                                                                        recyclerView,
+                                                                        { filterGroup -> view.blink { showFilterListView(filterGroup) } },
+                                                                        ::onFilterSelectionChange)
+    private val filterListViewManager = FilterListViewManager(headerViewManager,
+                                                              recyclerView,
+                                                              ::onFilterSelectionChange)
     private val applyButton = view.findById<LoadingButton>(R.id.search_filter_submit).apply {
         setOnClickListener { onFinished() }
     }
 
-    fun setProductCountObservable(observableProductCount: Observable<State<Int>>) {
-        compositeDisposable.clear()
-        compositeDisposable += observableProductCount
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(::updateApplyButtonStatus)
+    private var filters: List<UiFilterGroup> = listOf()
+        set(value) {
+            field = value.map { it.clone() }
+            if (currentFilterGroupId == null) showFilterGroupListView()
+            else showFilterListView(field.first { it.id == currentFilterGroupId })
+        }
+
+    private var currentFilterGroupId: Int? = null
+
+    fun bindData(data: State<Model>) {
+        if (data.success) {
+            filters = data.asSuccess().data.filters
+        }
+        updateApplyButtonStatus(data.map { it.productCount })
     }
 
     private fun updateApplyButtonStatus(state: State<Int>) {
@@ -76,42 +88,34 @@ class SearchFilterViewManager(private val view: View,
         }
     }
 
-    var filters: List<UiFilterGroup> = listOf()
-        set(value) {
-            field = value.map { it.clone() }
-            showFilterGroupListView()
-        }
-
     private fun onBack() {
-        showFilterGroupListView()
+        view.blink { showFilterGroupListView() }
     }
 
-    fun reset() = view.hide()
-
-    fun clear() = compositeDisposable.clear()
-
-    private fun showFilterGroupListView() = view.blink {
-        headerViewManager.reset()
-        FilterGroupListViewManager(headerViewManager,
-                                   recyclerView,
-                                   filters,
-                                   { filterGroup -> showFilterListView(filterGroup) },
-                                   ::onFilterSelectionChange)
+    fun reset() {
+        currentFilterGroupId = null
+        view.hide()
     }
 
-    private fun showFilterListView(filterGroup: UiFilterGroup) = view.blink {
+    private fun showFilterGroupListView() {
+        currentFilterGroupId = null
         headerViewManager.reset()
-        FilterListViewManager(headerViewManager,
-                              recyclerView,
-                              filterGroup.name,
-                              filterGroup.filters,
-                              ::onFilterSelectionChange)
+        filterGroupListViewManager.show(filters)
+        view.show()
+    }
+
+    private fun showFilterListView(filterGroup: UiFilterGroup) {
+        currentFilterGroupId = filterGroup.id
+        headerViewManager.reset()
+        filterListViewManager.show(filterGroup.name, filterGroup.filters)
     }
 
     private fun onFilterSelectionChange() {
         onFiltersSelectionUpdate(filters)
     }
 
+    data class Model(val filters: List<UiFilterGroup>,
+                     val productCount: Int)
 }
 
 
@@ -121,10 +125,6 @@ class SearchFilterViewManager(private val view: View,
 
 class HeaderViewManager(private val toolbar: Toolbar,
                         private val onBack: () -> Unit) {
-
-    init {
-        toolbar.navigationIcon
-    }
 
     fun setTitle(title: String) {
         toolbar.title = title
@@ -167,16 +167,23 @@ class HeaderViewManager(private val toolbar: Toolbar,
 
 class FilterGroupListViewManager(private val header: HeaderViewManager,
                                  private val recyclerView: RecyclerView,
-                                 private val filterGroups: List<UiFilterGroup>,
                                  private val onFilterGroupSelected: (UiFilterGroup) -> Unit,
                                  private val onFilterSelectionChange: () -> Unit) {
-    init {
+
+    private val adapter = ArrayAdapter(SimpleDelegate(R.layout.search_filter_group_item,
+                                                      { view ->
+                                                          FilterGroupView(view,
+                                                                          { filterGroup -> onFilterGroupSelected(filterGroup) })
+                                                      }))
+    private var filterGroups: List<UiFilterGroup> = emptyList()
+        set(value) {
+            field = value
+            recyclerView.adapter = adapter.apply { setItems(value) }
+        }
+
+    fun show(filterGroups: List<UiFilterGroup>) {
+        this.filterGroups = filterGroups
         header.setTitle(R.string.search_filter_title)
-        recyclerView.adapter = ArrayAdapter(SimpleDelegate(R.layout.search_filter_group_item,
-                                                           { view ->
-                                                               FilterGroupView(view,
-                                                                               { filterGroup -> onFilterGroupSelected(filterGroup) })
-                                                           })).apply { setItems(filterGroups) }
         updateFilterButton()
     }
 
@@ -219,15 +226,22 @@ class FilterGroupListViewManager(private val header: HeaderViewManager,
 
 class FilterListViewManager(private val header: HeaderViewManager,
                             private val recyclerView: RecyclerView,
-                            filterGroupName: Int,
-                            private val filters: List<UiFilter>,
                             private val onFilterSelectionChange: () -> Unit) {
-    init {
-        header.setTitle(filterGroupName)
+    private val adapter = ArrayAdapter(SimpleDelegate(R.layout.search_filter_item,
+                                                      { view -> FilterView(view, ::onFilterChange) }))
+    private var filters: List<UiFilter> = emptyList()
+        set(value) {
+            field = value
+            recyclerView.adapter = adapter.apply { setItems(value) }
+        }
+    private var groupName: Int = 0
+
+    fun show(groupName: Int, filters: List<UiFilter>) {
+        this.filters = filters
+        this.groupName = groupName
+        header.setTitle(groupName)
         updateClearAction()
         header.enableBack()
-        recyclerView.adapter = ArrayAdapter(SimpleDelegate(R.layout.search_filter_item,
-                                                           { view -> FilterView(view, ::onFilterChange) })).apply { setItems(filters) }
     }
 
     private fun updateClearAction() {

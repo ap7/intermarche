@@ -6,6 +6,7 @@ import com.intermarche.moninter.data.DataProductCategoryRepository
 import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.cart.ReactivePersistedShoppingCartEventRepository
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
+import com.intermarche.moninter.data.local.product.ProductLocalSharedPreferences
 import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
 import com.intermarche.moninter.data.local.sqlite.Transaction
 import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
@@ -25,6 +26,7 @@ import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
+import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.StoreRepository
@@ -105,6 +107,11 @@ class DataModule {
     @Provides
     fun provideShopRepository(productApi: ProductSearchApi): ShopRepository {
         return NetworkShopRepository(productApi)
+    }
+
+    @Provides
+    fun provideProductLocalPreferences(application: Application): ProductLocalPreferences {
+        return ProductLocalSharedPreferences(application)
     }
 
 }

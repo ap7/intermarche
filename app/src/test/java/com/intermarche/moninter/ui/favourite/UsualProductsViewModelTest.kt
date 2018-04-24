@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
+import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -22,12 +23,14 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
 import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
+import org.mockito.BDDMockito.verify
 import org.mockito.Mock
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
@@ -41,10 +44,16 @@ import com.intermarche.moninter.ui.store.Data as StoreData
 @Config(application = TestApplication::class)
 class UsualProductsViewModelTest {
 
-    @Mock private lateinit var usualProductsRepository: ProductSearchRepository
-    @Mock private lateinit var userProfile: UserProfile
-    @Mock private lateinit var userSession: UserSession
-    @Mock private lateinit var productCategoryRepository: ProductCategoryRepository
+    @Mock
+    private lateinit var usualProductsRepository: ProductSearchRepository
+    @Mock
+    private lateinit var userProfile: UserProfile
+    @Mock
+    private lateinit var userSession: UserSession
+    @Mock
+    private lateinit var productCategoryRepository: ProductCategoryRepository
+    @Mock
+    private lateinit var productLocalPreferences: ProductLocalPreferences
     private val resources = AndroidResources(RuntimeEnvironment.application)
     private val context = RuntimeEnvironment.application
     lateinit var shoppingCart: ShoppingCart
@@ -68,6 +77,8 @@ class UsualProductsViewModelTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("access_token", "account_id"))
         given(userProfile.getDriveStore()).willReturn(store)
         given(userSession.isSignedIn()).willReturn(true)
+
+        given(productLocalPreferences.userHasClosedUsualProductsTutorial).willReturn(true)
 
         viewModel = instantiateUsualProductsViewModel()
 
@@ -276,6 +287,34 @@ class UsualProductsViewModelTest {
         assertThat((viewModel.productsViewModel[1] as UsualProductViewModel).quantityLabel).isNotEqualTo("6")
     }
 
+    @Test
+    fun should_show_tutorial_when_user_did_not_deselect_option() {
+        // Given
+        given(productLocalPreferences.userHasClosedUsualProductsTutorial).willReturn(false)
+
+        // When
+        viewModel.initContent()
+
+        // Then
+        assertThat(viewModel.productsViewModel[0]).isInstanceOf(UsualProductTutorialViewModel::class.java)
+    }
+
+    @Test
+    fun should_remove_tutorial_when_dismissed() {
+        // Given
+        given(productLocalPreferences.userHasClosedUsualProductsTutorial).willReturn(false)
+        viewModel.initContent()
+        val tutorial = viewModel.productsViewModel[0]
+        assertThat(tutorial).isInstanceOf(UsualProductTutorialViewModel::class.java)
+
+        // When
+        (tutorial as UsualProductTutorialViewModel).onDismiss()
+
+        // Then
+        assertThat(viewModel.productsViewModel).doesNotContain(tutorial)
+        verify(productLocalPreferences).userHasClosedUsualProductsTutorial = eq(true)
+    }
+
     private fun instantiateUsualProductsViewModel(): UsualProductsViewModel {
         return UsualProductsViewModel(context = context,
                                       resources = resources,
@@ -284,7 +323,8 @@ class UsualProductsViewModelTest {
                                       shoppingCart = shoppingCart,
                                       usualProductsRepository = usualProductsRepository,
                                       productCategoryRepository = productCategoryRepository,
-                                      locale = Locale.FRANCE)
+                                      locale = Locale.FRANCE,
+                                      productLocalPreferences = productLocalPreferences)
     }
 
 }

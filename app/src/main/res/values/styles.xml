@@ -326,4 +326,8 @@
         <item name="android:textColor">@color/white</item>
     </style>
 
+    <style name="AppTheme.ImageButton.NoBg" parent="Base.Widget.AppCompat.ImageButton">
+        <item name="android:background">?selectableItemBackground</item>
+    </style>
+
 </resources>

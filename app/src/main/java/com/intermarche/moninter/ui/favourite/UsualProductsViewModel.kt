@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -36,6 +37,7 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.deleteIf
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
@@ -48,6 +50,7 @@ class UsualProductsViewModel(
         private val userSession: UserSession,
         private val resources: AndroidResources,
         private val userProfile: UserProfile,
+        private val productLocalPreferences: ProductLocalPreferences,
         private val shoppingCart: ShoppingCart,
         private val usualProductsRepository: ProductSearchRepository,
         private val productCategoryRepository: ProductCategoryRepository,
@@ -155,6 +158,9 @@ class UsualProductsViewModel(
             val productsGrouped = first.groupBy { it.product.universeId }
             val productsWithoutUniverses = second
             val resultList = mutableListOf<AutobindedViewModel>()
+            if (!productLocalPreferences.userHasClosedUsualProductsTutorial) {
+                resultList.add(UsualProductTutorialViewModel(::dismissTutorial))
+            }
             universes.fold(resultList) { acc, universe ->
                 //list all available products grouped by universe
                 acc.apply {
@@ -218,6 +224,11 @@ class UsualProductsViewModel(
                                                                                      actionDescriptionRes = R.string.usual_products_not_signed_state_sign_up_desc))))
     }
 
+    private fun dismissTutorial() {
+        productLocalPreferences.userHasClosedUsualProductsTutorial = true
+        productsViewModel.deleteIf { it is UsualProductTutorialViewModel }
+    }
+
     private fun clearContent() {
         emptyStateViewModel.set(null)
         productsViewModel.clear()
@@ -243,6 +254,10 @@ class UsualProductsViewModel(
 class UsualProductHeaderViewModel(val title: String,
                                   override val layout: Int = R.layout.universe_list_header,
                                   override val variable: Int = BR.model) : AutobindedViewModel
+
+class UsualProductTutorialViewModel(private val onDismissListener: () -> Unit, override val layout: Int = R.layout.usual_product_tutorial, override val variable: Int = BR.model) : AutobindedViewModel {
+    fun onDismiss() = onDismissListener()
+}
 
 @Suppress("UNUSED_PARAMETER")
 class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
@@ -298,6 +313,7 @@ class UsualProductsViewModelFactory(private val resources: AndroidResources,
                                     private val userProfile: UserProfile,
                                     private val userSession: UserSession,
                                     private val shoppingCart: ShoppingCart,
+                                    private val productLocalPreferences: ProductLocalPreferences,
                                     private val productCategoryRepository: ProductCategoryRepository,
                                     private val usualProductsRepository: ProductSearchRepository) {
     fun supply() = UsualProductsViewModel(context = context,
@@ -306,5 +322,6 @@ class UsualProductsViewModelFactory(private val resources: AndroidResources,
                                           userSession = userSession,
                                           shoppingCart = shoppingCart,
                                           productCategoryRepository = productCategoryRepository,
-                                          usualProductsRepository = usualProductsRepository)
+                                          usualProductsRepository = usualProductsRepository,
+                                          productLocalPreferences = productLocalPreferences)
 }

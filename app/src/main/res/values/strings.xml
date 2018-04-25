@@ -800,7 +800,7 @@ VOTRE CARTE</item>
     <string name="home_shop_promotions">Toutes nos promotions</string>
 
     <string name="payment_reduction">Mes réductions</string>
-    <string name="payment_fidelity_cashback">Fidélité</string>
+    <string name="payment_fidelity_cashback">Solde fidélité utilisé</string>
     <string name="cashback_error_not_a_valid_amount">Veuillez renseigner un montant valide</string>
     <string name="cashback_error_not_enough_balance">Veuillez saisir un montant inférieur à votre solde</string>
     <string name="payment_total_error_must_be_positive">Le montant à payer doit être supérieur à 1€</string>

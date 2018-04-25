@@ -240,4 +240,35 @@ class CashbackViewModelTest {
         assertThat(viewModel.isValid()).isTrue()
     }
 
+    @Test
+    fun should_have_initial_value_set_to_max_when_initialMaxValue_is_set_and_it_is_inferior_to_balance() {
+        // Given
+        val account = onlineAccount.copy(storeId = "12345", loyaltyCard = onlineAccount.loyaltyCard!!.copy(storeId = "12345"))
+        val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 1200)) // Balance is €12.00
+        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        accountObservable.onNext(account)
+        viewModel.maxPrefilledValue = 10.0
+
+        // When
+        viewModel.isCashbackActive.set(true)
+
+        // Then
+        assertThat(viewModel.validatedAmount.value).isEqualTo(10.0)
+    }
+
+    @Test
+    fun should_have_initial_value_set_to_balance_when_initialMaxValue_is_set_and_it_is_superior_to_balance() {
+        // Given
+        val account = onlineAccount.copy(storeId = "12345", loyaltyCard = onlineAccount.loyaltyCard!!.copy(storeId = "12345"))
+        val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 900)) // Balance is €9.00
+        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        accountObservable.onNext(account)
+        viewModel.maxPrefilledValue = 10.0
+
+        // When
+        viewModel.isCashbackActive.set(true)
+
+        // Then
+        assertThat(viewModel.validatedAmount.value).isEqualTo(9.0)
+    }
 }

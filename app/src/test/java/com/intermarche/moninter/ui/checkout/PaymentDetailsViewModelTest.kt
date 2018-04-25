@@ -117,7 +117,7 @@ class PaymentDetailsViewModelTest {
         assertThat(viewModel.cartTotal).isEqualTo("25,00 €")
 
         assertThat(viewModel.hasLoyaltyCashback).isTrue()
-        assertThat(viewModel.loyaltyCashback).isEqualTo("-7,00 €")
+        assertThat(viewModel.loyaltyCashback).isEqualTo("-7 €") // No .00 at the end (explicit rule¯\_(ツ)_/¯)
         assertThat(viewModel.hasReduction).isTrue()
 
         assertThat(viewModel.hasFees).isFalse()

@@ -16,18 +16,42 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="horizontal"
-            android:paddingStart="16dp">
+            android:orientation="horizontal">
 
             <android.support.v7.widget.SearchView
                 android:id="@+id/search_toolbar_searchview"
                 android:layout_width="0dp"
-                android:layout_height="40dp"
+                android:layout_height="@dimen/value_40dp"
                 android:layout_gravity="center"
                 android:layout_weight="1"
                 compat:iconifiedByDefault="false"
                 compat:queryHint="@string/search_query_hint"
-                compat:searchIcon="@drawable/ic_search_expanded"/>
+                compat:searchIcon="@null"
+                compat:searchHintIcon="@null"
+                compat:queryBackground="@color/transparent"
+                compat:submitBackground="@color/transparent"/>
+
+            <TextView
+                android:id="@+id/search_terms"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                tools:text='"Choucroute"'
+                style="@style/AppTheme.TextAppearance.Title.H3"
+                android:gravity="start|center_vertical"
+                android:singleLine="true"
+                android:ellipsize="end"/>
+
+            <ImageButton
+                android:id="@+id/search_toggle_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/AppTheme.ImageButton.NoBg"
+                android:src="@drawable/ic_search"
+                android:layout_gravity="center"
+                android:layout_margin="@dimen/value_8dp"
+                android:contentDescription="@string/search"
+                android:importantForAccessibility="yes"/>
 
             <include layout="@layout/toolbar_shopping_cart_summary"/>
 

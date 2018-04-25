@@ -6,6 +6,8 @@ import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.support.v7.widget.SearchView
 import android.support.v7.widget.SearchView.OnQueryTextListener
+import android.widget.ImageButton
+import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.domain.product.Product
@@ -31,9 +33,11 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -46,6 +50,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<SearchActivity>()
+
+        const val ARG_IS_SEARCH_MODE = "ARG_IS_SEARCH_MODE"
+        const val ARG_CURRENT_TERMS = "ARG_CURRENT_TERMS"
     }
 
     @Inject override lateinit var tagManager: TagManager
@@ -58,6 +65,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private lateinit var sortOrderDrawerManager: SortOrderDrawerManager
     private val searchView by bindView<SearchView>(R.id.search_toolbar_searchview)
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
+    private val searchButton by bindView<ImageButton>(R.id.search_toggle_button)
+    private val searchTermsView by bindView<TextView>(R.id.search_terms)
+
     private val filterDrawerManager by unsafeLazy {
         FilterDrawerManager(drawerLayout,
                             navigationDrawerContentView,
@@ -75,6 +85,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
     private var dialog: AlertDialog? = null
 
+    private var isSearchMode = true
+    private var searchTerms = ""
 
     /* ***************** */
     /*     Life cycle    */
@@ -87,10 +99,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
         searchView.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
-                currentFocus?.windowToken?.let { inputMethodManager.hideSoftInputFromWindow(it, 0) }
-                searchView.clearFocus()
-                productListViewManager.onLoading()
-                viewModel.setSearchQuery(text)
+                setResultsMode(text)
                 return true
             }
 
@@ -105,6 +114,14 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 productListViewManager.onLoading()
                 viewModel.setSort(it)
             }
+        }
+
+        searchButton.setOnClickListener { setSearchMode() }
+
+        if (savedInstanceState?.getBoolean(ARG_IS_SEARCH_MODE, true) != false) {
+            setSearchMode()
+        } else {
+            setResultsMode(savedInstanceState.getString(ARG_CURRENT_TERMS))
         }
     }
 
@@ -154,6 +171,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         productListViewManager.onSaveInstanceState(outState)
+        outState.putBoolean(ARG_IS_SEARCH_MODE, isSearchMode)
+        outState.putString(ARG_CURRENT_TERMS, searchTerms)
     }
 
     override fun onRestoreInstanceState(savedInstanceState: Bundle) {
@@ -172,6 +191,34 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         return true
     }
 
+
+    /* *********************************************
+     * Search mode
+     * *********************************************/
+
+    fun setSearchMode() {
+        searchView.requestFocus()
+        searchView.show()
+        searchTermsView.go()
+        shoppingCartView.go()
+        searchButton.go()
+        isSearchMode = true
+    }
+
+    fun setResultsMode(currentTerms: String) {
+        currentFocus?.windowToken?.let { inputMethodManager.hideSoftInputFromWindow(it, 0) }
+        searchView.clearFocus()
+        productListViewManager.onLoading()
+        viewModel.setSearchQuery(currentTerms)
+        searchTermsView.text = "\"$currentTerms\""
+        searchView.go()
+        searchTermsView.show()
+        shoppingCartView.show()
+        searchButton.show()
+        isSearchMode = false
+
+        searchTerms = currentTerms
+    }
 
     /* ***************** */
     /*  Quantity Picker  */

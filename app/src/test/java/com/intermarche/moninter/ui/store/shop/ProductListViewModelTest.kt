@@ -48,8 +48,9 @@ class ProductListViewModelTest {
     fun should_trigger_product_list() {
         // Given
         given(productsByCategoryUseCase.execute(any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
+        val observer = viewModel.productList.test()
         // When
-        val observer = viewModel.observeProductList(shop, "12").test()
+        viewModel.setCategory(shop, "12")
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
@@ -62,8 +63,9 @@ class ProductListViewModelTest {
     fun should_trigger_error() {
         // Given
         given(productsByCategoryUseCase.execute(any(), any())).willReturn(Single.error(Exception()))
+        val observer = viewModel.productList.test()
         // When
-        val observer = viewModel.observeProductList(shop, "12").test()
+        viewModel.setCategory(shop, "12")
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
@@ -88,8 +90,9 @@ class ProductListViewModelTest {
                         }
                     }
                 }))
+        val observer = viewModel.productList.test()
+        viewModel.setCategory(shop, "12")
         // When
-        val observer = viewModel.observeProductList(shop, "12").test()
         viewModel.retry()
         // Then
         observer.assertNotComplete()
@@ -105,8 +108,9 @@ class ProductListViewModelTest {
     fun should_sort() {
         // Given
         given(productsByCategoryUseCase.execute(any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
+        val observer = viewModel.productList.test()
+        viewModel.setCategory(shop, "12")
         // When
-        val observer = viewModel.observeProductList(shop, "12").test()
         viewModel.setSort(Sort.PRICE_ASCENDING)
         // Then
         observer.assertNotComplete()
@@ -122,8 +126,9 @@ class ProductListViewModelTest {
     fun should_filter() {
         // Given
         given(productsByCategoryUseCase.execute(any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
+        val observer = viewModel.productList.test()
+        viewModel.setCategory(shop, "12")
         // When
-        val observer = viewModel.observeProductList(shop, "12").test()
         viewModel.setFilters(listOf(mock()))
         // Then
         observer.assertNotComplete()
@@ -139,7 +144,8 @@ class ProductListViewModelTest {
     fun should_add_or_update_shopping_cart_item() {
         // Given
         given(productsByCategoryUseCase.execute(any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
-        val observer = viewModel.observeProductList(shop, "12").test()
+        val observer = viewModel.productList.test()
+        viewModel.setCategory(shop, "12")
         // When
         viewModel.addOrUpdateShoppingCart(product, 2)
         // Then
@@ -164,14 +170,13 @@ class ProductListViewModelTest {
         given(productsByCategoryUseCase.execute(any(), argThat { it.pageIndex == 1 })).willReturn(Single.just(ProductList(21, 1, 3, listOf(product1), emptyList())))
         given(productsByCategoryUseCase.execute(any(), argThat { it.pageIndex == 2 })).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList())))
         given(productsByCategoryUseCase.execute(any(), argThat { it.pageIndex == 3 })).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList())))
-        val testObserver = viewModel.observeProductList(shop, "12").test()
-
+        val observer = viewModel.productList.test()
+        viewModel.setCategory(shop, "12")
         // When
         viewModel.nextPage() // Will load page 2
         viewModel.nextPage() // Will load page 3
-
         // Then
-        testObserver.assertNotComplete()
+        observer.assertNotComplete()
                 .assertNoErrors()
                 .assertValueCount(6)
                 .assertValueAt(0) { it.loading }

@@ -17,6 +17,8 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
+import com.intermarche.moninter.ui.asError
+import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.filter.clone
@@ -90,6 +92,7 @@ class SearchViewModelTest {
 
     @Test
     fun should_compute_search_when_new_query_is_set() {
+        // Given
         given(productSearchRepository.searchProduct(any(), any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
@@ -99,40 +102,26 @@ class SearchViewModelTest {
                                               filters = listOf()))
             }
         }
-        val observer = TestObserver<SearchResult>()
-        searchViewModel.observeSearchResults().subscribe(observer)
+        val observer = searchViewModel.searchResults.test()
         searchViewModel.setSearchQuery("query")
+        // When
         searchViewModel.setSearchQuery("query")
-
-        observer.assertValueCount(2)
+        // Then
         observer.assertNotComplete()
-    }
-
-    @Test
-    fun should_compute_search_with_sort_order_default_when_no_sort_order_set() {
-        given(productSearchRepository.searchProduct(any(), any())).will {
-            Single.create<ProductList> { emitter ->
-                emitter.onSuccess(ProductList(totalCount = 0,
-                                              lastPageIndex = 1,
-                                              totalPageCount = 1,
-                                              products = listOf(),
-                                              filters = listOf()))
-            }
-        }
-
-        val observer = TestObserver<SearchResult>()
-        searchViewModel.observeSearchResults().subscribe(observer)
-        searchViewModel.setSearchQuery("query")
-
-        observer.assertValueCount(1)
-        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(4)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.success }
+                .assertValueAt(2) { it.loading }
+                .assertValueAt(3) { it.success }
     }
 
     @Test
     fun should_compute_search_when_new_sort_order_is_set() {
-        val defaultList1 = mutableListOf<Product>(mockedRandomProductFixedEan(1))
-        val priceAscList2 = mutableListOf<Product>(mockedRandomProductFixedEan(2))
-        val capDescList3 = mutableListOf<Product>(mockedRandomProductFixedEan(3))
+        // Given
+        val defaultList1 = listOf(mockedRandomProductFixedEan(1))
+        val priceAscList2 = listOf(mockedRandomProductFixedEan(2))
+        val capDescList3 = listOf(mockedRandomProductFixedEan(3))
 
         given(productSearchRepository.searchProduct(eq("pdvId"), argThat { it.text == "query" })).willReturn(
                 Single.create<ProductList> { emitter ->
@@ -161,16 +150,21 @@ class SearchViewModelTest {
                                                   filters = listOf()))
                 }
         )
-        val observer = searchViewModel.observeSearchResults().test()
+        val observer = searchViewModel.searchResults.test()
         searchViewModel.setSearchQuery("query")
+        // When
         searchViewModel.setSort(Sort.PRICE_ASCENDING)
         searchViewModel.setSort(Sort.PRICE_PER_KILO_DESCENDING)
-
-        observer.assertValueCount(3)
-        observer.assertValueAt(0, { (it, _, _) -> it[0].product.ean13 == defaultList1[0].ean13 })
-        observer.assertValueAt(1, { (it, _, _) -> it[0].product.ean13 == priceAscList2[0].ean13 })
-        observer.assertValueAt(2, { (it, _, _) -> it[0].product.ean13 == capDescList3[0].ean13 })
-        observer.assertNotComplete()
+        // Then
+        observer.assertNoErrors()
+                .assertNotComplete()
+                .assertValueCount(6)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.asSuccess().data.products[0].product.ean13 == defaultList1[0].ean13 }
+                .assertValueAt(2) { it.loading }
+                .assertValueAt(3) { it.asSuccess().data.products[0].product.ean13 == priceAscList2[0].ean13 }
+                .assertValueAt(4) { it.loading }
+                .assertValueAt(5) { it.asSuccess().data.products[0].product.ean13 == capDescList3[0].ean13 }
     }
 
     @Test
@@ -194,25 +188,27 @@ class SearchViewModelTest {
                                               filters = filters))
             }
         }
-        val observer = searchViewModel.observeSearchResults().test()
-        // When
+        val observer = searchViewModel.searchResults.test()
         searchViewModel.setSearchQuery("query")
+        // When
         searchViewModel.setFilters(uiSelectedFilters)
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
-                .assertValueCount(2)
-                .assertValueAt(0) { it.filters == uiFilters }
-                .assertValueAt(1) { it.filters == expected }
+                .assertValueCount(4)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.asSuccess().data.filters.let { it == uiFilters } }
+                .assertValueAt(2) { it.loading }
+                .assertValueAt(3) { it.asSuccess().data.filters.let { it == expected } }
     }
 
     @Test
     fun should_not_compute_search_when_no_query_is_set() {
-        val observer = TestObserver<SearchResult>()
-        searchViewModel.observeSearchResults().subscribe(observer)
+        val observer = searchViewModel.searchResults.test()
 
-        observer.assertNoValues()
         observer.assertNotComplete()
+                .assertNoErrors()
+                .assertNoValues()
     }
 
     @Test
@@ -234,62 +230,57 @@ class SearchViewModelTest {
             }
         }
 
-        val observer = searchViewModel.observeSearchResults().test()
+        val observer = searchViewModel.searchResults.test()
         searchViewModel.setSearchQuery("query")
 
-        observer.assertValue { (value, _, _) ->
-            value[0].run {
-                description.toString() == "labeyrie - Saumon fumé BIO"
-                        && price.toString() == "7,43 €"
-                        && pricePerUnit == "7,43 €/Kilo"
-            }
-        }
         observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) {
+                    it.asSuccess().data.products[0].run {
+                        description.toString() == "labeyrie - Saumon fumé BIO"
+                                && price.toString() == "7,43 €"
+                                && pricePerUnit == "7,43 €/Kilo"
+                    }
+                }
     }
 
     @Test
     fun should_observe_error_when_error_in_search() {
+        // Given
         given(productSearchRepository.searchProduct(any(), any())).will {
             Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
         }
-
-        val resultObserver = TestObserver<SearchResult>()
-        searchViewModel.observeSearchResults().subscribe(resultObserver)
-
-        val errorObserver = TestObserver<Throwable>()
-        searchViewModel.observeErrors().subscribe(errorObserver)
+        val observer = searchViewModel.searchResults.test()
+        // When
         searchViewModel.setSearchQuery("Any Query")
-
-        errorObserver.assertValue { throwable -> throwable is NetworkUnavailableException && throwable.message == "message" }
-        errorObserver.assertNotComplete()
-
-        resultObserver.assertNoErrors()
-        resultObserver.assertNotComplete()
+        // Then
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(2)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.asError().throwable.let { it is NetworkUnavailableException && it.message == "message" } }
     }
 
 
     @Test
     fun should_retry_search() {
+        // Given
         given(productSearchRepository.searchProduct(any(), any())).will {
             Single.create<List<Product>> { emitter -> emitter.onError(NetworkUnavailableException("message")) }
         }
-
-        val resultObserver = TestObserver<SearchResult>()
-        searchViewModel.observeSearchResults().subscribe(resultObserver)
-
-        val errorObserver = TestObserver<Throwable>()
-        searchViewModel.observeErrors().subscribe(errorObserver)
+        val observer = searchViewModel.searchResults.test()
+        // When
         searchViewModel.setSearchQuery("Any Query")
-
         searchViewModel.retrySearch()
-
-        errorObserver.assertValueCount(2)
-        errorObserver.assertValueAt(0) { throwable -> throwable is NetworkUnavailableException }
-        errorObserver.assertValueAt(1) { throwable -> throwable is NetworkUnavailableException }
-        errorObserver.assertNotComplete()
-
-        resultObserver.assertNoErrors()
-        resultObserver.assertNotComplete()
+        // Then
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(4)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.asError().throwable.let { it is NetworkUnavailableException && it.message == "message" } }
+                .assertValueAt(2) { it.loading }
+                .assertValueAt(3) { it.asError().throwable.let { it is NetworkUnavailableException && it.message == "message" } }
     }
 
     @Test
@@ -302,8 +293,8 @@ class SearchViewModelTest {
         shoppingCart.add(product.copy(ean13 = "2"))
         // Then
         observer.assertValueCount(3)
-        observer.assertValueAt(1) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
-        observer.assertValueAt(2) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
+                .assertValueAt(1) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
+                .assertValueAt(2) { infos -> infos is ToolbarShoppingCartSummary.Model.FilledCart }
     }
 
 
@@ -349,7 +340,7 @@ class SearchViewModelTest {
         val observer = searchViewModel.observeShoppingCart().test()
         // Then
         observer.assertValueCount(1)
-        observer.assertNotComplete()
+                .assertNotComplete()
     }
 
     @Test
@@ -366,20 +357,21 @@ class SearchViewModelTest {
         given(productSearchRepository.searchProduct(any(), argThat { it.pageIndex == 3 }))
                 .willReturn(Single.just(ProductList(totalCount = 3, lastPageIndex = 3, filters = emptyList(), totalPageCount = 3, products = listOf(product3))))
 
-        val errors = searchViewModel.observeErrors().test()
-        val products = searchViewModel.observeSearchResults().test()
-
+        val observer = searchViewModel.searchResults.test()
         // When
         searchViewModel.setSearchQuery("Anything")
         searchViewModel.nextPage()
         searchViewModel.nextPage()
-
         // Then
-        errors.assertValueCount(0)
-        products.assertValueCount(3)
-                .assertValueAt(0) { it.models.map { it.product } == listOf(product1) }
-                .assertValueAt(1) { it.models.map { it.product } == listOf(product1, product2) }
-                .assertValueAt(2) { it.models.map { it.product } == listOf(product1, product2, product3) }
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(6)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.asSuccess().data.products.map { it.product } == listOf(product1) }
+                .assertValueAt(2) { it.loading }
+                .assertValueAt(3) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2) }
+                .assertValueAt(4) { it.loading }
+                .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2, product3) }
     }
 
     @Test
@@ -394,30 +386,28 @@ class SearchViewModelTest {
                         filters = emptyList()
                 ))
         )
-        val searchResult = searchViewModel.observeSearchResults().test()
-        val errors = searchViewModel.observeErrors().test()
-
+        val observer = searchViewModel.searchResults.test()
         // When
         searchViewModel.setSearchQuery("query")
-
         // Then
-        searchResult.assertValueCount(1)
-                .assertValueAt(0) { it.models[0].product == productData.domain.product }
+        observer.assertNotComplete()
                 .assertNoErrors()
-        errors.assertValueCount(0)
-                .assertNoErrors()
+                .assertValueCount(2)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.asSuccess().data.products[0].product == productData.domain.product }
         verify(errorReporter, once()).reportError(any())
     }
 
     @Test
     fun should_reset_paging_when_new_query_text() {
         // Given
+        val product = productData.domain.product
         given(productSearchRepository.searchProduct(any(), argThat { it.pageIndex == 1 })).willReturn(Single.just(
                 ProductList(
                         totalCount = 1,
                         lastPageIndex = 1,
                         totalPageCount = 1,
-                        products = listOf(productData.domain.product),
+                        products = listOf(product),
                         filters = emptyList()
                 ))
         )
@@ -426,26 +416,26 @@ class SearchViewModelTest {
                         totalCount = 1,
                         lastPageIndex = 2,
                         totalPageCount = 1,
-                        products = listOf(productData.domain.product),
+                        products = listOf(product),
                         filters = emptyList()
                 ))
         )
-        val searchResult = searchViewModel.observeSearchResults().test()
-        val errors = searchViewModel.observeErrors().test()
-
+        val observer = searchViewModel.searchResults.test()
         // When
         searchViewModel.setSearchQuery("query")
         searchViewModel.nextPage()
         searchViewModel.setSearchQuery("other")
-
         // Then
-        searchResult.assertValueCount(3)
-                .assertValueAt(0) { it.models[0].product == productData.domain.product }
-                .assertValueAt(1) { it.models[0].product == productData.domain.product }
-                .assertValueAt(2) { it.models[0].product == productData.domain.product }
+        observer.assertNotComplete()
                 .assertNoErrors()
-        errors.assertValueCount(0)
-                .assertNoErrors()
+                .assertValueCount(6)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.asSuccess().data.products.map { it.product } == listOf(product) }
+                .assertValueAt(2) { it.loading }
+                .assertValueAt(3) { it.asSuccess().data.products.map { it.product } == listOf(product, product) }
+                .assertValueAt(4) { it.loading }
+                .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(product) }
+
         inOrder(productSearchRepository) {
             verify(productSearchRepository).searchProduct(any(), argThat { it.pageIndex == 1 && it.text == "query" })
             verify(productSearchRepository).searchProduct(any(), argThat { it.pageIndex == 2 && it.text == "query" })

@@ -9,14 +9,15 @@ import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.Sort
+import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.asError
+import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.map
-import com.intermarche.moninter.ui.product.families.ProductListResult
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
-import com.intermarche.moninter.ui.product.families.toSelectedFilters
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
@@ -27,7 +28,7 @@ import com.intermarche.moninter.utils.injector
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import timber.log.Timber
+import io.reactivex.subjects.BehaviorSubject
 import javax.inject.Inject
 
 class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
@@ -44,7 +45,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     private val disposables = CompositeDisposable()
 
-    private var filters = listOf<UiFilterGroup>()
+    private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
 
     private lateinit var parentCategory: ProductCategory
 
@@ -89,23 +90,21 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onResume() {
         super.onResume()
-        disposables += viewModel.observeProductList(parentCategory)
+        disposables += viewModel.productList
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (results, filters, totalCount) ->
-                    this.filters = filters
-                    productListViewManager.setData(totalItemCount = totalCount,
-                                                   filterCount = filters.size,
-                                                   selectedFilterCount = filters.toSelectedFilters().size,
-                                                   items = results)
+                .subscribe { state ->
+                    filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                    when {
+                        state.success -> state.asSuccess().data.let { productList ->
+                            productListViewManager.setData(totalItemCount = productList.totalProductCount,
+                                                           filterCount = productList.filters.size,
+                                                           selectedFilterCount = productList.filters.toSelectedFilters().size,
+                                                           items = productList.products)
+                        }
+                        state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
+                    }
                 }
-
-        disposables += viewModel.observeErrors()
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe { error ->
-                    Timber.w(error)
-                    val message = error.toCommonErrorStringRes()
-                    productListViewManager.onError(getString(message))
-                }
+        viewModel.setCategory(parentCategory)
     }
 
     override fun onPause() {
@@ -135,12 +134,8 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     }
 
     override fun onFilterClick() {
-        val productCountObservable = viewModel.observeProductSearchLifecycle().toProductCountObservable()
-        delegate!!.showFilters(filters, productCountObservable)
+        delegate!!.showFilters(filterData)
     }
-
-    private fun Observable<State<ProductListResult>>.toProductCountObservable(): Observable<State<Int>> =
-            map { state -> state.map { productList -> productList.totalProductCount } }
 
     override fun onNextPageRequested() {
         viewModel.nextPage()
@@ -174,7 +169,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     interface Delegate {
         fun showQuantityPicker(product: Product)
-        fun showFilters(filters: List<UiFilterGroup>, productCountObservable: Observable<State<Int>>)
+        fun showFilters(data: Observable<State<Pair<List<UiFilterGroup>, Int>>>)
         fun showSort()
     }
 

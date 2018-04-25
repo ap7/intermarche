@@ -8,7 +8,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
+import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -16,8 +18,6 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.map
-import com.intermarche.moninter.ui.product.families.ProductListResult
-import com.intermarche.moninter.ui.product.families.toSelectedFilters
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
@@ -50,8 +50,7 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
 
     private val disposables = CompositeDisposable()
 
-    private var filters = listOf<UiFilterGroup>()
-    private val productCount = BehaviorSubject.create<State<Int>>()
+    private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
 
     private lateinit var parentShop: Shop
     private lateinit var parentCategory: Shop.Category
@@ -100,16 +99,17 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onResume() {
         super.onResume()
-        disposables += viewModel.observeProductList(parentShop, parentCategory.id)
+        disposables += viewModel.productList
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { state ->
-                    productCount.onNext(state.map { products -> products.totalProductCount })
+                    filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
                     when {
                         state.loading -> onLoading()
                         state.success -> onSuccess(state.asSuccess().data)
                         state.error -> onError(state.asError().throwable)
                     }
                 }
+        viewModel.setCategory(parentShop, parentCategory.id)
     }
 
     override fun onPause() {
@@ -125,7 +125,6 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
     /* ***************** */
 
     private fun onSuccess(productListResult: ProductListResult) {
-        filters = productListResult.filters
         productListViewManager.setData(totalItemCount = productListResult.totalProductCount,
                                        filterCount = productListResult.filters.size,
                                        selectedFilterCount = productListResult.filters.toSelectedFilters().size,
@@ -155,7 +154,7 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
     }
 
     override fun onFilterClick() {
-        delegate!!.showFilters(filters, productCount)
+        delegate!!.showFilters(filterData)
     }
 
     override fun onNextPageRequested() {
@@ -166,6 +165,7 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
         viewModel.retry()
     }
 
+
     /* ***************** */
     /*      Filters      */
     /* ***************** */
@@ -174,13 +174,15 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
         viewModel.setFilters(filters)
     }
 
-    /* *********************************************
-     * Sort
-     * *********************************************/
+
+    /* ***************** */
+    /*        Sort       */
+    /* ***************** */
 
     fun applySort(sort: Sort) {
         viewModel.setSort(sort)
     }
+
 
     /* ***************** */
     /*      Delegate     */
@@ -188,8 +190,7 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
 
     interface Delegate {
         fun showQuantityPicker(product: Product)
-        fun showFilters(filters: List<UiFilterGroup>, productCountObservable: Observable<State<Int>>)
+        fun showFilters(data: Observable<State<Pair<List<UiFilterGroup>, Int>>>)
         fun showSort()
     }
-
 }

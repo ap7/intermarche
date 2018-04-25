@@ -7,12 +7,15 @@ import android.support.v7.app.AlertDialog
 import android.support.v7.widget.SearchView
 import android.support.v7.widget.SearchView.OnQueryTextListener
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.product.families.toSelectedFilters
+import com.intermarche.moninter.ui.asError
+import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
@@ -21,9 +24,9 @@ import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
+import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewManager
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
-import com.intermarche.moninter.ui.toState
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
@@ -50,8 +53,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     private val disposables = CompositeDisposable()
 
-    private var filters = listOf<UiFilterGroup>()
-    private val productCount = BehaviorSubject.create<State<Int>>()
+    private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
 
     private lateinit var sortOrderDrawerManager: SortOrderDrawerManager
     private val searchView by bindView<SearchView>(R.id.search_toolbar_searchview)
@@ -119,25 +121,20 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                     }
                 }
 
-        disposables += viewModel.observeSearchResults()
+        disposables += viewModel.searchResults
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (results, totalCount, _, filters) ->
+                .subscribe { state ->
                     snackbars.forEach { it.dismiss() }
-                    this.filters = filters
-                    productCount.onNext(totalCount.toState())
-                    productListViewManager.setData(totalItemCount = totalCount,
-                                                   filterCount = filters.size,
-                                                   selectedFilterCount = filters.toSelectedFilters().size,
-                                                   items = results)
-                }
-
-        disposables += viewModel.observeErrors()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe { error ->
-                    Timber.w(error)
-                    val message = error.toCommonErrorStringRes()
-                    productListViewManager.onError(getString(message))
+                    filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
+                    when {
+                        state.success -> state.asSuccess().data.let { productList ->
+                            productListViewManager.setData(totalItemCount = productList.totalProductCount,
+                                                           filterCount = productList.filters.size,
+                                                           selectedFilterCount = productList.filters.toSelectedFilters().size,
+                                                           items = productList.products)
+                        }
+                        state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
+                    }
                 }
 
         disposables += viewModel.observeShoppingCart()
@@ -208,7 +205,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     override fun onFilterClick() {
-        filterDrawerManager.bind(filters, productCount)
+        filterDrawerManager.bind(filterData.map { state -> state.map { SearchFilterViewManager.Model(it.first, it.second) } })
     }
 
     override fun onNextPageRequested() {

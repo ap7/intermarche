@@ -5,13 +5,18 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
+import io.reactivex.disposables.CompositeDisposable
 
 class FilterDrawerManager(private val drawer: DrawerLayout,
                           private val contentView: ViewGroup,
                           onFiltersSelectionUpdate: (List<UiFilterGroup>) -> Unit) {
+
+    private val disposable = CompositeDisposable()
 
     private val searchFilterView by unsafeLazy {
         LayoutInflater.from(contentView.context).inflate(R.layout.search_filter, contentView, false)
@@ -36,14 +41,17 @@ class FilterDrawerManager(private val drawer: DrawerLayout,
 
     fun close() {
         drawer.closeDrawer(Gravity.END)
-        viewManager.clear()
+        disposable.clear()
     }
 
     fun isOpen() = drawer.isDrawerOpen(Gravity.END)
 
-    fun bind(filters: List<UiFilterGroup>, observableProductCount: Observable<State<Int>>) {
+    fun bind(data: Observable<State<SearchFilterViewManager.Model>>) {
         if (!isOpen()) open()
-        viewManager.filters = filters
-        viewManager.setProductCountObservable(observableProductCount)
+        disposable.apply {
+            clear()
+            this += data.observeOn(ItmSchedulers.mainThread())
+                    .subscribe { viewManager.bindData(it) }
+        }
     }
 }

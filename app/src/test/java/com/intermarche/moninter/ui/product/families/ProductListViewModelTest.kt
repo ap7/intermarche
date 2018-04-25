@@ -16,13 +16,8 @@ import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.shared.views.product.filter.Data
-import com.intermarche.moninter.ui.shared.views.product.filter.Mode
-import com.intermarche.moninter.ui.shared.views.product.filter.UiFilter
-import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
-import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.given
@@ -70,72 +65,45 @@ class ProductListViewModelTest {
     fun should_trigger_product_list() {
         // Given
         given(repository.searchProduct(any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
-        val errorObserver = viewModel.observeErrors().test()
+        val observer = viewModel.productList.test()
         // When
-        val observer = viewModel.observeProductList(category).test()
+        viewModel.setCategory(category)
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
-                .assertValueCount(1)
-        errorObserver.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(0)
-    }
-
-    @Test
-    fun should_trigger_empty_product_list() {
-        // Given
-        given(repository.searchProduct(any(), any())).willReturn(Single.fromObservable(Observable.just(ProductList(
-                totalCount = 0,
-                lastPageIndex = 1,
-                totalPageCount = 0,
-                products = emptyList(),
-                filters = emptyList()
-        ))))
-        val errorObserver = viewModel.observeErrors().test()
-        // When
-        val observer = viewModel.observeProductList(category).test()
-        // Then
-        observer.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(1)
-        errorObserver.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(0)
+                .assertValueCount(2)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.success }
     }
 
     @Test
     fun should_trigger_error() {
         // Given
         given(repository.searchProduct(any(), any())).willReturn(Single.error(Exception()))
-        val errorObserver = viewModel.observeErrors().test()
+        val observer = viewModel.productList.test()
         // When
-        val observer = viewModel.observeProductList(category).test()
+        viewModel.setCategory(category)
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
-                .assertValueCount(0)
-        errorObserver.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(1)
+                .assertValueCount(2)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.error }
     }
 
     @Test
     fun should_not_observe_error_on_searchProductObservable_but_on_error_relay_when_inconsistent_result() {
         // Given
         given(repository.searchProduct(any(), any())).willReturn(Single.just(ProductList(totalCount = 1, filters = emptyList(), totalPageCount = 1, lastPageIndex = 2, products = listOf(product))))
-        val errorObserver = viewModel.observeErrors().test()
-
+        val observer = viewModel.productList.test()
         // When
-        val observer = viewModel.observeProductList(category).test()
-
+        viewModel.setCategory(category)
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
-                .assertValueCount(1)
-                .assertValueAt(0) { it.products.size == 1 && it.products[0].product == product }
-        errorObserver.assertNotComplete()
-                .assertValueCount(0)
+                .assertValueCount(2)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.asSuccess().data.products.map { it.product } == listOf(product) }
         verify(exceptionReporter, times(1)).reportError(any())
     }
 
@@ -155,43 +123,46 @@ class ProductListViewModelTest {
                         }
                     }
                 }))
-        val errorObserver = viewModel.observeErrors().test()
+        val observer = viewModel.productList.test()
         // When
-        val observer = viewModel.observeProductList(category).test()
+        viewModel.setCategory(category)
         viewModel.retrySearch()
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
-                .assertValueCount(1)
-        errorObserver.assertNotComplete()
-                .assertNoErrors()
-                .assertValueCount(1)
+                .assertValueCount(4)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.error }
+                .assertValueAt(2) { it.loading }
+                .assertValueAt(3) { it.success }
     }
 
     @Test
     fun should_sort() {
         // Given
         given(repository.searchProduct(any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
+        val observer = viewModel.productList.test()
         // When
-        val observer = viewModel.observeProductList(category).test()
+        viewModel.setCategory(category)
         viewModel.setSort(Sort.PRICE_ASCENDING)
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
-                .assertValueCount(2)
+                .assertValueCount(4)
     }
 
     @Test
     fun should_filter() {
         // Given
         given(repository.searchProduct(any(), any())).willReturn(Single.fromObservable(Observable.just(monoProductList)))
+        val observer = viewModel.productList.test()
         // When
-        val observer = viewModel.observeProductList(category).test()
+        viewModel.setCategory(category)
         viewModel.setFilters(listOf(mock()))
         // Then
         observer.assertNotComplete()
                 .assertNoErrors()
-                .assertValueCount(2)
+                .assertValueCount(4)
     }
 
     @Test
@@ -215,17 +186,21 @@ class ProductListViewModelTest {
         given(repository.searchProduct(any(), argThat { it.pageIndex == 2 })).willReturn(Single.just(ProductList(21, 2, 3, listOf(product2), emptyList())))
         given(repository.searchProduct(any(), argThat { it.pageIndex == 3 })).willReturn(Single.just(ProductList(21, 3, 3, listOf(product3), emptyList())))
 
-        val testObserver = viewModel.observeProductList(category).test()
+        val observer = viewModel.productList.test()
+        viewModel.setCategory(category)
 
         // When
         viewModel.nextPage() // Will load page 2
         viewModel.nextPage() // Will load page 3
 
         // Then
-        testObserver.assertValueCount(3)
-                .assertValueAt(0) { (productList, _) -> productList.size == 1 && productList[0].product == product1 }
-                .assertValueAt(1) { (productList, _) -> productList.size == 2 && productList[0].product == product1 && productList[1].product == product2 }
-                .assertValueAt(2) { (productList, _) -> productList.size == 3 && productList[0].product == product1 && productList[1].product == product2 && productList[2].product == product3 }
+        observer.assertValueCount(6)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.asSuccess().data.products.map { it.product } == listOf(product1) }
+                .assertValueAt(2) { it.loading }
+                .assertValueAt(3) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2) }
+                .assertValueAt(4) { it.loading }
+                .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2, product3) }
     }
 
     @Test
@@ -239,18 +214,21 @@ class ProductListViewModelTest {
         given(repository.searchProduct(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() })).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
         given(repository.searchProduct(any(), argThat { it.pageIndex == 1 && it.filters.isNotEmpty() })).willReturn(Single.just(ProductList(1, 1, 1, listOf(filteredProduct1), emptyList())))
 
-        val testObserver = viewModel.observeProductList(category).test()
+        val observer = viewModel.productList.test()
+        viewModel.setCategory(category)
 
         // When
         viewModel.nextPage()
-        viewModel.setFilters(listOf(UiFilterGroup(1, listOf(UiFilter(mock(), "name", "label", "q1", true)))))
+        viewModel.setFilters(Data().ui.allInSearch.apply { first().filters.first().isSelected = true })
 
         // Then
-        testObserver.assertValueCount(3)
-                .assertValueAt(0) { (productList, _) -> productList.size == 1 && productList[0].product == product1 }
-                .assertValueAt(1) { (productList, _) -> productList.size == 2 && productList[0].product == product1 && productList[1].product == product2 }
-                .assertValueAt(2) { (productList, _) -> productList.size == 1 && productList[0].product == filteredProduct1 }
-
+        observer.assertValueCount(6)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.asSuccess().data.products.map { it.product } == listOf(product1) }
+                .assertValueAt(2) { it.loading }
+                .assertValueAt(3) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2) }
+                .assertValueAt(4) { it.loading }
+                .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(filteredProduct1) }
     }
 
     @Test
@@ -264,21 +242,25 @@ class ProductListViewModelTest {
         given(repository.searchProduct(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() })).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
         given(repository.searchProduct(any(), argThat { it.pageIndex == 1 && it.filters.isNotEmpty() })).willReturn(Single.just(ProductList(1, 1, 1, listOf(filteredProduct1), emptyList())))
 
-        val testObserver1 = viewModel.observeProductList(category).test()
+        val observer1 = viewModel.productList.test()
+        viewModel.setCategory(category)
         viewModel.nextPage()
-        viewModel.setFilters(listOf(UiFilterGroup(1, listOf(UiFilter(mock(), "name", "label", "q1", true)))))
+        viewModel.setFilters(Data().ui.allInSearch.apply { first().filters.first().isSelected = true })
 
         // When
-        val testObserver2 = viewModel.observeProductList(category).test()
+        val observer2 = viewModel.productList.test()
 
         // Then
-        testObserver1.assertValueCount(3)
-                .assertValueAt(0) { (productList, _) -> productList.size == 1 && productList[0].product == product1 }
-                .assertValueAt(1) { (productList, _) -> productList.size == 2 && productList[0].product == product1 && productList[1].product == product2 }
-                .assertValueAt(2) { (productList, _) -> productList.size == 1 && productList[0].product == filteredProduct1 }
+        observer1.assertValueCount(6)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.asSuccess().data.products.map { it.product } == listOf(product1) }
+                .assertValueAt(2) { it.loading }
+                .assertValueAt(3) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2) }
+                .assertValueAt(4) { it.loading }
+                .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(filteredProduct1) }
 
-        testObserver2.assertValueCount(1)
-                .assertValueAt(0) { (productList, _) -> productList.size == 1 && productList[0].product == filteredProduct1 }
+        observer2.assertValueCount(1)
+                .assertValueAt(0) { it.asSuccess().data.products.map { it.product } == listOf(filteredProduct1) }
     }
 
     @Test
@@ -289,20 +271,23 @@ class ProductListViewModelTest {
 
         given(repository.searchProduct(any(), argThat { it.pageIndex == 1 && it.filters.isEmpty() })).willReturn(Single.just(ProductList(21, 1, 2, listOf(product1), emptyList())))
         given(repository.searchProduct(any(), argThat { it.pageIndex == 2 && it.filters.isEmpty() })).willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
+        val observer1 = viewModel.productList.test()
 
         // When
-        val testObserver1 = viewModel.observeProductList(category).test()
+        viewModel.setCategory(category)
         viewModel.nextPage()
 
-        val testObserver2 = viewModel.observeProductList(category).test()
+        val observer2 = viewModel.productList.test()
 
         // Then
-        testObserver1.assertValueCount(2)
-                .assertValueAt(0) { (productList, _) -> productList.size == 1 && productList[0].product == product1 }
-                .assertValueAt(1) { (productList, _) -> productList.size == 2 && productList[0].product == product1 && productList[1].product == product2 }
+        observer1.assertValueCount(4)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.asSuccess().data.products.map { it.product } == listOf(product1) }
+                .assertValueAt(2) { it.loading }
+                .assertValueAt(3) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2) }
 
-        testObserver2.assertValueCount(1)
-                .assertValueAt(0) { (productList, _) -> productList.size == 2 && productList[0].product == product1 && productList[1].product == product2 }
+        observer2.assertValueCount(1)
+                .assertValueAt(0) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2) }
 
         verify(repository, times(2)).searchProduct(any(), any())
     }
@@ -320,56 +305,24 @@ class ProductListViewModelTest {
                 .willReturn(Single.just(ProductList(21, 2, 2, listOf(product2), emptyList())))
         given(repository.searchProduct(any(), argThat { it.pageIndex > 2 }))
                 .willThrow(IllegalStateException("Should never ask for page > 2 in this test"))
-
-        val errors = viewModel.observeErrors().test()
+        val observer = viewModel.productList.test(false)
 
         // When
-        val testObserver1 = viewModel.observeProductList(category).test(false)
+        viewModel.setCategory(category)
         viewModel.nextPage() // First call to page 2 fails
         viewModel.nextPage() // Second call to page 2 succeeds
 
         // Then
-        errors.assertValueCount(1)
-                .assertValueAt(0) { it is NetworkUnavailableException }
-
-        testObserver1.assertValueCount(2)
-                .assertValueAt(0) { (productList, _) -> productList.size == 1 && productList[0].product == product1 }
-                .assertValueAt(1) { (productList, _) -> productList.size == 2 && productList[0].product == product1 && productList[1].product == product2 }
+        observer.assertValueCount(6)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.asSuccess().data.products.map { it.product } == listOf(product1) }
+                .assertValueAt(2) { it.loading }
+                .assertValueAt(3) { it.error }
+                .assertValueAt(4) { it.loading }
+                .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2) }
 
         verify(repository, times(3)).searchProduct(any(), any())
     }
-
-    @Test
-    fun should_observe_lifecycle_when_loading_yields_success() {
-        // Given
-        val productList = ProductList(1, 1, 1, listOf(product), emptyList())
-        given(repository.searchProduct(any(), any())).willReturn(Single.just(productList))
-
-        // When
-        val test = viewModel.observeProductSearchLifecycle().test()
-        viewModel.observeProductList(category).test()
-
-        // Then
-        test.assertValueCount(2)
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.success && it.asSuccess().data.products[0].product == product }
-    }
-
-    @Test
-    fun should_observe_lifecycle_when_loading_yields_error() {
-        // Given
-        given(repository.searchProduct(any(), any())).willReturn(Single.error(RuntimeException("Test error")))
-
-        // When
-        val test = viewModel.observeProductSearchLifecycle().test()
-        viewModel.observeProductList(category).test()
-
-        // Then
-        test.assertValueCount(2)
-                .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.error && it.asError().throwable.message == "Test error" }
-    }
-
 }
 
 private val category = ProductCategory(id = 12,

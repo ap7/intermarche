@@ -1,7 +1,10 @@
 package com.intermarche.moninter.ui.store.shop
 
-import com.intermarche.moninter.core.product.ProductQueryParameters
+import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
+import com.intermarche.moninter.core.product.addPage
+import com.intermarche.moninter.core.product.mapWithSelections
+import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.core.update
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
@@ -14,9 +17,6 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
-import com.intermarche.moninter.ui.product.families.ProductListResult
-import com.intermarche.moninter.ui.product.families.mapWithSelections
-import com.intermarche.moninter.ui.product.families.toSelectedFilters
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
@@ -24,7 +24,7 @@ import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
 import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
-import io.reactivex.Scheduler
+import io.reactivex.subjects.BehaviorSubject
 import java.util.Locale
 
 class ProductListViewModel(private val productsByCategoryUseCase: GetProductsByCategoryUseCase,
@@ -33,25 +33,22 @@ class ProductListViewModel(private val productsByCategoryUseCase: GetProductsByC
                            private val resources: AndroidResources,
                            private val exceptionReporter: ExceptionReporter) {
 
-    private val retry = PublishRelay.create<Unit>()
-    private val queryParams = BehaviorRelay.createDefault<ProductQueryParameters>(ProductQueryParameters())
-    private var lastProductList = ProductList.EMPTY_PRODUCT_LIST
-
-
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
      * return the latest result when re-subscribing to it.
      */
-    fun observeProductList(shop: Shop,
-                           categoryId: String,
-                           scheduler: Scheduler = ItmSchedulers.io()): Observable<State<ProductListResult>> {
-        return queryParams
-                .map { it.toQuery(shop.shopId, categoryId) }
-                .switchMap { query ->
-                    productsByCategoryUseCase.execute(shop, query)
+    private val productListSubject = BehaviorSubject.create<State<ProductListResult>>()
+    val productList: Observable<State<ProductListResult>> = productListSubject
+    private var lastProductList = ProductList.EMPTY_PRODUCT_LIST
+
+    private val queryParams = BehaviorRelay.createDefault<QueryParams>(QueryParams.INVALID).also {
+        it.filter { it.isValid }
+                .map { Pair(it, it.toQuery()) }
+                .switchMap { (queryParams, query) ->
+                    productsByCategoryUseCase.execute(queryParams.shop!!, query)
                             .toObservable()
-                            .subscribeOn(scheduler)
-                            .map { lastProductList.addPage(it) }
+                            .subscribeOn(ItmSchedulers.io())
+                            .map { lastProductList.addPage(it, exceptionReporter) }
                             .doOnNext { productList -> lastProductList = productList }
                             .switchMap { productList ->
                                 productList.products
@@ -66,54 +63,47 @@ class ProductListViewModel(private val productsByCategoryUseCase: GetProductsByC
                             }
                             .mapStateWithRetry(retry)
                 }
+                .subscribe(productListSubject)
     }
 
-    fun setSort(sort: Sort) {
-        queryParams.accept(queryParams.value.sort(sort))
+    private val retry = PublishRelay.create<Unit>()
+
+    fun setCategory(shop: Shop,
+                    categoryId: String) {
+        if (shop != queryParams.value.shop || categoryId != queryParams.value.categoryId) {
+            queryParams.accept(QueryParams(shop = shop,
+                                           categoryId = categoryId))
+        }
     }
 
-    fun setFilters(filters: List<UiFilterGroup>) {
-        queryParams.accept(queryParams.value.filters(filters.toSelectedFilters()))
-    }
+    fun setSort(sort: Sort): Unit = queryParams.accept(queryParams.value.copy(sort = sort,
+                                                                              page = 1))
 
-    fun retry() {
-        retry.accept(Unit)
-    }
+    fun setFilters(filters: List<UiFilterGroup>): Unit = queryParams.accept(queryParams.value.copy(filters = filters.toSelectedFilters(),
+                                                                                                   page = 1))
 
-    fun nextPage() {
-        queryParams.accept(queryParams.value.copy(page = lastProductList.lastPageIndex + 1))
-    }
+    fun retry(): Unit = retry.accept(Unit)
+
+    fun nextPage(): Unit = queryParams.accept(queryParams.value.copy(page = lastProductList.lastPageIndex + 1))
 
     fun addOrUpdateShoppingCart(product: Product, newQuantity: Int): Unit = shoppingCart.update(product, newQuantity)
+}
 
-    private fun ProductList.addPage(newPage: ProductList): ProductList {
-        val (_, previousPageIndex, _, previousProducts, _) = this
-        val (_, newPageIndex, _, newProducts, _) = newPage
+private data class QueryParams(val page: Int = 1,
+                               val filters: List<Query.Filter> = emptyList(),
+                               val sort: Sort = Sort.DEFAULT,
+                               val shop: Shop? = null,
+                               val categoryId: String? = null) {
 
-        return when (newPageIndex) {
-            1 -> newPage
-            previousPageIndex + 1 -> newPage.copy(products = previousProducts + newProducts)
-            else -> {
-                exceptionReporter.reportError("Shop.ProductListViewModel :: Paging problem, requested $newPageIndex when previous page was $previousPageIndex. Query = ${queryParams.value}")
-                if (this == ProductList.EMPTY_PRODUCT_LIST) newPage else this
-            }
-        }
+    val isValid: Boolean = shop != null && categoryId != null
+
+    companion object {
+        val INVALID = QueryParams()
     }
 }
 
-
-private fun ProductQueryParameters.sort(sort: Sort) = copy(sort = sort,
-                                                           page = 1)
-
-private fun ProductQueryParameters.nextPage() = copy(page = page + 1)
-
-private fun ProductQueryParameters.filters(filters: List<Query.Filter>) = copy(filters = filters,
-                                                                               page = 1)
-
-private fun ProductQueryParameters.toQuery(shopId: String,
-                                           categoryId: String) = Query(shopCategory = Query.ShopCategory(shopId, categoryId),
-                                                                       pageIndex = page,
-                                                                       filters = filters,
-                                                                       sortCriteria = sort.criteria,
-                                                                       sortOrder = sort.order)
-
+private fun QueryParams.toQuery() = Query(shopCategory = Query.ShopCategory(shop!!.shopId, categoryId!!),
+                                          pageIndex = page,
+                                          filters = filters,
+                                          sortCriteria = sort.criteria,
+                                          sortOrder = sort.order)

@@ -86,6 +86,9 @@ fun Activity.goTo(intent: Intent, requestCode: Int) {
 val Activity.injector
     get() = (application as MonInterApplication).injector
 
+val Fragment.injector
+    get() = (context.applicationContext as MonInterApplication).injector
+
 val Activity.monInterApplication
     get() = (application as MonInterApplication)
 

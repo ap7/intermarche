@@ -43,6 +43,7 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.ItmConnectService
+import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
@@ -86,6 +87,7 @@ import com.intermarche.moninter.ui.account.management.ItmConnectProvider
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressViewModelFactory
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
+import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
 import com.intermarche.moninter.ui.account.signup.OptinValue
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.checkout.PaymentViewModelFactory
@@ -584,5 +586,12 @@ class AppModule(private val application: Application) {
                                         resources: AndroidResources,
                                         exceptionReporter: ExceptionReporter): com.intermarche.moninter.ui.store.shop.ProductListViewModel {
         return com.intermarche.moninter.ui.store.shop.ProductListViewModel(productsByCategoryUseCase, shoppingCart, locale, resources, exceptionReporter)
+    }
+
+
+    @Provides
+    @Singleton
+    fun provideRequestCellPhoneViewModelFactory(submitSmsOptinAndPhoneInteractor: SubmitSmsOptinAndPhoneInteractor): RequestCellPhoneViewModelFactory {
+        return RequestCellPhoneViewModelFactory(submitSmsOptinAndPhoneInteractor)
     }
 }

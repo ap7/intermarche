@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.ItmConnectService
+import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
@@ -71,6 +72,12 @@ class DomainModule {
     @Singleton
     fun provideSyncAccountInteractor(itmConnectService: ItmConnectService): SyncAccountInteractor {
         return SyncAccountInteractor(itmConnectService)
+    }
+
+    @Provides
+    @Singleton
+    fun provideSubmitSmsInteractor(accountService: AccountService, onlinePreferences: OnlinePreferences): SubmitSmsOptinAndPhoneInteractor {
+        return SubmitSmsOptinAndPhoneInteractor(onlinePreferences, accountService)
     }
 
     @Provides

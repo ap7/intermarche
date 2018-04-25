@@ -4,6 +4,7 @@
     <!-- General -->
     <string name="apply">Appliquer</string>
     <string name="cancel">Annuler</string>
+    <string name="common_continue">Continuer</string>
     <string name="confirm">Confirmer</string>
     <string name="delete">Supprimer</string>
     <string name="free">Offert</string>
@@ -52,6 +53,10 @@
     <string name="account_orders_no_history_secondary_text">Ici, vous retrouverez l\'historique et l\'état d\'avancement de vos commandes,
         dès que vous aurez fait vos premiers achats en ligne.</string>
 
+    <string name="account_preferences_request_cellphone_title">Pas si vite !</string>
+    <string name="account_preferences_request_cellphone_contents">Vous devez renseigner un numéro de mobile pour recevoir les promotions et actualités d\'intermarché</string>
+    <string name="account_prefs_cellphone_hint">N° de mobile</string>
+
     <string name="account_title">Mon compte</string>
     <string name="account_welcome_msg">Bonjour et bienvenue</string>
 
@@ -92,6 +97,8 @@
     <!-- Cashback -->
     <string name="cashback_activate">Utiliser mon solde fidélité</string>
     <string name="cashback_balance">%1$s disponibles</string>
+    <string name="cashback_error_not_a_valid_amount">Veuillez renseigner un montant valide</string>
+    <string name="cashback_error_not_enough_balance">Veuillez saisir un montant inférieur à votre solde</string>
     <string name="cashback_maximum_value">Il doit rester minimum 1€ à payer sur votre commande après utilisation de votre solde Fidélité</string>
     <string name="cashback_no_balance">Pas de solde disponible</string>
     <string name="cashback_not_my_fid_store">Rappel : vous ne pouvez utiliser votre carte de fidélité que dans votre magasin %1$s</string>
@@ -801,8 +808,6 @@ VOTRE CARTE</item>
 
     <string name="payment_reduction">Mes réductions</string>
     <string name="payment_fidelity_cashback">Solde fidélité utilisé</string>
-    <string name="cashback_error_not_a_valid_amount">Veuillez renseigner un montant valide</string>
-    <string name="cashback_error_not_enough_balance">Veuillez saisir un montant inférieur à votre solde</string>
     <string name="payment_total_error_must_be_positive">Le montant à payer doit être supérieur à 1€</string>
     <string name="usual_products_tutorial_title">Les habitudes, ça a du bon</string>
     <string name="usual_products_tutorial_contents">Ici retrouvez la liste des produits que vous achetez le plus souvent et gagnez du temps sur vos prochaines courses.</string>

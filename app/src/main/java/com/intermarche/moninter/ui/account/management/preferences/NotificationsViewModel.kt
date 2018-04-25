@@ -12,12 +12,14 @@ import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.toState
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
+import io.reactivex.subjects.PublishSubject
 
 class NotificationsViewModel(private val updateOptInsUseCase: UpdateOptInsUseCase,
                              private val userPreferences: OnlinePreferences,
                              val optInValues: List<OptinValue>) : ViewModel() {
 
     private val optInsForm = BehaviorSubject.create<UiOptIns>()
+    private val retry = PublishSubject.create<Unit>()
 
     val optIns: Observable<State<UiOptIns>> = optInsForm.observeOn(ItmSchedulers.io())
             .flatMap { uiOptIns ->
@@ -30,13 +32,21 @@ class NotificationsViewModel(private val updateOptInsUseCase: UpdateOptInsUseCas
                                             .onErrorResumeNext { throwable: Throwable -> Observable.just(throwable.toState()) })
                         .concatWith(Observable.fromCallable { localOptIns()!!.toState() })
             }
+            .mergeWith(retry.map { localOptIns()!!.toState() })
             .startWith(Observable.just(loading<Account.Optins>())
                                .concatWith(Observable.fromCallable { localOptIns()!!.toState() }))
             .map { state -> state.map { it.toUiOptIns(optInValues) } }
 
+    fun refresh() {
+        retry.onNext(Unit)
+    }
+
     fun updateOptIns(uiOptIns: UiOptIns) = optInsForm.onNext(uiOptIns)
 
+    fun hasValidMobilePhone(): Boolean = !userPreferences.getAccount()?.cellPhone.isNullOrBlank()
+
     private fun localOptIns() = userPreferences.getAccount()?.optins
+
 }
 
 class NotificationsViewModelFactory(private val updateOptInsUseCase: UpdateOptInsUseCase,

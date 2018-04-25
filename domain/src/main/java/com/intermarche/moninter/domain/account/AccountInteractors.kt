@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.account
 
+import com.intermarche.moninter.domain.OnlinePreferences
 import io.reactivex.Completable
 import org.threeten.bp.Duration
 import org.threeten.bp.temporal.ChronoUnit
@@ -31,5 +32,25 @@ class SyncAccountInteractor(private val itmConnectService: ItmConnectService,
         return itmConnectService.loadUserInfo(squashDataOnFailure = false)
                 .cache() // When user attaches to this completable
                 .also { lastTry.set(Pair(System.currentTimeMillis(), it)) }
+    }
+}
+
+/**
+ * Interactor to submit at the same time :
+ * - the user's cell phone number
+ * - the user's choice to activate the SMS optin
+ * This atomicity is interesting to guarantee conformity with GRPD : cell number is not saved if optin activation fails
+ */
+class SubmitSmsOptinAndPhoneInteractor(private val onlinePreferences: OnlinePreferences, private val accountService: AccountService) {
+    fun activateSmsOptinWithPhone(cellPhone: String): Completable {
+        val accountId = onlinePreferences.getAuthProfile()?.accountId
+                ?: return Completable.error(IllegalStateException("An account should exist at that point !"))
+
+        return accountService.updateAccount(accountId, AccountRequestBuilder.createAccount {
+            this.cellPhone = cellPhone
+            optins {
+                sms = true
+            }
+        })
     }
 }

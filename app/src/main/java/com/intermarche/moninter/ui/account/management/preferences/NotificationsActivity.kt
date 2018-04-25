@@ -9,6 +9,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
 import com.intermarche.moninter.ui.account.signup.OptinValue
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
@@ -26,11 +27,14 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 
-class NotificationsActivity : NavigableActivity(R.layout.account_preferences_notifications_activity, Type.ACCOUNT, false) {
+class NotificationsActivity : NavigableActivity(R.layout.account_preferences_notifications_activity, Type.ACCOUNT, false),
+        RequestCellPhoneDialogFragment.Callbacks {
 
-    @Inject override lateinit var tagManager: TagManager
+    @Inject
+    override lateinit var tagManager: TagManager
 
-    @Inject lateinit var viewModelFactory: NotificationsViewModelFactory
+    @Inject
+    lateinit var viewModelFactory: NotificationsViewModelFactory
     lateinit var viewModel: NotificationsViewModel
 
     private val smsOptInView by unsafeLazy { findViewById<FormRadioGroupLayout>(R.id.full_form_optin_sms).radioGroup }
@@ -132,6 +136,12 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
     }
 
     private fun submit() {
+        val isSmsSelected = (smsOptInView.selectedOption as OptinValue).value
+        if (isSmsSelected && !viewModel.hasValidMobilePhone()) {
+            RequestCellPhoneDialogFragment.newInstance().show(supportFragmentManager, "SMS_OPTIN")
+            return
+        }
+
         if (formValidator.validateForm()) {
             viewModel.updateOptIns(UiOptIns(email = emailOptInView.selectedOption as OptinValue,
                                             sms = smsOptInView.selectedOption as OptinValue,
@@ -140,6 +150,16 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
         }
     }
 
+    /* ****************************************
+     * Fragment callbacks
+     * ****************************************/
+    override fun onSmsOptinValidated() {
+        viewModel.refresh()
+    }
+
+    override fun onSmsOptinInvalidated() {
+        viewModel.refresh()
+    }
 
     /* ***************** */
     /*       Static      */

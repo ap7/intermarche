@@ -4,8 +4,6 @@ import android.arch.lifecycle.Lifecycle.Event
 import android.arch.lifecycle.LifecycleObserver
 import android.arch.lifecycle.OnLifecycleEvent
 import android.arch.lifecycle.ViewModel
-import android.databinding.Observable
-import android.databinding.Observable.OnPropertyChangedCallback
 import android.databinding.ObservableField
 import android.support.annotation.VisibleForTesting
 import com.intermarche.moninter.R
@@ -19,7 +17,6 @@ import com.intermarche.moninter.ui.account.management.address.BillingUserAddress
 import com.intermarche.moninter.ui.utils.databinding.observe
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.toMaybe
-import io.reactivex.subjects.BehaviorSubject
 
 class PaymentViewModelFactory(private val userProfile: UserProfile, private val loyaltyRepository: LoyaltyRepository) {
     fun supply(checkoutViewModel: CheckoutViewModel) = PaymentViewModel(checkoutViewModel, userProfile, loyaltyRepository)
@@ -82,6 +79,7 @@ class PaymentViewModel(
 
     @OnLifecycleEvent(Event.ON_RESUME)
     fun refreshPaymentSummary() {
+        cashback.maxPrefilledValue = checkoutViewModel.totalPayable - 1
         paymentDetails.set(PaymentDetailsViewModel(checkoutViewModel.cartPrice, checkoutViewModel.fees, cashback.validatedAmount.value))
     }
 

@@ -20,7 +20,7 @@ class PaymentDetailsViewModel(cartPrice: Double, fees: List<Fee>, cashbackValue:
     val cartTotal = cartPrice.toPriceLabel()
 
     val hasLoyaltyCashback = cashbackValue > 0
-    val loyaltyCashback = (-cashbackValue).toPriceLabel()
+    val loyaltyCashback = (-cashbackValue).toPriceLabel(trim0s = true)
 
     val hasReduction = hasLoyaltyCashback
 
@@ -44,7 +44,7 @@ class PaymentDetailsViewModel(cartPrice: Double, fees: List<Fee>, cashbackValue:
     val isValid = totalPrice >= 1.0
 }
 
-private fun Double.toPriceLabel(): String = PriceFormatter.format(Locale.getDefault(), currency, this)
+private fun Double.toPriceLabel(trim0s: Boolean = false): String = PriceFormatter.format(Locale.getDefault(), currency, this, round = trim0s)
 
 private fun Amount.toLabel(context: Context): String =
         if (isFree) {

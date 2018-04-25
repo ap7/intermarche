@@ -7,6 +7,7 @@ import android.databinding.ObservableDouble
 import android.databinding.ObservableField
 import android.databinding.ObservableInt
 import android.graphics.Typeface
+import android.support.annotation.VisibleForTesting
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
@@ -55,19 +56,80 @@ class CashbackViewModel(private val userProfile: UserProfile,
 
     val isShown = ObservableBoolean(true)
 
+    /**
+     * True if the cashback is possible at all (business rules based on store, fid status, etc...)
+     */
     val isCashbackPossible = ObservableBoolean(false)
+
+    /**
+     * True if the cashback is currently on (user toggled the switch)
+     */
     val isCashbackActive = ObservableBoolean(false)
+
+    /**
+     * True when the current store is not the local store (then UI should display a warning)
+     */
     val isDifferentStoreWarning = ObservableBoolean(false)
+
+    /**
+     * Name of the current fidelity store
+     */
     val fidStoreName = ObservableField<String>()
+
+    /**
+     * Current loyalty balance
+     */
     val maxCashbackAmount = ObservableDouble()
 
+    /**
+     * User-filled (or first pre-filled) value
+     */
     val usedAmount = ObservableField<String>()
+
+    /**
+     * Surface error on the used amount field
+     */
     val amountError = ObservableInt()
 
     val isLoading = ObservableBoolean(false)
+
+    /**
+     * Global error (network, business rule, etc...)
+     */
     val error = ObservableInt()
 
+    /**
+     * Current validated amount (as Double subject). Used by the wrapping viewModel.
+     */
     val validatedAmount = BehaviorSubject.createDefault<Double>(.0)
+
+    /**
+     * Change this value to impose a maximum to the pre-filled value, when user activates the switch
+     */
+    var maxPrefilledValue: Double = Double.MAX_VALUE
+        @VisibleForTesting get
+        set(value) {
+            field = value
+            preFillDefaultAmount()
+        }
+
+    /**
+     * Local loyalty balance
+     */
+    private var balance: Double = 0.0
+        set(value) {
+            field = value
+            preFillDefaultAmount()
+        }
+
+    /**
+     * Pre-fill default amount, only possible when amount is not folded.
+     */
+    private fun preFillDefaultAmount() {
+        if (!isCashbackActive.get()) {
+            usedAmount.set(Math.min(balance, maxPrefilledValue).toString())
+        }
+    }
 
     fun isValid(): Boolean = !isShown.get() || !isCashbackActive.get() || amountError.get() == 0
 
@@ -85,7 +147,7 @@ class CashbackViewModel(private val userProfile: UserProfile,
         error.set(0)
         val isFidStore = account.storeId == account.loyaltyCard?.storeId
         val hasLoyaltyCard = account.loyaltyCard != null
-        val balance = status?.infos?.balance?.let { it / 100.0 } ?: .0
+        balance = status?.infos?.balance?.let { it / 100.0 } ?: .0
 
         isShown.set(hasLoyaltyCard)
         isDifferentStoreWarning.set(hasLoyaltyCard && !isFidStore)
@@ -149,6 +211,7 @@ class CashbackViewModel(private val userProfile: UserProfile,
                 }
         compositeDisposable += Observables.combineLatest(usedAmount.observe(), isCashbackActive.observe())
                 .subscribeOn(ItmSchedulers.io())
+                .distinctUntilChanged()
                 .forEach { (strValue, isActive) ->
                     val (value, errMessage) = validateAmount(strValue, isActive)
                     amountError.set(errMessage)

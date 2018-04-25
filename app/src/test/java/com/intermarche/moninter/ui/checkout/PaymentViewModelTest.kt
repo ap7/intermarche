@@ -24,8 +24,7 @@ class PaymentViewModelTest {
     @Mock private lateinit var loyaltyRepository: LoyaltyRepository
     @Mock private lateinit var userProfile: UserProfile
     @Mock private lateinit var checkoutViewModel: CheckoutViewModel
-    @Mock
-    private lateinit var validator: FormValidator
+    @Mock private lateinit var validator: FormValidator
     lateinit var viewModel: PaymentViewModel
 
     @Before
@@ -102,5 +101,18 @@ class PaymentViewModelTest {
 
         // Then
         assertThat(result).isFalse()
+    }
+
+    @Test
+    fun should_impose_max_cashback_amount_to_basket_minus_1_euro_when_initializing_cashback() {
+        // Given
+        given(checkoutViewModel.totalPayable).willReturn(127.0)
+
+        // When
+        viewModel.refreshPaymentSummary()
+        val initialMaxValue = viewModel.cashback.maxPrefilledValue
+
+        // Then
+        assertThat(initialMaxValue).isEqualTo(126.0)
     }
 }

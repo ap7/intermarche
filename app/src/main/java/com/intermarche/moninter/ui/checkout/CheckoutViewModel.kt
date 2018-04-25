@@ -8,10 +8,12 @@ import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
+import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
@@ -31,6 +33,7 @@ import java.util.Locale
 class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                         private val checkoutRepository: CheckoutRepository,
                         private val shoppingCartSummary: ShoppingCartSummary,
+                        shoppingCart: ShoppingCart,
                         private val userProfile: UserProfile,
                         val form: CheckoutFormModel,
                         var shouldResetCheckoutFlow: Boolean,
@@ -72,6 +75,10 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
 
     var orderRecap: OrderRecap? = null
     var orderPaymentRedirection: OrderPaymentRedirection? = null
+
+    var loyaltyBenefitExpirationDate = shoppingCart.getItems().map { item ->
+        item.product.benefits.filter { it is LoyaltyCardBenefit }.map { (it as LoyaltyCardBenefit).expirationDate }.min()
+    }.firstOrNull()
 
 
     //================================================

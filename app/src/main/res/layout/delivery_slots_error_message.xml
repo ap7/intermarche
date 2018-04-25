@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/AppTheme.TextAppearance.Warning"
+    android:id="@+id/time_slot_error_message"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="@dimen/value_8dp"
+    android:paddingBottom="@dimen/value_8dp"
+    android:paddingLeft="@dimen/value_16dp"
+    android:paddingRight="@dimen/value_16dp"
+    android:text="@string/time_slots_error_message"/>

@@ -721,7 +721,7 @@
 
     <!-- Time Slots -->
     <string name="time_slots_title">Créneaux disponibles</string>
-
+    <string name="time_slots_error_message">Des avantages cartes ne seront plus disponible</string>
     <string-array name="months">
         <item>Janvier</item>
         <item>Février</item>

@@ -15,9 +15,11 @@ import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.utils.unsafeLazy
+import org.threeten.bp.ZonedDateTime
 
 class DeliverySlotsView(private val view: RecyclerView,
                         days: List<DeliveryMethod.Day>,
+                        private val loyaltyBenefitExpirationDate: ZonedDateTime?,
                         onDeliverySlotSelected: (UiDeliverySlotItem) -> Unit) {
 
     private val adapter by unsafeLazy {
@@ -32,6 +34,10 @@ class DeliverySlotsView(private val view: RecyclerView,
                 Binder<Item, Header>(R.id.type_delivery_slot_header,
                                      R.layout.delivery_slot_list_header,
                                      { view -> HeaderView(view) }
+                ),
+                Binder<Item, TimeSlotErrorMessage>(R.id.type_delivery_slot_bonus_expiration,
+                                                   R.layout.delivery_slots_error_message,
+                                                   { view -> DeliverySlotErrorView(view) }
                 )
         )).also { view.adapter = it }
     }
@@ -45,9 +51,15 @@ class DeliverySlotsView(private val view: RecyclerView,
     }
 
     private fun setData(items: Collection<DeliveryMethod.Day>) {
+        var isLoyaltyWarningAlreadyShown = false
         val listItems = items.fold(mutableListOf<Item>()) { acc, day ->
             acc.apply {
                 add(Header(day.format(), computeHeaderCount(day.availableSlots.size, day.timeSlots.size)))
+                loyaltyBenefitExpirationDate?.let {
+                    if (!isLoyaltyWarningAlreadyShown && it.toLocalDate().isBefore(day.date) && day.availableSlots.isNotEmpty()) {
+                        this.add(TimeSlotErrorMessage())
+                        isLoyaltyWarningAlreadyShown = true
+                    } }
                 day.availableSlots.takeIf { it.isNotEmpty() }?.forEach { slot -> add(UiDeliverySlotItem(slot)) }
             }
         }
@@ -75,4 +87,14 @@ class DeliverySlotsView(private val view: RecyclerView,
             count.text = item.count
         }
     }
+
+    class TimeSlotErrorMessage : Item {
+        override val viewType = R.id.type_delivery_slot_bonus_expiration
+    }
+
+    class DeliverySlotErrorView(override val view: View) : ViewHolderDelegate<TimeSlotErrorMessage> {
+        override fun bindItem(item: TimeSlotErrorMessage) {
+        }
+    }
+
 }

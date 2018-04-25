@@ -37,6 +37,7 @@ class DeliverySlotPickerActivity : BaseActivity(R.layout.delivery_slot_picker_ac
 
         DeliverySlotsView(rootView.findViewById(R.id.delivery_slot_picker_list),
                           viewModel.deliveryMethods[deliveryMethod]!!.daysList,
+                          viewModel.loyaltyBenefitExpirationDate,
                           this::deliverySlotSelected)
     }
 

@@ -5,16 +5,17 @@ import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.view.View
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
-import com.intermarche.moninter.ui.product.universes.NotECommerceStoreException
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
@@ -55,6 +56,7 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
         injector.appComponent().inject(this)
         viewManager = ProductUniversesViewManager(view = rootView,
                                                   onCategoryClick = { uiCategory -> goTo(ProductShelvesActivity.createIntent(this, uiCategory.category)) },
+                                                  onPromotionsClick = { uiShop -> goTo(ShopActivity.createIntent(this@ProductUniversesActivity, uiShop.shop.shopId, uiShop.shop.imageUrl!!)) },
                                                   onChangeStore = { goTo(StoreLocatorActivity.createIntent(this)) })
     }
 

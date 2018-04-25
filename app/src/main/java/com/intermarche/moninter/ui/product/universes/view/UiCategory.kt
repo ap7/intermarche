@@ -2,10 +2,12 @@ package com.intermarche.moninter.ui.product.universes.view
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 
-data class UiCategory(val category: ProductCategory) {
+data class UiCategory(val category: ProductCategory) : MixedDelegate.Item {
     val name: String = category.name
     val imageResId: Int? = category.localImageResId
+    override val viewType = R.id.type_universe_regular
 }
 
 private val ProductCategory.localImageResId: Int?

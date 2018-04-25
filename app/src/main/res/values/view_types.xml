@@ -16,4 +16,7 @@
     <item name="type_order_details_product_header" type="id"/>
     <item name="type_order_details_product_item" type="id"/>
 
+    <item name="type_universe_regular" type="id"/>
+    <item name="type_universe_promotions" type="id"/>
+
 </resources>

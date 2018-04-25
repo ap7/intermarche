@@ -58,6 +58,8 @@ import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
+import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
+
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
@@ -369,11 +371,10 @@ class AppModule(private val application: Application) {
 
 
     @Provides
-    fun provideUniversesViewModel(productCategoryRepository: ProductCategoryRepository,
+    fun provideUniversesViewModel(usecase: GetUniversesUseCase,
                                   localPreferences: LocalPreferences,
-                                  shoppingCart: ShoppingCart,
-                                  locale: Locale): ProductUniversesViewModel {
-        return ProductUniversesViewModel(productCategoryRepository, localPreferences, shoppingCart, locale)
+                                  shoppingCart: ShoppingCart): ProductUniversesViewModel {
+        return ProductUniversesViewModel(usecase, localPreferences, shoppingCart)
     }
 
     @Provides

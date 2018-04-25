@@ -13,6 +13,8 @@ import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
+import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
+import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
@@ -100,7 +102,14 @@ class DomainModule {
     }
 
     @Provides
-    fun provideGetGetProductsByCategoryUseCase(shopRepository: ShopRepository, localPreferences: LocalPreferences): GetProductsByCategoryUseCase {
+    fun provideGetProductsByCategoryUseCase(shopRepository: ShopRepository, localPreferences: LocalPreferences): GetProductsByCategoryUseCase {
         return GetProductsByCategoryUseCase(shopRepository, localPreferences)
+    }
+
+    @Provides
+    fun provideGetUniversesUseCase(categoryRepository: ProductCategoryRepository,
+                                   shopRepository: ShopRepository,
+                                   localPreferences: LocalPreferences): GetUniversesUseCase {
+        return GetUniversesUseCase(categoryRepository, shopRepository, localPreferences)
     }
 }

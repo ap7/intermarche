@@ -11,21 +11,21 @@ import com.intermarche.moninter.utils.go
 class DeliveryTabDrive24ViewManager(view: View,
                                     slotInfoView: SlotInfoView,
                                     emptyView: EmptyDeliveryView,
-                                    storeInfoViewManager: StoreInfoViewManager? = null,
-                                    val cumbersomeViewManager: CumbersomeViewManager) : DeliveryTabViewManager(view,
-                                                                                                                       slotInfoView,
-                                                                                                                       emptyView,
-                                                                                                                       storeInfoViewManager) {
+                                    storeInfoViewManager: StoreInfoViewManager? = null) : DeliveryTabViewManager(view,
+                                                                                                                 slotInfoView,
+                                                                                                                 emptyView,
+                                                                                                                 storeInfoViewManager) {
 
-    init {
-        /*subtitleView.text
-        filledViewGroup.requestLayout()*/
-    }
+
+    var cumbersomeViewManager: CumbersomeViewManager? = null
 
     fun showCumbersomeView() {
         filledViewGroup.go()
         emptyView.hide()
-        cumbersomeViewManager.show()
+        cumbersomeViewManager?.show()
+    }
 
+    fun hideCumbersomeView() {
+        cumbersomeViewManager?.hide()
     }
 }

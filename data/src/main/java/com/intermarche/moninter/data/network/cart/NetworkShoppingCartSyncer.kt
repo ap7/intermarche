@@ -89,6 +89,10 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
     override fun newShoppingCartEvent(event: ShoppingCartEvent) {
         executor.execute { eventRepository.newEvent(event.shoppingCartEvent) }
     }
+
+    override fun newShoppingCartEvents(events: List<ShoppingCartEvent>) {
+        executor.execute { eventRepository.newEvents(events.map { it.shoppingCartEvent }) }
+    }
 }
 
 class MemoryShoppingCartEventRepository : ShoppingCartEventRepository {
@@ -105,6 +109,11 @@ class MemoryShoppingCartEventRepository : ShoppingCartEventRepository {
     override fun newEvent(event: Event) {
         events.add(event)
         eventsSubject.onNext(events)
+    }
+
+    override fun newEvents(events: List<Event>) {
+        this.events.addAll(events)
+        eventsSubject.onNext(this.events)
     }
 
     override fun observePendingEvents(): Observable<List<Event>> {

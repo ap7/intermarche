@@ -61,7 +61,7 @@ class ProductSearchApiTest {
                                                      label = "Dosettes café BIO d'Amérique Centrale",
                                                      packaging = "les 18 dosettes de 7 Gr",
                                                      price = 1.95,
-                                                     pricePerUnit = 1.95,
+                                                     pricePerUnit = 15.48,
                                                      strikethroughPrice = 0.0,
                                                      stock = 999999,
                                                      privateData = "{\"nfProductId\":39512}",
@@ -70,7 +70,7 @@ class ProductSearchApiTest {
                                                              "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/8E527070109DEF4C54388C4DE1192AB9.jpg"
                                                      ),
                                                      benefits = emptyList(),
-                                                     isDrive24Compatible = false,
+                                                     isDrive24Compatible = true,
                                                      universeId = 12)
                 }
                 .assertComplete()
@@ -104,7 +104,7 @@ class ProductSearchApiTest {
                             label = "Di Pierra - Pizza Royale jambon/champignons/mozzarella",
                             packaging = "la pizza de 400 g",
                             price = 0.8900,
-                            pricePerUnit = 0.8900,
+                            pricePerUnit = 2.2300,
                             strikethroughPrice = 1.88,
                             stock = 999999,
                             privateData = "{\"nfProductId\":19431}",
@@ -118,7 +118,7 @@ class ProductSearchApiTest {
                                                                       "1577919599",
                                                                       null,
                                                                       3)),
-                            isDrive24Compatible = false,
+                            isDrive24Compatible = true,
                             universeId = 262)
                 }
                 .assertComplete()

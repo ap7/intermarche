@@ -44,7 +44,7 @@ class Data {
                             minWeight = null,
                             stock = 4000,
                             benefits = emptyList(),
-                            isDrive24Compatible = false,
+                            isDrive24Compatible = true,
                             universeId = 12),
                     quantity = 4
             )
@@ -71,7 +71,7 @@ class Data {
                             minWeight = null,
                             stock = 344,
                             benefits = emptyList(),
-                            isDrive24Compatible = false,
+                            isDrive24Compatible = true,
                             universeId = 13),
                     quantity = 1)
         }

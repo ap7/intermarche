@@ -46,7 +46,7 @@ class Data {
                                   pviIncrement = 1,
                                   imageUrls = listOf("http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg"),
                                   privateData = "private data",
-                                  isDrive24Compatible = false,
+                                  isDrive24Compatible = true,
                                   benefits = listOf(amountImmediateReduction),
                                   universeId = 12)
     }
@@ -68,7 +68,7 @@ class Data {
                                 conditioning = "La barquette de 4 tranches ",
                                 volume = 130,
                                 initialPrice = PRODUCT_PRICE_WITHOUT_DISCOUNT,
-                                pricePerUnit = PRODUCT_PRICE_WITHOUT_DISCOUNT,
+                                pricePerUnit = PRODUCT_PRICE,
                                 firstQuantityIncrement = 1,
                                 quantityIncrement = 1,
                                 maxQuantityIncrementCount = 99,

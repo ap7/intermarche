@@ -35,7 +35,7 @@ import java.util.Locale
 class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                         private val checkoutRepository: CheckoutRepository,
                         private val shoppingCartSummary: ShoppingCartSummary,
-                        shoppingCart: ShoppingCart,
+                        private val shoppingCart: ShoppingCart,
                         private val userProfile: UserProfile,
                         val form: CheckoutFormModel,
                         var shouldResetCheckoutFlow: Boolean,
@@ -118,7 +118,6 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     //================================================
     // Form update
     //================================================
-
     fun updateSlot(method: AccessMode, timeSlot: DeliveryMethod.TimeSlot) {
         fees = deliveryMethods[method]!!.getFees(timeSlot)
         TimeSlotInfo(method, timeSlot, fees.map { it.toUiFee(androidResources) }).let {
@@ -135,7 +134,9 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
         form.pickedDeliveryMethod = deliveryMethod
     }
 
-    fun paymentSummary(locale: Locale = Locale.getDefault()): UiPaymentSummary = UiPaymentSummary(paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(androidResources) })
+    fun paymentSummary(): UiPaymentSummary {
+        return UiPaymentSummary(paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(androidResources) })
+    }
 
     fun orderSummary(locale: Locale = Locale.getDefault()): UiOrderSummary? = orderRecap?.let {
         UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, it.orderNumber),
@@ -147,6 +148,10 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                        storeLabel = form.driveStore.tradeNameLabel,
                        storeAddressLabel = form.driveStore.fullAddress,
                        paymentOptionLabel = form.paymentMethod!!.label)
+    }
+
+    fun deleteCumbersomeProducts() {
+        if (cumbersomeProducts.isNotEmpty()) shoppingCart.delete(cumbersomeProducts.map { it.product }, true)
     }
 
     fun cartFooter(locale: Locale = Locale.getDefault()): UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
@@ -214,10 +219,6 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
             paymentType = paymentMethod!!.value.type,
             usingLoyalty = cashbackAmount,
             paymentCard = paymentCard)
-
-    fun deleteCumbersomeProducts() {
-        //TODO
-    }
 
 }
 

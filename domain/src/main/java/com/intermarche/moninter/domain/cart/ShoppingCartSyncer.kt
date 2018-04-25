@@ -7,6 +7,7 @@ import org.threeten.bp.LocalDateTime
 
 interface ShoppingCartSyncer {
     fun newShoppingCartEvent(event: ShoppingCartEvent)
+    fun newShoppingCartEvents(events: List<ShoppingCartEvent>)
     fun observeSynchronizedItems(): Observable<SynchronizedItems.FilledSynchronizedItems>
     fun clearShoppingCart(accountId: String): Completable
 

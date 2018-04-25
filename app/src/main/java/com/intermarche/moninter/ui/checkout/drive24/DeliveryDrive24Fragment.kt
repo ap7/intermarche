@@ -26,12 +26,17 @@ import javax.inject.Inject
 
 class DeliveryDrive24Fragment : Fragment() {
 
+    interface Callbacks {
+        fun onCumbersomeDeletionClicked()
+    }
+
     @Inject lateinit var viewModel: CheckoutViewModel
 
     private lateinit var viewManager: DeliveryTabDrive24ViewManager
 
-    private val disposable = CompositeDisposable()
+    private var callbacks: Callbacks? = null
 
+    private val disposable = CompositeDisposable()
 
     companion object {
         private const val SLOT_PICKER_REQUEST_CODE = Activity.RESULT_FIRST_USER + 1
@@ -42,6 +47,7 @@ class DeliveryDrive24Fragment : Fragment() {
     override fun onAttach(context: Context?) {
         super.onAttach(context)
         activity.injector.checkoutComponent().inject(this)
+        if (context is Callbacks) callbacks = context
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -58,21 +64,15 @@ class DeliveryDrive24Fragment : Fragment() {
                                                                                SLOT_PICKER_REQUEST_CODE)
                                                     },
                                                     emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
-                                                                                  R.drawable.img_drive24, viewModel.drive24DeliveryMethod!!.minAmountLabel()),
-                                                    cumbersomeViewManager = CumbersomeViewManager(view = view.findViewById(R.id.delivery_cumbersome_products_list),
-                                                                                                  products = viewModel.cumbersomeProducts,
-                                                                                                  onDeleteProductsClicked = { viewModel.deleteCumbersomeProducts() }))
+                                                                                  R.drawable.img_drive24, viewModel.drive24DeliveryMethod!!.minAmountLabel()))
 
         if (viewModel.isDrive24EmptyState) {
             viewManager.showEmptyView()
         } else {
-            if (viewModel.cumbersomeProducts.isNotEmpty()) {
-                viewManager.showCumbersomeView()
-            } else {
-                if (viewModel.isSingleMode) viewManager.setSubtitle(getString(R.string.delivery_fragment_full_title,
-                                                                              getString(R.string.delivery_drive24_fragment_title),
-                                                                              getString(R.string.delivery_drive24_fragment_subtitle)))
-            }
+            if (viewModel.isSingleMode) viewManager.setSubtitle(getString(R.string.delivery_fragment_full_title,
+                                                                          getString(R.string.delivery_drive24_fragment_title),
+                                                                          getString(R.string.delivery_drive24_fragment_subtitle)))
+            initCumbersomeView(view)
         }
     }
 
@@ -104,6 +104,17 @@ class DeliveryDrive24Fragment : Fragment() {
         if (SLOT_PICKER_REQUEST_CODE == requestCode && Activity.RESULT_OK == resultCode) {
             val pickedTimeSlot = data!!.getParcelableExtra<DeliveryMethod.TimeSlot>(DeliverySlotPickerActivity.EXTRA_RESULT_SLOT)
             viewModel.updateSlot(Store.AccessMode.DRIVE24, pickedTimeSlot)
+        }
+    }
+
+    private fun initCumbersomeView(view: View) {
+        if (viewModel.cumbersomeProducts.isNotEmpty()) {
+            viewManager.cumbersomeViewManager = CumbersomeViewManager(view = view.findViewById(R.id.delivery_cumbersome_products_list),
+                                                                      products = viewModel.cumbersomeProducts,
+                                                                      onDeleteProductsClicked = { callbacks?.onCumbersomeDeletionClicked() })
+            viewManager.showCumbersomeView()
+        } else {
+            viewManager.hideCumbersomeView()
         }
     }
 }

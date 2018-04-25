@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.checkout.drive24.DeliveryDrive24Fragment
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -11,7 +12,7 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import javax.inject.Inject
 
-class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_activity) {
+class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_activity), DeliveryDrive24Fragment.Callbacks {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<DeliveryMethodsActivity>()
@@ -35,6 +36,11 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
 
         initCheckoutFooter(actionNameResource = R.string.delivery_cart_footer_next_action,
                            isDisplayingCartSummary = true) { validateDeliveryMethod() }
+    }
+
+    override fun onPause() {
+        dialog?.dismiss()
+        super.onPause()
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -63,8 +69,9 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         }
     }
 
-    override fun onPause() {
-        dialog?.dismiss()
-        super.onPause()
+    override fun onCumbersomeDeletionClicked() {
+        viewModel.deleteCumbersomeProducts()
+        leaveFlow()
     }
+
 }

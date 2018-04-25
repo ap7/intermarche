@@ -39,6 +39,9 @@ abstract class ShoppingCartItemDao {
     @Query("DELETE FROM sci_shopping_cart_item WHERE product_id = :productId")
     abstract fun delete(productId: String)
 
+    @Query("DELETE FROM sci_shopping_cart_item WHERE product_id IN (:products)")
+    abstract fun delete(products: List<String>)
+
     @Query("DELETE FROM sci_shopping_cart_item")
     abstract fun deleteAll()
 

@@ -25,6 +25,7 @@ class ObservableShoppingCart(private val shoppingCart: ShoppingCart) : ShoppingC
                 override fun onProductUpdated(product: Product, previousQuantity: Int, newQuantity: Int) = emitNewState(emitter)
                 override fun onClear() = emitNewState(emitter)
                 override fun onReset(items: Collection<Item>) = emitNewState(emitter)
+                override fun onProductsUpdated(items: Collection<Pair<Item, Item>>) = emitNewState(emitter)
             }
             emitNewState(emitter)
             emitter.setCancellable { removeListener(listener) }

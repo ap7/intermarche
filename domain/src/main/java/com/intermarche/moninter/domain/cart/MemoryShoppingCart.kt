@@ -70,6 +70,12 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
         }
     }
 
+    override fun delete(products: List<Product>, needsValorization: Boolean) {
+        lock.write { removeProducts(products) }.also { oldItems ->
+            listeners.forEach { it.onProductsUpdated(oldItems.map { it to it.copy(quantityIncrementCount = 0) }) }
+        }
+    }
+
     override fun getItems(): Collection<Item> = lock.read { items.values.toList() }
 
     override fun setItems(items: Collection<Item>,
@@ -112,6 +118,9 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
             items.remove(ean13)
         }
     }
+
+    private fun removeProducts(products: List<Product>) =
+            mutableListOf<Item>().apply { products.forEach { removeProduct(it.ean13)?.let { add(it) } } }
 
     private fun addOrUpdateProduct(product: Product, units: Int): Item {
         val newItem = Item.create(product, units)

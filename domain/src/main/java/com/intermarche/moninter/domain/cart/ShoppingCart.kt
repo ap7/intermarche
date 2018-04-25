@@ -25,6 +25,8 @@ interface ShoppingCart : Iterable<Item> {
 
     fun delete(product: Product, needsValorization: Boolean = true)
 
+    fun delete(products: List<Product>, needsValorization: Boolean = false)
+
     operator fun get(ean13: String): Item?
 
     fun contains(ean13: String): Boolean
@@ -50,6 +52,7 @@ interface ShoppingCart : Iterable<Item> {
         fun onProductUpdated(product: Product, previousQuantity: Int, newQuantity: Int)
         fun onClear()
         fun onReset(items: Collection<Item>)
+        fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>)
     }
 
 }

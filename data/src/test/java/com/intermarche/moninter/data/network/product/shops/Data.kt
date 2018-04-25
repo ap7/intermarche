@@ -46,7 +46,7 @@ class Data {
                                                           "1577919599",
                                                           null,
                                                           3)),
-                isDrive24Compatible = false,
+                isDrive24Compatible = true,
                 universeId = 159)
 
         val benefits = ShopLightJson(shopId = "PROMOTIONS",
@@ -96,7 +96,7 @@ class Data {
                               conditioning = "Le lot",
                               volume = 1,
                               initialPrice = 7.4100,
-                              pricePerUnit = 7.4100,
+                              pricePerUnit = 6.3100,
                               firstQuantityIncrement = 1,
                               quantityIncrement = 1,
                               maxQuantityIncrementCount = 3,

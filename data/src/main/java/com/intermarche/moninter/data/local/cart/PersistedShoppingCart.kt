@@ -41,6 +41,22 @@ class PersistedShoppingCart(private val shoppingCart: ShoppingCart,
         }
     }
 
+    override fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>) {
+        executor.execute {
+            oldToNewItems.map { (_, new) -> new }.also { newItems ->
+                productDao.insertOrUpdate(newItems.map { it.product.toProductEntity() })
+                newItems.partition { it.quantityIncrementCount == 0 }.also { (deletions, insertions) ->
+                    if (deletions.isNotEmpty()) {
+                        shoppingCartItemDao.delete(deletions.map { it.product.ean13 })
+                    }
+                    if (insertions.isNotEmpty()) {
+                        shoppingCartItemDao.insert(insertions.map { ShoppingCartItemEntity(it.product.ean13, it.quantityIncrementCount) })
+                    }
+                }
+            }
+        }
+    }
+
     override fun onClear() {
         executor.execute {
             shoppingCartItemDao.deleteAll()

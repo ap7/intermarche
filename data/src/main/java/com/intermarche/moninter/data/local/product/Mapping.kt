@@ -17,7 +17,7 @@ internal fun Product.toProductEntity() = ProductEntity(ean13 = ean13,
                                                        pricePerUnitLabel = priceUnitLabel,
                                                        imageUrl = imageUrl,
                                                        privateData = privateData,
-                                                       isCumbersome = false,
+                                                       isCumbersome = isCumbersome,
                                                        universeId = universeId)
 
 internal fun ProductEntity.toProduct() = Product(ean13 = ean13,
@@ -35,7 +35,7 @@ internal fun ProductEntity.toProduct() = Product(ean13 = ean13,
                                                  priceUnitLabel = pricePerUnitLabel,
                                                  imageUrl = imageUrl,
                                                  privateData = privateData,
-                                                 isCumbersome = false,
+                                                 isCumbersome = isCumbersome,
                                                  benefits = listOf(),
                                                  universeId = universeId)
 

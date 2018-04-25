@@ -670,7 +670,7 @@ class CheckoutViewModelTest {
         val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(),  userProfile, formModel, true, stringResource)
 
         //then
-        Truth.assertThat(viewModel.paymentSummary(Locale.FRANCE)).isEqualTo(expected)
+        Truth.assertThat(viewModel.paymentSummary()).isEqualTo(expected)
     }
 
     @Test
@@ -867,15 +867,16 @@ class CheckoutViewModelTest {
                        conditioning = "Conditionning ${random.nextInt(100)}",
                        volume = 1,
                        initialPrice = random.nextDouble(),
+                       pricePerUnit = random.nextDouble(),
                        firstQuantityIncrement = 1,
                        quantityIncrement = 1,
                        maxQuantityIncrementCount = 99,
                        stock = 5000,
                        type = PU,
                        priceUnitLabel = "€/Kilo",
-                       unitRatio = 1000,
                        imageUrl = null,
                        privateData = null,
+                       isCumbersome = false,
                        benefits = listOf(LoyaltyCardBenefit(AMOUNT, 1.0, 1.0, 99, ZonedDateTime.now().plusDays(1))),
                        universeId = 12)
     }

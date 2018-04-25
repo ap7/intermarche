@@ -48,7 +48,7 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
         return super.onOptionsItemSelected(item)
     }
 
-    private fun leaveFlow() {
+    protected fun leaveFlow() {
         injector.releaseCheckoutComponent()
         goTo(ShoppingCartActivity.createIntent(this).apply { addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP) })
         overridePendingTransition(0, R.anim.slide_to_right)

@@ -31,6 +31,10 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
                 }
     }
 
+    //****************************************//
+    //******* ShoppingCart delegation ********//
+    //****************************************//
+
     override fun addOrUpdate(product: Product,
                              units: Int,
                              needsValorization: Boolean): Item {
@@ -42,6 +46,15 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
         this.needsValorization = needsValorization
         shoppingCart.delete(product, needsValorization)
     }
+
+    override fun delete(products: List<Product>, needsValorization: Boolean) {
+        this.needsValorization = needsValorization
+        shoppingCart.delete(products)
+    }
+
+    //****************************************//
+    //****  OnShoppingCartChangeListener  ****//
+    //****************************************//
 
     override fun onProductAdded(product: Product, quantity: Int) {
         syncEvent(product, quantity)
@@ -66,10 +79,31 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
         //Do nothing since this is called right after sync
     }
 
+    override fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>) {
+        syncEvents(oldToNewItems)
+    }
+
+
+    //****************************************//
+    //*************  Private  ****************//
+    //****************************************//
+
     private fun syncEvent(product: Product, quantity: Int) {
         val event = Event(product.ean13, product.privateData, quantity, needsValorization)
         needsValorization = false
         syncer.newShoppingCartEvent(ShoppingCartEvent(event))
+    }
+
+    private fun syncEvents(oldToNewItems: Collection<Pair<Item, Item>>) {
+        val items = oldToNewItems.map { (old, new) ->
+            ShoppingCartEvent(Event(productId = new.product.ean13,
+                                    productPrivateData = new.product.privateData,
+                                    quantityDiff = new.quantityIncrementCount - old.quantityIncrementCount,
+                                    needsValorization = needsValorization))
+
+        }
+        needsValorization = false
+        syncer.newShoppingCartEvents(items)
     }
 }
 

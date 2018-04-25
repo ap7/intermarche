@@ -26,10 +26,6 @@ data class ProductJson(
 
     data class ProductTypeJson(val code: String, val value: String)
     data class UnitSalesPriceTypeJson(val code: String? = null, val value: String)
-    data class MeasureUnitJson(val code: String, @SerializedName("libelle") val label: String)
-    data class CountdownDiscountJson(@SerializedName("time_remaining") val countdown: Int, @SerializedName("type_ct_discount") val type: String)
-    data class LabelJson(@SerializedName("id") val id: String, @SerializedName("label") val label: String)
-    data class InfoJson(@SerializedName("id") val id: String, @SerializedName("picture") val picture: String)
     data class BenefitJson(@SerializedName("categorie") val category: String,
                            @SerializedName("type") val type: String,
                            @SerializedName("valeur") val value: Double?,

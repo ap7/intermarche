@@ -28,7 +28,7 @@ fun setPossibleValues(view: Spinner, possibleValues: List<Pair<Any, String>>) {
 @BindingAdapter(value = ["selectedValue", "selectedValueAttrChanged"], requireAll = false)
 fun bindSpinnerData(view: Spinner, newSelectedValue: Any?, changeListener: InverseBindingListener?) {
     view.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-        override fun onItemSelected(parent: AdapterView<*>, view: View, position: Int, id: Long) {
+        override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
             changeListener?.onChange()
         }
 

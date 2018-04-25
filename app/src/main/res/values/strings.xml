@@ -638,8 +638,11 @@
     <string name="account_profile_title">Mon profil</string>
     <string name="account_profile_lastname">Nom</string>
     <string name="account_profile_firstname">Prénom</string>
+    <string name="account_profile_phone">Numéro de téléphone fixe</string>
+    <string name="account_profile_cell_phone">Numéro de mobile</string>
     <string name="account_profile_gender">Civilité</string>
     <string name="account_profile_birthdate">Date de naissance</string>
+    <string name="account_profile_error_field_phones">"L'un des deux numéros de téléphone est obligatoire"</string>
     <string name="account_profile_cta">Enregistrer les modifications</string>
     <string name="account_profile_loyalty_warning_dialog_title">Association de carte</string>
     <string name="account_profile_loyalty_warning_dialog_msg">Votre carte de fidélité est rattachée à vos nom, prénom et date de naissance.

@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendAccountProfileViewTag
+import com.intermarche.moninter.ui.Field
 import com.intermarche.moninter.ui.Field.FirstNameField
 import com.intermarche.moninter.ui.Field.LastNameField
 import com.intermarche.moninter.ui.FormTextInputLayout
@@ -54,6 +55,8 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
     private val firstNameView by bindView<FormTextInputLayout>(R.id.account_profil_textinput_firstname)
     private val lastNameView by bindView<FormTextInputLayout>(R.id.account_profil_textinput_lastname)
     private val birthDateView by bindView<FormTextInputLayout>(R.id.account_profil_textinput_birthdate)
+    private val phoneView by bindView<FormTextInputLayout>(R.id.account_profil_textinput_phone)
+    private val cellPhoneView by bindView<FormTextInputLayout>(R.id.account_profil_textinput_cell_phone)
     private val submitButton by bindView<LoadingButton>(R.id.account_profil_save)
 
     @Inject lateinit var viewModel: AccountProfileViewModel
@@ -145,6 +148,43 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
             }
         }
 
+        val phonesValidation: (String?) -> Boolean = { !phoneView.isEmpty() || !cellPhoneView.isEmpty() }
+        phoneView.apply {
+            validator = { value, required ->
+                Field.CompositeField(Field.PhoneField(false, { viewModel.form.country }),
+                                     phonesValidation,
+                                     R.string.account_profile_error_field_phones).validate(value, required)
+            }
+            text = viewModel.form.phone
+            textChangeListener = {
+                viewModel.form.phone = it
+                cellPhoneView.validate(checkIfEmpty = true)
+                if (it.isEmpty()) {
+                    // Force validation to match cellPhoneView validation
+                    validate(checkIfEmpty = true)
+                }
+                showSubmitButton()
+            }
+        }
+
+        cellPhoneView.apply {
+            validator = { value, required ->
+                Field.CompositeField(Field.PhoneField(true, { viewModel.form.country }),
+                                     phonesValidation,
+                                     R.string.account_profile_error_field_phones).validate(value, required)
+            }
+            text = viewModel.form.cellPhone
+            textChangeListener = {
+                viewModel.form.cellPhone = it
+                phoneView.validate(checkIfEmpty = true)
+                if (it.isEmpty()) {
+                    // Force validation to match phoneView validation
+                    validate(checkIfEmpty = true)
+                }
+                showSubmitButton()
+            }
+        }
+
         val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
             viewModel.form.birthDate = DateFormatter.format(year, Month.of(monthOfYear + 1), dayOfMonth, locale)
             birthDateView.text = viewModel.form.birthDate
@@ -231,3 +271,4 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         birthDateView.isHintAnimationEnabled = true
     }
 }
+

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.management.preferences
 
 import android.app.Activity
 import android.os.Bundle
+import android.support.design.widget.CoordinatorLayout
 import android.support.design.widget.Snackbar
 import android.view.ViewGroup
 import com.intermarche.moninter.R
@@ -43,6 +44,7 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
     private val shareDetailsOptInView by unsafeLazy { findViewById<FormRadioGroupLayout>(R.id.full_form_optin_share_details).radioGroup }
     private val loadingDialog by lazy { loadingDialog() }
     private var snackbar: Snackbar? = null
+    private val coordinator by bindView<CoordinatorLayout>(R.id.notifications)
 
     private val formValidator = FormValidator()
 
@@ -132,7 +134,7 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
         loadingDialog.hide()
         snackbar = displaySnackbar(messageResId = throwable.toCommonErrorStringRes(isWriteOperation = true),
                                    duration = Snackbar.LENGTH_LONG,
-                                   view = rootView)
+                                   view = coordinator)
     }
 
     private fun submit() {
@@ -154,6 +156,11 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
      * Fragment callbacks
      * ****************************************/
     override fun onSmsOptinValidated() {
+        snackbar = displaySnackbar(
+                messageResId = R.string.preferences_notifications_saved,
+                duration = Snackbar.LENGTH_SHORT,
+                view = coordinator
+        )
         viewModel.refresh()
     }
 

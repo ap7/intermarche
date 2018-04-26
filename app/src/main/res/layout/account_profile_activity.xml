@@ -21,6 +21,7 @@
             android:orientation="vertical">
 
 
+            <!-- Gender -->
             <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/account_profil_textinput_gender"
                 android:layout_width="match_parent"
@@ -41,6 +42,7 @@
 
             </com.intermarche.moninter.ui.FormTextInputLayout>
 
+            <!-- First name -->
             <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/account_profil_textinput_firstname"
                 android:layout_width="match_parent"
@@ -61,6 +63,7 @@
                     android:maxLines="1"/>
             </com.intermarche.moninter.ui.FormTextInputLayout>
 
+            <!-- Last name -->
             <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/account_profil_textinput_lastname"
                 android:layout_width="match_parent"
@@ -82,6 +85,49 @@
 
             </com.intermarche.moninter.ui.FormTextInputLayout>
 
+            <!-- Phone -->
+            <com.intermarche.moninter.ui.FormTextInputLayout
+                android:id="@+id/account_profil_textinput_phone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
+
+                <android.support.design.widget.TextInputEditText
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/account_profile_phone"
+                    android:inputType="phone"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"/>
+
+            </com.intermarche.moninter.ui.FormTextInputLayout>
+
+            <!-- Cell phone -->
+            <com.intermarche.moninter.ui.FormTextInputLayout
+                android:id="@+id/account_profil_textinput_cell_phone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
+
+                <android.support.design.widget.TextInputEditText
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/account_profile_cell_phone"
+                    android:inputType="phone"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1"/>
+
+            </com.intermarche.moninter.ui.FormTextInputLayout>
+
+            <!-- Birthdate -->
             <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/account_profil_textinput_birthdate"
                 android:layout_width="match_parent"

@@ -6,6 +6,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.utils.Either
+import com.intermarche.moninter.utils.isOk
 import java.util.regex.Pattern
 
 sealed class Field<T> {
@@ -31,6 +32,16 @@ sealed class Field<T> {
             else -> {
                 value?.let { f(it) } ?: if (required) Either(false, R.string.signup_error_field_required) else Either.OK
             }
+        }
+    }
+
+    class CompositeField<T>(private val field: Field<T>,
+                            private val validate: (T?) -> Boolean,
+                            private val errorMessage: Int) : Field<T>() {
+        override fun validate(value: T?, required: Boolean): Either<Boolean, Int> {
+            field.validate(value, required).apply { if (!isOk) return this }
+            return if (validate(value)) Either.OK
+            else Either(false, errorMessage)
         }
     }
 

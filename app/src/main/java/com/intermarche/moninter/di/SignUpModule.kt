@@ -13,9 +13,8 @@ import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel
 import com.intermarche.moninter.ui.account.management.AccountCompletionViewModel
 import com.intermarche.moninter.ui.account.management.AccountCredentialsViewModel
-import com.intermarche.moninter.ui.account.management.AccountProfileViewModel
-import com.intermarche.moninter.ui.account.management.AccountProfileViewModel.AccountProfileFormModel
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModelFactory
+import com.intermarche.moninter.ui.account.management.profile.AccountProfileViewModel
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.ui.account.signup.OptinValue
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel
@@ -54,7 +53,7 @@ class SignUpModule {
     @Provides
     fun provideAccountProfileViewModel(accountService: AccountService,
                                        userProfile: UserProfile,
-                                       genders: List<Gender>): AccountProfileViewModel = AccountProfileViewModel(accountService, userProfile, AccountProfileFormModel(), genders)
+                                       genders: List<Gender>): AccountProfileViewModel = AccountProfileViewModel(accountService, userProfile, genders)
 
     @SignUpScope
     @Provides

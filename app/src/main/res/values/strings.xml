@@ -636,6 +636,8 @@
     <string name="account_register_connect">Créer mon compte</string>
 
     <string name="account_profile_title">Mon profil</string>
+    <string name="account_profile_company_name">Nom de la société</string>
+    <string name="account_profile_company_id">Siren</string>
     <string name="account_profile_lastname">Nom</string>
     <string name="account_profile_firstname">Prénom</string>
     <string name="account_profile_phone">Numéro de téléphone fixe</string>

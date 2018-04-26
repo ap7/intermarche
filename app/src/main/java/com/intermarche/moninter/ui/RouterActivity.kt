@@ -14,7 +14,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltySetupActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationActivity
-import com.intermarche.moninter.ui.account.management.AccountProfileActivity
+import com.intermarche.moninter.ui.account.management.profile.AccountProfileActivity
 import com.intermarche.moninter.ui.account.signin.LegacySignInActivity
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor

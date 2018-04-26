@@ -85,6 +85,12 @@
 
             </com.intermarche.moninter.ui.FormTextInputLayout>
 
+            <!-- Professional -->
+            <ViewStub android:id="@+id/account_profil_pro_stub"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout="@layout/account_profile_activity_include_pro"/>
+
             <!-- Phone -->
             <com.intermarche.moninter.ui.FormTextInputLayout
                 android:id="@+id/account_profil_textinput_phone"
@@ -128,27 +134,12 @@
             </com.intermarche.moninter.ui.FormTextInputLayout>
 
             <!-- Birthdate -->
-            <com.intermarche.moninter.ui.FormTextInputLayout
-                android:id="@+id/account_profil_textinput_birthdate"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/form_field_vertical_margin"
-                android:paddingEnd="@dimen/form_horizontal_margin"
-                android:paddingStart="@dimen/form_horizontal_margin"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
+            <ViewStub android:id="@+id/account_profil_individual_stub"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginTop="@dimen/form_field_vertical_margin"
+                      android:layout="@layout/account_profile_activity_include_individual"/>
 
-                <android.support.design.widget.TextInputEditText
-                    style="@style/AppTheme.TextAppearance.EditText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:clickable="true"
-                    android:cursorVisible="false"
-                    android:drawableEnd="@drawable/ic_calendar"
-                    android:focusable="true"
-                    android:hint="@string/account_profile_birthdate"
-                    android:maxLines="1"/>
-
-            </com.intermarche.moninter.ui.FormTextInputLayout>
 
             <com.intermarche.moninter.ui.widget.LoadingButton
                 android:id="@+id/account_profil_save"

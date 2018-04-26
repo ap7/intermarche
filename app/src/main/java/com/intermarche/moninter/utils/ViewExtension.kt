@@ -221,6 +221,13 @@ inline fun TypedArray.use(f: TypedArray.() -> Unit) {
     }
 }
 
+inline fun <T : TextInputLayout> T.applyWithoutHintAnimation(action: T.() -> Unit) {
+    val previousValue = isHintAnimationEnabled
+    isHintAnimationEnabled = false
+    action()
+    isHintAnimationEnabled = previousValue
+}
+
 // ViewGroup
 inline fun ViewGroup.forEachChild(f: (View) -> Unit) {
     (0 until childCount).forEach { f(getChildAt(it)) }

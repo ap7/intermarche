@@ -47,7 +47,7 @@
                   android:parentActivityName=".ui.account.management.AccountActivity"
                   android:theme="@style/AppTheme.NavigableActivity"/>
 
-        <activity android:name=".ui.account.management.AccountProfileActivity"
+        <activity android:name=".ui.account.management.profile.AccountProfileActivity"
                   android:label="@string/account_profile_title"
                   android:parentActivityName=".ui.account.management.AccountInfoActivity"
                   android:theme="@style/AppTheme.NavigableActivity"

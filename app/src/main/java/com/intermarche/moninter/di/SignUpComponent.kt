@@ -6,18 +6,18 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltySuccessActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
-import com.intermarche.moninter.ui.account.management.address.AccountAddressesActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionFragment
 import com.intermarche.moninter.ui.account.management.AccountCredentialsActivity
-import com.intermarche.moninter.ui.account.management.AccountProfileActivity
+import com.intermarche.moninter.ui.account.management.address.AccountAddressesActivity
+import com.intermarche.moninter.ui.account.management.profile.AccountProfileActivity
+import com.intermarche.moninter.ui.account.signup.SignUpCredentialsBaseActivity
 import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
 import com.intermarche.moninter.ui.account.signup.SignUpTypePartFragment
 import com.intermarche.moninter.ui.account.signup.SignUpTypeProBaseActivity
+import com.intermarche.moninter.ui.account.signup.SignUpTypeProBaseFragment
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpTypeActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpTypePartFragment
-import com.intermarche.moninter.ui.account.signup.SignUpCredentialsBaseActivity
-import com.intermarche.moninter.ui.account.signup.SignUpTypeProBaseFragment
 import dagger.Subcomponent
 
 @SignUpScope

@@ -22,7 +22,6 @@ import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.domain.account.UserAddresses
 import com.intermarche.moninter.domain.account.UserInfo
 import com.intermarche.moninter.utils.DateFormatter
-import com.intermarche.moninter.utils.nullIfEmpty
 import org.threeten.bp.LocalDate
 import timber.log.Timber
 
@@ -49,7 +48,7 @@ internal fun AccountJson.toAccount(genders: List<Account.Gender>, countries: Lis
             address = address,
             optins = optins?.toOptIns(),
             corporation = corporationLocal,
-            isPro = corporationLocal != null && birthDate != null,
+            isPro = corporationLocal != null,
             gender = genders.find { it.value == gender },
             isLoyaltyPending = isLoyaltyPending,
             loyaltyCard = if (loyaltyCardNumber == null) null else Account.LoyaltyCard(cardNumber = loyaltyCardNumber, storeId = loyaltyStoreId!!))

@@ -128,7 +128,7 @@
                 android:layout_height="wrap_content"
                 app:constraint_referenced_ids="delivery_time_slot_detail, delivery_slots_header, store_description
         ,delivery_store_icon, delivery_store_header, delivery_detail, delivery_title
-        ,delivery_icon"
+        ,delivery_icon, delivery_address_details, delivery_address_header"
                 tools:visibility="visible"/>
 
         </android.support.constraint.ConstraintLayout>

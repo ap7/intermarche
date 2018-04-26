@@ -8,11 +8,11 @@ import android.databinding.ObservableField
 import android.databinding.ObservableInt
 import android.graphics.Typeface
 import android.support.annotation.VisibleForTesting
-import android.text.Spannable
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
@@ -28,6 +28,7 @@ import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.android.setSpan
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
@@ -44,9 +45,16 @@ class CashbackViewModel(private val userProfile: UserProfile,
                 .append(when {
                             maxCashbackAmount == .0 -> context.getString(R.string.cashback_no_balance)
                             maxCashbackAmount > .0 -> {
-                                val balanceStr = context.getString(R.string.cashback_balance, PriceFormatter.format(Locale.getDefault(), maxCashbackAmount.toDouble()))
+                                val strRes = if (maxCashbackAmount >= 2.0) R.string.cashback_balance else R.string.cashback_balance_under_2
+                                val balanceStr = context.getString(strRes,
+                                                                   PriceFormatter.format(
+                                                                           locale = Locale.getDefault(),
+                                                                           currency = currency,
+                                                                           price = maxCashbackAmount,
+                                                                           round = true
+                                                                   ))
                                 SpannableString(balanceStr).apply {
-                                    setSpan(StyleSpan(Typeface.BOLD), 0, length - 1, Spannable.SPAN_INCLUSIVE_INCLUSIVE)
+                                    setSpan(StyleSpan(Typeface.BOLD))
                                 }
                             }
                             else -> context.getString(R.string.cashback_activate)

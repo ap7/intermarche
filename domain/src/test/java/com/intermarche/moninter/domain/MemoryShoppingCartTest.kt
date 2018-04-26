@@ -317,4 +317,16 @@ class MemoryShoppingCartTest {
                 .isEqualTo(listOf<ShoppingCart.Item>(product3, product2))
         expect.that(isEqual).isFalse()
     }
+
+    @Test
+    fun should_delete_items_from_cart() {
+        //given
+        (1..10).forEach { shoppingCart.add(pviProduct) }
+        //when
+        shoppingCart.delete(listOf(pviProduct), true)
+        //then
+        Truth.assertThat(shoppingCart.totalPrice).isEqualTo(0.0)
+        Truth.assertThat(shoppingCart.countTotal).isEqualTo(0)
+        Truth.assertThat(shoppingCart.count()).isEqualTo(0)
+    }
 }

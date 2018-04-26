@@ -7,6 +7,7 @@ import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.product.ProductEntityDao
 import com.intermarche.moninter.data.local.product.toProduct
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
@@ -35,7 +36,7 @@ class PersistedShoppingCartTest {
 
     @Rule
     @JvmField
-    val expect = Expect.create()
+    val expect: Expect = Expect.create()
 
     @Before
     fun before() {
@@ -99,7 +100,7 @@ class PersistedShoppingCartTest {
         persistedCart.add(newProduct(3))
 
         persistedCart.clear()
-        Truth.assertThat(cartItemDao.getAll().isEmpty())
+        Truth.assertThat(cartItemDao.getAll().isEmpty()).isTrue()
     }
 
     @Test
@@ -107,17 +108,49 @@ class PersistedShoppingCartTest {
         persistedCart.add(newProduct(1))
 
         persistedCart.clear()
-        Truth.assertThat(productDao.getAll().isNotEmpty())
+        Truth.assertThat(productDao.getAll().isNotEmpty()).isTrue()
     }
 
-
     @Test
-    fun should_delete_cart_item_when_update_to_zero() {
+    fun should_delete_cart_item() {
         val product = newProduct(1)
         persistedCart.add(product)
         persistedCart.delete(product)
 
-        Truth.assertThat(cartItemDao.getAll().isEmpty())
+        Truth.assertThat(cartItemDao.getAll().isEmpty()).isTrue()
+    }
+
+    @Test
+    fun should_delete_cart_items() {
+        //given
+        val product1 = newProduct(1)
+        val product2 = product1.copy(ean13 = "2")
+        val product3 = product1.copy(ean13 = "3")
+        persistedCart.add(product1)
+        persistedCart.add(product2)
+        persistedCart.add(product3)
+        //when
+        persistedCart.delete(listOf(product1, product2, product3))
+        //then
+        Truth.assertThat(cartItemDao.getAll().isEmpty()).isTrue()
+    }
+
+    @Test
+    fun should_update_cart_items() {
+        //given
+        val product1 = newProduct(1)
+        val product2 = product1.copy(ean13 = "2")
+        val product3 = product1.copy(ean13 = "3")
+        val oldToNewItems = listOf(ShoppingCart.Item(product1, 2.0, 1) to ShoppingCart.Item(product1, 4.0, 2),
+                                   ShoppingCart.Item(product2, 3.0, 1) to ShoppingCart.Item(product2, 6.0, 2),
+                                   ShoppingCart.Item(product3, 4.0, 1) to ShoppingCart.Item(product3, 8.0, 2))
+        //when
+        persistedCart.onProductsUpdated(oldToNewItems)
+
+        Truth.assertThat(cartItemDao.getAll().size).isEqualTo(3)
+        Truth.assertThat(cartItemDao.getAll().let { it[0].ean13 == "1" && it[0].shoppingCartQuantity == 2 }).isTrue()
+        Truth.assertThat(cartItemDao.getAll().let { it[1].ean13 == "2" && it[1].shoppingCartQuantity == 2 }).isTrue()
+        Truth.assertThat(cartItemDao.getAll().let { it[2].ean13 == "3" && it[2].shoppingCartQuantity == 2 }).isTrue()
     }
 }
 

@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository.Event
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.ShoppingCartEvent
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import org.threeten.bp.LocalDateTime
 import timber.log.Timber
 
 class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
@@ -31,9 +32,9 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
                 }
     }
 
-    //****************************************//
-    //******* ShoppingCart delegation ********//
-    //****************************************//
+    //================================================
+    // ShoppingCart delegation
+    //================================================
 
     override fun addOrUpdate(product: Product,
                              units: Int,
@@ -52,9 +53,9 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
         shoppingCart.delete(products)
     }
 
-    //****************************************//
-    //****  OnShoppingCartChangeListener  ****//
-    //****************************************//
+    //================================================
+    // OnShoppingCartChangeListener
+    //================================================
 
     override fun onProductAdded(product: Product, quantity: Int) {
         syncEvent(product, quantity)
@@ -79,14 +80,13 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
         //Do nothing since this is called right after sync
     }
 
-    override fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>) {
-        syncEvents(oldToNewItems)
+    override fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>, date: LocalDateTime) {
+        syncEvents(oldToNewItems, date)
     }
 
-
-    //****************************************//
-    //*************  Private  ****************//
-    //****************************************//
+    //================================================
+    // Private
+    //================================================
 
     private fun syncEvent(product: Product, quantity: Int) {
         val event = Event(product.ean13, product.privateData, quantity, needsValorization)
@@ -94,12 +94,13 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
         syncer.newShoppingCartEvent(ShoppingCartEvent(event))
     }
 
-    private fun syncEvents(oldToNewItems: Collection<Pair<Item, Item>>) {
+    private fun syncEvents(oldToNewItems: Collection<Pair<Item, Item>>, date: LocalDateTime) {
         val items = oldToNewItems.map { (old, new) ->
             ShoppingCartEvent(Event(productId = new.product.ean13,
                                     productPrivateData = new.product.privateData,
                                     quantityDiff = new.quantityIncrementCount - old.quantityIncrementCount,
-                                    needsValorization = needsValorization))
+                                    needsValorization = needsValorization,
+                                    date = date))
 
         }
         needsValorization = false

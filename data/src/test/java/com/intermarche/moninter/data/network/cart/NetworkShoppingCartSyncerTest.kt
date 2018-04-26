@@ -510,6 +510,35 @@ class NetworkShoppingCartSyncerTest {
     }
 
 
+    @Test
+    fun should_sync_multiple_events() {
+        //given
+        val date = LocalDateTime.now().toJson()
+        given(api.synchronize(ShoppingCartSynchronizeRequestJson(null,
+                                                                 emptyList(),
+                                                                 false)))
+                .willAnswer {
+                    Single.create<ShoppingCartJson> {
+                        it.onSuccess(ShoppingCartJson(date,
+                                                      emptyList(),
+                                                      null))
+                    }
+                }
+        given(api.synchronize(ShoppingCartSynchronizeRequestJson(LastSynchronizedShoppingCartJson(date, emptyList()),
+                                                                 listOf(event1, event2).map { it.toJson() },
+                                                                 true))).willAnswer { successResponse }
+
+        val observer = syncer.observeSynchronizedItems().test()
+        observer.assertValueCount(1)
+        //when
+        syncer.newShoppingCartEvents(listOf(ShoppingCartEvent(event1), ShoppingCartEvent(event2)))
+        //then
+        observer.assertValueCount(2)
+                .assertNotComplete()
+                .assertNoErrors()
+    }
+
+
     companion object {
         val event1 = Event("id1", "privateData1", 1, true)
         val event2 = Event("id2", "privateData2", 2, false)

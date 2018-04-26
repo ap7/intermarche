@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.cart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
+import org.threeten.bp.LocalDateTime
 
 interface ShoppingCart : Iterable<Item> {
     val totalPrice: Double
@@ -52,7 +53,7 @@ interface ShoppingCart : Iterable<Item> {
         fun onProductUpdated(product: Product, previousQuantity: Int, newQuantity: Int)
         fun onClear()
         fun onReset(items: Collection<Item>)
-        fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>)
+        fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>, date: LocalDateTime = LocalDateTime.now())
     }
 
 }

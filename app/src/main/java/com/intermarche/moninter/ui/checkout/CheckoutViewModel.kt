@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
+import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
@@ -23,6 +24,8 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.delivery.getFees
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.cart.UiUniverse
+import com.intermarche.moninter.ui.cart.toUiUniverse
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.unsafeLazy
@@ -30,6 +33,7 @@ import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
+import timber.log.Timber
 import java.util.Locale
 
 class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
@@ -37,6 +41,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                         private val shoppingCartSummary: ShoppingCartSummary,
                         private val shoppingCart: ShoppingCart,
                         private val userProfile: UserProfile,
+                        private val productCategoryRepository: ProductCategoryRepository,
                         val form: CheckoutFormModel,
                         var shouldResetCheckoutFlow: Boolean,
                         private val androidResources: AndroidResources) {
@@ -113,6 +118,14 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                 .map { orderPaymentRedirection = it }
                 .toCompletable()
     }
+
+    fun observeProductUniverses(): Single<List<UiUniverse>> = productCategoryRepository.observeUniverses()
+            .firstOrError()
+            .map { it.map { it.toUiUniverse() } }
+            .onErrorReturn {
+                Timber.e(it, "failed to fetch product universes")
+                emptyList()
+            }
 
 
     //================================================

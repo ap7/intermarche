@@ -165,14 +165,14 @@ class UsualProductsViewModel(
                 //list all available products grouped by universe
                 acc.apply {
                     productsGrouped[universe.id]?.let {
-                        add(UsualProductHeaderViewModel(resources.getString(R.string.usual_products_list_header, universe.name, it.size)))
+                        add(UsualProductHeaderViewModel(resources.getString(R.string.universe_products_list_header, universe.name, it.size)))
                         addAll(it.toUsualProductViewModel())
                     }
                 }
             }.apply {
                 with(productsWithoutUniverses.size) {
                     if (this > 0) {
-                        add(UsualProductHeaderViewModel(resources.getString(R.string.usual_products_list_header_other_categories, this)))
+                        add(UsualProductHeaderViewModel(resources.getString(R.string.universe_products_list_header_other_categories, this)))
                         addAll(productsWithoutUniverses.toUsualProductViewModel())
                     }
                 }

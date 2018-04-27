@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ext.rx.safeSubscribe
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.DeliverySlotPickerActivity
 import com.intermarche.moninter.ui.checkout.EmptyDeliveryView
@@ -118,9 +119,16 @@ class DeliveryDrive24Fragment : Fragment() {
 
     private fun initCumbersomeView(view: View) {
         if (viewModel.cumbersomeProducts.isNotEmpty()) {
-            viewManager.cumbersomeViewManager = CumbersomeViewManager(view = view.findViewById(R.id.delivery_cumbersome_products_list),
-                                                                      products = viewModel.cumbersomeProducts,
-                                                                      onDeleteProductsClicked = { showCumbersomeDeletionDialog() })
+            disposable += viewModel.observeProductUniverses()
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.mainThread())
+                    .safeSubscribe {
+                        viewManager.cumbersomeViewManager = CumbersomeViewManager(view = view.findViewById(R.id.delivery_cumbersome_products_list),
+                                                                                  products = viewModel.cumbersomeProducts,
+                                                                                  universes = it,
+                                                                                  onDeleteProductsClicked = { showCumbersomeDeletionDialog() })
+                    }
+
             viewManager.showCumbersomeView()
         } else {
             viewManager.hideCumbersomeView()

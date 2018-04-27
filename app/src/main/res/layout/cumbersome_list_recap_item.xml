@@ -6,10 +6,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:focusableInTouchMode="true"
+    android:paddingBottom="@dimen/value_8dp"
     android:paddingEnd="@dimen/value_24dp"
     android:paddingStart="@dimen/value_24dp"
-    android:paddingTop="@dimen/value_24dp"
-    >
+    android:paddingTop="@dimen/value_24dp">
 
     <!-- ORDER DETAILS -->
 
@@ -34,14 +34,12 @@
               app:layout_constraintStart_toStartOf="parent"
               app:layout_constraintTop_toBottomOf="@id/cumbersome_recap_img"/>
 
-    <com.intermarche.moninter.ui.widget.LoadingButton
+    <Button
         android:id="@+id/cumbersome_recap_delete_button"
         style="@style/AppTheme.Button.Borderless"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="@string/delivery_drive24_cumbersome_recap_delete_button"
-        android:textColor="@color/intermarche_red"
-        app:itm_spinner_color="@color/intermarche_red"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/cumbersome_recap_description"/>

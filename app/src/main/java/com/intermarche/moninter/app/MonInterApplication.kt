@@ -1,5 +1,8 @@
 package com.intermarche.moninter.app
 
+import com.batch.android.Batch
+import com.batch.android.BatchActivityLifecycleHelper
+import com.batch.android.Config
 import com.crashlytics.android.Crashlytics
 import com.crashlytics.android.core.CrashlyticsCore
 import com.intermarche.moninter.BuildConfig
@@ -27,6 +30,7 @@ class MonInterApplication : BuildTypeApplication() {
                                     .disabled(!BuildConfig.CRASHLYTICS_ENABLED)
                                     .build()
                     ).build())
+        Batch.setConfig(Config(BuildConfig.BATCH_API_KEY).setCanUseAdvertisingID(false))
         AndroidThreeTen.init(this)
         ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
@@ -44,6 +48,7 @@ class MonInterApplication : BuildTypeApplication() {
         fun init() {
             productCategoryRefreshStrategy.refreshProductCategories()
             registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
+            registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
         }
     }
 }

@@ -97,6 +97,7 @@
 
     <!-- Cashback -->
     <string name="cashback_activate">Utiliser mon solde fidélité</string>
+    <string name="cashback_balance_under_2">%1$s disponible</string>
     <string name="cashback_balance">%1$s disponibles</string>
     <string name="cashback_error_not_a_valid_amount">Veuillez renseigner un montant valide</string>
     <string name="cashback_error_not_enough_balance">Veuillez saisir un montant inférieur à votre solde</string>

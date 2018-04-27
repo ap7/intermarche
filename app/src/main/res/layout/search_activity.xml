@@ -103,5 +103,15 @@
             android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
             android:visibility="gone"/>
 
+        <!-- Suggestions layer -->
+        <FrameLayout
+            android:id="@+id/search_completion_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/white">
+            <!-- Empty layout for now, to emulate future completion behaviours, and
+            allow search/results toggle -->
+        </FrameLayout>
+
     </android.support.design.widget.CoordinatorLayout>
 </LinearLayout>

@@ -19,6 +19,7 @@ import android.view.ViewStub
 import android.view.animation.Animation
 import android.view.animation.Animation.AnimationListener
 import android.view.animation.Transformation
+import android.view.inputmethod.InputMethodManager
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.TextView
@@ -34,6 +35,10 @@ inline fun <reified T : View?> View.bindView(viewId: Int): Lazy<T> = unsafeLazy 
 // View
 fun View.hideKeyboard() {
     context.inputMethodManager.hideSoftInputFromWindow(windowToken, 0)
+}
+
+fun View.showKeyboard() {
+    context.inputMethodManager.toggleSoftInput(InputMethodManager.SHOW_FORCED, InputMethodManager.HIDE_IMPLICIT_ONLY)
 }
 
 fun View.removeOnClickListener() = setOnClickListener(null)

@@ -6,6 +6,7 @@ import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.support.v7.widget.SearchView
 import android.support.v7.widget.SearchView.OnQueryTextListener
+import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
 import com.intermarche.moninter.R
@@ -34,10 +35,12 @@ import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.showKeyboard
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -67,6 +70,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val searchButton by bindView<ImageButton>(R.id.search_toggle_button)
     private val searchTermsView by bindView<TextView>(R.id.search_terms)
+    private val completionLayout by bindView<ViewGroup>(R.id.search_completion_layout)
 
     private val filterDrawerManager by unsafeLazy {
         FilterDrawerManager(drawerLayout,
@@ -165,6 +169,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         disposables.clear()
         dialog?.dismiss()
         dialog = null
+        searchView.hideKeyboard()
         super.onPause()
     }
 
@@ -183,11 +188,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     override fun onBackPressed() {
         if (sortOrderDrawerManager.isDrawerOpen()) sortOrderDrawerManager.closeDrawer()
         else if (filterDrawerManager.isOpen()) filterDrawerManager.close()
+        else if (isSearchMode && searchTerms.isNotBlank()) setResultsMode(searchTerms, forceReload = false)
         else super.onBackPressed()
     }
 
     override fun onSupportNavigateUp(): Boolean {
-        finish()
+        onBackPressed()
         return true
     }
 
@@ -197,19 +203,24 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
      * *********************************************/
 
     fun setSearchMode() {
-        searchView.requestFocus()
         searchView.show()
+        searchView.requestFocus()
+        searchView.post { searchView.showKeyboard() }
         searchTermsView.go()
         shoppingCartView.go()
         searchButton.go()
         isSearchMode = true
+        completionLayout.show(true)
     }
 
-    fun setResultsMode(currentTerms: String) {
+    fun setResultsMode(currentTerms: String, forceReload: Boolean = true) {
+        completionLayout.go()
         currentFocus?.windowToken?.let { inputMethodManager.hideSoftInputFromWindow(it, 0) }
         searchView.clearFocus()
-        productListViewManager.onLoading()
-        viewModel.setSearchQuery(currentTerms)
+        if (forceReload || currentTerms != searchTerms) {
+            productListViewManager.onLoading()
+            viewModel.setSearchQuery(currentTerms)
+        }
         searchTermsView.text = "\"$currentTerms\""
         searchView.go()
         searchTermsView.show()

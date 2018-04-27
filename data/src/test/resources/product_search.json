@@ -57,6 +57,7 @@
           "infoBulle": "produit Bio"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 12
     },
     {
@@ -116,6 +117,7 @@
           "infoBulle": "Max Havelaar."
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -175,6 +177,7 @@
           "infoBulle": "Max Havelaar."
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -234,6 +237,7 @@
           "infoBulle": "A conserver au congélateur"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -293,6 +297,7 @@
           "infoBulle": "A conserver au congélateur"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -352,6 +357,7 @@
           "infoBulle": "A conserver au congélateur"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -411,6 +417,7 @@
           "infoBulle": "A conserver au congélateur"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -466,6 +473,7 @@
           "infoBulle": "produit Bio"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -525,6 +533,7 @@
           "infoBulle": "A conserver au congélateur"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -577,6 +586,7 @@
           "infoBulle": "produit Bio"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -629,6 +639,7 @@
           "infoBulle": "produit Bio"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -681,6 +692,7 @@
           "infoBulle": "produit Bio"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -740,6 +752,7 @@
           "infoBulle": "A conserver au congélateur"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -792,6 +805,7 @@
           "infoBulle": "produit Bio"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -844,6 +858,7 @@
           "infoBulle": "produit Bio"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -896,6 +911,7 @@
           "infoBulle": "produit Bio"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -948,6 +964,7 @@
           "infoBulle": "produit Bio"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -1000,6 +1017,7 @@
           "infoBulle": "produit Bio"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -1052,6 +1070,7 @@
           "infoBulle": "produit Bio"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     },
     {
@@ -1104,6 +1123,7 @@
           "infoBulle": "produit Bio"
         }
       ],
+      "compatibleConsigne": "true",
       "idUnivers": 13
     }
   ],

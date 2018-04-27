@@ -5,8 +5,7 @@ import com.intermarche.moninter.domain.cart.ObservableShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartModel
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.cart.asObservable
-import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.Product.ProductType.PU
+import com.intermarche.moninter.domain.product.Data
 import io.reactivex.observers.TestObserver
 import org.junit.Before
 import org.junit.Test
@@ -16,23 +15,9 @@ class ObservableShoppingCartTest {
 
     private lateinit var shoppingCart: ObservableShoppingCart
 
-    private val puProduct = Product(ean13 = "3571492480009",
-                                    brand = "labeyrie",
-                                    label = "Saumon fumé BIO",
-                                    conditioning = "La barquette de 4 tranches ",
-                                    volume = 130,
-                                    initialPrice = 7.43,
-                                    firstQuantityIncrement = 1,
-                                    quantityIncrement = 1,
-                                    maxQuantityIncrementCount = 99,
-                                    stock = 500,
-                                    type = PU,
-                                    priceUnitLabel = "€/Kilo",
-                                    unitRatio = 1000,
-                                    imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                                    privateData = "private data",
-                                    benefits = emptyList(),
-                                    universeId = 12)
+    private val data = Data()
+
+    private val puProduct = data.puProduct
 
     @Before
     fun before() {

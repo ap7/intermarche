@@ -22,6 +22,7 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.LocalDateTime
+import com.intermarche.moninter.domain.product.Data as ProductData
 
 @RunWith(MockitoJUnitRunner::class)
 class SyncedShoppingCartTest {
@@ -34,6 +35,7 @@ class SyncedShoppingCartTest {
     @Mock private lateinit var mockedItems: List<ShoppingCart.Item>
     private lateinit var syncedShoppingCart: SyncedShoppingCart
     private lateinit var networkBehavior: BehaviorSubject<NetworkInfo>
+    private val product = ProductData().puProduct
 
     @Before
     fun before() {
@@ -184,6 +186,46 @@ class SyncedShoppingCartTest {
         syncedShoppingCart.onClear()
         //then
         then(syncer).should(never()).clearShoppingCart("accountId")
+    }
+
+    @Test
+    fun should_update_items_trigger_sync() {
+        //given
+        val product1 = product.copy(ean13 = "1")
+        val product2 = product.copy(ean13 = "2")
+        val product3 = product.copy(ean13 = "3")
+
+        val oldToNewItems = listOf(ShoppingCart.Item(product1, 2.0, 1) to ShoppingCart.Item(product1, 4.0, 2),
+                                   ShoppingCart.Item(product2, 3.0, 4) to ShoppingCart.Item(product2, 0.75, 1),
+                                   ShoppingCart.Item(product3, 4.0, 3) to ShoppingCart.Item(product3, 8.0, 6))
+        val date = LocalDateTime.now()
+        val expected = listOf(
+                ShoppingCartSyncer.ShoppingCartEvent(ShoppingCartEventRepository.Event(productId = product1.ean13,
+                                                                                       productPrivateData = product1.privateData,
+                                                                                       quantityDiff = +1,
+                                                                                       needsValorization = false,
+                                                                                       date = date)),
+                ShoppingCartSyncer.ShoppingCartEvent(ShoppingCartEventRepository.Event(productId = product2.ean13,
+                                                                                       productPrivateData = product2.privateData,
+                                                                                       quantityDiff = -3,
+                                                                                       needsValorization = false,
+                                                                                       date = date)),
+                ShoppingCartSyncer.ShoppingCartEvent(ShoppingCartEventRepository.Event(productId = product3.ean13,
+                                                                                       productPrivateData = product3.privateData,
+                                                                                       quantityDiff = +3,
+                                                                                       needsValorization = false,
+                                                                                       date = date))
+        )
+        syncedShoppingCart = SyncedShoppingCart(shoppingCart,
+                                                networkInfoStream,
+                                                syncer,
+                                                userProfile,
+                                                lifecycleSyncer)
+        //when
+        syncedShoppingCart.onProductsUpdated(oldToNewItems, date)
+        //then
+        then(syncer).should(once()).newShoppingCartEvents(expected)
+
     }
 
 }

@@ -140,7 +140,7 @@ class ProductExtensionsTest {
     @Test
     fun should_format_price_label_with_unit_label() {
         //given
-        val product = defaultProduct.copy(initialPrice = 35.29, priceUnitLabel = "€/Kilo")
+        val product = defaultProduct.copy(pricePerUnit = 35.29, priceUnitLabel = "€/Kilo")
         val expected = "35,29 €/Kilo"
         //when
         val priceLabel = product.toPricePerUnitLabel(Locale.FRANCE)

@@ -217,7 +217,6 @@ class SearchViewModelTest {
                                                  label = "Saumon fumé BIO",
                                                  initialPrice = 7.43,
                                                  priceUnitLabel = "€/Kilo",
-                                                 unitRatio = 1000,
                                                  type = Product.ProductType.PU,
                                                  benefits = emptyList())
         given(productSearchRepository.searchProduct(any(), any())).will {

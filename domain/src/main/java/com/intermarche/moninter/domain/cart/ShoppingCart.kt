@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.cart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
+import org.threeten.bp.LocalDateTime
 
 interface ShoppingCart : Iterable<Item> {
     val totalPrice: Double
@@ -24,6 +25,8 @@ interface ShoppingCart : Iterable<Item> {
     fun addOrUpdate(product: Product, units: Int, needsValorization: Boolean = false): Item
 
     fun delete(product: Product, needsValorization: Boolean = true)
+
+    fun delete(products: List<Product>, needsValorization: Boolean = false)
 
     operator fun get(ean13: String): Item?
 
@@ -50,6 +53,7 @@ interface ShoppingCart : Iterable<Item> {
         fun onProductUpdated(product: Product, previousQuantity: Int, newQuantity: Int)
         fun onClear()
         fun onReset(items: Collection<Item>)
+        fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>, date: LocalDateTime = LocalDateTime.now())
     }
 
 }

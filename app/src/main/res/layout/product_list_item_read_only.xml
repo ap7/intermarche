@@ -44,7 +44,7 @@
         app:layout_constraintEnd_toStartOf="@+id/guideline_vertical_image_end"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:background="@android:color/black"/>
+        tools:src="@android:drawable/ic_menu_gallery"/>
 
     <TextView
         android:id="@+id/order_product_volume"
@@ -81,7 +81,6 @@
     <include android:id="@+id/order_product_benefit"
              style="@style/AppTheme.Benefit"
              layout="@layout/benefit_view"
-             android:visibility="invisible"
              app:layout_constraintBottom_toBottomOf="parent"
              app:layout_constraintStart_toStartOf="@+id/order_product_description"/>
 

@@ -7,6 +7,8 @@ interface ShoppingCartEventRepository {
 
     fun newEvent(event: Event)
 
+    fun newEvents(events: List<Event>)
+
     fun observePendingEvents(): Observable<List<Event>>
 
     fun deleteEvents(events: Collection<Event>)

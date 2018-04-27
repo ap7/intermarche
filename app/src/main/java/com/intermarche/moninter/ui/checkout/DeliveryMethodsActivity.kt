@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.checkout.drive24.DeliveryDrive24Fragment
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -11,9 +12,11 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import javax.inject.Inject
 
-class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_activity) {
+class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_activity), DeliveryDrive24Fragment.Callbacks {
 
     companion object {
+        private const val INSTRUCTIONS_REQUEST_CODE = 1601
+        const val CUMBERSOME_DELETION_RESULT_CODE = 600
         fun createIntent(source: Context) = source.intentFor<DeliveryMethodsActivity>()
     }
 
@@ -37,6 +40,11 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                            isDisplayingCartSummary = true) { validateDeliveryMethod() }
     }
 
+    override fun onPause() {
+        dialog?.dismiss()
+        super.onPause()
+    }
+
     override fun onSupportNavigateUp(): Boolean {
         injector.releaseCheckoutComponent()
         return finish().let { true }
@@ -52,7 +60,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         val validationResult = viewModel.validateDeliveryMethod(accessMode)
         if (validationResult.value) {
             viewModel.updateDeliveryMethod(viewModel.deliveryMethods[accessMode]!!)
-            goTo(CheckoutInstructionsActivity.createIntent(this@DeliveryMethodsActivity))
+            goTo(CheckoutInstructionsActivity.createIntent(this@DeliveryMethodsActivity), INSTRUCTIONS_REQUEST_CODE)
         } else {
             dialog = showAlertDialog {
                 setTitle(R.string.delivery_fragment_validation_err_dialog_title)
@@ -63,8 +71,9 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         }
     }
 
-    override fun onPause() {
-        dialog?.dismiss()
-        super.onPause()
+    override fun onCumbersomeDeletionClicked() {
+        viewModel.deleteCumbersomeProducts()
+        leaveFlow(CUMBERSOME_DELETION_RESULT_CODE)
     }
+
 }

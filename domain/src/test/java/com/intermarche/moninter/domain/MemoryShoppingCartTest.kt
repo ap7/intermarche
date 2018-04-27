@@ -8,9 +8,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartModel
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.cart.isEqualTo
-import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.Product.ProductType.PU
-import com.intermarche.moninter.domain.product.Product.ProductType.PVI
+import com.intermarche.moninter.domain.product.Data
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.utils.fullMock
 import io.reactivex.observers.TestObserver
@@ -23,43 +21,12 @@ class MemoryShoppingCartTest {
     @Rule
     @JvmField
     val expect: Expect = Expect.create()
+    private val data = Data()
 
     private lateinit var shoppingCart: ShoppingCart
-    private val puProduct = Product(ean13 = "3571492480009",
-                                    brand = "labeyrie",
-                                    label = "Saumon fumé BIO",
-                                    conditioning = "La barquette de 4 tranches ",
-                                    volume = 130,
-                                    initialPrice = 7.43,
-                                    firstQuantityIncrement = 1,
-                                    quantityIncrement = 1,
-                                    maxQuantityIncrementCount = 99,
-                                    stock = 500,
-                                    type = PU,
-                                    priceUnitLabel = "€/Kilo",
-                                    unitRatio = 1000,
-                                    imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                                    privateData = "private data",
-                                    benefits = emptyList(),
-                                    universeId = 12)
+    private val puProduct = data.puProduct.copy(benefits = emptyList())
 
-    private val pviProduct = Product(ean13 = "3571492480010",
-                                     brand = null,
-                                     label = "Pomme tentation",
-                                     conditioning = "La portion à la demande à partir de 500g",
-                                     volume = 500,
-                                     initialPrice = 3.99,
-                                     firstQuantityIncrement = 500,
-                                     quantityIncrement = 200,
-                                     maxQuantityIncrementCount = 5000,
-                                     stock = 50000,
-                                     type = PVI,
-                                     priceUnitLabel = "€/Kilo",
-                                     unitRatio = 1000,
-                                     imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480010.jpg",
-                                     privateData = "private data",
-                                     benefits = emptyList(),
-                                     universeId = 12)
+    private val pviProduct = data.pviProduct.copy(benefits = emptyList())
 
     @Before
     fun before() {
@@ -349,5 +316,17 @@ class MemoryShoppingCartTest {
         val isEqual = listOf<ShoppingCart.Item>(product1, product2, product3)
                 .isEqualTo(listOf<ShoppingCart.Item>(product3, product2))
         expect.that(isEqual).isFalse()
+    }
+
+    @Test
+    fun should_delete_items_from_cart() {
+        //given
+        (1..10).forEach { shoppingCart.add(pviProduct) }
+        //when
+        shoppingCart.delete(listOf(pviProduct), true)
+        //then
+        Truth.assertThat(shoppingCart.totalPrice).isEqualTo(0.0)
+        Truth.assertThat(shoppingCart.countTotal).isEqualTo(0)
+        Truth.assertThat(shoppingCart.count()).isEqualTo(0)
     }
 }

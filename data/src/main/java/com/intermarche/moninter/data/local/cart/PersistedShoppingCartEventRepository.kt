@@ -23,6 +23,10 @@ class ReactivePersistedShoppingCartEventRepository(private val dao: ShoppingCart
         eventsStream.onNext(dao.insertAndGet(event.toEventEntity()).map { it.toEvent() })
     }
 
+    override fun newEvents(events: List<Event>) {
+        eventsStream.onNext(dao.insertAllAndGet(events.map { it.toEventEntity() }).map { it.toEvent() })
+    }
+
     override fun observePendingEvents(): Observable<List<Event>> = eventsStream.startWith(Single.create<List<Event>> {
         if (!it.isDisposed) it.onSuccess(dao.getEvents().map { it.toEvent() })
     }.toObservable().subscribeOn(ItmSchedulers.io()))

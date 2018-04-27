@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCart.OnShoppingCartChangeListener
 import com.intermarche.moninter.domain.product.Product
+import org.threeten.bp.LocalDateTime
 import java.util.concurrent.Executor
 
 class PersistedShoppingCart(private val shoppingCart: ShoppingCart,
@@ -37,6 +38,22 @@ class PersistedShoppingCart(private val shoppingCart: ShoppingCart,
                 val item = get(product.ean13)!!
                 productDao.insertOrUpdate(product.toProductEntity())
                 shoppingCartItemDao.insert(ShoppingCartItemEntity(item.product.ean13, item.quantityIncrementCount))
+            }
+        }
+    }
+
+    override fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>, date: LocalDateTime) {
+        executor.execute {
+            oldToNewItems.map { (_, new) -> new }.also { newItems ->
+                productDao.insertOrUpdate(newItems.map { it.product.toProductEntity() })
+                newItems.partition { it.quantityIncrementCount == 0 }.also { (deletions, insertions) ->
+                    if (deletions.isNotEmpty()) {
+                        shoppingCartItemDao.delete(deletions.map { it.product.ean13 })
+                    }
+                    if (insertions.isNotEmpty()) {
+                        shoppingCartItemDao.insert(insertions.map { ShoppingCartItemEntity(it.product.ean13, it.quantityIncrementCount) })
+                    }
+                }
             }
         }
     }

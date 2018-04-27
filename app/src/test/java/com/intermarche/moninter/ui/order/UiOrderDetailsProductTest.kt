@@ -120,8 +120,7 @@ class UiOrderDetailsProductTest {
         //given
         val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PVI,
                                                                                    firstQuantityIncrement = 500,
-                                                                                   quantityIncrement = 250,
-                                                                                   unitRatio = 1000),
+                                                                                   quantityIncrement = 250),
                                          quantityIncrementCount = 5)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1,5kg")
@@ -132,8 +131,7 @@ class UiOrderDetailsProductTest {
         //given
         val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PVI,
                                                                                    firstQuantityIncrement = 500,
-                                                                                   quantityIncrement = 250,
-                                                                                   unitRatio = 1000),
+                                                                                   quantityIncrement = 250),
                                          quantityIncrementCount = 1)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("500g")
@@ -144,8 +142,7 @@ class UiOrderDetailsProductTest {
         //given
         val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PVI,
                                                                                    firstQuantityIncrement = 500,
-                                                                                   quantityIncrement = 250,
-                                                                                   unitRatio = 1000),
+                                                                                   quantityIncrement = 250),
                                          quantityIncrementCount = 3)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1kg")

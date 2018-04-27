@@ -11,7 +11,6 @@ import android.view.Menu
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.PaymentActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
@@ -42,7 +41,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     @Inject
     lateinit var paymentViewModelFactory: PaymentViewModelFactory
 
-    lateinit var paymentViewModel: PaymentViewModel
+    private lateinit var paymentViewModel: PaymentViewModel
     lateinit var viewManager: PaymentViewManager
     private val disposables = CompositeDisposable()
     private var dialog: AlertDialog? = null

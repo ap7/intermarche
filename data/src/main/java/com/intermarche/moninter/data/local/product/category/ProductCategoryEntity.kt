@@ -7,10 +7,10 @@ import android.arch.persistence.room.Index
 import android.arch.persistence.room.PrimaryKey
 
 @Entity(tableName = "product_category",
-        foreignKeys = arrayOf(ForeignKey(entity = ProductCategoryEntity::class,
-                                         parentColumns = arrayOf("category_id"),
-                                         childColumns = arrayOf("parent_category_id"))),
-        indices = arrayOf(Index("parent_category_id"), Index("sequence")))
+        foreignKeys = [ForeignKey(entity = ProductCategoryEntity::class,
+                                  parentColumns = ["category_id"],
+                                  childColumns = ["parent_category_id"])],
+        indices = [Index("parent_category_id"), Index("sequence")])
 data class ProductCategoryEntity(
         @PrimaryKey @ColumnInfo(name = "category_id") val categoryId: Int,
         @ColumnInfo(name = "name") val name: String,

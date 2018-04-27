@@ -55,7 +55,7 @@ internal fun decoratePrice(price: Double, locale: Locale, currency: Currency, re
 }
 
 fun Product.toPricePerUnitLabel(locale: Locale): String {
-    return "${PriceFormatter.format(locale, measureUnitCalculated.price)} $priceUnitLabel"
+    return "${PriceFormatter.format(locale, pricePerUnit)} $priceUnitLabel"
 }
 
 fun Product.toVolumeLabel(locale: Locale = Locale.getDefault()): String? {

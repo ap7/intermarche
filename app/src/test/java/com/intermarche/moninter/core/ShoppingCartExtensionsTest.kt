@@ -94,8 +94,7 @@ class ShoppingCartExtensionsTest {
         //given
         val product = product.copy(type = Product.ProductType.PVI,
                                    firstQuantityIncrement = 500,
-                                   quantityIncrement = 250,
-                                   unitRatio = 1000)
+                                   quantityIncrement = 250)
         val quantity = 1500
         //then
         Truth.assertThat(product.formatQuantity(quantity, Locale.FRANCE)).isEqualTo("1,5kg")
@@ -106,8 +105,7 @@ class ShoppingCartExtensionsTest {
         //given
         val product = product.copy(type = Product.ProductType.PVI,
                                    firstQuantityIncrement = 500,
-                                   quantityIncrement = 250,
-                                   unitRatio = 1000)
+                                   quantityIncrement = 250)
         val quantity = 500
         //then
         Truth.assertThat(product.formatQuantity(quantity, Locale.FRANCE)).isEqualTo("500g")
@@ -118,8 +116,7 @@ class ShoppingCartExtensionsTest {
         //given
         val product = product.copy(type = Product.ProductType.PVI,
                                    firstQuantityIncrement = 500,
-                                   quantityIncrement = 250,
-                                   unitRatio = 1000)
+                                   quantityIncrement = 250)
         val quantity = 1000
         //then
         Truth.assertThat(product.formatQuantity(quantity, Locale.FRANCE)).isEqualTo("1kg")
@@ -166,8 +163,7 @@ class ShoppingCartExtensionsTest {
         //given
         val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PVI,
                                                                                    firstQuantityIncrement = 500,
-                                                                                   quantityIncrement = 250,
-                                                                                   unitRatio = 1000),
+                                                                                   quantityIncrement = 250),
                                          units = 5)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1,5kg")
@@ -178,8 +174,7 @@ class ShoppingCartExtensionsTest {
         //given
         val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PVI,
                                                                                    firstQuantityIncrement = 500,
-                                                                                   quantityIncrement = 250,
-                                                                                   unitRatio = 1000),
+                                                                                   quantityIncrement = 250),
                                          units = 1)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("500g")
@@ -190,8 +185,7 @@ class ShoppingCartExtensionsTest {
         //given
         val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PVI,
                                                                                    firstQuantityIncrement = 500,
-                                                                                   quantityIncrement = 250,
-                                                                                   unitRatio = 1000),
+                                                                                   quantityIncrement = 250),
                                             units = 3)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1kg")

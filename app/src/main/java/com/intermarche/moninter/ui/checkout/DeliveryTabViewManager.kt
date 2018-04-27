@@ -10,13 +10,13 @@ import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.unsafeLazy
 
-class DeliveryTabViewManager(private val view: View,
+open class DeliveryTabViewManager(private val view: View,
                              private val slotInfoView: SlotInfoView,
-                             private val emptyView: EmptyDeliveryView,
+                             protected val emptyView: EmptyDeliveryView,
                              private val storeInfoViewManager: StoreInfoViewManager? = null) {
 
-    private val subtitleView by unsafeLazy { view.findViewById<TextView>(R.id.delivery_title) }
-    private val filledViewGroup by unsafeLazy { view.findViewById<Group>(R.id.delivery_filled_view_group) }
+    protected val subtitleView by unsafeLazy { view.findViewById<TextView>(R.id.delivery_title) }
+    protected val filledViewGroup by unsafeLazy { view.findViewById<Group>(R.id.delivery_filled_view_group) }
 
     fun setSubtitle(subtitle: String) {
         subtitleView.text = subtitle

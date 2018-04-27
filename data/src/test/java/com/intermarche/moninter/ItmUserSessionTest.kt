@@ -5,6 +5,7 @@ import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.account.signin.LegacySignInService
 import com.intermarche.moninter.data.network.cart.MemoryShoppingCartEventRepository
+import com.intermarche.moninter.data.network.product.Data
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.Account
@@ -15,9 +16,6 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.add
-import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.Product.ProductType.PU
-import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.given
@@ -49,45 +47,10 @@ class ItmUserSessionTest {
     @Rule
     @JvmField
     val expect: Expect = Expect.create()
+    private val data = Data()
 
-    companion object {
-        private val puProduct = Product(ean13 = "3571492480009",
-                                        brand = "labeyrie",
-                                        label = "Saumon fumé BIO",
-                                        conditioning = "La barquette de 4 tranches ",
-                                        volume = 130,
-                                        initialPrice = 7.43,
-                                        firstQuantityIncrement = 1,
-                                        quantityIncrement = 1,
-                                        maxQuantityIncrementCount = 99,
-                                        stock = 500,
-                                        type = PU,
-                                        priceUnitLabel = "€/Kilo",
-                                        unitRatio = 1000,
-                                        imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
-                                        privateData = "private data",
-                                        benefits = emptyList(),
-                                        universeId = 12)
-
-        private val pviProduct = Product(ean13 = "3571492480010",
-                                         brand = null,
-                                         label = "Pomme tentation",
-                                         conditioning = "La portion à la demande à partir de 500g",
-                                         volume = 1,
-                                         initialPrice = 3.99,
-                                         firstQuantityIncrement = 500,
-                                         quantityIncrement = 200,
-                                         maxQuantityIncrementCount = 5000,
-                                         stock = 50000,
-                                         type = PVI,
-                                         priceUnitLabel = "€/Kilo",
-                                         unitRatio = 1000,
-                                         imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480010.jpg",
-                                         privateData = "private data",
-                                         benefits = emptyList(),
-                                         universeId = 12)
-    }
-
+    private val puProduct = data.domain.puProduct
+    private val pviProduct = data.domain.pviProduct
 
     private val preferencesStorage = MemoryPreferencesStorage()
 

@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
@@ -24,6 +25,7 @@ import com.intermarche.moninter.domain.store.delivery.getFees
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -33,7 +35,7 @@ import java.util.Locale
 class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                         private val checkoutRepository: CheckoutRepository,
                         private val shoppingCartSummary: ShoppingCartSummary,
-                        shoppingCart: ShoppingCart,
+                        private val shoppingCart: ShoppingCart,
                         private val userProfile: UserProfile,
                         val form: CheckoutFormModel,
                         var shouldResetCheckoutFlow: Boolean,
@@ -47,6 +49,15 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
             if (containsKey(AccessMode.SHIPPING)) add(AccessMode.SHIPPING)
         }
     }.toList()
+
+    val cumbersomeProducts: List<ShoppingCart.Item> by unsafeLazy {
+        checkoutMethods.cartSnapshot.let {
+            when (it) {
+                is SynchronizedItems.Empty -> emptyList()
+                is SynchronizedItems.FilledSynchronizedItems -> it.items.extractCumbersome()
+            }
+        }
+    }
 
     private val deliverySlotObservable = BehaviorSubject.create<TimeSlotInfo>()
 
@@ -107,7 +118,6 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     //================================================
     // Form update
     //================================================
-
     fun updateSlot(method: AccessMode, timeSlot: DeliveryMethod.TimeSlot) {
         fees = deliveryMethods[method]!!.getFees(timeSlot)
         TimeSlotInfo(method, timeSlot, fees.map { it.toUiFee(androidResources) }).let {
@@ -124,7 +134,9 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
         form.pickedDeliveryMethod = deliveryMethod
     }
 
-    fun paymentSummary(locale: Locale = Locale.getDefault()): UiPaymentSummary = UiPaymentSummary(paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(androidResources) })
+    fun paymentSummary(): UiPaymentSummary {
+        return UiPaymentSummary(paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(androidResources) })
+    }
 
     fun orderSummary(locale: Locale = Locale.getDefault()): UiOrderSummary? = orderRecap?.let {
         UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, it.orderNumber),
@@ -136,6 +148,10 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                        storeLabel = form.driveStore.tradeNameLabel,
                        storeAddressLabel = form.driveStore.fullAddress,
                        paymentOptionLabel = form.paymentMethod!!.label)
+    }
+
+    fun deleteCumbersomeProducts() {
+        if (cumbersomeProducts.isNotEmpty()) shoppingCart.delete(cumbersomeProducts.map { it.product }, true)
     }
 
     fun cartFooter(locale: Locale = Locale.getDefault()): UiCartFooter = shoppingCartSummary.toUiShoppingCartSummary(androidResources, locale)
@@ -207,6 +223,10 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
 }
 
 internal fun DeliveryMethod.isAvailable(amountCart: Double): Boolean = minAmount <= amountCart
+
+fun Collection<ShoppingCart.Item>.extractCumbersome(): List<ShoppingCart.Item> {
+    return filter { it.product.isCumbersome }
+}
 
 data class UiPaymentSummary(val paymentOptions: List<UiPaymentOption>)
 

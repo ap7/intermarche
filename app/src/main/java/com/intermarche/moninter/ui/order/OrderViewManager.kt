@@ -3,7 +3,12 @@ package com.intermarche.moninter.ui.order
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
+import android.text.Spannable
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.decorateLabel
+import com.intermarche.moninter.core.decoratePrice
+import com.intermarche.moninter.core.decoratePriceBeforeDiscount
+import com.intermarche.moninter.core.quantityLabel
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.core.toStatusColorRes
@@ -11,6 +16,7 @@ import com.intermarche.moninter.core.toStatusLabel
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.order.isActive
+import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
@@ -33,9 +39,9 @@ class OrderViewManager(private val view: RecyclerView,
                 Binder(R.id.type_order_details_recap_item,
                        R.layout.order_details_list_recap_item,
                        { view -> OrderDetailsRecapView(view, onCancelOrderClicked, onAddReminderClicked) }),
-                Binder(R.id.type_order_details_product_item,
-                       R.layout.order_details_product_list_item,
-                       { view -> OrderDetailsProductView(view) })
+                Binder(R.id.type_read_only_product_item,
+                       R.layout.product_list_item_read_only,
+                       { view -> ReadOnlyProductView(view) })
         )).also { view.adapter = it }
     }
 
@@ -92,18 +98,18 @@ fun OrderPlaced.toUiOrderDetailsRecap(resources: AndroidResources,
                             canHaveEventReminder = canHaveReminder)
 
 fun OrderPlaced.toProductList(locale: Locale = Locale.getDefault(),
-                              resources: AndroidResources): List<UiOrderDetailsProduct> = items.map { it.toProduct(locale, currency, resources) }
+                              resources: AndroidResources): List<UiReadOnlyProduct> = items.map { it.toProduct(locale, currency, resources) }
 
-fun OrderPlaced.Item.toProduct(locale: Locale, currency: Currency, resources: AndroidResources): UiOrderDetailsProduct {
-    return UiOrderDetailsProduct(product = product,
-                                 description = decorateLabel,
-                                 imageUrl = imageUrl,
-                                 totalPriceLabel = decorateTotalPrice(resources, locale, currency),
-                                 totalInitialPriceLabel = decoratePriceBeforeDiscount(locale, currency),
-                                 quantityLabel = getQuantityLabel(locale),
-                                 locale = locale,
-                                 currency = currency,
-                                 resources = resources)
+fun OrderPlaced.Item.toProduct(locale: Locale, currency: Currency, resources: AndroidResources): UiReadOnlyProduct {
+    return UiReadOnlyProduct(product = product,
+                             description = decorateLabel,
+                             imageUrl = imageUrl,
+                             totalPriceLabel = decorateTotalPrice(resources, locale, currency),
+                             totalInitialPriceLabel = decoratePriceBeforeDiscount(locale, currency),
+                             quantityLabel = getQuantityLabel(locale),
+                             locale = locale,
+                             currency = currency,
+                             resources = resources)
 }
 
 
@@ -119,4 +125,19 @@ internal val OrderPlaced.canHaveReminder: Boolean
 private val dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM 'à' HH:mm")
 internal fun OrderPlaced.toCreationDateTimeLabel(locale: Locale = Locale.getDefault()): String {
     return creationDateTime.format(dateTimeFormatter.withLocale(locale)).capitalize()
+}
+
+fun OrderPlaced.Item.getQuantityLabel(locale: Locale): String = product?.let { quantityLabel(it, quantityIncrementCount, locale) }
+        ?: quantityIncrementCount.toString()
+
+val OrderPlaced.Item.decorateLabel: CharSequence
+    get() = decorateLabel(label, brand)
+
+fun OrderPlaced.Item.decorateTotalPrice(resources: AndroidResources, locale: Locale, currency: Currency): Spannable {
+    return decoratePrice(product?.computePrice(quantityIncrementCount)
+                                                               ?: price, locale, currency, resources, product)
+}
+
+fun OrderPlaced.Item.decoratePriceBeforeDiscount(locale: Locale, currency: Currency): Spannable? {
+    return product?.decoratePriceBeforeDiscount(locale, currency, quantityIncrementCount)
 }

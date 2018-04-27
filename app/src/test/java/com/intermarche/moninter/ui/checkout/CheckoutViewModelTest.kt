@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
@@ -33,6 +34,9 @@ import com.intermarche.moninter.utils.deepMock
 import com.intermarche.moninter.utils.fullMock
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.then
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import org.junit.Before
@@ -47,6 +51,7 @@ import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZonedDateTime
 import java.util.Locale
 import java.util.Random
+import com.intermarche.moninter.ui.product.Data as ProductData
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
@@ -57,6 +62,7 @@ class CheckoutViewModelTest {
                                                        Store.AccessMode.SHIPPING to fullMock(),
                                                        Store.AccessMode.DRIVE24 to fullMock(),
                                                        Store.AccessMode.PICKUP to fullMock()))
+    private val product = ProductData().domain.product
     @Mock private lateinit var shoppingCartSummary: ShoppingCartSummary
     @Mock private lateinit var shoppingCart: ShoppingCart
     @Mock private lateinit var userProfile: UserProfile
@@ -70,13 +76,150 @@ class CheckoutViewModelTest {
                                                                                                          isLoyaltyActive = false,
                                                                                                          deliveryMethods = deliveryMethod)
 
+    private val itemsWithCumbersome = listOf(Item(product = product.copy(ean13 = "1", isCumbersome = false), price = 10.0, quantityIncrementCount = 3),
+                                             Item(product = product.copy(ean13 = "2", isCumbersome = true), price = 10.0, quantityIncrementCount = 2),
+                                             Item(product = product.copy(ean13 = "3", isCumbersome = false), price = 10.0, quantityIncrementCount = 4))
+    private val itemsWithoutCumbersome = listOf(Item(product = product.copy(ean13 = "1", isCumbersome = false), price = 10.0, quantityIncrementCount = 3),
+                                                Item(product = product.copy(ean13 = "2", isCumbersome = false), price = 10.0, quantityIncrementCount = 2),
+                                                Item(product = product.copy(ean13 = "3", isCumbersome = false), price = 10.0, quantityIncrementCount = 4))
+
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)
         given(userProfile.getAccount()).willAnswer { userAccount }
-        viewModel = CheckoutViewModel(checkoutMethod, checkoutRepository, shoppingCartSummary, shoppingCart, userProfile, formModel, true, stringResource)
+        viewModel = CheckoutViewModel(checkoutMethod,
+                                      checkoutRepository,
+                                      shoppingCartSummary,
+                                      shoppingCart,
+                                      userProfile,
+                                      formModel,
+                                      true,
+                                      stringResource)
     }
 
+    @Test
+    fun should_extract_cumbersome_items_from_list() {
+        // given
+        val expected = listOf(Item(product = product.copy(ean13 = "2", isCumbersome = true), price = 10.0, quantityIncrementCount = 2))
+        //then
+        Truth.assertThat(itemsWithCumbersome.extractCumbersome()).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_cumbersome_items_be_empty() {
+        // given
+        val expected = emptyList<Item>()
+        //then
+        Truth.assertThat(itemsWithoutCumbersome.extractCumbersome()).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_cumbersome_items_be_empty_when_list_empty() {
+        // given
+        val expected = emptyList<Item>()
+        //then
+        Truth.assertThat(emptyList<Item>().extractCumbersome()).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_init_cumbersome_items_from_cart_snapshot() {
+        // given
+        val cartSnapshot = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                                                        items = itemsWithCumbersome,
+                                                                                        totalLoyaltyCardBenefit = 1.01,
+                                                                                        totalDiscount = 2.02)
+        val viewModel = CheckoutViewModel(checkoutMethod.copy(cartSnapshot = cartSnapshot),
+                                          checkoutRepository,
+                                          shoppingCartSummary,
+                                          shoppingCart,
+                                          userProfile,
+                                          formModel,
+                                          true,
+                                          stringResource)
+        val expected = listOf(Item(product = product.copy(ean13 = "2", isCumbersome = true), price = 10.0, quantityIncrementCount = 2))
+        //then
+        Truth.assertThat(viewModel.cumbersomeProducts).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_cumbersome_products_be_empty_when_no_cumbersome_in_cart() {
+        // given
+        val cartSnapshot = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                                                        items = itemsWithoutCumbersome,
+                                                                                        totalLoyaltyCardBenefit = 1.01,
+                                                                                        totalDiscount = 2.02)
+        val viewModel = CheckoutViewModel(checkoutMethod.copy(cartSnapshot = cartSnapshot),
+                                          checkoutRepository,
+                                          shoppingCartSummary,
+                                          shoppingCart,
+                                          userProfile,
+                                          formModel,
+                                          true,
+                                          stringResource)
+        val expected = emptyList<Item>()
+        //then
+        Truth.assertThat(viewModel.cumbersomeProducts).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_cumbersome_products_be_empty_when_cart_empty() {
+        // given
+        val cartSnapshot = ShoppingCartSyncer.SynchronizedItems.Empty
+        val viewModel = CheckoutViewModel(checkoutMethod.copy(cartSnapshot = cartSnapshot),
+                                          checkoutRepository,
+                                          shoppingCartSummary,
+                                          shoppingCart,
+                                          userProfile,
+                                          formModel,
+                                          true,
+                                          stringResource)
+        val expected = emptyList<Item>()
+        //then
+        Truth.assertThat(viewModel.cumbersomeProducts).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_delete_cumbersome_items_trigger_product_deletion_from_cart() {
+        // given
+        val cartSnapshot = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                                                        items = itemsWithCumbersome,
+                                                                                        totalLoyaltyCardBenefit = 1.01,
+                                                                                        totalDiscount = 2.02)
+        val viewModel = CheckoutViewModel(checkoutMethod.copy(cartSnapshot = cartSnapshot),
+                                          checkoutRepository,
+                                          shoppingCartSummary,
+                                          shoppingCart,
+                                          userProfile,
+                                          formModel,
+                                          true,
+                                          stringResource)
+        val expected = listOf(product.copy(ean13 = "2", isCumbersome = true))
+        //when
+        viewModel.deleteCumbersomeProducts()
+        //then
+        then(shoppingCart).should(once()).delete(expected, true)
+    }
+
+    @Test
+    fun should_delete_cumbersome_items_do_nothing_when_no_cumbersome() {
+        // given
+        val cartSnapshot = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                                                        items = itemsWithoutCumbersome,
+                                                                                        totalLoyaltyCardBenefit = 1.01,
+                                                                                        totalDiscount = 2.02)
+        val viewModel = CheckoutViewModel(checkoutMethod.copy(cartSnapshot = cartSnapshot),
+                                          checkoutRepository,
+                                          shoppingCartSummary,
+                                          shoppingCart,
+                                          userProfile,
+                                          formModel,
+                                          true,
+                                          stringResource)
+        //when
+        viewModel.deleteCumbersomeProducts()
+        //then
+        then(shoppingCart).should(never()).delete(listOf(any()), any())
+    }
 
     @Test
     fun should_init_order_phone_number_with_user_cell_phone() {
@@ -148,7 +291,7 @@ class CheckoutViewModelTest {
         //given
         given(checkoutMethod.deliveryMethods[Store.AccessMode.DRIVE]!!.minAmount).willAnswer { 30.0 }
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(),  userProfile, mock(), true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
         //when
         val isEmptyState = viewModel.isDriveEmptyState
         //then
@@ -160,7 +303,7 @@ class CheckoutViewModelTest {
         //given
         val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.PICKUP to mock<DeliveryMethod>()))
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(),  userProfile, mock(), true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
         //when
         val isEmptyState = viewModel.isDriveEmptyState
         //then
@@ -172,7 +315,7 @@ class CheckoutViewModelTest {
         //given
         given(checkoutMethod.deliveryMethods[Store.AccessMode.PICKUP]!!.minAmount).willAnswer { 50.0 }
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(),  userProfile, mock(), true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
         //whenPickup
         val isEmptyState = viewModel.isPickupEmptyState
         //then
@@ -184,7 +327,7 @@ class CheckoutViewModelTest {
         //given
         given(checkoutMethod.deliveryMethods[Store.AccessMode.PICKUP]!!.minAmount).willAnswer { 30.0 }
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(),  userProfile, mock(), true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
         //when
         val isEmptyState = viewModel.isPickupEmptyState
         //then
@@ -196,7 +339,7 @@ class CheckoutViewModelTest {
         //given
         val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.DRIVE to mock<DeliveryMethod>()))
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(),  userProfile, mock(), true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
         //when
         val isEmptyState = viewModel.isPickupEmptyState
         //then
@@ -220,7 +363,7 @@ class CheckoutViewModelTest {
         //given
         given(checkoutMethod.deliveryMethods[Store.AccessMode.DRIVE24]!!.minAmount).willAnswer { 30.0 }
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(),  userProfile, mock(), true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
         //when
         val isEmptyState = viewModel.isDrive24EmptyState
         //then
@@ -232,7 +375,7 @@ class CheckoutViewModelTest {
         //given
         val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.DRIVE to mock<DeliveryMethod>()))
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(),  userProfile, mock(), true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
         //when
         val isEmptyState = viewModel.isDrive24EmptyState
         //then
@@ -244,7 +387,7 @@ class CheckoutViewModelTest {
         //given
         given(checkoutMethod.deliveryMethods[Store.AccessMode.SHIPPING]!!.minAmount).willAnswer { 50.0 }
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(),  userProfile, mock(), true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
         //when
         val isEmptyState = viewModel.isShippingEmptyState
         //then
@@ -256,7 +399,7 @@ class CheckoutViewModelTest {
         //given
         given(checkoutMethod.deliveryMethods[Store.AccessMode.SHIPPING]!!.minAmount).willAnswer { 30.0 }
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(),  userProfile, mock(), true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
         //when
         val isEmptyState = viewModel.isShippingEmptyState
         //then
@@ -268,7 +411,7 @@ class CheckoutViewModelTest {
         //given
         val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.DRIVE to mock<DeliveryMethod>()))
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(),  userProfile, mock(), true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
         //when
         val isEmptyState = viewModel.isShippingEmptyState
         //then
@@ -562,7 +705,7 @@ class CheckoutViewModelTest {
     fun should_init_total_payable_with_total_cart_amount() {
         //given
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(),  userProfile, mock(), true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
 
         //then
         Truth.assertThat(viewModel.totalPayable).isEqualTo(45.0)
@@ -584,7 +727,7 @@ class CheckoutViewModelTest {
         //given
         val selectedDeliveryMethod = fullMock<DeliveryMethod>()
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(),  userProfile, mock(), true, fullMock())
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(), userProfile, mock(), true, fullMock())
         viewModel.fees = listOf(Fee(PREPARATION, Amount(2.0, false)),
                                 Fee(VOLUME, Amount(1.9, false)),
                                 Fee(LOCATION, Amount(2.1, false)))
@@ -605,7 +748,7 @@ class CheckoutViewModelTest {
         given(selectedTimeSlot.fees).willAnswer { 2.0 }
         given(selectedTimeSlot.freeShipping).willAnswer { false }
         val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.PICKUP to selectedDeliveryMethod))
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(),  userProfile, mock(), true, fullMock())
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(), userProfile, mock(), true, fullMock())
 
         //when
         viewModel.updateSlot(Store.AccessMode.PICKUP, selectedTimeSlot)
@@ -653,7 +796,7 @@ class CheckoutViewModelTest {
          */
         given(formModel.paymentMethod?.label).willAnswer { "Paiement à la borne" }
 
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(),  userProfile, formModel, true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(), userProfile, formModel, true, stringResource)
         viewModel.orderRecap = OrderRecap("123")
 
         //then
@@ -667,10 +810,10 @@ class CheckoutViewModelTest {
         val expected = UiPaymentSummary(listOf())
         given(shoppingCartSummary.price).willAnswer { 45.0 }
         given(formModel.pickedDeliveryMethod?.paymentsList).willAnswer { listOf<DeliveryMethod.PaymentOption>() }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(),  userProfile, formModel, true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), shoppingCartSummary, mock(), userProfile, formModel, true, stringResource)
 
         //then
-        Truth.assertThat(viewModel.paymentSummary(Locale.FRANCE)).isEqualTo(expected)
+        Truth.assertThat(viewModel.paymentSummary()).isEqualTo(expected)
     }
 
     @Test
@@ -679,7 +822,7 @@ class CheckoutViewModelTest {
         val expected = UiCartFooter("45,00 €", "12 articles")
         given(shoppingCartSummary.price).willAnswer { 45.0 }
         given(shoppingCartSummary.itemCount).willAnswer { 12 }
-        val viewModel = CheckoutViewModel(mock(), mock(), shoppingCartSummary, mock(),  mock(), mock(), true, stringResource)
+        val viewModel = CheckoutViewModel(mock(), mock(), shoppingCartSummary, mock(), mock(), mock(), true, stringResource)
 
         //then
         Truth.assertThat(viewModel.cartFooter(Locale.FRANCE)).isEqualTo(expected)
@@ -867,15 +1010,16 @@ class CheckoutViewModelTest {
                        conditioning = "Conditionning ${random.nextInt(100)}",
                        volume = 1,
                        initialPrice = random.nextDouble(),
+                       pricePerUnit = random.nextDouble(),
                        firstQuantityIncrement = 1,
                        quantityIncrement = 1,
                        maxQuantityIncrementCount = 99,
                        stock = 5000,
                        type = PU,
                        priceUnitLabel = "€/Kilo",
-                       unitRatio = 1000,
                        imageUrl = null,
                        privateData = null,
+                       isCumbersome = false,
                        benefits = listOf(LoyaltyCardBenefit(AMOUNT, 1.0, 1.0, 99, ZonedDateTime.now().plusDays(1))),
                        universeId = 12)
     }

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:focusableInTouchMode="true"
+    android:paddingEnd="@dimen/value_24dp"
+    android:paddingStart="@dimen/value_24dp"
+    android:paddingTop="@dimen/value_24dp"
+    >
+
+    <!-- ORDER DETAILS -->
+
+    <ImageView
+        android:id="@+id/cumbersome_recap_img"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:src="@drawable/img_cumbersome"
+        app:layout_constraintBottom_toTopOf="@id/cumbersome_recap_description"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="ContentDescription"/>
+
+    <TextView android:id="@+id/cumbersome_recap_description"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="@dimen/value_16dp"
+              android:text="@string/delivery_drive24_cumbersome_recap_description"
+              android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toBottomOf="@id/cumbersome_recap_img"/>
+
+    <com.intermarche.moninter.ui.widget.LoadingButton
+        android:id="@+id/cumbersome_recap_delete_button"
+        style="@style/AppTheme.Button.Borderless"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/delivery_drive24_cumbersome_recap_delete_button"
+        android:textColor="@color/intermarche_red"
+        app:itm_spinner_color="@color/intermarche_red"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cumbersome_recap_description"/>
+
+
+</android.support.constraint.ConstraintLayout>

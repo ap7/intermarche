@@ -16,7 +16,7 @@ class MappingTest {
 
     @Test
     fun should_map_productjson_to_product() {
-        Truth.assertThat(data.json.product.toProduct()).isEqualTo(data.domain.product)
+        Truth.assertThat(data.json.product.toProduct()).isEqualTo(data.domain.puProduct)
     }
 
     @Test
@@ -24,8 +24,8 @@ class MappingTest {
         // Given
         val json = data.json.product.copy(minWeight = 0,
                                           pviIncrement = 6)
-        val expected = data.domain.product.copy(firstQuantityIncrement = 6,
-                                                quantityIncrement = 6)
+        val expected = data.domain.puProduct.copy(firstQuantityIncrement = 6,
+                                                  quantityIncrement = 6)
         // When
         val product = json.toProduct()
         // Then
@@ -37,8 +37,8 @@ class MappingTest {
         // Given
         val json = data.json.product.copy(minWeight = null,
                                           pviIncrement = 6)
-        val expected = data.domain.product.copy(firstQuantityIncrement = 6,
-                                                quantityIncrement = 6)
+        val expected = data.domain.puProduct.copy(firstQuantityIncrement = 6,
+                                                  quantityIncrement = 6)
         // When
         val product = json.toProduct()
         // Then
@@ -51,8 +51,8 @@ class MappingTest {
         val json = data.json.product.copy(price = 10.0,
                                           strikethroughPrice = 20.0,
                                           benefits = listOf(data.json.amountImmediateReduction))
-        val expected = data.domain.product.copy(initialPrice = 20.0,
-                                                benefits = listOf(data.domain.amountImmediateReduction))
+        val expected = data.domain.puProduct.copy(initialPrice = 20.0,
+                                                  benefits = listOf(data.domain.amountImmediateReduction))
         // When
         val product = json.toProduct()
         // Then
@@ -65,8 +65,8 @@ class MappingTest {
         val json = data.json.product.copy(price = 10.0,
                                           strikethroughPrice = 20.0,
                                           benefits = listOf(data.json.percentageBundleDiscount))
-        val expected = data.domain.product.copy(initialPrice = 10.0,
-                                                benefits = listOf(data.domain.percentageBundleDiscount))
+        val expected = data.domain.puProduct.copy(initialPrice = 10.0,
+                                                  benefits = listOf(data.domain.percentageBundleDiscount))
         // When
         val product = json.toProduct()
         // Then
@@ -79,8 +79,8 @@ class MappingTest {
         val json = data.json.product.copy(price = 10.0,
                                           strikethroughPrice = 20.0,
                                           benefits = listOf(data.json.unkownTypeBenefit))
-        val expected = data.domain.product.copy(initialPrice = 10.0,
-                                                benefits = emptyList())
+        val expected = data.domain.puProduct.copy(initialPrice = 10.0,
+                                                  benefits = emptyList())
         // When
         val product = json.toProduct()
         // Then
@@ -93,8 +93,8 @@ class MappingTest {
         val json = data.json.product.copy(price = 10.0,
                                           strikethroughPrice = 0.0,
                                           benefits = emptyList())
-        val expected = data.domain.product.copy(initialPrice = 10.0,
-                                                benefits = emptyList())
+        val expected = data.domain.puProduct.copy(initialPrice = 10.0,
+                                                  benefits = emptyList())
         // When
         val product = json.toProduct()
         // Then
@@ -107,9 +107,9 @@ class MappingTest {
         val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PVI", ""),
                                           minWeight = 150,
                                           pviIncrement = 50)
-        val expected = data.domain.product.copy(type = Product.ProductType.PVI,
-                                                firstQuantityIncrement = 150,
-                                                quantityIncrement = 50)
+        val expected = data.domain.puProduct.copy(type = Product.ProductType.PVI,
+                                                  firstQuantityIncrement = 150,
+                                                  quantityIncrement = 50)
         // When
         val product = json.toProduct()
         // Then
@@ -122,9 +122,9 @@ class MappingTest {
         val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PU", ""),
                                           minWeight = 150,
                                           pviIncrement = 3)
-        val expected = data.domain.product.copy(type = Product.ProductType.PU,
-                                                firstQuantityIncrement = 3,
-                                                quantityIncrement = 3)
+        val expected = data.domain.puProduct.copy(type = Product.ProductType.PU,
+                                                  firstQuantityIncrement = 3,
+                                                  quantityIncrement = 3)
         // When
         val product = json.toProduct()
         // Then

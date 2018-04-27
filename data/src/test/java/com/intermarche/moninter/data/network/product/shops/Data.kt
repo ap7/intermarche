@@ -20,34 +20,34 @@ class Data {
 
     class Json {
 
-        val product = ProductJson(itm8 = null,
-                                  ean13 = "1111000000008",
-                                  productId = "1111000000008",
-                                  type = ProductJson.ProductTypeJson("PU", "Pièce unitaire"),
-                                  unitSalesPriceType = ProductJson.UnitSalesPriceTypeJson(null, "€/Pièce"),
-                                  pviIncrement = 1,
-                                  measureUnit = null,
-                                  weightVolume = null,
-                                  unitRatio = null,
-                                  minWeight = 0,
-                                  maxAmount = 3,
-                                  brand = "Paquito",
-                                  label = "Lv hétérogène peu de coupon - 1111000000008 - Paquito",
-                                  packaging = "Le lot",
-                                  price = 6.3100,
-                                  strikethroughPrice = 7.4100,
-                                  stock = 999999,
-                                  privateData = "{\"nfProductId\":102778}",
-                                  imageUrls = listOf(
-                                          "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/DDD979BD7DEE818CA05BAF8C3A4B76FD.jpg"
-                                  ),
-                                  benefits = listOf(ProductJson.BenefitJson("RI", "DEVISE",
-                                                                            null,
-                                                                            1.1000,
-                                                                            "1577919599",
-                                                                            null,
-                                                                            3)),
-                                  universeId = 159)
+        val product = ProductJson(
+                ean13 = "1111000000008",
+                productId = "1111000000008",
+                type = ProductJson.ProductTypeJson("PU", "Pièce unitaire"),
+                unitSalesPriceType = ProductJson.UnitSalesPriceTypeJson(null, "€/Pièce"),
+                pviIncrement = 1,
+                weightVolume = null,
+                minWeight = 0,
+                maxAmount = 3,
+                brand = "Paquito",
+                label = "Lv hétérogène peu de coupon - 1111000000008 - Paquito",
+                packaging = "Le lot",
+                price = 6.3100,
+                pricePerUnit = 6.3100,
+                strikethroughPrice = 7.4100,
+                stock = 999999,
+                privateData = "{\"nfProductId\":102778}",
+                imageUrls = listOf(
+                        "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/DDD979BD7DEE818CA05BAF8C3A4B76FD.jpg"
+                ),
+                benefits = listOf(ProductJson.BenefitJson("RI", "DEVISE",
+                                                          null,
+                                                          1.1000,
+                                                          "1577919599",
+                                                          null,
+                                                          3)),
+                isDrive24Compatible = true,
+                universeId = 159)
 
         val benefits = ShopLightJson(shopId = "PROMOTIONS",
                                      title = "Economisez du temps et de l'argent !",
@@ -96,16 +96,17 @@ class Data {
                               conditioning = "Le lot",
                               volume = 1,
                               initialPrice = 7.4100,
+                              pricePerUnit = 6.3100,
                               firstQuantityIncrement = 1,
                               quantityIncrement = 1,
                               maxQuantityIncrementCount = 3,
                               stock = 999999,
                               type = Product.ProductType.PU,
                               priceUnitLabel = "€/Pièce",
-                              unitRatio = 1000,
                               imageUrl = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/DDD979BD7DEE818CA05BAF8C3A4B76FD.jpg",
                               privateData = "{\"nfProductId\":102778}",
                               benefits = listOf(ImmediateReduction(BenefitType.AMOUNT, 1.1, 1.1, 3, expirationDate)),
+                              isCumbersome = false,
                               universeId = 159)
 
 

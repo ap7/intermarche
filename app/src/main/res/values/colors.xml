@@ -44,4 +44,7 @@
 
     <color name="payment_card_selected">#FF8CBD32</color>
 
+    <!-- Map -->
+    <color name="map_pin_store">#4b4b4b</color>
+
 </resources>

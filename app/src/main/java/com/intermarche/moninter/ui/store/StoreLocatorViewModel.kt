@@ -17,6 +17,8 @@ import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import com.intermarche.moninter.utils.DistanceFormatter
+import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.map
 import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Completable
@@ -24,6 +26,7 @@ import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Scheduler
 import io.reactivex.functions.BiFunction
+import io.reactivex.rxkotlin.Observables
 import java.util.Locale
 
 class StoreLocatorViewModel(private val locationSource: LocationSource,
@@ -41,6 +44,9 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
     private val geocodeQueryRelay = PublishRelay.create<PlaceQuery>()
     private val errorsRelay = PublishRelay.create<Throwable>()
     private val storeServiceFilterRelay = BehaviorRelay.createDefault<List<StoreService>>(listOf(StoreService.NONE))
+
+    // private var userStore: Store? = null
+    private var userStoreType = BehaviorRelay.create<StoreType>()
 
 
     enum class StoreType(val value: Int) {
@@ -80,24 +86,36 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
     }
 
     fun requestStoresNearby(latLon: LatLon, latLonBounds: LatLonBounds, minResults: Int): Observable<StoreServiceFilter.Result> {
-        val storesNearBy = storeRepository.searchStores(Query(latLon, minResults, latLonBounds))
-                .map {
-                    it.map {
+        val storesNearBy = Observables.combineLatest(userStoreType.observeOn(ItmSchedulers.io())
+                                                             .map {
+                                                                 when (it) {
+                                                                     DRIVE -> Optional(userProfile.getDriveStore())
+                                                                     LOYALTY -> Optional(userProfile.getLoyaltyStore())
+                                                                 }
+                                                             }
+                                                             .map { store -> store.map { it.id } },
+                                                     storeRepository.searchStores(Query(latLon, minResults, latLonBounds)).toObservable())
+                .map { (userStoreId, storeList) ->
+                    storeList.map {
                         val distance = it.address.latLon.distance(latLon)
                         StoreCellLayout.Model(
                                 storeDetail = DistanceFormatter.formatDistance(locale, distance),
                                 storeLabel = it.decorateStoreNameWithBold,
                                 distance = distance,
-                                store = it
+                                store = it,
+                                isUserStore = userStoreId.isPresent && it.id == userStoreId.value
                         )
                     }.fold(StoreServiceFilter()) { filter, model -> filter.apply { add(model) } }
                 }
-        return Observable.combineLatest(
-                storesNearBy.toObservable(), storeServiceFilterRelay,
-                BiFunction<StoreServiceFilter, List<StoreService>, StoreServiceFilter.Result> { filter, storeServices ->
-                    if (storeServices.isEmpty()) storeServices.toMutableList().apply { add(StoreService.NONE) }
-                    filter.find(storeServices)
-                }).doOnError { errorsRelay.accept(it) }
+
+        return Observable.combineLatest(storesNearBy,
+                                        storeServiceFilterRelay,
+                                        BiFunction<StoreServiceFilter, List<StoreService>, StoreServiceFilter.Result>
+                                        { filter, storeServices ->
+                                            if (storeServices.isEmpty()) storeServices.toMutableList().apply { add(StoreService.NONE) }
+                                            filter.find(storeServices)
+                                        })
+                .doOnError { errorsRelay.accept(it) }
     }
 
     fun observePlaceSearchResult(scheduler: Scheduler = ItmSchedulers.io()): Observable<PlaceSearch.Address> {
@@ -128,12 +146,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
         }
     }
 
-    fun getStore(storeType: StoreType): Store? {
-        return when (storeType) {
-            DRIVE -> userProfile.getDriveStore()
-            LOYALTY -> userProfile.getLoyaltyStore()
-        }
-    }
+    fun setStoreType(storeType: StoreType): Unit = userStoreType.accept(storeType)
 
     fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
 }

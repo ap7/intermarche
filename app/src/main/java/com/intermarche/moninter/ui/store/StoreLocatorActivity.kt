@@ -123,7 +123,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        setSupportActionBar(findViewById(R.id.store_locator_toolbar))
         supportActionBar?.apply {
             setDisplayShowTitleEnabled(false)
             setDisplayHomeAsUpEnabled(true)
@@ -261,7 +260,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     override fun onResume() {
         super.onResume()
-        val myStoreId = viewModel.getStore(storeType)?.id
+        viewModel.setStoreType(storeType)
+
         compositeDisposable += storeMapManager.map.toMaybe()
                 .filter { shouldCenterMap }
                 .flatMap {
@@ -286,7 +286,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { result ->
                     if (result.filteredStores.isNotEmpty()) snackbars.forEach { it.dismiss() }
-                    storeListLayoutManager.bind(result.filteredStores, myStoreId)
+                    storeListLayoutManager.bind(result.filteredStores)
                     storeMapManager.setMarkers(result.filteredStores)
                     filterDrawerManager.setActivatedFilters(result.activatedFilters)
                     storeListLayoutManager.isLoading = false
@@ -317,9 +317,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
         compositeDisposable += storeMapManager.observeStoreSelection().subscribe {
             searchLayoutManager.clearFocus()
-            myStoreId.apply {
-                storeListLayoutManager.selectStore(it, !isNullOrBlank() && equals(it.storeId))
-            }
+            storeListLayoutManager.selectStore(it)
         }
 
         compositeDisposable += storeMapManager.observeStoreClicked().subscribe {

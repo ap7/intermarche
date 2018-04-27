@@ -30,8 +30,6 @@ import io.reactivex.Maybe
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import io.reactivex.schedulers.Schedulers
-import org.hamcrest.CoreMatchers.equalTo
-import org.junit.Assert.assertThat
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -234,6 +232,7 @@ class StoreLocatorViewModelTest {
         val bounds = LatLonBounds(center, center)
         val minResults = 10
 
+        viewModel.setStoreType(DRIVE)
         given(storeRepository.searchStores(any())).willReturn(Single.just(listOf(
                 storeDrive24Fuel, storeDrive24, storeFuel
         )))
@@ -279,21 +278,6 @@ class StoreLocatorViewModelTest {
         // Then
         verify(saveUserLoyalty).execute(eq(store))
 
-    }
-
-    @Test
-    fun should_get_DRIVE_or_LOYALTY_store_when_asking_for_each_type() {
-        // Given
-        given(userProfilePref.getLoyaltyStore()).willReturn(storeFuel)
-        given(userProfilePref.getDriveStore()).willReturn(storeDrive24)
-
-        // When
-        val loyaltyStore = viewModel.getStore(StoreType.LOYALTY)
-        val driveStore = viewModel.getStore(StoreType.DRIVE)
-
-        // Then
-        assertThat(loyaltyStore, equalTo(storeFuel))
-        assertThat(driveStore, equalTo(storeDrive24))
     }
 
     @Test

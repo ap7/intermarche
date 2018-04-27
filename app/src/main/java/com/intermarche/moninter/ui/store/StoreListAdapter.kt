@@ -26,8 +26,6 @@ class StoreListAdapter(private val context: Context) : RecyclerView.Adapter<View
             notifyDataSetChanged()
         }
 
-    var myStoreId: String? = null
-
     private val stores = arrayListOf<StoreCellLayout.Model>()
 
     private enum class ViewType {
@@ -45,7 +43,7 @@ class StoreListAdapter(private val context: Context) : RecyclerView.Adapter<View
         when (holder) {
             is StoreViewHolder -> holder.view.apply {
                 stores[position - 1].let {
-                    bind(it, !myStoreId.isNullOrBlank() && myStoreId.equals(it.storeId))
+                    bind(it)
                 }
                 onStoreClickListener = this@StoreListAdapter.onStoreClickListener
             }

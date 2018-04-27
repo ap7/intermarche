@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.support.v4.app.Fragment
+import android.support.v7.app.AlertDialog
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -20,6 +21,7 @@ import com.intermarche.moninter.ui.checkout.SlotInfoView
 import com.intermarche.moninter.ui.checkout.drive24.cumbersome.CumbersomeViewManager
 import com.intermarche.moninter.ui.checkout.minAmountLabel
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
@@ -37,6 +39,8 @@ class DeliveryDrive24Fragment : Fragment() {
     private var callbacks: Callbacks? = null
 
     private val disposable = CompositeDisposable()
+
+    private var alertDialog: AlertDialog? = null
 
     companion object {
         private const val SLOT_PICKER_REQUEST_CODE = Activity.RESULT_FIRST_USER + 1
@@ -107,14 +111,33 @@ class DeliveryDrive24Fragment : Fragment() {
         }
     }
 
+    override fun onDetach() {
+        callbacks = null
+        super.onDetach()
+    }
+
     private fun initCumbersomeView(view: View) {
         if (viewModel.cumbersomeProducts.isNotEmpty()) {
             viewManager.cumbersomeViewManager = CumbersomeViewManager(view = view.findViewById(R.id.delivery_cumbersome_products_list),
                                                                       products = viewModel.cumbersomeProducts,
-                                                                      onDeleteProductsClicked = { callbacks?.onCumbersomeDeletionClicked() })
+                                                                      onDeleteProductsClicked = { showCumbersomeDeletionDialog() })
             viewManager.showCumbersomeView()
         } else {
             viewManager.hideCumbersomeView()
+        }
+    }
+
+    private fun showCumbersomeDeletionDialog() {
+        alertDialog = context.showAlertDialog {
+            setTitle(R.string.delivery_drive24_cumbersome_recap_delete_dialog_title)
+            setMessage(R.string.delivery_drive24_cumbersome_recap_delete_dialog_msg)
+            setCancelable(false)
+            setPositiveButton(R.string.delete) { dialog, _ ->
+                callbacks?.onCumbersomeDeletionClicked()
+                dialog.dismiss()
+
+            }
+            setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
         }
     }
 }

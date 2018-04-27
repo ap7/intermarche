@@ -17,6 +17,17 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
 
     protected var footerView: FooterCartView? = null
 
+    companion object {
+        const val LEAVE_FLOW_RESULT_CODE = 700
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (resultCode == LEAVE_FLOW_RESULT_CODE) {
+            leaveFlow(LEAVE_FLOW_RESULT_CODE)
+        }
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         try {
@@ -41,17 +52,17 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.checkout_menu_leave -> {
-                leaveFlow()
+                leaveFlow(LEAVE_FLOW_RESULT_CODE)
                 return true
             }
         }
         return super.onOptionsItemSelected(item)
     }
 
-    protected fun leaveFlow() {
+    protected fun leaveFlow(resultCode: Int = RESULT_CANCELED) {
         injector.releaseCheckoutComponent()
-        goTo(ShoppingCartActivity.createIntent(this).apply { addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP) })
-        overridePendingTransition(0, R.anim.slide_to_right)
+        setResult(resultCode)
+        finish()
     }
 
     protected fun initCheckoutFooter(actionNameResource: Int,

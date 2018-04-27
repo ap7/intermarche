@@ -15,6 +15,8 @@ import javax.inject.Inject
 class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_activity), DeliveryDrive24Fragment.Callbacks {
 
     companion object {
+        private const val INSTRUCTIONS_REQUEST_CODE = 1601
+        const val CUMBERSOME_DELETION_RESULT_CODE = 600
         fun createIntent(source: Context) = source.intentFor<DeliveryMethodsActivity>()
     }
 
@@ -58,7 +60,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         val validationResult = viewModel.validateDeliveryMethod(accessMode)
         if (validationResult.value) {
             viewModel.updateDeliveryMethod(viewModel.deliveryMethods[accessMode]!!)
-            goTo(CheckoutInstructionsActivity.createIntent(this@DeliveryMethodsActivity))
+            goTo(CheckoutInstructionsActivity.createIntent(this@DeliveryMethodsActivity), INSTRUCTIONS_REQUEST_CODE)
         } else {
             dialog = showAlertDialog {
                 setTitle(R.string.delivery_fragment_validation_err_dialog_title)
@@ -71,7 +73,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
 
     override fun onCumbersomeDeletionClicked() {
         viewModel.deleteCumbersomeProducts()
-        leaveFlow()
+        leaveFlow(CUMBERSOME_DELETION_RESULT_CODE)
     }
 
 }

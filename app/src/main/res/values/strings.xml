@@ -140,6 +140,8 @@
     <string name="delivery_drive_fragment_store_header">@string/delivery_fragment_store_title</string>
     <string name="delivery_drive24_cumbersome_recap_description">Le Drive 24 ne permet pas de délivrer certains articles de votre panier</string>
     <string name="delivery_drive24_cumbersome_recap_delete_button">Supprimer les articles</string>
+    <string name="delivery_drive24_cumbersome_recap_delete_dialog_msg">Après avoir cliqué sur supprimer, vous serez redirigé vers votre panier.</string>
+    <string name="delivery_drive24_cumbersome_recap_delete_dialog_title">Êtes-vous sûr de vouloir supprimer ces produits\u00a0?</string>
     <string name="delivery_drive24_empty_state_msg">@string/delivery_empty_state_msg</string>
     <string name="delivery_drive24_empty_state_title">@string/delivery_empty_state_title</string>
     <string name="delivery_drive24_fragment_title">@string/delivery_access_mode_drive24</string>
@@ -588,6 +590,7 @@
     <string name="shopping_cart_authentication_cart_changed_title">@string/information</string>
     <string name="shopping_cart_authentication_store_changed_msg">Vous êtes maintenant identifié, vous avez changé de magasin et votre panier a été recalculé. Bonnes courses\u00a0!</string>
     <string name="shopping_cart_authentication_store_changed_title">@string/information</string>
+    <string name="shopping_cart_cumbersome_products_deleted">Vos produits volumineux ont été retirés. Nous vous invitons à vérifier votre panier.</string>
     <string name="shopping_cart_title">Panier</string>
     <string name="shopping_cart_menu_empty">Vider le Panier</string>
     <string name="shopping_cart_empty_title">Votre panier est vide</string>

@@ -23,6 +23,7 @@ import javax.inject.Inject
 class CheckoutInstructionsActivity : CheckoutFlowActivity(R.layout.checkout_instructions_activity) {
 
     companion object {
+        const val PAYMENT_REQUEST_CODE = 1602
         fun createIntent(source: Context) = source.intentFor<CheckoutInstructionsActivity>()
     }
 
@@ -83,6 +84,6 @@ class CheckoutInstructionsActivity : CheckoutFlowActivity(R.layout.checkout_inst
 
     private fun validateInstructions() {
         val isInstructionsValid = if (smsCheckBox.isChecked) formValidator.validateForm() else true
-        if (isInstructionsValid) goTo(PaymentActivity.createIntent(this))
+        if (isInstructionsValid) goTo(PaymentActivity.createIntent(this), PAYMENT_REQUEST_CODE)
     }
 }

@@ -50,6 +50,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     companion object {
         private const val AUTH_REQUEST_CODE = 150
+        private const val CHECKOUT_REQUEST_CODE = 160
         private const val COMPLETE_FORM_REQUEST_CODE = 15
         fun createIntent(source: Activity) = source.intentFor<ShoppingCartActivity>()
     }
@@ -92,6 +93,10 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         androidResources = AndroidResources(this)
     }
 
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+    }
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (requestCode) {
             AUTH_REQUEST_CODE ->
@@ -115,6 +120,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 } else {
                     showAccountCompletionFailedSnackBar()
                 }
+            }
+            CHECKOUT_REQUEST_CODE -> if (resultCode == DeliveryMethodsActivity.CUMBERSOME_DELETION_RESULT_CODE) {
+                showCumbersomeSnackbar()
             }
         }
     }
@@ -224,6 +232,13 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                         duration = Snackbar.LENGTH_LONG) { startAccountCompletionFlow() }
     }
 
+    private fun showCumbersomeSnackbar() {
+        displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
+                        messageResId = R.string.shopping_cart_cumbersome_products_deleted,
+                        duration = Snackbar.LENGTH_LONG)
+
+    }
+
     private fun showLoyaltyDialog() {
         dialog = showAlertDialog {
             setTitle(R.string.shopping_cart_loyalty_dialog_title)
@@ -295,7 +310,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 .subscribe(
                         {
                             injector.checkoutComponent(it, viewModel.getCartSummary())
-                            goTo(DeliveryMethodsActivity.createIntent(this))
+                            goTo(DeliveryMethodsActivity.createIntent(this), CHECKOUT_REQUEST_CODE)
                         },
                         { throwable -> handleError(throwable) }
                 )

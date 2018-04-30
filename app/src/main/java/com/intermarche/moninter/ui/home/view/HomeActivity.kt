@@ -9,10 +9,12 @@ import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendShowProspectus
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.home.HomeViewModel
+import com.intermarche.moninter.ui.home.UiProspectus
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -51,7 +53,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private val homeStoreLayout by bindView<HomeStoreLayout>(R.id.home_store_layout)
     private val prospectusesViewManager by lazy {
         ProspectusesViewManager(findViewById<View>(R.id.home_prospectuses),
-                                { uiProspectus -> openCustomTab(uiProspectus.catalogUrl) },
+                                ::showProspectus,
                                 { viewModel.retryProspectusesLoad() })
     }
 
@@ -171,4 +173,10 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         super.onPause()
         disposables.clear()
     }
+
+    private fun showProspectus(uiProspectus: UiProspectus) {
+        tagManager.sendShowProspectus(uiProspectus.name)
+        openCustomTab(uiProspectus.catalogUrl)
+    }
+
 }

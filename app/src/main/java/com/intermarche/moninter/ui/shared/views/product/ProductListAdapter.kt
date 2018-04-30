@@ -7,6 +7,7 @@ import android.support.v7.widget.RecyclerView
 import android.support.v7.widget.RecyclerView.ViewHolder
 import android.view.ViewGroup
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.utils.inflate
 
 class ProductListAdapter(private val context: Context,
@@ -34,7 +35,7 @@ class ProductListAdapter(private val context: Context,
                 override fun onQuickViewOpen(model: ProductCellLayout.Model) {
                     viewsExpanded.add(model.product.ean13)
                     notifyItemChanged(holder.adapterPosition)
-                    itemClickListener.onQuickViewOpen(holder.adapterPosition)
+                    itemClickListener.onQuickViewOpen(holder.adapterPosition, model.product)
                 }
 
                 override fun onShoppingCartQuantityClick(view: ProductCellLayout, model: ProductCellLayout.Model) {
@@ -83,7 +84,7 @@ class ProductListAdapter(private val context: Context,
     interface OnItemClickListener {
         fun onShoppingCartClick(model: ProductCellLayout.Model)
         fun onShoppingCartQuantityClick(model: ProductCellLayout.Model)
-        fun onQuickViewOpen(position: Int)
+        fun onQuickViewOpen(position: Int, product: Product)
         fun onQuickViewClose(position: Int)
     }
 

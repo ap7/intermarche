@@ -10,6 +10,9 @@ import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressEditActivityBinding
 import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendSavedBillingAddress
+import com.intermarche.moninter.tools.analytics.sendSavedShippingAddress
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
@@ -32,6 +35,7 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
                 }
     }
 
+    @Inject lateinit var tagManager: TagManager
     @Inject lateinit var vmFactory: AccountEditShippingAddressViewModelFactory
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -55,6 +59,7 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
         }
 
         override fun onAddressSaved() {
+            tagManager.sendSavedShippingAddress()
             setResult(Activity.RESULT_OK)
             finish()
         }

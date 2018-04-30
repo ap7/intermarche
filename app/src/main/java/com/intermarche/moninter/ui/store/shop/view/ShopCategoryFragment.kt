@@ -14,6 +14,8 @@ import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendAddToCartFromShop
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
@@ -45,7 +47,7 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
             }
         }
     }
-
+    @Inject lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: ProductListViewModel
 
     private val disposables = CompositeDisposable()
@@ -94,7 +96,8 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
                                                         view.findViewById(R.id.product_list_progressbar),
                                                         this,
                                                         filterEnabled = false,
-                                                        sortOrderEnabled = false)
+                                                        sortOrderEnabled = false,
+                                                        tagManager = tagManager)
     }
 
     override fun onResume() {
@@ -143,10 +146,12 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
         dialog = activity.addToShoppingCart(model.product) { quantity ->
             viewModel.addOrUpdateShoppingCart(model.product, quantity)
         }
+        tagManager.sendAddToCartFromShop(model.product)
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
         delegate!!.showQuantityPicker(model.product)
+        tagManager.sendAddToCartFromShop(model.product)
     }
 
     override fun onSortClick() {

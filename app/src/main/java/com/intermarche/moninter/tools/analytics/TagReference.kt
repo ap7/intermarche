@@ -42,14 +42,49 @@ enum class TagReference {
     ACCOUNT_SIGN_UP_PRO_STEP1_VIEW,
     ACCOUNT_SIGN_UP_PRO_STEP2_VIEW,
     PART_ACCOUNT_CREATION_VIEW,
+    SAVE_BILLING_ADDRESS,
+    SAVE_SHIPPING_ADDRESS,
+    SAVE_USER_EMAIL,
+    SAVE_USER_PASSWORD,
+    SAVE_USER_PROFILE,
+    SIGNUP_SUCCESS_FROM_ACCOUNT_COMPLETION,
+    SIGNUP_SUCCESS_FROM_CHECKOUT,
 
     /* *********************************************
      * Store
      * *********************************************/
+    CURRENT_ACTIVE_STORE,
     STORE_DETAIL_VIEW,
 
     /* *********************************************
-     * Shopping Cart
+     * Shopping
      * *********************************************/
-    CART_EMPTY_VIEW
+    ADD_TO_CART_FROM_UNIVERSE,
+    ADD_TO_CART_FROM_SEARCH,
+    ADD_TO_CART_FROM_SHOP,
+    ADD_TO_CART_FROM_FAVOURITES,
+    CART_EMPTY_VIEW,
+    FAMILY_VISITED,
+    FILTER_BRAND,
+    FILTER_CATEGORY,
+    FILTER_CRITERIA,
+    FILTER_PROMO,
+    QUICK_VIEW_VISITED,
+    FAVOURITE_QUICK_VIEW_VISITED,
+    SHELF_VISITED,
+    SHOP_VISITED,
+    UNIVERSE_VISITED,
+    USED_QUANTITY_PICKER,
+    SEARCH_PRODUCT,
+
+    /* *********************************************
+     * Checkout
+     * *********************************************/
+    ORDER_RECAP,
+    PLACE_ORDER,
+
+    /* *********************************************
+     * Other
+     * *********************************************/
+    SHOW_PROSPECTUS
 }

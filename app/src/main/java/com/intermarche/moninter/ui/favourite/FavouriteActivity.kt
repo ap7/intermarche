@@ -11,7 +11,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendAddToCartFromFavourites
 import com.intermarche.moninter.tools.analytics.sendFavouritesBottomBarNavigationTag
+import com.intermarche.moninter.tools.analytics.sendQuickViewOpenedFromFavourites
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
@@ -114,8 +116,9 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
             goTo(SignUpCredentialsActivity.createIntent(this@FavouriteActivity))
         }
 
-        override fun onQuickViewOpen(productId: String) {
-            viewModel.expandView(productId)
+        override fun onQuickViewOpen(product: Product) {
+            viewModel.expandView(product.ean13)
+            tagManager.sendQuickViewOpenedFromFavourites(product)
         }
 
         override fun onQuickViewClose(productId: String) {
@@ -126,10 +129,12 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
             dialog = addToShoppingCart(model.product) { quantity ->
                 viewModel.updateShoppingCart(model.product, quantity)
             }
+            tagManager.sendAddToCartFromFavourites(model.product)
         }
 
         override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
             showQuantityPicker(model.product)
+            tagManager.sendAddToCartFromFavourites(model.product)
         }
     }
 }

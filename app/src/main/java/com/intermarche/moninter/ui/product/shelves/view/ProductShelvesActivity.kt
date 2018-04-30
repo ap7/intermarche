@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendUniverseVisited
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
@@ -39,7 +40,7 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
     @Inject lateinit var viewModel: ProductShelvesViewModel
     private val viewManager by unsafeLazy {
         ProductShelvesViewManager(rootView,
-                                  { uiCategory -> goTo(ProductFamiliesActivity.createIntent(this, uiCategory.category)) })
+                                  { uiCategory -> goTo(ProductFamiliesActivity.createIntent(this, uiCategory.category, parentCategory)) })
     }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val searchView by lazy {
@@ -62,6 +63,11 @@ class ProductShelvesActivity : NavigableActivity(R.layout.product_shelves_activi
         parentCategory = intent.extras.getParcelable(ARG_CATEGORY)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = parentCategory.name
+    }
+
+    override fun onStart() {
+        super.onStart()
+        tagManager.sendUniverseVisited(parentCategory.name)
     }
 
     override fun onResume() {

@@ -8,6 +8,8 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullAddress
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.logOrderRecap
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.utils.addEventToCalendar
 import com.intermarche.moninter.utils.bindView
@@ -18,6 +20,7 @@ import javax.inject.Inject
 
 class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
     @Inject override lateinit var viewModel: CheckoutViewModel
+    @Inject lateinit var tagManager: TagManager
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<OrderRecapActivity>()
@@ -43,6 +46,10 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
             setDisplayShowTitleEnabled(false)
         }
         initViews()
+
+        viewModel.form.pickedSlot?.let {
+            tagManager.logOrderRecap(it)
+        }
     }
 
     private fun initViews() {

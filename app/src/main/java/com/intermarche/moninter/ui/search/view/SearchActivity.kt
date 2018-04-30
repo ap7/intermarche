@@ -12,8 +12,12 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendAddToCartFromSearch
+import com.intermarche.moninter.tools.analytics.sendFilterTypesUsage
+import com.intermarche.moninter.tools.analytics.sendProductSearch
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
@@ -85,7 +89,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                findViewById(R.id.search_emptyview),
                                findViewById(R.id.product_list_header),
                                findViewById(R.id.search_progressbar),
-                               this)
+                               this,
+                               tagManager)
     }
     private var dialog: AlertDialog? = null
 
@@ -103,6 +108,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
         searchView.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
+                tagManager.sendProductSearch()
                 setResultsMode(text)
                 return true
             }
@@ -147,11 +153,14 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 .subscribe { state ->
                     snackbars.forEach { it.dismiss() }
                     filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
+
                     when {
                         state.success -> state.asSuccess().data.let { productList ->
+                            val selectedFilters = productList.filters.toSelectedFilters()
+                            tagFilters(selectedFilters)
                             productListViewManager.setData(totalItemCount = productList.totalProductCount,
                                                            filterCount = productList.filters.size,
-                                                           selectedFilterCount = productList.filters.toSelectedFilters().size,
+                                                           selectedFilterCount = selectedFilters.size,
                                                            items = productList.products)
                         }
                         state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
@@ -163,6 +172,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
                            { error -> Timber.w(error) })
+    }
+
+    private fun tagFilters(selectedFilters: List<Filter>) {
+        val usedTypes = selectedFilters.map { it.type }.toSet()
+        tagManager.sendFilterTypesUsage(usedTypes)
     }
 
     override fun onPause() {
@@ -252,10 +266,12 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         dialog = addToShoppingCart(model.product) { quantity ->
             viewModel.addOrUpdateShoppingCart(model.product, quantity)
         }
+        tagManager.sendAddToCartFromSearch(model.product)
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
         showQuantityPicker(model.product)
+        tagManager.sendAddToCartFromSearch(model.product)
     }
 
     override fun onSortClick() {

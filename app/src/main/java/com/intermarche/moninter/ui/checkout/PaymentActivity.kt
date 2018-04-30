@@ -13,6 +13,8 @@ import com.intermarche.moninter.databinding.PaymentActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendPlaceOrder
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
@@ -36,10 +38,9 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     // Fields
     //================================================
 
-    @Inject
-    override lateinit var viewModel: CheckoutViewModel
-    @Inject
-    lateinit var paymentViewModelFactory: PaymentViewModelFactory
+    @Inject lateinit var tagManager: TagManager
+    @Inject override lateinit var viewModel: CheckoutViewModel
+    @Inject lateinit var paymentViewModelFactory: PaymentViewModelFactory
 
     private lateinit var paymentViewModel: PaymentViewModel
     lateinit var viewManager: PaymentViewManager
@@ -127,6 +128,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                                             duration = Snackbar.LENGTH_SHORT)
                         }
                 )
+        tagManager.sendPlaceOrder(viewModel.form.pickedDeliveryMethod)
     }
 
     private fun placeOrderWithPayment() {
@@ -146,6 +148,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                                             duration = Snackbar.LENGTH_SHORT)
                         }
                 )
+        tagManager.sendPlaceOrder(viewModel.form.pickedDeliveryMethod)
     }
 
     private fun isPaymentValid(): Boolean {

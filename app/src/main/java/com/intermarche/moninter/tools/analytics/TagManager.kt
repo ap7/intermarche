@@ -1,14 +1,28 @@
 package com.intermarche.moninter.tools.analytics
 
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.search.Query.Filter.Type
+import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
+import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
+import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CRITERIA
+import com.intermarche.moninter.domain.product.search.Query.Filter.Type.PROMO
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
+import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
+import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.ui.checkout.TimeSlotInfo
 import com.intermarche.moninter.utils.concat
+import org.threeten.bp.format.DateTimeFormatter
 
 
-class TagManager(private val tagSender: TagSender, private val tagContext: TagContext) {
+class TagManager(private val tagSender: TagSender, private val tagContext: TagContext, internal val dateFormatter: DateTimeFormatter) {
 
     fun send(reference: TagReference, params: Map<TagParam, String>? = null) {
         tagSender.sendTag(reference, tagContext.capture().run { if (params != null) concat(params) else this })
     }
+
 }
 
 //================================================
@@ -41,7 +55,8 @@ fun TagManager.sendStoreDetailViewTag(id: String,
                                       pickupModes: List<Store.AccessMode>) = send(TagReference.STORE_DETAIL_VIEW,
                                                                                   mapOf(TagParam.SELECTED_STORE_ID to id,
                                                                                         TagParam.SELECTED_STORE_NAME to name,
-                                                                                        TagParam.SELECTED_STORE_ZIP_CODE to (zipCode ?: ""),
+                                                                                        TagParam.SELECTED_STORE_ZIP_CODE to (zipCode
+                                                                                                ?: ""),
                                                                                         TagParam.SELECTED_STORE_PICKUP_MODES to pickupModes.joinToString(",") {
                                                                                             when (it) {
                                                                                                 Store.AccessMode.PICKUP -> "drive_pieton"
@@ -63,3 +78,109 @@ fun TagManager.sendExistingSignUpCredentialsViewTag() = send(TagReference.ACCOUN
 fun TagManager.sendFirstValidSignUpCredentialsViewTag() = send(TagReference.ACCOUNT_SIGN_UP_CREDENTIALS_VALID_FIRST_VIEW)
 fun TagManager.sendValidSignUpCredentialsViewTag() = send(TagReference.ACCOUNT_SIGN_UP_CREDENTIALS_VALID_VIEW)
 
+fun TagManager.sendUserActiveStore() = send(TagReference.CURRENT_ACTIVE_STORE)
+fun TagManager.logOrderRecap(timeslotInfo: TimeSlotInfo) = send(TagReference.ORDER_RECAP,
+                                                                mapOf(
+                                                                        TagParam.NEXT_DELIVERY_DATE to timeslotInfo.timeSlot.start.format(dateFormatter),
+                                                                        TagParam.NEXT_DELIVERY_SLOT_PERIOD to timeslotInfo.timeSlot.start.toLocalTime().let {
+                                                                            when (it.hour) {
+                                                                                in 0..7 -> "nuit" // 0:00 -> 7:59
+                                                                                in 8..9 -> "debut_matinee" // 8:00 -> 9:59
+                                                                                in 10..11 -> "fin_matinee" // 10:00 -> 11:59
+                                                                                in 12..15 -> "debut_apres_midi" // 12:00 -> 15:59
+                                                                                in 16..19 -> "fin_apres_midi" // 16:00 -> 19:59
+                                                                                else -> "soiree" // 20:00 -> 0:00
+                                                                            }
+                                                                        }
+                                                                ))
+
+fun TagManager.sendStoreVisited(shopName: String) = send(TagReference.SHOP_VISITED, mapOf(
+        TagParam.SHOP_NAME to shopName
+))
+
+fun TagManager.sendUniverseVisited(universeName: String) = send(TagReference.UNIVERSE_VISITED, mapOf(
+        TagParam.UNIVERSE_NAME to universeName
+))
+
+fun TagManager.sendShelfVisited(shelfName: String) = send(TagReference.SHELF_VISITED, mapOf(
+        TagParam.SHELF_NAME to shelfName
+))
+
+fun TagManager.sendFamilyVisited(familyName: String) = send(TagReference.FAMILY_VISITED, mapOf(
+        TagParam.FAMILY_NAME to familyName
+))
+
+fun TagManager.sendQuickViewOpened(product: Product) = send(TagReference.QUICK_VIEW_VISITED, mapOf(
+        TagParam.PRODUCT_BRAND to (product.brand ?: ""),
+        TagParam.PRODUCT_NAME to product.label
+))
+
+fun TagManager.sendAddToCartFromUniverses(product: Product,
+                                          universeName: String,
+                                          shelfName: String,
+                                          familyName: String) = send(TagReference.ADD_TO_CART_FROM_UNIVERSE, mapOf(
+        TagParam.PRODUCT_BRAND to (product.brand ?: ""),
+        TagParam.PRODUCT_NAME to product.label,
+        TagParam.UNIVERSE_NAME to universeName,
+        TagParam.SHELF_NAME to shelfName,
+        TagParam.FAMILY_NAME to familyName
+))
+
+fun TagManager.sendAddToCartFromSearch(product: Product) = send(TagReference.ADD_TO_CART_FROM_SEARCH, mapOf(
+        TagParam.PRODUCT_BRAND to (product.brand ?: ""),
+        TagParam.PRODUCT_NAME to product.label
+))
+
+fun TagManager.sendAddToCartFromShop(product: Product) = send(TagReference.ADD_TO_CART_FROM_SHOP, mapOf(
+        TagParam.PRODUCT_BRAND to (product.brand ?: ""),
+        TagParam.PRODUCT_NAME to product.label
+))
+
+fun TagManager.sendUsedQuantityPicker() = send(TagReference.USED_QUANTITY_PICKER)
+
+fun TagManager.sendPlaceOrder(pickedDeliveryMethod: DeliveryMethod?) = pickedDeliveryMethod?.let {
+    send(TagReference.PLACE_ORDER, mapOf(
+            TagParam.DELIVERY_METHOD to when (it.accessMode) {
+                DRIVE -> "drive"
+                DRIVE24 -> "drive_24"
+                PICKUP -> "drive_pieton"
+                SHIPPING -> "livraison"
+            }
+    ))
+}
+
+fun TagManager.sendSavedBillingAddress() = send(TagReference.SAVE_BILLING_ADDRESS)
+fun TagManager.sendSavedShippingAddress() = send(TagReference.SAVE_SHIPPING_ADDRESS)
+fun TagManager.sendSavedUserProfile() = send(TagReference.SAVE_USER_PROFILE)
+fun TagManager.sendSaveNewPassword() = send(TagReference.SAVE_USER_PASSWORD)
+fun TagManager.sendSaveNewEmail() = send(TagReference.SAVE_USER_EMAIL)
+
+fun TagManager.sendShowProspectus(name: String) = send(TagReference.SHOW_PROSPECTUS, mapOf(
+        TagParam.PROSPECTUS_NAME to name
+))
+
+fun TagManager.sendSignupSuccessFromAccountCompletion() = send(TagReference.SIGNUP_SUCCESS_FROM_ACCOUNT_COMPLETION)
+fun TagManager.sendSignupSuccessFromCheckout() = send(TagReference.SIGNUP_SUCCESS_FROM_CHECKOUT)
+
+fun TagManager.sendAddToCartFromFavourites(product: Product) = send(TagReference.ADD_TO_CART_FROM_FAVOURITES, mapOf(
+        TagParam.PRODUCT_BRAND to (product.brand ?: ""),
+        TagParam.PRODUCT_NAME to product.label
+))
+
+fun TagManager.sendQuickViewOpenedFromFavourites(product: Product) = send(TagReference.FAVOURITE_QUICK_VIEW_VISITED, mapOf(
+        TagParam.PRODUCT_BRAND to (product.brand ?: ""),
+        TagParam.PRODUCT_NAME to product.label
+))
+
+fun TagManager.sendFilterTypesUsage(usedTypes: Set<Type>) {
+    usedTypes.forEach {
+        when (it) {
+            BRAND -> send(TagReference.FILTER_BRAND)
+            CRITERIA -> send(TagReference.FILTER_CRITERIA)
+            PROMO -> send(TagReference.FILTER_PROMO)
+            CATEGORY -> send(TagReference.FILTER_CATEGORY)
+        }
+    }
+}
+
+fun TagManager.sendProductSearch() = send(TagReference.SEARCH_PRODUCT)

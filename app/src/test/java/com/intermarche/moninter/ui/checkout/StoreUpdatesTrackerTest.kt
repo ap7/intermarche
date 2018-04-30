@@ -4,6 +4,10 @@ import com.intermarche.moninter.core.StoreUpdatesTracker
 import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.TagReference.CURRENT_ACTIVE_STORE
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
@@ -12,12 +16,15 @@ import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
 import org.mockito.Mock
+import org.mockito.Mockito.verify
+import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.MockitoAnnotations
 
 class StoreUpdatesTrackerTest {
 
     @Mock private lateinit var localPreferences: IntermarcheLocalPreferences
     @Mock private lateinit var initialStore: Store
+    @Mock private lateinit var tagManager: TagManager
     private lateinit var storeUpdatesTracker: StoreUpdatesTracker
     private lateinit var storeSubject: BehaviorSubject<Store>
 
@@ -28,7 +35,7 @@ class StoreUpdatesTrackerTest {
 
         storeSubject = BehaviorSubject.createDefault<Store>(initialStore)
         given(localPreferences.observeStore()).willAnswer { storeSubject }
-        storeUpdatesTracker = StoreUpdatesTracker(localPreferences)
+        storeUpdatesTracker = StoreUpdatesTracker(localPreferences, tagManager)
     }
 
     @Test
@@ -48,13 +55,14 @@ class StoreUpdatesTrackerTest {
                 emitter.onComplete()
             }
         }
-        val storeUpdatesTracker = StoreUpdatesTracker(localPreferences)
+        val storeUpdatesTracker = StoreUpdatesTracker(localPreferences, tagManager)
         //when
         storeUpdatesTracker.observeUpdatesSubject().test()
                 //then
                 .assertValueCount(1)
                 .assertValueAt(0) { storeHasBeenUpdated -> !storeHasBeenUpdated }
                 .assertNotComplete()
+        verifyZeroInteractions(tagManager)
     }
 
     @Test
@@ -70,6 +78,7 @@ class StoreUpdatesTrackerTest {
         observer.assertValueCount(2) //Initial + onNext values
                 .assertValueAt(0) { storeHasBeenUpdated -> !storeHasBeenUpdated } //StoreUpdated on initial value = false
                 .assertValueAt(1) { storeHasBeenUpdated -> storeHasBeenUpdated } //StoreUpdated onNext value = true
+        verify(tagManager).send(argThat { it == CURRENT_ACTIVE_STORE }, any())
     }
 
     @Test
@@ -85,5 +94,6 @@ class StoreUpdatesTrackerTest {
         observer.assertValueCount(2) //Initial + onNext values
                 .assertValueAt(0) { storeHasBeenUpdated -> !storeHasBeenUpdated } //StoreUpdated on initial value = false
                 .assertValueAt(1) { storeHasBeenUpdated -> !storeHasBeenUpdated } //StoreUpdated onNext value = false (same store)
+        verifyZeroInteractions(tagManager)
     }
 }

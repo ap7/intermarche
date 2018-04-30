@@ -9,6 +9,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendAccountProfileViewTag
+import com.intermarche.moninter.tools.analytics.sendSavedUserProfile
 import com.intermarche.moninter.ui.FormValidator
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.showAlertDialog
@@ -135,6 +136,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
                             }
                         }
                 )
+        tagManager.sendSavedUserProfile()
     }
 
 
@@ -153,7 +155,4 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
             }
         }
     }
-
-
 }
-

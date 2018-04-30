@@ -5,6 +5,8 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.asValid
 import com.intermarche.moninter.ext.rx.pairWithPrevious
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendUserActiveStore
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
@@ -12,7 +14,7 @@ import timber.log.Timber
 /**
  * A helper class that exposes an observer to track store updates
  */
-class StoreUpdatesTracker(localPreferences: LocalPreferences) {
+class StoreUpdatesTracker(localPreferences: LocalPreferences, private val tagManager: TagManager) {
 
     private val storeUpdatesSubject: BehaviorSubject<Boolean> = BehaviorSubject.createDefault(false)
     private val disposables = CompositeDisposable()
@@ -28,7 +30,12 @@ class StoreUpdatesTracker(localPreferences: LocalPreferences) {
                 .pairWithPrevious()
                 .filter { it.isValid }
                 .map { pair -> pair.asValid().new != pair.asValid().old }
-                .subscribe({ storeUpdatesSubject.onNext(it) },
+                .subscribe({ wasUpdated ->
+                               storeUpdatesSubject.onNext(wasUpdated)
+                               if (wasUpdated) {
+                                   tagManager.sendUserActiveStore()
+                               }
+                           },
                            { error -> Timber.w(error) })
     }
 

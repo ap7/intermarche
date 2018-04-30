@@ -123,6 +123,8 @@ import java.util.concurrent.Executors
 import javax.inject.Named
 import javax.inject.Singleton
 
+const val TAG_DATE_FORMATTER = "TAG_DATE_FORMATTER"
+
 
 @Module
 class AppModule(private val application: Application) {
@@ -455,8 +457,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideStoreUpdatesTracker(localPreferences: LocalPreferences): StoreUpdatesTracker {
-        return StoreUpdatesTracker(localPreferences)
+    fun provideStoreUpdatesTracker(localPreferences: LocalPreferences, tagManager: TagManager): StoreUpdatesTracker {
+        return StoreUpdatesTracker(localPreferences, tagManager)
     }
 
     @Provides
@@ -524,12 +526,13 @@ class AppModule(private val application: Application) {
 
     @Singleton
     @Provides
-    @Named("tagDateFormatter")
+    @Named(TAG_DATE_FORMATTER)
     fun provideTagDateFormatter() = DateTimeFormatter.ISO_OFFSET_DATE_TIME
 
     @Singleton
     @Provides
-    fun provideBatchTagProvider(@Named("tagDateFormatter") tagDateFormatter: DateTimeFormatter) = BatchTagProvider(tagDateFormatter)
+    fun provideBatchTagProvider(@Named(TAG_DATE_FORMATTER) tagDateFormatter: DateTimeFormatter,
+                                locationSource: LocationSource) = BatchTagProvider(tagDateFormatter, locationSource)
 
     @Singleton
     @Provides
@@ -537,7 +540,7 @@ class AppModule(private val application: Application) {
 
     @Singleton
     @Provides
-    fun provideTagManager(tagSender: TagSender, tagContext: TagContext) = TagManager(tagSender, tagContext)
+    fun provideTagManager(tagSender: TagSender, tagContext: TagContext, @Named(TAG_DATE_FORMATTER) dateFormatter: DateTimeFormatter) = TagManager(tagSender, tagContext, dateFormatter)
 
     @Provides
     fun provideAccountOrdersViewModelFactory(resources: AndroidResources, context: Context,

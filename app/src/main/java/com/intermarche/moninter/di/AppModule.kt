@@ -76,6 +76,7 @@ import com.intermarche.moninter.tools.analytics.TagContext
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.TagSender
 import com.intermarche.moninter.tools.analytics.atinternet.AtTagProvider
+import com.intermarche.moninter.tools.analytics.batch.BatchTagProvider
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
@@ -116,8 +117,10 @@ import dagger.Module
 import dagger.Provides
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.AuthorizationService
+import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
 import java.util.concurrent.Executors
+import javax.inject.Named
 import javax.inject.Singleton
 
 
@@ -521,7 +524,16 @@ class AppModule(private val application: Application) {
 
     @Singleton
     @Provides
-    fun provideTagSender(atTagProvider: AtTagProvider) = TagSender(atTagProvider)
+    @Named("tagDateFormatter")
+    fun provideTagDateFormatter() = DateTimeFormatter.ISO_OFFSET_DATE_TIME
+
+    @Singleton
+    @Provides
+    fun provideBatchTagProvider(@Named("tagDateFormatter") tagDateFormatter: DateTimeFormatter) = BatchTagProvider(tagDateFormatter)
+
+    @Singleton
+    @Provides
+    fun provideTagSender(atTagProvider: AtTagProvider, batchTagProvider: BatchTagProvider) = TagSender(atTagProvider, batchTagProvider)
 
     @Singleton
     @Provides

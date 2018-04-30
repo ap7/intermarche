@@ -10,7 +10,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:551131903209:android:b93d043cb488b3dc",
         "android_client_info": {
-          "package_name": "com.intermarche.moninter.debug"
+          "package_name": "com.intermarche.moninter"
         }
       },
       "oauth_client": [

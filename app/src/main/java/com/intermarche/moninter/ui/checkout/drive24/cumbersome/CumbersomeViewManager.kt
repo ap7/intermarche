@@ -9,7 +9,6 @@ import com.intermarche.moninter.core.decorateLabel
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.cart.UiUniverse
 import com.intermarche.moninter.ui.cart.decoratePrice
 import com.intermarche.moninter.ui.cart.decoratePriceBeforeDiscount
 import com.intermarche.moninter.ui.order.ReadOnlyProductView
@@ -26,7 +25,7 @@ import java.util.Locale
 
 class CumbersomeViewManager(private val view: RecyclerView,
                             products: List<ShoppingCart.Item>,
-                            universes: List<UiUniverse>,
+                            productCount: Int,
                             onDeleteProductsClicked: () -> Unit) {
 
     private val orderAdapter by unsafeLazy {
@@ -35,7 +34,7 @@ class CumbersomeViewManager(private val view: RecyclerView,
                        R.layout.cumbersome_list_recap_item,
                        { view -> CumbersomeRecapView(view, onDeleteProductsClicked) }),
                 Binder(R.id.type_cumbersome_product_header,
-                       R.layout.universe_list_header,
+                       R.layout.cumbersome_list_header,
                        { view -> CumbersomeHeaderView(view) }),
                 Binder(R.id.type_read_only_product_item,
                        R.layout.product_list_item_read_only,
@@ -48,32 +47,14 @@ class CumbersomeViewManager(private val view: RecyclerView,
             layoutManager = LinearLayoutManager(context)
             addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
         }
-        orderAdapter.setItems(computeItemList(products, universes))
+        orderAdapter.setItems(computeItemList(products, productCount))
     }
 
-    private fun computeItemList(product: List<ShoppingCart.Item>, universes: List<UiUniverse>): MutableList<MixedDelegate.Item> {
-        product.partition { cell -> universes.any { it.id == cell.product.universeId } }.run {
-            val productsGrouped = first.groupBy { it.product.universeId }
-            val productsWithoutUniverses = second
-            val resultList = mutableListOf<Item>(UiCumbersomeRecap())
-            universes.fold(resultList) { acc, universe ->
-                //list all available products grouped by universe
-                acc.apply {
-                    productsGrouped[universe.id]?.let {
-                        add(UiCumbersomeHeader(title = view.resources.getString(R.string.universe_products_list_header, universe.name, it.size)))
-                        addAll(it.map { it.toReadOnlyProduct(resources = AndroidResources(view.context)) })
-                    }
-                }
-            }.apply {
-                with(productsWithoutUniverses.size) {
-                    if (this > 0) {
-                        add(UiCumbersomeHeader(title = view.resources.getString(R.string.universe_products_list_header_other_categories, this)))
-                        addAll(productsWithoutUniverses.map { it.toReadOnlyProduct(resources = AndroidResources(view.context)) })
-                    }
-                }
-            }
-            return resultList
-        }
+    private fun computeItemList(cumbersomeProducts: List<ShoppingCart.Item>, productCount: Int): List<MixedDelegate.Item> {
+        return mutableListOf<Item>(UiCumbersomeRecap()).apply {
+            add(UiCumbersomeHeader(count = view.resources.getString(R.string.delivery_drive24_cumbersome_list_header_count, cumbersomeProducts.size, productCount)))
+            addAll(cumbersomeProducts.map { it.toReadOnlyProduct(resources = AndroidResources(view.context)) })
+        }.toList()
     }
 
     fun hide() {
@@ -87,7 +68,7 @@ class CumbersomeViewManager(private val view: RecyclerView,
 
 data class UiCumbersomeRecap(override val viewType: Int = R.id.type_cumbersome_recap_item) : MixedDelegate.Item
 
-data class UiCumbersomeHeader(override val viewType: Int = R.id.type_cumbersome_product_header, val title: String) : MixedDelegate.Item
+data class UiCumbersomeHeader(override val viewType: Int = R.id.type_cumbersome_product_header, val count: String) : MixedDelegate.Item
 
 fun ShoppingCart.Item.toReadOnlyProduct(locale: Locale = Locale.getDefault(), localCurrency: Currency = currency, resources: AndroidResources): UiReadOnlyProduct {
     return UiReadOnlyProduct(product = product,

@@ -6,9 +6,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 
 class CumbersomeHeaderView(override val view: View) : ViewHolderDelegate<UiCumbersomeHeader> {
-    private val titleView = view.findViewById<TextView>(R.id.universe_header_title)
+    private val countView = view.findViewById<TextView>(R.id.cumbersome_list_header_count)
 
     override fun bindItem(item: UiCumbersomeHeader) {
-        titleView.text = item.title
+        countView.text = item.count
     }
 }

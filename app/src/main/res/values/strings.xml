@@ -142,6 +142,8 @@
     <string name="delivery_drive24_cumbersome_recap_delete_button">Supprimer les articles</string>
     <string name="delivery_drive24_cumbersome_recap_delete_dialog_msg">Après avoir cliqué sur supprimer, vous serez redirigé vers votre panier.</string>
     <string name="delivery_drive24_cumbersome_recap_delete_dialog_title">Êtes-vous sûr de vouloir supprimer ces produits\u00a0?</string>
+    <string name="delivery_drive24_cumbersome_list_header">Produits concernés</string>
+    <string name="delivery_drive24_cumbersome_list_header_count">%1$d sur %2$d</string>
     <string name="delivery_drive24_empty_state_msg">@string/delivery_empty_state_msg</string>
     <string name="delivery_drive24_empty_state_title">@string/delivery_empty_state_title</string>
     <string name="delivery_drive24_fragment_title">@string/delivery_access_mode_drive24</string>
@@ -161,6 +163,7 @@
     <string name="delivery_fragment_validation_err_dialog_ok">@string/ok</string>
     <string name="delivery_fragment_validation_err_dialog_title">Pas si vite\u00a0!</string>
     <string name="delivery_fragment_validation_err_slot">Veuillez sélectionner un créneau</string>
+    <string name="delivery_fragment_validation_err_cumbersome">@string/delivery_drive24_cumbersome_recap_description</string>
     <string name="delivery_methods_fee_delivery_label">Livraison</string>
     <string name="delivery_methods_fee_expand_description_open">Affiche la description</string>
     <string name="delivery_methods_fee_expand_description_close">Cache la description</string>

@@ -46,6 +46,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
     companion object {
         private const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
+        private const val ACCOUNT_DELETION_REQUEST_CODE = 1002
 
         fun createIntent(source: Activity, needStoreUpdatedNotification: Boolean) =
                 source.intentFor<AccountActivity>().apply {
@@ -88,6 +89,13 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         if (needStoreUpdateNotification && savedInstanceState == null) showStoreUpdatedDialog()
     }
 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == ACCOUNT_DELETION_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+            finish()
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         tagManager.sendAccountHomeViewTag()
@@ -96,7 +104,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({},
-                           {Timber.w(it, "Failed to sync account")})
+                           { Timber.w(it, "Failed to sync account") })
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -107,6 +115,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.account_menu_signout -> showSignOutDialog()
+            R.id.account_menu_delete -> goTo(AccountDeletionActivity.createIntent(this), ACCOUNT_DELETION_REQUEST_CODE)
         }
         return super.onOptionsItemSelected(item)
     }
@@ -188,7 +197,7 @@ class CustomTabsLogoutHelper(val activity: Activity,
                              private val endSessionUrl: String?,
                              val onSuccessCallback: () -> Unit,
                              val onErrorCallback: () -> Unit,
-                             val browserPackageName: String?) {
+                             private val browserPackageName: String?) {
 
 
     private lateinit var customTabsServiceConnection: CustomTabsServiceConnection

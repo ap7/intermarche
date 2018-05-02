@@ -22,6 +22,24 @@
     <string name="validate">Valider</string>
     <string name="error_ws">Une erreur est survenue</string>
 
+    <string name="account_deletion_warning">Attention\u00a0!</string>
+    <string name="account_deletion_1">Vous êtes sur le point de supprimer votre compte\u00a0!</string>
+    <string name="account_deletion_2">Vous ne pourrez plus profiter des offres, services et avantages réservés aux titulaires d\'un compte.</string>
+    <string name="account_deletion_3">Si vous avez déjà commandé en ligne</string>
+    <string name="account_deletion_4">vous pourrez accéder à vos factures en contactant le Service Client Drive\u00a0:\n\n-par email\nrelation_clients_drive@mouquetaires.com\n\n-par téléphone\n0810 610 630</string>
+    <string name="account_deletion_5">Si vous avez renseigné une carte de fidélité</string>
+    <string name="account_deletion_6">la suppression de votre compte ne la résilie pas. Vous continuerez à bénéficier de ses avantages et à recevoir les offres et informations liées à votre carte fidélité.\n\n
+        Si vous ne le souhaitez pas, vous pouvez exercer vos droits d\'accès, de modification,
+        de rectification et de suppression des informations vous concernant\u00a0:\n\n
+        - par courrier\u00a0:\n
+        Service Carte de fidélité Intermarché  CS 61704  35617 Cession Sévigné Cedex\n\n
+        - ou par email\u00a0:\n
+        cartefidelite@mousquetaires.com\n\n
+        - ou en magasin\u00a0:\n
+        En remplissant un nouveau bulletin d\'adhésion disponible à l\'accueil du magasin qui vous a délivré votre carte de fidélité</string>
+    <string name="account_deletion_7">Êtes vous sûr de vouloir supprimer votre compte\u00a0?</string>
+    <string name="account_deletion_action">Supprimer mon compte</string>
+    <string name="account_deletion_title">Suppression de votre compte</string>
     <string name="account_item_info_subtitle">Vos identifiants et vos adresses</string>
     <string name="account_item_info_title">Mes infos</string>
     <string name="account_item_help_subtitle">Vos questions et vos remarques</string>
@@ -32,10 +50,11 @@
     <string name="account_item_orders_title">Mes commandes</string>
     <string name="account_item_preferences_subtitle">Vos préférences de contact et de notifications</string>
     <string name="account_item_preferences_title">@string/preferences_title</string>
+    <string name="account_menu_delete">Supprimer mon compte</string>
     <string name="account_menu_general_sales_conditions">CGV</string>
-    <string name="account_menu_terms_of_service">CGU</string>
     <string name="account_menu_legal_notice">Mentions légales</string>
     <string name="account_menu_signout">Déconnexion</string>
+    <string name="account_menu_terms_of_service">CGU</string>
     <string name="account_signout_msg">Souhaitez-vous vous déconnecter de l\'application Mon Inter\u00a0?</string>
     <string name="account_signout_title">Confirmer la déconnexion</string>
     <string name="account_signout_warning_dialog_confirm">@string/confirm</string>

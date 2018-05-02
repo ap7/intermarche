@@ -15,7 +15,11 @@ class AccountViewModel(private val userSession: UserSession,
 
     fun signOut(): Completable {
         appLifecycleSyncer.processLifecycleEvent(AppLifecycleSyncer.Event.SignOut())
-        return userSession.signOut()
+        return appLifecycleSyncer.observeLifecycleEventResult()
+                .filter { it is AppLifecycleSyncer.Event.SignOut && it.isDone }
+                .firstOrError()
+                .toCompletable()
+                .doFinally { userSession.signOut() }
     }
 
     fun getAccount(): Account? = userProfile.getAccount()

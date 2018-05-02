@@ -44,6 +44,10 @@ class NetworkAccountService(private val accountApi: AccountApi,
         return accountApi.validateFields(account.toJson()).onErrorResumeNext(this::handleError)
     }
 
+    override fun delete(accountId: String): Completable {
+        return accountApi.delete(accountId)
+    }
+
     private fun handleError(t: Throwable): Completable {
         return when (t) {
             is BadRequestException -> {

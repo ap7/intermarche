@@ -8,4 +8,5 @@ interface AccountService {
     fun createAccount(account: AccountRequest, platformHeader: String? = null): Completable
     fun updateAccount(accountId: String, accountRequest: AccountRequest): Completable
     fun getAccount(accountId: String): Single<Account>
+    fun delete(accountId: String): Completable
 }

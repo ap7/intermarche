@@ -2,16 +2,22 @@ package com.intermarche.moninter.ui
 
 import android.os.Bundle
 import android.support.v7.widget.Toolbar
+import android.view.MotionEvent
 import com.atinternet.tracker.ATInternet
 import com.atinternet.tracker.Debugger
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R.id
+import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.AT_DEBUGGER
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.ui.shared.gestures.TwoFingerLongPressDetector
+import com.intermarche.moninter.utils.unsafeLazy
 
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
 
     var toolbar: Toolbar? = null
+    private val gestureDetector by unsafeLazy { TwoFingerLongPressDetector(this) { startActivity(createIntent(BuildConfig.FEEDBACK_URL)) } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -21,6 +27,13 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     override fun onResume() {
         super.onResume()
         if (LocalFeatureFlipping.isFeatureActivated(AT_DEBUGGER)) Debugger.create(this, ATInternet.getInstance().defaultTracker)
+    }
+
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        if (gestureDetector.onTouchEvent(event)) {
+            event.action = MotionEvent.ACTION_CANCEL
+        }
+        return super.dispatchTouchEvent(event)
     }
 
     override fun onPause() {
@@ -48,3 +61,4 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
         }
     }
 }
+

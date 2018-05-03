@@ -843,5 +843,6 @@ VOTRE CARTE</item>
     <string name="usual_products_tutorial_contents">Ici retrouvez la liste des produits que vous achetez le plus souvent et gagnez du temps sur vos prochaines courses.</string>
     <string name="usual_product_dismiss">Ne plus afficher ce message à l\'avenir</string>
 
+    <string name="feedback_callback_message">Merci ! Votre feedback a été pris en compte.</string>
 
 </resources>

@@ -102,7 +102,7 @@ fun Context.convertPixelToDp(px: Int): Int {
 }
 
 val Activity.rootView
-    get() = findViewById<View>(android.R.id.content) as View
+    get() = findViewById<ViewGroup>(android.R.id.content) as ViewGroup
 
 fun Activity.displaySnackbar(messageResId: Int,
                              actionResId: Int,
@@ -119,7 +119,11 @@ fun Activity.displaySnackbar(messageResId: Int,
 }
 
 fun Activity.displaySnackbar(messageResId: Int, duration: Int, view: View = rootView): Snackbar {
-    return Snackbar.make(view, getString(messageResId).withFont(this, FontProvider.FontType.OPENSANS), duration).apply { show() }
+    return makeSnackbar(messageResId, duration, view).apply { show() }
+}
+
+fun Activity.makeSnackbar(messageResId: Int, duration: Int, view: View = rootView): Snackbar {
+    return Snackbar.make(view, getString(messageResId).withFont(this, FontProvider.FontType.OPENSANS), duration)
 }
 
 enum class SnackbarType(val actionColorResId: Int) {

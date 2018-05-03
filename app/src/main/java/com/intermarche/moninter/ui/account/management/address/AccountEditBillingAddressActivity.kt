@@ -8,6 +8,8 @@ import android.support.design.widget.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressBillingEditActivityBinding
 import com.intermarche.moninter.domain.account.BillingAddress
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendSavedBillingAddress
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
@@ -32,6 +34,7 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
         }
     }
 
+    @Inject lateinit var tagManager: TagManager
     @Inject lateinit var vmFactory: AccountEditBillingAddressViewModelFactory
     lateinit var viewModel: AccountEditBillingAddressViewModel
 
@@ -65,6 +68,7 @@ class AccountEditBillingAddressActivity : BaseActivity(R.layout.account_address_
      * *********************************************/
     private val listener = object : AccountEditBillingAddressViewModel.Listener {
         override fun onAddressSaved() {
+            tagManager.sendSavedBillingAddress()
             setResult(RESULT_OK)
             finish()
         }

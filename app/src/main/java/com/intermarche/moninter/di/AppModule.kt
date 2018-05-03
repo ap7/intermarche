@@ -76,6 +76,7 @@ import com.intermarche.moninter.tools.analytics.TagContext
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.TagSender
 import com.intermarche.moninter.tools.analytics.atinternet.AtTagProvider
+import com.intermarche.moninter.tools.analytics.batch.BatchTagProvider
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
@@ -116,9 +117,13 @@ import dagger.Module
 import dagger.Provides
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.AuthorizationService
+import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
 import java.util.concurrent.Executors
+import javax.inject.Named
 import javax.inject.Singleton
+
+const val TAG_DATE_FORMATTER = "TAG_DATE_FORMATTER"
 
 
 @Module
@@ -452,8 +457,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideStoreUpdatesTracker(localPreferences: LocalPreferences): StoreUpdatesTracker {
-        return StoreUpdatesTracker(localPreferences)
+    fun provideStoreUpdatesTracker(localPreferences: LocalPreferences, tagManager: TagManager): StoreUpdatesTracker {
+        return StoreUpdatesTracker(localPreferences, tagManager)
     }
 
     @Provides
@@ -521,11 +526,21 @@ class AppModule(private val application: Application) {
 
     @Singleton
     @Provides
-    fun provideTagSender(atTagProvider: AtTagProvider) = TagSender(atTagProvider)
+    @Named(TAG_DATE_FORMATTER)
+    fun provideTagDateFormatter() = DateTimeFormatter.ISO_OFFSET_DATE_TIME
 
     @Singleton
     @Provides
-    fun provideTagManager(tagSender: TagSender, tagContext: TagContext) = TagManager(tagSender, tagContext)
+    fun provideBatchTagProvider(@Named(TAG_DATE_FORMATTER) tagDateFormatter: DateTimeFormatter,
+                                locationSource: LocationSource) = BatchTagProvider(tagDateFormatter, locationSource)
+
+    @Singleton
+    @Provides
+    fun provideTagSender(atTagProvider: AtTagProvider, batchTagProvider: BatchTagProvider) = TagSender(atTagProvider, batchTagProvider)
+
+    @Singleton
+    @Provides
+    fun provideTagManager(tagSender: TagSender, tagContext: TagContext, @Named(TAG_DATE_FORMATTER) dateFormatter: DateTimeFormatter) = TagManager(tagSender, tagContext, dateFormatter)
 
     @Provides
     fun provideAccountOrdersViewModelFactory(resources: AndroidResources, context: Context,

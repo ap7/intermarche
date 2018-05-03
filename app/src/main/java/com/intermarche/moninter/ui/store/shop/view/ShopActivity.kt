@@ -57,7 +57,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
 
     @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: ShopViewModel
-    private val viewManager by unsafeLazy { ShopViewManager(rootView, supportFragmentManager) }
+    private val viewManager by unsafeLazy { ShopViewManager(rootView, supportFragmentManager, tagManager) }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val searchView by lazy {
         findViewById<View>(R.id.toolbar_search).apply {

@@ -61,7 +61,7 @@ class UsualProductsViewModel(
     //================================================
 
     interface UsualProductsListener {
-        fun onQuickViewOpen(productId: String)
+        fun onQuickViewOpen(product: Product)
         fun onQuickViewClose(productId: String)
         fun onShoppingCartClick(model: ProductCellLayout.Model)
         fun onShoppingCartQuantityClick(model: ProductCellLayout.Model)
@@ -294,7 +294,7 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     }
 
     fun onQuickViewOpen(view: View? = null) {
-        listener?.onQuickViewOpen(cellModel.product.ean13)
+        listener?.onQuickViewOpen(cellModel.product)
         isExpanded.set(true)
         isBenefitDescriptionVisible.set(!cellModel.benefitDescription.isNullOrBlank())
     }

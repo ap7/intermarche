@@ -13,6 +13,12 @@ ext.versionClassifier = ""
 ext.appName = "Mon Inter"
 ext.versionCode = 2
 
+/* API KEYS */
+def batch_dev_api_key = "DEV5A1EDD91B80E843DB02FADD7E0F"
+def batch_live_api_key = "5A1EDD91B7CF4C03F63AEE97057CDB"
+/* ======== */
+
+
 kapt {
     correctErrorTypes = true
     generateStubs = true
@@ -69,6 +75,7 @@ android {
             matchingFallbacks = ['debug']
 
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
+            buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
         }
 
         delivery {
@@ -80,6 +87,7 @@ android {
             minifyEnabled false
 
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
+            buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
         }
 
         latest {
@@ -90,6 +98,7 @@ android {
             resValue 'string', 'app_name', "Latest-" + generateVersionName()
 
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
+            buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
         }
 
         release {
@@ -97,6 +106,7 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
+            buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
         }
     }
     signingConfigs {
@@ -210,6 +220,10 @@ dependencies {
     testImplementation(project(":commons-test")) {
         exclude group: "org.threeten", module: 'threetenbp'
     }
+
+    implementation 'com.batch.android:batch-sdk:1.12.0'
+    implementation "com.google.firebase:firebase-core:$play_services_version"
+    implementation "com.google.firebase:firebase-messaging:$play_services_version"
 }
 
 def shouldApplyReleaseConfig = project.gradle.startParameter.taskNames.any {
@@ -233,4 +247,4 @@ private String generateVersion() {
 }
 
 
-
+apply plugin: 'com.google.gms.google-services'

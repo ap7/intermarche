@@ -8,6 +8,10 @@ import android.view.View
 import android.widget.ProgressBar
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendQuickViewOpened
+import com.intermarche.moninter.tools.analytics.sendUsedQuantityPicker
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.RefreshCallbacks
@@ -23,6 +27,7 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
                              headerView: View,
                              private val progressBar: ProgressBar,
                              private val callbacks: Callbacks,
+                             private val tagManager: TagManager,
                              filterEnabled: Boolean = true,
                              sortOrderEnabled: Boolean = true) : ProductListAdapter.OnItemClickListener, RefreshCallbacks {
 
@@ -90,8 +95,9 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
     /*      Adapter      */
     /* ***************** */
 
-    override fun onQuickViewOpen(position: Int) {
+    override fun onQuickViewOpen(position: Int, product: Product) {
         recyclerView.postDelayed({ recyclerView.scrollToPosition(position) }, 10)
+        tagManager.sendQuickViewOpened(product)
     }
 
     override fun onQuickViewClose(position: Int) {
@@ -104,6 +110,7 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
         callbacks.onShoppingCartQuantityClick(model)
+        tagManager.sendUsedQuantityPicker()
     }
 
     override fun onLoadNext(nextPosition: Int) {

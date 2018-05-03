@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendShelfVisited
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.map
@@ -38,16 +39,18 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         ProductFamilyFragment.Delegate {
 
     companion object {
-        private val ARG_CATEGORY = "x-category"
+        private val ARG_SHELF_CATEGORY = "x-shelf-category"
+        private val ARG_UNIVERSE_CATEGORY = "x-universe-category"
 
-        fun createIntent(source: Activity, category: ProductCategory) = source.intentFor<ProductFamiliesActivity>().apply {
-            putExtra(ARG_CATEGORY, category)
+        fun createIntent(source: Activity, category: ProductCategory, universe: ProductCategory) = source.intentFor<ProductFamiliesActivity>().apply {
+            putExtra(ARG_SHELF_CATEGORY, category)
+            putExtra(ARG_UNIVERSE_CATEGORY, universe)
         }
     }
 
     @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: ProductFamiliesViewModel
-    private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager) }
+    private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager, tagManager, shelf, universe) }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val searchView by lazy {
         findViewById<View>(R.id.toolbar_search).apply {
@@ -67,7 +70,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     }
 
     private val disposables = CompositeDisposable()
-    private lateinit var parentCategory: ProductCategory
+    private lateinit var shelf: ProductCategory
+    private lateinit var universe: ProductCategory
 
     /* ***************** */
     /*     Life cycle    */
@@ -76,14 +80,20 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        parentCategory = intent.extras.getParcelable(ProductFamiliesActivity.ARG_CATEGORY)
+        shelf = intent.extras.getParcelable(ProductFamiliesActivity.ARG_SHELF_CATEGORY)
+        universe = intent.extras.getParcelable(ProductFamiliesActivity.ARG_UNIVERSE_CATEGORY)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        title = parentCategory.name
+        title = shelf.name
+    }
+
+    override fun onStart() {
+        super.onStart()
+        tagManager.sendShelfVisited(shelf.name)
     }
 
     override fun onResume() {
         super.onResume()
-        disposables += viewModel.observeFamilies(parentCategory)
+        disposables += viewModel.observeFamilies(shelf)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { categories -> viewManager.setFamilies(categories) }

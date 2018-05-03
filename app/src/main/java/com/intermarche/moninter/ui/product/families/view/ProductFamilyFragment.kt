@@ -12,7 +12,11 @@ import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendAddToCartFromUniverses
+import com.intermarche.moninter.tools.analytics.sendFilterTypesUsage
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
@@ -34,20 +38,29 @@ import javax.inject.Inject
 class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     companion object {
-        private val ARG_CATEGORY = "x-category"
+        private val ARG_FAMILY_CATEGORY = "x-family-category"
+        private val ARG_UNIVERSE_CATEGORY = "x-universe-category"
+        private val ARG_SHELF_CATEGORY = "x-shelf-category"
 
-        fun newInstance(category: ProductCategory) = ProductFamilyFragment().apply {
-            arguments = Bundle().apply { putParcelable(ARG_CATEGORY, category) }
+        fun newInstance(category: ProductCategory, shelf: ProductCategory, universe: ProductCategory) = ProductFamilyFragment().apply {
+            arguments = Bundle().apply {
+                putParcelable(ARG_FAMILY_CATEGORY, category)
+                putParcelable(ARG_SHELF_CATEGORY, shelf)
+                putParcelable(ARG_UNIVERSE_CATEGORY, universe)
+            }
         }
     }
 
+    @Inject lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: ProductListViewModel
 
     private val disposables = CompositeDisposable()
 
     private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
 
-    private lateinit var parentCategory: ProductCategory
+    private lateinit var family: ProductCategory
+    private lateinit var shelf: ProductCategory
+    private lateinit var universe: ProductCategory
 
     private lateinit var recyclerView: EmptyRecyclerView
     private lateinit var productListViewManager: ProductListViewManager
@@ -61,7 +74,9 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        parentCategory = arguments.getParcelable(ARG_CATEGORY)
+        family = arguments.getParcelable(ARG_FAMILY_CATEGORY)
+        shelf = arguments.getParcelable(ARG_SHELF_CATEGORY)
+        universe = arguments.getParcelable(ARG_UNIVERSE_CATEGORY)
     }
 
     override fun onAttach(context: Context?) {
@@ -85,7 +100,8 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
                                                         view.findViewById(R.id.product_list_emptyview),
                                                         view.findViewById(R.id.product_list_header),
                                                         view.findViewById(R.id.product_list_progressbar),
-                                                        this).apply { onLoading() }
+                                                        this,
+                                                        tagManager).apply { onLoading() }
     }
 
     override fun onResume() {
@@ -96,15 +112,17 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
                     filterData.onNext(state.map { products -> Pair(products.filters, products.totalProductCount) })
                     when {
                         state.success -> state.asSuccess().data.let { productList ->
+                            val selectedFilters = productList.filters.toSelectedFilters()
+                            tagSelectedFilters(selectedFilters)
                             productListViewManager.setData(totalItemCount = productList.totalProductCount,
                                                            filterCount = productList.filters.size,
-                                                           selectedFilterCount = productList.filters.toSelectedFilters().size,
+                                                           selectedFilterCount = selectedFilters.size,
                                                            items = productList.products)
                         }
                         state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
                     }
                 }
-        viewModel.setCategory(parentCategory)
+        viewModel.setCategory(family)
     }
 
     override fun onPause() {
@@ -123,10 +141,20 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
         dialog = activity.addToShoppingCart(model.product) { quantity ->
             viewModel.addOrUpdateShoppingCart(model.product, quantity)
         }
+        tagManager.sendAddToCartFromUniverses(product = model.product,
+                                              familyName = family.name,
+                                              shelfName = shelf.name,
+                                              universeName = universe.name
+        )
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
         delegate!!.showQuantityPicker(model.product)
+        tagManager.sendAddToCartFromUniverses(product = model.product,
+                                              familyName = family.name,
+                                              shelfName = shelf.name,
+                                              universeName = universe.name
+        )
     }
 
     override fun onSortClick() {
@@ -152,6 +180,11 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     fun applyFilters(filters: List<UiFilterGroup>) {
         productListViewManager.onLoading()
         viewModel.setFilters(filters)
+    }
+
+    private fun tagSelectedFilters(selectedFilters: List<Filter>) {
+        val filterTypes = selectedFilters.map { it.type }.toSet()
+        tagManager.sendFilterTypesUsage(filterTypes)
     }
 
     /* *********************************************

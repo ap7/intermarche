@@ -13,7 +13,7 @@ import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.EXIT
 import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.NAVIGATION
 import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.TOUCH
 
-class AtTagProvider : TagProvider() {
+class AtTagProvider : TagProvider {
 
     private val tracker = ATInternet.getInstance().defaultTracker!!.apply { setConfig("enableCrashDetection", true, SetConfigCallback { }) }
     private val tagFactory = AtTagFactory()
@@ -23,7 +23,7 @@ class AtTagProvider : TagProvider() {
     //================================================
 
     override fun sendTag(tagReference: TagReference, params: Map<TagParam, String>) {
-        val tag = tagFactory.tagsMap[tagReference.id]
+        val tag = tagFactory.tagsMap[tagReference]
         when (tag?.action) {
             ACTION_VIEW -> {
                 buildScreenTag(tag, params).sendView()

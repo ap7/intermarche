@@ -11,6 +11,8 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendAccountCredentialsViewTag
+import com.intermarche.moninter.tools.analytics.sendSaveNewEmail
+import com.intermarche.moninter.tools.analytics.sendSaveNewPassword
 import com.intermarche.moninter.ui.Field
 import com.intermarche.moninter.ui.FormTextInputLayout
 import com.intermarche.moninter.ui.NavigableActivity
@@ -129,6 +131,7 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
                 emailLayout.isErrorEnabled = true
                 emailLayout.error = getString(R.string.account_credentials_error_same_email)
             } else {
+                tagManager.sendSaveNewEmail()
                 compositeDisposable += viewModel.updateEmail()
                         .subscribeOn(ItmSchedulers.io())
                         .observeOn(ItmSchedulers.mainThread())
@@ -155,6 +158,7 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
     private fun submitPasswordChange() {
         hideKeyboard(newPasswordLayout)
         if (newPasswordLayout.validate()) {
+            tagManager.sendSaveNewPassword()
             compositeDisposable += viewModel.updatePassword()
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())

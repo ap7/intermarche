@@ -9,11 +9,14 @@ import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.shop.Shop
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendStoreVisited
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.unsafeLazy
 
 class ShopViewManager(view: View,
-                      private val supportFragmentManager: FragmentManager) {
+                      private val supportFragmentManager: FragmentManager,
+                      private val tagManager: TagManager) {
 
     private val tabs by view.bindView<TabLayout>(R.id.families_tabs)
     private val viewPager by unsafeLazy { view.findViewById<ViewPager>(R.id.families_pager).apply { tabs.setupWithViewPager(this) } }
@@ -22,6 +25,7 @@ class ShopViewManager(view: View,
         get() = adapter?.currentFragment
 
     fun setShop(shop: Shop) {
+        tagManager.sendStoreVisited(shop.title)
         PagerAdapter(supportFragmentManager, shop).let {
             adapter = it
             viewPager.adapter = it

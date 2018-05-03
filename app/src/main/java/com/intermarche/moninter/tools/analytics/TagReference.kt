@@ -1,36 +1,90 @@
 package com.intermarche.moninter.tools.analytics
 
-enum class TagReference(val id: String) {
-    APP_LAUNCH("Ref#1"),
-    CLOSE_APP("Ref#2"),
-    APP_GOES_BACKGROUND("Ref#3"),
-    APP_GOES_FOREGROUND("Ref#4"),
-    BOTTOM_BAR_STORE_NAVIGATION("Ref#7"),
-    BOTTOM_BAR_SHELVES_NAVIGATION("Ref#8"),
-    BOTTOM_BAR_FAVOURITES_NAVIGATION("Ref#9"),
-    BOTTOM_BAR_LOYALTY_NAVIGATION("Ref#10"),
-    BOTTOM_BAR_ACCOUNT_NAVIGATION("Ref#11"),
-    ACCOUNT_AUTHENTICATION_VIEW("Ref#13"),
-    ACCOUNT_AUTHENTICATION_CONNECT_TOUCH("Ref#14"),
-    AUTHENTICATION_VIEW("Ref#15"),
-    ACCOUNT_HOME_VIEW("Ref#16"),
-    ACCOUNT_LOG_OUT_TOUCH("Ref#17"),
-    ACCOUNT_INFO_VIEW("Ref#18"),
-    ACCOUNT_PROFILE_VIEW("Ref#19"),
-    ACCOUNT_ADDRESSES_VIEW("Ref#20"),
-    ACCOUNT_CREDENTIALS_VIEW("Ref#21"),
-    ACCOUNT_ORDERS_VIEW("Ref#22"),
-    ACCOUNT_ORDERS_EMPTY_VIEW("Ref#23"),
-    ACCOUNT_ORDER_DETAIL_VIEW("Ref#24"),
-    ACCOUNT_HELP_CONTACT_VIEW("Ref#27"),
-    ACCOUNT_SIGN_UP_CREDENTIALS_FIRST_VIEW("Ref#29"),
-    ACCOUNT_SIGN_UP_CREDENTIALS_EXISTING_VIEW("Ref#30"), // same as #33
-    ACCOUNT_SIGN_UP_CREDENTIALS_VALID_FIRST_VIEW("Ref#31"),
-    ACCOUNT_SIGN_UP_CREDENTIALS_VIEW("Ref#32"),
-    ACCOUNT_SIGN_UP_CREDENTIALS_VALID_VIEW("Ref#34"),
-    ACCOUNT_SIGN_UP_PRO_STEP1_VIEW("Ref#36"),
-    ACCOUNT_SIGN_UP_PRO_STEP2_VIEW("Ref#37"),
-    PART_ACCOUNT_CREATION_VIEW("Ref#35"),
-    STORE_DETAIL_VIEW("Ref#67"),
-    CART_EMPTY_VIEW("Ref#108")
+enum class TagReference {
+    /* *********************************************
+     * Lifecycle
+     * *********************************************/
+    APP_LAUNCH,
+    CLOSE_APP,
+    APP_GOES_BACKGROUND,
+    APP_GOES_FOREGROUND,
+
+    /* *********************************************
+     * Navigation
+     * *********************************************/
+    BOTTOM_BAR_STORE_NAVIGATION,
+    BOTTOM_BAR_SHELVES_NAVIGATION,
+    BOTTOM_BAR_FAVOURITES_NAVIGATION,
+    BOTTOM_BAR_LOYALTY_NAVIGATION,
+    BOTTOM_BAR_ACCOUNT_NAVIGATION,
+
+    /* *********************************************
+     * Account
+     * *********************************************/
+    AUTHENTICATION_VIEW,
+    ACCOUNT_AUTHENTICATION_VIEW,
+    ACCOUNT_AUTHENTICATION_CONNECT_TOUCH,
+    ACCOUNT_HOME_VIEW,
+    ACCOUNT_LOG_OUT_TOUCH,
+    ACCOUNT_INFO_VIEW,
+    ACCOUNT_PROFILE_VIEW,
+    ACCOUNT_ADDRESSES_VIEW,
+    ACCOUNT_CREDENTIALS_VIEW,
+    ACCOUNT_ORDERS_VIEW,
+    ACCOUNT_ORDERS_EMPTY_VIEW,
+    ACCOUNT_ORDER_DETAIL_VIEW,
+    ACCOUNT_HELP_CONTACT_VIEW,
+    ACCOUNT_SIGN_UP_CREDENTIALS_FIRST_VIEW,
+    ACCOUNT_SIGN_UP_CREDENTIALS_EXISTING_VIEW,
+    ACCOUNT_SIGN_UP_CREDENTIALS_VALID_FIRST_VIEW,
+    ACCOUNT_SIGN_UP_CREDENTIALS_VIEW,
+    ACCOUNT_SIGN_UP_CREDENTIALS_VALID_VIEW,
+    ACCOUNT_SIGN_UP_PRO_STEP1_VIEW,
+    ACCOUNT_SIGN_UP_PRO_STEP2_VIEW,
+    PART_ACCOUNT_CREATION_VIEW,
+    SAVE_BILLING_ADDRESS,
+    SAVE_SHIPPING_ADDRESS,
+    SAVE_USER_EMAIL,
+    SAVE_USER_PASSWORD,
+    SAVE_USER_PROFILE,
+    SIGNUP_SUCCESS_FROM_ACCOUNT_COMPLETION,
+    SIGNUP_SUCCESS_FROM_CHECKOUT,
+
+    /* *********************************************
+     * Store
+     * *********************************************/
+    CURRENT_ACTIVE_STORE,
+    STORE_DETAIL_VIEW,
+
+    /* *********************************************
+     * Shopping
+     * *********************************************/
+    ADD_TO_CART_FROM_UNIVERSE,
+    ADD_TO_CART_FROM_SEARCH,
+    ADD_TO_CART_FROM_SHOP,
+    ADD_TO_CART_FROM_FAVOURITES,
+    CART_EMPTY_VIEW,
+    FAMILY_VISITED,
+    FILTER_BRAND,
+    FILTER_CATEGORY,
+    FILTER_CRITERIA,
+    FILTER_PROMO,
+    QUICK_VIEW_VISITED,
+    FAVOURITE_QUICK_VIEW_VISITED,
+    SHELF_VISITED,
+    SHOP_VISITED,
+    UNIVERSE_VISITED,
+    USED_QUANTITY_PICKER,
+    SEARCH_PRODUCT,
+
+    /* *********************************************
+     * Checkout
+     * *********************************************/
+    ORDER_RECAP,
+    PLACE_ORDER,
+
+    /* *********************************************
+     * Other
+     * *********************************************/
+    SHOW_PROSPECTUS
 }

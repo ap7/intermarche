@@ -1,6 +1,6 @@
 package com.intermarche.moninter.tools.analytics
 
 
-abstract class TagProvider {
-    abstract fun sendTag(tagReference: TagReference, params: Map<TagParam, String>)
+interface TagProvider {
+    fun sendTag(tagReference: TagReference, params: Map<TagParam, String>)
 }

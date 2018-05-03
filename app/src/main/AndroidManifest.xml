@@ -254,7 +254,10 @@
                   android:label="@string/time_slots_title"/>
 
         <activity android:name=".ui.welcome.WelcomeActivity"/>
-        <activity android:name=".ui.checkout.PaymentWebViewActivity"/>
+
+        <activity android:name=".ui.checkout.PaymentWebViewActivity"
+                  android:parentActivityName=".ui.checkout.PaymentActivity"
+                  android:label="@string/payment_title"/>
 
         <activity android:name=".ui.CallbackActivity"
                   android:theme="@style/AppTheme.Callback">

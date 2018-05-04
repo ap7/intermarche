@@ -276,6 +276,9 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".ui.account.loyalty.LoyaltyProDisclaimerActivity"
+                  android:label="@string/loyalty_title"/>
+
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyACQfy5KpxjY-ejVtYLQd1EO2flk5EkAJ0"/>

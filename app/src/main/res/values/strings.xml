@@ -275,6 +275,8 @@
     <string name="loyalty_pending_title">Votre carte est en cours de création.</string>
     <string name="loyalty_reminder">@string/reminder</string>
     <string name="loyalty_reset_warn_sentence">Dont %1$s à utiliser avant le %2$s (solde calculé le %3$s).</string>
+    <string name="loyalty_pro_not_available">La carte de fidélité est réservée aux particuliers.</string>
+    <string name="loyalty_pro_not_available_explanation">Mais avec votre compte professionnel, profitez de toutes les promotions du moment.</string>
     <string name="loyalty_setup_linking_cta">Associer ma carte</string>
     <string name="loyalty_setup_text">Bénéficiez sans plus attendre des avantages exclusifs fidélité en associant votre carte à votre compte. Ou créez-la en quelques secondes seulement.</string>
     <string name="loyalty_setup_title">À vous les avantages fidélité\u00a0!</string>

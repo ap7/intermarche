@@ -16,12 +16,42 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:divider="@drawable/divider_loyalty"
-            android:showDividers="middle|end"
-            android:orientation="vertical">
-            <include layout="@layout/loyalty_balance"/>
-            <include layout="@layout/loyalty_visits"/>
-            <include layout="@layout/loyalty_bonus"/>
-			<include layout="@layout/loyalty_advantages"/>
+            android:orientation="vertical"
+            android:showDividers="middle|end">
+
+            <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+                android:id="@+id/loyalty_loading_progress"
+                style="@style/AppTheme.Progress.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:indeterminate="true"/>
+
+            <include
+                android:id="@+id/loyalty_empty_state"
+                android:layout_height="wrap_content"
+                android:layout_width="match_parent"
+                layout="@layout/commons_empty_state"
+                android:layout_marginTop="@dimen/value_48dp"/>
+
+            <include
+                layout="@layout/loyalty_balance"
+                android:visibility="gone"
+                tools:visibility="visible"/>
+
+            <include
+                layout="@layout/loyalty_visits"
+                android:visibility="gone"
+                tools:visibility="visible"/>
+
+            <include
+                layout="@layout/loyalty_bonus"
+                android:visibility="gone"
+                tools:visibility="visible"/>
+
+            <include
+                layout="@layout/loyalty_advantages"
+                android:visibility="gone"
+                tools:visibility="visible"/>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.search
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.addPage
-import com.intermarche.moninter.core.product.mapWithSelections
+import com.intermarche.moninter.core.product.applySelections
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.core.update
 import com.intermarche.moninter.domain.LocalPreferences
@@ -67,7 +67,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                                         .combineWithShoppingCart(shoppingCart, locale, resources)
                                         .map { products ->
                                             ProductListResult(products = products,
-                                                              filters = productList.filters.toUiModel(Mode.SEARCH).mapWithSelections(query.filters),
+                                                              filters = productList.filters.toUiModel(Mode.SEARCH).applySelections(query.filters),
                                                               totalProductCount = productList.totalCount,
                                                               lastPageIndex = productList.lastPageIndex)
                                         }

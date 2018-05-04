@@ -58,6 +58,8 @@ android {
         buildConfigField "String", "APP_VERSION_API_BASE_URL", "\"http://api-mobile-versions.int.red.mousquetaires.com/\""
         buildConfigField "String", "APP_PROSPECTUS_API_BASE_URL", "\"https://intermarche.webalogues.fr/\""
 
+        buildConfigField "String", "FEEDBACK_URL", "\"https://fr.surveymonkey.com/r/BGHP52H\""
+
         ext.betaDistributionGroupAliases = "RED"
 
         manifestPlaceholders = ['appAuthRedirectScheme': 'com.intermarche.moninter']

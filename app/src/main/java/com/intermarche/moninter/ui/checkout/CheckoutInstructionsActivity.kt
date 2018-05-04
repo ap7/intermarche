@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.checkout
 import android.content.Context
 import android.os.Bundle
 import android.view.Menu
-import android.view.ViewGroup
 import android.widget.CheckBox
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.Field
@@ -40,7 +39,7 @@ class CheckoutInstructionsActivity : CheckoutFlowActivity(R.layout.checkout_inst
         super.onCreate(savedInstanceState)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        formValidator.setFormRootView(rootView as ViewGroup)
+        formValidator.setFormRootView(rootView)
 
         initCheckoutFooter(actionNameResource = R.string.delivery_cart_footer_next_action,
                            isDisplayingCartSummary = true) { validateInstructions() }

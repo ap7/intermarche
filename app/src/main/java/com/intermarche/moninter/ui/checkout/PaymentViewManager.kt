@@ -10,6 +10,7 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.ONLINE_PAYMENT
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.FormTextInputLayout
@@ -65,17 +66,23 @@ class PaymentViewManager(val view: View,
                 paymentType = value.type
             }
             paymentMethodLayout.error = null
-            if (paymentType == PaymentOption.Type.ONLINE) {
-                paymentCardGroup.visibility = View.VISIBLE
-            } else {
-                paymentCardGroup.visibility = View.GONE
-                clearPaymentCardSelection()
-            }
+            updatePaymentCardsVisibility()
             updatePaymentInfoDescription()
         }
-        updatePaymentInfoDescription()
+        paymentType = defaultPaymentOption?.value?.type
         paymentMethodSpinner.setText(defaultPaymentOption?.label)
+        updatePaymentCardsVisibility()
+        updatePaymentInfoDescription()
         handlePaymentCardsDisplay(model.paymentOptions)
+    }
+
+    fun updatePaymentCardsVisibility() {
+        if (paymentType == ONLINE) {
+            paymentCardGroup.visibility = View.VISIBLE
+        } else {
+            paymentCardGroup.visibility = View.GONE
+            clearPaymentCardSelection()
+        }
     }
 
     fun showCardSelectionError(show: Boolean) {

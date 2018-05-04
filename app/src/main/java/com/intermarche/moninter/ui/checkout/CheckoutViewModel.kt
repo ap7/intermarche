@@ -204,6 +204,8 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
         return Either.OK
     }
 
+    fun isOnlinePayment() = form.paymentMethod?.value?.type == DeliveryMethod.PaymentOption.Type.ONLINE
+
 
     //================================================
     // Form

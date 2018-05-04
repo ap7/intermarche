@@ -14,10 +14,10 @@
 
     <RelativeLayout
         android:id="@+id/payment_activity"
+        validateWith="@{viewModel.formValidator}"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        validateWith="@{viewModel.formValidator}">
+        android:orientation="vertical">
 
         <include layout="@layout/toolbar"/>
 
@@ -47,10 +47,10 @@
                 <include
                     android:id="@+id/payment_group_fees"
                     layout="@layout/payment_balance_details"
-                    android:layout_height="wrap_content"
                     android:layout_width="match_parent"
-                    bind:paymentDetails="@{viewModel.paymentDetails}"
-                    app:layout_constraintTop_toBottomOf="@id/payment_cashback"/>
+                    android:layout_height="wrap_content"
+                    app:layout_constraintTop_toBottomOf="@id/payment_cashback"
+                    bind:paymentDetails="@{viewModel.paymentDetails}" tools:layout_editor_absoluteX="0dp"/>
 
                 <View
                     style="@style/separatorHorizontal"
@@ -184,6 +184,8 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:paddingBottom="@dimen/value_12dp"
+                    android:paddingLeft="@dimen/value_8dp"
+                    android:paddingRight="@dimen/value_8dp"
                     android:paddingTop="@dimen/value_16dp"
                     app:columnCount="2"
                     app:layout_constraintLeft_toLeftOf="parent"
@@ -310,7 +312,7 @@
                     android:layout_height="wrap_content"
                     android:paddingBottom="@dimen/value_12dp"
                     android:paddingTop="@dimen/value_8dp"
-                    android:text="@string/payment_info_online"
+                    android:text="@string/payment_info"
                     app:layout_constraintLeft_toLeftOf="@id/guideline_left"
                     app:layout_constraintRight_toRightOf="@id/guideline_right"
                     app:layout_constraintTop_toBottomOf="@id/payment_info_title"/>

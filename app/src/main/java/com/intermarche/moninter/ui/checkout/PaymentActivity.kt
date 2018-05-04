@@ -32,6 +32,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         fun createIntent(source: Context) = source.intentFor<PaymentActivity>()
 
         private const val EDIT_ADDRESS_REQUEST_CODE = 1
+        private const val ONLINE_PAYMENT_REQUEST_CODE = 2
     }
 
     //================================================
@@ -92,6 +93,12 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
             EDIT_ADDRESS_REQUEST_CODE -> {
                 displaySnackbar(R.string.full_form_submit_success_message, Snackbar.LENGTH_LONG)
             }
+            ONLINE_PAYMENT_REQUEST_CODE -> {
+                data?.let { when(it.extras[PaymentWebViewActivity.PAYMENT_STATUS_PARAMETER]) {
+                    PaymentStatus.SUCCESS -> goTo(OrderRecapActivity.createIntent(this))
+                    else -> {displaySnackbar(R.string.error_operation_failed, Snackbar.LENGTH_LONG)}
+                } }
+            }
         }
     }
 
@@ -108,7 +115,10 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
     private fun validate() {
         if (!paymentViewModel.validate()) return
-        if (isPaymentValid()) placeOrder()
+        if (isPaymentValid()) {
+            if (viewModel.isOnlinePayment()) placeOrderWithPayment()
+            else placeOrder()
+        }
     }
 
     private fun placeOrder() {
@@ -139,7 +149,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                 .doFinally { footerView?.stopLoading() }
                 .subscribe(
                         {
-                            startActivity(PaymentWebViewActivity.createIntent(this, viewModel.orderPaymentRedirection!!.url))
+                            goTo(PaymentWebViewActivity.createIntent(this, viewModel.orderPaymentRedirection!!.url), ONLINE_PAYMENT_REQUEST_CODE)
                         },
                         { throwable ->
                             val message = throwable.toCommonErrorStringRes()

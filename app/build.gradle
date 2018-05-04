@@ -57,6 +57,9 @@ android {
         buildConfigField "String", "LOYALTY_ADVANTAGES_URL", "\"https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html\""
         buildConfigField "String", "APP_VERSION_API_BASE_URL", "\"http://api-mobile-versions.int.red.mousquetaires.com/\""
         buildConfigField "String", "APP_PROSPECTUS_API_BASE_URL", "\"https://intermarche.webalogues.fr/\""
+        buildConfigField "String", "PAYMENT_SUCCESS_PATH", "\"/paiement/actionmobile/ok\""
+        buildConfigField "String", "PAYMENT_FAIL_PATH", "\"/paiement/actionmobile/ko\""
+        buildConfigField "String", "PAYMENT_CANCEL_PATH", "\"/paiement/actionmobile/Annuler\""
 
         buildConfigField "String", "FEEDBACK_URL", "\"https://fr.surveymonkey.com/r/BGHP52H\""
 

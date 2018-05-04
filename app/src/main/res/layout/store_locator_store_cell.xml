@@ -7,7 +7,7 @@
     android:layout_height="wrap_content"
     android:background="@android:color/white"
     android:minHeight="@dimen/store_locator_cell_min_height"
-    android:padding="16dp"
+    android:padding="@dimen/value_16dp"
     >
 
     <TextView
@@ -16,7 +16,7 @@
         android:layout_height="wrap_content"
         android:ellipsize="end"
         android:maxLines="2"
-        android:textSize="16sp"
+        android:textAppearance="@style/AppTheme.TextAppearance.Black.Bold"
         app:layout_constraintBottom_toTopOf="@+id/store_locator_store_cell_detail"
         app:layout_constraintEnd_toStartOf="@+id/store_cell_name_guideline"
         app:layout_constraintLeft_toLeftOf="parent"
@@ -32,7 +32,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="0dp"
         android:lineSpacingExtra="6sp"
-        android:textSize="14sp"
+        android:textAppearance="@style/AppTheme.TextAppearance.Black"
         app:layout_constraintBottom_toTopOf="@+id/store_locator_store_cell_services"
         app:layout_constraintEnd_toEndOf="@+id/store_locator_store_cell_name"
         app:layout_constraintStart_toStartOf="@+id/store_locator_store_cell_name"
@@ -45,6 +45,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="9dp"
         android:orientation="horizontal"
+        android:gravity="bottom"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/store_locator_store_cell_detail">
@@ -56,6 +57,7 @@
             android:layout_marginEnd="10dp"
             android:contentDescription="@null"
             android:src="@drawable/ic_drive"
+            android:scaleType="fitEnd"
             android:visibility="gone"
             tools:visibility="visible"
             />
@@ -67,6 +69,7 @@
             android:layout_marginEnd="10dp"
             android:contentDescription="@null"
             android:src="@drawable/ic_pickup"
+            android:scaleType="fitEnd"
             android:visibility="gone"
             tools:visibility="visible"
             />
@@ -79,6 +82,7 @@
             android:layout_marginEnd="10dp"
             android:contentDescription="@null"
             android:src="@drawable/ic_drive_24"
+            android:scaleType="fitEnd"
             android:visibility="gone"
             tools:visibility="visible"
             />
@@ -90,6 +94,7 @@
             android:layout_marginEnd="10dp"
             android:contentDescription="@null"
             android:src="@drawable/ic_gas_station"
+            android:scaleType="fitEnd"
             android:visibility="gone"
             tools:visibility="visible"
             />
@@ -101,6 +106,7 @@
             android:layout_marginEnd="10dp"
             android:contentDescription="@null"
             android:src="@drawable/ic_shipping"
+            android:scaleType="fitEnd"
             android:visibility="gone"
             tools:visibility="visible"
             />
@@ -109,26 +115,36 @@
 
     <Button
         android:id="@+id/store_locator_store_cell_choose"
-        android:layout_width="50dp"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/value_16dp"
         android:background="?selectableItemBackgroundBorderless"
-        android:drawableTop="@drawable/ic_check_circle"
-        android:paddingBottom="5dp"
-        android:paddingTop="5dp"
-        android:textAllCaps="true"
+        android:minHeight="@dimen/min_touch"
         android:textColor="@color/accent"
-        android:textSize="10sp"
+        android:textSize="11sp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/store_cell_name_guideline"
+        app:layout_constraintTop_toTopOf="parent"
         tools:text="Choisir"
         />
+
+    <View
+        android:layout_width="1dp"
+        android:layout_height="0dp"
+        android:layout_marginBottom="@dimen/value_4dp"
+        android:layout_marginTop="@dimen/value_4dp"
+        android:background="@color/grey_border"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/store_cell_name_guideline"
+        app:layout_constraintTop_toTopOf="parent"/>
 
     <android.support.constraint.Guideline
         android:id="@+id/store_cell_name_guideline"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        app:layout_constraintGuide_end="57dp"
+        app:layout_constraintGuide_end="@dimen/value_112dp"
         tools:layout_editor_absoluteX="295dp"
         tools:layout_editor_absoluteY="0dp"/>
 

@@ -14,7 +14,6 @@ import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.now
-import com.intermarche.moninter.utils.tint
 import com.intermarche.moninter.utils.toEpochMilli
 
 class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
@@ -29,14 +28,13 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
 
     var onStoreClickListener: OnStoreClickListener? = null
 
-    fun bind(model: Model, isMyStore: Boolean) {
+    fun bind(model: Model) {
         storeNameTextView.text = model.storeLabel
 
         storeDetail.text = context.getString(R.string.store_locator_cell_detail, model.storeDetail,
                                              model.store.computeOpenTillMessage(context, now().toEpochMilli()))
         setOnClickListener { onStoreClickListener?.onStoreClick(model) }
-        if (!isMyStore) {
-            storeChoose.compoundDrawables[1].tint(context.getColorCompat(R.color.accent))
+        if (!model.isUserStore) {
             storeChoose.setTextColor(context.getColorCompat(R.color.accent))
             storeChoose.setText(R.string.store_locator_cell_choose_label)
             storeChoose.setOnClickListener { onStoreClickListener?.onStoreChosen(model.store) }
@@ -53,7 +51,6 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
     }
 
     private fun storeSelected() {
-        storeChoose.compoundDrawables[1].tint(context.getColorCompat(R.color.grey_border))
         storeChoose.setTextColor(context.getColorCompat(R.color.grey_border))
         storeChoose.setText(R.string.store_locator_cell_chosen_label)
         storeChoose.setOnClickListener(null)
@@ -62,7 +59,8 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
     data class Model(val store: Store,
                      val storeLabel: CharSequence,
                      val storeDetail: CharSequence,
-                     val distance: Int) {
+                     val distance: Int,
+                     val isUserStore: Boolean) {
 
         val storeId = store.id
         val position = store.address.latLon

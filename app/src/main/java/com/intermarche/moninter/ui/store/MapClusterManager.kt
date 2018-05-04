@@ -2,16 +2,14 @@ package com.intermarche.moninter.ui.store
 
 import android.content.Context
 import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.Marker
 import com.google.android.gms.maps.model.MarkerOptions
 import com.google.maps.android.clustering.ClusterManager
 import com.google.maps.android.clustering.ClusterManager.OnClusterItemClickListener
-import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.store.StoreCellLayout.Model
 
-class MapClusterManager(context: Context,
+class MapClusterManager(private val context: Context,
                         private val map: GoogleMap) : ClusterManager<StoreClusterItem>(context, map), OnClusterItemClickListener<StoreClusterItem> {
 
 
@@ -38,12 +36,8 @@ class MapClusterManager(context: Context,
 
         removeItem(item)
 
-        lastSelectedMarker = map.addMarker(
-                MarkerOptions()
-                        .icon(BitmapDescriptorFactory.fromResource(R.drawable.marker_store_selected)).position(item.position)
-                        .anchor(0.5f, 1f)
-
-        )
+        lastSelectedMarker = map.addMarker(MarkerOptions().icon(item, selected = true, context = context)
+                                                   .position(item.position))
         lastSelectedMarker?.tag = item.store
         lastSelectedClusterItem = item
         cluster()
@@ -80,9 +74,7 @@ class MapClusterManager(context: Context,
     }
 
     fun addMarker(latLng: LatLng) {
-        map.addMarker(
-                MarkerOptions()
-                        .icon(BitmapDescriptorFactory.fromResource(R.drawable.marker_store_selected)).position(latLng)
-                        .anchor(0.5f, 1f))
+        map.addMarker(MarkerOptions().icon(ICON_STORE_USER, context)
+                              .position(latLng))
     }
 }

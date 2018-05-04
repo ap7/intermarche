@@ -26,6 +26,11 @@
         <item name="android:textColor">@color/text_strong</item>
     </style>
 
+    <style name="AppTheme.TextAppearance.Black.Bold">
+        <item name="android:fontFamily">@font/opensans_bold</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
     <style name="AppTheme.TextAppearance.White">
         <item name="android:textColor">@color/white</item>
         <item name="android:fontFamily">@font/opensans_bold</item>

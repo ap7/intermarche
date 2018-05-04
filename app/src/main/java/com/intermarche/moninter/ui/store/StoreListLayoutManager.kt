@@ -112,22 +112,21 @@ class StoreListLayoutManager(private val rootView: View) {
         }
     }
 
-    fun bind(stores: Collection<Model>, myStoreId: String?) {
+    fun bind(stores: Collection<Model>) {
         storeHeaderBottom.apply {
             bind(stores.size)
             isLoading = false
         }
         storeHeaderTop.bind(stores.size)
-        storeAdapter.myStoreId = myStoreId
         storeAdapter.data = stores
     }
 
-    fun selectStore(store: Model, isMyStore: Boolean) {
+    fun selectStore(store: Model) {
         isStoreSelected = true
         storeHeaderBottom.hide(50)
 
         storeCell.apply {
-            bind(store, isMyStore)
+            bind(store)
             if (visibility != View.VISIBLE)
                 startAnimation(AnimationUtils.loadAnimation(rootView.context, R.anim.bottom_up))
             show()

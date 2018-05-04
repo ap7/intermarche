@@ -1,8 +1,10 @@
 package com.intermarche.moninter.domain.cart
 
+import android.os.Parcelable
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
+import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.LocalDateTime
 
 interface ShoppingCart : Iterable<Item> {
@@ -35,9 +37,10 @@ interface ShoppingCart : Iterable<Item> {
     fun addListener(listener: OnShoppingCartChangeListener)
     fun removeListener(listener: OnShoppingCartChangeListener)
 
+    @Parcelize
     data class Item(val product: Product,
                     val price: Double,
-                    val quantityIncrementCount: Int) {
+                    val quantityIncrementCount: Int): Parcelable {
 
         companion object {
             fun create(product: Product, units: Int): Item {

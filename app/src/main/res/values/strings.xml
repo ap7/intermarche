@@ -192,6 +192,20 @@
     </plurals>
     <string name="delivery_slot_picker_list_header_full">Complet</string>
 
+    <string name="delivery_slot_picker_loyalty_warning">Attention</string>
+    <plurals name="delivery_slot_picker_loyalty_warning_info">
+        <item quantity="one"><![CDATA[Les avantages carte d'<b>un produit (soit %2$s)</b> expireront avant votre créneau du <b>%3$s</b>]]></item>
+        <item quantity="other"><![CDATA[Les avantages carte de <b>%1$d produits (soit %2$s)</b> expireront avant votre créneau du <b>%3$s</b>]]></item>
+    </plurals>
+    <plurals name="delivery_slot_picker_dialog_product_title">
+        <item quantity="one">Produit concerné</item>
+        <item quantity="other">Produits concernés</item>
+    </plurals>
+    <string name="delivery_slot_picker_warning_continue">Continuer sans avantages carte</string>
+    <string name="delivery_slot_picker_warning_cancel">@string/cancel</string>
+
+    <string name="delivery_slot_picker_warning_product_title"><![CDATA[<b>%1$s -</b> %2$s]]></string>
+
     <string name="error_service_unavailable">Le serveur ne répond pas</string>
     <string name="error_unexpected">Nous sommes désolés, nous n\'avons pas pu afficher l\'information</string>
     <string name="error_operation_failed">Nous sommes désolés, nous n\'avons pas pu effectuer l\'opération</string>

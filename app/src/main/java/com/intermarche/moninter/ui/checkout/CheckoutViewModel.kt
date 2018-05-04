@@ -30,6 +30,7 @@ import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
+import org.threeten.bp.ZonedDateTime
 import java.util.Locale
 
 class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
@@ -93,6 +94,12 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
         item.product.benefits.filter { it is LoyaltyCardBenefit }.map { (it as LoyaltyCardBenefit).expirationDate }.min()
     }.firstOrNull()
 
+    fun loyaltyBenefitExpirationItemList(timeSlotStart: ZonedDateTime) = shoppingCart.getItems().filter {
+        it.product.benefits.any { benefit -> benefit is LoyaltyCardBenefit && benefit.expirationDate.isBefore(timeSlotStart) }
+    }
+
+    fun loyaltyBenefitAmountExpired(timeSlot: ZonedDateTime) =
+            loyaltyBenefitExpirationItemList(timeSlot).sumByDouble { (it.product.benefits.first { it is LoyaltyCardBenefit } as LoyaltyCardBenefit).amount * it.quantityIncrementCount }
 
     //================================================
     // Fields observer

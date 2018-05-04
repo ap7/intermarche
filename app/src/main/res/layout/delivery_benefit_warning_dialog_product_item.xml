@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout>
+
+    <data>
+        <variable name="model" type="com.intermarche.moninter.ui.checkout.DeliveryAlertDialogItemViewModel"/>
+    </data>
+
+    <LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/value_8dp"
+        android:paddingTop="@dimen/value_8dp"
+        android:paddingLeft="@dimen/value_16dp"
+        android:paddingRight="@dimen/value_16dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/dialog_product_title"
+            style="@style/AppTheme.TextAppearence.ProductCell.Description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@{model.productTitle}"
+            tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette"/>
+
+        <TextView
+            android:id="@+id/dialog_product_conditioning"
+            style="@style/AppTheme.TextAppearence.ProductCell.Description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@{model.conditioning}"
+            tools:text="La barquette de 100g"/>
+
+    </LinearLayout>
+</layout>

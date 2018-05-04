@@ -14,9 +14,9 @@ import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.product.BenefitType.AMOUNT
+import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
-import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.Product.ProductType.PU
+import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.delivery.Amount
@@ -51,7 +51,6 @@ import org.robolectric.annotation.Config
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZonedDateTime
 import java.util.Locale
-import java.util.Random
 import com.intermarche.moninter.ui.product.Data as ProductData
 
 @RunWith(RobolectricTestRunner::class)
@@ -1002,8 +1001,8 @@ class CheckoutViewModelTest {
     @Test
     fun should_have_loyalty_expiration_date() {
         // given
-        given(shoppingCart.getItems()).willReturn(listOf(Item(product = newProduct(), price = 10.0, quantityIncrementCount = 1),
-                                                         Item(product = newProduct(), price = 10.0, quantityIncrementCount = 1)))
+        given(shoppingCart.getItems()).willReturn(listOf(Item(product = product.copy(benefits = listOf(amountLoyaltyCardBenefit)), price = 10.0, quantityIncrementCount = 1),
+                                                         Item(product = product, price = 10.0, quantityIncrementCount = 1)))
 
         // when
         viewModel = CheckoutViewModel(checkoutMethod, checkoutRepository, shoppingCartSummary, shoppingCart, userProfile, formModel, false, stringResource)
@@ -1015,8 +1014,8 @@ class CheckoutViewModelTest {
     @Test
     fun should_not_have_loyalty_expiration_date() {
         // given
-        given(shoppingCart.getItems()).willReturn(listOf(Item(product = newProduct().copy(benefits = emptyList()), price = 10.0, quantityIncrementCount = 1),
-                                                         Item(product = newProduct().copy(benefits = emptyList()), price = 10.0, quantityIncrementCount = 1)))
+        given(shoppingCart.getItems()).willReturn(listOf(Item(product = product.copy(benefits = emptyList()), price = 10.0, quantityIncrementCount = 1),
+                                                         Item(product = product.copy(benefits = listOf(amountImmediateReduction.copy(expirationDate = ZonedDateTime.now()))), price = 10.0, quantityIncrementCount = 1)))
 
         // when
         viewModel = CheckoutViewModel(checkoutMethod, checkoutRepository, shoppingCartSummary, shoppingCart, userProfile, formModel, false, stringResource)
@@ -1025,25 +1024,36 @@ class CheckoutViewModelTest {
         Truth.assertThat(viewModel.loyaltyBenefitExpirationDate).isNull()
     }
 
-    private fun newProduct(ean: Int = 1): Product {
-        val random = Random()
-        return Product(ean13 = "$ean",
-                       brand = "Brand ${random.nextInt(100)}",
-                       label = "Label ${random.nextInt(100)}",
-                       conditioning = "Conditionning ${random.nextInt(100)}",
-                       volume = 1,
-                       initialPrice = random.nextDouble(),
-                       pricePerUnit = random.nextDouble(),
-                       firstQuantityIncrement = 1,
-                       quantityIncrement = 1,
-                       maxQuantityIncrementCount = 99,
-                       stock = 5000,
-                       type = PU,
-                       priceUnitLabel = "€/Kilo",
-                       imageUrl = null,
-                       privateData = null,
-                       isCumbersome = false,
-                       benefits = listOf(LoyaltyCardBenefit(AMOUNT, 1.0, 1.0, 99, ZonedDateTime.now().plusDays(1))),
-                       universeId = 12)
+    fun should_have_no_item_with_expiration() {
+        // given
+        given(shoppingCart.getItems()).willReturn(listOf(Item(product = product.copy(benefits = emptyList()), price = 10.0, quantityIncrementCount = 1),
+                                                         Item(product = product.copy(benefits = listOf(amountLoyaltyCardBenefit.copy(expirationDate = ZonedDateTime.now().plusDays(2)))), price = 10.0, quantityIncrementCount = 1),
+                                                         Item(product = product.copy(benefits = listOf(amountImmediateReduction.copy(expirationDate = ZonedDateTime.now()))), price = 10.0, quantityIncrementCount = 1)))
+
+        // when
+        viewModel = CheckoutViewModel(checkoutMethod, checkoutRepository, shoppingCartSummary, shoppingCart, userProfile, formModel, false, stringResource)
+
+        // then
+        Truth.assertThat(viewModel.loyaltyBenefitExpirationItemList(ZonedDateTime.now())).isEmpty()
     }
+
+    @Test
+    fun should_have_one_item_with_expiration() {
+        // given
+        given(shoppingCart.getItems()).willReturn(listOf(Item(product = product.copy(benefits = emptyList()), price = 10.0, quantityIncrementCount = 1),
+                                                         Item(product = product.copy(benefits = listOf(amountLoyaltyCardBenefit.copy(expirationDate = ZonedDateTime.now().plusDays(2)))), price = 10.0, quantityIncrementCount = 1),
+                                                         Item(product = product.copy(benefits = listOf(amountImmediateReduction.copy(expirationDate = ZonedDateTime.now()))), price = 10.0, quantityIncrementCount = 1),
+                                                         Item(product = product.copy(benefits = listOf(amountLoyaltyCardBenefit.copy(expirationDate = ZonedDateTime.now().minusHours(2)))), price = 10.0, quantityIncrementCount = 1)))
+
+        // when
+        viewModel = CheckoutViewModel(checkoutMethod, checkoutRepository, shoppingCartSummary, shoppingCart, userProfile, formModel, false, stringResource)
+
+        // then
+        Truth.assertThat(viewModel.loyaltyBenefitExpirationItemList(ZonedDateTime.now())).isNotEmpty()
+        Truth.assertThat(viewModel.loyaltyBenefitExpirationItemList(ZonedDateTime.now())).hasSize(1)
+    }
+
+    private val amountImmediateReduction = ImmediateReduction(AMOUNT, 2.5, 2.5, 3, ZonedDateTime.now())
+    private val amountLoyaltyCardBenefit = LoyaltyCardBenefit(AMOUNT, 2.5, 2.5, 3, ZonedDateTime.now())
+
 }

@@ -1,0 +1,113 @@
+package com.intermarche.moninter.ui.checkout
+
+import android.content.Context
+import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
+import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.checkout.DeliveryAlertDialogViewModel.OnDialogClickListener
+import com.intermarche.moninter.ui.product.Data
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.threeten.bp.ZonedDateTime
+
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
+class DeliveryAlertDialogViewModelTest {
+
+    private lateinit var androidResources: AndroidResources
+    private val context: Context = RuntimeEnvironment.application
+    private lateinit var viewModelFactory: DeliveryAlertDialogViewModelFactory
+    lateinit var viewModel: DeliveryAlertDialogViewModel
+
+    @Before
+    fun before() {
+        androidResources = AndroidResources(context)
+        viewModelFactory = DeliveryAlertDialogViewModelFactory(androidResources, context)
+    }
+
+    @Test
+    fun should_product_list_title_be_singular() {
+        // when
+        viewModel = viewModelFactory.supply(getShoppingCartItems(1), 1.01, timeSlot, onDialogClickListener)
+
+        // then
+        assertThat(viewModel.productListTitle).isEqualTo("Produit concerné")
+    }
+
+    @Test
+    fun should_product_list_title_be_plural() {
+        // when
+        viewModel = viewModelFactory.supply(getShoppingCartItems(3), 1.01, timeSlot, onDialogClickListener)
+
+        // then
+        assertThat(viewModel.productListTitle).isEqualTo("Produits concernés")
+    }
+
+    @Test
+    fun should_warning_be_singular() {
+        // when
+        viewModel = viewModelFactory.supply(getShoppingCartItems(1), 1.0, timeSlot, onDialogClickListener)
+
+        // then
+        assertThat(viewModel.loyaltyWarningMessage.toString()).isEqualTo("Les avantages carte d'un produit (soit 1 €) expireront avant votre créneau du Lundi 01/01 (17h-19h)")
+    }
+
+    @Test
+    fun should_warning_be_plural() {
+        // when
+        viewModel = viewModelFactory.supply(getShoppingCartItems(3), 1.01, timeSlot, onDialogClickListener)
+
+        // then
+        assertThat(viewModel.loyaltyWarningMessage.toString()).isEqualTo("Les avantages carte de 3 produits (soit 1,01 €) expireront avant votre créneau du Lundi 01/01 (17h-19h)")
+    }
+
+    @Test
+    fun should_item_title_contain_brand() {
+        // when
+        viewModel = viewModelFactory.supply(getShoppingCartItems(3, product = Data().domain.product.copy(brand = "Nintendo", label = "Switch")), 1.01, timeSlot, onDialogClickListener)
+
+        // then
+        assertThat(viewModel.itemsViewModel.first().productTitle.toString()).isEqualTo("Nintendo - Switch")
+    }
+
+    @Test
+    fun should_item_title_not_contain_brand() {
+        // when
+        viewModel = viewModelFactory.supply(getShoppingCartItems(3, product = Data().domain.product.copy(brand = "", label = "Switch")), 1.01, timeSlot, onDialogClickListener)
+
+        // then
+        assertThat(viewModel.itemsViewModel.first().productTitle.toString()).isEqualTo("Switch")
+    }
+
+
+    private fun getShoppingCartItems(size: Int, product: Product = Data().domain.product): List<ShoppingCart.Item> =
+            mutableListOf<ShoppingCart.Item>().apply {
+                for (i in 1..size) add(ShoppingCart.Item(product, 10.0, 1))
+            }
+
+    private val start = ZonedDateTime.now().withDayOfYear(1)
+            .withYear(2018)
+            .withHour(17)
+            .withMinute(0)
+
+    private val timeSlot = DeliveryMethod.TimeSlot(start = start,
+                                                   end = start.plusHours(2),
+                                                   id = 40058,
+                                                   fees = 0.0,
+                                                   type = DeliveryMethod.TimeSlot.PeriodType.NORMAL,
+                                                   status = DeliveryMethod.TimeSlot.Status.AVAILABLE,
+                                                   freeShipping = true)
+
+    private val onDialogClickListener: OnDialogClickListener = object : OnDialogClickListener {
+        override fun onConfirm(timeSlot: TimeSlot) {}
+        override fun onCancel() {}
+    }
+}

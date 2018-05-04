@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.intermarche.moninter.ui.checkout.DeliveryAlertDialogViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:id="@+id/dialog_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/dialog_title"
+            style="@style/AppTheme.TextAppearance.Title.H3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawableLeft="@drawable/ic_card_warning"
+            android:drawablePadding="@dimen/value_16dp"
+            android:paddingTop="@dimen/value_16dp"
+            android:paddingBottom="@dimen/value_8dp"
+            android:paddingLeft="@dimen/value_16dp"
+            android:paddingRight="@dimen/value_16dp"
+            android:text="@string/delivery_slot_picker_loyalty_warning"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <TextView
+            android:id="@+id/dialog_desc"
+            style="@style/AppTheme.TextAppearance.Black"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/value_16dp"
+            android:paddingLeft="@dimen/value_16dp"
+            android:paddingRight="@dimen/value_16dp"
+            android:text="@{viewModel.loyaltyWarningMessage}"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dialog_title"
+            tools:text="Les avantages carte de X produits blablabla"/>
+
+        <TextView
+            android:id="@+id/dialog_products_title"
+            style="@style/AppTheme.TextAppearance.Title.Divider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/value_8dp"
+            android:paddingLeft="@dimen/value_16dp"
+            android:paddingRight="@dimen/value_16dp"
+            android:paddingTop="@dimen/value_8dp"
+            android:background="@drawable/bg_section"
+            android:text="@{viewModel.productListTitle}"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dialog_desc"
+            tools:text="PRODUIT CONCERNE"/>
+
+        <android.support.v7.widget.RecyclerView
+            android:id="@+id/dialog_products"
+            autobind="@{viewModel.itemsViewModel}"
+            itemDecoration="@{viewModel.itemDecoration}"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1.0"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dialog_products_title"
+            app:layout_constraintBottom_toTopOf="@+id/dialog_confirm_btn"
+            app:layout_constraintHeight_default="wrap"/>
+
+        <Button
+            android:id="@+id/dialog_confirm_btn"
+            style="@style/AppTheme.Button.Borderless"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="right"
+            android:onClick="@{() -> viewModel.onConfirm()}"
+            android:text="@string/delivery_slot_picker_warning_continue"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dialog_products"
+            app:layout_constraintBottom_toTopOf="@+id/dialog_cancel_btn"/>
+
+        <Button
+            android:id="@+id/dialog_cancel_btn"
+            style="@style/AppTheme.Button.Borderless"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="right"
+            android:onClick="@{() -> viewModel.onCancel()}"
+            android:text="@string/delivery_slot_picker_warning_cancel"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dialog_confirm_btn"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintVertical_chainStyle="packed"/>
+    </LinearLayout>
+
+</layout>

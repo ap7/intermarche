@@ -14,13 +14,13 @@ import retrofit2.http.Path
 
 interface AccountApi {
 
-    @POST("gestiondecompte/api/moncompte/validation")
+    @POST("gestiondecompte/v1/moncompte/validation")
     fun validateFields(@Body fields: AccountJson): Completable
 
     @POST("gestiondecompte/v1/moncompte")
     fun createAccount(@Header(ItmInterceptor.PLATFORM_HEADER) platformHeader: String?, @Body account: AccountJson): Completable
 
-    @GET("gestiondecompte/api/moncompte/{accountId}")
+    @GET("gestiondecompte/v1/moncompte/{accountId}")
     fun getAccount(@Path("accountId") accountId: String): Single<AccountJson>
 
     @PUT("gestiondecompte/v1/moncompte/{accountId}")

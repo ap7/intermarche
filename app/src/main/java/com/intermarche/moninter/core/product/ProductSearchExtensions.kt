@@ -7,8 +7,20 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 
-fun List<UiFilterGroup>.mapWithSelections(selectedFilters: List<Query.Filter>) = this.toList().apply {
-    forEach { group -> group.filters.forEach { it.apply { if (selectedFilters.contains(it.filter)) it.isSelected = true } } }
+/**
+ * For now, consider that the unique identifier of a filter is its id.
+ */
+private val Query.Filter.uniqueIdentifier: Int
+    get() = this.id
+
+fun List<UiFilterGroup>.applySelections(selectedFilters: List<Query.Filter>) = apply {
+
+    val selectedKeys = selectedFilters
+            .map { it.uniqueIdentifier }
+            .toSet()
+    flatMap { it.filters }.forEach {
+        it.isSelected = selectedKeys.contains(it.filter.uniqueIdentifier)
+    }
 }
 
 fun List<UiFilterGroup>.toSelectedFilters() = flatMap { it.filters }.filter { it.isSelected }.map { it.filter }

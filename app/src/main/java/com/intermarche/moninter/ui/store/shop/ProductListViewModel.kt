@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.store.shop
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.addPage
-import com.intermarche.moninter.core.product.mapWithSelections
+import com.intermarche.moninter.core.product.applySelections
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.core.update
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -55,7 +55,7 @@ class ProductListViewModel(private val productsByCategoryUseCase: GetProductsByC
                                         .combineWithShoppingCart(shoppingCart, locale, resources)
                                         .map { products ->
                                             ProductListResult(products = products,
-                                                              filters = productList.filters.toUiModel(Mode.CATEGORY).mapWithSelections(query.filters),
+                                                              filters = productList.filters.toUiModel(Mode.CATEGORY).applySelections(query.filters),
                                                               totalProductCount = productList.totalCount,
                                                               lastPageIndex = productList.lastPageIndex
                                             )

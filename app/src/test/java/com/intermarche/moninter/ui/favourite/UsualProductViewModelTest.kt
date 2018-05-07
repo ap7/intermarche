@@ -198,7 +198,7 @@ class UsualProductViewModelTest {
         //when
         viewModel.onQuickViewOpen()
         //then
-        verify(listener, once()).onQuickViewOpen(productCellModel.product.ean13)
+        verify(listener, once()).onQuickViewOpen(productCellModel.product)
     }
 
     @Test

@@ -98,7 +98,7 @@
                     app:layout_constraintVertical_chainStyle="packed"/>
 
 
-                <com.intermarche.moninter.ui.FormTextInputLayout
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:id="@+id/payment_method_input_layout"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -117,7 +117,7 @@
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"/>
-                </com.intermarche.moninter.ui.FormTextInputLayout>
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <TextView
                     android:id="@+id/payment_tos"

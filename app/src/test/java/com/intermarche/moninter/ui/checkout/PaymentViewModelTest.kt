@@ -6,7 +6,7 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock

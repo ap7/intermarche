@@ -12,9 +12,9 @@ import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.Field
-import com.intermarche.moninter.ui.FormTextInputLayout
-import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.shared.views.form.Field
+import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton

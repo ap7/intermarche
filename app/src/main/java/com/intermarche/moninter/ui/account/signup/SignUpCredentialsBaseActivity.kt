@@ -17,10 +17,10 @@ import com.intermarche.moninter.tools.analytics.sendFirstSignUpCredentialsViewTa
 import com.intermarche.moninter.tools.analytics.sendFirstValidSignUpCredentialsViewTag
 import com.intermarche.moninter.tools.analytics.sendSignUpCredentialsViewTag
 import com.intermarche.moninter.tools.analytics.sendValidSignUpCredentialsViewTag
-import com.intermarche.moninter.ui.Field.EmailField
-import com.intermarche.moninter.ui.Field.PasswordField
-import com.intermarche.moninter.ui.FormTextInputLayout
-import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.shared.views.form.Field.EmailField
+import com.intermarche.moninter.ui.shared.views.form.Field.PasswordField
+import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.account.signin.LegacySignInActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager

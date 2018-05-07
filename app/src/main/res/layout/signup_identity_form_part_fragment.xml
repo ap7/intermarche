@@ -16,7 +16,7 @@
         android:focusableInTouchMode="true"
         android:orientation="vertical">
 
-        <com.intermarche.moninter.ui.FormTextInputLayout
+        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
             android:id="@+id/signup_identity_form_textinput_gender"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -34,9 +34,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>
 
-        </com.intermarche.moninter.ui.FormTextInputLayout>
+        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
-        <com.intermarche.moninter.ui.FormTextInputLayout
+        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
             android:id="@+id/signup_identity_form_textinput_firstname"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -56,9 +56,9 @@
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
                 />
-        </com.intermarche.moninter.ui.FormTextInputLayout>
+        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
-        <com.intermarche.moninter.ui.FormTextInputLayout
+        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
             android:id="@+id/signup_identity_form_textinput_lastname"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -79,10 +79,10 @@
                 android:maxLines="1"
                 />
 
-        </com.intermarche.moninter.ui.FormTextInputLayout>
+        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
 
-        <com.intermarche.moninter.ui.FormTextInputLayout
+        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
             android:id="@+id/signup_identity_form_textinput_phone"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -101,7 +101,7 @@
                 android:lineSpacingMultiplier="1.31"
                 android:maxLines="1"
                 />
-        </com.intermarche.moninter.ui.FormTextInputLayout>
+        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
         <TextView
             style="@style/AppTheme.TextAppearance.Title.H4"
@@ -114,7 +114,7 @@
             android:paddingTop="@dimen/form_field_vertical_margin"
             android:text="@string/signup_identity_part_field_optin_title"/>
 
-        <com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout
+        <com.intermarche.moninter.ui.shared.views.form.OptinFormRadioGroupLayout
             android:id="@+id/signup_identity_form_part_optin_email"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -126,9 +126,9 @@
             app:label="@string/signup_identity_part_field_optin_email">
 
             <include layout="@layout/account_optin_content"/>
-        </com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout>
+        </com.intermarche.moninter.ui.shared.views.form.OptinFormRadioGroupLayout>
 
-        <com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout
+        <com.intermarche.moninter.ui.shared.views.form.OptinFormRadioGroupLayout
             android:id="@+id/signup_identity_form_part_optin_sms"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -140,7 +140,7 @@
             app:label="@string/signup_identity_part_field_optin_sms">
 
             <include layout="@layout/account_optin_content"/>
-        </com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout>
+        </com.intermarche.moninter.ui.shared.views.form.OptinFormRadioGroupLayout>
 
         <TextView
             android:id="@+id/signup_identity_form_part_terms_of_service"

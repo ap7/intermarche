@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui
 import com.google.common.truth.Expect
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.ui.Field.PasswordField
+import com.intermarche.moninter.ui.shared.views.form.Field.PasswordField
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.utils.Either
 import org.junit.Rule

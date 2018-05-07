@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.ui.Field.CountryField
+import com.intermarche.moninter.ui.shared.views.form.Field.CountryField
 import org.junit.Test
 
 class CountryFieldTest {

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui
+package com.intermarche.moninter.ui.shared.views.form
 
 import android.support.annotation.StringRes
 import android.util.Patterns
@@ -96,7 +96,7 @@ sealed class Field<T> {
     object FirstNameField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (!Pattern.matches("^$allowedChars{1,16}\$", it)) {
+                if (!Pattern.matches("^${allowedChars}{1,16}\$", it)) {
                     Either(false, R.string.signup_error_firstname)
                 } else {
                     Either.OK
@@ -108,7 +108,7 @@ sealed class Field<T> {
     object LastNameField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (!Pattern.matches("^$allowedChars{1,32}\$", it)) {
+                if (!Pattern.matches("^${allowedChars}{1,32}\$", it)) {
                     Either(false, R.string.signup_error_lastname)
                 } else {
                     Either.OK
@@ -121,7 +121,7 @@ sealed class Field<T> {
     object CompanyNameField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (!Pattern.matches("^$allowedChars{1,32}\$", it)) {
+                if (!Pattern.matches("^${allowedChars}{1,32}\$", it)) {
                     Either(false, R.string.signup_error_company_name)
                 } else {
                     Either.OK
@@ -145,7 +145,7 @@ sealed class Field<T> {
     object AddressField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (!Pattern.matches("^$allowedChars{1,38}\$", it)) {
+                if (!Pattern.matches("^${allowedChars}{1,38}\$", it)) {
                     Either(false, R.string.signup_error_address)
                 } else {
                     Either.OK
@@ -157,7 +157,7 @@ sealed class Field<T> {
     object BuildingField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (!Pattern.matches("^$allowedChars{1,38}\$", it)) {
+                if (!Pattern.matches("^${allowedChars}{1,38}\$", it)) {
                     Either(false, R.string.signup_error_building)
                 } else {
                     Either.OK
@@ -196,7 +196,7 @@ sealed class Field<T> {
     object SublocalityField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (!Pattern.matches("^$allowedChars{1,38}\$", it)) {
+                if (!Pattern.matches("^${allowedChars}{1,38}\$", it)) {
                     Either(false, R.string.signup_error_sublocality)
                 } else {
                     Either.OK
@@ -208,7 +208,7 @@ sealed class Field<T> {
     object CityField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (!Pattern.matches("^$allowedChars{1,38}\$", it)) {
+                if (!Pattern.matches("^${allowedChars}{1,38}\$", it)) {
                     Either(false, R.string.signup_error_locality)
                 } else {
                     Either.OK

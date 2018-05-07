@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!-- Birthdate -->
-<com.intermarche.moninter.ui.FormTextInputLayout
+<com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/account_profil_textinput_birthdate"
@@ -23,5 +23,5 @@
         android:hint="@string/account_profile_birthdate"
         android:maxLines="1"/>
 
-</com.intermarche.moninter.ui.FormTextInputLayout>
+</com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 

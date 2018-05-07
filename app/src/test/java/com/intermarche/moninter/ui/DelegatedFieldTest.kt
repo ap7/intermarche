@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui
 
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.ui.Field.DelegatedField
+import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.utils.Either
 import org.junit.Test
 

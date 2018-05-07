@@ -12,13 +12,13 @@ import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.ui.Field.AddressField
-import com.intermarche.moninter.ui.Field.BuildingField
-import com.intermarche.moninter.ui.Field.CityField
-import com.intermarche.moninter.ui.Field.CountryField
-import com.intermarche.moninter.ui.Field.PostCodeField
-import com.intermarche.moninter.ui.Field.SublocalityField
-import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
+import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
+import com.intermarche.moninter.ui.shared.views.form.Field.CityField
+import com.intermarche.moninter.ui.shared.views.form.Field.CountryField
+import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
+import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import io.reactivex.disposables.CompositeDisposable
 
 class AccountEditBillingAddressViewModelFactory(private val countries: List<Country>, private val updateInteractor: UpdateUserBillingAddressInteractor) {

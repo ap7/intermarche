@@ -91,7 +91,7 @@
                 android:layout_marginTop="@dimen/form_horizontal_margin"
                 android:text="@string/signup_account_creation_header"/>
 
-            <com.intermarche.moninter.ui.FormTextInputLayout
+            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/signup_email_textinput_email"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -111,9 +111,9 @@
                     android:imeOptions="actionNext"
                     android:inputType="textEmailAddress"/>
 
-            </com.intermarche.moninter.ui.FormTextInputLayout>
+            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
-            <com.intermarche.moninter.ui.FormTextInputLayout
+            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/signup_email_textinput_password"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -135,7 +135,7 @@
                     android:imeOptions="actionGo"
                     android:inputType="textPassword"/>
 
-            </com.intermarche.moninter.ui.FormTextInputLayout>
+            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
             <com.intermarche.moninter.ui.widget.LoadingButton
                 android:id="@+id/signup_email_next_button"

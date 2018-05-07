@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui
 
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.ui.Field.ControlledLengthField
+import com.intermarche.moninter.ui.shared.views.form.Field.ControlledLengthField
 import org.junit.Test
 
 class ControlledLengthFieldTest {

@@ -1,8 +1,7 @@
-package com.intermarche.moninter.ui
+package com.intermarche.moninter.ui.shared.views.form
 
 import android.view.View
 import android.view.ViewGroup
-import com.intermarche.moninter.ui.shared.views.FormRadioGroupLayout
 import com.intermarche.moninter.utils.forEachChild
 
 class FormValidator {

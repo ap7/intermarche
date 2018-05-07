@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.shared.views
+package com.intermarche.moninter.ui.shared.views.form
 
 import android.content.Context
 import android.support.v4.widget.TextViewCompat
@@ -9,8 +9,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.Field
-import com.intermarche.moninter.ui.FormInputValidator
+import com.intermarche.moninter.ui.shared.views.RadioGroupLayout
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.children
 import com.intermarche.moninter.utils.hide

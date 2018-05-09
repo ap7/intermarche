@@ -11,11 +11,11 @@ import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.Field.CompanyNameField
-import com.intermarche.moninter.ui.Field.FirstNameField
-import com.intermarche.moninter.ui.Field.LastNameField
-import com.intermarche.moninter.ui.FormTextInputLayout
-import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.shared.views.form.Field.CompanyNameField
+import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
+import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
+import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.utils.bindView

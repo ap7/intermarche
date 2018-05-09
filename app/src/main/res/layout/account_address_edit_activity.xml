@@ -37,7 +37,7 @@
                 validateWith="@{model.validator}">
 
                 <!-- Label -->
-                <com.intermarche.moninter.ui.FormTextInputLayout
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -54,7 +54,7 @@
                         android:inputType="textPostalAddress"
                         android:text="@={model.label}"
                         />
-                </com.intermarche.moninter.ui.FormTextInputLayout>
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
 
                 <!-- Type -->
@@ -117,7 +117,7 @@
                         />
 
                     <!-- Digicode -->
-                    <com.intermarche.moninter.ui.FormTextInputLayout
+                    <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                         android:id="@+id/account_address_edit_digicode"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -137,7 +137,7 @@
                             android:text="@={model.digicode}"
                             android:layout_gravity="bottom"
                             />
-                    </com.intermarche.moninter.ui.FormTextInputLayout>
+                    </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 </android.support.constraint.ConstraintLayout>
 
@@ -152,7 +152,7 @@
                     />
 
                 <!-- Building -->
-                <com.intermarche.moninter.ui.FormTextInputLayout
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -167,10 +167,10 @@
                         android:inputType="textPostalAddress"
                         android:text="@={model.building}"
                         />
-                </com.intermarche.moninter.ui.FormTextInputLayout>
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- Main address -->
-                <com.intermarche.moninter.ui.FormTextInputLayout
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -185,10 +185,10 @@
                         android:inputType="textPostalAddress"
                         android:text="@={model.mainAddress}"
                         />
-                </com.intermarche.moninter.ui.FormTextInputLayout>
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- Post Box -->
-                <com.intermarche.moninter.ui.FormTextInputLayout
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -202,10 +202,10 @@
                         android:inputType="textPostalAddress"
                         android:text="@={model.postBox}"
                         />
-                </com.intermarche.moninter.ui.FormTextInputLayout>
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- Zipcode -->
-                <com.intermarche.moninter.ui.FormTextInputLayout
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -220,10 +220,10 @@
                         android:inputType="number"
                         android:text="@={model.zipCode}"
                         />
-                </com.intermarche.moninter.ui.FormTextInputLayout>
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- City -->
-                <com.intermarche.moninter.ui.FormTextInputLayout
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -238,10 +238,10 @@
                         android:inputType="textPostalAddress"
                         android:text="@={model.city}"
                         />
-                </com.intermarche.moninter.ui.FormTextInputLayout>
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- Country -->
-                <com.intermarche.moninter.ui.FormTextInputLayout
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/account_address_edit_country"
@@ -256,10 +256,10 @@
                         possibleValues="@{model.countries}"
                         selectedValue="@={model.country}"/>
 
-                </com.intermarche.moninter.ui.FormTextInputLayout>
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- Comment -->
-                <com.intermarche.moninter.ui.FormTextInputLayout
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -278,7 +278,7 @@
                         android:maxLines="5"
                         android:text="@={model.advice}"
                         />
-                </com.intermarche.moninter.ui.FormTextInputLayout>
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- Elevator -->
                 <android.support.v7.widget.SwitchCompat

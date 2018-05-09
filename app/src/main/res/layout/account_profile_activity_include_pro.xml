@@ -6,7 +6,7 @@
               android:orientation="vertical">
 
     <!-- Company name -->
-    <com.intermarche.moninter.ui.FormTextInputLayout
+    <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
         android:id="@+id/account_profil_textinput_company_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -25,10 +25,10 @@
             android:lineSpacingMultiplier="1.31"
             android:maxLines="1"/>
 
-    </com.intermarche.moninter.ui.FormTextInputLayout>
+    </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
     <!-- Company ID (SIREN) -->
-    <com.intermarche.moninter.ui.FormTextInputLayout
+    <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
         android:id="@+id/account_profil_textinput_company_id"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -47,5 +47,5 @@
             android:lineSpacingMultiplier="1.31"
             android:maxLines="1"/>
 
-    </com.intermarche.moninter.ui.FormTextInputLayout>
+    </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 </LinearLayout>

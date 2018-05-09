@@ -3,9 +3,9 @@ package com.intermarche.moninter.ui.utils.databinding
 import android.databinding.BindingAdapter
 import android.support.design.widget.TextInputLayout
 import android.view.ViewGroup
-import com.intermarche.moninter.ui.Field
-import com.intermarche.moninter.ui.FormTextInputLayout
-import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.shared.views.form.Field
+import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
 
 @BindingAdapter("validateWith")
 fun validateWith(view: ViewGroup, validator: FormValidator?) {

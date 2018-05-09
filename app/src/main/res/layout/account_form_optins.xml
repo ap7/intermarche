@@ -24,7 +24,7 @@
         android:text="@string/full_form_optin_body"/>
 
     <!-- Mail -->
-    <com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout
+    <com.intermarche.moninter.ui.shared.views.form.OptinFormRadioGroupLayout
         android:id="@+id/full_form_optin_mail"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -36,10 +36,10 @@
         app:label="@string/full_form_optin_mail">
 
         <include layout="@layout/account_optin_content"/>
-    </com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout>
+    </com.intermarche.moninter.ui.shared.views.form.OptinFormRadioGroupLayout>
 
     <!-- SMS -->
-    <com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout
+    <com.intermarche.moninter.ui.shared.views.form.OptinFormRadioGroupLayout
         android:id="@+id/full_form_optin_sms"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -51,10 +51,10 @@
         app:label="@string/full_form_optin_sms">
 
         <include layout="@layout/account_optin_content"/>
-    </com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout>
+    </com.intermarche.moninter.ui.shared.views.form.OptinFormRadioGroupLayout>
 
     <!-- Email -->
-    <com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout
+    <com.intermarche.moninter.ui.shared.views.form.OptinFormRadioGroupLayout
         android:id="@+id/full_form_optin_email"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -66,7 +66,7 @@
         app:label="@string/full_form_optin_email">
 
         <include layout="@layout/account_optin_content"/>
-    </com.intermarche.moninter.ui.shared.views.OptinFormRadioGroupLayout>
+    </com.intermarche.moninter.ui.shared.views.form.OptinFormRadioGroupLayout>
 
     <!-- Partners -->
     <TextView
@@ -79,7 +79,7 @@
         android:paddingTop="@dimen/value_32dp"
         android:text="@string/full_form_optin_share_details"/>
 
-    <com.intermarche.moninter.ui.shared.views.FormRadioGroupLayout
+    <com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout
         android:id="@+id/full_form_optin_share_details"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -94,6 +94,6 @@
         <com.intermarche.moninter.ui.shared.views.RadioGroupLayout android:layout_width="wrap_content"
                                                                    android:layout_height="wrap_content"
                                                                    android:orientation="horizontal"/>
-    </com.intermarche.moninter.ui.shared.views.FormRadioGroupLayout>
+    </com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout>
 
 </merge>

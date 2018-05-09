@@ -12,7 +12,7 @@ import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel
 import com.intermarche.moninter.ui.utils.databinding.observe
 import io.reactivex.disposables.CompositeDisposable

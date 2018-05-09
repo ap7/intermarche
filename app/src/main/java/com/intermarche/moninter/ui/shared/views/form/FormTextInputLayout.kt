@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui
+package com.intermarche.moninter.ui.shared.views.form
 
 import android.content.Context
 import android.support.design.widget.TextInputLayout
@@ -7,7 +7,7 @@ import android.text.TextWatcher
 import android.util.AttributeSet
 import android.view.View
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.Field.RequiredField
+import com.intermarche.moninter.ui.shared.views.form.Field.RequiredField
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.use

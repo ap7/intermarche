@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.Field.FirstNameField
-import com.intermarche.moninter.ui.Field.LastNameField
+import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
+import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.utils.Either
 import org.junit.Test

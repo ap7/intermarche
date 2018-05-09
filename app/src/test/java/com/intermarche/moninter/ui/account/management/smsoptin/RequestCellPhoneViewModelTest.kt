@@ -4,7 +4,7 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModel.Listener
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq

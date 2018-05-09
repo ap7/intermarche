@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.account.management.profile
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.ui.Field
-import com.intermarche.moninter.ui.FormTextInputLayout
+import com.intermarche.moninter.ui.shared.views.form.Field
+import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.utils.applyWithoutHintAnimation
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.text

@@ -4,8 +4,8 @@ import android.view.View
 import android.widget.ArrayAdapter
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.ui.Field
-import com.intermarche.moninter.ui.FormTextInputLayout
+import com.intermarche.moninter.ui.shared.views.form.Field
+import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.applyWithoutHintAnimation
@@ -57,8 +57,8 @@ abstract class BaseFormViewManager(view: View,
         phoneView.applyWithoutHintAnimation {
             validator = { value, required ->
                 Field.CompositeField(Field.PhoneField(false, { form.country }),
-                                     phonesValidation,
-                                     R.string.account_profile_error_field_phones).validate(value, required)
+                                                                                   phonesValidation,
+                                                                                   R.string.account_profile_error_field_phones).validate(value, required)
             }
             text = form.phone
             textChangeListener = {
@@ -75,8 +75,8 @@ abstract class BaseFormViewManager(view: View,
         cellPhoneView.applyWithoutHintAnimation {
             validator = { value, required ->
                 Field.CompositeField(Field.PhoneField(true, { form.country }),
-                                     phonesValidation,
-                                     R.string.account_profile_error_field_phones).validate(value, required)
+                                                                                   phonesValidation,
+                                                                                   R.string.account_profile_error_field_phones).validate(value, required)
             }
             text = form.cellPhone
             textChangeListener = {

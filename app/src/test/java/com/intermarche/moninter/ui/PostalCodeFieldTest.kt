@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui
 import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.ui.Field.PostCodeField
+import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.utils.Either
 import org.junit.Test

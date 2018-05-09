@@ -37,7 +37,7 @@
                 validateWith="@{model.validator}">
 
                 <!-- Main address -->
-                <com.intermarche.moninter.ui.FormTextInputLayout
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -52,11 +52,11 @@
                         android:inputType="textPostalAddress"
                         android:text="@={model.mainAddress}"
                         />
-                </com.intermarche.moninter.ui.FormTextInputLayout>
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
 
                 <!-- Country -->
-                <com.intermarche.moninter.ui.FormTextInputLayout
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/account_address_edit_floor"
@@ -70,10 +70,10 @@
                         possibleValues="@{model.getFloorValues(context)}"
                         selectedValue="@={model.floor}"/>
 
-                </com.intermarche.moninter.ui.FormTextInputLayout>
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- Post Box -->
-                <com.intermarche.moninter.ui.FormTextInputLayout
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -88,10 +88,10 @@
                         android:inputType="textPostalAddress"
                         android:text="@={model.postBox}"
                         />
-                </com.intermarche.moninter.ui.FormTextInputLayout>
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- Building -->
-                <com.intermarche.moninter.ui.FormTextInputLayout
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -106,10 +106,10 @@
                         android:inputType="textPostalAddress"
                         android:text="@={model.building}"
                         />
-                </com.intermarche.moninter.ui.FormTextInputLayout>
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- Zipcode -->
-                <com.intermarche.moninter.ui.FormTextInputLayout
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -124,10 +124,10 @@
                         android:inputType="number"
                         android:text="@={model.zipCode}"
                         />
-                </com.intermarche.moninter.ui.FormTextInputLayout>
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- City -->
-                <com.intermarche.moninter.ui.FormTextInputLayout
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
@@ -142,10 +142,10 @@
                         android:inputType="textPostalAddress"
                         android:text="@={model.city}"
                         />
-                </com.intermarche.moninter.ui.FormTextInputLayout>
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- Country -->
-                <com.intermarche.moninter.ui.FormTextInputLayout
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/account_address_edit_country"
@@ -160,7 +160,7 @@
                         possibleValues="@{model.countries}"
                         selectedValue="@={model.country}"/>
 
-                </com.intermarche.moninter.ui.FormTextInputLayout>
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <com.intermarche.moninter.ui.widget.LoadingButton
                     android:layout_width="match_parent"

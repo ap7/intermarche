@@ -5,9 +5,9 @@ import android.os.Bundle
 import android.view.Menu
 import android.widget.CheckBox
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.Field
-import com.intermarche.moninter.ui.FormTextInputLayout
-import com.intermarche.moninter.ui.FormValidator
+import com.intermarche.moninter.ui.shared.views.form.Field
+import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hide

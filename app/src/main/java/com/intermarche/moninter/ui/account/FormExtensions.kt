@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.account
 
 import android.text.InputType
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.ui.FormTextInputLayout
+import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 
 
 // Postal Code

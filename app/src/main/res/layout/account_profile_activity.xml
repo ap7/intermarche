@@ -22,7 +22,7 @@
 
 
             <!-- Gender -->
-            <com.intermarche.moninter.ui.FormTextInputLayout
+            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/account_profil_textinput_gender"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -40,10 +40,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"/>
 
-            </com.intermarche.moninter.ui.FormTextInputLayout>
+            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
             <!-- First name -->
-            <com.intermarche.moninter.ui.FormTextInputLayout
+            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/account_profil_textinput_firstname"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -61,10 +61,10 @@
                     android:inputType="textPersonName"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"/>
-            </com.intermarche.moninter.ui.FormTextInputLayout>
+            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
             <!-- Last name -->
-            <com.intermarche.moninter.ui.FormTextInputLayout
+            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/account_profil_textinput_lastname"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -83,7 +83,7 @@
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"/>
 
-            </com.intermarche.moninter.ui.FormTextInputLayout>
+            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
             <!-- Professional -->
             <ViewStub android:id="@+id/account_profil_pro_stub"
@@ -92,7 +92,7 @@
                       android:layout="@layout/account_profile_activity_include_pro"/>
 
             <!-- Phone -->
-            <com.intermarche.moninter.ui.FormTextInputLayout
+            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/account_profil_textinput_phone"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -110,10 +110,10 @@
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"/>
 
-            </com.intermarche.moninter.ui.FormTextInputLayout>
+            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
             <!-- Cell phone -->
-            <com.intermarche.moninter.ui.FormTextInputLayout
+            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/account_profil_textinput_cell_phone"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -131,7 +131,7 @@
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"/>
 
-            </com.intermarche.moninter.ui.FormTextInputLayout>
+            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
             <!-- Birthdate -->
             <ViewStub android:id="@+id/account_profil_individual_stub"

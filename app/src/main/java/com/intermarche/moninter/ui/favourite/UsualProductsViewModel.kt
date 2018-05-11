@@ -25,6 +25,7 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.cart.UiUniverse
 import com.intermarche.moninter.ui.cart.toUiUniverse
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
@@ -124,8 +125,10 @@ class UsualProductsViewModel(
     }
 
     private fun fetchUsualProducts(): Observable<List<ProductCellLayout.Model>> {
+        val userStoreId = userProfile.getDriveStore()?.id ?: return Observable.error(IllegalStateException("A store should be selected at that point"))
+
         return usualProductsRepository.usualProducts(accountId = userProfile.getAuthProfile()!!.accountId,
-                                                     storeId = userProfile.getDriveStore()!!.id)
+                                                     storeId = userStoreId)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {

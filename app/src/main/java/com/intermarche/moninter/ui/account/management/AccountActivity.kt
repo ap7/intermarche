@@ -27,6 +27,7 @@ import com.intermarche.moninter.tools.analytics.sendAccountLogOutTouchTag
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.store.showStoreSelectDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -86,7 +87,11 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         initCustomTabsForLogout()
 
         val needStoreUpdateNotification = intent.getBooleanExtra(NEED_STORE_UPDATED_NOTIFICATION, false)
-        if (needStoreUpdateNotification && savedInstanceState == null) showStoreUpdatedDialog()
+
+        when {
+            viewModel.needsStoreSelect -> showStoreSelectDialog()
+            needStoreUpdateNotification && savedInstanceState == null -> showStoreUpdatedDialog()
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

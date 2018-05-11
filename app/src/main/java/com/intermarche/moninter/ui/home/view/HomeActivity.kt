@@ -24,6 +24,7 @@ import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.ui.store.showStoreSelectDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
@@ -114,12 +115,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                                       onTimeSlotsClickListener = { goTo(TimeSlotsActivity.createIntent(this)) })
                         },
                         {
-                            displaySnackbar(
-                                    messageResId = R.string.home_store_selected_not_found,
-                                    actionResId = R.string.store_locator_cell_choose_label,
-                                    duration = Snackbar.LENGTH_INDEFINITE,
-                                    action = { goTo(StoreLocatorActivity.createIntent(this)) }
-                            )
+                            showStoreSelectDialog()
                         }
                 )
 

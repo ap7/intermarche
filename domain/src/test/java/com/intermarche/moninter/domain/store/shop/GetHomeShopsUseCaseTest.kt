@@ -54,6 +54,22 @@ class GetHomeShopsUseCaseTest {
                 .assertValue { homeShops -> homeShops.promotionShop == null }
     }
 
+    @Test
+    fun should_return_empty_home_shops_when_store_is_not_given() {
+        // given
+        given(localPreferences.getDriveStore()).willReturn(null)
+        useCase = GetHomeShopsUseCase(shopRepository, localPreferences)
+
+        // when
+        val testObserver = useCase.execute().test()
+
+        // then
+        testObserver.assertNoErrors()
+                .assertComplete()
+                .assertValue { homeShops -> homeShops.regularShops.isEmpty() }
+                .assertValue { homeShops -> homeShops.promotionShop == null }
+    }
+
     private val homeShops =
             HomeShops(listOf(HomeShop("PROMOTIONS", "Promotions", "C'est bon les pommes", "http://image.jpg"),
                              HomeShop("01", "Mangez des pommes", "C'est bon les pommes", "http://image.jpg")))

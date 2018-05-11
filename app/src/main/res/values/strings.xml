@@ -865,5 +865,7 @@ VOTRE CARTE</item>
     <string name="usual_product_dismiss">Ne plus afficher ce message à l\'avenir</string>
 
     <string name="feedback_callback_message">Merci ! Votre feedback a été pris en compte.</string>
+    <string name="account_profile_store_select_dialog_title">Choisissez votre Intermarché</string>
+    <string name="account_profile_store_select_dialog_msg">Pour profiter de toutes nos fonctionnalités, associez un magasin à votre compte.</string>
 
 </resources>

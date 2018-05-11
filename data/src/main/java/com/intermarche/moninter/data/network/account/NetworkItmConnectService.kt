@@ -7,6 +7,7 @@ import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.toStore
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.ItmConnectService
 import com.intermarche.moninter.domain.auth.AuthProfile
@@ -59,8 +60,15 @@ class NetworkItmConnectService(private val accountService: AccountService,
                     onlinePreferences.saveAccount(account)
                     onlinePreferences.saveAuthProfile(AuthProfile(authStateManager.currentState.accessToken!!, accountId))
                 }
-                .flatMap { onlineAccount -> storeApi.storeDetails(onlineAccount.storeId!!).map { it.toStore() } }
-                .doOnSuccess { store -> localPreferences.saveDriveStore(store) }
+                .flatMapCompletable { account ->
+                    val onlineStoreId = account.storeId
+                    val localStoreId = localPreferences.getDriveStore()?.id
+                    when {
+                        onlineStoreId != null -> fetchStoreToDisk(onlineStoreId)
+                        localStoreId != null -> trySaveLocalStoreToServer(accountId, localStoreId)
+                        else -> Completable.complete()
+                    }
+                }
                 .doOnError {
                     if (squashDataOnFailure) {
                         onlinePreferences.removeAuthProfile()
@@ -68,8 +76,28 @@ class NetworkItmConnectService(private val accountService: AccountService,
                         authStateManager.removeAuthState()
                     }
                 }
-                .toCompletable()
     }
+
+    /**
+     * Fetch store to local disk (store details -> local user preferences)
+     */
+    private fun fetchStoreToDisk(onlineStoreId: String): Completable =
+            storeApi.storeDetails(onlineStoreId)
+                    .map { it.toStore() }
+                    .doOnSuccess(localPreferences::saveDriveStore)
+                    .toCompletable()
+
+    /**
+     * Safely save local store to server. Never fails.
+     */
+    private fun trySaveLocalStoreToServer(accountId: String, localStoreId: String): Completable =
+            accountService.updateAccount(accountId,
+                                         AccountRequestBuilder.createAccount {
+                                             storeId = localStoreId
+                                         })
+                    .doOnError(Timber::e)
+                    .onErrorComplete()
+
 
     private fun String.toToken(): AuthTokenJson = gson.fromJson(decodeJwt(), AuthTokenJson::class.java)
 }

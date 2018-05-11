@@ -26,4 +26,10 @@
         <attr name="itm_spinner_color" format="color"/>
         <attr name="itm_spinner_padding" format="dimension"/>
     </declare-styleable>
+
+    <declare-styleable name="OngoingVisitsView">
+        <attr name="spacing" format="dimension"/>
+        <attr name="fontSize" format="dimension"/>
+        <attr name="drawableSpacing" format="dimension"/>
+    </declare-styleable>
 </resources>

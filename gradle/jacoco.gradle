@@ -2,7 +2,7 @@ apply plugin: 'jacoco'
 
 if (nexusIsConfigured) {
     jacoco {
-        toolVersion = "0.8.1-kotlin-patch-itm"
+        toolVersion = "0.8.1-kotlin-patch-itm-1"
     }
 } else {
     logger.warn('=================================================================')
@@ -72,7 +72,9 @@ project.afterEvaluate {
                                            '**/*Layout*.*',
                                            '**/*Adapter*.*',
                                            '**/*Intent*.*',
-                                           '**/*Fragment*.*',
+                                           '**/*Fragment.*',
+                                           '**/*FragmentKt.*',
+                                           '**/*Fragment$Companion.class',
                                            '**/com/intermarche/moninter/app/*.class',
                                            '**/com/intermarche/moninter/app/data',
                                            '**/com/intermarche/moninter/data/local/**/*Entity.class',
@@ -85,7 +87,9 @@ project.afterEvaluate {
                                            '**/com/intermarche/moninter/ui/widget',
                                            '**/com/intermarche/moninter/ui/splash/view',
                                            '**/com/intermarche/moninter/ui/*.class',
-                                           '**/com/intermarche/moninter/databinding/*.class',
+                                           '**/com/intermarche/moninter/databinding/*.class', // Generated classes
+                                           '**/com/intermarche/moninter/ui/utils/databinding/*.class', // UI Bridge static methods
+                                           '**/com/intermarche/moninter/ui/**/*ViewModelFactory.class', // Injection utility classes
                                            '**/com/intermarche/moninter/di',
                                            '**/com/intermarche/moninter/ext',
                                            '**/com/intermarche/moninter/tools/featureflipping',
@@ -153,6 +157,8 @@ project.afterEvaluate {
                                            '**/DeliverySlotsView$Header.class',
                                            '**/TimeSlotsView$Header.class',
                                            '**/TimeSlotInfo.class',
+                                           '**/tools/analytics/*.class', // Data classes, enums, boilerplate
+                                           '**/tools/analytics/**/*.class', // SDK (static) wrappers
                                 ])
 
                 sourceDirectories = files(["src/main/java",

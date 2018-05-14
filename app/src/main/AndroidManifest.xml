@@ -47,6 +47,9 @@
                   android:parentActivityName=".ui.account.management.AccountActivity"
                   android:theme="@style/AppTheme.NavigableActivity"/>
 
+        <activity android:name=".ui.account.management.AccountDeletionActivity"
+                  android:label="@string/account_deletion_title"/>
+
         <activity android:name=".ui.account.management.profile.AccountProfileActivity"
                   android:label="@string/account_profile_title"
                   android:parentActivityName=".ui.account.management.AccountInfoActivity"
@@ -256,8 +259,8 @@
         <activity android:name=".ui.welcome.WelcomeActivity"/>
 
         <activity android:name=".ui.checkout.PaymentWebViewActivity"
-                  android:parentActivityName=".ui.checkout.PaymentActivity"
-                  android:label="@string/payment_title"/>
+                  android:label="@string/payment_title"
+                  android:parentActivityName=".ui.checkout.PaymentActivity"/>
 
         <activity android:name=".ui.CallbackActivity"
                   android:theme="@style/AppTheme.Callback">

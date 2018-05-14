@@ -335,12 +335,10 @@ class AppModule(private val application: Application) {
     fun provideUserSession(signInService: LegacySignInService,
                            onlinePreferences: OnlinePreferences,
                            authStateManager: AuthStateManager,
-                           syncer: NetworkShoppingCartSyncer,
                            shoppingCart: ShoppingCart): UserSession {
         return ItmUserSession(signInService = signInService,
                               onlinePreferences = onlinePreferences,
                               authStateManager = authStateManager,
-                              lifecycleSyncer = syncer,
                               shoppingCart = shoppingCart)
     }
 

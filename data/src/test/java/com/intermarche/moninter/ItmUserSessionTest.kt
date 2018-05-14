@@ -10,7 +10,6 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.auth.AuthProfile
-import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
@@ -22,7 +21,6 @@ import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.schedulers.Schedulers
-import io.reactivex.subjects.BehaviorSubject
 import net.openid.appauth.AuthState
 import org.junit.Before
 import org.junit.Rule
@@ -36,7 +34,6 @@ import org.threeten.bp.LocalDateTime
 class ItmUserSessionTest {
 
     @Mock private lateinit var signInService: LegacySignInService
-    @Mock private lateinit var lifecycleSyncer: AppLifecycleSyncer
     private lateinit var authStateManager: AuthStateManager
     private lateinit var onlinePreferences: MemoryOnlinePreferences
     private lateinit var shoppingCart: ShoppingCart
@@ -57,7 +54,6 @@ class ItmUserSessionTest {
     @Before
     fun before() {
         ItmSchedulers.init(Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline())
-        given(lifecycleSyncer.observeLifecycleEventResult()).willReturn(BehaviorSubject.create { emitter -> emitter.onNext(AppLifecycleSyncer.Event.SignOut(true)) })
         authStateManager = AuthStateManager(preferencesStorage)
         eventRepository = MemoryShoppingCartEventRepository()
         onlinePreferences = MemoryOnlinePreferences()
@@ -65,7 +61,6 @@ class ItmUserSessionTest {
         userSession = ItmUserSession(signInService,
                                      onlinePreferences,
                                      authStateManager,
-                                     lifecycleSyncer,
                                      shoppingCart)
 
         synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
@@ -83,7 +78,7 @@ class ItmUserSessionTest {
         expect.that(shoppingCart).isNotEmpty()
 
         //when
-        userSession.signOut().test()
+        userSession.signOut()
 
         //then
         expect.that(shoppingCart).isEmpty()
@@ -95,7 +90,7 @@ class ItmUserSessionTest {
         onlinePreferences.hasAccount = true
 
         //when
-        userSession.signOut().test()
+        userSession.signOut()
 
         //then
         expect.that(onlinePreferences.containsAccount()).isFalse()
@@ -108,7 +103,7 @@ class ItmUserSessionTest {
         onlinePreferences.hasAuthProfile = true
 
         //when
-        userSession.signOut().test()
+        userSession.signOut()
 
         //then
         expect.that(onlinePreferences.containsAuthProfile()).isFalse()
@@ -120,7 +115,7 @@ class ItmUserSessionTest {
         onlinePreferences.hasLoyaltyStore = true
 
         //when
-        userSession.signOut().test()
+        userSession.signOut()
 
         //then
         expect.that(onlinePreferences.containsLoyaltyStore()).isFalse()
@@ -134,7 +129,7 @@ class ItmUserSessionTest {
         authStateManager.replace(mockState)
 
         //when
-        userSession.signOut().test()
+        userSession.signOut()
 
         //then
         expect.that(authStateManager.containsState()).isFalse()

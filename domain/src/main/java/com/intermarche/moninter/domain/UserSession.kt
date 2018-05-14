@@ -8,5 +8,5 @@ interface UserSession {
 
     fun isSignedIn(): Boolean
 
-    fun signOut(): Completable
+    fun signOut()
 }

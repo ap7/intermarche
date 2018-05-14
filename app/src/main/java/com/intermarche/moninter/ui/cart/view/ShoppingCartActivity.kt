@@ -342,14 +342,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun tokenRefreshFailedLogOutUser() {
         toast(R.string.error_not_authorized)
-        disposables += viewModel.signOut().subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({ finish() },
-                           { error ->
-                               Timber.w(error)
-                               finish()
-                           })
-
+        viewModel.signOut()
     }
 
     private fun attemptLogin() {

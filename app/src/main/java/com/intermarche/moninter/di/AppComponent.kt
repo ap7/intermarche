@@ -10,6 +10,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyProDisclaimerActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltySetupActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationActivity
+import com.intermarche.moninter.ui.account.management.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
@@ -61,6 +62,7 @@ interface AppComponent {
     fun inject(activity: LoyaltyDeleteActivity)
     fun inject(activity: AccountActivity)
     fun inject(activity: AccountAuthenticationActivity)
+    fun inject(activity: AccountDeletionActivity)
     fun inject(activity: AccountHelpActivity)
     fun inject(activity: AccountInfoActivity)
     fun inject(activity: AccountOrdersActivity)

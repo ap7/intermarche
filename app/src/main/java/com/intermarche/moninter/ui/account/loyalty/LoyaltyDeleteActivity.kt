@@ -24,7 +24,7 @@ import io.reactivex.disposables.Disposable
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
 
-class LoyaltyDeleteActivity : BaseActivity(R.layout.loyalty_delete) {
+class LoyaltyDeleteActivity : BaseActivity(R.layout.loyalty_delete_activity) {
 
     companion object {
         fun createIntent(source: Context): Intent {

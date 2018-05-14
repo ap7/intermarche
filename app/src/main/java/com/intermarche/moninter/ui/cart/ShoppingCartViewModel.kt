@@ -66,7 +66,7 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     }
 
     val eCommerceAvailable: Boolean
-        get() = userProfile.getDriveStore()!!.eCommerceIsAvailable()
+        get() = userProfile.getDriveStore()?.eCommerceIsAvailable() == true
 
     fun isUserSignedIn() = userSession.isSignedIn()
     fun signOut() = userSession.signOut()

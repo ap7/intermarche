@@ -13,6 +13,10 @@ class AccountViewModel(private val userSession: UserSession,
                        private val itmConnectProvider: ItmConnectProvider,
                        private val syncAccountInteractor: SyncAccountInteractor) {
 
+    val needsStoreSelect: Boolean
+        get() = ! userProfile.containsDriveStore()
+
+
     fun signOut(): Completable {
         appLifecycleSyncer.processLifecycleEvent(AppLifecycleSyncer.Event.SignOut())
         return appLifecycleSyncer.observeLifecycleEventResult()

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.management
 
+import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -123,4 +124,30 @@ class AccountViewModelTest {
 
     }
 
+
+    @Test
+    fun should_need_store_select_when_profile_has_no_storeId() {
+        // Given
+        given(userProfile.containsDriveStore()).willReturn(false)
+
+        // When
+        val needsStoreSelect = viewModel.needsStoreSelect
+
+        // Then
+        assertThat(needsStoreSelect).isTrue()
+
+    }
+
+    @Test
+    fun should_not_need_store_select_when_profile_already_has_a_storeId() {
+        // Given
+        given(userProfile.containsDriveStore()).willReturn(true)
+
+        // When
+        val needsStoreSelect = viewModel.needsStoreSelect
+
+        // Then
+        assertThat(needsStoreSelect).isFalse()
+
+    }
 }

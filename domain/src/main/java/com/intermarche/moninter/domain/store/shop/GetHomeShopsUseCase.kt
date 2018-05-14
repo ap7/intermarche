@@ -9,8 +9,11 @@ class GetHomeShopsUseCase(private val shopRepository: ShopRepository,
                           private val localPreferences: LocalPreferences) {
 
     fun execute(): Single<HomeShops> {
-        return if (localPreferences.getDriveStore()!!.eCommerceIsAvailable())
-                   shopRepository.getHomeShops(localPreferences.getDriveStore()!!.id)
-               else Single.just(HomeShops(emptyList()))
+        return localPreferences.getDriveStore().let { store ->
+            if (store?.eCommerceIsAvailable() == true)
+                shopRepository.getHomeShops(store.id)
+            else
+                Single.just(HomeShops(emptyList()))
+        }
     }
 }

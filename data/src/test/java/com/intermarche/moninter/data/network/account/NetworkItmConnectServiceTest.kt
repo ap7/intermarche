@@ -13,12 +13,14 @@ import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.times
+import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
@@ -147,6 +149,44 @@ class NetworkItmConnectServiceTest {
         Mockito.verify(localPreferences, once()).saveDriveStore(any())
     }
 
+
+    @Test
+    fun should_save_local_pdvId_into_account_then_succeed_when_remote_account_has_no_pdv_and_server_is_OK() {
+        // Given
+        val localStore = Data().domain.store
+        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.just(account.copy(storeId = null)))
+        given(localPreferences.getDriveStore()).willReturn(localStore)
+        given(storeApi.storeDetails(any())).willReturn(Single.just(StoreDetailsJson(localStore.id, "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null, null, null)))
+        given(accountService.updateAccount(any(), argThat { it.storeId == localStore.id })).willReturn(Completable.complete())
+
+        // When
+        val test = itmConnectService.loadUserInfo().test()
+
+        // Then
+        test.assertNoErrors()
+                .assertComplete()
+        verify(accountService, once()).updateAccount(eq(authProfile.accountId), argThat { it.storeId == localStore.id })
+    }
+
+
+    @Test
+    fun should_not_fail_when_remote_account_has_no_pdv_and_update_failed() {
+        // Given
+        val localStore = Data().domain.store
+        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.just(account.copy(storeId = null)))
+        given(localPreferences.getDriveStore()).willReturn(localStore)
+        given(accountService.updateAccount(any(), argThat { it.storeId == localStore.id })).willReturn(Completable.error(RuntimeException("Test error.")))
+
+        // When
+        val test = itmConnectService.loadUserInfo().test()
+
+        // Then
+        test.assertNoErrors()
+                .assertComplete()
+        verify(onlinePreferences, never()).removeAccount()
+        verify(onlinePreferences, never()).removeAuthProfile()
+        verify(authStateManager, never()).removeAuthState()
+    }
 
     @Test
     fun should_sign_in_fail() {

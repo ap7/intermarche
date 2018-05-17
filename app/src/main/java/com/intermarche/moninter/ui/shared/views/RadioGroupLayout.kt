@@ -15,7 +15,7 @@ import java.util.concurrent.CopyOnWriteArrayList
 class RadioGroupLayout(context: Context,
                        attrs: AttributeSet? = null) : RadioGroup(context, attrs) {
 
-    private val onOptionChangeListeners = CopyOnWriteArrayList<OnOptionChangedListener>()
+    private val onOptionChangeListeners = CopyOnWriteArrayList<(radioGroupLayout: RadioGroupLayout, value: Any?) -> Unit>()
 
     private val adapterObserver = object : DataSetObserver() {
         override fun onChanged() {
@@ -26,7 +26,7 @@ class RadioGroupLayout(context: Context,
 
     var selectedOption: Any? = null
 
-    var adapter: OptionAdapter = EmptyAdapter()
+    var adapter: OptionsAdapter<Option> = EmptyOptionsAdapter()
         set(value) {
             field.unregisterDataSetObserver(adapterObserver)
             field = value
@@ -34,11 +34,11 @@ class RadioGroupLayout(context: Context,
             updateOptions()
         }
 
-    fun addOnOptionChangeListener(listener: OnOptionChangedListener) {
+    fun addOnOptionChangeListener(listener: (radioGroupLayout: RadioGroupLayout, value: Any?) -> Unit) {
         if (!onOptionChangeListeners.contains(listener)) onOptionChangeListeners += listener
     }
 
-    fun removeOnOptionChangeListener(listener: OnOptionChangedListener) {
+    fun removeOnOptionChangeListener(listener: (radioGroupLayout: RadioGroupLayout, value: Any?) -> Unit) {
         onOptionChangeListeners -= listener
     }
 
@@ -58,7 +58,7 @@ class RadioGroupLayout(context: Context,
 
     private fun updateOptions() {
         removeAllViews()
-        adapter.iterator.forEach { addOption(it.first, it.second, it.third) }
+        adapter.items.forEach { addOption(it.layoutResId, it.label, it.value) }
     }
 
     private fun addOption(layoutResId: Int, label: String, value: Any) {
@@ -67,68 +67,16 @@ class RadioGroupLayout(context: Context,
             option.setOnClickListener { if (option.isChecked) onOptionSelected(value) }
         }
     }
+
+    data class Option(val label: String,
+                      val value: Any,
+                      val layoutResId: Int)
 }
 
-typealias OnOptionChangedListener = (radioGroupLayout: RadioGroupLayout, value: Any?) -> Unit
+fun optInOptionsAdapter(items: List<Pair<String, OptinValue>>) = ArrayOptionsAdapter(items.mapIndexed { index, item ->
+    RadioGroupLayout.Option(item.first,
+                            item.second,
+                            if (index < items.lastIndex) R.layout.account_radio_button else R.layout.account_radio_button_last)
+})
 
-
-fun optInArrayOptionAdapter(items: List<Pair<String, OptinValue>>) = ArrayOptionAdapter(items) { list, position ->
-    if (position < list.size - 1) R.layout.account_radio_button else R.layout.account_radio_button_last
-}
-
-fun <T : Any> arrayOptionAdapter(items: List<Pair<String, OptinValue>>,
-                                 layoutResId: Int) = ArrayOptionAdapter(items) { _, _ -> layoutResId }
-
-interface OptionAdapter {
-
-    val count: Int
-
-    fun getItemLayoutResId(position: Int): Int
-    fun getItemLabel(position: Int): String
-    fun getItemValue(position: Int): Any
-
-    fun unregisterDataSetObserver(observer: DataSetObserver)
-    fun registerDataSetObserver(observer: DataSetObserver)
-}
-
-class EmptyAdapter : OptionAdapter {
-
-    override val count = 0
-
-    override fun getItemLayoutResId(position: Int): Int = throw IndexOutOfBoundsException()
-    override fun getItemLabel(position: Int): String = throw IndexOutOfBoundsException()
-    override fun getItemValue(position: Int): Any = throw IndexOutOfBoundsException()
-
-    override fun unregisterDataSetObserver(observer: DataSetObserver) {}
-    override fun registerDataSetObserver(observer: DataSetObserver) {}
-}
-
-class ArrayOptionAdapter<in T : Any>(private var items: List<Pair<String, T>>,
-                                     private val layoutResId: (List<Pair<String, T>>, Int) -> Int) : OptionAdapter {
-
-    private val observers = CopyOnWriteArrayList<DataSetObserver>()
-    override val count = items.size
-
-    fun setItems(items: List<Pair<String, T>>) {
-        this.items = items
-        observers.forEach { it.onChanged() }
-    }
-
-    override fun getItemLayoutResId(position: Int): Int = layoutResId(items, position)
-    override fun getItemLabel(position: Int): String = items[position].first
-    override fun getItemValue(position: Int): Any = items[position].second
-
-    override fun registerDataSetObserver(observer: DataSetObserver) {
-        if (!observers.contains(observer)) observers += observer
-    }
-
-    override fun unregisterDataSetObserver(observer: DataSetObserver) {
-        observers -= observer
-    }
-}
-
-fun OptionAdapter.isEmpty() = count == 0
-val OptionAdapter.iterator: Iterator<Triple<Int, String, Any>>
-    get() = if (isEmpty()) emptyList<Triple<Int, String, Any>>().iterator() else (0 until count).map { Triple(getItemLayoutResId(it), getItemLabel(it), getItemValue(it)) }.iterator()
-
-fun OptionAdapter.getItemValuePosition(item: Any): Int? = if (isEmpty()) null else (0 until count).first { getItemValue(it) == item }
+fun OptionsAdapter<RadioGroupLayout.Option>.getItemValuePosition(value: Any): Int? = items.indexOfFirst { it.value == value }

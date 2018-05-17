@@ -12,6 +12,8 @@ import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.shared.views.MenuAdapter
+import com.intermarche.moninter.ui.shared.views.countryOptionsAdapter
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
 import com.intermarche.moninter.ui.shared.views.form.Field.CityField
@@ -115,7 +117,7 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
             false to context.getString(R.string.account_address_edit_house)
     )
 
-    fun getCountries(): List<Pair<Country, String>> = countries.map { it to it.label }
+    fun getCountries(): MenuAdapter<Any> = countryOptionsAdapter(countries)
 
     /* *********************************************
      * Callbacks

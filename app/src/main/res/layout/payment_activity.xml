@@ -112,7 +112,7 @@
                     app:layout_constraintRight_toRightOf="@id/payment_group_method"
                     app:layout_constraintTop_toBottomOf="@id/payment_method_title">
 
-                    <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
+                    <com.intermarche.moninter.ui.shared.views.OptionsTextView
                         android:id="@+id/payment_method_spinner"
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"

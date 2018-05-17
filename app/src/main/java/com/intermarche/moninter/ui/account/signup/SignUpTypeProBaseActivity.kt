@@ -2,12 +2,16 @@ package com.intermarche.moninter.ui.account.signup
 
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
-import android.widget.ArrayAdapter
 import android.widget.ScrollView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendStep2ProAccountCreationViewTag
+import com.intermarche.moninter.ui.account.configureForPostalCode
+import com.intermarche.moninter.ui.shared.views.OptionsTextView
+import com.intermarche.moninter.ui.shared.views.countryOptionsAdapter
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
@@ -20,21 +24,18 @@ import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
 import com.intermarche.moninter.ui.shared.views.form.Field.SirenField
 import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
+import com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.account.configureForPostalCode
-import com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout
-import com.intermarche.moninter.ui.shared.views.optInArrayOptionAdapter
+import com.intermarche.moninter.ui.shared.views.genderOptionsAdapter
+import com.intermarche.moninter.ui.shared.views.optInOptionsAdapter
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 
 abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_type_pro_activity) {
@@ -42,7 +43,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
     abstract val onSuccessValidation: () -> Unit
 
     private val scrollView by bindView<ScrollView>(R.id.signup_pro_scrollview)
-    private val genderSpinner by bindView<AutoCompleteSpinner>(R.id.signup_pro_gender_autocomplete)
+    private val genderView by bindView<OptionsTextView>(R.id.signup_pro_gender_autocomplete)
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_lastname)
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_firstname)
     private val emailInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_email)
@@ -53,7 +54,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
     private val sublocalityInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_sublocality)
     private val cityInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_locality)
     private val postCodeInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_postcode)
-    private val countrySpinner by bindView<AutoCompleteSpinner>(R.id.signup_pro_country_autocomplete)
+    private val countryView by bindView<OptionsTextView>(R.id.signup_pro_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_phone)
 
     private val optinSms by bindView<FormRadioGroupLayout>(R.id.signup_pro_optin_sms)
@@ -79,50 +80,52 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
 
         formValidator.setFormRootView(scrollView)
 
-        val genderAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.form.genders)
-        genderSpinner.setAdapter(genderAdapter)
-        genderSpinner.setOnItemClickListener { _, _, position, _ -> viewModel.form.gender = genderAdapter.getItem(position) }
-        viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
+        genderView.apply {
+            options = genderOptionsAdapter(viewModel.form.genders)
+            addOnOptionChangeListener { _, value -> viewModel.form.gender = value as Account.Gender? }
+            viewModel.form.gender?.let { selectOption(it) }
+        }
 
         val optinValues = viewModel.form.optinValues.map { Pair(it.label, it) }
 
         optinSms.validator = SmsOptinField(viewModel.form.optinValues.find { it.value }!!.toString(), { viewModel.form.country }, { viewModel.form.phone })::validate
         optinSms.radioGroup.apply {
-            adapter = optInArrayOptionAdapter(optinValues)
+            adapter = optInOptionsAdapter(optinValues)
             addOnOptionChangeListener { _, value -> viewModel.form.optinSms = value as OptinValue? }
             viewModel.form.optinSms?.let { selectOption(it) }
         }
 
         optinEmail.apply {
-            adapter = optInArrayOptionAdapter(optinValues)
+            adapter = optInOptionsAdapter(optinValues)
             addOnOptionChangeListener { _, value -> viewModel.form.optinEmail = value as OptinValue? }
             viewModel.form.optinEmail?.let { selectOption(it) }
         }
         optinMail.apply {
-            adapter = optInArrayOptionAdapter(optinValues)
+            adapter = optInOptionsAdapter(optinValues)
             addOnOptionChangeListener { _, value -> viewModel.form.optinMail = value as OptinValue? }
             viewModel.form.optinMail?.let { selectOption(it) }
         }
         optinShareDetails.apply {
-            adapter = optInArrayOptionAdapter(optinValues)
+            adapter = optInOptionsAdapter(optinValues)
             addOnOptionChangeListener { _, value -> viewModel.form.optinShareDetails = value as OptinValue? }
             viewModel.form.optinShareDetails?.let { selectOption(it) }
         }
 
-        val countriesAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, viewModel.form.countries)
-        countrySpinner.setAdapter(countriesAdapter)
-        countrySpinner.setOnItemClickListener { _, _, position, _ ->
-            val country = countriesAdapter.getItem(position)
-            viewModel.form.country = country
-            postCodeInput.configureForPostalCode(country)
-            optinSms.validate(checkIfEmpty = false)
-            postCodeInput.validate(checkIfEmpty = false)
+        countryView.apply {
+            options = countryOptionsAdapter(viewModel.form.countries)
+            addOnOptionChangeListener { _, value ->
+                (value as Account.Country?).let { country ->
+                    viewModel.form.country = country
+                    country?.let { postCodeInput.configureForPostalCode(it) }
+                }
+                optinSms.validate(checkIfEmpty = false)
+                postCodeInput.validate(checkIfEmpty = false)
+            }
+            viewModel.form.country?.let {
+                selectOption(it)
+                postCodeInput.configureForPostalCode(it)
+            }
         }
-        viewModel.form.country?.let {
-            countrySpinner.text.set(it.toString())
-            postCodeInput.configureForPostalCode(it)
-        }
-
 
         lastNameInput.apply {
             text = viewModel.form.lastName
@@ -191,7 +194,6 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
         }
 
         formValidator.getNextEmptyField()?.requestFocus()
-
     }
 
     override fun onResume() {

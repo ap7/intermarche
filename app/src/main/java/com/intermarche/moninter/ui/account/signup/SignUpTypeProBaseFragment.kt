@@ -7,21 +7,21 @@ import android.support.v7.app.AlertDialog
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.ui.shared.views.OptionsTextView
 import com.intermarche.moninter.ui.shared.views.form.Field.CompanyNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.ui.shared.views.genderOptionsAdapter
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 import javax.inject.Inject
 
@@ -29,7 +29,7 @@ abstract class SignUpTypeProBaseFragment : Fragment() {
 
     abstract val onSuccessValidation: () -> Unit
 
-    private val genderSpinner by bindView<AutoCompleteSpinner>(R.id.signup_identity_form_pro_gender_autocomplete)
+    private val genderView by bindView<OptionsTextView>(R.id.signup_identity_form_pro_gender_autocomplete)
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_pro_textinput_lastname)
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_pro_textinput_firstname)
     private val companyNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_pro_textinput_company_name)
@@ -54,10 +54,11 @@ abstract class SignUpTypeProBaseFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         formValidator.setFormRootView(view as ViewGroup)
 
-        val genderAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.form.genders)
-        genderSpinner.setAdapter(genderAdapter)
-        genderSpinner.setOnItemClickListener { _, _, position, _ -> viewModel.form.gender = genderAdapter.getItem(position) }
-        viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
+        genderView.apply {
+            options = genderOptionsAdapter(viewModel.form.genders)
+            addOnOptionChangeListener { _, value -> viewModel.form.gender = value as Account.Gender? }
+            viewModel.form.gender?.let { selectOption(it) }
+        }
 
         nextButton.setOnClickListener { attemptSubmit() }
 

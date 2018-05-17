@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.shared.views.benefit
 
-import android.content.res.ColorStateList
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.BenefitType
@@ -11,6 +10,7 @@ import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.freeUnits
 import com.intermarche.moninter.domain.product.paidUnits
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.utils.toColorStateList
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.android.toSpannable
@@ -67,7 +67,4 @@ private fun BundleDiscount.toRightText(resources: AndroidResources) = when (type
             .withColor(resources.getColor(R.color.benefit_bundle_discount_highlight_text))
 }
 
-
-private typealias Color = Int
-private fun Color.toColorStateList() = ColorStateList(arrayOf(intArrayOf()), intArrayOf(this))
 

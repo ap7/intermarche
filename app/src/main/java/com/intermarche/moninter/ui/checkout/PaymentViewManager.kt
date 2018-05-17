@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.checkout
 import android.support.constraint.Group
 import android.support.v7.widget.GridLayout
 import android.view.View
-import android.widget.ArrayAdapter
 import android.widget.ImageView
 import android.widget.ScrollView
 import android.widget.TextView
@@ -13,8 +12,9 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.ONLINE_PAYMENT
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.ui.shared.views.OptionsTextView
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
+import com.intermarche.moninter.ui.shared.views.paymentOptionsAdapter
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
@@ -32,7 +32,7 @@ class PaymentViewManager(val view: View,
                          private val paymentCardSelectionAction: (paymentCard: PaymentCard?) -> Unit) {
 
     private val paymentScrollView by view.bindView<ScrollView>(R.id.payment_scroll_view)
-    private val paymentMethodSpinner by view.bindView<AutoCompleteSpinner>(R.id.payment_method_spinner)
+    private val paymentMethodView by view.bindView<OptionsTextView>(R.id.payment_method_spinner)
     private val paymentMethodLayout by view.bindView<FormTextInputLayout>(R.id.payment_method_input_layout)
     private val paymentCardGroup by view.bindView<Group>(R.id.payment_card_group)
     private val paymentCardsLayout by view.bindView<GridLayout>(R.id.payment_cards_layout)
@@ -47,30 +47,24 @@ class PaymentViewManager(val view: View,
     private var isCashbackActive: Boolean = false
 
     init {
-        val paymentModesAdapter = if (!LocalFeatureFlipping.isFeatureActivated(ONLINE_PAYMENT)) {
-            val payments = model.paymentOptions.filter { it.value.type != PaymentOption.Type.ONLINE }
-            ArrayAdapter<UiPaymentOption>(view.context,
-                                          android.R.layout.simple_spinner_item,
-                                          payments)
-        }
-        else {
-            ArrayAdapter<UiPaymentOption>(view.context,
-                                          android.R.layout.simple_spinner_item,
-                                          model.paymentOptions)
+        paymentMethodView.apply {
+            options = paymentOptionsAdapter(model.paymentOptions.filter {
+                LocalFeatureFlipping.isFeatureActivated(ONLINE_PAYMENT)
+                        || it.value.type != PaymentOption.Type.ONLINE
+            })
+            addOnOptionChangeListener { _, value ->
+                (value as UiPaymentOption?)?.let { paymentOption ->
+                    paymentSelectionAction(paymentOption)
+                    paymentType = paymentOption.value.type
+                }
+                paymentMethodLayout.error = null
+                updatePaymentCardsVisibility()
+                updatePaymentInfoDescription()
+            }
+            defaultPaymentOption?.let { selectOption(it) }
         }
 
-        paymentMethodSpinner.setAdapter(paymentModesAdapter)
-        paymentMethodSpinner.setOnItemClickListener { _, _, position, _ ->
-            paymentModesAdapter.getItem(position).apply {
-                paymentSelectionAction(this)
-                paymentType = value.type
-            }
-            paymentMethodLayout.error = null
-            updatePaymentCardsVisibility()
-            updatePaymentInfoDescription()
-        }
         paymentType = defaultPaymentOption?.value?.type
-        paymentMethodSpinner.setText(defaultPaymentOption?.label)
         updatePaymentCardsVisibility()
         updatePaymentInfoDescription()
         handlePaymentCardsDisplay(model.paymentOptions)
@@ -127,11 +121,9 @@ class PaymentViewManager(val view: View,
     private fun updatePaymentInfoDescription() {
         if (paymentType == PaymentOption.Type.ONLINE && isCashbackActive) {
             paymentInfoDesc.text = view.resources.getString(R.string.payment_info_online_and_cashback).toHtmlSpanned()
-        }
-        else if (paymentType == PaymentOption.Type.ONLINE) {
+        } else if (paymentType == PaymentOption.Type.ONLINE) {
             paymentInfoDesc.text = view.resources.getString(R.string.payment_info_online).toHtmlSpanned()
-        }
-        else {
+        } else {
             paymentInfoDesc.text = view.resources.getString(R.string.payment_info).toHtmlSpanned()
         }
     }
@@ -154,7 +146,7 @@ class PaymentViewManager(val view: View,
                     }
                 }
     }
-    
+
     private fun clearPaymentCardSelection() {
         paymentCardSelectionAction(null)
         paymentCardError.go(animated = true)

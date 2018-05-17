@@ -1,16 +1,15 @@
 package com.intermarche.moninter.ui.account.management.profile
 
 import android.view.View
-import android.widget.ArrayAdapter
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.ui.shared.views.OptionsTextView
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
+import com.intermarche.moninter.ui.shared.views.genderOptionsAdapter
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.applyWithoutHintAnimation
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 
 abstract class BaseFormViewManager(view: View,
@@ -18,7 +17,7 @@ abstract class BaseFormViewManager(view: View,
                                    genders: List<Account.Gender>,
                                    submitForm: () -> Unit) : FormViewManager {
 
-    private val genderSpinner by view.bindView<AutoCompleteSpinner>(R.id.account_profil_gender_autocomplete)
+    private val genderView by view.bindView<OptionsTextView>(R.id.account_profil_gender_autocomplete)
     private val firstNameView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_firstname)
     private val lastNameView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_lastname)
     private val phoneView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_phone)
@@ -26,13 +25,11 @@ abstract class BaseFormViewManager(view: View,
     override val submitButton by view.bindView<LoadingButton>(R.id.account_profil_save)
 
     init {
-        genderSpinner.apply {
-            setAdapter(ArrayAdapter(context, R.layout.simple_spinner_item, genders))
-            setOnItemClickListener { _, _, position, _ ->
-                form.gender = adapter.getItem(position) as Account.Gender
-            }
+        genderView.apply {
+            options = genderOptionsAdapter(genders)
+            addOnOptionChangeListener { _, value -> form.gender = value as Account.Gender? }
+            form.gender?.let { selectOption(it) }
             setOnFocusChangeListener { _, hasFocus -> if (hasFocus) showSubmitButton() }
-            form.gender?.let { text.set(it.toString()) }
         }
 
         firstNameView.applyWithoutHintAnimation {
@@ -57,8 +54,8 @@ abstract class BaseFormViewManager(view: View,
         phoneView.applyWithoutHintAnimation {
             validator = { value, required ->
                 Field.CompositeField(Field.PhoneField(false, { form.country }),
-                                                                                   phonesValidation,
-                                                                                   R.string.account_profile_error_field_phones).validate(value, required)
+                                     phonesValidation,
+                                     R.string.account_profile_error_field_phones).validate(value, required)
             }
             text = form.phone
             textChangeListener = {
@@ -75,8 +72,8 @@ abstract class BaseFormViewManager(view: View,
         cellPhoneView.applyWithoutHintAnimation {
             validator = { value, required ->
                 Field.CompositeField(Field.PhoneField(true, { form.country }),
-                                                                                   phonesValidation,
-                                                                                   R.string.account_profile_error_field_phones).validate(value, required)
+                                     phonesValidation,
+                                     R.string.account_profile_error_field_phones).validate(value, required)
             }
             text = form.cellPhone
             textChangeListener = {

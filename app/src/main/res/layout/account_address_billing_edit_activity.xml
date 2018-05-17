@@ -3,6 +3,7 @@
         xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
+
         <variable
             name="model"
             type="com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressViewModel"/>
@@ -63,7 +64,7 @@
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="false">
 
-                    <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
+                    <com.intermarche.moninter.ui.shared.views.OptionsTextView
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -153,7 +154,7 @@
                     app:isRequired="true"
                     fieldValidator="@{model.countryValidator}">
 
-                    <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
+                    <com.intermarche.moninter.ui.shared.views.OptionsTextView
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"

@@ -56,6 +56,10 @@
                     bind:model="@{model}"/>
 
                 <include
+                    layout="@layout/loyalty_card_miniature"
+                    bind:model="@{model}"/>
+
+                <include
                     layout="@layout/loyalty_store_summary"
                     bind:model="@{model.storeSummary}"/>
 

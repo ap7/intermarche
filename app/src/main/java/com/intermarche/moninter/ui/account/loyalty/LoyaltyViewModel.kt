@@ -53,6 +53,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     val balance = ObservableField<String>()
     val nbVisits = ObservableInt(0)
     val nbVisitsForBonus = ObservableInt(0)
+    val cardNumber = ObservableField<String>()
 
     val updateDate = ObservableField<String>()
     val updateTime = ObservableField<String>()
@@ -132,6 +133,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         nbVisitsForBonus.set(info.minVisitsForBonus)
         updateDate.set(DateFormatter.format(info.dateTime))
         updateTime.set(TimeFormatter.format(info.dateTime, Locale.getDefault()))
+        cardNumber.set(info.loyaltyNumber)
 
         reset.set(info.balanceReset?.toUIReset())
 

@@ -3,6 +3,7 @@
         xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
+
         <variable
             name="model"
             type="com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModel"/>
@@ -65,6 +66,7 @@
                     app:hintEnabled="true"
                     android:paddingRight="@dimen/value_4dp"
                     android:paddingLeft="@dimen/value_4dp">
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -72,6 +74,7 @@
                         android:text="@string/account_address_edit_type"
                         android:labelFor="@+id/account_address_edit_type"
                         />
+
                     <Spinner
                         android:id="@+id/account_address_edit_type"
                         style="@style/AppTheme.Spinner.Underlined"
@@ -249,7 +252,7 @@
                     app:isRequired="true"
                     fieldValidator="@{model.countryValidator}">
 
-                    <com.intermarche.moninter.ui.widget.AutoCompleteSpinner
+                    <com.intermarche.moninter.ui.shared.views.OptionsTextView
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"

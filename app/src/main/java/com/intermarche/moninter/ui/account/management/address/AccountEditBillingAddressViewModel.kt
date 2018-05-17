@@ -12,6 +12,10 @@ import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.shared.views.ArrayOptionsAdapter
+import com.intermarche.moninter.ui.shared.views.MenuAdapter
+import com.intermarche.moninter.ui.shared.views.MenuOption
+import com.intermarche.moninter.ui.shared.views.countryOptionsAdapter
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
 import com.intermarche.moninter.ui.shared.views.form.Field.CityField
@@ -51,9 +55,12 @@ class AccountEditBillingAddressViewModel(countries: List<Country>,
     /* *********************************************
      * Enum values for spinners
      * *********************************************/
-    fun getFloorValues(context: Context): List<Pair<Floor, String>> = Floor.values().zip(context.resources.getStringArray(R.array.address_floors))
+    fun getFloorValues(context: Context): MenuAdapter<Any> = Floor.values()
+            .zip(context.resources.getStringArray(R.array.address_floors))
+            .map { (value, label) -> MenuOption(label, value) }
+            .let { ArrayOptionsAdapter(it) }
 
-    val countries = countries.map { it to it.label }
+    val countries: MenuAdapter<Any> = countryOptionsAdapter(countries)
 
     /* *********************************************
      * Validators

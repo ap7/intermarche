@@ -11,29 +11,29 @@ import android.text.style.URLSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.ui.ItmLinkSpan
+import com.intermarche.moninter.ui.shared.views.OptionsTextView
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
 import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
+import com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.ItmLinkSpan
-import com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout
-import com.intermarche.moninter.ui.shared.views.optInArrayOptionAdapter
+import com.intermarche.moninter.ui.shared.views.genderOptionsAdapter
+import com.intermarche.moninter.ui.shared.views.optInOptionsAdapter
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.widget.AutoCompleteSpinner
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.findView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.set
 import com.intermarche.moninter.utils.text
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
@@ -51,7 +51,7 @@ class SignUpTypePartFragment : Fragment() {
     // Fields
     //================================================
 
-    private val genderSpinner by bindView<AutoCompleteSpinner>(R.id.signup_identity_form_gender_autocomplete)
+    private val genderView by bindView<OptionsTextView>(R.id.signup_identity_form_gender_autocomplete)
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_textinput_lastname)
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_textinput_firstname)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_textinput_phone)
@@ -94,22 +94,23 @@ class SignUpTypePartFragment : Fragment() {
         termsOfService.movementMethod = LinkMovementMethod.getInstance()
         termsOfService.text = termsOfServiceSpannable
 
-        val genderAdapter = ArrayAdapter(activity, android.R.layout.simple_spinner_item, viewModel.form.genders)
-        genderSpinner.setAdapter(genderAdapter)
-        genderSpinner.setOnItemClickListener { _, _, position, _ -> viewModel.form.gender = genderAdapter.getItem(position) }
-        viewModel.form.gender?.let { genderSpinner.text.set(it.toString()) }
+        genderView.apply {
+            options = genderOptionsAdapter(viewModel.form.genders)
+            addOnOptionChangeListener { _, value -> viewModel.form.gender = value as Account.Gender? }
+            viewModel.form.gender?.let { selectOption(it) }
+        }
 
         val optinValues = viewModel.form.optinValues.map { Pair(it.label, it) }
 
         optinSms.validator = SmsOptinField(viewModel.form.optinValues.find { it.value }!!.toString(), { viewModel.form.countries.france }, { viewModel.form.phone })::validate
         optinSms.radioGroup.apply {
-            adapter = optInArrayOptionAdapter(optinValues)
+            adapter = optInOptionsAdapter(optinValues)
             addOnOptionChangeListener { _, value -> viewModel.form.optinSms = value as OptinValue? }
             viewModel.form.optinSms?.let { selectOption(it) }
         }
 
         optinEmail.apply {
-            adapter = optInArrayOptionAdapter(optinValues)
+            adapter = optInOptionsAdapter(optinValues)
             addOnOptionChangeListener { _, value -> viewModel.form.optinEmail = value as OptinValue? }
             viewModel.form.optinEmail?.let { selectOption(it) }
         }

@@ -3,6 +3,7 @@ package com.intermarche.moninter.utils
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.content.res.TypedArray
+import android.graphics.Point
 import android.graphics.drawable.Drawable
 import android.support.annotation.DrawableRes
 import android.support.annotation.PluralsRes
@@ -202,6 +203,15 @@ fun View.collapse(then: (() -> Unit)? = null) {
     startAnimation(a)
 }
 
+val View.locationOnScreen: Point
+    get() {
+        IntArray(2).let {
+            getLocationOnScreen(it)
+            return Point(it[0], it[1])
+        }
+    }
+
+
 // TextView
 var TextInputLayout.text: String?
     get() = editText?.text?.toString()
@@ -318,6 +328,11 @@ fun TextView.setQuantityText(@PluralsRes resId: Int, @StringRes zeroResId: Int? 
         resources.getQuantityString(resId, quantity, *args)
     }
 }
+
+fun TextView.clear() {
+    text = ""
+}
+
 
 // RadioGroup
 fun RadioGroup.clear() = check(-1)

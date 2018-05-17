@@ -89,13 +89,12 @@ class NetworkLoyaltyRepositoryTest {
         observer.assertValue(LoyaltyState(
                 status = LoyaltyState.Status.OK,
                 infos = LoyaltyState.Infos(loyaltyNumber = "1234567890123456789",
-                                           storeId = "12345",
                                            visitsInProgress = 2,
                                            minVisitsForBonus = 4,
-                                           dateTime = ZonedDateTime.parse("2017-01-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
                                            currentBonusRate = 2500,
-                                           currentBonus = 420,
-                                           balance = 374)
+                                           balance = 374,
+                                           storeId = "12345",
+                                           dateTime = ZonedDateTime.parse("2017-01-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME))
         ))
         observer.assertComplete()
         observer.assertNoErrors()
@@ -197,7 +196,8 @@ class NetworkLoyaltyRepositoryTest {
                 isResetPeriod = true,
                 resetBalance = 125,
                 resetBalanceMeasuredDate = "2018-01-05",
-                resetEndDate = "2018-01-07"
+                resetEndDate = "2018-01-07",
+                bonusSentence = "Bravo !"
         )
         given(loyaltyApi.getLoyaltyInfos(any())).willReturn(Single.just(Response.success(response)))
 
@@ -240,7 +240,9 @@ class NetworkLoyaltyRepositoryTest {
                 isResetPeriod = true,// vvv Won't help as below params are empty vvv
                 resetBalance = null,
                 resetBalanceMeasuredDate = null,
-                resetEndDate = null
+                resetEndDate = null,
+                bonusSentence = "Bravo !"
+
         )
         given(loyaltyApi.getLoyaltyInfos(any())).willReturn(Single.just(Response.success(response)))
 
@@ -279,7 +281,9 @@ class NetworkLoyaltyRepositoryTest {
                 resetBalance = 120,
                 isResetPeriod = false,
                 resetBalanceMeasuredDate = "05/01/2018",
-                resetEndDate = "13/01/2018"
+                resetEndDate = "13/01/2018",
+                bonusSentence = "Bravo !"
+
         )
         given(loyaltyApi.getLoyaltyInfos(any())).willReturn(Single.just(Response.success(response)))
 
@@ -318,7 +322,8 @@ class NetworkLoyaltyRepositoryTest {
                 isResetPeriod = true,
                 resetBalance = 125,
                 resetBalanceMeasuredDate = "05/01/2018",// Unexpected format
-                resetEndDate = "05/01/2018"// Unexpected format
+                resetEndDate = "05/01/2018",// Unexpected format
+                bonusSentence = "Bravo !"
         )
         given(loyaltyApi.getLoyaltyInfos(any())).willReturn(Single.just(Response.success(response)))
 

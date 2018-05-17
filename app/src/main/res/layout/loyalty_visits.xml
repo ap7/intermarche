@@ -1,44 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.intermarche.moninter.ui.account.loyalty.LoyaltyVisitsLayout
-    android:id="@+id/loyalty_visits"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="@color/off_white"
-    android:paddingBottom="@dimen/value_12dp"
-    android:paddingEnd="@dimen/value_16dp"
-    android:paddingStart="@dimen/value_16dp"
-    android:paddingTop="@dimen/value_12dp">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
 
-    <ImageView
-        android:id="@+id/loyalty_visits_imageview"
-        android:layout_width="wrap_content"
+    <data>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:srcCompat="@drawable/ic_cadis_4"/>
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/value_12dp"
+        android:paddingEnd="@dimen/value_16dp"
+        android:paddingStart="@dimen/value_16dp"
+        android:paddingTop="@dimen/value_12dp">
 
-    <TextView
-        android:id="@+id/loyalty_visits_title"
-        style="@style/AppTheme.TextAppearance.Title.H4"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/value_16dp"
-        app:layout_constraintStart_toEndOf="@+id/loyalty_visits_imageview"
-        app:layout_constraintTop_toTopOf="@+id/loyalty_visits_imageview"
-        tools:text="Mes visites de [mois en cours]"/>
+        <TextView
+            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0"
+            app:layout_constraintStart_toStartOf="@+id/loyalty_visits_title"
+            app:layout_constraintTop_toBottomOf="@+id/loyalty_visits_title"
+            tools:text="Encore 2 visites pour bénéficier de 10% tous les jours en avantage carte sur les fruits, les légumes et les produits BIO de nos marques."
+            android:text="@{model.loyaltyVisitsContents}"
+            />
 
-    <TextView
-        android:id="@+id/loyalty_visits_desc"
-        style="@style/AppTheme.TextAppearance.Title.H4.Regular"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constrainedWidth="true"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0"
-        app:layout_constraintStart_toStartOf="@+id/loyalty_visits_title"
-        app:layout_constraintTop_toBottomOf="@+id/loyalty_visits_title" tools:text="Effectuer votre"/>
+        <com.intermarche.moninter.ui.account.loyalty.OngoingVisitsView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/value_8dp"
+            app:fontSize="16sp"
+            app:spacing="@dimen/value_16dp"
+            app:drawableSpacing="@dimen/value_8dp"
+            maxCadisCount="@{model.nbVisitsForBonus}"
+            currentCadisCount="@{model.nbVisits}"
+            />
 
-</com.intermarche.moninter.ui.account.loyalty.LoyaltyVisitsLayout>
+
+        <Button
+            style="@style/AppTheme.Button.Borderless"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/loyalty_visits_show_more"
+            android:onClick="@{() -> model.onShowAdvantages()}"/>
+
+    </LinearLayout>
+</layout>

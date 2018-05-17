@@ -1,265 +1,113 @@
 package com.intermarche.moninter.ui.loyalty
 
-import android.content.Context
+import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
-import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
+import com.intermarche.moninter.domain.loyalty.currentAdvantagePercent
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel
-import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.Listener
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.now
+import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.once
 import io.reactivex.Single
-import io.reactivex.observers.TestObserver
-import org.hamcrest.CoreMatchers.equalTo
-import org.hamcrest.CoreMatchers.notNullValue
-import org.hamcrest.CoreMatchers.nullValue
-import org.hamcrest.MatcherAssert.assertThat
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito
 import org.mockito.Mock
-import org.mockito.MockitoAnnotations
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.RuntimeEnvironment
-import org.robolectric.annotation.Config
+import org.mockito.Mockito.verify
+import org.mockito.Mockito.verifyNoMoreInteractions
+import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
 
-@RunWith(RobolectricTestRunner::class)
-@Config(application = TestApplication::class)
+@RunWith(MockitoJUnitRunner::class)
 class LoyaltyViewModelTest {
 
     @Mock lateinit var loyaltyRepository: LoyaltyRepository
+    @Mock lateinit var userProfile: UserProfile
     lateinit var viewModel: LoyaltyViewModel
-    private val context: Context = RuntimeEnvironment.application
 
     @Before
     fun before() {
-        MockitoAnnotations.initMocks(this)
+        ItmSchedulers.initForTests()
+        Locale.setDefault(Locale.FRANCE)
 
         val loyaltyCard = mock<LoyaltyCard>()
-        BDDMockito.given(loyaltyCard.cardNumber).willReturn("1234567890")
+        given(loyaltyCard.cardNumber).willReturn("1234567890")
 
         val account = mock<Account>()
-        BDDMockito.given(account.firstName).willReturn("firstName")
-        BDDMockito.given(account.lastName).willReturn("lastName")
-        BDDMockito.given(account.loyaltyCard).willReturn(loyaltyCard)
-
-        val userProfile = mock<UserProfile>()
-        BDDMockito.given(userProfile.getAccount()).willReturn(account)
+        given(account.firstName).willReturn("firstName")
+        given(account.lastName).willReturn("lastName")
+        given(account.loyaltyCard).willReturn(loyaltyCard)
+        given(userProfile.getAccount()).willReturn(account)
 
         viewModel = LoyaltyViewModel(loyaltyRepository, userProfile)
     }
 
     @Test
-    fun should_format_visits_title() {
-        val now = ZonedDateTime.now()
-        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now))).willReturn(Single.fromCallable {
-            createLoyaltyState(dateTime = ZonedDateTime.parse("2017-01-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME))
-        })
+    fun should_get_an_empty_state_when_service_call_failed() {
+        // Given
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any())).willReturn(Single.error(RuntimeException("Test error !")))
 
-        val observer = TestObserver<LoyaltyViewModel.LoyaltyInfoModel>()
-        viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now).subscribe(observer)
-        observer.assertValue { model ->
-            model.visits.visitsTitle.toString() == context.getString(R.string.loyalty_visits_title, "Janvier")
-        }
+        // When
+        viewModel.refreshData()
 
+        // Then
+        val emptyState = viewModel.emptyState.get()
+        assertThat(emptyState).isNotNull()
     }
 
     @Test
-    fun should_format_loyalty_visits_0() {
+    fun should_format_loyalty_bonus() {
         val now = ZonedDateTime.now()
-        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now))).willReturn(Single.fromCallable {
-            createLoyaltyState(visitsInProgress = 0,
-                               minVisitsForBonus = 4,
-                               currentBonusRate = 2500)
+        val loyaltyState = createLoyaltyState(visitsInProgress = 2,
+                                              minVisitsForBonus = 4,
+                                              dateTime = ZonedDateTime.parse("2017-03-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                                              balance = 5010)
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now))).willReturn(Single.fromCallable {
+            loyaltyState
         })
 
-        val observer = TestObserver<LoyaltyViewModel.LoyaltyInfoModel>()
-        viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now).subscribe(observer)
-        observer.assertValue { model ->
-            model.visits.visitsIcon == R.drawable.ic_cadis_0
-                    && model.visits.visitsDescription == context.getString(R.string.loyalty_visits_description_0)
-        }
+        viewModel.refreshData()
 
+        assertThat(viewModel.nbVisits.get()).isEqualTo(2)
+        assertThat(viewModel.updateDate.get()).isEqualTo("01/03/2017")
+        assertThat(viewModel.updateTime.get()).isEqualTo("11h59")
+        assertThat(viewModel.loyaltyDiscountPercent.get()).isEqualTo(loyaltyState.infos!!.currentAdvantagePercent)
+        assertThat(viewModel.balance.get()).isEqualTo("50,10 €")
+        assertThat(viewModel.reset.get()).isNull()
+        assertThat(viewModel.emptyState.get()).isNull()
     }
-
-    @Test
-    fun should_format_loyalty_visits_1() {
-        val now = ZonedDateTime.now()
-        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now))).willReturn(Single.fromCallable {
-            createLoyaltyState(visitsInProgress = 1,
-                               minVisitsForBonus = 4,
-                               currentBonusRate = 2500)
-        })
-
-        val observer = TestObserver<LoyaltyViewModel.LoyaltyInfoModel>()
-        viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now).subscribe(observer)
-        observer.assertValue { model ->
-            model.visits.visitsIcon == R.drawable.ic_cadis_1
-                    && model.visits.visitsDescription == context.getString(R.string.loyalty_visits_description_1, 25)
-        }
-
-    }
-
-    @Test
-    fun should_format_loyalty_visits_2() {
-        val now = ZonedDateTime.now()
-        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now))).willReturn(Single.fromCallable {
-            createLoyaltyState(visitsInProgress = 2,
-                               minVisitsForBonus = 4,
-                               currentBonusRate = 2500)
-        })
-
-        val observer = TestObserver<LoyaltyViewModel.LoyaltyInfoModel>()
-        viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now).subscribe(observer)
-        observer.assertValue { model ->
-            model.visits.visitsIcon == R.drawable.ic_cadis_2
-                    && model.visits.visitsDescription == context.getString(R.string.loyalty_visits_description_2, 25)
-        }
-
-    }
-
-    @Test
-    fun should_format_loyalty_visits_3() {
-        val now = ZonedDateTime.now()
-        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now))).willReturn(Single.fromCallable {
-            createLoyaltyState(visitsInProgress = 3,
-                               minVisitsForBonus = 4,
-                               currentBonusRate = 2500)
-        })
-
-        val observer = TestObserver<LoyaltyViewModel.LoyaltyInfoModel>()
-        viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now).subscribe(observer)
-        observer.assertValue { model ->
-            model.visits.visitsIcon == R.drawable.ic_cadis_3
-                    && model.visits.visitsDescription == context.getString(R.string.loyalty_visits_description_3, 25)
-        }
-
-    }
-
-    @Test
-    fun should_format_loyalty_visits_4() {
-        val now = ZonedDateTime.now()
-        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now))).willReturn(Single.fromCallable {
-            createLoyaltyState(visitsInProgress = 4,
-                               minVisitsForBonus = 4,
-                               currentBonusRate = 2500)
-        })
-
-        val observer = TestObserver<LoyaltyViewModel.LoyaltyInfoModel>()
-        viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now).subscribe(observer)
-        observer.assertValue { model ->
-            model.visits.visitsIcon == R.drawable.ic_cadis_4
-                    && model.visits.visitsDescription == context.getString(R.string.loyalty_visits_description_4, 25)
-        }
-
-    }
-
-    @Test
-    fun should_format_loyalty_bonus_nok() {
-        val now = ZonedDateTime.now()
-        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now))).willReturn(Single.fromCallable {
-            createLoyaltyState(visitsInProgress = 2,
-                               minVisitsForBonus = 4,
-                               dateTime = ZonedDateTime.parse("2017-01-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-                               currentBonusRate = 2500,
-                               currentBonus = 420)
-        })
-
-        val observer = TestObserver<LoyaltyViewModel.LoyaltyInfoModel>()
-        viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now).subscribe(observer)
-        observer.assertValue { model ->
-            model.bonus.bonusTitle.toString() == context.getString(R.string.loyalty_bonus_title_nok, "4,20 €")
-                    && model.bonus.bonusIcon == R.drawable.ic_loyalty_bonus_gift
-                    && model.bonus.bonusDescription == context.resources.getString(R.string.loyalty_bonus_description, 25, "Janvier")
-        }
-
-    }
-
-    @Test
-    fun should_format_loyalty_bonus_ok() {
-        val now = ZonedDateTime.now()
-        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now))).willReturn(Single.fromCallable {
-            createLoyaltyState(visitsInProgress = 4,
-                               minVisitsForBonus = 4,
-                               dateTime = ZonedDateTime.parse("2017-01-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-                               currentBonusRate = 2500,
-                               currentBonus = 420)
-        })
-
-        val observer = TestObserver<LoyaltyViewModel.LoyaltyInfoModel>()
-        viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now).subscribe(observer)
-        observer.assertValue { model ->
-            model.bonus.bonusTitle.toString() == context.getString(R.string.loyalty_bonus_title_ok, "4,20 €")
-                    && model.bonus.bonusIcon == R.drawable.ic_bonus_check
-                    && model.bonus.bonusDescription == context.resources.getString(R.string.loyalty_bonus_description, 25, "Janvier")
-        }
-
-    }
-
-    @Test
-    fun should_format_loyalty_balance_value() {
-        val now = ZonedDateTime.now()
-        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now))).willReturn(Single.fromCallable {
-            createLoyaltyState(balance = 420)
-        })
-
-        val observer = TestObserver<LoyaltyViewModel.LoyaltyInfoModel>()
-        viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now).subscribe(observer)
-        observer.assertValue { model -> model.balance.value.toString() == "4,20 €" }
-    }
-
-    @Test
-    fun should_format_loyalty_balance_timestamp() {
-        val now = ZonedDateTime.now()
-        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now))).willReturn(Single.fromCallable {
-            createLoyaltyState(dateTime = ZonedDateTime.parse("2017-01-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME))
-        })
-
-        val observer = TestObserver<LoyaltyViewModel.LoyaltyInfoModel>()
-        viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now, ZONE_ID_PARIS).subscribe(observer)
-        observer.assertValue { model ->
-            model.balance.timeStamp.toString() == context.resources.getString(R.string.loyalty_balance_timestamp, "01/01/2017", "11h59")
-        }
-    }
-
 
     @Test
     fun should_map_reset_balance_when_reset_is_present() {
         /* GIVEN */
-        val loyaltyState = createLoyaltyState(reset = BalanceReset(1200, LocalDate.of(2018, 1, 5), LocalDate.of(2018, 1, 7)))
-        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        val loyaltyState = createLoyaltyState(reset = BalanceReset(1250, LocalDate.of(2018, 1, 5), LocalDate.of(2018, 1, 7)))
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
 
         /* WHEN */
-        val infos = viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now(), ZONE_ID_PARIS).blockingGet()
+        viewModel.refreshData()
 
         /* THEN */
-        assertThat(infos.balance.resetSentence, notNullValue())
-        assertThat(infos.balance.resetSentence.toString(), equalTo(context.getString(R.string.loyalty_reset_warn_sentence, "12,00 €", "07/01/2018", "05/01/2018")))
-    }
-
-    @Test
-    fun should_map_reset_balance_with_US_locale_when_US_locale_is_provided() {
-        /* GIVEN */
-        val loyaltyState = createLoyaltyState(reset = BalanceReset(1200, LocalDate.of(2018, 1, 5), LocalDate.of(2018, 1, 7)))
-        BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
-
-        /* WHEN */
-        val infos = viewModel.observeLoyaltyInfos(context, Locale.US, now(), ZONE_ID_PARIS).blockingGet()
-
-        /* THEN */
-        assertThat(infos.balance.resetSentence, notNullValue())
-        assertThat(infos.balance.resetSentence.toString(), equalTo(context.getString(R.string.loyalty_reset_warn_sentence, "EUR12.00", "07/01/2018", "05/01/2018")))
+        val reset = viewModel.reset.get()
+        assertThat(reset).isNotNull()
+        assertThat(reset.balance).isEqualTo("12,50 €")
+        assertThat(reset.updateDate).isEqualTo("05/01/2018")
+        assertThat(reset.ceilingDate).isEqualTo("07/01/2018")
+        assertThat(viewModel.emptyState.get()).isNull()
     }
 
     @Test
@@ -269,10 +117,71 @@ class LoyaltyViewModelTest {
         BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
 
         /* WHEN */
-        val infos = viewModel.observeLoyaltyInfos(context, Locale.FRANCE, now(), ZONE_ID_PARIS).blockingGet()
+        viewModel.refreshData()
 
         /* THEN */
-        assertThat(infos.balance.resetSentence, nullValue())
+        assertThat(viewModel.reset.get()).isNull()
+        assertThat(viewModel.emptyState.get()).isNull()
+    }
+
+    @Test
+    fun should_show_pro_empty_state_when_account_is_pro() {
+        // Given
+        given(userProfile.getAccount()).willReturn(onlineAccount.copy(isPro = true))
+        val listener = mock<Listener>()
+        viewModel.listener = listener
+
+        // When
+        viewModel.refreshData()
+
+        // Then
+        val emptyState = viewModel.emptyState.get()
+        assertThat(emptyState).isNotNull()
+        assertThat(emptyState.titleRes).isEqualTo(R.string.loyalty_pro_not_available)
+        assertThat(emptyState.infoRes).isEqualTo(R.string.loyalty_pro_not_available_explanation)
+    }
+
+    @Test
+    fun should_show_fidInProgress_empty_state_when_fidelity_is_pending() {
+        // Given
+        given(userProfile.getAccount()).willReturn(onlineAccount.copy(isLoyaltyPending = true))
+
+        // When
+        viewModel.refreshData()
+
+        // Then
+        val emptyState = viewModel.emptyState.get()
+        assertThat(emptyState).isNotNull()
+        assertThat(emptyState.titleRes).isEqualTo(R.string.loyalty_pending_title)
+        assertThat(emptyState.infoRes).isEqualTo(R.string.loyalty_pending_msg)
+    }
+
+    @Test
+    fun should_show_create_emptyState_when_fidelity_is_absent() {
+        // Given
+        given(userProfile.getAccount()).willReturn(onlineAccount.copy(loyaltyCard = null))
+        val listener = mock<Listener>()
+        viewModel.listener = listener
+
+        // When
+        viewModel.refreshData()
+
+        // Then
+        val emptyState = viewModel.emptyState.get()
+        assertThat(emptyState).isNotNull()
+        assertThat(emptyState.titleRes).isEqualTo(R.string.loyalty_setup_title)
+        assertThat(emptyState.infoRes).isEqualTo(R.string.loyalty_setup_text)
+        assertThat(emptyState.actions).hasSize(2)
+
+        verify(listener, never()).onLinkLoyalty()
+        emptyState.actions[0].onClick()
+        verify(listener, once()).onLinkLoyalty()
+
+        verify(listener, never()).onCreateLoyalty()
+        emptyState.actions[1].onClick()
+        verify(listener, once()).onCreateLoyalty()
+
+        verifyNoMoreInteractions(listener)
     }
 
     private fun createLoyaltyState(loyaltyNumber: String = "1234567890123456789",
@@ -280,18 +189,15 @@ class LoyaltyViewModelTest {
                                    visitsInProgress: Int = 0,
                                    minVisitsForBonus: Int = 4,
                                    dateTime: ZonedDateTime = ZonedDateTime.now(),
-                                   currentBonusRate: Int = 2500,
-                                   currentBonus: Int = 420,
                                    balance: Long = 374,
                                    reset: BalanceReset? = null): LoyaltyState {
         return LoyaltyState(infos = LoyaltyState.Infos(loyaltyNumber = loyaltyNumber,
-                                                       storeId = storeId,
                                                        visitsInProgress = visitsInProgress,
                                                        minVisitsForBonus = minVisitsForBonus,
-                                                       dateTime = dateTime,
-                                                       currentBonusRate = currentBonusRate,
-                                                       currentBonus = currentBonus,
                                                        balance = balance,
+                                                       storeId = storeId,
+                                                       dateTime = dateTime,
+                                                       bonusSentence = "Encore 2 visites !!!",
                                                        balanceReset = reset),
                             status = LoyaltyState.Status.OK)
     }

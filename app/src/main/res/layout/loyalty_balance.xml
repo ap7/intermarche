@@ -1,84 +1,124 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.intermarche.moninter.ui.account.loyalty.LoyaltyBalanceLayout
-    android:id="@+id/loyalty_balance"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="@color/off_white"
-    android:paddingBottom="@dimen/value_32dp"
-    android:paddingEnd="@dimen/value_16dp"
-    android:paddingStart="@dimen/value_16dp"
-    android:paddingTop="@dimen/value_32dp">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
 
+    <data>
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel"/>
+    </data>
 
-    <TextView
-        android:id="@+id/loyalty_balance_title"
-        style="@style/AppTheme.TextAppearance.Title.H4"
-        android:layout_width="wrap_content"
+    <android.support.constraint.ConstraintLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toStartOf="@+id/loyalty_balance_timestamp"
-        app:layout_constraintHorizontal_chainStyle="spread_inside"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:text="@string/loyalty_balance_title"/>
+        android:background="@color/off_white">
 
-    <TextView
-        android:id="@+id/loyalty_balance_timestamp"
-        style="@style/AppTheme.TextAppearance.Legend"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="@+id/loyalty_balance_title"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/loyalty_balance_title"
-        app:layout_constraintTop_toTopOf="@+id/loyalty_balance_title"
-        tools:text="Au 31/12/2017 à 17h48"/>
+        <android.support.constraint.Guideline
+            android:id="@+id/loyalty_balance_mid_screen"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintGuide_percent="0.5"
+            app:layout_constraintStart_toStartOf="parent"/>
 
-    <ImageView
-        android:id="@+id/loyalty_balance_imageview"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="@+id/loyalty_balance_value"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintStart_toStartOf="@+id/loyalty_balance_title"
-        app:layout_constraintTop_toTopOf="@+id/loyalty_balance_value"
-        app:srcCompat="@drawable/ic_loyalty_card"
-		android:importantForAccessibility="no"
-        />
+        <ImageView
+            android:id="@+id/loyalty_right_image"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/img_loyalty_itm"
+            app:layout_constraintBottom_toTopOf="@+id/loyalty_balance_barrier"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/loyalty_balance_mid_screen"
+            app:layout_constraintTop_toTopOf="parent"
+            />
 
-    <TextView
-        android:id="@+id/loyalty_balance_value"
-        style="@style/AppTheme.TextAppearance.Title.H1"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/value_12dp"
-        android:layout_marginTop="@dimen/value_8dp"
-        app:layout_constraintStart_toEndOf="@+id/loyalty_balance_imageview"
-        app:layout_constraintTop_toBottomOf="@+id/loyalty_balance_title"
-        tools:text="4,20€ "
-        />
+        <TextView
+            android:id="@+id/loyalty_balance_title"
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:gravity="center"
+            android:text="@string/loyalty_balance_title"
+            app:layout_constraintEnd_toStartOf="@+id/loyalty_balance_mid_screen"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
 
-	<TextView
-		android:id="@+id/loyalty_reminder_title"
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"
-		app:layout_constraintStart_toStartOf="@+id/loyalty_balance_imageview"
-		app:layout_constraintTop_toBottomOf="@+id/loyalty_balance_imageview"
-		android:layout_marginTop="@dimen/value_12dp"
-		android:text="@string/loyalty_reminder"
-        android:visibility="gone"
-        tools:visibility="visible"
-		style="@style/AppTheme.TextAppearance.Warning"
-		/>
+        <TextView
+            android:id="@+id/loyalty_balance_value"
+            style="@style/AppTheme.TextAppearance.LoyaltyBalance"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:gravity="center"
+            app:layout_constraintBottom_toTopOf="@+id/loyalty_balance_timestamp"
+            app:layout_constraintEnd_toEndOf="@+id/loyalty_balance_mid_screen"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/loyalty_balance_title"
+            tools:text="4,20€"
+            android:text="@{model.balance}"
+            />
 
-	<TextView
-		android:id="@+id/loyalty_reminder_contents"
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"
-		app:layout_constraintStart_toStartOf="@+id/loyalty_balance_imageview"
-		app:layout_constraintTop_toBottomOf="@+id/loyalty_reminder_title"
-		tools:text="Dont xx,xx€ à utiliser avant le xx/xx/xxxx (solde calculé le xx/xx/xxxx)"
-		/>
-</com.intermarche.moninter.ui.account.loyalty.LoyaltyBalanceLayout>
+        <TextView
+            android:id="@+id/loyalty_balance_timestamp"
+            style="@style/AppTheme.TextAppearance.Legend"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:gravity="center"
+            android:paddingBottom="@dimen/value_8dp"
+            app:layout_constraintEnd_toEndOf="@+id/loyalty_balance_mid_screen"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/loyalty_balance_value"
+            tools:text="mis à jour le 31/12/2017 à 17h48"
+            android:text="@{@string/loyalty_balance_timestamp(model.updateDate, model.updateTime)}"
+            />
+
+        <android.support.constraint.Barrier
+            android:id="@+id/loyalty_balance_barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="loyalty_balance_timestamp, loyalty_right_image"/>
+
+        <!-- Balance warning -->
+
+        <View
+            android:id="@+id/loyalty_reminder_top_separator"
+            style="@style/separatorHorizontal"
+            app:layout_constraintTop_toTopOf="@+id/loyalty_balance_barrier"
+            />
+
+        <TextView
+            android:id="@+id/loyalty_reminder_contents"
+            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@color/background_grey"
+            android:drawablePadding="@dimen/value_12dp"
+            android:drawableStart="@drawable/ic_warning"
+            android:gravity="start"
+            android:padding="@dimen/value_8dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/loyalty_balance_barrier"
+            tools:text="Dont xx,xx€ à utiliser avant le xx/xx/xxxx (solde calculé le yy/yy/yyyy)"
+            tools:visibility="visible"
+            android:text="@{@string/loyalty_reset_warn_sentence(model.reset.balance, model.reset.ceilingDate, model.reset.updateDate)}"
+            />
+
+        <android.support.constraint.Group
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:constraint_referenced_ids="loyalty_reminder_contents, loyalty_reminder_top_separator"
+            visible="@{model.reset != null}"
+            />
+
+    </android.support.constraint.ConstraintLayout>
+</layout>

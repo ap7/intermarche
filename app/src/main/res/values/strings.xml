@@ -253,17 +253,13 @@
     <!-- Loyalty -->
     <string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
     <string name="loyalty_advantages_title">Retrouver mes avantages</string>
-    <string name="loyalty_balance_title">Mon solde disponible</string>
-    <string name="loyalty_balance_timestamp">Au %1$s à %2$s</string>
+    <string name="loyalty_balance_title">Mon solde</string>
+    <string name="loyalty_balance_timestamp">mis à jour le %1$s à %2$s</string>
     <string name="loyalty_bonus_description">Mon bonus +%1$d%% de %2$s</string>
     <string name="loyalty_bonus_title_ok">%s de bonus</string>
     <string name="loyalty_bonus_title_nok">%s de bonus à saisir</string>
-    <string name="loyalty_visits_description_0">Effectuez votre première visite</string>
-    <string name="loyalty_visits_description_1">Encore 3 visites pour toucher votre bonus +%d%% à la fin du mois</string>
-    <string name="loyalty_visits_description_2">Encore 2 visites pour toucher votre bonus +%d%% à la fin du mois</string>
-    <string name="loyalty_visits_description_3">Plus qu\'une visite pour toucher votre bonus +%d%% à la fin du mois</string>
-    <string name="loyalty_visits_description_4">Bravo ! Vous toucherez votre bonus +%d%% à la fin du mois</string>
-    <string name="loyalty_visits_title">Mes visites de %s</string>
+    <string name="loyalty_visits_description_success">vous bénéficiez de +%d%% tous les jours en avantage carte sur les fruits, les légumes et les produits Bio de nos marques</string>
+    <string name="loyalty_visits_title">Ce mois-ci, encore %1$d visites</string>
     <string name="loyalty_delete_warning">Attention</string>
     <string name="loyalty_delete_1">Vous êtes sur le point de supprimer la Carte Intermarché associée à votre compte Intermarché.</string>
     <string name="loyalty_delete_2">La suppression de votre Carte Intermarché de votre compte ne la résiliera pas en magasin. Par conséquent vous continuerez à bénéficier de ses avantages et à recevoir les offres et informations liées à votre Carte Intermarché.</string>
@@ -867,5 +863,13 @@ VOTRE CARTE</item>
     <string name="feedback_callback_message">Merci ! Votre feedback a été pris en compte.</string>
     <string name="account_profile_store_select_dialog_title">Choisissez votre Intermarché</string>
     <string name="account_profile_store_select_dialog_msg">Pour profiter de toutes nos fonctionnalités, associez un magasin à votre compte.</string>
+
+    <string name="loyalty_discounts_title">Une raison de plus de mieux manger</string>
+    <string name="loyalty_discount_value_content_desc">%1$d pourcents tous les jours en avantage carte</string>
+    <string name="loyalty_discount_right_part">%\ntous les\njours</string>
+    <string name="loyalty_discount_bottom_part">en avantage carte</string>
+    <string name="loyalty_discounts_contents">sur les fruits, les légumes et les produits bio de nos marques</string>
+    <string name="loyalty_visits_show_more">En savoir plus</string>
+    <string name="loyalty_ongoing_visits_content_desc">Image : %1$d visites sur %2$d.</string>
 
 </resources>

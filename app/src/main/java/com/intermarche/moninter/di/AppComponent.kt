@@ -5,9 +5,6 @@ import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyPendingActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyProDisclaimerActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltySetupActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationActivity
 import com.intermarche.moninter.ui.account.management.AccountDeletionActivity
@@ -57,8 +54,6 @@ interface AppComponent {
     fun inject(activity: SearchActivity)
     fun inject(activity: LoyaltyActivity)
     fun inject(activity: LoyaltyAuthenticationActivity)
-    fun inject(activity: LoyaltyPendingActivity)
-    fun inject(activity: LoyaltySetupActivity)
     fun inject(activity: LoyaltyDeleteActivity)
     fun inject(activity: AccountActivity)
     fun inject(activity: AccountAuthenticationActivity)
@@ -87,7 +82,6 @@ interface AppComponent {
     fun inject(activity: ShopCategoryFragment)
     fun inject(fragment: RequestCellPhoneDialogFragment)
     fun inject(activity: SignUpSuccessActivity)
-    fun inject(activity: LoyaltyProDisclaimerActivity)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

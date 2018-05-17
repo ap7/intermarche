@@ -22,7 +22,11 @@ data class LoyaltyResponseJson(@SerializedName("num") val loyaltyNumber: String,
                                /**
                                 * Date (optional) when the reset period will be over
                                 */
-                               @SerializedName("dateFinRaz") val resetEndDate: String?
+                               @SerializedName("dateFinRaz") val resetEndDate: String?,
+                               /**
+                                * Sentence that announces what's up with the current bonus
+                                */
+                                @SerializedName("wordingAvtSocle") val bonusSentence: String?
 ) {
     data class ErrorJson(@SerializedName("code") val code: Int,
                          @SerializedName("msg") val message: String)

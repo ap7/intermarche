@@ -28,11 +28,10 @@ internal fun LoyaltyResponseJson.toLoyaltyState(): LoyaltyState = LoyaltyState(
         infos = LoyaltyState.Infos(loyaltyNumber = loyaltyNumber,
                                    visitsInProgress = visitsInProgress,
                                    minVisitsForBonus = minVisitsForBonus,
-                                   currentBonusRate = currentBonusRate,
-                                   currentBonus = currentBonus,
                                    balance = balance,
                                    storeId = storeId,
                                    dateTime = ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                                   bonusSentence = bonusSentence,
                                    balanceReset = getBalanceReset()),
         status = LoyaltyState.Status.OK
 )

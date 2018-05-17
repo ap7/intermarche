@@ -9,11 +9,10 @@ data class LoyaltyState(val infos: Infos?,
     data class Infos(val loyaltyNumber: String,
                      val visitsInProgress: Int,
                      val minVisitsForBonus: Int,
-                     val currentBonusRate: Int,
-                     val currentBonus: Int,
                      val balance: Long,
                      val storeId: String,
                      val dateTime: ZonedDateTime,
+                     val bonusSentence: String? = null,
                      val balanceReset: BalanceReset? = null)
 
     /**
@@ -30,3 +29,6 @@ data class LoyaltyState(val infos: Infos?,
         OK, CANCELED
     }
 }
+
+val LoyaltyState.Infos.currentAdvantagePercent: Int
+    get() = if (visitsInProgress >= minVisitsForBonus - 1) 10 else 5

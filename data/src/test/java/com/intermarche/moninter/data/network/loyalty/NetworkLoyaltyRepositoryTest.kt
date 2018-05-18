@@ -80,7 +80,6 @@ class NetworkLoyaltyRepositoryTest {
             )
         }
 
-
         val loyaltyRepository = NetworkLoyaltyRepository(loyaltyApi, Gson(), accountService, onlinePreferences)
 
         val observer = TestObserver<LoyaltyState>()
@@ -91,7 +90,6 @@ class NetworkLoyaltyRepositoryTest {
                 infos = LoyaltyState.Infos(loyaltyNumber = "1234567890123456789",
                                            visitsInProgress = 2,
                                            minVisitsForBonus = 4,
-                                           currentBonusRate = 2500,
                                            balance = 374,
                                            storeId = "12345",
                                            dateTime = ZonedDateTime.parse("2017-01-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME))
@@ -234,14 +232,14 @@ class NetworkLoyaltyRepositoryTest {
                 minVisitsForBonus = 1,
                 currentBonusRate = 1,
                 currentBonus = 1,
+                bonusSentence = "Bravo !",
                 balance = 1,
                 storeId = "storeId",
                 dateTime = "2018-01-05T13:18:00+01:00",
                 isResetPeriod = true,// vvv Won't help as below params are empty vvv
                 resetBalance = null,
                 resetBalanceMeasuredDate = null,
-                resetEndDate = null,
-                bonusSentence = "Bravo !"
+                resetEndDate = null
 
         )
         given(loyaltyApi.getLoyaltyInfos(any())).willReturn(Single.just(Response.success(response)))

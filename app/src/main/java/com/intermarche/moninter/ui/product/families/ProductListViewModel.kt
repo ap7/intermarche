@@ -36,7 +36,8 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                            private val resources: AndroidResources,
                            private val exceptionReporter: ExceptionReporter) {
 
-    private val store = localPreferences.getDriveStore() ?: throw IllegalStateException("A drive store should be selected at this point !")
+    private val store = localPreferences.getDriveStore()
+            ?: throw IllegalStateException("A drive store should be selected at this point !")
 
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
@@ -91,6 +92,10 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
     fun setSort(sort: Sort): Unit = queryParams.accept(queryParams.value.copy(sort = sort, page = 1))
 
     fun setFilters(filters: List<UiFilterGroup>): Unit = queryParams.accept(queryParams.value.copy(filters = filters.toSelectedFilters(), page = 1))
+
+    fun removeFilter(filter: Query.Filter) {
+        queryParams.accept(queryParams.value.copy(filters = queryParams.value.filters.toMutableList().apply { remove(filter) }, page = 1))
+    }
 
     fun addOrUpdateShoppingCart(product: Product, newQuantity: Int): Unit = shoppingCart.update(product, newQuantity)
 

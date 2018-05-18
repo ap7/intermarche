@@ -32,4 +32,5 @@
         <attr name="fontSize" format="dimension"/>
         <attr name="drawableSpacing" format="dimension"/>
     </declare-styleable>
+
 </resources>

@@ -12,6 +12,7 @@ import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
@@ -47,6 +48,7 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
             }
         }
     }
+
     @Inject lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: ProductListViewModel
 
@@ -130,7 +132,7 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
     private fun onSuccess(productListResult: ProductListResult) {
         productListViewManager.setData(totalItemCount = productListResult.totalProductCount,
                                        filterCount = productListResult.filters.size,
-                                       selectedFilterCount = productListResult.filters.toSelectedFilters().size,
+                                       selectedFilters = productListResult.filters.toSelectedFilters(),
                                        items = productListResult.products)
     }
 
@@ -168,6 +170,10 @@ class ShopCategoryFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onRetryRequested() {
         viewModel.retry()
+    }
+
+    override fun onFilterDelete(filter: Query.Filter) {
+        viewModel.removeFilter(filter)
     }
 
 

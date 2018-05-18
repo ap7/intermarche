@@ -12,6 +12,7 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
@@ -160,7 +161,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                             tagFilters(selectedFilters)
                             productListViewManager.setData(totalItemCount = productList.totalProductCount,
                                                            filterCount = productList.filters.size,
-                                                           selectedFilterCount = selectedFilters.size,
+                                                           selectedFilters = selectedFilters,
                                                            items = productList.products)
                         }
                         state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
@@ -288,5 +289,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun onRetryRequested() {
         viewModel.retrySearch()
+    }
+
+    override fun onFilterDelete(filter: Query.Filter) {
+        viewModel.removeFilter(filter)
     }
 }

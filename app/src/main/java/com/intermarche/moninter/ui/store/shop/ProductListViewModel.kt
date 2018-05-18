@@ -86,6 +86,10 @@ class ProductListViewModel(private val productsByCategoryUseCase: GetProductsByC
 
     fun nextPage(): Unit = queryParams.accept(queryParams.value.copy(page = lastProductList.lastPageIndex + 1))
 
+    fun removeFilter(filter: Query.Filter) {
+        queryParams.accept(queryParams.value.copy(filters = queryParams.value.filters.toMutableList().apply { remove(filter) }, page = 1))
+    }
+
     fun addOrUpdateShoppingCart(product: Product, newQuantity: Int): Unit = shoppingCart.update(product, newQuantity)
 }
 

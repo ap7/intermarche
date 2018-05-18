@@ -12,6 +12,7 @@ import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
@@ -38,9 +39,9 @@ import javax.inject.Inject
 class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     companion object {
-        private val ARG_FAMILY_CATEGORY = "x-family-category"
-        private val ARG_UNIVERSE_CATEGORY = "x-universe-category"
-        private val ARG_SHELF_CATEGORY = "x-shelf-category"
+        private const val ARG_FAMILY_CATEGORY = "x-family-category"
+        private const val ARG_UNIVERSE_CATEGORY = "x-universe-category"
+        private const val ARG_SHELF_CATEGORY = "x-shelf-category"
 
         fun newInstance(category: ProductCategory, shelf: ProductCategory, universe: ProductCategory) = ProductFamilyFragment().apply {
             arguments = Bundle().apply {
@@ -116,7 +117,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
                             tagSelectedFilters(selectedFilters)
                             productListViewManager.setData(totalItemCount = productList.totalProductCount,
                                                            filterCount = productList.filters.size,
-                                                           selectedFilterCount = selectedFilters.size,
+                                                           selectedFilters = selectedFilters,
                                                            items = productList.products)
                         }
                         state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
@@ -171,6 +172,10 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
 
     override fun onRetryRequested() {
         viewModel.retrySearch()
+    }
+
+    override fun onFilterDelete(filter: Query.Filter) {
+        viewModel.removeFilter(filter)
     }
 
     /* ***************** */

@@ -47,4 +47,10 @@
     <!-- Map -->
     <color name="map_pin_store">#4b4b4b</color>
 
+    <!-- Filters -->
+    <color name="filter_brand">#FF7DABFF</color>
+    <color name="filter_category">#FFC899FF</color>
+    <color name="filter_criteria">#FFEDB96C</color>
+    <color name="filter_promo">#FFED7F7F</color>
+
 </resources>

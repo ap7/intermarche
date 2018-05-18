@@ -14,7 +14,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="@dimen/value_16dp"
-        android:background="@color/off_white">
+        android:background="@color/off_white"
+        android:onClick="@{() -> model.showFullScreen()}">
 
         <ImageView
             android:id="@+id/kiwi_bg"
@@ -68,6 +69,7 @@
             app:layout_constraintTop_toBottomOf="@+id/kiwi_barcode"
             tools:text="3400912345621"
             style="@style/AppTheme.TextAppearance.Title.H4"
+            android:text="@{model.cardNumber}"
             />
 
         <TextView

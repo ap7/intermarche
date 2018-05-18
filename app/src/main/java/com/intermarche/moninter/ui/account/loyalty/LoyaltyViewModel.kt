@@ -66,6 +66,10 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         listener?.onShowAdvantages()
     }
 
+    fun showFullScreen() {
+        listener?.onShowFullScreen()
+    }
+
     data class ResetViewModel(val balance: String, val ceilingDate: String, val updateDate: String)
 
 
@@ -74,6 +78,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         fun onLinkLoyalty()
         fun onCreateLoyalty()
         fun onGotoStoreSummary(store: Store)
+        fun onShowFullScreen()
     }
 
 
@@ -145,7 +150,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     }
 
     private fun asyncFetchStoreDetails() {
-        Maybe.create<Store> { emitter ->
+        compositeDisposable += Maybe.create<Store> { emitter ->
             userProfile.getLoyaltyStore()?.let { emitter.onSuccess(it) } ?: emitter.onComplete()
         }
                 .subscribeOn(ItmSchedulers.computation())

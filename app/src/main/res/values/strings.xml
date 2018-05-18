@@ -874,5 +874,6 @@ VOTRE CARTE</item>
     <string name="loyalty_discounts_contents">sur les fruits, les légumes et les produits bio de nos marques</string>
     <string name="loyalty_visits_show_more">En savoir plus</string>
     <string name="loyalty_ongoing_visits_content_desc">Image : %1$d visites sur %2$d.</string>
+    <string name="close_dialog_content_desc">Touchez pour fermer cet écran.</string>
 
 </resources>

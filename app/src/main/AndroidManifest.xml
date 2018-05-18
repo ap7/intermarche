@@ -122,18 +122,6 @@
                   android:label="@string/associate_loyalty_card_title"
                   android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
 
-        <activity android:name=".ui.account.loyalty.LoyaltyPendingActivity"
-                  android:label="@string/loyalty_title"
-                  android:launchMode="singleTask"
-                  android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"
-                  android:theme="@style/AppTheme.NavigableActivity"/>
-
-        <activity android:name=".ui.account.loyalty.LoyaltySetupActivity"
-                  android:label="@string/loyalty_title"
-                  android:launchMode="singleTask"
-                  android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"
-                  android:theme="@style/AppTheme.NavigableActivity"/>
-
         <activity android:name=".ui.account.loyalty.LoyaltyStoreActivity"
                   android:label="@string/loyalty_store_title"
                   android:launchMode="singleTop"
@@ -279,8 +267,9 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".ui.account.loyalty.LoyaltyProDisclaimerActivity"
-                  android:label="@string/loyalty_title"/>
+        <activity android:name=".ui.account.loyalty.FullScreenLoyaltyCardActivity"
+                  android:screenOrientation="sensorLandscape"
+                  android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"

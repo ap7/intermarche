@@ -8,6 +8,7 @@ import com.intermarche.moninter.data.network.store.StoreDetailsJson
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -16,6 +17,7 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.inOrder
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
@@ -187,6 +189,70 @@ class NetworkItmConnectServiceTest {
         verify(onlinePreferences, never()).removeAuthProfile()
         verify(authStateManager, never()).removeAuthState()
     }
+
+    @Test
+    fun should_fetch_loyalty_store_when_user_has_one() {
+        // Given
+        val loyaltyCard = LoyaltyCard("cardNumber", "loyaltyStoreId")
+        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.just(account.copy(storeId = "driveStoreId", loyaltyCard = loyaltyCard)))
+
+        given(storeApi.storeDetails(eq("driveStoreId"))).willReturn(Single.just(StoreDetailsJson("driveStoreId", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null, null, null)))
+        given(storeApi.storeDetails(eq("loyaltyStoreId"))).willReturn(Single.just(StoreDetailsJson("loyaltyStoreId", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null, null, null)))
+
+        // When
+        itmConnectService.loadUserInfo().test()
+
+        // Then
+        verify(localPreferences, once()).saveDriveStore(argThat { it.id == "driveStoreId" })
+        verify(onlinePreferences, once()).saveLoyaltyStore(argThat { it.id == "loyaltyStoreId" })
+    }
+
+    @Test
+    fun should_not_fail_whole_call_when_loyalty_store_misses() {
+        // Given
+        val loyaltyCard = LoyaltyCard("cardNumber", "loyaltyStoreId")
+        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.just(account.copy(storeId = "driveStoreId", loyaltyCard = loyaltyCard)))
+
+        given(storeApi.storeDetails(eq("driveStoreId"))).willReturn(Single.just(StoreDetailsJson("driveStoreId", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null, null, null)))
+        given(storeApi.storeDetails(eq("loyaltyStoreId"))).willReturn(Single.error(RuntimeException("Test error")))
+
+        // When
+        val test = itmConnectService.loadUserInfo().test()
+
+        // Then
+        test.assertNoErrors()
+                .assertComplete()
+        verify(localPreferences, once()).saveDriveStore(argThat { it.id == "driveStoreId" })
+        verify(onlinePreferences, never()).saveLoyaltyStore(argThat { it.id == "loyaltyStoreId" })
+    }
+
+    @Test
+    fun should_remove_loyaltyStore_data_when_loyalty_store_is_in_prefs_with_bad_storeId() {
+        // Given
+        val loyaltyCard = LoyaltyCard("cardNumber", "loyaltyStoreId")
+        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.just(account.copy(storeId = "driveStoreId", loyaltyCard = loyaltyCard)))
+        given(onlinePreferences.containsLoyaltyStore()).willReturn(true)
+        given(onlinePreferences.getLoyaltyStore()).willReturn(Data.Domain().store.copy(id = "anotherStoreId"))
+
+        given(storeApi.storeDetails(eq("driveStoreId"))).willReturn(Single.just(StoreDetailsJson("driveStoreId", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null, null, null)))
+        given(storeApi.storeDetails(eq("loyaltyStoreId"))).willReturn(Single.just(StoreDetailsJson("loyaltyStoreId", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null, null, null)))
+
+        // When
+        val test = itmConnectService.loadUserInfo().test()
+
+        // Then
+        test.assertNoErrors()
+                .assertComplete()
+
+        verify(storeApi, once()).storeDetails(eq("driveStoreId"))
+        verify(storeApi, once()).storeDetails(eq("loyaltyStoreId"))
+        verify(localPreferences, once()).saveDriveStore(argThat { it.id == "driveStoreId" })
+        inOrder(onlinePreferences) {
+            verify(onlinePreferences).removeLoyaltyStore()
+            verify(onlinePreferences, once()).saveLoyaltyStore(argThat { it.id == "loyaltyStoreId" })
+        }
+    }
+
 
     @Test
     fun should_sign_in_fail() {

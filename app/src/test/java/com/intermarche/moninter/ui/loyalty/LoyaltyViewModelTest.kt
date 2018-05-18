@@ -14,10 +14,13 @@ import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.Listener
+import com.intermarche.moninter.ui.store.Data.Domain
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.once
 import io.reactivex.Single
 import org.junit.Before
@@ -77,9 +80,7 @@ class LoyaltyViewModelTest {
                                               minVisitsForBonus = 4,
                                               dateTime = ZonedDateTime.parse("2017-03-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
                                               balance = 5010)
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now))).willReturn(Single.fromCallable {
-            loyaltyState
-        })
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now))).willReturn(Single.just(loyaltyState))
 
         viewModel.refreshData()
 
@@ -182,6 +183,30 @@ class LoyaltyViewModelTest {
         verify(listener, once()).onCreateLoyalty()
 
         verifyNoMoreInteractions(listener)
+    }
+
+    @Test
+    fun should_have_a_storeSummary_when_loyaltyStore_exists() {
+        // Given
+        val store = Domain().store
+        given(userProfile.getLoyaltyStore()).willReturn(store)
+        val loyaltyState = createLoyaltyState(visitsInProgress = 2,
+                                              minVisitsForBonus = 4,
+                                              dateTime = ZonedDateTime.parse("2017-03-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                                              balance = 5010)
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now()))).willReturn(Single.just(loyaltyState))
+        val listener = mock<Listener>()
+        viewModel.listener = listener
+
+        // When
+        viewModel.refreshData()
+
+        // Then
+        val storeSummary = viewModel.storeSummary.get()
+        assertThat(storeSummary).isNotNull()
+
+        storeSummary.onShowMoreDetails()
+        verify(listener).onGotoStoreSummary(eq(store))
     }
 
     private fun createLoyaltyState(loyaltyNumber: String = "1234567890123456789",

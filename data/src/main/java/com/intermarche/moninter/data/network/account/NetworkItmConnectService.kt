@@ -57,17 +57,28 @@ class NetworkItmConnectService(private val accountService: AccountService,
         }
         return accountService.getAccount(accountId)
                 .doOnSuccess { account ->
+                    // Save local data
                     onlinePreferences.saveAccount(account)
                     onlinePreferences.saveAuthProfile(AuthProfile(authStateManager.currentState.accessToken!!, accountId))
                 }
                 .flatMapCompletable { account ->
+                    // Then sync drive and loyalty stores.
                     val onlineStoreId = account.storeId
                     val localStoreId = localPreferences.getDriveStore()?.id
+
+                    val toComplete = mutableListOf<Completable>()
                     when {
-                        onlineStoreId != null -> fetchStoreToDisk(onlineStoreId)
-                        localStoreId != null -> trySaveLocalStoreToServer(accountId, localStoreId)
-                        else -> Completable.complete()
+                        onlineStoreId != null -> toComplete += fetchStoreToDisk(onlineStoreId)
+                        localStoreId != null -> toComplete += trySaveLocalStoreToServer(accountId, localStoreId)
                     }
+                    account.loyaltyCard?.storeId?.let { accountLoyaltyStoreId ->
+                        if (onlinePreferences.containsLoyaltyStore() && onlinePreferences.getLoyaltyStore()?.id != accountLoyaltyStoreId) {
+                            onlinePreferences.removeLoyaltyStore()
+                        }
+                        toComplete += tryFetchLoyaltyStoreToDisk(accountLoyaltyStoreId)
+                    }
+
+                    Completable.merge(toComplete)
                 }
                 .doOnError {
                     if (squashDataOnFailure) {
@@ -98,6 +109,13 @@ class NetworkItmConnectService(private val accountService: AccountService,
                     .doOnError(Timber::e)
                     .onErrorComplete()
 
+    private fun tryFetchLoyaltyStoreToDisk(storeId: String): Completable =
+            storeApi.storeDetails(storeId)
+                    .map { it.toStore() }
+                    .doOnSuccess(onlinePreferences::saveLoyaltyStore)
+                    .toCompletable()
+                    .doOnError(Timber::e)
+                    .onErrorComplete()
 
     private fun String.toToken(): AuthTokenJson = gson.fromJson(decodeJwt(), AuthTokenJson::class.java)
 }

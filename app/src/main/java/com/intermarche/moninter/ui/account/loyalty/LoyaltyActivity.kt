@@ -11,11 +11,14 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.Listener
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.store.StoreDetailActivity
+import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -120,6 +123,8 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     override fun onLinkLoyalty() = goTo(LoyaltyLinkingActivity.createIntent(this, false))
 
     override fun onCreateLoyalty() = goTo(LoyaltyStoreActivity.createIntent(this))
+
+    override fun onGotoStoreSummary(store: Store) = goTo(StoreDetailActivity.createIntent(this, store, LOYALTY))
 
     //================================================
     // Private methods

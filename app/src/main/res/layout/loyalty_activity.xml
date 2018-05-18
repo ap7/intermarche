@@ -44,18 +44,20 @@
 
                 <include
                     layout="@layout/loyalty_balance"
-                    tools:visibility="visible"
                     bind:model="@{model}"/>
 
                 <include
                     layout="@layout/loyalty_discounts"
-                    tools:visivility="visible"
                     bind:model="@{model}"/>
 
                 <include
                     layout="@layout/loyalty_visits"
                     tools:visibility="visible"
                     bind:model="@{model}"/>
+
+                <include
+                    layout="@layout/loyalty_store_summary"
+                    bind:model="@{model.storeSummary}"/>
 
             </LinearLayout>
         </android.support.v4.widget.NestedScrollView>

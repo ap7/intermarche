@@ -863,6 +863,7 @@ VOTRE CARTE</item>
     <string name="feedback_callback_message">Merci ! Votre feedback a été pris en compte.</string>
     <string name="account_profile_store_select_dialog_title">Choisissez votre Intermarché</string>
     <string name="account_profile_store_select_dialog_msg">Pour profiter de toutes nos fonctionnalités, associez un magasin à votre compte.</string>
+    <string name="loyalty_store_show_details">Voir la fiche magasin</string>
 
     <string name="loyalty_discounts_title">Une raison de plus de mieux manger</string>
     <string name="loyalty_discount_value_content_desc">%1$d pourcents tous les jours en avantage carte</string>

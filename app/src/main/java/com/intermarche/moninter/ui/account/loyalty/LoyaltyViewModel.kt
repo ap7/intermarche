@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
 import com.intermarche.moninter.domain.loyalty.currentAdvantagePercent
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
@@ -24,6 +25,7 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.TimeFormatter
+import io.reactivex.Maybe
 import io.reactivex.disposables.CompositeDisposable
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -57,6 +59,8 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     val reset = ObservableField<ResetViewModel>()
 
+    val storeSummary = ObservableField<LoyaltyStoreSummaryViewModel>()
+
     fun onShowAdvantages() {
         listener?.onShowAdvantages()
     }
@@ -68,6 +72,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         fun onShowAdvantages()
         fun onLinkLoyalty()
         fun onCreateLoyalty()
+        fun onGotoStoreSummary(store: Store)
     }
 
 
@@ -77,7 +82,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     private val compositeDisposable = CompositeDisposable()
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_START)
+    @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun refreshData() {
         val account = userProfile.getAccount()
         val loyaltyCard = account?.loyaltyCard
@@ -133,6 +138,20 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         isLoading.set(false)
         emptyState.set(null)
         hasData.set(true)
+
+        asyncFetchStoreDetails()
+    }
+
+    private fun asyncFetchStoreDetails() {
+        Maybe.create<Store> { emitter ->
+            userProfile.getLoyaltyStore()?.let { emitter.onSuccess(it) } ?: emitter.onComplete()
+        }
+                .subscribeOn(ItmSchedulers.computation())
+                .doOnError(Timber::w)
+                .onErrorComplete()
+                .subscribe { store ->
+                    storeSummary.set(LoyaltyStoreSummaryViewModel(store) { listener?.onGotoStoreSummary(store) })
+                }
     }
 
     private fun BalanceReset.toUIReset(): ResetViewModel = ResetViewModel(

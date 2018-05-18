@@ -32,6 +32,7 @@ import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoMoreInteractions
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.LocalDate
+import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
@@ -78,7 +79,7 @@ class LoyaltyViewModelTest {
         val now = ZonedDateTime.now()
         val loyaltyState = createLoyaltyState(visitsInProgress = 2,
                                               minVisitsForBonus = 4,
-                                              dateTime = ZonedDateTime.parse("2017-03-01T11:59:59+01:00", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+                                              dateTime = ZonedDateTime.of(2017, 3, 1, 11, 59, 0, 0, ZoneId.systemDefault()),
                                               balance = 5010)
         given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now))).willReturn(Single.just(loyaltyState))
 

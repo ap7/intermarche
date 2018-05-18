@@ -43,4 +43,5 @@ private val loyaltyResponse = LoyaltyResponseJson(loyaltyNumber = "number",
                                                   isResetPeriod = true,
                                                   resetBalance = 6,
                                                   resetBalanceMeasuredDate = "",
-                                                  resetEndDate = "")
+                                                  resetEndDate = "",
+                                                  bonusSentence = null)

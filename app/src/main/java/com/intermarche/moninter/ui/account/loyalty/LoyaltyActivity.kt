@@ -7,12 +7,12 @@ import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.Listener
 import com.intermarche.moninter.ui.openCustomTab
@@ -45,6 +45,8 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModelFactory: LoyaltyViewModelFactory
     @Inject lateinit var userProfile: UserProfile
+    @Inject lateinit var urlEnvConfig: UrlEnvConfig
+
     lateinit var viewModel: LoyaltyViewModel
     lateinit var bindings: LoyaltyActivityBinding
 
@@ -118,7 +120,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     /* *********************************************
      * ViewModel callbacks
      * *********************************************/
-    override fun onShowAdvantages() = openCustomTab(BuildConfig.LOYALTY_ADVANTAGES_URL)
+    override fun onShowAdvantages() = openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
 
     override fun onLinkLoyalty() = goTo(LoyaltyLinkingActivity.createIntent(this, false))
 

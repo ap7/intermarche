@@ -9,7 +9,7 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
     SYNC_CART(R.id.feature_cart),
     ITM_CONNECT(R.id.feature_itm_connect, isActivatedByDefault = true),
     AT_DEBUGGER(R.id.feature_at_debugger),
-    ONLINE_PAYMENT(R.id.feature_online_payment);
+    ONLINE_PAYMENT(R.id.feature_online_payment, isActivatedByDefault = true);
 
 
     companion object {
@@ -17,4 +17,3 @@ enum class FeatureEnum(val featureId: Int, val isActivatedByDefault: Boolean = f
         fun fromFeatureId(type: Int) = map[type]
     }
 }
-

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="env_dev">Développement</string>
+    <string name="env_integ">Intégration</string>
+    <string name="env_preprod">PréProduction</string>
+    <string name="env_prod">Production</string>
+</resources>

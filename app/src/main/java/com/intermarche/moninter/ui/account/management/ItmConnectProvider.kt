@@ -2,10 +2,10 @@ package com.intermarche.moninter.ui.account.management
 
 import android.content.Intent
 import android.net.Uri
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.domain.account.ItmConnectService
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
+import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.internal.operators.single.SingleCreate
@@ -19,7 +19,8 @@ import net.openid.appauth.ResponseTypeValues
 class ItmConnectProvider(val authStateManager: AuthStateManager,
                          val authorizationService: AuthorizationService,
                          private val itmConnectService: ItmConnectService,
-                         private val lifecycleSyncer: AppLifecycleSyncer) {
+                         private val lifecycleSyncer: AppLifecycleSyncer,
+                         private val urlEnvConfig: UrlEnvConfig) {
 
     //================================================
     // Fields
@@ -43,7 +44,7 @@ class ItmConnectProvider(val authStateManager: AuthStateManager,
     private fun observeInitAuthService(): Completable {
         return Completable.create { emitter ->
             AuthorizationServiceConfiguration.fetchFromUrl(
-                    Uri.parse(BuildConfig.ITM_CONNECT_DISCOVERY_URL),
+                    Uri.parse(urlEnvConfig.itmConnectDiscoveryUrl),
                     { serviceConfiguration, authorizationException ->
                         if ((authorizationException == null)) {
                             authServiceConfig = serviceConfiguration!!

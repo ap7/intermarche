@@ -8,10 +8,10 @@ import android.view.View
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
@@ -31,6 +31,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity) {
     }
 
     @Inject override lateinit var viewModel: LoyaltyFlowViewModel
+    @Inject lateinit var urlEnvConfig: UrlEnvConfig
 
     private val webView by bindView<WebView>(R.id.loyalty_tos_webview)
     private val scrollView by bindView<NestedScrollView>(R.id.loyalty_tos_scrollview)
@@ -51,7 +52,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity) {
             }
         }
 
-        webView.loadUrl(BuildConfig.TOS_BASE_URL)
+        webView.loadUrl(urlEnvConfig.termsOfServiceUrl)
 
         scrollView.setOnScrollChangeListener { v: NestedScrollView, _: Int, scrollY: Int, _: Int, _: Int ->
 

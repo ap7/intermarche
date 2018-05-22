@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui
 import android.support.design.widget.NavigationView
 import android.support.v4.view.MenuItemCompat
 import android.support.v7.app.AppCompatActivity
+import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
@@ -10,11 +11,16 @@ import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.FrameLayout
 import android.widget.Switch
 import com.intermarche.moninter.R
+import com.intermarche.moninter.tools.environmentswitch.Environment
+import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum
+import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.DEV
+import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
+import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
+import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PROD
+import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.featureflipping.Feature
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.ui.store.StoreLocatorActivity
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.inflate
 
 
@@ -52,18 +58,21 @@ abstract class BuildTypeActivity : AppCompatActivity() {
 
             if (menuItem.groupId == R.id.feature_flipping_group) {
 
-                // Add a toggle button to each menu item in the toggle section
+                // Add a toggle button to each feature menu item
                 val menuItemSwitchView = Switch(this)
                 menuItemSwitchView.setOnClickListener { _ -> toggleFeature(menuItem) }
                 MenuItemCompat.setActionView(menuItem, menuItemSwitchView)
 
                 // Display toggled features as checked in the menu
                 menuItemSwitchView.isChecked = LocalFeatureFlipping.isFeatureActivated(FeatureEnum.fromFeatureId(menuItem.itemId)!!)
-            } else {
-                menuItem.setOnMenuItemClickListener { _ ->
-                    goTo(StoreLocatorActivity.createIntent(this), 10)
-                    true
-                }
+            } else if (menuItem.groupId == R.id.env_group) {
+                // Add a toggle button to each environment menu item
+                val menuItemSwitchView = Switch(this)
+                menuItemSwitchView.setOnClickListener { _ -> updateEnvironment(debugNavigationView.menu, menuItem) }
+                MenuItemCompat.setActionView(menuItem, menuItemSwitchView)
+
+                // Display selected environment
+                menuItemSwitchView.isChecked = LocalEnvironmentSwitch.selectedEnvironment() == menuItem.itemId.environment()
             }
             i++
         }
@@ -72,5 +81,30 @@ abstract class BuildTypeActivity : AppCompatActivity() {
     private fun toggleFeature(menuItem: MenuItem) {
         val menuItemSwitchView: Switch = MenuItemCompat.getActionView(menuItem) as Switch
         LocalFeatureFlipping.updateFeature(Feature(FeatureEnum.fromFeatureId(menuItem.itemId)!!, menuItemSwitchView.isChecked))
+    }
+
+    private fun updateEnvironment(menu: Menu, menuItem: MenuItem) {
+        var i = 0
+        while (i < menu.size()) {
+            if (menu.getItem(i).groupId == R.id.env_group) {
+                val menuItemSwitchView: Switch = MenuItemCompat.getActionView(menu.getItem(i)) as Switch
+                menuItemSwitchView.isChecked = menu.getItem(i) == menuItem
+
+                if (menu.getItem(i) == menuItem) {
+                    LocalEnvironmentSwitch.updateSelectedEnvironment(Environment(menuItem.itemId.environment(), menuItemSwitchView.isChecked))
+                }
+            }
+            i++
+        }
+    }
+
+    private fun Int.environment(): EnvironmentEnum {
+        return when (this) {
+            R.id.env_dev -> DEV
+            R.id.env_int -> INT
+            R.id.env_preprod -> PREPROD
+            R.id.env_prod -> PROD
+            else -> PROD
+        }
     }
 }

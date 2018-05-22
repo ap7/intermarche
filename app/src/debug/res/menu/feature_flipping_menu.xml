@@ -18,10 +18,23 @@
             android:checkable="true"
             android:title="@string/feature_flipping_online_payment"/>
     </group>
-    <group android:id="@+id/other_group">
+    <group android:id="@+id/env_group">
         <item
-            android:id="@+id/go_to_store_locator"
-            android:checkable="false"
-            android:title="StoreLocator"/>
+            android:id="@+id/env_dev"
+            android:checkable="true"
+            android:title="@string/env_dev"/>
+        <item
+            android:id="@+id/env_int"
+            android:checkable="true"
+            android:title="@string/env_integ"/>
+        <item
+            android:id="@+id/env_preprod"
+            android:checkable="true"
+            android:title="@string/env_preprod"/>
+        <item
+            android:id="@+id/env_prod"
+            android:checkable="true"
+            android:title="@string/env_prod"/>
     </group>
+
 </menu>

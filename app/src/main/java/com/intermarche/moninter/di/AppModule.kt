@@ -60,7 +60,6 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
-
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
@@ -77,6 +76,7 @@ import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.TagSender
 import com.intermarche.moninter.tools.analytics.atinternet.AtTagProvider
 import com.intermarche.moninter.tools.analytics.batch.BatchTagProvider
+import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
@@ -446,8 +446,9 @@ class AppModule(private val application: Application) {
     fun provideItmConnectProvider(authStateManager: AuthStateManager,
                                   authorizationService: AuthorizationService,
                                   itmConnectService: ItmConnectService,
-                                  lifeCycleSyncer: AppLifecycleSyncer): ItmConnectProvider {
-        return ItmConnectProvider(authStateManager, authorizationService, itmConnectService, lifeCycleSyncer)
+                                  lifeCycleSyncer: AppLifecycleSyncer,
+                                  urlEnvConfig: UrlEnvConfig): ItmConnectProvider {
+        return ItmConnectProvider(authStateManager, authorizationService, itmConnectService, lifeCycleSyncer, urlEnvConfig)
     }
 
     @Provides

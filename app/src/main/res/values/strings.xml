@@ -863,6 +863,8 @@ VOTRE CARTE</item>
     <string name="feedback_callback_message">Merci ! Votre feedback a été pris en compte.</string>
     <string name="account_profile_store_select_dialog_title">Choisissez votre Intermarché</string>
     <string name="account_profile_store_select_dialog_msg">Pour profiter de toutes nos fonctionnalités, associez un magasin à votre compte.</string>
+    <string name="loyalty_card_toggle_orientation">Pour afficher votre code barres lors de votre passage en caisse, basculez votre mobile.</string>
+    <string name="loyalty_barcode_content_desc">Cette image est le code-barres de votre carte de fidélité. Vous pouvez la présenter en caisse.</string>
     <string name="loyalty_store_show_details">Voir la fiche magasin</string>
 
     <string name="loyalty_discounts_title">Une raison de plus de mieux manger</string>
@@ -872,5 +874,6 @@ VOTRE CARTE</item>
     <string name="loyalty_discounts_contents">sur les fruits, les légumes et les produits bio de nos marques</string>
     <string name="loyalty_visits_show_more">En savoir plus</string>
     <string name="loyalty_ongoing_visits_content_desc">Image : %1$d visites sur %2$d.</string>
+    <string name="close_dialog_content_desc">Touchez pour fermer cet écran.</string>
 
 </resources>

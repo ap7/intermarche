@@ -214,6 +214,8 @@ dependencies {
     implementation "com.batch.android:batch-sdk:$batch_version"
     implementation "com.google.firebase:firebase-core:$play_services_version"
     implementation("com.google.firebase:firebase-messaging:$play_services_version")
+
+    implementation "com.google.zxing:core:$zxing_version"
 }
 
 def shouldApplyReleaseConfig = project.gradle.startParameter.taskNames.any {

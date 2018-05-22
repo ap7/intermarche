@@ -1,0 +1,48 @@
+package com.intermarche.moninter.ui.account.loyalty
+
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import android.os.PersistableBundle
+import android.support.v7.app.AppCompatActivity
+import android.view.View
+import android.widget.TextView
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.ui.shared.views.BarcodeView
+import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.setLocalBrightness
+import javax.inject.Inject
+
+class FullScreenLoyaltyCardActivity : AppCompatActivity() {
+
+    companion object {
+        fun createIntent(context: Context): Intent = context.intentFor<FullScreenLoyaltyCardActivity>()
+    }
+
+    @Inject
+    lateinit var userProfile: UserProfile
+
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.loyalty_card_dialog_fullscreen)
+
+        injector.appComponent().inject(this)
+
+        val account = userProfile.getAccount() ?: return finish()
+        val card = account.loyaltyCard ?: return finish()
+
+        findViewById<BarcodeView>(R.id.kiwi_barcode).code = card.cardNumber
+        findViewById<TextView>(R.id.kiwi_code).text = card.cardNumber
+        findViewById<TextView>(R.id.kiwi_firstname).text = account.firstName
+        findViewById<TextView>(R.id.kiwi_lastname).text = account.lastName
+        findViewById<View>(R.id.close_button).setOnClickListener { finish() }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        setLocalBrightness(1f)
+    }
+}

@@ -23,6 +23,7 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.isLandscape
 import javax.inject.Inject
 
 class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALTY, true), Listener {
@@ -80,6 +81,8 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
         val needStoreUpdatedNotification = intent.getBooleanExtra(NEED_STORE_UPDATED_NOTIFICATION, false)
         if (needStoreUpdatedNotification && savedInstanceState == null) showStoreUpdatedDialog()
+
+        if (isLandscape) showFullScreen()
     }
 
     override fun onStart() {
@@ -128,6 +131,10 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     override fun onGotoStoreSummary(store: Store) = goTo(StoreDetailActivity.createIntent(this, store, LOYALTY))
 
+    override fun onShowFullScreen() {
+        showFullScreen()
+    }
+
     //================================================
     // Private methods
     //================================================
@@ -139,4 +146,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
             setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
         }
     }
+
+    private fun showFullScreen() = goTo(FullScreenLoyaltyCardActivity.createIntent(this))
+
 }

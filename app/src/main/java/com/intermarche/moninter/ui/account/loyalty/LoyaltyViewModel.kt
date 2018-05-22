@@ -53,6 +53,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     val balance = ObservableField<String>()
     val nbVisits = ObservableInt(0)
     val nbVisitsForBonus = ObservableInt(0)
+    val cardNumber = ObservableField<String>()
 
     val updateDate = ObservableField<String>()
     val updateTime = ObservableField<String>()
@@ -65,6 +66,10 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         listener?.onShowAdvantages()
     }
 
+    fun showFullScreen() {
+        listener?.onShowFullScreen()
+    }
+
     data class ResetViewModel(val balance: String, val ceilingDate: String, val updateDate: String)
 
 
@@ -73,6 +78,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         fun onLinkLoyalty()
         fun onCreateLoyalty()
         fun onGotoStoreSummary(store: Store)
+        fun onShowFullScreen()
     }
 
 
@@ -132,6 +138,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         nbVisitsForBonus.set(info.minVisitsForBonus)
         updateDate.set(DateFormatter.format(info.dateTime))
         updateTime.set(TimeFormatter.format(info.dateTime, Locale.getDefault()))
+        cardNumber.set(info.loyaltyNumber)
 
         reset.set(info.balanceReset?.toUIReset())
 
@@ -143,7 +150,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     }
 
     private fun asyncFetchStoreDetails() {
-        Maybe.create<Store> { emitter ->
+        compositeDisposable += Maybe.create<Store> { emitter ->
             userProfile.getLoyaltyStore()?.let { emitter.onSuccess(it) } ?: emitter.onComplete()
         }
                 .subscribeOn(ItmSchedulers.computation())

@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.net.ConnectivityManager
 import android.provider.CalendarContract
 import android.support.design.widget.Snackbar
@@ -91,6 +92,16 @@ val Fragment.injector
 val Activity.monInterApplication
     get() = (application as MonInterApplication)
 
+/**
+ * Apply screen brightness to the new value (between 0f and 1f)
+ */
+fun Activity.setLocalBrightness(value: Float) {
+    window.attributes = window.attributes.apply {
+        screenBrightness = value
+    }
+}
+
+
 fun Context.convertDpToPixel(dp: Int): Int {
     val metrics = this.resources.displayMetrics
     return dp * metrics.densityDpi / DisplayMetrics.DENSITY_DEFAULT
@@ -167,3 +178,6 @@ fun Activity.launchSignInActivity(authRequestCode: Int, legacySignInRequestCode:
         goTo(LegacySignInActivity.createIntent(this), legacySignInRequestCode)
     }
 }
+
+val Context.isLandscape
+    get() = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE

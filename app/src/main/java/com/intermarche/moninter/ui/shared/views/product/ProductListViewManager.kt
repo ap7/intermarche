@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendQuickViewOpened
 import com.intermarche.moninter.tools.analytics.sendUsedQuantityPicker
+import com.intermarche.moninter.ui.shared.views.product.filter.toColor
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
@@ -215,11 +216,7 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
 
             val layoutParams = this.layoutParams
             (layoutParams as ViewGroup.MarginLayoutParams).marginEnd = context.convertDpToPixel(8)
-            addView(FilterChip(this.context).apply {
-                setText(filter.name)
-                setChipColor(filter.toColor())
-                setOnDeleteClicked { onFilterDelete!!(filter) }
-            }, layoutParams)
+            addView(filter.toChipView(view, onFilterDelete), layoutParams)
         }
 
         fun hide() {
@@ -228,12 +225,10 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
     }
 }
 
-
-fun Query.Filter.toColor(): Int {
-    return when (type) {
-        Query.Filter.Type.BRAND -> R.color.filter_brand
-        Query.Filter.Type.CRITERIA -> R.color.filter_criteria
-        Query.Filter.Type.PROMO -> R.color.filter_promo
-        Query.Filter.Type.CATEGORY -> R.color.filter_category
+fun Query.Filter.toChipView(view: View, onFilterDelete: ((filter: Query.Filter) -> Unit)?): FilterChip {
+    return FilterChip(view.context).apply {
+        setText(name)
+        setChipColor(type.toColor())
+        setOnDeleteClicked { onFilterDelete!!(this@toChipView) }
     }
 }

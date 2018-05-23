@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.product.search.removeFilter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -94,7 +95,7 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
     fun setFilters(filters: List<UiFilterGroup>): Unit = queryParams.accept(queryParams.value.copy(filters = filters.toSelectedFilters(), page = 1))
 
     fun removeFilter(filter: Query.Filter) {
-        queryParams.accept(queryParams.value.copy(filters = queryParams.value.filters.toMutableList().apply { remove(filter) }, page = 1))
+        queryParams.accept(queryParams.value.copy(filters = queryParams.value.filters.removeFilter(filter), page = 1))
     }
 
     fun addOrUpdateShoppingCart(product: Product, newQuantity: Int): Unit = shoppingCart.update(product, newQuantity)

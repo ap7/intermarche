@@ -23,7 +23,7 @@ fun List<UiFilterGroup>.applySelections(selectedFilters: List<Query.Filter>) = a
     }
 }
 
-fun List<UiFilterGroup>.toSelectedFilters() = flatMap { it.filters }.filter { it.isSelected }.map { it.filter }
+fun List<UiFilterGroup>.toSelectedFilters() = flatMap { it.filters }.filter { it.isSelected }.sortedBy { it.timeStamp }.map { it.filter }
 
 data class ProductListResult(val products: List<ProductCellLayout.Model>, val filters: List<UiFilterGroup>, val totalProductCount: Int, val lastPageIndex: Int)
 

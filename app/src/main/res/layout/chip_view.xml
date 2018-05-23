@@ -2,26 +2,33 @@
 <merge
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    >
+    android:layout_width="@dimen/value_168dp"
+    android:layout_height="@dimen/value_40dp"
+    tools:background="@drawable/bg_chip"
+    tools:orientation="horizontal"
+    tools:parentTag="android.widget.LinearLayout">
 
     <TextView
         android:id="@+id/chip_view_text"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/value_8dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/value_8dp"
         android:layout_weight="1"
-        android:maxWidth="@dimen/value_96dp"
         android:ellipsize="end"
         android:gravity="center_vertical"
         android:maxLines="1"
+        android:maxWidth="@dimen/value_128dp"
         android:scrollHorizontally="true"
         tools:text="Lindt"/>
 
     <ImageView
         android:id="@+id/chip_view_delete"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="?attr/selectableItemBackground"
+        android:layout_height="match_parent"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
         android:contentDescription="@string/delete"
+        android:focusable="true"
+        android:padding="@dimen/value_8dp"
         android:src="@drawable/ic_close_chips"/>
 </merge>

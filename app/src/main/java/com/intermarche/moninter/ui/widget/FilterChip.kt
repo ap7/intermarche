@@ -37,7 +37,6 @@ class FilterChip : LinearLayout {
 
     private fun init() {
         inflate(R.layout.chip_view, true)
-
     }
 
 
@@ -65,6 +64,10 @@ class FilterChip : LinearLayout {
             chipStrokeWidth = width
             setStroke(width, chipColor)
         }
+    }
+
+    fun setMaxTextViewWidth(@Dimension width: Int) {
+        chipText.maxWidth = width
     }
 
     fun setOnDeleteClicked(onClick: () -> Unit) {

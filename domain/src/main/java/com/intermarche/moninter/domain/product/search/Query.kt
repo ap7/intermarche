@@ -38,3 +38,5 @@ data class Query(val text: String? = null,
     data class ShopCategory(val shopId: String,
                             val categoryId: String)
 }
+
+fun List<Query.Filter>.removeFilter(filter: Query.Filter) = toMutableList().apply { remove(find { it.id == filter.id }) }

@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.product.search.removeFilter
 import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -87,7 +88,7 @@ class ProductListViewModel(private val productsByCategoryUseCase: GetProductsByC
     fun nextPage(): Unit = queryParams.accept(queryParams.value.copy(page = lastProductList.lastPageIndex + 1))
 
     fun removeFilter(filter: Query.Filter) {
-        queryParams.accept(queryParams.value.copy(filters = queryParams.value.filters.toMutableList().apply { remove(filter) }, page = 1))
+        queryParams.accept(queryParams.value.copy(filters = queryParams.value.filters.removeFilter(filter), page = 1))
     }
 
     fun addOrUpdateShoppingCart(product: Product, newQuantity: Int): Unit = shoppingCart.update(product, newQuantity)

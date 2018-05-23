@@ -26,11 +26,15 @@ import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.blink
 import com.intermarche.moninter.utils.findById
+import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.removeNavigationOnClickListener
 import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.setQuantityText
 import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.tint
+import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.unsafeLazy
 
 class SearchFilterViewManager(private val view: View,
@@ -58,7 +62,7 @@ class SearchFilterViewManager(private val view: View,
 
     private var filters: List<UiFilterGroup> = listOf()
         set(value) {
-            field = value.map { it.clone() }
+            field = value.clone()
             if (currentFilterGroupId == null) showFilterGroupListView()
             else showFilterListView(field.first { it.id == currentFilterGroupId })
         }
@@ -82,7 +86,7 @@ class SearchFilterViewManager(private val view: View,
                             resId = R.plurals.search_filter_show_n_products,
                             zeroResId = R.string.search_filter_no_product,
                             quantity = it,
-                            args = it)
+                            args = *arrayOf(it))
                 }
             }
         }
@@ -206,9 +210,11 @@ class FilterGroupListViewManager(private val header: HeaderViewManager,
                           private val onClick: (UiFilterGroup) -> Unit) : ViewHolderDelegate<UiFilterGroup> {
         private val nameView by view.bindView<TextView>(R.id.search_filter_name)
         private val selectedSummaryView by view.bindView<TextView>(R.id.search_filter_selected_summary)
+        private val badgeView by view.bindView<View>(R.id.search_filter_badge)
 
         override fun bindItem(item: UiFilterGroup) {
             nameView.setText(item.name)
+            badgeView.background.tint(view.context.getColorCompat(item.color))
             selectedSummaryView.text = item.selectedFilters
             view.setOnClickListener { onClick(item) }
         }
@@ -275,6 +281,7 @@ class FilterListViewManager(private val header: HeaderViewManager,
             view.setOnClickListener {
                 val newToggledState = !checkBox.isChecked
                 item.isSelected = newToggledState
+                item.timeStamp = now().toEpochMilli()
                 checkBox.isChecked = newToggledState
                 onFilterSelectionChange()
             }

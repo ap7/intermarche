@@ -18,6 +18,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.shared.views.product.filter.Data
+import com.intermarche.moninter.ui.shared.views.product.filter.clone
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.given
@@ -38,6 +39,7 @@ import org.threeten.bp.DayOfWeek.TUESDAY
 import org.threeten.bp.DayOfWeek.WEDNESDAY
 import org.threeten.bp.LocalTime
 import java.util.Locale
+import com.intermarche.moninter.ui.shared.views.product.filter.Data as FilterData
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
@@ -323,6 +325,44 @@ class ProductListViewModelTest {
 
         verify(repository, times(3)).searchProduct(any(), any())
     }
+
+    @Test
+    fun should_remove_filter_and_fire_new_query() {
+        // Given
+        val filterData = FilterData()
+        val uiFiltersAvailable = filterData.ui.allInFamilies
+        val uiFiltersWithTwoFiltersSelected = uiFiltersAvailable.clone().apply {
+            forEach { it.filters.forEach { if (it.name in listOf(filterData.ui.filter11.name, filterData.ui.filter41.name)) it.isSelected = true } }
+        }
+        val uiFiltersWithOneFiltersSelected = uiFiltersAvailable.clone().apply {
+            forEach { it.filters.forEach { if (it.name == filterData.ui.filter11.name) it.isSelected = true } }
+        }
+        given(repository.searchProduct(any(), any())).will {
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(ProductList(totalCount = 0,
+                                              lastPageIndex = 1,
+                                              totalPageCount = 1,
+                                              products = listOf(),
+                                              filters = filterData.domain.all))
+            }
+        }
+        val observer = viewModel.productList.test()
+        viewModel.setCategory(category)
+        viewModel.setFilters(uiFiltersWithTwoFiltersSelected)
+        // When
+        viewModel.removeFilter(filterData.ui.filter41.filter)
+        // Then
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(6)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.asSuccess().data.filters == uiFiltersAvailable }
+                .assertValueAt(2) { it.loading }
+                .assertValueAt(3) { it.asSuccess().data.filters == uiFiltersWithTwoFiltersSelected }
+                .assertValueAt(4) { it.loading }
+                .assertValueAt(5) { it.asSuccess().data.filters == uiFiltersWithOneFiltersSelected }
+    }
+
 }
 
 private val category = ProductCategory(id = 12,

@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.product.search.removeFilter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -102,7 +103,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                                                                                                    page = 1))
 
     fun removeFilter(filter: Query.Filter) {
-        queryParams.onNext(queryParams.value.copy(filters = queryParams.value.filters.toMutableList().apply { remove(filter) }, page = 1))
+        queryParams.onNext(queryParams.value.copy(filters = queryParams.value.filters.removeFilter(filter), page = 1))
     }
 }
 

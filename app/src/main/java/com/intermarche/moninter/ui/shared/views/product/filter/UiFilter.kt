@@ -7,15 +7,13 @@ data class UiFilter(val filter: Query.Filter,
                     val name: String,
                     val desc: String,
                     val quantityLabel: String,
-                    var isSelected: Boolean = false,
-                    var timeStamp: Long = 0) {
+                    var isSelected: Boolean = false) {
 
     fun clone() = UiFilter(filter,
                            name,
                            desc,
                            quantityLabel,
-                           isSelected,
-                           timeStamp)
+                           isSelected)
 }
 
 data class UiFilterGroup(val id: Int,

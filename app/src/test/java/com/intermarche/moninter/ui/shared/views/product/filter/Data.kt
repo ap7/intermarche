@@ -37,15 +37,15 @@ class Data {
         val filter32 = UiFilter(domain.filter32, "nom32", "nom32 (320)", "(320)")
         val filter42 = UiFilter(domain.filter42, "nom42", "nom42 (420)", "(420)")
 
-        val allInSearch = listOf(UiFilterGroup(R.string.search_filter_group_brands, R.string.search_filter_group_brands, listOf(filter41, filter22)),
-                                 UiFilterGroup(R.string.search_filter_group_universes, R.string.search_filter_group_universes, listOf(filter11, filter32)),
-                                 UiFilterGroup(R.string.search_filter_group_criterias, R.string.search_filter_group_criterias, listOf(filter31, filter12)),
-                                 UiFilterGroup(R.string.search_filter_group_promos, R.string.search_filter_group_promos, listOf(filter21, filter42)))
+        val allInSearch = listOf(UiFilterGroup(R.string.search_filter_group_brands, R.string.search_filter_group_brands, listOf(filter41, filter22), R.color.filter_brand),
+                                 UiFilterGroup(R.string.search_filter_group_universes, R.string.search_filter_group_universes, listOf(filter11, filter32), R.color.filter_category),
+                                 UiFilterGroup(R.string.search_filter_group_criterias, R.string.search_filter_group_criterias, listOf(filter31, filter12), R.color.filter_criteria),
+                                 UiFilterGroup(R.string.search_filter_group_promos, R.string.search_filter_group_promos, listOf(filter21, filter42), R.color.filter_promo))
 
-        val allInFamilies = listOf(UiFilterGroup(R.string.search_filter_group_brands, R.string.search_filter_group_brands, listOf(filter41, filter22)),
-                                   UiFilterGroup(R.string.search_filter_group_subfamilies, R.string.search_filter_group_subfamilies, listOf(filter11, filter32)),
-                                   UiFilterGroup(R.string.search_filter_group_criterias, R.string.search_filter_group_criterias, listOf(filter31, filter12)),
-                                   UiFilterGroup(R.string.search_filter_group_promos, R.string.search_filter_group_promos, listOf(filter21, filter42)))
+        val allInFamilies = listOf(UiFilterGroup(R.string.search_filter_group_brands, R.string.search_filter_group_brands, listOf(filter41, filter22), R.color.filter_brand),
+                                   UiFilterGroup(R.string.search_filter_group_subfamilies, R.string.search_filter_group_subfamilies, listOf(filter11, filter32), R.color.filter_category),
+                                   UiFilterGroup(R.string.search_filter_group_criterias, R.string.search_filter_group_criterias, listOf(filter31, filter12), R.color.filter_criteria),
+                                   UiFilterGroup(R.string.search_filter_group_promos, R.string.search_filter_group_promos, listOf(filter21, filter42), R.color.filter_promo))
     }
 
 }

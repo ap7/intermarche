@@ -25,7 +25,8 @@ data class Query(val text: String? = null,
     data class Filter(val id: Int,
                       val type: Type,
                       val name: String,
-                      val productCount: Int) {
+                      val productCount: Int,
+                      var lastUpdateTimeStamp: Long = 0) {
 
         enum class Type(val value: String) {
             BRAND("brand"),
@@ -39,4 +40,4 @@ data class Query(val text: String? = null,
                             val categoryId: String)
 }
 
-fun List<Query.Filter>.removeFilter(filter: Query.Filter) = toMutableList().apply { remove(find { it.id == filter.id }) }
+fun List<Query.Filter>.removeFilter(filter: Query.Filter) = filterNot { it.id == filter.id }

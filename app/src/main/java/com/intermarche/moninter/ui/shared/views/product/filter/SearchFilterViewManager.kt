@@ -281,7 +281,7 @@ class FilterListViewManager(private val header: HeaderViewManager,
             view.setOnClickListener {
                 val newToggledState = !checkBox.isChecked
                 item.isSelected = newToggledState
-                item.timeStamp = now().toEpochMilli()
+                item.filter.lastUpdateTimeStamp = now().toEpochMilli()
                 checkBox.isChecked = newToggledState
                 onFilterSelectionChange()
             }

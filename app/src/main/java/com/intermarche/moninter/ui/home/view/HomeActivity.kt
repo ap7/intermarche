@@ -15,6 +15,7 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.UiProspectus
+import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.OrderDetailActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
@@ -81,6 +82,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         injector.appComponent().inject(this)
         setSupportActionBar(findViewById(R.id.home_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
+
+        if (viewModel.shouldStartOnboarding()) goTo(OnboardingActivity.createIntent(this@HomeActivity))
     }
 
     override fun onResume() {

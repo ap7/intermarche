@@ -9,4 +9,5 @@ interface LocalPreferences {
     fun removeDriveStore()
     fun containsDriveStore(): Boolean
     fun observeStore(): Observable<Store>
+    fun checkAndSaveOnboardingInformation(): Boolean
 }

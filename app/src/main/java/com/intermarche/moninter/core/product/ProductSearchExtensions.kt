@@ -13,7 +13,7 @@ import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 private val Query.Filter.uniqueIdentifier: Int
     get() = this.id
 
-fun List<UiFilterGroup>.applySelections(selectedFilters: List<Query.Filter>) =
+fun List<UiFilterGroup>.applySelections(selectedFilters: List<Query.Filter>) = apply {
         flatMap { it.filters }.forEach { uiFilter ->
             selectedFilters.find { it.uniqueIdentifier == uiFilter.filter.uniqueIdentifier }?.run {
                 uiFilter.isSelected = true
@@ -21,6 +21,7 @@ fun List<UiFilterGroup>.applySelections(selectedFilters: List<Query.Filter>) =
             }
 
         }
+}
 
 fun List<UiFilterGroup>.toSelectedFilters() = flatMap { it.filters }.filter { it.isSelected }.map { it.filter }.sortedByDescending { it.lastUpdateTimeStamp }
 

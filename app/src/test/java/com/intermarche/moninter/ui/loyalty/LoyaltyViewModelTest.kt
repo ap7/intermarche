@@ -49,8 +49,7 @@ class LoyaltyViewModelTest {
         ItmSchedulers.initForTests()
         Locale.setDefault(Locale.FRANCE)
 
-        val loyaltyCard = mock<LoyaltyCard>()
-        given(loyaltyCard.cardNumber).willReturn("1234567890")
+        val loyaltyCard = LoyaltyCard("1234567890123456789", "storeId")
 
         val account = mock<Account>()
         given(account.firstName).willReturn("firstName")
@@ -65,6 +64,7 @@ class LoyaltyViewModelTest {
     fun should_get_an_empty_state_when_service_call_failed() {
         // Given
         given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any())).willReturn(Single.error(RuntimeException("Test error !")))
+        val listener = mock<Listener>()
 
         // When
         viewModel.refreshData()
@@ -72,6 +72,7 @@ class LoyaltyViewModelTest {
         // Then
         val emptyState = viewModel.emptyState.get()
         assertThat(emptyState).isNotNull()
+        assertThat(viewModel.hasData.get()).isFalse()
     }
 
     @Test
@@ -99,6 +100,9 @@ class LoyaltyViewModelTest {
         /* GIVEN */
         val loyaltyState = createLoyaltyState(reset = BalanceReset(1250, LocalDate.of(2018, 1, 5), LocalDate.of(2018, 1, 7)))
         given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        val listener = mock<Listener>()
+        viewModel.listener = listener
+
 
         /* WHEN */
         viewModel.refreshData()
@@ -110,6 +114,7 @@ class LoyaltyViewModelTest {
         assertThat(reset.updateDate).isEqualTo("05/01/2018")
         assertThat(reset.ceilingDate).isEqualTo("07/01/2018")
         assertThat(viewModel.emptyState.get()).isNull()
+        verify(listener).onDataChanged(eq(true))
     }
 
     @Test
@@ -208,6 +213,57 @@ class LoyaltyViewModelTest {
 
         storeSummary.onShowMoreDetails()
         verify(listener).onGotoStoreSummary(eq(store))
+    }
+
+    @Test
+    fun should_not_try_and_reload_data_when_data_is_already_present() {
+        // Given
+        val loyaltyState = createLoyaltyState()
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
+
+        // When
+        viewModel.refreshData()
+        viewModel.refreshData()
+        viewModel.refreshData()
+
+        // Then
+        assertThat(viewModel.hasData.get()).isTrue()
+        assertThat(viewModel.emptyState.get()).isNull()
+        verify(loyaltyRepository, once()).getLoyaltyInfos(any(), any(), any(), any(now()))
+    }
+
+    @Test
+    fun should_try_and_reload_data_when_data_is_already_present_but_for_another_account() {
+        // Given
+        val account1 = mock<Account>().apply {
+            given(this.firstName).willReturn("firstname")
+            given(this.lastName).willReturn("lastname")
+            given(this.loyaltyCard).willReturn(LoyaltyCard("number1", "store1"))
+        }
+        val account2 = mock<Account>().apply {
+            given(this.firstName).willReturn("firstname")
+            given(this.lastName).willReturn("lastname")
+            given(this.loyaltyCard).willReturn(LoyaltyCard("number2", "store2"))
+        }
+        val loyaltyState1 = createLoyaltyState(loyaltyNumber = "number1")
+        val loyaltyState2 = createLoyaltyState(loyaltyNumber = "number2")
+
+        given(userProfile.getAccount()).willReturn(
+                account1, // First call
+                account2 // Second call
+        )
+        given(loyaltyRepository.getLoyaltyInfos(eq("number1"), any(), any(), any())).willReturn(Single.just(loyaltyState1))
+        given(loyaltyRepository.getLoyaltyInfos(eq("number2"), any(), any(), any())).willReturn(Single.just(loyaltyState2))
+
+        // When 1
+        viewModel.refreshData()
+        viewModel.refreshData()
+
+        // Then 2
+        assertThat(viewModel.hasData.get()).isTrue()
+        assertThat(viewModel.emptyState.get()).isNull()
+        verify(loyaltyRepository, once()).getLoyaltyInfos(eq("number1"), any(), any(), any(now()))
+        verify(loyaltyRepository, once()).getLoyaltyInfos(eq("number2"), any(), any(), any(now()))
     }
 
     private fun createLoyaltyState(loyaltyNumber: String = "1234567890123456789",

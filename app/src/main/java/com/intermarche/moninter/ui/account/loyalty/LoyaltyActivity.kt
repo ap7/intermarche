@@ -68,12 +68,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
 
-        if (!userProfile.containsAccount()) {
-            // Route to authentication activity when no account exists
-            startActivity(LoyaltyAuthenticationActivity.createIntent(this))
-            finish()
-            return
-        }
+        if (forkWhenNotAuthenticated()) return
 
         viewModel = getViewModel { viewModelFactory.supply() }
         bindings = DataBindingUtil.bind(findViewById(R.id.loyalty_layout))
@@ -84,6 +79,22 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
         if (isLandscape) showFullScreen()
     }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        forkWhenNotAuthenticated()
+    }
+
+    private fun forkWhenNotAuthenticated(): Boolean {
+        if (!userProfile.containsAccount()) {
+            // Route to authentication activity when no account exists
+            startActivity(LoyaltyAuthenticationActivity.createIntent(this))
+            finish()
+            return true
+        }
+        return false
+    }
+
 
     override fun onStart() {
         super.onStart()
@@ -106,7 +117,9 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
      * *********************************************/
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.loyalty_delete_menu, menu)
+        if (viewModel.hasData.get()) {
+            menuInflater.inflate(R.menu.loyalty_delete_menu, menu)
+        }
         return true
     }
 
@@ -131,9 +144,9 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     override fun onGotoStoreSummary(store: Store) = goTo(StoreDetailActivity.createIntent(this, store, LOYALTY))
 
-    override fun onShowFullScreen() {
-        showFullScreen()
-    }
+    override fun onShowFullScreen() = showFullScreen()
+
+    override fun onDataChanged(hasData: Boolean) = invalidateOptionsMenu()
 
     //================================================
     // Private methods

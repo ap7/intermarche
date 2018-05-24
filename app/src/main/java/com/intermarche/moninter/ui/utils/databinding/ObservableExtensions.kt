@@ -13,20 +13,24 @@ fun <T> ObservableField<T>.observe(): io.reactivex.Observable<T> {
     } else {
         BehaviorSubject.createDefault<T>(currentValue)
     }
-    addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+    val callback: OnPropertyChangedCallback = object : OnPropertyChangedCallback() {
         override fun onPropertyChanged(sender: Observable, propertyId: Int) {
             subject.onNext((sender as ObservableField<T>).get())
         }
-    })
+    }
+    addOnPropertyChangedCallback(callback)
+    subject.doOnDispose { this.removeOnPropertyChangedCallback(callback) }
     return subject
 }
 
 fun ObservableBoolean.observe(): io.reactivex.Observable<Boolean> {
     val subject = BehaviorSubject.createDefault<Boolean>(get())
-    this.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+    val callback: OnPropertyChangedCallback = object : OnPropertyChangedCallback() {
         override fun onPropertyChanged(sender: Observable, propertyId: Int) {
             subject.onNext((sender as ObservableBoolean).get())
         }
-    })
+    }
+    this.addOnPropertyChangedCallback(callback)
+    subject.doOnDispose { this.removeOnPropertyChangedCallback(callback) }
     return subject
 }

@@ -21,6 +21,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
+import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
@@ -79,6 +80,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         fun onCreateLoyalty()
         fun onGotoStoreSummary(store: Store)
         fun onShowFullScreen()
+        fun onDataChanged(hasData: Boolean)
     }
 
 
@@ -88,7 +90,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     private val compositeDisposable = CompositeDisposable()
 
-    @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
+    @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun refreshData() {
         val account = userProfile.getAccount()
         val loyaltyCard = account?.loyaltyCard
@@ -102,6 +104,12 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         }
     }
 
+    init {
+        compositeDisposable += hasData.observe()
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe { listener?.onDataChanged(it) }
+    }
+
     override fun onCleared() {
         super.onCleared()
         compositeDisposable.clear()
@@ -112,6 +120,8 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
      * *********************************************/
 
     private fun manageLoyalty(account: Account, loyaltyCard: LoyaltyCard) {
+        if (hasData.get() && cardNumber.get() == loyaltyCard.cardNumber) return
+
         compositeDisposable += loyaltyRepository.getLoyaltyInfos(
                 loyaltyNumber = loyaltyCard.cardNumber,
                 firstName = account.firstName!!,

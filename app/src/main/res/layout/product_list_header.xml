@@ -1,29 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<LinearLayout
+<android.support.constraint.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/value_40dp"
+    android:layout_height="wrap_content"
     android:background="@drawable/bg_product_list_header"
-    android:gravity="center"
-    android:orientation="horizontal"
+    android:paddingEnd="@dimen/value_16dp"
+    android:paddingStart="@dimen/value_16dp"
     android:visibility="gone"
-    tools:showIn="@layout/search_activity"
     tools:visibility="visible">
 
+    <android.support.constraint.Guideline
+        android:id="@+id/product_list_header_count_guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_begin="@dimen/value_40dp"/>
+
     <TextView android:id="@+id/product_list_header_count"
-              android:layout_width="0dp"
-              android:layout_height="wrap_content"
-              android:layout_weight="1"
-              android:paddingEnd="@dimen/value_16dp"
-              android:paddingStart="@dimen/value_16dp"
+              style="@style/AppTheme.TextAppearance.Black"
+              android:layout_width="wrap_content"
+              android:layout_height="0dp"
+              android:gravity="center_vertical"
+              app:layout_constraintBottom_toBottomOf="@id/product_list_header_count_guideline"
+              app:layout_constraintStart_toStartOf="parent"
+              app:layout_constraintTop_toTopOf="parent"
               tools:text="12 résultats"/>
 
     <TextView android:id="@+id/product_list_header_sort"
               style="@style/AppTheme.TextAppearance.Title.H4"
               android:layout_width="wrap_content"
-              android:layout_height="match_parent"
+              android:layout_height="0dp"
               android:background="?selectableItemBackground"
               android:clickable="true"
               android:focusable="true"
@@ -32,41 +41,68 @@
               android:paddingStart="@dimen/value_16dp"
               android:text="@string/product_list_header_sort"
               android:visibility="gone"
+              app:layout_constraintBottom_toBottomOf="@id/product_list_header_count"
+              app:layout_constraintEnd_toStartOf="@id/product_list_header_separator"
+              app:layout_constraintTop_toTopOf="@id/product_list_header_count"
               tools:visibility="visible"/>
 
     <View android:id="@+id/product_list_header_separator"
           style="@style/separatorVertical"
-          android:layout_width="1dp"
-          android:layout_height="@dimen/value_16dp"/>
+          android:layout_height="@dimen/value_16dp"
+          app:layout_constraintBottom_toBottomOf="@id/product_list_header_filter_label"
+          app:layout_constraintEnd_toStartOf="@id/product_list_header_filter_label"
+          app:layout_constraintTop_toTopOf="@id/product_list_header_filter_label"/>
 
-    <LinearLayout android:id="@+id/product_list_header_filter"
-                  android:layout_width="wrap_content"
-                  android:layout_height="match_parent"
-                  android:background="?selectableItemBackground"
-                  android:clickable="true"
-                  android:focusable="true"
-                  android:gravity="center"
-                  android:orientation="horizontal"
-                  android:paddingEnd="@dimen/value_16dp"
-                  android:paddingStart="@dimen/value_16dp"
-                  android:visibility="gone"
-                  tools:visibility="visible">
+    <TextView
+        android:id="@+id/product_list_header_filter_label"
+        style="@style/AppTheme.TextAppearance.Title.H4"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:paddingEnd="@dimen/value_4dp"
+        android:paddingStart="@dimen/value_16dp"
+        android:text="@string/product_list_header_filter"
+        app:layout_constraintBottom_toBottomOf="@id/product_list_header_count"
+        app:layout_constraintEnd_toStartOf="@id/product_list_header_filter_count"
+        app:layout_constraintTop_toTopOf="@id/product_list_header_count"/>
 
-        <TextView style="@style/AppTheme.TextAppearance.Title.H4"
-                  android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:gravity="center_vertical"
-                  android:text="@string/product_list_header_filter"/>
+    <TextView
+        android:id="@+id/product_list_header_filter_count"
+        style="@style/AppTheme.TextAppearance.Filter.Count"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_filter_count"
+        android:gravity="center"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/product_list_header_count"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/product_list_header_count"
+        tools:text="2"
+        tools:visibility="visible"/>
 
-        <TextView android:id="@+id/product_list_header_filter_count"
-                  style="@style/AppTheme.TextAppearance.Filter.Count"
-                  android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:gravity="center"
-                  android:layout_marginStart="6dp"
-                  android:text="@string/product_list_header_filter"
-                  android:background="@drawable/bg_filter_count"
-                  tools:text="2"/>
-    </LinearLayout>
+    <HorizontalScrollView
+        android:id="@+id/product_list_header_filter_chips"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/value_16dp"
+        android:fadeScrollbars="true"
+        android:fadingEdgeLength="@dimen/value_24dp"
+        android:requiresFadingEdge="horizontal"
+        android:scrollbars="none"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/product_list_header_count_guideline"
+        tools:visibility="visible">
 
-</LinearLayout>
+        <LinearLayout
+            android:id="@+id/product_list_header_filter_chips_list"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"/>
+    </HorizontalScrollView>
+
+
+</android.support.constraint.ConstraintLayout>

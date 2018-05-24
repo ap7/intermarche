@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.product.search.removeFilter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -38,7 +39,8 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       private val resources: AndroidResources,
                       private val exceptionReporter: ExceptionReporter) {
 
-    private val store = localPreferences.getDriveStore() ?: throw IllegalStateException("A drive store should be selected at this point !")
+    private val store = localPreferences.getDriveStore()
+            ?: throw IllegalStateException("A drive store should be selected at this point !")
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
      * return the latest result when re-subscribing to it.
@@ -99,6 +101,10 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 
     fun setFilters(filters: List<UiFilterGroup>): Unit = queryParams.onNext(queryParams.value.copy(filters = filters.toSelectedFilters(),
                                                                                                    page = 1))
+
+    fun removeFilter(filter: Query.Filter) {
+        queryParams.onNext(queryParams.value.copy(filters = queryParams.value.filters.removeFilter(filter), page = 1))
+    }
 }
 
 data class QueryParams(val page: Int = 1,

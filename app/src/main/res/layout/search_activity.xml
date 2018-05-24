@@ -74,8 +74,6 @@
 
             <include android:id="@+id/product_list_header"
                      layout="@layout/product_list_header"
-                     android:layout_width="match_parent"
-                     android:layout_height="@dimen/value_40dp"
                      compat:layout_scrollFlags="scroll|enterAlways"/>
         </android.support.design.widget.AppBarLayout>
 

@@ -8,12 +8,22 @@
     android:paddingEnd="@dimen/value_8dp"
     android:paddingStart="@dimen/value_8dp">
 
+    <View android:id="@+id/search_filter_badge"
+          android:layout_width="@dimen/value_8dp"
+          android:layout_height="@dimen/value_8dp"
+          android:layout_gravity="center_vertical"
+          android:layout_marginEnd="@dimen/value_8dp"
+          android:layout_marginStart="@dimen/value_8dp"
+          android:background="@drawable/bg_filter_badge"/>
+
+
     <TextView
         android:id="@+id/search_filter_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_vertical|start"
         android:layout_marginEnd="@dimen/value_16dp"
+        android:layout_marginStart="@dimen/value_8dp"
         android:background="?attr/selectableItemBackground"
         android:ellipsize="end"
         android:gravity="center_vertical"

@@ -15,14 +15,15 @@ import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import org.junit.Before
 import org.junit.Test
+import com.intermarche.moninter.domain.store.Data as StoreData
 
 class GetUniversesUseCaseTest {
 
     private lateinit var categoryRepository: ProductCategoryRepository
     private lateinit var shopRepository: ShopRepository
     private lateinit var localPreferences: LocalPreferences
-    private val eCommerceStore = com.intermarche.moninter.domain.store.Data.store.copy(eCommerceServices = listOf(mock()))
-    private val notECommerceStore = com.intermarche.moninter.domain.store.Data.store.copy(eCommerceServices = emptyList())
+    private val eCommerceStore = StoreData.store.copy(eCommerceServices = listOf(mock()))
+    private val notECommerceStore = StoreData.store.copy(eCommerceServices = emptyList())
     private lateinit var useCase: GetUniversesUseCase
 
     @Before

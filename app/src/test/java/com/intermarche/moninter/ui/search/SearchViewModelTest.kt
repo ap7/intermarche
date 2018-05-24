@@ -19,7 +19,6 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
-import com.intermarche.moninter.ui.product.Data
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.filter.clone
 import com.intermarche.moninter.utils.any
@@ -41,13 +40,15 @@ import org.mockito.Mock
 import org.mockito.Mockito
 import org.mockito.MockitoAnnotations
 import org.mockito.junit.MockitoJUnit
+import org.mockito.junit.MockitoRule
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.util.Locale
 import java.util.Random
-import com.intermarche.moninter.ui.product.Data as productData
-import com.intermarche.moninter.ui.store.Data as storeData
+import com.intermarche.moninter.ui.product.Data as ProductData
+import com.intermarche.moninter.ui.shared.views.product.filter.Data as FilterData
+import com.intermarche.moninter.ui.store.Data as StoreData
 import io.reactivex.schedulers.Schedulers as RxScheduler
 
 @RunWith(RobolectricTestRunner::class)
@@ -56,14 +57,15 @@ class SearchViewModelTest {
 
     @Rule
     @JvmField
-    val mockitoRule = MockitoJUnit.rule()
+    val mockitoRule: MockitoRule = MockitoJUnit.rule()
 
-    @Mock lateinit var networkInfoStream: NetworkInfoStream
-    @Mock lateinit var productSearchRepository: ProductSearchRepository
-    @Mock lateinit var prefs: LocalPreferences
-    @Mock lateinit var errorReporter: ExceptionReporter
-    private lateinit var productData: productData
-    private lateinit var storeData: storeData
+    @Mock private lateinit var networkInfoStream: NetworkInfoStream
+    @Mock private lateinit var productSearchRepository: ProductSearchRepository
+    @Mock private lateinit var prefs: LocalPreferences
+    @Mock private lateinit var errorReporter: ExceptionReporter
+    private val productData = ProductData()
+    private val storeData = StoreData()
+    private val filterData = FilterData()
     private lateinit var searchViewModel: SearchViewModel
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var resources: AndroidResources
@@ -72,8 +74,6 @@ class SearchViewModelTest {
     fun before() {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(SearchViewModelTest::class.java)
-        productData = productData()
-        storeData = storeData()
         shoppingCart = MemoryShoppingCart(listOf())
         given(prefs.getDriveStore()).willReturn(storeData.domain.store.copy(id = "pdvId"))
         resources = AndroidResources(RuntimeEnvironment.application)
@@ -170,14 +170,13 @@ class SearchViewModelTest {
     @Test
     fun should_compute_search_when_new_filters_are_set() {
         // Given
-        val data = com.intermarche.moninter.ui.shared.views.product.filter.Data()
-        val filters = data.domain.all
-        val uiFilters = data.ui.allInSearch
+        val filters = filterData.domain.all
+        val uiFilters = filterData.ui.allInSearch
         val uiSelectedFilters = uiFilters.clone().apply {
-            forEach { it.filters.forEach { if (it.name in listOf(data.ui.filter12.name, data.ui.filter41.name)) it.isSelected = true } }
+            forEach { it.filters.forEach { if (it.name in listOf(filterData.ui.filter12.name, filterData.ui.filter41.name)) it.isSelected = true } }
         }
         val expected = uiFilters.clone().apply {
-            forEach { it.filters.forEach { if (it.name in listOf(data.ui.filter12.name, data.ui.filter41.name)) it.isSelected = true } }
+            forEach { it.filters.forEach { if (it.name in listOf(filterData.ui.filter12.name, filterData.ui.filter41.name)) it.isSelected = true } }
         }
         given(productSearchRepository.searchProduct(any(), any())).will {
             Single.create<ProductList> { emitter ->
@@ -197,9 +196,9 @@ class SearchViewModelTest {
                 .assertNoErrors()
                 .assertValueCount(4)
                 .assertValueAt(0) { it.loading }
-                .assertValueAt(1) { it.asSuccess().data.filters.let { it == uiFilters } }
+                .assertValueAt(1) { it.asSuccess().data.filters == uiFilters }
                 .assertValueAt(2) { it.loading }
-                .assertValueAt(3) { it.asSuccess().data.filters.let { it == expected } }
+                .assertValueAt(3) { it.asSuccess().data.filters == expected }
     }
 
     @Test
@@ -213,12 +212,12 @@ class SearchViewModelTest {
 
     @Test
     fun should_format_search_results() {
-        val product = Data().domain.product.copy(brand = "labeyrie",
-                                                 label = "Saumon fumé BIO",
-                                                 initialPrice = 7.43,
-                                                 priceUnitLabel = "€/Kilo",
-                                                 type = Product.ProductType.PU,
-                                                 benefits = emptyList())
+        val product = productData.domain.product.copy(brand = "labeyrie",
+                                                      label = "Saumon fumé BIO",
+                                                      initialPrice = 7.43,
+                                                      priceUnitLabel = "€/Kilo",
+                                                      type = Product.ProductType.PU,
+                                                      benefits = emptyList())
         given(productSearchRepository.searchProduct(any(), any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 1,
@@ -444,12 +443,48 @@ class SearchViewModelTest {
         verify(errorReporter, never()).reportError(any())
     }
 
+    @Test
+    fun should_remove_filter_and_fire_new_query() {
+        // Given
+        val uiFiltersAvailable = filterData.ui.allInSearch
+        val uiFiltersWithTwoFiltersSelected = uiFiltersAvailable.clone().apply {
+            forEach { it.filters.forEach { if (it.name in listOf(filterData.ui.filter11.name, filterData.ui.filter41.name)) it.isSelected = true } }
+        }
+        val uiFiltersWithOneFiltersSelected = uiFiltersAvailable.clone().apply {
+            forEach { it.filters.forEach { if (it.name == filterData.ui.filter11.name) it.isSelected = true } }
+        }
+        given(productSearchRepository.searchProduct(any(), any())).will {
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(ProductList(totalCount = 0,
+                                              lastPageIndex = 1,
+                                              totalPageCount = 1,
+                                              products = listOf(),
+                                              filters = filterData.domain.all))
+            }
+        }
+        val observer = searchViewModel.searchResults.test()
+        searchViewModel.setSearchQuery("query")
+        searchViewModel.setFilters(uiFiltersWithTwoFiltersSelected)
+        // When
+        searchViewModel.removeFilter(filterData.ui.filter41.filter)
+        // Then
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(6)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.asSuccess().data.filters == uiFiltersAvailable }
+                .assertValueAt(2) { it.loading }
+                .assertValueAt(3) { it.asSuccess().data.filters == uiFiltersWithTwoFiltersSelected }
+                .assertValueAt(4) { it.loading }
+                .assertValueAt(5) { it.asSuccess().data.filters == uiFiltersWithOneFiltersSelected }
+    }
+
     private fun mockedRandomProductFixedEan(int: Int): Product {
         val random = Random()
-        return Data().domain.product.copy(ean13 = "${int}",
-                                          brand = "Brand" + "${random.nextInt(100)}",
-                                          label = "Label" + "${random.nextInt(100)}",
-                                          conditioning = "Conditionning" + "${random.nextInt(100)}",
-                                          initialPrice = random.nextDouble())
+        return productData.domain.product.copy(ean13 = "${int}",
+                                               brand = "Brand" + "${random.nextInt(100)}",
+                                               label = "Label" + "${random.nextInt(100)}",
+                                               conditioning = "Conditionning" + "${random.nextInt(100)}",
+                                               initialPrice = random.nextDouble())
     }
 }

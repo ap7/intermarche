@@ -248,7 +248,7 @@ inline fun ViewGroup.forEachChild(f: (View) -> Unit) {
     (0 until childCount).forEach { f(getChildAt(it)) }
 }
 
-fun ViewGroup.inflate(layoutId: Int): View = LayoutInflater.from(context).inflate(layoutId, this, false)
+fun ViewGroup.inflate(layoutId: Int, attachToRoot: Boolean = false): View = LayoutInflater.from(context).inflate(layoutId, this, attachToRoot)
 
 fun ViewGroup.addView(layoutId: Int): View = inflate(layoutId).also { this.addView(it) }
 

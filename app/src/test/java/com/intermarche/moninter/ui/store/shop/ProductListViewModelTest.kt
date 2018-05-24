@@ -13,6 +13,8 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.shared.views.product.filter.Data
+import com.intermarche.moninter.ui.shared.views.product.filter.clone
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.given
@@ -185,6 +187,43 @@ class ProductListViewModelTest {
                 .assertValueAt(3) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2) }
                 .assertValueAt(4) { it.loading }
                 .assertValueAt(5) { it.asSuccess().data.products.map { it.product } == listOf(product1, product2, product3) }
+    }
+
+    @Test
+    fun should_remove_filter_and_fire_new_query() {
+        // Given
+        val filterData = Data()
+        val uiFiltersAvailable = filterData.ui.allInFamilies
+        val uiFiltersWithTwoFiltersSelected = uiFiltersAvailable.clone().apply {
+            forEach { it.filters.forEach { if (it.name in listOf(filterData.ui.filter11.name, filterData.ui.filter41.name)) it.isSelected = true } }
+        }
+        val uiFiltersWithOneFiltersSelected = uiFiltersAvailable.clone().apply {
+            forEach { it.filters.forEach { if (it.name == filterData.ui.filter11.name) it.isSelected = true } }
+        }
+        given(productsByCategoryUseCase.execute(any(), any())).will {
+            Single.create<ProductList> { emitter ->
+                emitter.onSuccess(ProductList(totalCount = 0,
+                                              lastPageIndex = 1,
+                                              totalPageCount = 1,
+                                              products = listOf(),
+                                              filters = filterData.domain.all))
+            }
+        }
+        val observer = viewModel.productList.test()
+        viewModel.setCategory(shop, "12")
+        viewModel.setFilters(uiFiltersWithTwoFiltersSelected)
+        // When
+        viewModel.removeFilter(filterData.ui.filter41.filter)
+        // Then
+        observer.assertNotComplete()
+                .assertNoErrors()
+                .assertValueCount(6)
+                .assertValueAt(0) { it.loading }
+                .assertValueAt(1) { it.asSuccess().data.filters == uiFiltersAvailable }
+                .assertValueAt(2) { it.loading }
+                .assertValueAt(3) { it.asSuccess().data.filters == uiFiltersWithTwoFiltersSelected }
+                .assertValueAt(4) { it.loading }
+                .assertValueAt(5) { it.asSuccess().data.filters == uiFiltersWithOneFiltersSelected }
     }
 }
 

@@ -24,12 +24,8 @@ class FilterDrawerManager(private val drawer: DrawerLayout,
 
     private val viewManager by unsafeLazy {
         SearchFilterViewManager(view = searchFilterView,
-                                onFiltersSelectionUpdate = {
-                                    onFiltersSelectionUpdate(it)
-                                },
-                                onFinished = {
-                                    close()
-                                })
+                                onFiltersSelectionUpdate = { onFiltersSelectionUpdate(it) },
+                                onFinished = { close() })
     }
 
     private fun open() {

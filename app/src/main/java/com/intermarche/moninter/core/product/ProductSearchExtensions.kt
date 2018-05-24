@@ -13,17 +13,16 @@ import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 private val Query.Filter.uniqueIdentifier: Int
     get() = this.id
 
-fun List<UiFilterGroup>.applySelections(selectedFilters: List<Query.Filter>) = apply {
+fun List<UiFilterGroup>.applySelections(selectedFilters: List<Query.Filter>) =
+        flatMap { it.filters }.forEach { uiFilter ->
+            selectedFilters.find { it.uniqueIdentifier == uiFilter.filter.uniqueIdentifier }?.run {
+                uiFilter.isSelected = true
+                uiFilter.filter.lastUpdateTimeStamp = lastUpdateTimeStamp
+            }
 
-    val selectedKeys = selectedFilters
-            .map { it.uniqueIdentifier }
-            .toSet()
-    flatMap { it.filters }.forEach {
-        it.isSelected = selectedKeys.contains(it.filter.uniqueIdentifier)
-    }
-}
+        }
 
-fun List<UiFilterGroup>.toSelectedFilters() = flatMap { it.filters }.filter { it.isSelected }.map { it.filter }
+fun List<UiFilterGroup>.toSelectedFilters() = flatMap { it.filters }.filter { it.isSelected }.map { it.filter }.sortedByDescending { it.lastUpdateTimeStamp }
 
 data class ProductListResult(val products: List<ProductCellLayout.Model>, val filters: List<UiFilterGroup>, val totalProductCount: Int, val lastPageIndex: Int)
 

@@ -198,6 +198,8 @@ dependencies {
 
     implementation "me.zhanghai.android.materialprogressbar:library:$materialprogressbar_version"
 
+    implementation "com.pacioianu.david:ink-page-indicator:$inkpagerindicator_version"
+
     testImplementation "com.google.truth:truth:$truth_version"
     testImplementation "com.squareup.okhttp3:mockwebserver:$okhttp_version"
     testImplementation "junit:junit:$junit_version"

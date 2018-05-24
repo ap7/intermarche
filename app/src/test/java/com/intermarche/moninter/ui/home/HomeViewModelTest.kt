@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.home
 
+import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -279,5 +280,14 @@ class HomeViewModelTest {
                 .assertValueAt(1) { value -> value.error }
                 .assertValueAt(2) { value -> value.loading }
 //                .assertValueAt(3) { value -> value.success }
+    }
+
+    @Test
+    fun should_display_onboarding() {
+        // given
+        given(userProfile.checkAndSaveOnboardingInformation()).willReturn(false)
+
+        // then
+        assertThat(viewModel.shouldStartOnboarding()).isTrue()
     }
 }

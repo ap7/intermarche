@@ -53,4 +53,7 @@
     <color name="filter_criteria">#FFEDB96C</color>
     <color name="filter_promo">#FFED7F7F</color>
 
+    <!-- Onboarding -->
+    <color name="page_indicator">#d8d8d8</color>
+    <color name="selected_page_indicator">#d0021b</color>
 </resources>

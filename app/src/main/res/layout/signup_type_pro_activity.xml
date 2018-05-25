@@ -27,26 +27,15 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-                android:id="@+id/signup_pro_textinput_gender"
+            <com.intermarche.moninter.ui.shared.views.OptionalSpinner
+                android:id="@+id/signup_pro_gender_autocomplete"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/form_horizontal_margin"
+                android:layout_marginStart="@dimen/form_horizontal_margin"
                 android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:hint="@string/signup_pro_field_gender"
-                android:paddingEnd="@dimen/form_horizontal_margin"
-                android:paddingStart="@dimen/form_horizontal_margin"
-                app:hintEnabled="true"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-                app:isRequired="true">
-
-                <com.intermarche.moninter.ui.shared.views.OptionsTextView
-                    android:id="@+id/signup_pro_gender_autocomplete"
-                    style="@style/AppTheme.TextAppearance.EditText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    />
-
-            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+                />
 
             <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_firstname"
@@ -277,26 +266,16 @@
 
             </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
-            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-                android:id="@+id/signup_pro_textinput_country"
+            <com.intermarche.moninter.ui.shared.views.OptionalSpinner
+                android:id="@+id/signup_pro_country_autocomplete"
+                style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:hint="@string/signup_pro_field_country"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                app:hintEnabled="true"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-                app:isRequired="true">
-
-                <com.intermarche.moninter.ui.shared.views.OptionsTextView
-                    android:id="@+id/signup_pro_country_autocomplete"
-                    style="@style/AppTheme.TextAppearance.EditText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    />
-
-            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+                app:isRequired="true"/>
 
             <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/signup_pro_textinput_phone"
@@ -399,16 +378,17 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/light_grey"
+                android:gravity="end"
+                android:paddingBottom="@dimen/value_40dp"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:paddingTop="@dimen/form_field_vertical_margin"
-                android:paddingBottom="@dimen/value_40dp"
-                android:gravity="end"
                 app:isRequired="true">
 
-                <com.intermarche.moninter.ui.shared.views.RadioGroupLayout android:layout_width="wrap_content"
-                                                                           android:layout_height="wrap_content"
-                                                                           android:orientation="horizontal"/>
+                <com.intermarche.moninter.ui.shared.views.RadioGroupLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"/>
             </com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout>
 
             <com.intermarche.moninter.ui.widget.LoadingButton

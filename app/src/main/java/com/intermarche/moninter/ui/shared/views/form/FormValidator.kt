@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.shared.views.form
 
 import android.view.View
 import android.view.ViewGroup
+import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.utils.forEachChild
 
 class FormValidator {
@@ -51,6 +52,14 @@ class FormValidator {
                 is FormRadioGroupLayout -> {
                     acc.add(childView)
                     childView.radioGroup.addOnOptionChangeListener { _, value ->
+                        if (validateField(childView)) {
+                            childView.error = null
+                        }
+                    }
+                }
+                is OptionalSpinner -> {
+                    acc.add(childView)
+                    childView.addOnValueChangeListener { value ->
                         if (validateField(childView)) {
                             childView.error = null
                         }

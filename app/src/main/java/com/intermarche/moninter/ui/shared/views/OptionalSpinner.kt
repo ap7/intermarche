@@ -1,0 +1,180 @@
+package com.intermarche.moninter.ui.shared.views
+
+import android.content.Context
+import android.databinding.BindingAdapter
+import android.databinding.InverseBindingAdapter
+import android.databinding.InverseBindingListener
+import android.support.annotation.AttrRes
+import android.util.AttributeSet
+import android.view.View
+import android.widget.AdapterView
+import android.widget.AdapterView.OnItemSelectedListener
+import android.widget.LinearLayout
+import android.widget.Spinner
+import android.widget.TextView
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.shared.views.form.Field
+import com.intermarche.moninter.ui.shared.views.form.Field.RequiredField
+import com.intermarche.moninter.ui.shared.views.form.FormInputValidator
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.tint
+import timber.log.Timber
+
+/**
+ * A spinner that accepts optional values, and that is compatible with validation and FormTextInputLayouts
+ */
+class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null, @AttrRes defStyleAttr: Int = 0, defStyleRes: Int = 0)
+    : LinearLayout(context, attrs), FormInputValidator {
+
+    val errorView: TextView by bindView(R.id.error)
+    val spinner: Spinner by bindView(R.id.spinner)
+    val hintView: TextView by bindView(R.id.hint)
+
+    var hint: String? = null
+        set(value) {
+            field = value + if (isRequired) "*" else ""
+            hintView.text = field
+        }
+    var isEmptyAllowed = true
+    private var isRequired: Boolean = true
+    var validator: Field<in Any> = RequiredField
+
+    var error: String? = null
+        set(value) {
+            field = value
+            errorView.text = value
+            refreshErrorState()
+        }
+
+
+    private val compositeListener = object : OnItemSelectedListener {
+        private val listeners = mutableListOf<(Any?) -> Unit>()
+        private var isInitialState = true
+
+        override fun onNothingSelected(parent: AdapterView<*>?) {
+            listeners.forEach { it.invoke(null) }
+        }
+
+        override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+            refreshHintState()
+            if (isInitialState) {
+                isInitialState = false
+                return
+            }
+            val item = spinner.adapter.getItem(position)
+            listeners.forEach { it.invoke(item) }
+        }
+
+        operator fun plusAssign(listener: (Any?) -> Unit) {
+            listeners += listener
+        }
+    }
+
+    init {
+        orientation = VERTICAL
+        View.inflate(context, R.layout.optional_spinner_view, this)
+
+        attrs?.let {
+            val styledAttributes = context.obtainStyledAttributes(it, R.styleable.OptionalSpinner, defStyleAttr, defStyleRes)
+            isRequired = styledAttributes.getBoolean(R.styleable.OptionalSpinner_isRequired, true)
+            isEmptyAllowed = styledAttributes.getBoolean(R.styleable.OptionalSpinner_isEmptyAllowed, true)
+            hint = styledAttributes.getString(R.styleable.OptionalSpinner_android_hint)
+            styledAttributes.recycle()
+        }
+        spinner.onItemSelectedListener = compositeListener
+    }
+
+
+    var values: List<Pair<Any, String>>? = null
+        set(newValues) {
+            field = newValues
+            val oldSelection = selectedValue
+            spinner.adapter = newValues?.let {
+                OptionalSpinnerAdapter(context, it, isEmptyAllowed, hint ?: "")
+            }
+            if (oldSelection != null && newValues != null) {
+                spinner.setSelection(newValues.indexOfFirst { it.first == oldSelection })
+            }
+        }
+
+    var selectedValue: Any?
+        set(value) {
+            spinner.apply {
+                val indexOfElement = (adapter as? OptionalSpinnerAdapter)?.indexOf(value)
+                if (indexOfElement != null) {
+                    setSelection(indexOfElement)
+                } else {
+                    Timber.w("Could not set value $value into spinner that does not have this value in adapter.")
+                }
+            }
+        }
+        get() = spinner.selectedItem
+
+    fun addOnValueChangeListener(listener: (Any?) -> Unit) {
+        compositeListener += listener
+    }
+
+    /* ****************************************
+     * Graphical management
+     * ****************************************/
+    private fun refreshErrorState() {
+        if (error == null) {
+            errorView.visibility = INVISIBLE
+            spinner.background.clearColorFilter()
+        } else {
+            errorView.visibility = View.VISIBLE
+            spinner.background = spinner.background.tint(errorView.currentTextColor)
+        }
+    }
+
+
+    private fun refreshHintState() {
+        if (spinner.selectedItem == null) {
+            hintView.hide(false)
+        } else {
+            hintView.show(true)
+        }
+    }
+
+    /* ****************************************
+     * Validation
+     * ****************************************/
+
+    override fun isEmpty(): Boolean = selectedValue == null
+
+    override fun validate(checkIfEmpty: Boolean): Boolean {
+        if (!checkIfEmpty && isEmpty()) return true
+
+        val validationResult = validator.validate(selectedValue, isRequired)
+        if (!validationResult.value) {
+            error = context.getString(validationResult.message)
+        }
+        return validationResult.value
+    }
+
+    override val view: View
+        get() = this
+}
+
+/* ****************************************
+ * Adapters
+ * ****************************************/
+
+@BindingAdapter(value = ["possibleValues"])
+fun setPossibleValues(view: OptionalSpinner, possibleValues: List<Pair<Any, String>>) {
+    view.values = possibleValues
+}
+
+@BindingAdapter(value = ["selectedValue", "selectedValueAttrChanged"], requireAll = false)
+fun bindSpinnerData(view: OptionalSpinner, newSelectedValue: Any?, changeListener: InverseBindingListener?) {
+    view.addOnValueChangeListener { changeListener?.onChange() }
+
+    if (newSelectedValue != null) {
+        view.selectedValue = newSelectedValue
+    }
+}
+
+@InverseBindingAdapter(attribute = "selectedValue", event = "selectedValueAttrChanged")
+fun captureSelectedValue(view: OptionalSpinner): Any? = view.selectedValue

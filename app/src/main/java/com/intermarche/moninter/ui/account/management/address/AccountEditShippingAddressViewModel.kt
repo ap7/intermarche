@@ -12,15 +12,15 @@ import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.ui.shared.views.MenuAdapter
-import com.intermarche.moninter.ui.shared.views.countryOptionsAdapter
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
 import com.intermarche.moninter.ui.shared.views.form.Field.CityField
 import com.intermarche.moninter.ui.shared.views.form.Field.ControlledLengthField
 import com.intermarche.moninter.ui.shared.views.form.Field.CountryField
+import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.nullIfEmpty
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
@@ -70,6 +70,13 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
     val addressValidator = AddressField
     val countryValidator = CountryField(countries)
     val commentValidator = ControlledLengthField(maxLength = 256, maxLengthMessage = R.string.account_address_edit_comment_error_message)
+    val floorValidator = DelegatedField<Floor> { floor ->
+        if (floor != null || !isFlat.get()) {
+            Either.OK
+        } else {
+            Either(false, R.string.signup_error_field_required)
+        }
+    }
 
     /**
      * Validate the form then save results into account.
@@ -117,7 +124,7 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
             false to context.getString(R.string.account_address_edit_house)
     )
 
-    fun getCountries(): MenuAdapter<Any> = countryOptionsAdapter(countries)
+    fun getCountries(): List<Pair<Country, String>> = countries.map { it to it.label }
 
     /* *********************************************
      * Callbacks

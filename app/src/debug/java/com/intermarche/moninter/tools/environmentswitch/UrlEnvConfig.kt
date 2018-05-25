@@ -32,9 +32,20 @@ class UrlEnvConfig private constructor(
                              loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
                              termsOfServiceUrl = "http://www.coolhunting.com/tech/leblox-3d-app/")
 
-        val PREPROD = DEV
+        val PREPROD = wsConfig(baseUrl = "http://pp-api-red.mousquetaires.com",
+                               appVersionApiBaseUrl = "http://pp-api-mobile-versions.red.mousquetaires.com/",
+                               appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
+                               itmConnectDiscoveryUrl = "https://ppr-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
+                               loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
+                               termsOfServiceUrl = "http://www.coolhunting.com/tech/leblox-3d-app/")
 
-        val PROD = DEV
+
+        val PROD = wsConfig(baseUrl = "http://api-red.mousquetaires.com",
+                            appVersionApiBaseUrl = "http://api-mobile-versions.red.mousquetaires.com/",
+                            appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
+                            itmConnectDiscoveryUrl = "https://itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
+                            loyaltyAdvantagesUrl = "https://www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
+                            termsOfServiceUrl = "http://www.coolhunting.com/tech/leblox-3d-app/")
 
 
         private fun wsConfig(baseUrl: String,

@@ -12,8 +12,7 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.account.signup.OptinValue
-import com.intermarche.moninter.ui.shared.views.OptionsTextView
-import com.intermarche.moninter.ui.shared.views.countryOptionsAdapter
+import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
@@ -27,7 +26,6 @@ import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
 import com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.shared.views.genderOptionsAdapter
 import com.intermarche.moninter.ui.shared.views.optInOptionsAdapter
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.bindView
@@ -52,7 +50,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     @Inject override lateinit var viewModel: LoyaltyFlowViewModel
 
     private val scrollView by bindView<ScrollView>(R.id.full_form_scrollview)
-    private val genderView by bindView<OptionsTextView>(R.id.full_form_gender_autocomplete)
+    private val genderView by bindView<OptionalSpinner>(R.id.full_form_gender_autocomplete)
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_lastname)
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_firstname)
     private val emailInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_email)
@@ -62,7 +60,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val sublocalityInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_locality)
     private val cityInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_city)
     private val postCodeInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_postcode)
-    private val countryView by bindView<OptionsTextView>(R.id.full_form_country_autocomplete)
+    private val countryView by bindView<OptionalSpinner>(R.id.full_form_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_phone)
 
     private val optinSms by bindView<FormRadioGroupLayout>(R.id.full_form_optin_sms)
@@ -122,9 +120,9 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         viewModel.form.birthDate?.let { birthDate.text = it }
 
         genderView.apply {
-            options = genderOptionsAdapter(viewModel.form.genders)
-            addOnOptionChangeListener { _, value -> viewModel.form.gender = value as Account.Gender? }
-            viewModel.form.gender?.let { selectOption(it) }
+            values = viewModel.form.genders.map { it to it.label }
+            addOnValueChangeListener { value -> viewModel.form.gender = value as Account.Gender? }
+            viewModel.form.gender?.let { selectedValue = it }
         }
 
         val optinValues = viewModel.form.optinValues.map { Pair(it.label, it) }
@@ -152,8 +150,8 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             viewModel.form.optinShareDetails?.let { selectOption(it) }
         }
 
-        countryView.options = countryOptionsAdapter(viewModel.form.countries)
-        countryView.addOnOptionChangeListener { _, value ->
+        countryView.values = viewModel.form.countries.map { it to it.label }
+        countryView.addOnValueChangeListener { value ->
             (value as Account.Country?).let { country ->
                 viewModel.form.country = country
                 country?.let { postCodeInput.configureForPostalCode(it) }
@@ -162,7 +160,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
             postCodeInput.validate(checkIfEmpty = false)
         }
         viewModel.form.country?.let {
-            countryView.selectOption(it)
+            countryView.selectedValue = it
             postCodeInput.configureForPostalCode(it)
         }
 

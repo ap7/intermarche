@@ -18,11 +18,11 @@ class CountryFieldTest {
     @Test
     fun should_validate_when_countryName_is_present_in_list() {
         // Given
-        val text = "Midgard"
+        val country = country1
         val required = true
 
         // When
-        val (valid, _) = field.validate(text, required)
+        val (valid, _) = field.validate(country, required)
 
         // Then
         assertThat(valid).isTrue()
@@ -31,11 +31,11 @@ class CountryFieldTest {
     @Test
     fun should_not_validate_when_countryName_is_not_present_in_list_and_field_is_required() {
         // Given
-        val text = "Valhalla"
+        val country = Country("Valhalla", "VLH")
         val required = true
 
         // When
-        val (valid, message) = field.validate(text, required)
+        val (valid, message) = field.validate(country, required)
 
         // Then
         assertThat(valid).isFalse()
@@ -45,11 +45,11 @@ class CountryFieldTest {
     @Test
     fun should_not_validate_when_countryName_is_not_present_in_list_even_if_field_is_not_required() {
         // Given
-        val text = "Valhalla"
+        val country = Country("Valhalla", "VLH")
         val required = false
 
         // When
-        val (valid, message) = field.validate(text, required)
+        val (valid, message) = field.validate(country, required)
 
         // Then
         assertThat(valid).isFalse()
@@ -59,11 +59,11 @@ class CountryFieldTest {
     @Test
     fun should_validate_when_countryName_is_empty_and_field_is_not_required() {
         // Given
-        val text = ""
+        val country = null
         val required = false
 
         // When
-        val (valid, _) = field.validate(text, required)
+        val (valid, _) = field.validate(country, required)
 
         // Then
         assertThat(valid).isTrue()
@@ -72,11 +72,11 @@ class CountryFieldTest {
     @Test
     fun should_not_validate_when_countryName_is_empty_and_field_is_required() {
         // Given
-        val text = ""
+        val country = null
         val required = true
 
         // When
-        val (valid, message) = field.validate(text, required)
+        val (valid, message) = field.validate(country, required)
 
         // Then
         assertThat(valid).isFalse()

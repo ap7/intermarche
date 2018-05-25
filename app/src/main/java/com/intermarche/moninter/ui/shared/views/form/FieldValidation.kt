@@ -181,10 +181,10 @@ sealed class Field<T> {
                 }
     }
 
-    class CountryField(private val countries: List<Country>) : Field<String>() {
-        override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
+    class CountryField(private val countries: List<Country>) : Field<Country>() {
+        override fun validate(value: Country?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (countries.any { it.label == value }) {
+                if (countries.any { it == value }) {
                     Either.OK
                 } else {
                     Either(false, R.string.validation_error_country)
@@ -255,8 +255,8 @@ sealed class Field<T> {
         }
     }
 
-    class DelegatedField(private val delegate: (String?) -> Either<Boolean, Int>) : Field<String>() {
-        override fun validate(value: String?, required: Boolean): Either<Boolean, Int> = delegate(value)
+    class DelegatedField<T>(private val delegate: (T?) -> Either<Boolean, Int>) : Field<T>() {
+        override fun validate(value: T?, required: Boolean): Either<Boolean, Int> = delegate(value)
     }
 }
 

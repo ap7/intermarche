@@ -16,25 +16,16 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-            android:id="@+id/full_form_textinput_gender"
+        <com.intermarche.moninter.ui.shared.views.OptionalSpinner
+            android:id="@+id/full_form_gender_autocomplete"
+            style="@style/AppTheme.TextAppearance.EditText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_32dp"
             android:hint="@string/full_form_field_gender"
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
-            app:hintEnabled="true"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-            app:isRequired="true">
-
-            <com.intermarche.moninter.ui.shared.views.OptionsTextView
-                android:id="@+id/full_form_gender_autocomplete"
-                style="@style/AppTheme.TextAppearance.EditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-
-        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+            app:isRequired="true"/>
 
         <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
             android:id="@+id/full_form_textinput_firstname"
@@ -230,26 +221,17 @@
 
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
-        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-            android:id="@+id/full_form_textinput_country"
+
+        <com.intermarche.moninter.ui.shared.views.OptionalSpinner
+            android:id="@+id/full_form_country_autocomplete"
+            style="@style/AppTheme.TextAppearance.EditText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_32dp"
             android:hint="@string/full_form_field_country"
             android:paddingEnd="@dimen/form_horizontal_margin"
             android:paddingStart="@dimen/form_horizontal_margin"
-            app:hintEnabled="true"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-            app:isRequired="true">
-
-            <com.intermarche.moninter.ui.shared.views.OptionsTextView
-                android:id="@+id/full_form_country_autocomplete"
-                style="@style/AppTheme.TextAppearance.EditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                />
-
-        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+            app:isRequired="true"/>
 
         <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
             android:id="@+id/full_form_textinput_phone"

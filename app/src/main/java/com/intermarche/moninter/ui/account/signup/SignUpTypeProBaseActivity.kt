@@ -10,8 +10,7 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendStep2ProAccountCreationViewTag
 import com.intermarche.moninter.ui.account.configureForPostalCode
-import com.intermarche.moninter.ui.shared.views.OptionsTextView
-import com.intermarche.moninter.ui.shared.views.countryOptionsAdapter
+import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
@@ -27,7 +26,6 @@ import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
 import com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.shared.views.genderOptionsAdapter
 import com.intermarche.moninter.ui.shared.views.optInOptionsAdapter
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -43,7 +41,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
     abstract val onSuccessValidation: () -> Unit
 
     private val scrollView by bindView<ScrollView>(R.id.signup_pro_scrollview)
-    private val genderView by bindView<OptionsTextView>(R.id.signup_pro_gender_autocomplete)
+    private val genderView by bindView<OptionalSpinner>(R.id.signup_pro_gender_autocomplete)
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_lastname)
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_firstname)
     private val emailInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_email)
@@ -54,7 +52,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
     private val sublocalityInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_sublocality)
     private val cityInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_locality)
     private val postCodeInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_postcode)
-    private val countryView by bindView<OptionsTextView>(R.id.signup_pro_country_autocomplete)
+    private val countryView by bindView<OptionalSpinner>(R.id.signup_pro_country_autocomplete)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.signup_pro_textinput_phone)
 
     private val optinSms by bindView<FormRadioGroupLayout>(R.id.signup_pro_optin_sms)
@@ -81,9 +79,9 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
         formValidator.setFormRootView(scrollView)
 
         genderView.apply {
-            options = genderOptionsAdapter(viewModel.form.genders)
-            addOnOptionChangeListener { _, value -> viewModel.form.gender = value as Account.Gender? }
-            viewModel.form.gender?.let { selectOption(it) }
+            values = viewModel.form.genders.map { it to it.label }
+            addOnValueChangeListener { value -> viewModel.form.gender = value as Account.Gender? }
+            viewModel.form.gender?.let { selectedValue = it }
         }
 
         val optinValues = viewModel.form.optinValues.map { Pair(it.label, it) }
@@ -112,8 +110,8 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
         }
 
         countryView.apply {
-            options = countryOptionsAdapter(viewModel.form.countries)
-            addOnOptionChangeListener { _, value ->
+            values = viewModel.form.countries.map { it to it.label }
+            addOnValueChangeListener { value ->
                 (value as Account.Country?).let { country ->
                     viewModel.form.country = country
                     country?.let { postCodeInput.configureForPostalCode(it) }
@@ -122,7 +120,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
                 postCodeInput.validate(checkIfEmpty = false)
             }
             viewModel.form.country?.let {
-                selectOption(it)
+                selectedValue = it
                 postCodeInput.configureForPostalCode(it)
             }
         }

@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.home.view
 
 import android.app.Activity
 import android.os.Bundle
-import android.support.design.widget.Snackbar
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -27,7 +26,6 @@ import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.showStoreSelectDialog
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector

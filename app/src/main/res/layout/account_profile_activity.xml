@@ -22,25 +22,18 @@
 
 
             <!-- Gender -->
-            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-                android:id="@+id/account_profil_textinput_gender"
+
+            <com.intermarche.moninter.ui.shared.views.OptionalSpinner
+                android:id="@+id/account_profil_gender_autocomplete"
+                style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/form_vertical_margin"
                 android:hint="@string/account_profile_gender"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                app:hintEnabled="true"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-                app:isRequired="true">
+                app:isRequired="true"/>
 
-                <com.intermarche.moninter.ui.shared.views.OptionsTextView
-                    android:id="@+id/account_profil_gender_autocomplete"
-                    style="@style/AppTheme.TextAppearance.EditText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
-
-            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
             <!-- First name -->
             <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout

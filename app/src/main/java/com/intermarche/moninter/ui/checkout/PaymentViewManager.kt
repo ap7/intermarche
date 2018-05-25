@@ -12,9 +12,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.ONLINE_PAYMENT
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
-import com.intermarche.moninter.ui.shared.views.OptionsTextView
-import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-import com.intermarche.moninter.ui.shared.views.paymentOptionsAdapter
+import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
@@ -32,8 +30,7 @@ class PaymentViewManager(val view: View,
                          private val paymentCardSelectionAction: (paymentCard: PaymentCard?) -> Unit) {
 
     private val paymentScrollView by view.bindView<ScrollView>(R.id.payment_scroll_view)
-    private val paymentMethodView by view.bindView<OptionsTextView>(R.id.payment_method_spinner)
-    private val paymentMethodLayout by view.bindView<FormTextInputLayout>(R.id.payment_method_input_layout)
+    private val paymentMethodView by view.bindView<OptionalSpinner>(R.id.payment_method_spinner)
     private val paymentCardGroup by view.bindView<Group>(R.id.payment_card_group)
     private val paymentCardsLayout by view.bindView<GridLayout>(R.id.payment_cards_layout)
     private val paymentCardSeeMoreSecurityView by view.bindView<TextView>(R.id.payment_security_3d_secure_see_more)
@@ -48,20 +45,19 @@ class PaymentViewManager(val view: View,
 
     init {
         paymentMethodView.apply {
-            options = paymentOptionsAdapter(model.paymentOptions.filter {
+            values = model.paymentOptions.filter {
                 LocalFeatureFlipping.isFeatureActivated(ONLINE_PAYMENT)
                         || it.value.type != PaymentOption.Type.ONLINE
-            })
-            addOnOptionChangeListener { _, value ->
+            }.map { it to it.label }
+            addOnValueChangeListener { value ->
                 (value as UiPaymentOption?)?.let { paymentOption ->
                     paymentSelectionAction(paymentOption)
                     paymentType = paymentOption.value.type
                 }
-                paymentMethodLayout.error = null
                 updatePaymentCardsVisibility()
                 updatePaymentInfoDescription()
             }
-            defaultPaymentOption?.let { selectOption(it) }
+            defaultPaymentOption?.let { selectedValue = it }
         }
 
         paymentType = defaultPaymentOption?.value?.type

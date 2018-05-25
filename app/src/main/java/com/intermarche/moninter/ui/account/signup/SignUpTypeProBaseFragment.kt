@@ -11,13 +11,12 @@ import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.ui.shared.views.OptionsTextView
+import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field.CompanyNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.shared.views.genderOptionsAdapter
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.hideKeyboard
@@ -29,7 +28,7 @@ abstract class SignUpTypeProBaseFragment : Fragment() {
 
     abstract val onSuccessValidation: () -> Unit
 
-    private val genderView by bindView<OptionsTextView>(R.id.signup_identity_form_pro_gender_autocomplete)
+    private val genderView by bindView<OptionalSpinner>(R.id.signup_identity_form_pro_gender_autocomplete)
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_pro_textinput_lastname)
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_pro_textinput_firstname)
     private val companyNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_pro_textinput_company_name)
@@ -55,9 +54,9 @@ abstract class SignUpTypeProBaseFragment : Fragment() {
         formValidator.setFormRootView(view as ViewGroup)
 
         genderView.apply {
-            options = genderOptionsAdapter(viewModel.form.genders)
-            addOnOptionChangeListener { _, value -> viewModel.form.gender = value as Account.Gender? }
-            viewModel.form.gender?.let { selectOption(it) }
+            values = viewModel.form.genders.map { it to it.label }
+            addOnValueChangeListener { value -> viewModel.form.gender = value as Account.Gender? }
+            selectedValue = viewModel.form.gender
         }
 
         nextButton.setOnClickListener { attemptSubmit() }

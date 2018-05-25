@@ -20,10 +20,10 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.mapState
+import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.Either
@@ -141,7 +141,7 @@ class CashbackViewModel(private val userProfile: UserProfile,
 
     fun isValid(): Boolean = !isShown.get() || !isCashbackActive.get() || amountError.get() == 0
 
-    val amountField = DelegatedField { strValue ->
+    val amountField = DelegatedField<String> { strValue ->
         val isActive = isCashbackActive.get()
         val (value, errMessage) = validateAmount(strValue, isActive)
         Either(value != null, errMessage)

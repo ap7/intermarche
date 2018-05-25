@@ -16,25 +16,16 @@
         android:focusableInTouchMode="true"
         android:orientation="vertical">
 
-        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-            android:id="@+id/signup_identity_form_textinput_gender"
+        <com.intermarche.moninter.ui.shared.views.OptionalSpinner
+            android:id="@+id/signup_identity_form_gender_autocomplete"
+            style="@style/AppTheme.TextAppearance.EditText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/form_field_vertical_margin"
             android:hint="@string/signup_identity_part_field_gender"
-            android:paddingEnd="@dimen/form_horizontal_margin"
-            android:paddingStart="@dimen/form_horizontal_margin"
-            app:hintEnabled="true"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-            app:isRequired="true">
-
-            <com.intermarche.moninter.ui.shared.views.OptionsTextView
-                android:id="@+id/signup_identity_form_gender_autocomplete"
-                style="@style/AppTheme.TextAppearance.EditText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-
-        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+            android:layout_marginEnd="@dimen/form_horizontal_margin"
+            android:layout_marginStart="@dimen/form_horizontal_margin"
+            app:isRequired="true"/>
 
         <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
             android:id="@+id/signup_identity_form_textinput_firstname"

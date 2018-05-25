@@ -35,6 +35,7 @@
         <item name="dialogTheme">@style/AppTheme.Dialog</item>
         <item name="alertDialogTheme">@style/AppTheme.Dialog.Alert</item>
         <item name="android:datePickerDialogTheme">@style/AppTheme.Dialog</item>
+        <item name="android:spinnerStyle">@style/AppTheme.Spinner.Underlined</item>
     </style>
 
     <style name="AppTheme.Splash">

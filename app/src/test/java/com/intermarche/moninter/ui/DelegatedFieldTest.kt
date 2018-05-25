@@ -11,7 +11,7 @@ class DelegatedFieldTest {
     fun should_validate_when_delegate_computes_Either_OK() {
         // Given
         val delegateResult = Either.OK
-        val field = DelegatedField { delegateResult }
+        val field = DelegatedField<Any> { delegateResult }
 
         // When
         val result = field.validate("dsfkj", false)

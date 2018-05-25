@@ -3,10 +3,9 @@ package com.intermarche.moninter.ui.account.management.profile
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.ui.shared.views.OptionsTextView
+import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-import com.intermarche.moninter.ui.shared.views.genderOptionsAdapter
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.applyWithoutHintAnimation
 import com.intermarche.moninter.utils.bindView
@@ -17,7 +16,7 @@ abstract class BaseFormViewManager(view: View,
                                    genders: List<Account.Gender>,
                                    submitForm: () -> Unit) : FormViewManager {
 
-    private val genderView by view.bindView<OptionsTextView>(R.id.account_profil_gender_autocomplete)
+    private val genderView by view.bindView<OptionalSpinner>(R.id.account_profil_gender_autocomplete)
     private val firstNameView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_firstname)
     private val lastNameView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_lastname)
     private val phoneView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_phone)
@@ -26,10 +25,12 @@ abstract class BaseFormViewManager(view: View,
 
     init {
         genderView.apply {
-            options = genderOptionsAdapter(genders)
-            addOnOptionChangeListener { _, value -> form.gender = value as Account.Gender? }
-            form.gender?.let { selectOption(it) }
-            setOnFocusChangeListener { _, hasFocus -> if (hasFocus) showSubmitButton() }
+            values = genders.map { it to it.label }
+            addOnValueChangeListener { value ->
+                form.gender = value as Account.Gender?
+                showSubmitButton()
+            }
+            form.gender?.let { selectedValue = it }
         }
 
         firstNameView.applyWithoutHintAnimation {

@@ -33,4 +33,10 @@
         <attr name="drawableSpacing" format="dimension"/>
     </declare-styleable>
 
+    <declare-styleable name="OptionalSpinner">
+        <attr name="android:hint" format="string"/>
+        <attr name="isRequired"/>
+        <attr name="isEmptyAllowed" format="boolean"/>
+    </declare-styleable>
+
 </resources>

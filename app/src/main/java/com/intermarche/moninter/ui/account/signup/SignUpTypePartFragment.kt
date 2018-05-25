@@ -16,9 +16,10 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.ItmLinkSpan
-import com.intermarche.moninter.ui.shared.views.OptionsTextView
+import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
@@ -26,7 +27,6 @@ import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.shared.views.genderOptionsAdapter
 import com.intermarche.moninter.ui.shared.views.optInOptionsAdapter
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -51,7 +51,7 @@ class SignUpTypePartFragment : Fragment() {
     // Fields
     //================================================
 
-    private val genderView by bindView<OptionsTextView>(R.id.signup_identity_form_gender_autocomplete)
+    private val genderView by bindView<OptionalSpinner>(R.id.signup_identity_form_gender_autocomplete)
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_textinput_lastname)
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_textinput_firstname)
     private val phoneInput by bindView<FormTextInputLayout>(R.id.signup_identity_form_textinput_phone)
@@ -95,9 +95,9 @@ class SignUpTypePartFragment : Fragment() {
         termsOfService.text = termsOfServiceSpannable
 
         genderView.apply {
-            options = genderOptionsAdapter(viewModel.form.genders)
-            addOnOptionChangeListener { _, value -> viewModel.form.gender = value as Account.Gender? }
-            viewModel.form.gender?.let { selectOption(it) }
+            values = viewModel.form.genders.map { it to it.label }
+            addOnValueChangeListener { value -> viewModel.form.gender = value as Account.Gender? }
+            viewModel.form.gender?.let { selectedValue = it }
         }
 
         val optinValues = viewModel.form.optinValues.map { Pair(it.label, it) }
@@ -160,7 +160,7 @@ class SignUpTypePartFragment : Fragment() {
 
     private fun attemptSubmit() {
         if (formValidator.validateForm()) {
-            viewModel.createAccount(isMinimum = true)
+            disposable += viewModel.createAccount(isMinimum = true)
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.mainThread())
                     .doOnSubscribe { button.startAnimation() }

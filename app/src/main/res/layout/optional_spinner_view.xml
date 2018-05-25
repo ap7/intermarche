@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+       xmlns:tools="http://schemas.android.com/tools"
+       android:layout_width="match_parent"
+       android:layout_height="match_parent"
+       tools:orientation="vertical"
+       tools:parentTag="android.widget.LinearLayout">
+
+    <TextView
+        android:id="@+id/hint"
+        style="@style/AppTheme.TextAppearance.Legend"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:layout_marginStart="@dimen/value_4dp"
+        android:visibility="invisible"
+        tools:text="This is a hint"
+        tools:visibility="visible"/>
+
+    <Spinner
+        android:id="@+id/spinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:listitem="@layout/simple_spinner_item"/>
+
+    <TextView
+        android:id="@+id/error"
+        style="@style/TextAppearance.AppCompat.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/value_4dp"
+        android:textColor="@android:color/holo_red_dark"
+        android:visibility="invisible"
+        tools:text="This is an error"
+        tools:visibility="visible"/>
+
+</merge>

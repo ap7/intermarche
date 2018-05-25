@@ -3,9 +3,12 @@ package com.intermarche.moninter.core.product
 import com.intermarche.moninter.core.product.Sort.DEFAULT
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+import com.intermarche.moninter.ui.shared.views.product.filter.UiFilter
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
+import com.intermarche.moninter.ui.shared.views.product.filter.toUiModel
 
 /**
  * For now, consider that the unique identifier of a filter is its id.
@@ -13,14 +16,27 @@ import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 private val Query.Filter.uniqueIdentifier: Int
     get() = this.id
 
-fun List<UiFilterGroup>.applySelections(selectedFilters: List<Query.Filter>) = apply {
-        flatMap { it.filters }.forEach { uiFilter ->
-            selectedFilters.find { it.uniqueIdentifier == uiFilter.filter.uniqueIdentifier }?.run {
-                uiFilter.isSelected = true
-                uiFilter.filter.lastUpdateTimeStamp = lastUpdateTimeStamp
-            }
+fun List<UiFilterGroup>.applySelections(selectedFilters: List<Query.Filter>): List<UiFilterGroup> = map { uiFilterGroup ->
+    uiFilterGroup.copy(filters = uiFilterGroup.computeGroupWithSelection(selectedFilters.filter { it.type == uiFilterGroup.type }))
+}
 
+private fun UiFilterGroup.computeGroupWithSelection(selectedFilters: List<Filter>): List<UiFilter> {
+    if (selectedFilters.isEmpty()) return this.filters
+
+    val addedFilters = mutableListOf<UiFilter>()
+
+    selectedFilters.forEach { selectedFilter ->
+        // For each pre-selected filter, select the matching uiFilter or create a new one (and add it to addedFilters)
+        val matchingFilter = filters.find { it.filter.uniqueIdentifier == selectedFilter.uniqueIdentifier }
+                ?: selectedFilter.toUiModel().also { addedFilters.add(it) }
+
+        matchingFilter.run {
+            isSelected = true
+            filter.lastUpdateTimeStamp = selectedFilter.lastUpdateTimeStamp
         }
+    }
+
+    return this.filters + addedFilters
 }
 
 fun List<UiFilterGroup>.toSelectedFilters() = flatMap { it.filters }.filter { it.isSelected }.map { it.filter }.sortedByDescending { it.lastUpdateTimeStamp }

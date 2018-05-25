@@ -14,7 +14,8 @@ fun Collection<Query.Filter>.toUiModel(mode: Mode): List<UiFilterGroup> {
                 add(UiFilterGroup(id = name,
                                   name = name,
                                   filters = filters.map { it.toUiModel() },
-                                  color = type.toColor()))
+                                  color = type.toColor(),
+                                  type = type))
             }
         }
     }).toList()
@@ -24,7 +25,7 @@ enum class Mode {
     SEARCH, CATEGORY
 }
 
-private fun Query.Filter.toUiModel() = UiFilter(
+fun Query.Filter.toUiModel() = UiFilter(
         filter = this,
         name = name,
         quantityLabel = "($productCount)",

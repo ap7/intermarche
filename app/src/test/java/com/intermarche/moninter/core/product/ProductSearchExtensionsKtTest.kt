@@ -71,12 +71,12 @@ class ProductSearchExtensionsKtTest {
                         UiFilter(b1, "filter1", "desc1", "3 produits", false),
                         UiFilter(b2, "filter2", "desc2", "4 produits", false),
                         UiFilter(b3, "filter3", "desc3", "5 produits", false)
-                )),
+                ), type = BRAND),
                 UiFilterGroup(1, 1, listOf(
                         UiFilter(c1, "filter4", "desc1", "3 produits", false),
                         UiFilter(c2, "filter5", "desc2", "4 produits", false),
                         UiFilter(c3, "filter6", "desc3", "5 produits", false)
-                ))
+                ), type = CATEGORY)
         )
         val whatWasSelected = listOf(b1)
 
@@ -107,12 +107,12 @@ class ProductSearchExtensionsKtTest {
                         UiFilter(b1, "filter1", "desc1", "3 produits", false),
                         UiFilter(b2, "filter2", "desc2", "4 produits", false),
                         UiFilter(b3, "filter3", "desc3", "5 produits", false)
-                )),
+                ), type = BRAND),
                 UiFilterGroup(1, 1, listOf(
                         UiFilter(c1, "filter4", "desc1", "3 produits", false),
                         UiFilter(c2, "filter5", "desc2", "4 produits", false),
                         UiFilter(c3, "filter6", "desc3", "5 produits", false)
-                ))
+                ), type = CATEGORY)
         )
         val whatWasSelected = listOf(b1.copy(productCount = 190283)) // product count does not match
 
@@ -133,5 +133,31 @@ class ProductSearchExtensionsKtTest {
         assertThat(selectedFilters[1].filters).withPredicates().contains {
             it is UiFilter && !it.isSelected
         }
+    }
+
+    @Test
+    fun should_map_with_selection_keep_old_selected_filters_when_they_are_no_more_present_in_new_set() {
+        // Given
+        val filters = listOf(
+                UiFilterGroup(1, 1, listOf(
+                        UiFilter(b3, "filter3", "desc3", "5 produits", false)
+                ), type = BRAND),
+                UiFilterGroup(1, 1, listOf(
+                        UiFilter(c1, "filter4", "desc1", "3 produits", false),
+                        UiFilter(c2, "filter5", "desc2", "4 produits", false),
+                        UiFilter(c3, "filter6", "desc3", "5 produits", false)
+                ), type = CATEGORY)
+        )
+        val whatWasSelected = listOf(b1, b2, b3) // b1 and b2 do not belong to the new filters !!!
+
+        // When
+        val selectedFilters = filters.applySelections(whatWasSelected)
+
+        // Then
+        assertThat(selectedFilters).hasSize(2)
+        assertThat(selectedFilters[0].filters).withPredicates().contains { it is UiFilter && it.filter == b1 && it.isSelected }
+        assertThat(selectedFilters[0].filters).withPredicates().contains { it is UiFilter && it.filter == b2 && it.isSelected }
+        assertThat(selectedFilters[0].filters).withPredicates().contains { it is UiFilter && it.filter == b3 && it.isSelected }
+
     }
 }

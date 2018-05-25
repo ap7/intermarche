@@ -146,13 +146,12 @@
         <item name="itm_spinner_width">2dp</item>
     </style>
 
-    <style name="AppTheme.Button.Loading.Borderless" parent="AppTheme.Button.Loading">
+    <style name="AppTheme.Button.Loading.Borderless">
         <item name="android:foreground">?attr/selectableItemBackgroundBorderless</item>
         <item name="android:background">@color/transparent</item>
         <item name="itm_spinner_color">@color/intermarche_red</item>
         <item name="android:textColor">@color/intermarche_red</item>
     </style>
-
 
     <style name="AppTheme.SpinnerItem" parent="@style/Widget.AppCompat.TextView.SpinnerItem">
         <item name="android:textAppearance">@style/AppTheme.TextAppearance</item>

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.order
+package com.intermarche.moninter.ui.shared.views.product
 
 import android.view.View
 import android.widget.ImageView

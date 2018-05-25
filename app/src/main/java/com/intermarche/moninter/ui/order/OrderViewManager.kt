@@ -8,16 +8,20 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.decorateLabel
 import com.intermarche.moninter.core.decoratePrice
 import com.intermarche.moninter.core.decoratePriceBeforeDiscount
-import com.intermarche.moninter.core.quantityLabel
+import com.intermarche.moninter.core.formatQuantity
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
+import com.intermarche.moninter.core.toMeasureUnit
 import com.intermarche.moninter.core.toStatusColorRes
 import com.intermarche.moninter.core.toStatusLabel
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
 import com.intermarche.moninter.domain.order.isActive
-import com.intermarche.moninter.domain.product.computePrice
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.resolveQuantity
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.shared.views.product.ReadOnlyProductView
+import com.intermarche.moninter.ui.shared.views.product.UiReadOnlyProduct
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
@@ -101,7 +105,7 @@ fun OrderPlaced.toProductList(locale: Locale = Locale.getDefault(),
                               resources: AndroidResources): List<UiReadOnlyProduct> = items.map { it.toProduct(locale, currency, resources) }
 
 fun OrderPlaced.Item.toProduct(locale: Locale, currency: Currency, resources: AndroidResources): UiReadOnlyProduct {
-    return UiReadOnlyProduct(product = product,
+    return UiReadOnlyProduct(product = null,
                              description = decorateLabel,
                              imageUrl = imageUrl,
                              totalPriceLabel = decorateTotalPrice(resources, locale, currency),
@@ -127,15 +131,18 @@ internal fun OrderPlaced.toCreationDateTimeLabel(locale: Locale = Locale.getDefa
     return creationDateTime.format(dateTimeFormatter.withLocale(locale)).capitalize()
 }
 
-fun OrderPlaced.Item.getQuantityLabel(locale: Locale): String = product?.let { quantityLabel(it, quantityIncrementCount, locale) }
-        ?: quantityIncrementCount.toString()
+fun OrderPlaced.Item.getQuantityLabel(locale: Locale): String = when (type) {
+    Product.ProductType.PVI -> formatQuantity(resolveQuantity(firstQuantityIncrement, quantityIncrement, quantityIncrementCount), type, type.toMeasureUnit(), locale)
+    Product.ProductType.PPV, Product.ProductType.PUV, Product.ProductType.PUP, Product.ProductType.PU -> quantityIncrementCount.toString()
+}
 
-val OrderPlaced.Item.decorateLabel: CharSequence
+val OrderPlaced.Item.decorateLabel
+        : CharSequence
     get() = decorateLabel(label, brand)
 
-fun OrderPlaced.Item.decorateTotalPrice(resources: AndroidResources, locale: Locale, currency: Currency): Spannable {
-    return decoratePrice(product?.computePrice(quantityIncrementCount)
-                                                               ?: price, locale, currency, resources, product)
+fun OrderPlaced.Item.decorateTotalPrice(resources: AndroidResources, locale: Locale, currency: Currency)
+        : Spannable {
+    return decoratePrice(amountPaid, locale, currency, resources, null)
 }
 
 fun OrderPlaced.Item.decoratePriceBeforeDiscount(locale: Locale, currency: Currency): Spannable? {

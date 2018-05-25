@@ -30,6 +30,7 @@ import org.mockito.BDDMockito
 import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoMoreInteractions
+import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZoneId
@@ -265,6 +266,107 @@ class LoyaltyViewModelTest {
         verify(loyaltyRepository, once()).getLoyaltyInfos(eq("number1"), any(), any(), any(now()))
         verify(loyaltyRepository, once()).getLoyaltyInfos(eq("number2"), any(), any(), any(now()))
     }
+
+    /* *********************************************
+     * Rules on showing/not showing fullscreen card
+     * *********************************************/
+
+    @Test
+    fun should_not_show_fullscreen_card_when_user_has_no_card() {
+        // Given
+        given(userProfile.hasLoyaltyCard()).willReturn(false)
+        val isLandscape = true
+
+        // When
+        val should = viewModel.shouldShowFullScreenCardOnCreate(isLandscape)
+
+        // Then
+        assertThat(should).isFalse()
+    }
+
+    @Test
+    fun should_not_show_fullscreen_card_when_it_is_not_landscape_and_not_even_check_profile() {
+        // Given
+        val isLandscape = false
+
+        // When
+        val should = viewModel.shouldShowFullScreenCardOnCreate(isLandscape)
+
+        // Then
+        assertThat(should).isFalse()
+        verifyZeroInteractions(userProfile)
+    }
+
+    @Test
+    fun should_show_fullscreen_card_when_it_is_landscape_and_user_has_card() {
+        // Given
+        given(userProfile.hasLoyaltyCard()).willReturn(true)
+        val isLandscape = true
+
+        // When
+        val should = viewModel.shouldShowFullScreenCardOnCreate(isLandscape)
+
+        // Then
+        assertThat(should).isTrue()
+    }
+
+    @Test
+    fun should_not_reshow_fullscreen_when_screen_was_shown_on_portrait_then_back_to_landscape() {
+        // Given
+        given(userProfile.hasLoyaltyCard()).willReturn(true)
+        val isLandscape = true
+        val listener = mock<Listener>()
+        viewModel.listener = listener
+
+        // When
+        viewModel.onClickMiniatureCard()
+        verify(listener, once()).onShowFullScreenCard()
+        val should = viewModel.shouldShowFullScreenCardOnCreate(isLandscape)
+
+        // Then
+        assertThat(should).isFalse()
+    }
+
+    @Test
+    fun should_reshow_fullscreen_when_screen_was_shown_on_landscape_then_portrait_then_landscape_again() {
+        // Given
+        given(userProfile.hasLoyaltyCard()).willReturn(true)
+        val listener = mock<Listener>()
+        viewModel.listener = listener
+
+        // When
+        val should1 = viewModel.shouldShowFullScreenCardOnCreate(isLandscape = true)
+        val should2 = viewModel.shouldShowFullScreenCardOnCreate(isLandscape = false)
+        val should3 = viewModel.shouldShowFullScreenCardOnCreate(isLandscape = true)
+
+        // Then
+        assertThat(should1).isTrue()
+        assertThat(should2).isFalse()
+        assertThat(should3).isTrue()
+    }
+
+    @Test
+    fun should_reshow_fullscreen_when_screen_was_shown_after_click() {
+        // Given
+        given(userProfile.hasLoyaltyCard()).willReturn(true)
+        val listener = mock<Listener>()
+        viewModel.listener = listener
+
+        // When
+        val should1 = viewModel.shouldShowFullScreenCardOnCreate(isLandscape = false)
+        viewModel.onClickMiniatureCard()
+        val should2 = viewModel.shouldShowFullScreenCardOnCreate(isLandscape = false)
+        val should3 = viewModel.shouldShowFullScreenCardOnCreate(isLandscape = true)
+
+        // Then
+        assertThat(should1).isFalse()
+        assertThat(should2).isFalse()
+        assertThat(should3).isTrue()
+    }
+
+    /* *********************************************
+     * Helpers
+     * *********************************************/
 
     private fun createLoyaltyState(loyaltyNumber: String = "1234567890123456789",
                                    storeId: String = "12345",

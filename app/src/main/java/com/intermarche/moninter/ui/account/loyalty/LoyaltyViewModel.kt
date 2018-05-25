@@ -63,26 +63,39 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     val storeSummary = ObservableField<LoyaltyStoreSummaryViewModel>()
 
+    private var fullScreenWasShown = false
+
     fun onShowAdvantages() {
         listener?.onShowAdvantages()
     }
 
-    fun showFullScreen() {
-        listener?.onShowFullScreen()
+    fun onClickMiniatureCard() {
+        listener?.onShowFullScreenCard()?.also {
+            fullScreenWasShown = true
+        }
     }
 
     data class ResetViewModel(val balance: String, val ceilingDate: String, val updateDate: String)
-
 
     interface Listener {
         fun onShowAdvantages()
         fun onLinkLoyalty()
         fun onCreateLoyalty()
         fun onGotoStoreSummary(store: Store)
-        fun onShowFullScreen()
+        fun onShowFullScreenCard()
         fun onDataChanged(hasData: Boolean)
     }
 
+    /* *********************************************
+     * Show / Hide card
+     * *********************************************/
+
+    fun shouldShowFullScreenCardOnCreate(isLandscape: Boolean): Boolean = when {
+        !isLandscape -> false
+        !userProfile.hasLoyaltyCard() -> false
+        fullScreenWasShown -> false
+        else -> true
+    }.also { fullScreenWasShown = it }
 
     /* *********************************************
      * Lifecycle

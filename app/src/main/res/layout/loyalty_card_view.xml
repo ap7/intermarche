@@ -8,7 +8,7 @@
 
     <ImageView
         android:id="@+id/kiwi_bg"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:adjustViewBounds="true"
         android:importantForAccessibility="no"
@@ -23,30 +23,14 @@
         android:id="@+id/kiwi_white_square"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:layout_margin="@dimen/value_24dp"
         android:background="@color/white"
         android:importantForAccessibility="no"
         app:layout_constraintBottom_toBottomOf="@+id/kiwi_bg"
         app:layout_constraintEnd_toEndOf="@+id/kiwi_bg"
-        app:layout_constraintHeight_percent="0.8"
         app:layout_constraintStart_toStartOf="@+id/kiwi_bg"
         app:layout_constraintTop_toTopOf="@+id/kiwi_bg"
-        app:layout_constraintWidth_percent="0.8"
         />
-
-    <com.intermarche.moninter.ui.shared.views.BarcodeView
-        android:id="@+id/kiwi_barcode"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginEnd="@dimen/value_16dp"
-        android:layout_marginStart="@dimen/value_16dp"
-        android:contentDescription="@string/loyalty_barcode_content_desc"
-        android:importantForAccessibility="yes"
-        app:layout_constraintBottom_toTopOf="@+id/kiwi_code"
-        app:layout_constraintDimensionRatio="3"
-        app:layout_constraintEnd_toEndOf="@+id/kiwi_white_square"
-        app:layout_constraintStart_toStartOf="@+id/kiwi_white_square"
-        app:layout_constraintTop_toBottomOf="@+id/kiwi_lastname"
-        app:layout_constraintVertical_bias=".1"/>
 
     <TextView
         android:id="@+id/kiwi_firstname"
@@ -54,7 +38,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/value_16dp"
-        android:layout_marginTop="@dimen/value_16dp"
+        android:layout_marginTop="@dimen/value_8dp"
         android:maxLines="1"
         app:layout_constraintStart_toStartOf="@+id/kiwi_barcode"
         app:layout_constraintTop_toTopOf="@+id/kiwi_white_square"
@@ -73,6 +57,7 @@
         tools:text="Termarché"
         />
 
+
     <TextView
         android:id="@+id/kiwi_code"
         style="@style/AppTheme.TextAppearance.Title.H1"
@@ -86,5 +71,22 @@
         app:layout_constraintTop_toBottomOf="@+id/kiwi_barcode"
         tools:text="1234567890"
         />
+
+    <com.intermarche.moninter.ui.shared.views.BarcodeView
+        android:id="@+id/kiwi_barcode"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginEnd="@dimen/value_16dp"
+        android:layout_marginStart="@dimen/value_16dp"
+        android:contentDescription="@string/loyalty_barcode_content_desc"
+        android:importantForAccessibility="yes"
+        app:layout_constraintBottom_toTopOf="@+id/kiwi_code"
+        app:layout_constraintEnd_toEndOf="@+id/kiwi_white_square"
+        app:layout_constraintStart_toStartOf="@+id/kiwi_white_square"
+        app:layout_constraintTop_toBottomOf="@+id/kiwi_lastname"
+        android:maxHeight="@dimen/value_64dp"
+        app:layout_constraintDimensionRatio="4"
+        />
+
 
 </android.support.constraint.ConstraintLayout>

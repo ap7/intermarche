@@ -77,7 +77,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         val needStoreUpdatedNotification = intent.getBooleanExtra(NEED_STORE_UPDATED_NOTIFICATION, false)
         if (needStoreUpdatedNotification && savedInstanceState == null) showStoreUpdatedDialog()
 
-        if (isLandscape) showFullScreen()
+        if (viewModel.shouldShowFullScreenCardOnCreate(isLandscape)) showFullScreen()
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -144,7 +144,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     override fun onGotoStoreSummary(store: Store) = goTo(StoreDetailActivity.createIntent(this, store, LOYALTY))
 
-    override fun onShowFullScreen() = showFullScreen()
+    override fun onShowFullScreenCard() = showFullScreen()
 
     override fun onDataChanged(hasData: Boolean) = invalidateOptionsMenu()
 

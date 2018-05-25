@@ -33,15 +33,6 @@
                 android:orientation="vertical"
                 android:showDividers="middle|end">
 
-                <me.zhanghai.android.materialprogressbar.MaterialProgressBar
-                    android:id="@+id/loyalty_loading_progress"
-                    style="@style/AppTheme.Progress.Horizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:indeterminate="true"
-                    visible="@{model.isLoading}"
-                    tools:visibility="gone"/>
-
                 <include
                     layout="@layout/loyalty_balance"
                     bind:model="@{model}"/>
@@ -76,6 +67,15 @@
             android:layout_gravity="center"
             tools:visibility="gone"
             />
+
+        <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+            android:id="@+id/loyalty_loading_progress"
+            style="@style/AppTheme.Progress.Horizontal"
+            android:indeterminate="true"
+            visible="@{model.isLoading}"
+            tools:visibility="visible"
+            bind:layout_anchor="@id/toolbar"
+            bind:layout_anchorGravity="bottom"/>
 
     </android.support.design.widget.CoordinatorLayout>
 

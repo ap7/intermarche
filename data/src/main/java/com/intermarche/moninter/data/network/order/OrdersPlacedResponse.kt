@@ -43,9 +43,12 @@ data class OrdersPlacedResponse(@SerializedName("commandes") val orders: List<Or
                 @SerializedName("infoProduit") val product: ProductJson?,
                 @SerializedName("libelle") val label: String,
                 @SerializedName("marque") val brand: String,
+                @SerializedName("typeProduit") val productType: ProductJson.ProductTypeJson,
                 @SerializedName("prix") val price: Double,
-                @SerializedName("quantite") val quantity: Int
-        )
+                @SerializedName("pviIncrement") val quantityIncrement: Int,
+                @SerializedName("poidsMinimum") val firstQuantityIncrement: Int,
+                @SerializedName("quantite") val quantityIncrementCount: Int,
+                @SerializedName("montant") val amountPaid: Double)
     }
 }
 

@@ -11,8 +11,8 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.decoratePrice
 import com.intermarche.moninter.ui.cart.decoratePriceBeforeDiscount
-import com.intermarche.moninter.ui.order.ReadOnlyProductView
-import com.intermarche.moninter.ui.order.UiReadOnlyProduct
+import com.intermarche.moninter.ui.shared.views.product.ReadOnlyProductView
+import com.intermarche.moninter.ui.shared.views.product.UiReadOnlyProduct
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate

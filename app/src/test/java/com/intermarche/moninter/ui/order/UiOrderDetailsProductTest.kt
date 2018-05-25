@@ -7,7 +7,6 @@ import android.text.style.RelativeSizeSpan
 import android.text.style.StrikethroughSpan
 import android.text.style.StyleSpan
 import com.google.common.truth.Truth
-import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.domain.product.Product
@@ -118,9 +117,9 @@ class UiOrderDetailsProductTest {
     @Test
     fun should_format_quantity_label_pvi_when_quantity_greater_than_ratio() {
         //given
-        val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PVI,
-                                                                                   firstQuantityIncrement = 500,
-                                                                                   quantityIncrement = 250),
+        val item = orderProductItem.copy(type = Product.ProductType.PVI,
+                                         firstQuantityIncrement = 500,
+                                         quantityIncrement = 250,
                                          quantityIncrementCount = 5)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1,5kg")
@@ -129,9 +128,9 @@ class UiOrderDetailsProductTest {
     @Test
     fun should_format_quantity_label_pvi_when_quantity_less_than_ratio() {
         //given
-        val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PVI,
-                                                                                   firstQuantityIncrement = 500,
-                                                                                   quantityIncrement = 250),
+        val item = orderProductItem.copy(type = Product.ProductType.PVI,
+                                         firstQuantityIncrement = 500,
+                                         quantityIncrement = 250,
                                          quantityIncrementCount = 1)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("500g")
@@ -140,9 +139,9 @@ class UiOrderDetailsProductTest {
     @Test
     fun should_format_quantity_label_pvi_when_quantity_equals_ratio() {
         //given
-        val item = orderProductItem.copy(product = productData.domain.product.copy(type = Product.ProductType.PVI,
-                                                                                   firstQuantityIncrement = 500,
-                                                                                   quantityIncrement = 250),
+        val item = orderProductItem.copy(type = Product.ProductType.PVI,
+                                         firstQuantityIncrement = 500,
+                                         quantityIncrement = 250,
                                          quantityIncrementCount = 3)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1kg")
@@ -159,12 +158,11 @@ class UiOrderDetailsProductTest {
     @Test
     fun should_format_price() {
         //given
-        val item = orderProductItem.copy(product = productData.domain.product.copy(initialPrice = 35.30, benefits = emptyList()),
-                                         quantityIncrementCount = 2)
+        val item = orderProductItem.copy(amountPaid = 216.15)
         //when
         val decoratePrice = item.decorateTotalPrice(resources, Locale.FRANCE, currency)
         //then
-        Truth.assertThat(decoratePrice.toString()).isEqualTo("70,60 €")
+        Truth.assertThat(decoratePrice.toString()).isEqualTo("216,15 €")
     }
 
     @Test
@@ -182,8 +180,7 @@ class UiOrderDetailsProductTest {
     @Test
     fun should_not_apply_size_span_to_fraction_portion_of_price() {
         //given
-        val item = orderProductItem.copy(product = productData.domain.product.copy(initialPrice = 35.30),
-                                         quantityIncrementCount = 1)
+        val item = orderProductItem.copy(amountPaid = 35.30)
         val decimalSeparatorIndex = 2
         //when
         val decoratePrice = item.decorateTotalPrice(resources, Locale.FRANCE, currency)
@@ -191,18 +188,6 @@ class UiOrderDetailsProductTest {
         val styleSpan = decoratePrice.getSpans(decimalSeparatorIndex, decoratePrice.length, RelativeSizeSpan::class.java)
         Truth.assertThat((styleSpan.size)).isEqualTo(0)
     }
-
-    @Test
-    fun should_apply_color_span_to_price_when_it_is_discount() {
-        //given
-        val item = orderProductItem.copy(product = productData.domain.product.copy(benefits = listOf(mock())))
-        //when
-        val decoratePrice = item.decorateTotalPrice(resources, Locale.FRANCE, currency)
-        //then
-        val styleSpan = decoratePrice.getSpans(0, decoratePrice.length, ForegroundColorSpan::class.java)
-        Truth.assertThat((styleSpan[0].foregroundColor)).isEqualTo(resources.getColor(R.color.intermarche_red))
-    }
-
     @Test
     fun should_not_apply_color_span_to_price_when_no_benefits() {
         //given

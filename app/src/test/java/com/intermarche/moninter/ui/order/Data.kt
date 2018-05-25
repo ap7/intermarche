@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.order
 
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.Status
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.Store
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
@@ -21,8 +22,12 @@ class Data {
                 product = null,
                 label = "A long long label",
                 brand = "ABrand",
+                type = Product.ProductType.PU,
                 price = 43.23,
-                quantityIncrementCount = 5)
+                firstQuantityIncrement = 1,
+                quantityIncrement = 1,
+                quantityIncrementCount = 5,
+                amountPaid = 216.15)
 
         val store = OrderPlaced.StoreInfo(storeId = "storeId",
                                           address = "34 rue du chemin pourpre",

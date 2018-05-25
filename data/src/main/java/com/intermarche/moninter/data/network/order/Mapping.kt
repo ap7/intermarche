@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.order
 import com.intermarche.moninter.data.network.order.OrdersPlacedResponse.OrderPlacedJson
 import com.intermarche.moninter.data.network.order.OrdersPlacedResponse.OrderPlacedJson.TimeSlotJson
 import com.intermarche.moninter.data.network.product.toProduct
+import com.intermarche.moninter.data.network.product.toType
 import com.intermarche.moninter.data.network.store.firstWord
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption
@@ -56,8 +57,12 @@ internal fun OrderPlacedJson.ItemJson.toItem(): OrderPlaced.Item {
             product = product?.toProduct(),
             label = label,
             brand = brand,
+            type = productType.toType(),
             price = price,
-            quantityIncrementCount = quantity
+            firstQuantityIncrement = firstQuantityIncrement,
+            quantityIncrement = quantityIncrement,
+            quantityIncrementCount = quantityIncrementCount,
+            amountPaid = amountPaid
     )
 }
 

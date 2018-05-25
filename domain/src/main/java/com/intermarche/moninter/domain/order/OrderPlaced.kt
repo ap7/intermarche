@@ -32,8 +32,12 @@ data class OrderPlaced(
                     val product: Product?,
                     val label: String,
                     val brand: String?,
+                    val type: Product.ProductType,
                     val price: Double,
-                    val quantityIncrementCount: Int) : Parcelable
+                    val firstQuantityIncrement: Int,
+                    val quantityIncrement: Int,
+                    val quantityIncrementCount: Int,
+                    val amountPaid: Double) : Parcelable
 
     @Parcelize
     data class TimeSlot(val start: ZonedDateTime, val end: ZonedDateTime) : Parcelable {

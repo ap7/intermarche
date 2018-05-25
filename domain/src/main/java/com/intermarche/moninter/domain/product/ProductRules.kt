@@ -39,4 +39,6 @@ val Product.price: Double
 val Product.hasUnitDiscount: Boolean
     get() = price != initialPrice
 
-fun Product.getQuantity(incrementCount: Int) = if (incrementCount == 0) 0 else firstQuantityIncrement + (quantityIncrement * (incrementCount - 1))
+fun Product.getQuantity(incrementCount: Int) = resolveQuantity(firstQuantityIncrement, quantityIncrement, incrementCount)
+
+fun resolveQuantity(firstQuantityIncrement: Int, quantityIncrement: Int, incrementCount: Int) = if (incrementCount == 0) 0 else firstQuantityIncrement + (quantityIncrement * (incrementCount - 1))

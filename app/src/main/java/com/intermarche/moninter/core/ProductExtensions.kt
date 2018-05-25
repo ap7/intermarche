@@ -23,11 +23,13 @@ import java.util.Locale
 import com.intermarche.moninter.core.currency as defaultCurrency
 
 val Product.measureUnit: String?
-    get() = when (type) {
-        Product.ProductType.PU -> null
-        Product.ProductType.PVI, Product.ProductType.PUP, Product.ProductType.PPV -> "g"
-        Product.ProductType.PUV -> "ml"
-    }
+    get() = type.toMeasureUnit()
+
+fun Product.ProductType.toMeasureUnit(): String? = when (this) {
+    Product.ProductType.PU -> null
+    Product.ProductType.PVI, Product.ProductType.PUP, Product.ProductType.PPV -> "g"
+    Product.ProductType.PUV -> "ml"
+}
 
 val Product.decorateLabel: CharSequence
     get() = decorateLabel(label, brand)

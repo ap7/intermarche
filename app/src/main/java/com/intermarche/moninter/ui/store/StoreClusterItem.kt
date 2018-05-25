@@ -23,8 +23,8 @@ data class StoreClusterItem(val store: StoreCellLayout.Model) : ClusterItem {
     override fun getPosition() = _position
 }
 
-val ICON_STORE = Icon(drawable = R.drawable.marker_store,
-                      anchor = Icon.Anchor.CENTER,
+val ICON_STORE = Icon(drawable = R.drawable.marker_store_not_selected,
+                      anchor = Icon.Anchor.BOTTOM_CENTER,
                       isVectorDrawable = true)
 val ICON_STORE_SELECTED = Icon(drawable = R.drawable.marker_store_selected,
                                anchor = Icon.Anchor.BOTTOM_CENTER,

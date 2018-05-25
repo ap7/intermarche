@@ -68,7 +68,7 @@ class UsualProductsViewModelTest {
         ItmSchedulers.initForTests()
         shoppingCart = MemoryShoppingCart(emptyList())
 
-        given(usualProductsRepository.usualProducts(any(), any()))
+        given(usualProductsRepository.usualProducts(any()))
                 .willAnswer { Single.just(listOf(product)) }
 
         given(productCategoryRepository.observeUniverses())
@@ -111,7 +111,7 @@ class UsualProductsViewModelTest {
     @Test
     fun should_be_in_empty_state_when_no_usual_products() {
         //given
-        given(usualProductsRepository.usualProducts(any(), any()))
+        given(usualProductsRepository.usualProducts(any()))
                 .willAnswer { Single.just(emptyList<Product>()) }
         //when
         viewModel.initContent()
@@ -144,7 +144,7 @@ class UsualProductsViewModelTest {
     @Test
     fun should_be_in_error_state_when_error() {
         //given
-        given(usualProductsRepository.usualProducts(any(), any()))
+        given(usualProductsRepository.usualProducts(any()))
                 .willAnswer { Single.error<List<Product>>(Exception()) }
         //when
         viewModel.initContent()
@@ -239,7 +239,7 @@ class UsualProductsViewModelTest {
     fun should_expand_view_keep_track_of_expanded_product() {
         //given
         val product = product.copy(ean13 = "newProductId", initialPrice = 5.0, type = PU)
-        given(usualProductsRepository.usualProducts(any(), any()))
+        given(usualProductsRepository.usualProducts(any()))
                 .willAnswer { Single.just(listOf(product)) }
         viewModel.initContent()
 
@@ -255,7 +255,7 @@ class UsualProductsViewModelTest {
     fun should_collapse_view_keep_track_of_collapsed_product() {
         //given
         val product = product.copy(ean13 = "newProductId", initialPrice = 5.0, type = PU)
-        given(usualProductsRepository.usualProducts(any(), any()))
+        given(usualProductsRepository.usualProducts(any()))
                 .willAnswer { Single.just(listOf(product)) }
         viewModel.initContent()
 

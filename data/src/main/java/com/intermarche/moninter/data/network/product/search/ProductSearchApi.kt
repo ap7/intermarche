@@ -16,9 +16,8 @@ interface ProductSearchApi {
     fun search(@Path("storeId") storeId: String,
                @Body body: ProductSearchRequestJson): Single<ProductsSearchResponseJson>
 
-    @GET("produits/v2/consommateurs/{accountId}/pdvs/{storeId}/produits-favoris")
-    fun usualProducts(@Path("accountId") accountId: String,
-                      @Path("storeId") storeId: String): Single<List<ProductJson>>
+    @GET("produits/v2/consommateurs/{accountId}/produits-favoris")
+    fun usualProducts(@Path("accountId") accountId: String): Single<List<ProductJson>>
 
     @GET("produits/v1/pdvs/{storeId}/boutiques")
     fun shopsLight(@Path("storeId") storeId: String): Single<ShopsLightJson>

@@ -15,7 +15,7 @@ import org.threeten.bp.ZonedDateTime
 
 
 class MemoryProductSearchRepository() : ProductSearchRepository {
-    override fun usualProducts(accountId: String, storeId: String): Single<List<Product>> {
+    override fun usualProducts(accountId: String): Single<List<Product>> {
         return Single.just(listOf())
     }
 

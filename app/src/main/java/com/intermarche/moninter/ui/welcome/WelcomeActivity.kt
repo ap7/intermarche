@@ -12,6 +12,7 @@ import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signin.SignInViewModel
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
+import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
@@ -63,6 +64,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
         }
         startShoppingButton.setOnClickListener { startShopping() }
 
+        if (viewModel.shouldShowOnboarding()) goTo(OnboardingActivity.createIntent(this@WelcomeActivity))
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

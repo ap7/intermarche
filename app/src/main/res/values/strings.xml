@@ -886,7 +886,7 @@ VOTRE CARTE</item>
     <string name="onboarding_step1_title">Votre aide est précieuse !</string>
     <string name="onboarding_step1_text"><![CDATA[
         Grâce à vous, nous allons pouvoir améliorer la nouvelle application de courses Intermarché. Suivez le guide, on vous explique tout dans les écrans qui vont suivre.
-        <br/><br/><b>Astuce :</b> retrouvez ce tutoriel à tout moment dans l\'onglet "Compte", rubrique « Bêta test ».]]></string>
+        <br/><br/><b>Astuce :</b> retrouvez ce tutoriel à tout moment dans l\'onglet \"Compte\", rubrique « Bêta test ».]]></string>
 
     <string name="onboarding_step2_toolbar_title">Répondez à nos questions</string>
     <string name="onboarding_step2_title">Faites vos courses et laissez-vous guider !</string>

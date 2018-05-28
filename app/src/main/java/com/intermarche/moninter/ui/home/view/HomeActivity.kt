@@ -80,8 +80,6 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         injector.appComponent().inject(this)
         setSupportActionBar(findViewById(R.id.home_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
-
-        if (viewModel.shouldStartOnboarding()) goTo(OnboardingActivity.createIntent(this@HomeActivity))
     }
 
     override fun onResume() {
@@ -175,5 +173,4 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         tagManager.sendShowProspectus(uiProspectus.name)
         openCustomTab(uiProspectus.catalogUrl)
     }
-
 }

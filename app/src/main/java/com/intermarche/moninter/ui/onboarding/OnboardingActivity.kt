@@ -13,9 +13,11 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
 import com.pixelcan.inkpageindicator.InkPageIndicator
+import javax.inject.Inject
 
 
 class OnboardingActivity: BaseActivity(R.layout.onboarding_activity) {
@@ -34,6 +36,8 @@ class OnboardingActivity: BaseActivity(R.layout.onboarding_activity) {
     private val actionButton by bindView<Button>(R.id.onboarding_action_button)
     private val skipButton by bindView<Button>(R.id.onboarding_skip_button)
 
+    @Inject lateinit var viewModel: OnboardingViewModel
+
     //================================================
     // Lifecycle
     //================================================
@@ -41,6 +45,7 @@ class OnboardingActivity: BaseActivity(R.layout.onboarding_activity) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        injector.appComponent().inject(this)
         pager.apply {
             adapter = OnboardingFragmentPagerAdapter(this@OnboardingActivity, supportFragmentManager)
             addOnPageChangeListener(object: OnPageChangeListener{
@@ -55,7 +60,10 @@ class OnboardingActivity: BaseActivity(R.layout.onboarding_activity) {
                         skipButton.hide(true)
                         actionButton.apply {
                             text = getString(R.string.onboarding_cta_done)
-                            setOnClickListener { finish() }
+                            setOnClickListener {
+                                finish()
+                                viewModel.updateShouldShowOnboardingNextTime(false)
+                            }
                         }
                     }
                     else {
@@ -70,7 +78,10 @@ class OnboardingActivity: BaseActivity(R.layout.onboarding_activity) {
             })
         }
         actionButton.setOnClickListener { pager.currentItem++ }
-        skipButton.setOnClickListener { finish() }
+        skipButton.setOnClickListener {
+            viewModel.updateShouldShowOnboardingNextTime(true)
+            finish()
+        }
         pagerIndicator.setViewPager(pager)
         title = pager.adapter.getPageTitle(pager.currentItem)
     }

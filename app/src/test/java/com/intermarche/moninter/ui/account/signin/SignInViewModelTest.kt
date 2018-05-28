@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.account.signin
 
+import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.core.StoreUpdatesTracker
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.utils.any
@@ -19,6 +21,7 @@ import org.mockito.MockitoAnnotations
 class SignInViewModelTest {
 
     @Mock private lateinit var userSession: UserSession
+    @Mock private lateinit var userProfile: UserProfile
     @Mock private lateinit var appLifecycleSyncer: AppLifecycleSyncer
     @Mock private lateinit var storeUpdatesTracker: StoreUpdatesTracker
 
@@ -30,7 +33,7 @@ class SignInViewModelTest {
         MockitoAnnotations.initMocks(this)
         storeUpdatesBehavior = BehaviorSubject.createDefault<Boolean>(false)
         given(storeUpdatesTracker.observeUpdatesSubject()).willAnswer { storeUpdatesBehavior }
-        viewModel = SignInViewModel(userSession, appLifecycleSyncer, storeUpdatesTracker)
+        viewModel = SignInViewModel(userSession, userProfile, appLifecycleSyncer, storeUpdatesTracker)
     }
 
     @Test
@@ -100,5 +103,15 @@ class SignInViewModelTest {
         //then
         verify(appLifecycleSyncer, once()).processLifecycleEvent(any(AppLifecycleSyncer.Event.SignIn()))
     }
+
+    @Test
+    fun should_display_onboarding() {
+        // given
+        given(userProfile.shouldShowOnboarding()).willReturn(true)
+
+        // then
+        assertThat(viewModel.shouldShowOnboarding()).isTrue()
+    }
+
 
 }

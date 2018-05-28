@@ -281,13 +281,4 @@ class HomeViewModelTest {
                 .assertValueAt(2) { value -> value.loading }
 //                .assertValueAt(3) { value -> value.success }
     }
-
-    @Test
-    fun should_display_onboarding() {
-        // given
-        given(userProfile.checkAndSaveOnboardingInformation()).willReturn(false)
-
-        // then
-        assertThat(viewModel.shouldStartOnboarding()).isTrue()
-    }
 }

@@ -98,6 +98,7 @@ import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFa
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.favourite.UsualProductsViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
+import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
@@ -614,4 +615,8 @@ class AppModule(private val application: Application) {
     fun provideRequestCellPhoneViewModelFactory(submitSmsOptinAndPhoneInteractor: SubmitSmsOptinAndPhoneInteractor): RequestCellPhoneViewModelFactory {
         return RequestCellPhoneViewModelFactory(submitSmsOptinAndPhoneInteractor)
     }
+
+    @Provides
+    @Singleton
+    fun provideOnboardingViewModel(userProfile: UserProfile) = OnboardingViewModel(userProfile)
 }

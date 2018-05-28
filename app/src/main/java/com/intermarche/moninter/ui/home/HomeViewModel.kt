@@ -86,7 +86,5 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun retryProspectusesLoad(): Unit = prospectusesRetry.accept(Unit)
     fun retryShopsLoad(): Unit = shopsRetry.accept(Unit)
 
-    fun shouldStartOnboarding() = !userProfile.checkAndSaveOnboardingInformation()
-
     class NoStoreSelectedException : Exception()
 }

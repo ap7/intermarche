@@ -7,7 +7,7 @@
     <string name="common_continue">Continuer</string>
     <string name="confirm">Confirmer</string>
     <string name="delete">Supprimer</string>
-    <string name="free">Offert</string>
+    <string name="free">Offerts</string>
     <string name="information">Information</string>
     <string name="leave">Quitter</string>
     <string name="modify">Modifier</string>
@@ -18,7 +18,7 @@
     <string name="reminder">Rappel</string>
     <string name="replace">Remplacer</string>
     <string name="retry">Réessayer</string>
-    <string name="search">Chercher</string>
+    <string name="search">Rechercher</string>
     <string name="validate">Valider</string>
     <string name="error_ws">Une erreur est survenue</string>
 
@@ -40,33 +40,33 @@
     <string name="account_deletion_7">Êtes vous sûr de vouloir supprimer votre compte\u00a0?</string>
     <string name="account_deletion_action">Supprimer mon compte</string>
     <string name="account_deletion_title">Suppression de votre compte</string>
-    <string name="account_item_info_subtitle">Vos identifiants et vos adresses</string>
+    <string name="account_item_info_subtitle">Identifiants et adresses</string>
     <string name="account_item_info_title">Mes infos</string>
-    <string name="account_item_help_subtitle">Vos questions et vos remarques</string>
+    <string name="account_item_help_subtitle">Questions et remarques</string>
     <string name="account_item_help_title">Aide et contact</string>
-    <string name="account_item_param_subtitle">Préférences de contact et notifications</string>
+    <string name="account_item_param_subtitle">Contact et notifications</string>
     <string name="account_item_param_title">@string/preferences_title</string>
-    <string name="account_item_orders_subtitle">Votre historique et vos commandes en cours</string>
-    <string name="account_item_orders_title">Mes commandes</string>
-    <string name="account_item_preferences_subtitle">Vos préférences de contact et de notifications</string>
+    <string name="account_item_orders_subtitle">Suivi et historique</string>
+    <string name="account_item_orders_title">En cours et historique</string>
+    <string name="account_item_preferences_subtitle">Contact et notifications</string>
     <string name="account_item_preferences_title">@string/preferences_title</string>
     <string name="account_menu_delete">Supprimer mon compte</string>
     <string name="account_menu_general_sales_conditions">CGV</string>
     <string name="account_menu_legal_notice">Mentions légales</string>
     <string name="account_menu_signout">Déconnexion</string>
     <string name="account_menu_terms_of_service">CGU</string>
-    <string name="account_signout_msg">Souhaitez-vous vous déconnecter de l\'application Mon Inter\u00a0?</string>
+    <string name="account_signout_msg">Souhaitez-vous vous déconnecter de l\'application Intermarché\u00a0?</string>
     <string name="account_signout_title">Confirmer la déconnexion</string>
     <string name="account_signout_warning_dialog_confirm">@string/confirm</string>
     <string name="account_signout_warning_dialog_cancel">@string/cancel</string>
 
-    <string name="account_orders">Commandes</string>
+    <string name="account_orders">Mes commandes</string>
     <string name="account_orders_item_detail">N°%1$s - %2$s - %3$s</string>
     <plurals name="account_orders_item_count">
         <item quantity="one">1 article</item>
         <item quantity="other">%d articles</item>
     </plurals>
-    <string name="account_orders_ongoing">Commandes en cours</string>
+    <string name="account_orders_ongoing">Mes commandes en cours</string>
     <string name="account_orders_history">Mon historique de commandes</string>
     <string name="account_orders_no_history_main_text">Vous n\'avez pas encore passé de commande.</string>
     <string name="account_orders_no_history_secondary_text">Ici, vous retrouverez l\'historique et l\'état d\'avancement de vos commandes,
@@ -83,7 +83,7 @@
     <string name="preferences_title">Mes préférences</string>
     <string name="preferences_subtitle">Pour être contacté où vous voulez, quand vous voulez. Et pour personnaliser votre application.</string>
     <string name="preferences_notifications">@string/preferences_notifications_title</string>
-    <string name="preferences_notifications_title">Mes abonnements et notifications</string>
+    <string name="preferences_notifications_title">Email et notifications</string>
     <string name="preferences_notifications_saved">Super, les modifications ont été enregistrées\u00a0!</string>
 
     <string name="full_form_title">Mon compte</string>
@@ -99,7 +99,7 @@
     <string name="full_form_field_locality">Lieu-dit ou boîte postale</string>
     <string name="full_form_field_phone">Téléphone (de préférence portable)</string>
     <string name="full_form_field_postcode">Code postal</string>
-    <string name="full_form_optin_body">Recevoir les informations d’Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
+    <string name="full_form_optin_body">Recevoir les communications de la part d\'Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
     <string name="full_form_optin_email">Par email\u00a0:</string>
     <string name="full_form_optin_mail">Par courrier\u00a0:</string>
     <string name="full_form_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.</string>
@@ -142,11 +142,11 @@
     <string name="checkout_instructions_tel_hint">Numéro de téléphone portable</string>
     <string name="checkout_instructions_title">Mes instructions</string>
 
-    <string name="checkout_sign_up_success_action">Finaliser ma commande</string>
-    <string name="checkout_sign_up_success_message">Une fois votre compte activé vous pourrez finaliser votre commande</string>
+    <string name="checkout_sign_up_success_action">Me connecter</string>
+    <string name="checkout_sign_up_success_message">Une fois que vous aurez activé votre compte, cliquez sur le bouton ci-dessous.</string>
 
     <string name="delivery_access_mode_drive">@string/store_access_mode_drive</string>
-    <string name="delivery_access_mode_drive24">Consigne 24/24</string>
+    <string name="delivery_access_mode_drive24">Drive 24/24</string>
     <string name="delivery_access_mode_pickup">@string/store_access_mode_pickup</string>
     <string name="delivery_access_mode_shipping">@string/store_access_mode_shipping</string>
 
@@ -154,7 +154,7 @@
     <string name="delivery_drive_empty_state_msg">@string/delivery_empty_state_msg</string>
     <string name="delivery_drive_empty_state_title">@string/delivery_empty_state_title</string>
     <string name="delivery_drive_fragment_desc">Vos courses chargées dans le coffre de votre véhicule en moins de 5 minutes.</string>
-    <string name="delivery_drive_fragment_subtitle">Le plus rapide</string>
+    <string name="delivery_drive_fragment_subtitle">Rapide\u00a0!</string>
     <string name="delivery_drive_fragment_title">@string/delivery_access_mode_drive</string>
     <string name="delivery_drive_fragment_store_header">@string/delivery_fragment_store_title</string>
     <string name="delivery_drive24_cumbersome_recap_description">Le Drive 24 ne permet pas de délivrer certains articles de votre panier</string>
@@ -176,7 +176,7 @@
     <string name="delivery_fragment_slots_first_slot">Prochain créneau disponible\u00a0: \n%1$s à %2$s</string>
     <string name="delivery_fragment_slots_picked_slot">%1$s • %2$s</string>
     <string name="delivery_fragment_slots_title">Créneau</string>
-    <string name="delivery_fragment_store_title">Point de vente</string>
+    <string name="delivery_fragment_store_title">Magasin</string>
     <string name="delivery_fragment_validation_err_address">Veuillez préciser votre adresse de livraison</string>
     <string name="delivery_fragment_validation_err_address_and_slot">Merci de préciser votre adresse de livraison et le créneau souhaité</string>
     <string name="delivery_fragment_validation_err_dialog_ok">@string/ok</string>
@@ -202,7 +202,7 @@
     <string name="delivery_shipping_empty_state_msg">@string/delivery_empty_state_msg</string>
     <string name="delivery_shipping_empty_state_title">@string/delivery_empty_state_title</string>
     <string name="delivery_shipping_fragment_desc">Vous courses quand vous voulez, où vous voulez. Et même au 5ème étage.</string>
-    <string name="delivery_shipping_fragment_subtitle">Le plus confort</string>
+    <string name="delivery_shipping_fragment_subtitle">Confort\u00a0!</string>
     <string name="delivery_shipping_fragment_title">@string/delivery_access_mode_shipping</string>
 
     <plurals name="delivery_slot_picker_list_header_count">
@@ -225,8 +225,8 @@
 
     <string name="delivery_slot_picker_warning_product_title"><![CDATA[<b>%1$s -</b> %2$s]]></string>
 
-    <string name="error_service_unavailable">Le serveur ne répond pas</string>
-    <string name="error_unexpected">Nous sommes désolés, nous n\'avons pas pu afficher l\'information</string>
+    <string name="error_service_unavailable">Une erreur est survenue</string>
+    <string name="error_unexpected">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>
     <string name="error_operation_failed">Nous sommes désolés, nous n\'avons pas pu effectuer l\'opération</string>
     <string name="error_no_network">Connexion perdue !\nPas de panique, vous allez la retrouver…</string>
     <string name="error_not_authorized">Oups! Il semblerait que vous soyez déconnecté, essayez de vous reconnecter</string>
@@ -261,29 +261,29 @@
     <string name="loyalty_visits_description_success">vous bénéficiez de +%d%% tous les jours en avantage carte sur les fruits, les légumes et les produits Bio de nos marques</string>
     <string name="loyalty_visits_title">Ce mois-ci, encore %1$d visites</string>
     <string name="loyalty_delete_warning">Attention</string>
-    <string name="loyalty_delete_1">Vous êtes sur le point de supprimer la Carte Intermarché associée à votre compte Intermarché.</string>
-    <string name="loyalty_delete_2">La suppression de votre Carte Intermarché de votre compte ne la résiliera pas en magasin. Par conséquent vous continuerez à bénéficier de ses avantages et à recevoir les offres et informations liées à votre Carte Intermarché.</string>
+    <string name="loyalty_delete_1">Vous êtes sur le point de dissocier votre carte de fidélité de votre compte Intermarché. Elle ne sera donc plus utilisable en ligne.</string>
+    <string name="loyalty_delete_2">Vous pourrez néanmoins continuer à profiter des avantages en magasin et à recevoir les offres et informations Fidélité.</string>
     <string name="loyalty_delete_3">Si vous le souhaitez, vous pouvez exercer vos droits d\'accès, de modification, de rectification et de suppression des informations vous concernant des manières suivantes :\n\n- par courrier\nService Carte de fidélité Intermarché\nCS 61704\n35617 Cession Sévigné Cedex\n\n- ou par email\ncartefidelite@mousquetaires.com\n\n- ou en magasin\nEn remplissant un nouveau bulletin d\'adhésion disponible à l\'accueil du magasin qui vous a délivré votre carte de fidélité</string>
-    <string name="loyalty_delete_4">Êtes vous sûr de vouloir supprimer votre numéro de carte de fidélité\u00a0?</string>
+    <string name="loyalty_delete_4">Êtes vous sûr de vouloir dissocier votre carte de fidélité\u00a0? Elle ne sera plus liée à votre compte.</string>
     <string name="loyalty_delete_action">Supprimer ma carte</string>
     <string name="loyalty_delete_title">Supprimer ma carte</string>
-    <string name="loyalty_barcode_rationale_msg">L\'application a besoin d\'accéder à la caméra</string>
+    <string name="loyalty_barcode_rationale_msg">L\'application a besoin d\'accéder à la caméra de votre téléphone.</string>
     <string name="loyalty_cta_create_card">Créer ma carte</string>
     <string name="loyalty_form_create_cta">Créer ma carte</string>
-    <string name="loyalty_form_error_card_format">Le numéro de carte fidélité doit contenir 19 chiffres</string>
-    <string name="loyalty_form_link_cta">Associer carte</string>
+    <string name="loyalty_form_error_card_format">Veuillez saisir 19 chiffres</string>
+    <string name="loyalty_form_link_cta">Associer ma carte</string>
     <string name="loyalty_form_error_dialog_verify_msg">La vérification de la carte a échoué</string>
     <string name="loyalty_form_error_dialog_verify_msg_unavailable">Cette opération est momentanément indisponible. Veuillez réessayer ultérieurement.</string>
-    <string name="loyalty_form_error_dialog_verify_msg_bad_matching">Seul le titulaire de la Carte Intermarché peut utiliser ce N° pour créer un compte. Si vous êtes bien le titulaire, veuillez corriger les informations renseignées (Nom, Prénom ou date de naissance) ou contacter le service client.</string>
-    <string name="loyalty_form_error_dialog_verify_msg_canceled">Votre N° de Carte Intermarché est résilié. Veuillez-vous adresser à l\'accueil de votre magasin.</string>
-    <string name="loyalty_form_error_dialog_verify_msg_wrong_car_number">Veuillez saisir les 19 chiffres d\'une Carte Intermarché, associée à un compte de particulier, créée en ligne ou dans un magasin Intermarché France.</string>
+    <string name="loyalty_form_error_dialog_verify_msg_bad_matching">Les informations concernant le titulaire et le numéro de carte ne correspondent pas. Vérifiez attentivement ou contactez le service client.</string>
+    <string name="loyalty_form_error_dialog_verify_msg_canceled">Votre carte de Fidélité est résiliée. Pour plus d\'informations, rendez-vous à l\'accueil de votre magasin.</string>
+    <string name="loyalty_form_error_dialog_verify_msg_wrong_car_number">Veuillez saisir les 19 chiffres de votre carte de Fidélité, associée à un compte particulier, créée en ligne ou dans un magasin Intermarché en France.</string>
     <string name="loyalty_form_error_dialog_unkown_msg">La création de carte a échoué</string>
     <string name="loyalty_form_error_dialog_unkown_title">@string/error_ws</string>
     <string name="loyalty_form_title">Nouvelle carte</string>
     <string name="loyalty_linking_button">@string/validate</string>
     <string name="loyalty_linking_card_number">Numéro de carte de fidélité</string>
-    <string name="loyalty_linking_content_msg">Vos nom, prénom et date de naissance seront uniquement modifiables dans le magasin qui vous a délivré votre carte.</string>
-    <string name="loyalty_linking_content_title">Saisissez les informations telles qu\'enregistrées initialement.</string>
+    <string name="loyalty_linking_content_msg">Votre carte de fidélité est rattachée à vos nom, prénom et date de naissance. Si vous les modifiez, elle ne sera plus associée à votre compte et vous ne pourrez plus profiter de ses avantages en ligne.</string>
+    <string name="loyalty_linking_content_title">Saisissez les informations telles qu’elles apparaissent sur votre carte.</string>
     <string name="loyalty_linking_title">Associer ma carte</string>
     <string name="loyalty_no_card_question">Pas encore de carte\u00a0?</string>
     <string name="loyalty_pending_msg">Vous recevrez un email de confirmation à l’adresse %s dès qu’elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
@@ -295,19 +295,18 @@
     <string name="loyalty_setup_linking_cta">Associer ma carte</string>
     <string name="loyalty_setup_text">Bénéficiez sans plus attendre des avantages exclusifs fidélité en associant votre carte à votre compte. Ou créez-la en quelques secondes seulement.</string>
     <string name="loyalty_setup_title">À vous les avantages fidélité\u00a0!</string>
-    <string name="loyalty_signin_desc">Vous devez être identifié pour associer ou créer une carte de fidélité</string>
+    <string name="loyalty_signin_desc">Avant de créer ou d\'associer une carte de fidélité, vous devez être identifié.</string>
     <string name="loyalty_store_button">@string/next</string>
     <string name="loyalty_store_selected_change">Changer</string>
     <string name="loyalty_store_selected_postcode_town">%1$s %2$s</string>
     <string name="loyalty_store_selected_title">MON MAGASIN FIDÉLITÉ</string>
-    <string name="loyalty_store_text">Choisissez votre magasin fidélité, dans lequel vous pourrez utiliser votre solde d\'euros disponibles sur votre carte Intermarché.</string>
-    <string name="loyalty_store_title">Mon magasin fidélité</string>
+    <string name="loyalty_store_text">Choisissez votre magasin fidélité, dans lequel vous pourrez utiliser votre solde d\'euros disponibles sur votre carte de Fidélité.</string>
+    <string name="loyalty_store_title">Voir ma Fidélité</string>
     <string name="loyalty_success_button">Voir la carte</string>
-    <string name="loyalty_success_creation_msg">Votre carte a bien été créée avec le numéro suivant\u00a0: %1$s. Retrouvez la dans la rubrique "Ma Fidélité".
-        Vous allez également recevoir un email à l\'adresse %2$s contenant votre numéro de carte. Veillez à conserver précieusement ce numéro.</string>
+    <string name="loyalty_success_creation_msg">Vous recevrez un email de confirmation à l\'adresse %1$s dès qu\'elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
     <string name="loyalty_success_creation_title">Votre carte a été bien créée</string>
-    <string name="loyalty_success_linking_msg">Votre carte n° %s a bien été associée. Retrouvez dès à présent votre solde et vos avantages dans la rubrique "Ma Fidélité"</string>
-    <string name="loyalty_success_linking_title">Votre carte a été bien associée</string>
+    <string name="loyalty_success_linking_msg">Retrouvez dès à présent votre solde et vos avantages dans la rubrique Fidélité.</string>
+    <string name="loyalty_success_linking_title">Votre carte est associée\u00a0!</string>
     <string name="loyalty_success_title">Félicitations</string>
     <string name="loyalty_title">Ma carte de fidélité</string>
     <string name="loyalty_tos_accept_button">J\'accepte</string>
@@ -318,7 +317,7 @@
 
     <string name="nav_bar_account">Compte</string>
     <string name="nav_bar_loyalty">Fidélité</string>
-    <string name="nav_bar_my_products">Habituels</string>
+    <string name="nav_bar_my_products">Mes produits</string>
     <string name="nav_bar_shelves">Rayons</string>
     <string name="nav_bar_store">Magasin</string>
 
@@ -354,13 +353,13 @@
 
     <!-- Payment -->
     <string name="payment_fees_shipping">Frais de livraison</string>
-    <string name="payment_fees_shipping_free">Offert</string>
+    <string name="payment_fees_shipping_free">@string/free</string>
     <string name="payment_fees_liquid">Frais de liquide</string>
-    <string name="payment_fees_floor">Frais d\'étage</string>
+    <string name="payment_fees_floor">Frais d\'étages</string>
     <string name="payment_fees_preparation">Frais de préparation</string>
     <string name="payment_footer_action">Finaliser ma commande</string>
-    <string name="payment_method_title">Moyen de paiement</string>
-    <string name="payment_method_desc">Sélectionnez un mode de paiement</string>
+    <string name="payment_method_title">Modalités de paiement</string>
+    <string name="payment_method_desc">Sélectionner une modalité de paiement</string>
     <string name="payment_title">Paiement</string>
     <string name="payment_tos">En confirmant mon paiement, j\’accepte les conditions générales d\’utilisation du service.</string>
     <string name="payment_total_cart">Total panier</string>
@@ -371,7 +370,7 @@
     <string name="payment_type_delivery">Paiement à la livraison</string>
     <string name="payment_validation_error_msg">Merci de choisir votre carte de paiement avant de confirmer votre commande.</string>
     <string name="payment_validation_error_ok">@string/ok</string>
-    <string name="payment_validation_error_title">Fonctionnalité en cours de création</string>
+    <string name="payment_validation_error_title">Cette fonctionnalité en cours de création. Patience\u00a0;)</string>
 
     <plurals name="product_list_header_results_nbr">
         <item quantity="zero">%d produit</item>
@@ -396,13 +395,13 @@
     <string name="search_filter_deselect">Effacer</string>
     <string name="search_filter_deselect_all">Tout effacer</string>
     <string name="search_filter_title">Filtres</string>
-    <string name="search_filter_group_promos">Promos</string>
+    <string name="search_filter_group_promos">Promotions</string>
     <string name="search_filter_group_brands">Marques</string>
-    <string name="search_filter_group_subfamilies">Sous-Familles</string>
+    <string name="search_filter_group_subfamilies">Catégories</string>
     <string name="search_filter_group_universes">Univers</string>
-    <string name="search_filter_group_criterias">Critères</string>
+    <string name="search_filter_group_criterias">Préférences</string>
     <string name="search_filter_group_all">Tout</string>
-    <string name="search_filter_no_product">Pas de produits</string>
+    <string name="search_filter_no_product">Aucun résultat</string>
     <plurals name="search_filter_show_n_products">
         <item quantity="zero">@string/search_filter_no_product</item>
         <item quantity="one">Voir le produit</item>
@@ -421,23 +420,23 @@
     <string name="search_sort_price_cap_desc">Prix au kg/litre décroissant</string>
     <string name="search_sort_price_desc">Prix décroissant</string>
     <string name="search_sort_title">Trier par</string>
-    <string name="search_zero_results">Aucun Résultat</string>
+    <string name="search_zero_results">Aucun produit ne correspond à votre recherche</string>
 
     <!-- Shipping addresses -->
     <string name="shipping_addresses_title">Adresse de livraison</string>
 
     <!-- Sign-In -->
-    <string name="signin_action_go_ime">Se connecter</string>
+    <string name="signin_action_go_ime">Me connecter</string>
     <string name="signin_action_next">@string/next</string>
     <string name="signin_action_next_ime">@string/next</string>
     <string name="signin_cta_signup">@string/signup_create_account_cta</string>
-    <string name="signin_default_desc">Vous devez être authentifié</string>
-    <string name="signin_default_title">Authentification</string>
+    <string name="signin_default_desc">Vous devez être identifié</string>
+    <string name="signin_default_title">Mon compte</string>
     <string name="signin_desc_title">Identifiez-vous</string>
     <string name="signin_email_error_dialog_bad_credentials_action">Réessayer</string>
-    <string name="signin_email_error_dialog_bad_credentials_msg">Veuillez réessayer</string>
+    <string name="signin_email_error_dialog_bad_credentials_msg">Merci de vérifier vos identifiants de connexion, puis réessayer.</string>
     <string name="signin_email_error_dialog_bad_credentials_title">Email ou mot de passe incorrect</string>
-    <string name="signin_email_error_dialog_unknown_msg">L\'authentification a échoué, veuillez réessayer</string>
+    <string name="signin_email_error_dialog_unknown_msg">La connexion n\'a pas pu aboutir. Merci de réessayer.</string>
     <string name="signin_email_error_dialog_unknown_title">@string/error_ws</string>
     <string name="signin_new_client_question">Nouveau client\u00a0?</string>
     <string name="signin_next_button">@string/next</string>
@@ -448,37 +447,37 @@
     <string name="signup_terms_of_service">En créant mon compte, je confirme avoir plus de 18 ans et j\'accepte &lt;a
         href="https://www.intermarche.com/home/conditions-generales.html">les conditions générales d\'utilisation&lt;/a> du service.</string>
 
-    <string name="signup_account_creation_header">Pour créer votre compte, choisissez vos informations de connexion</string>
+    <string name="signup_account_creation_header">Créez votre compte en moins de 2 minutes\u00a0! Choisissez d’abord vos informations de connexion.</string>
     <string name="signup_action_later">Plus tard</string>
     <string name="signup_action_next">@string/next</string>
     <string name="signup_action_next_ime">@string/ok</string>
-    <string name="signup_email_error_dialog_already_exist_action">Se connecter</string>
-    <string name="signup_email_error_dialog_already_exist_message">Saisissez une autre adresse ou connectez vous avec une autre adresse</string>
+    <string name="signup_email_error_dialog_already_exist_action">Me connecter</string>
+    <string name="signup_email_error_dialog_already_exist_message">Saisissez une autre adresse ou connectez-vous avec cette adresse.</string>
     <string name="signup_email_error_dialog_already_exist_title">Cette adresse email est déjà associée à un compte.</string>
     <string name="signup_email_error_dialog_inactive_account_action">Renvoyer le lien</string>
-    <string name="signup_email_error_dialog_inactive_account_message">Saisissez une autre adresse ou activez le compte en cliquant sur le lien reçu dans l\'email de confirmation</string>
+    <string name="signup_email_error_dialog_inactive_account_message">Saisissez une autre adresse ou activez le compte en cliquant sur le lien reçu dans l\'email de confirmation.</string>
     <string name="signup_email_error_dialog_inactive_account_title">Cette adresse email est déjà associée à un compte en cours de création.</string>
     <string name="signup_email_error_dialog_unkown_title">@string/error_ws</string>
     <string name="signup_email_title">Mon compte</string>
-    <string name="signup_error_address">L\'adresse doit contenir 38 caractères alphanumériques maximum</string>
-    <string name="signup_error_building">Ce champ doit contenir 38 caractères alphanumériques maximum</string>
-    <string name="signup_error_company_name">Le nom de la société doit faire 32 caractères alphanumériques maximum</string>
-    <string name="signup_error_email_too_long">L\'email doit faire moins de 65 caractères</string>
+    <string name="signup_error_address">38 caractères maximum (lettres et chiffres)</string>
+    <string name="signup_error_building">38 caractères maximum (lettres et chiffres)</string>
+    <string name="signup_error_company_name">32 caractères maximum (lettres et chiffres)</string>
+    <string name="signup_error_email_too_long">Moins de 65 caractères</string>
     <string name="signup_error_field_required">Ce champ est obligatoire</string>
-    <string name="signup_error_firstname">Le prénom doit faire 16 caractères alphanumériques maximum</string>
-    <string name="signup_error_invalid_email">L\'email est invalide</string>
-    <string name="signup_error_invalid_password">Le mot de passe ne doit contenir que des chiffres et des lettres</string>
-    <string name="signup_error_invalid_phone_france">Le numéro de téléphone doit être au format 0x xx xx xx xx</string>
-    <string name="signup_error_invalid_phone_international">Le numéro de téléphone doit contenir 15 caractères alphanumériques maximum</string>
-    <string name="signup_error_lastname">Le nom doit faire 32 caractères alphanumériques maximum</string>
-    <string name="signup_error_locality">La ville doit contenir 38 caractères alphanumériques maximum</string>
+    <string name="signup_error_firstname">16 caractères maximum</string>
+    <string name="signup_error_invalid_email">Veuillez saisir un email valide</string>
+    <string name="signup_error_invalid_password">Il ne doit contenir que des chiffres et des lettres</string>
+    <string name="signup_error_invalid_phone_france">Entrez un numéro de téléphone valide</string>
+    <string name="signup_error_invalid_phone_international">Entrez un numéro de téléphone valide</string>
+    <string name="signup_error_lastname">32 caractères maximum</string>
+    <string name="signup_error_locality">38 caractères maximum</string>
     <string name="signup_error_optin_sms">Entrez un numéro de téléphone mobile valide</string>
-    <string name="signup_error_password_too_long">Le mot de passe doit faire au maximum 64 caractères</string>
-    <string name="signup_error_password_too_short">Le mot de passe doit faire au moins 8 caractères</string>
-    <string name="signup_error_postcode_french">Le code postal ne peut contenir que 5 chiffres</string>
-    <string name="signup_error_postcode_international">Le code postal ne peut contenir que 10 caractères</string>
-    <string name="signup_error_siren">Le numéro de siren doit contenir 9 chiffres</string>
-    <string name="signup_error_sublocality">Ce champ doit contenir 38 caractères alphanumériques maximum</string>
+    <string name="signup_error_password_too_long">64 caractères maximum</string>
+    <string name="signup_error_password_too_short">8 caractères minimum</string>
+    <string name="signup_error_postcode_french">5 chiffres</string>
+    <string name="signup_error_postcode_international">10 chiffres</string>
+    <string name="signup_error_siren">9 chiffres</string>
+    <string name="signup_error_sublocality">38 caractères maximum</string>
     <string name="signup_identity_form_part_title">PARTICULIER</string>
     <string name="signup_identity_form_pro_title">PROFESSIONNEL</string>
     <string name="signup_identity_part_cta">@string/signup_create_account_cta</string>
@@ -510,7 +509,7 @@
     <string name="signup_pro_field_postcode">Code Postal</string>
     <string name="signup_pro_field_siren">Siren</string>
     <string name="signup_pro_field_sublocality">Lieu-dit ou boîte postale</string>
-    <string name="signup_pro_optin_body">Recevoir les informations d\'intermarché et de ses filiales</string>
+    <string name="signup_pro_optin_body">Accepter de recevoir les communications de la part d\’Intermarché et de ses filiales (Netto, Bricomarché, Roady, etc.)</string>
     <string name="signup_pro_optin_email">Par email\u00a0:</string>
     <string name="signup_pro_optin_mail">Par courrier\u00a0:</string>
     <string name="signup_pro_optin_share_details">Accepter que mes coordonnées soient transmises à des partenaires du Groupement des Mousquetaires pour bénéficier de promotions.</string>
@@ -523,26 +522,26 @@
     <string name="signup_select_a_store_message">Sélectionnez un magasin pour pouvoir continuer</string>
     <string name="signup_store_selected_not_found">Aucun magasin n\'est sélectionné</string>
     <string name="signup_selectedstore_title">MAGASIN SÉLECTIONNÉ</string>
-    <string name="signup_success_body">Vous allez recevoir un email à l\'adresse %1$s, veuillez cliquer dans le lien contenu dans cet email pour finaliser la création de votre compte.\n\nCe lien n\'est valable que pour une durée de 7 jours. Passé ce délai, vos informations seront effacées.</string>
+    <string name="signup_success_body">Un email d\’activation vous a été envoyé à l\’adresse %1$s. Cliquez sur le lien contenu dans cet email pour finaliser la création de votre compte. Vous avez seulement 7 jours pour confirmer votre inscription. Passé ce délai, vos informations seront effacées.</string>
     <string name="signup_success_cta">Commencer mes courses</string>
-    <string name="signup_success_loyalty_message">Une fois votre compte activé vous pourrez associer ou créer une  carte de fidélité</string>
-    <string name="signup_success_header">Votre compte est en cours de création, il ne vous reste plus qu\'à l\'activer.</string>
-    <string name="signup_success_title">Merci\u00a0!</string>
+    <string name="signup_success_loyalty_message">Bien entendu, une fois votre compte activé, vous pourrez associer ou créer une carte de fidélité.</string>
+    <string name="signup_success_header">La création de votre compte est en cours. Activez-le sans attendre\u00a0!</string>
+    <string name="signup_success_title">Félicitations\u00a0!</string>
 
     <string name="signup_type_title">Mon identité</string>
 
 
     <!-- Splash -->
-    <string name="splash_dialog_update_ok">Redirection</string>
+    <string name="splash_dialog_update_ok">Ouvrir</string>
     <string name="splash_dialog_update_later">Plus tard</string>
 
     <!-- Store -->
     <string name="store_access_mode_drive">Drive</string>
-    <string name="store_access_mode_drive24">Drive 24</string>
+    <string name="store_access_mode_drive24">Drive 24/24</string>
     <string name="store_access_mode_pickup">Drive Piéton</string>
     <string name="store_access_mode_shipping">Livraison</string>
 
-    <string name="store_detail_access_mode_title">Mode d\'accès</string>
+    <string name="store_detail_access_mode_title">Mode(s) d\'accès</string>
     <string name="store_detail_choose_title">Choisir mon magasin</string>
     <string name="store_detail_ecommerce_and_physical">Courses en magasin et en ligne</string>
     <string name="store_detail_ecommerce_only">Courses en ligne uniquement</string>
@@ -560,7 +559,7 @@
     <string name="store_detail_services_title">Services</string>
     <string name="store_detail_store_title">Mon magasin</string>
 
-    <string name="store_locator_access_mode">Mode d\'accès</string>
+    <string name="store_locator_access_mode">Mode(s) d\'accès</string>
     <string name="store_locator_cell_choose_label">Choisir</string>
     <string name="store_locator_cell_chosen_label">Mon magasin</string>
     <string name="store_locator_cell_closed_msg">Fermé</string>
@@ -585,45 +584,45 @@
     </plurals>
     <string name="store_locator_menu_my_location">Ma position</string>
     <string name="store_locator_permission_rationale_msg">L\'application a besoin d\'accéder à votre position</string>
-    <string name="store_locator_search_hint">Cherchez une adresse, un lieu</string>
+    <string name="store_locator_search_hint">Recherchez une adresse, un lieu</string>
     <string name="store_locator_services">Services</string>
-    <string name="store_locator_store_update_toast">Votre magasin préféré a été mis à jour</string>
+    <string name="store_locator_store_update_toast">Vous avez bien changé de magasin</string>
 
     <string name="universe_products_list_header_other_categories">Autres (%1$d)</string>
     <string name="universe_products_list_header">%1$s (%2$d)</string>
 
     <!-- Usual products -->
     <string name="usual_products_empty_state_action">Commencer mes courses</string>
-    <string name="usual_products_empty_state_msg">Ici, retrouvez la liste des produits que vous achetez le plus souvent et gagnez du temps sur vos prochaines courses</string>
+    <string name="usual_products_empty_state_msg">Faites vos courses plus rapidement en retrouvant ici les produits que vous achetez le plus souvent. Pratique\u00a0!</string>
     <string name="usual_products_empty_state_title">Mes produits habituels</string>
     <string name="usual_products_not_signed_state_title">Mes produits habituels</string>
     <string name="usual_products_not_signed_state_sign_in">Me connecter</string>
-    <string name="usual_products_not_signed_state_sign_up">Créer un compte</string>
+    <string name="usual_products_not_signed_state_sign_up">Créer mon compte</string>
     <string name="usual_products_not_signed_state_sign_up_desc">Pas encore de compte\u00a0?</string>
-    <string name="usual_products_not_signed_state_msg">Ici, retrouvez la liste des produits que vous achetez le plus souvent et gagnez du temps sur vos prochaines courses.</string>
+    <string name="usual_products_not_signed_state_msg">Faites vos courses plus rapidement en retrouvant ici les produits que vous achetez le plus souvent. Pratique\u00a0!</string>
 
     <!-- Validation -->
     <string name="validation_error_country">Veuillez sélectionner un pays dans la liste</string>
-    <string name="validation_error_too_long">Message trop long</string>
+    <string name="validation_error_too_long">Veuillez saisir 256 caractères max.</string>
 
     <!-- Welcome -->
-    <string name="welcome_action_go_ime">Se connecter</string>
-    <string name="welcome_signin_cta">Se connecter</string>
+    <string name="welcome_action_go_ime">Me connecter</string>
+    <string name="welcome_signin_cta">Me connecter</string>
     <string name="welcome_signin_title">Déjà enregistré\u00a0?</string>
     <string name="welcome_start_shopping_cta">Entrer dans un magasin</string>
-    <string name="welcome_start_shopping_description">En premier temps choisissez un magasin. Vous pourrez créer un compte par la suite.</string>
-    <string name="welcome_start_shopping_title">Commencer vos courses</string>
+    <string name="welcome_start_shopping_description">Pour voir les prospectus, débuter vos courses ou créer un compte, commencez par choisir un magasin.</string>
+    <string name="welcome_start_shopping_title">Commencer mes courses</string>
     <string name="welcome_title">Bienvenue</string>
 
 
     <!-- Shopping Cart -->
-    <string name="shopping_cart_account_completion_failed">La mise à jour de votre compte a échoué, réessayer\u00a0?</string>
+    <string name="shopping_cart_account_completion_failed">Nous n\'avons pas pu mettre à jour votre compte. Merci de réessayer.</string>
     <string name="shopping_cart_account_completion_message">Merci de compléter votre compte pour finaliser votre commande</string>
     <string name="shopping_cart_account_completion_title">@string/information</string>
-    <string name="shopping_cart_authentication_failed">L\'authentification a échoué, réessayer\u00a0?</string>
-    <string name="shopping_cart_authentication_cart_changed_msg">Vous êtes maintenant identifié. Votre magasin a recalculé votre panier.</string>
+    <string name="shopping_cart_authentication_failed">Nous n\'avons pas pu vous connecter à votre compte. Merci de réessayer.</string>
+    <string name="shopping_cart_authentication_cart_changed_msg">Voilà, vous êtes maintenant identifié. Votre magasin a recalculé votre panier.</string>
     <string name="shopping_cart_authentication_cart_changed_title">@string/information</string>
-    <string name="shopping_cart_authentication_store_changed_msg">Vous êtes maintenant identifié, vous avez changé de magasin et votre panier a été recalculé. Bonnes courses\u00a0!</string>
+    <string name="shopping_cart_authentication_store_changed_msg">Voilà, vous êtes maintenant identifié. Vous avez changé de magasin et votre panier a été recalculé.</string>
     <string name="shopping_cart_authentication_store_changed_title">@string/information</string>
     <string name="shopping_cart_cumbersome_products_deleted">Vos produits volumineux ont été retirés. Nous vous invitons à vérifier votre panier.</string>
     <string name="shopping_cart_title">Panier</string>
@@ -643,8 +642,8 @@
     <string name="shopping_cart_cancel_deletion_message">Le produit a été supprimé de votre Panier</string>
     <string name="shopping_cart_cancel_deletion_action">@string/cancel</string>
     <string name="shopping_cart_footer_validate_action">@string/validate</string>
-    <string name="shopping_cart_validation_warning_dialog_title">Avertissement</string>
-    <string name="shopping_cart_validation_warning_dialog_msg">Attention, vous n\'avez pas atteint le minimum de commande de %s</string>
+    <string name="shopping_cart_validation_warning_dialog_title">Attention</string>
+    <string name="shopping_cart_validation_warning_dialog_msg">Le minimum de commande pour ce point de vente est de %s</string>
     <string name="shopping_cart_no_options_warning_dialog_msg">Pas d\'options de livraison disponibles</string>
     <plurals name="shopping_cart_item_count">
         <item quantity="zero">%d article</item>
@@ -653,7 +652,7 @@
     </plurals>
     <string name="shopping_cart_summary_empty">Panier</string>
 
-    <string name="shopping_cart_add_bundle_dialog_message">Pour profiter de %1$s de réduction sur le lot, mettez-en %2$d dans votre panier.</string>
+    <string name="shopping_cart_add_bundle_dialog_message">Pour profiter de %1$s de réduction, achetez ce produit par lot de %2$s.</string>
     <string name="shopping_cart_add_bundle_dialog_button_yes">@string/yes</string>
     <string name="shopping_cart_add_bundle_dialog_button_no">@string/no</string>
 
@@ -671,7 +670,7 @@
     <!-- Account -->
     <string name="account_login_title">Déjà enregistré\u00a0?</string>
     <string name="account_login_description">Connectez-vous à votre compte pour accéder à l’ensemble des fonctionnalités de votre application.</string>
-    <string name="account_login_connect">Je me connecte</string>
+    <string name="account_login_connect">Me connecter</string>
 
     <string name="account_register_title">Nouveau client\u00a0?</string>
     <string name="account_register_description">Enregistrez-vous pour bénéficier de tous les avantages Intermarché. C\'est rapide et gratuit.</string>
@@ -714,7 +713,7 @@
     <string name="account_address_edit_country">Pays</string>
     <string name="account_address_edit_digicode">Digicode</string>
     <string name="account_address_edit_elevator">Avec ascenseur</string>
-    <string name="account_address_edit_favorite">Définir comme adresse de livraison favorite</string>
+    <string name="account_address_edit_favorite">Définir comme adresse de livraison par défaut</string>
     <string name="account_address_edit_flat">Appartement</string>
     <string name="account_address_edit_floor">Étage</string>
     <string name="account_address_edit_house">Maison</string>
@@ -730,10 +729,10 @@
     <string name="account_addresses_no_delivery_address_desc">Allez plus vite dès votre première commande en enregistrant votre adresse.</string>
     <string name="account_addresses_no_delivery_add_address">Ajouter une adresse de livraison</string>
     <string name="account_addresses_billing_address">Adresse de facturation</string>
-    <string name="account_addresses_delivery_addresses">Adresses de livraison</string>
+    <string name="account_addresses_delivery_addresses">Adresse(s) de livraison</string>
 
     <string name="account_empty_address_title">Renseignez votre adresse\u00a0!</string>
-    <string name="account_empty_address_desc">Allez plus vite dès votre première commande en enregistrant votre adresse. Elle sera définie comme adresse de livraison par défaut.</string>
+    <string name="account_empty_address_desc">Enregistrez votre première adresse\u00a0! Elle sera définie comme adresse de livraison par défaut.</string>
     <string name="account_empty_address_button">Compléter mon compte</string>
 
     <string name="account_help_title">Aide et contact</string>
@@ -747,7 +746,7 @@
     <string name="account_credentials_title">Changer mes identifiants</string>
     <string name="account_credentials_modify_email">Modifier mon email</string>
     <string name="account_credentials_modify_email_desc">Votre nouvel email ne sera pris en compte qu\'après vérification, à partir du lien envoyé sur la boîte email associée à votre adresse.</string>
-    <string name="account_credentials_send_link">Envoyer lien de vérification</string>
+    <string name="account_credentials_send_link">Envoyer le lien</string>
     <string name="account_credentials_error_same_email">Email identique</string>
     <string name="account_credentials_error_message">@string/error_ws</string>
     <string name="account_credentials_error_retry">Réessayer</string>
@@ -755,13 +754,13 @@
 
     <string name="account_credentials_success_title">Modification de votre email</string>
     <string name="account_credentials_success_message_title">Les modifications effectuées ont bien été prises en compte pour tous les programmes et services d\'Intermarché.</string>
-    <string name="account_credentials_success_body"> Vous allez recevoir un email à l\'adresse %s, veuillez cliquer sur le lien contenu dans cet email pour finaliser la modification de votre email. \nCe lien n\'est valable que pour une durée de 7 jours. Passé ce délai, l\'ancien email sera conservé.</string>
-    <string name="account_credentials_success_footer">Vous pouvez à tout moment vous reconnecter avec votre précédent email en cas de non réception de cet email.</string>
+    <string name="account_credentials_success_body">Un email vous a été envoyé à l\'adresse %s. Veuillez cliquer sur le lien contenu dans cet email pour finaliser la modification. Ce lien n\'est valable que pour une durée de 7 jours. Passé ce délai, l\'ancien email sera conservé.</string>
+    <string name="account_credentials_success_footer">En cas de non réception de cet email, vous pourrez à tout moment vous reconnecter avec votre ancienne adresse.</string>
     <string name="account_credentials_success_submit">Continuer</string>
     <string name="account_credentials_password_save">Enregistrer</string>
     <string name="account_credentials_password_title">Changer mon mot de passe</string>
-    <string name="account_credentials_password_success">La modification de votre mot de passe a bien été prise en compte</string>
-    <string name="account_credentials_password_fail">Le service est actuellement indisponible, nous vous invitons à réessayer ultérieurement.</string>
+    <string name="account_credentials_password_success">Super, la modification de votre mot de passe a bien été prise en compte.</string>
+    <string name="account_credentials_password_fail">Nous sommes désolés, nous n\'avons pas pu mettre à jour cette information. Nous vous invitons à réessayer ultérieurement.</string>
     <string name="account_credentials_password_current">Mot de passe actuel</string>
     <string name="account_credentials_password_new">Nouveau mot de passe</string>
 
@@ -797,7 +796,7 @@
     <string name="benefit_immediate_reduction_text">DE REMISE\nIMMÉDIATE</string>
     <string name="benefit_immediate_reduction_percentage_description">"Soit %1$s de remise immédiate jusqu'au %2$s. Le prix affiché tient compte de la réduction."</string>
     <string name="benefit_immediate_reduction_amount_description">"Pour l'achat de ce produit jusqu'au %1$s. Le prix affiché tient compte de la réduction."</string>
-    <string name="benefit_loyalty_card_description">"Soit %1$s d'avantages carte crédités sur votre carte intermarché pour une commande récupérée avant le %2$s."</string>
+    <string name="benefit_loyalty_card_description">Soit %1$s en avantage carte pour une commande récupérée avant le %2$s.</string>
     <plurals name="benefit_loyalty_card_text">
         <!-- Line break is used instead of "\n" to let Robolectric tests pass -->
         <item quantity="one">CUMULÉ SUR
@@ -821,7 +820,7 @@ VOTRE CARTE</item>
     <string name="payment_security">Sécurité</string>
     <string name="payment_security_see_more">En savoir plus</string>
     <string name="payment_security_3d_secure_main">Pour votre sécurité, nous avons mis en place le dispositif de paiement 3D-SECURE.
-        En fonction de votre banque, un code vous a été, soit attribué directement, soit il vous sera demandé lors de votre premier paiement par carte sur internet.</string>
+        En fonction de votre banque, un code vous a été attribué directement ou vous sera demandé lors de votre premier paiement par carte sur internet.</string>
     <string name="payment_security_3d_secure_description">3D-secure est un processus de paiement sécurisé sur internet permettant une identification du porteur de la carte, afin d\'éviter les fraudes,
         notamment suite à un vol de carte bancaire.\n
         3D-secure ne concerne que les paiements par carte bancaire. Lorsque vous effectuez un achat sur internet, après avoir renseigné les informations concernant votre carte bancaire, vous êtes alors redirigé vers le site de votre banque. La procédure est alors spécifique à chaque banque. Selon votre banque, il vous faudra renseigner l\'un des éléments suivants :\n
@@ -845,7 +844,7 @@ VOTRE CARTE</item>
 
     <string name="payment_fees">Frais</string>
 
-    <string name="payment_cb_content_desc">Carte bleue</string>
+    <string name="payment_cb_content_desc">Carte bancaire</string>
     <string name="payment_visa_content_desc">Visa</string>
     <string name="payment_mastercard_content_desc">Mastercard</string>
     <string name="payment_amex_content_desc">American Express</string>

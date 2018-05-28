@@ -10,13 +10,12 @@ import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressInfo
+import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
-import com.intermarche.moninter.ui.shared.views.form.Field.CityField
 import com.intermarche.moninter.ui.shared.views.form.Field.ControlledLengthField
-import com.intermarche.moninter.ui.shared.views.form.Field.CountryField
 import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
@@ -25,8 +24,8 @@ import com.intermarche.moninter.utils.nullIfEmpty
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 
-class AccountEditShippingAddressViewModelFactory(private val countries: List<Country>, private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor) {
-    fun supply(initialAddress: UserAddress?) = AccountEditShippingAddressViewModel(countries, upsertShippingAddressInteractor, initialAddress)
+class AccountEditShippingAddressViewModelFactory(private val countries: List<Country>, private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor, private val userAddressesRepository: UserAddressesRepository) {
+    fun supply(initialAddress: UserAddress?) = AccountEditShippingAddressViewModel(countries, upsertShippingAddressInteractor, userAddressesRepository, initialAddress)
 }
 
 /**
@@ -34,6 +33,7 @@ class AccountEditShippingAddressViewModelFactory(private val countries: List<Cou
  */
 class AccountEditShippingAddressViewModel(private val countries: List<Country>,
                                           private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
+                                          userAddressesRepository: UserAddressesRepository,
                                           private val initialAddress: UserAddress?,
                                           val validator: FormValidator = FormValidator()) : ViewModel() {
 
@@ -45,8 +45,8 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
 
     val advice = ObservableField<String>(initialAddress?.addressInfo?.adviceForDeliveryMan)
     val building = ObservableField<String>(initialAddress?.addressInfo?.building)
-    val city = ObservableField<String>(initialAddress?.addressInfo?.cityName)
-    val country = ObservableField<Country>(initialAddress?.addressInfo?.country ?: countries.firstOrNull { it.code == Country.FRANCE_CODE })
+    val country = ObservableField<Country>(initialAddress?.addressInfo?.country
+                                                   ?: countries.firstOrNull { it.code == Country.FRANCE_CODE })
     val digicode = ObservableField<String>(initialAddress?.addressInfo?.digiCode)
     val floor = ObservableField<Floor>(initialAddress?.addressInfo?.floor)
     val hasElevator = ObservableBoolean(initialAddress?.addressInfo?.hasElevator ?: false)
@@ -55,7 +55,11 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
     val label = ObservableField<String>(initialAddress?.label)
     val mainAddress = ObservableField<String>(initialAddress?.addressInfo?.mainAddress)
     val postBox = ObservableField<String>(initialAddress?.addressInfo?.postBox)
-    val zipCode = ObservableField<String>(initialAddress?.addressInfo?.zipCode)
+
+    val cityViewModel = EditCityViewModel(userAddressesRepository).apply {
+        zipCode.set(initialAddress?.addressInfo?.zipCode)
+        city.set(initialAddress?.addressInfo?.cityName)
+    }
 
     val isSubmitting = ObservableBoolean(false)
 
@@ -65,10 +69,15 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
 
     val labelValidator = ControlledLengthField(maxLength = 100)
     val zipCodeValidator = PostCodeField { country.get() }
-    val cityValidator = CityField
     val buildingValidator = BuildingField
     val addressValidator = AddressField
-    val countryValidator = CountryField(countries)
+    val countryValidator = DelegatedField<Country> {
+        when (it?.code) {
+            null -> Either(false, R.string.signup_error_field_required)
+            Country.FRANCE_CODE -> Either.OK
+            else -> Either(false, R.string.account_address_only_france)
+        }
+    }
     val commentValidator = ControlledLengthField(maxLength = 256, maxLengthMessage = R.string.account_address_edit_comment_error_message)
     val floorValidator = DelegatedField<Floor> { floor ->
         if (floor != null || !isFlat.get()) {
@@ -92,14 +101,14 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
                         building = building.get().nullIfEmpty(),
                         mainAddress = mainAddress.get(),
                         postBox = postBox.get().nullIfEmpty(),
-                        cityName = city.get(),
+                        cityName = cityViewModel.city.get(),
                         country = country.get(),
                         isGroundFloor = !isFlat.get() || floor.get() == Floor.GROUND,
                         isFlat = isFlat.get(),
                         adviceForDeliveryMan = advice.get().nullIfEmpty(),
                         hasElevator = hasElevator.get(),
                         digiCode = digicode.get().nullIfEmpty(),
-                        zipCode = zipCode.get()
+                        zipCode = cityViewModel.zipCode.get()
                 ))
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -139,5 +148,6 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
     override fun onCleared() {
         super.onCleared()
         disposables.clear()
+        cityViewModel.onCleared()
     }
 }

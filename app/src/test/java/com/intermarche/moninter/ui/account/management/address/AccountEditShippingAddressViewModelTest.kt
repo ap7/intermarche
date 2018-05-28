@@ -1,18 +1,20 @@
 package com.intermarche.moninter.ui.account.management.address
 
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
+import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModel.Listener
+import com.intermarche.moninter.ui.checkout.shipping.Data.fullAddress
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
-import com.intermarche.moninter.ui.shared.views.form.Field.CityField
 import com.intermarche.moninter.ui.shared.views.form.Field.ControlledLengthField
 import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModel.Listener
-import com.intermarche.moninter.ui.checkout.shipping.Data.fullAddress
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
@@ -21,6 +23,7 @@ import com.intermarche.moninter.utils.inOrder
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import io.reactivex.Completable
+import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -34,6 +37,7 @@ class AccountEditShippingAddressViewModelTest {
 
     @Mock private lateinit var formValidator: FormValidator
     @Mock private lateinit var upsertShippingAddressInteractor: UpsertShippingAddressInteractor
+    @Mock private lateinit var userAddressesRepository: UserAddressesRepository
 
     private val countries = listOf(
             Country("FRA", "France"),
@@ -44,13 +48,14 @@ class AccountEditShippingAddressViewModelTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
+        given(userAddressesRepository.getCityNamesForZipcode(any())).willReturn(Single.error(RuntimeException("Not your business !")))
     }
 
     @Test
     fun should_trigger_form_validation_when_validate() {
         // Given
         val initialAddress = fullAddress
-        val viewModel = AccountEditShippingAddressViewModel(countries = countries, initialAddress = initialAddress, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor)
+        val viewModel = createViewModel(initialAddress)
         given(formValidator.validateForm()).willReturn(true)
         given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(Completable.complete())
 
@@ -60,7 +65,6 @@ class AccountEditShippingAddressViewModelTest {
         // Then
         assertThat(viewModel.addressValidator).isInstanceOf(AddressField::class.java)
         assertThat(viewModel.buildingValidator).isInstanceOf(BuildingField::class.java)
-        assertThat(viewModel.cityValidator).isInstanceOf(CityField::class.java)
         assertThat(viewModel.commentValidator).isInstanceOf(ControlledLengthField::class.java)
         assertThat(viewModel.zipCodeValidator).isInstanceOf(PostCodeField::class.java)
 
@@ -73,12 +77,12 @@ class AccountEditShippingAddressViewModelTest {
         val initialAddress = fullAddress
 
         // When
-        val viewModel = AccountEditShippingAddressViewModel(countries = countries, initialAddress = initialAddress, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor)
+        val viewModel = createViewModel(initialAddress)
 
         // Then
         assertThat(viewModel.advice.get()).isEqualTo(initialAddress.addressInfo.adviceForDeliveryMan)
         assertThat(viewModel.building.get()).isEqualTo(initialAddress.addressInfo.building)
-        assertThat(viewModel.city.get()).isEqualTo(initialAddress.addressInfo.cityName)
+        assertThat(viewModel.cityViewModel.city.get()).isEqualTo(initialAddress.addressInfo.cityName)
         assertThat(viewModel.country.get()).isEqualTo(initialAddress.addressInfo.country)
         assertThat(viewModel.digicode.get()).isEqualTo(initialAddress.addressInfo.digiCode)
         assertThat(viewModel.isFavorite.get()).isEqualTo(initialAddress.isMainAddress)
@@ -88,7 +92,7 @@ class AccountEditShippingAddressViewModelTest {
         assertThat(viewModel.label.get()).isEqualTo(initialAddress.label)
         assertThat(viewModel.mainAddress.get()).isEqualTo(initialAddress.addressInfo.mainAddress)
         assertThat(viewModel.postBox.get()).isEqualTo(initialAddress.addressInfo.postBox)
-        assertThat(viewModel.zipCode.get()).isEqualTo(initialAddress.addressInfo.zipCode)
+        assertThat(viewModel.cityViewModel.zipCode.get()).isEqualTo(initialAddress.addressInfo.zipCode)
     }
 
     @Test
@@ -97,7 +101,7 @@ class AccountEditShippingAddressViewModelTest {
         val initialAddress = fullAddress.copy(id = 12345)
         given(formValidator.validateForm()).willReturn(true)
         given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(Completable.complete())
-        val viewModel = AccountEditShippingAddressViewModel(countries = countries, initialAddress = initialAddress, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor)
+        val viewModel = createViewModel(initialAddress)
         val listener = mock<Listener>()
         viewModel.listener = listener
 
@@ -116,7 +120,7 @@ class AccountEditShippingAddressViewModelTest {
     @Test
     fun should_not_invoke_interactor_when_address_is_not_validated() {
         // Given
-        val viewModel = AccountEditShippingAddressViewModel(countries = countries, initialAddress = null, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor)
+        val viewModel = createViewModel()
         given(formValidator.validateForm()).willReturn(false)
 
         // When
@@ -130,15 +134,15 @@ class AccountEditShippingAddressViewModelTest {
     @Test
     fun should_execute_interactor_with_null_id_when_initial_address_did_not_exist() {
         // Given
-        val viewModel = AccountEditShippingAddressViewModel(countries = countries, initialAddress = null, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor)
+        val viewModel = createViewModel()
         given(formValidator.validateForm()).willReturn(true)
         given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(Completable.complete())
 
         viewModel.label.set("Label")
         viewModel.isFavorite.set(true)
-        viewModel.city.set("Paris")
         viewModel.country.set(countries[0])
-        viewModel.zipCode.set("75011")
+        viewModel.cityViewModel.zipCode.set("75011")
+        viewModel.cityViewModel.city.set("Paris")
         viewModel.mainAddress.set("34 rue du chemin vert")
 
         val listener = mock<Listener>()
@@ -161,7 +165,7 @@ class AccountEditShippingAddressViewModelTest {
     @Test
     fun should_not_be_submitting_when_error_happened() {
         // Given
-        val viewModel = AccountEditShippingAddressViewModel(countries = countries, initialAddress = fullAddress, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor)
+        val viewModel = createViewModel(fullAddress)
         given(formValidator.validateForm()).willReturn(true)
         given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(Completable.error(RuntimeException("Test Error")))
 
@@ -179,9 +183,9 @@ class AccountEditShippingAddressViewModelTest {
     @Test
     fun should_be_submitting_when_completion_not_done_yet() {
         // Given
-        val viewModel = AccountEditShippingAddressViewModel(countries = countries, initialAddress = fullAddress, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor)
+        val viewModel = createViewModel(fullAddress)
         given(formValidator.validateForm()).willReturn(true)
-        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(Completable.create { /* Will not complete */})
+        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(Completable.create { /* Will not complete */ })
 
         val listener = mock<Listener>()
         viewModel.listener = listener
@@ -193,4 +197,36 @@ class AccountEditShippingAddressViewModelTest {
         assertThat(viewModel.isSubmitting.get()).isTrue()
         verify(listener, never()).onAddressSaved()
     }
+
+    @Test
+    fun should_country_validator_accept_only_french_country_when_validating_non_France_country() {
+        // Given
+        val viewModel = createViewModel()
+
+        // When
+        val validate = viewModel.countryValidator.validate(Country("ANY", "Nowhere at all"), true)
+
+        // Then
+        assertThat(validate.value).isFalse()
+        assertThat(validate.message).isEqualTo(R.string.account_address_only_france)
+    }
+
+    @Test
+    fun should_country_validator_vaidate_when_country_is_France() {
+        // Given
+        val viewModel = createViewModel()
+
+        // When
+        val validate = viewModel.countryValidator.validate(Country(Country.FRANCE_CODE, "France etc..."), true)
+
+        // Then
+        assertThat(validate.value).isTrue()
+    }
+
+    /* ****************************************
+     * Helpers
+     * ****************************************/
+    private fun createViewModel(initialAddress: UserAddress? = null) =
+            AccountEditShippingAddressViewModel(countries = countries, initialAddress = initialAddress, validator = formValidator, upsertShippingAddressInteractor = upsertShippingAddressInteractor, userAddressesRepository = userAddressesRepository)
+
 }

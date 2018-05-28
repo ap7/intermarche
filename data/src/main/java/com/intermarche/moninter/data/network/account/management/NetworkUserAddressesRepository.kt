@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.account.management
 
+import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account.Country
@@ -15,6 +16,7 @@ import io.reactivex.Single
  */
 class NetworkUserAddressesRepository(private val accountApi: AccountApi,
                                      private val storeApi: StoreApi,
+                                     private val geolocationApi: GeolocationApi,
                                      private val countries: List<Country>,
                                      private val onlinePreferences: OnlinePreferences) : UserAddressesRepository {
 
@@ -55,5 +57,9 @@ class NetworkUserAddressesRepository(private val accountApi: AccountApi,
                             .flatMap { if (it.isEmpty()) Single.just(false) else Single.just(true) }
                 }
                 ?: Single.error<Boolean>(IllegalStateException("A Store ID should be set at this point"))
+    }
+
+    override fun getCityNamesForZipcode(zipcode: String): Single<List<String>> = geolocationApi.getCities(zipcode).map { citiesJson ->
+        citiesJson.map { it.name }
     }
 }

@@ -3,6 +3,7 @@ package com.intermarche.moninter.tools.environmentswitch
 class UrlEnvConfig private constructor(
         val signInApiBaseUrl: String,
         val accountApiBaseUrl: String,
+        val geolocationApiBaseUrl: String,
         val loyaltyApiBaseUrl: String,
         val storeApiBaseUrl: String,
         val productApiBaseUrl: String,
@@ -55,6 +56,7 @@ class UrlEnvConfig private constructor(
                              loyaltyAdvantagesUrl: String,
                              termsOfServiceUrl: String) = UrlEnvConfig(signInApiBaseUrl = baseUrl,
                                                                        accountApiBaseUrl = baseUrl,
+                                                                       geolocationApiBaseUrl = baseUrl,
                                                                        loyaltyApiBaseUrl = baseUrl,
                                                                        storeApiBaseUrl = baseUrl,
                                                                        productApiBaseUrl = baseUrl,

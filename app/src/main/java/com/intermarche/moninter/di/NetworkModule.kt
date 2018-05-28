@@ -11,6 +11,7 @@ import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory
 import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.signin.SignInApi
+import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
@@ -21,12 +22,11 @@ import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
-import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.DEV
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
-import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PROD
+import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
+import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import dagger.Module
@@ -125,6 +125,16 @@ class NetworkModule {
         return buildRetrofit(okHttpClient = okHttpClient,
                              baseUrl = urlEnvConfig.accountApiBaseUrl,
                              gsonConverterFactory = gsonConverterFactory).create(AccountApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideGeolocationApi(okHttpClient: OkHttpClient, urlEnvConfig: UrlEnvConfig, gsonConverterFactory: GsonConverterFactory): GeolocationApi {
+        return buildRetrofit(
+                okHttpClient = okHttpClient,
+                baseUrl = urlEnvConfig.geolocationApiBaseUrl,
+                gsonConverterFactory = gsonConverterFactory
+        ).create(GeolocationApi::class.java)
     }
 
     @Provides

@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.support.v7.util.DiffUtil
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
+import android.support.v7.widget.RecyclerView
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
@@ -16,7 +17,6 @@ import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendQuickViewOpened
 import com.intermarche.moninter.tools.analytics.sendUsedQuantityPicker
 import com.intermarche.moninter.ui.shared.views.product.filter.toColor
-import com.intermarche.moninter.ui.widget.EmptyRecyclerView
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter
 import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.RefreshCallbacks
@@ -28,7 +28,7 @@ import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 
-class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
+class ProductListViewManager(private val recyclerView: RecyclerView,
                              private val emptyView: TextView,
                              headerView: View,
                              private val progressBar: ProgressBar,
@@ -63,6 +63,12 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
         }
     }
 
+    fun clearData() {
+        productsAdapter.clear()
+        headerViewManager.hide()
+        pagingAdapter.maxItems = 0
+    }
+
     fun setData(totalItemCount: Int,
                 filterCount: Int,
                 selectedFilters: List<Query.Filter>,
@@ -71,22 +77,22 @@ class ProductListViewManager(private val recyclerView: EmptyRecyclerView,
         productsAdapter.updateData(items, DiffUtil.calculateDiff(ProductListAdapter.DiffUtilCallback(productsAdapter.getItems(), items)))
         pagingAdapter.maxItems = totalItemCount
         if (items.isEmpty()) {
-            recyclerView.emptyView = emptyView.apply { setText(R.string.search_zero_results) }
+            headerViewManager.hide()
+            emptyView.show(true)
+        } else {
+            headerViewManager.bind(totalItemCount, filterCount, selectedFilters)
+            emptyView.go()
         }
-        headerViewManager.bind(totalItemCount, filterCount, selectedFilters)
     }
 
     fun onLoading() {
-        headerViewManager.hide()
-        emptyView.text = ""
-        pagingAdapter.maxItems = 0
-        productsAdapter.clear()
         progressBar.show()
     }
 
     fun onError(error: String) {
         progressBar.hide()
         pagingAdapter.onError(error)
+        emptyView.go()
     }
 
     fun onSaveInstanceState(outState: Bundle) {

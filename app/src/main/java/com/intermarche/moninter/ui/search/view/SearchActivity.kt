@@ -122,7 +122,6 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         navigationDrawerContentView.addView(R.layout.search_sort)
         sortOrderDrawerManager = SortOrderDrawerManager(drawerLayout, navigationDrawerContentView).apply {
             onSortChangedListener = {
-                productListViewManager.onLoading()
                 viewModel.setSort(it)
             }
         }
@@ -165,6 +164,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                                                            items = productList.products)
                         }
                         state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
+                        state.loading -> productListViewManager.onLoading()
                     }
                 }
 
@@ -233,7 +233,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         currentFocus?.windowToken?.let { inputMethodManager.hideSoftInputFromWindow(it, 0) }
         searchView.clearFocus()
         if (forceReload || currentTerms != searchTerms) {
-            productListViewManager.onLoading()
+            productListViewManager.clearData()
             viewModel.setSearchQuery(currentTerms)
         }
         searchTermsView.text = "\"$currentTerms\""

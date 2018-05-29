@@ -86,7 +86,7 @@
             tools:visibility="visible"/>
 
         <!-- List -->
-        <com.intermarche.moninter.ui.widget.EmptyRecyclerView
+        <android.support.v7.widget.RecyclerView
             android:id="@+id/search_recyclerview"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -96,10 +96,14 @@
         <TextView
             android:id="@+id/search_emptyview"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:gravity="center_horizontal"
             android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-            android:visibility="gone"/>
+            android:visibility="gone"
+            android:text="@string/search_zero_results"
+            android:drawableTop="@drawable/img_search_empty"
+            android:drawablePadding="@dimen/value_40dp"/>
 
         <!-- Suggestions layer -->
         <FrameLayout

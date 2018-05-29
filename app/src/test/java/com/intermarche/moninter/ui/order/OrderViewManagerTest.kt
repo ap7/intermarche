@@ -36,7 +36,9 @@ class OrderViewManagerTest {
                                            cartDetails = "10 articles - 35,95 €",
                                            shouldShowCancellationStatus = true,
                                            isCancelable = false,
-                                           canHaveEventReminder = true)
+                                           canHaveEventReminder = true,
+                                           canDisplayInvoice = false,
+                                           invoiceUrl = null)
 
         Truth.assertThat(order.toUiOrderDetailsRecap(resources, defaultLocale)).isEqualTo(expected)
     }
@@ -191,5 +193,53 @@ class OrderViewManagerTest {
         val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
 
         Truth.assertThat(uiOrder.canHaveEventReminder).isFalse()
+    }
+
+    @Test
+    fun should_be_able_to_download_invoice() {
+        val order = order.copy(status = OrderPlaced.Status.DELIVERED, invoiceUrl = "invoice.pdf")
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canDisplayInvoice).isTrue()
+    }
+
+    @Test
+    fun should_not_be_able_to_download_invoice_with_no_delivery_status() {
+        val order = order.copy(status = OrderPlaced.Status.CONFIRMED, invoiceUrl = "invoice.pdf")
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canDisplayInvoice).isFalse()
+    }
+
+    @Test
+    fun should_not_be_able_to_download_invoice_with_empty_invoice() {
+        val order = order.copy(status = OrderPlaced.Status.DELIVERED, invoiceUrl = "")
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canDisplayInvoice).isFalse()
+    }
+
+    @Test
+    fun should_not_be_able_to_download_invoice_with_null_invoice() {
+        val order = order.copy(status = OrderPlaced.Status.DELIVERED, invoiceUrl = null)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canDisplayInvoice).isFalse()
+    }
+
+    @Test
+    fun should_not_be_able_to_download_invoice_with_null_invoice_not_delivered() {
+        val order = order.copy(status = OrderPlaced.Status.CONFIRMED, invoiceUrl = null)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canDisplayInvoice).isFalse()
+    }
+
+    @Test
+    fun should_not_be_able_to_download_invoice_with_empty_invoice_not_delivered() {
+        val order = order.copy(status = OrderPlaced.Status.CONFIRMED, invoiceUrl = "")
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canDisplayInvoice).isFalse()
     }
 }

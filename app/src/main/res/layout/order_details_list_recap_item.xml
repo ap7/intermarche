@@ -147,6 +147,22 @@
         app:layout_constraintTop_toBottomOf="@id/order_detail_cart_recap"
         tools:visibility="visible"/>
 
+    <!-- CALENDAR EVENT -->
+
+    <Button
+        android:id="@+id/order_details_display_invoice"
+        style="@style/AppTheme.Button"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/value_16dp"
+        android:layout_marginStart="@dimen/value_16dp"
+        android:text="@string/order_display_invoice"
+        app:layout_constraintEnd_toEndOf="@id/guideline_right"
+        app:layout_constraintStart_toStartOf="@id/guideline_left"
+        app:layout_constraintTop_toBottomOf="@id/order_details_add_reminder_button"
+        android:visibility="gone"
+        tools:visibility="visible"/>
+
     <!-- CANCELING ORDER -->
 
     <com.intermarche.moninter.ui.widget.LoadingButton

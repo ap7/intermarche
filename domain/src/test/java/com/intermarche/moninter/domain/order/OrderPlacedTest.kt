@@ -290,6 +290,7 @@ class OrderPlacedTest {
             totalPayable = 35.5,
             isCancelable = false,
             items = listOf(),
-            currency = Currency.getInstance("EUR"))
+            currency = Currency.getInstance("EUR"),
+            invoiceUrl = null)
 
 }

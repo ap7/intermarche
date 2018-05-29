@@ -24,7 +24,9 @@ data class UiOrderDetailsRecap(val recapItem: OrderPlaced,
                                val cartDetails: String,
                                val shouldShowCancellationStatus: Boolean,
                                val isCancelable: Boolean,
-                               val canHaveEventReminder: Boolean) : MixedDelegate.Item {
+                               val canHaveEventReminder: Boolean,
+                               val canDisplayInvoice: Boolean,
+                               val invoiceUrl: String?) : MixedDelegate.Item {
     override val viewType = R.id.type_order_details_recap_item
 }
 

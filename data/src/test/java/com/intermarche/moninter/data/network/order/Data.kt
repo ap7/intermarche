@@ -41,7 +41,8 @@ class Data {
                 totalPayable = 35.95,
                 isCancelable = false,
                 items = listOf(),
-                currency = Currency.getInstance("EUR"))
+                currency = Currency.getInstance("EUR"),
+                invoiceUrl = null)
 
         private val order2 = OrderPlaced(
                 orderNumber = "orderNumber",
@@ -58,7 +59,8 @@ class Data {
                 totalPayable = 86.24,
                 isCancelable = false,
                 items = listOf(),
-                currency = Currency.getInstance("EUR"))
+                currency = Currency.getInstance("EUR"),
+                invoiceUrl = null)
 
         private val order3 = OrderPlaced(
                 orderNumber = "orderNumber",
@@ -75,7 +77,8 @@ class Data {
                 totalPayable = 65.67,
                 isCancelable = false,
                 items = listOf(),
-                currency = Currency.getInstance("EUR"))
+                currency = Currency.getInstance("EUR"),
+                invoiceUrl = null)
 
         val orders = listOf(order1, order2, order3)
     }
@@ -105,7 +108,8 @@ class Data {
                 totalPayable = 35.95,
                 isCancelable = false,
                 items = listOf(),
-                currency = "EUR")
+                currency = "EUR",
+                invoiceUrl = null)
 
         private val orderJson2 = OrdersPlacedResponse.OrderPlacedJson(
                 orderNumber = "orderNumber",
@@ -122,7 +126,8 @@ class Data {
                 totalPayable = 86.24,
                 isCancelable = false,
                 items = listOf(),
-                currency = "EUR")
+                currency = "EUR",
+                invoiceUrl = null)
 
         private val orderJson3 = OrdersPlacedResponse.OrderPlacedJson(
                 orderNumber = "orderNumber",
@@ -139,7 +144,8 @@ class Data {
                 totalPayable = 65.67,
                 isCancelable = false,
                 items = listOf(),
-                currency = "EUR")
+                currency = "EUR",
+                invoiceUrl = null)
 
 
         val response = OrdersPlacedResponse(orders = listOf(orderJson1, orderJson2, orderJson3))

@@ -36,13 +36,15 @@ import java.util.Locale
 
 class OrderViewManager(private val view: RecyclerView,
                        onCancelOrderClicked: (orderNumber: String) -> Unit,
-                       onAddReminderClicked: (order: OrderPlaced) -> Unit) {
+                       onAddReminderClicked: (order: OrderPlaced) -> Unit,
+                       onDisplayInvoiceClicked: (invoiceUrl: String) -> Unit
+                       ) {
 
     private val orderAdapter by unsafeLazy {
         ArrayAdapter<Item>(MixedDelegate(
                 Binder(R.id.type_order_details_recap_item,
                        R.layout.order_details_list_recap_item,
-                       { view -> OrderDetailsRecapView(view, onCancelOrderClicked, onAddReminderClicked) }),
+                       { view -> OrderDetailsRecapView(view, onCancelOrderClicked, onAddReminderClicked, onDisplayInvoiceClicked) }),
                 Binder(R.id.type_read_only_product_item,
                        R.layout.product_list_item_read_only,
                        { view -> ReadOnlyProductView(view) })
@@ -99,7 +101,9 @@ fun OrderPlaced.toUiOrderDetailsRecap(resources: AndroidResources,
                             cartDetails = toCartDetails(resources, locale),
                             shouldShowCancellationStatus = isActive,
                             isCancelable = isCancelable,
-                            canHaveEventReminder = canHaveReminder)
+                            canHaveEventReminder = canHaveReminder,
+                            canDisplayInvoice = canDisplayInvoice,
+                            invoiceUrl = invoiceUrl)
 
 fun OrderPlaced.toProductList(locale: Locale = Locale.getDefault(),
                               resources: AndroidResources): List<UiReadOnlyProduct> = items.map { it.toProduct(locale, currency, resources) }
@@ -125,6 +129,9 @@ internal val OrderPlaced.canHaveReminder: Boolean
         Status.CONFIRMED -> true
         else -> false
     }
+
+internal val OrderPlaced.canDisplayInvoice: Boolean
+    get() = status == Status.DELIVERED && !invoiceUrl.isNullOrEmpty()
 
 private val dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM 'à' HH:mm")
 internal fun OrderPlaced.toCreationDateTimeLabel(locale: Locale = Locale.getDefault()): String {

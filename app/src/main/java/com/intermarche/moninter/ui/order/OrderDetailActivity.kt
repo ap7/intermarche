@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.order
 
 import android.app.Activity
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
@@ -21,6 +23,7 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
+
 class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
 
     companion object {
@@ -39,7 +42,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
     private var dialog: AlertDialog? = null
 
     private val viewManager by unsafeLazy {
-        OrderViewManager(rootView.findViewById(R.id.order_details_list), this::showCancellationDialog, this::addReminder)
+        OrderViewManager(rootView.findViewById(R.id.order_details_list), this::showCancellationDialog, this::addReminder, this::displayInvoice)
     }
 
     private lateinit var order: OrderPlaced
@@ -99,11 +102,16 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             }
             setNegativeButton(R.string.no) { dialog, _ -> dialog.dismiss() }
         }
-
     }
 
     private fun showCancellationFailedSnackBar() {
         displaySnackbar(messageResId = R.string.order_details_cancellation_failed,
                         duration = Snackbar.LENGTH_LONG)
+    }
+
+    private fun displayInvoice(invoiceUrl: String) {
+        val browserIntent = Intent(Intent.ACTION_VIEW)
+        browserIntent.setDataAndType(Uri.parse(invoiceUrl), "application/pdf")
+        startActivity(browserIntent)
     }
 }

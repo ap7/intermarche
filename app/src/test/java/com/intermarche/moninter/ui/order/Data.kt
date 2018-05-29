@@ -51,7 +51,8 @@ class Data {
                                          totalPayable = 35.95,
                                          isCancelable = false,
                                          items = listOf(orderProductItem),
-                                         currency = Currency.getInstance("EUR"))
+                                         currency = Currency.getInstance("EUR"),
+                                         invoiceUrl = null)
 
         private val order2 = OrderPlaced(orderNumber = "orderNumber",
                                          storeName = "storeName",
@@ -67,7 +68,8 @@ class Data {
                                          totalPayable = 86.24,
                                          isCancelable = false,
                                          items = listOf(),
-                                         currency = Currency.getInstance("EUR"))
+                                         currency = Currency.getInstance("EUR"),
+                                         invoiceUrl = null)
 
         private val order3 = OrderPlaced(orderNumber = "orderNumber",
                                          storeName = "storeName",
@@ -83,7 +85,8 @@ class Data {
                                          totalPayable = 65.67,
                                          isCancelable = false,
                                          items = listOf(),
-                                         currency = Currency.getInstance("EUR"))
+                                         currency = Currency.getInstance("EUR"),
+                                         invoiceUrl = null)
 
         val orders = listOf(order1, order2, order3)
     }

@@ -324,6 +324,7 @@
     <!-- Orders -->
     <string name="order_reminder_add_event">Enregistrer dans mon agenda</string>
     <string name="order_reminder_event_title">Commande Drive Intermarché</string>
+    <string name="order_display_invoice">Voir la facture</string>
 
     <!-- Orders history -->
     <string name="order_details_activity_title">Commande du %s</string>

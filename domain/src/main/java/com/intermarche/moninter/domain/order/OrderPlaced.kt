@@ -22,7 +22,8 @@ data class OrderPlaced(
         val totalPayable: Double,
         val isCancelable: Boolean,
         val items: List<Item>,
-        val currency: Currency) : Parcelable {
+        val currency: Currency,
+        val invoiceUrl: String?) : Parcelable {
 
     @Parcelize
     data class Item(val isProductReplacementOn: Boolean,

@@ -25,17 +25,17 @@ class LoyaltyLinkingActivityTest {
 
     @Test
     fun should_map_bad_matching_exception() {
-        Truth.assertThat(LoyaltyException(LoyaltyException.Type.BAD_MATCHING).toMessage(context)).isEqualTo("Seul le titulaire de la Carte Intermarché peut utiliser ce N° pour créer un compte. Si vous êtes bien le titulaire, veuillez corriger les informations renseignées (Nom, Prénom ou date de naissance) ou contacter le service client.")
+        Truth.assertThat(LoyaltyException(LoyaltyException.Type.BAD_MATCHING).toMessage(context)).isEqualTo("Les informations concernant le titulaire et le numéro de carte ne correspondent pas. Vérifiez attentivement ou contactez le service client.")
     }
 
     @Test
     fun should_map_canceled_exception() {
-        Truth.assertThat(LoyaltyException(LoyaltyException.Type.CANCELED).toMessage(context)).isEqualTo("Votre N° de Carte Intermarché est résilié. Veuillez-vous adresser à l'accueil de votre magasin.")
+        Truth.assertThat(LoyaltyException(LoyaltyException.Type.CANCELED).toMessage(context)).isEqualTo("Votre carte de Fidélité est résiliée. Pour plus d'informations, rendez-vous à l'accueil de votre magasin.")
     }
 
     @Test
     fun should_map_bad_card_number_exception() {
-        Truth.assertThat(LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD).toMessage(context)).isEqualTo("Veuillez saisir les 19 chiffres d'une Carte Intermarché, associée à un compte de particulier, créée en ligne ou dans un magasin Intermarché France.")
+        Truth.assertThat(LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD).toMessage(context)).isEqualTo("Veuillez saisir les 19 chiffres de votre carte de Fidélité, associée à un compte particulier, créée en ligne ou dans un magasin Intermarché en France.")
     }
 
     @Test

@@ -42,7 +42,7 @@ class UiFeeTest {
 
     @Test
     fun should_amount_be_free() {
-        Truth.assertThat(Amount(2.2, isFree = true).toLabel(androidResources, locale = locale)).isEqualTo("Offert")
+        Truth.assertThat(Amount(2.2, isFree = true).toLabel(androidResources, locale = locale)).isEqualTo("Offerts")
     }
 
     @Test
@@ -87,7 +87,7 @@ class UiFeeTest {
     fun should_be_preparation_fee() {
         // Given
         val fee = Fee(PREPARATION, Amount(1.0, isFree = true))
-        val expected = UiFee("Préparation", "Offert")
+        val expected = UiFee("Préparation", "Offerts")
         //Then
         Truth.assertThat(fee.toUiFee(androidResources, locale)).isEqualTo(expected)
     }
@@ -123,7 +123,7 @@ class UiFeeTest {
     fun should_be_preparation_payment_fee() {
         // Given
         val fee = Fee(PREPARATION, Amount(1.0, isFree = true))
-        val expected = UiPaymentFee(fee.type, "Offert")
+        val expected = UiPaymentFee(fee.type, "Offerts")
         //Then
         Truth.assertThat(fee.toUiPaymentFee(androidResources, locale)).isEqualTo(expected)
     }

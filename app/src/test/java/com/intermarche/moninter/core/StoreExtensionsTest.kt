@@ -294,7 +294,7 @@ class StoreExtensionsTest {
 
     @Test
     fun should_map_drive24_delivery_mode_label() {
-        Truth.assertThat(Store.AccessMode.DRIVE24.toLabel(stringResource)).isEqualTo("Consigne 24/24")
+        Truth.assertThat(Store.AccessMode.DRIVE24.toLabel(stringResource)).isEqualTo("Drive 24/24")
     }
 
     @Test

@@ -3,6 +3,8 @@ package com.intermarche.moninter.data.network.account.management
 import com.intermarche.moninter.data.network.account.management.Data.address
 import com.intermarche.moninter.data.network.account.management.Data.address1Json
 import com.intermarche.moninter.data.network.account.management.Data.address2Json
+import com.intermarche.moninter.data.network.account.util.CityJson
+import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.store.SigmaStoreDetailJson
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.UserProfile
@@ -29,13 +31,15 @@ class NetworkUserAddressesRepositoryTest {
     @Mock lateinit var userProfile: UserProfile
     @Mock lateinit var accountApi: AccountApi
     @Mock lateinit var storeApi: StoreApi
-    val countries = listOf(Country("FRA", "France"), Country("UK", "England"))
+    @Mock lateinit var geolocationApi: GeolocationApi
+
+    private val countries = listOf(Country("FRA", "France"), Country("UK", "England"))
 
     lateinit var userAddressesRepository: NetworkUserAddressesRepository
 
     @Before
     fun setUp() {
-        userAddressesRepository = NetworkUserAddressesRepository(accountApi, storeApi, countries, userProfile)
+        userAddressesRepository = NetworkUserAddressesRepository(accountApi, storeApi, geolocationApi, countries, userProfile)
     }
 
     @Test
@@ -192,6 +196,37 @@ class NetworkUserAddressesRepositoryTest {
 
         // Then
         verify(accountApi).updateUserAddress(eq(authProfile.accountId), eq(12345), any())
+    }
+
+    @Test
+    fun should_simply_get_city_names_when_geolocation_service_responds_a_list_of_cities() {
+        // Given
+        given(geolocationApi.getCities(any())).willReturn(Single.just(listOf(
+                CityJson("Mos Eisley"), CityJson("Mos Espa")
+        )))
+
+        // When
+        val test = userAddressesRepository.getCityNamesForZipcode("zipcode").test()
+
+        // Then
+        test.assertNoErrors()
+                .assertValueCount(1)
+                .assertValueAt(0) { it.size == 2 && it[0] == "Mos Eisley" && it[1] == "Mos Espa" }
+
+
+    }
+
+    @Test
+    fun should_simply_transfer_error_when_unexpected_error_happened_on_geolocations() {
+        // Given
+        given(geolocationApi.getCities(any())).willReturn(Single.error(RuntimeException("Test error")))
+
+        // When
+        val test = userAddressesRepository.getCityNamesForZipcode("zipcode").test()
+
+        // Then
+        test.assertError { it is RuntimeException }
+
     }
 }
 

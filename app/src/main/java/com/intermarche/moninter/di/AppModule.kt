@@ -25,6 +25,7 @@ import com.intermarche.moninter.data.network.account.management.NetworkUserAddre
 import com.intermarche.moninter.data.network.account.signin.DirectAccessSignInService
 import com.intermarche.moninter.data.network.account.signin.LegacySignInService
 import com.intermarche.moninter.data.network.account.signin.SignInApi
+import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
@@ -266,8 +267,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideUserAddressesRepository(accountApi: AccountApi, storeApi: StoreApi, countries: List<Country>, onlinePreferences: OnlinePreferences): UserAddressesRepository {
-        return NetworkUserAddressesRepository(accountApi, storeApi, countries, onlinePreferences)
+    fun provideUserAddressesRepository(accountApi: AccountApi, storeApi: StoreApi, geolocationApi: GeolocationApi, countries: List<Country>, onlinePreferences: OnlinePreferences): UserAddressesRepository {
+        return NetworkUserAddressesRepository(accountApi, storeApi, geolocationApi, countries, onlinePreferences)
     }
 
     @Provides
@@ -496,8 +497,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideEditShippingAddressViewModelFactory(countries: List<Country>, upsertShippingAddressInteractor: UpsertShippingAddressInteractor): AccountEditShippingAddressViewModelFactory {
-        return AccountEditShippingAddressViewModelFactory(countries, upsertShippingAddressInteractor)
+    fun provideEditShippingAddressViewModelFactory(countries: List<Country>, upsertShippingAddressInteractor: UpsertShippingAddressInteractor, userAddressesRepository: UserAddressesRepository): AccountEditShippingAddressViewModelFactory {
+        return AccountEditShippingAddressViewModelFactory(countries, upsertShippingAddressInteractor, userAddressesRepository)
     }
 
     @Provides

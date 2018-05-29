@@ -28,4 +28,8 @@ interface UserAddressesRepository {
      */
     fun isAvailableForCurrentStore(userAddress: UserAddress): Single<Boolean>
 
+    /**
+     * Check if zipcode is valid and get city names for the given code
+     */
+    fun getCityNamesForZipcode(zipcode: String): Single<List<String>>
 }

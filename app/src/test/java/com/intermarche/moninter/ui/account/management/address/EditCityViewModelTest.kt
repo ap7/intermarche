@@ -1,0 +1,94 @@
+package com.intermarche.moninter.ui.account.management.address
+
+import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.R
+import com.intermarche.moninter.data.network.ServiceNotFoundException
+import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import io.reactivex.Single
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.Mockito.verifyZeroInteractions
+import org.mockito.junit.MockitoJUnitRunner
+
+@RunWith(MockitoJUnitRunner::class)
+class EditCityViewModelTest {
+
+    @Mock private lateinit var repository: UserAddressesRepository
+
+    lateinit var viewModel: EditCityViewModel
+
+    @Before
+    fun setUp() {
+        ItmSchedulers.initForTests()
+        viewModel = EditCityViewModel(repository)
+    }
+
+    @Test
+    fun should_fetch_addresses_into_cities_when_multiple_cities() {
+        // Given
+        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(Single.just(listOf("City1", "City2")))
+        viewModel.zipCode.set("12345")
+
+        // When
+        val completedCities = viewModel.cities
+
+        // Then
+        assertThat(completedCities).hasSize(2)
+        assertThat(viewModel.city.get()).isNull()
+        assertThat(viewModel.cityValidator.validate(viewModel.city.get(), true).value).isFalse()
+        assertThat(viewModel.isLoading.get()).isFalse()
+    }
+
+    @Test
+    fun should_get_not_found_error_message_when_ServiceNotFoundException() {
+        // Given
+        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(Single.error(ServiceNotFoundException("Test error")))
+
+        // When
+        viewModel.zipCode.set("12345")
+
+        // Then
+        assertThat(viewModel.cities).hasSize(0)
+        assertThat(viewModel.error.get()).isEqualTo(R.string.account_address_zipcode_not_found)
+        assertThat(viewModel.isLoading.get()).isFalse()
+    }
+
+    @Test
+    fun should_retry_on_next_character_when_error_occurred() {
+        // Given
+        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(Single.error(RuntimeException("Test error")))
+        given(repository.getCityNamesForZipcode(eq("56789"))).willReturn(Single.just(listOf("City1", "City2")))
+
+        // When
+        viewModel.zipCode.set("12345")
+        viewModel.zipCode.set("56789")
+
+        // Then
+        assertThat(viewModel.cities).hasSize(2)
+        assertThat(viewModel.error.get()).isEqualTo(0)
+        assertThat(viewModel.isLoading.get()).isFalse()
+    }
+
+    @Test
+    fun should_not_try_to_invoke_service_when_zipcode_is_not_french() {
+        // Given
+        val nonFrenchZipCodes = arrayOf("1234",
+                                        "567890",
+                                        "azert",
+                                        "12345PPZ")
+        // When
+        nonFrenchZipCodes.forEach { viewModel.zipCode.set(it) }
+
+        // Then
+        assertThat(viewModel.error.get()).isEqualTo(0)
+        assertThat(viewModel.isLoading.get()).isFalse()
+
+        verifyZeroInteractions(repository)
+    }
+}

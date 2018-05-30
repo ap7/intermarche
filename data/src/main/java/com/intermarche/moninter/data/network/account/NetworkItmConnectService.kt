@@ -69,7 +69,7 @@ class NetworkItmConnectService(private val accountService: AccountService,
                     val toComplete = mutableListOf<Completable>()
                     when {
                         onlineStoreId != null -> toComplete += fetchStoreToDisk(onlineStoreId)
-                        localStoreId != null -> toComplete += trySaveLocalStoreToServer(accountId, localStoreId)
+                        localStoreId != null -> toComplete += saveLocalStoreToServer(accountId, localStoreId)
                     }
                     account.loyaltyCard?.storeId?.let { accountLoyaltyStoreId ->
                         if (onlinePreferences.containsLoyaltyStore() && onlinePreferences.getLoyaltyStore()?.id != accountLoyaltyStoreId) {
@@ -99,15 +99,14 @@ class NetworkItmConnectService(private val accountService: AccountService,
                     .toCompletable()
 
     /**
-     * Safely save local store to server. Never fails.
+     * Save local store to server.
      */
-    private fun trySaveLocalStoreToServer(accountId: String, localStoreId: String): Completable =
+    private fun saveLocalStoreToServer(accountId: String, localStoreId: String): Completable =
             accountService.updateAccount(accountId,
                                          AccountRequestBuilder.createAccount {
                                              storeId = localStoreId
                                          })
                     .doOnError(Timber::e)
-                    .onErrorComplete()
 
     private fun tryFetchLoyaltyStoreToDisk(storeId: String): Completable =
             storeApi.storeDetails(storeId)

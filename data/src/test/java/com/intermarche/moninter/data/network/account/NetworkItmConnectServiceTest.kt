@@ -172,7 +172,7 @@ class NetworkItmConnectServiceTest {
 
 
     @Test
-    fun should_not_fail_when_remote_account_has_no_pdv_and_update_failed() {
+    fun should_fail_when_remote_account_has_no_pdv_and_update_failed() {
         // Given
         val localStore = Data().domain.store
         given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.just(account.copy(storeId = null)))
@@ -183,11 +183,10 @@ class NetworkItmConnectServiceTest {
         val test = itmConnectService.loadUserInfo().test()
 
         // Then
-        test.assertNoErrors()
-                .assertComplete()
-        verify(onlinePreferences, never()).removeAccount()
-        verify(onlinePreferences, never()).removeAuthProfile()
-        verify(authStateManager, never()).removeAuthState()
+        test.assertError { it is Exception }
+        verify(onlinePreferences).removeAccount()
+        verify(onlinePreferences).removeAuthProfile()
+        verify(authStateManager).removeAuthState()
     }
 
     @Test

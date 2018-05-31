@@ -26,8 +26,8 @@ class NetworkAccountService(private val accountApi: AccountApi,
         return accountApi.getAccount(accountId).map { it.toAccount(genders, countries) }
     }
 
-    override fun createAccount(account: AccountRequest, platformHeader: String?): Completable {
-        return accountApi.createAccount(platformHeader, account.toJson()).onErrorResumeNext(this::handleError)
+    override fun createAccount(account: AccountRequest): Completable {
+        return accountApi.createAccount(account.toJson()).onErrorResumeNext(this::handleError)
     }
 
     override fun updateAccount(accountId: String, accountRequest: AccountRequest): Completable {

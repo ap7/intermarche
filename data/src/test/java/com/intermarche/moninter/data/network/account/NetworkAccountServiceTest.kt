@@ -189,4 +189,27 @@ class NetworkAccountServiceTest {
         val accountRequest = AccountRequestBuilder.createAccount { storeId = null }
         assertThat(accountRequest.willInvalidateToken()).isFalse()
     }
+
+    @Test
+    fun should_complete_after_creation_account() {
+        //given
+        val accountRequest = AccountRequestBuilder.createAccount { storeId = "aNewStore" }
+        //when
+        val testObserver = accountService.createAccount(accountRequest).test()
+        //then
+        testObserver.assertComplete()
+    }
+
+    @Test
+    fun should_get_error_after_creation_account_failure() {
+        //given
+        val accountRequest = AccountRequestBuilder.createAccount { storeId = "aNewStore" }
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(400)
+        }
+        //when
+        val testObserver = accountService.createAccount(accountRequest).test()
+        //then
+        testObserver.assertError(Exception::class.java)
+    }
 }

@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.home
 
-import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -22,6 +21,7 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
+import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
@@ -160,7 +160,7 @@ class HomeViewModelTest {
     fun should_observe_true_when_store_is_ecommerce() {
         // Given
         val store = storeData.domain.store
-        given(userProfile.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
+        given(userProfile.observeStore()).willReturn(Observable.just(store.copy(eCommerceServices = listOf(mock()))))
         // Then
         viewModel.observeSearchAvailability()
                 .test()
@@ -172,7 +172,7 @@ class HomeViewModelTest {
     fun should_observe_false_when_store_is_not_ecommerce() {
         // Given
         val store = storeData.domain.store
-        given(userProfile.getDriveStore()).willReturn(store.copy(eCommerceServices = emptyList()))
+        given(userProfile.observeStore()).willReturn(Observable.just(store.copy(eCommerceServices = emptyList())))
         // Then
         viewModel.observeSearchAvailability()
                 .test()

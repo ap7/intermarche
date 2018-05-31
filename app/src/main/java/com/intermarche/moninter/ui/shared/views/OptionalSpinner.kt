@@ -50,24 +50,21 @@ class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: Attribu
 
 
     private val compositeListener = object : OnItemSelectedListener {
-        private val listeners = mutableListOf<(Any?) -> Unit>()
-        private var isInitialState = true
+        private val listeners = mutableListOf<(Any?, Boolean) -> Unit>()
+        private var isFirstTime = true
 
         override fun onNothingSelected(parent: AdapterView<*>?) {
-            listeners.forEach { it.invoke(null) }
+            listeners.forEach { it.invoke(null, isFirstTime) }
         }
 
         override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
             refreshHintState()
-            if (isInitialState) {
-                isInitialState = false
-                return
-            }
             val item = spinner.adapter.getItem(position)
-            listeners.forEach { it.invoke(item) }
+            listeners.forEach { it.invoke(item, isFirstTime) }
+            isFirstTime = false
         }
 
-        operator fun plusAssign(listener: (Any?) -> Unit) {
+        operator fun plusAssign(listener: (Any?, Boolean) -> Unit) {
             listeners += listener
         }
     }
@@ -112,8 +109,8 @@ class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: Attribu
         }
         get() = spinner.selectedItem
 
-    fun addOnValueChangeListener(listener: (Any?) -> Unit) {
-        compositeListener += listener
+    fun addOnValueChangeListener(notifyOnFirstTime: Boolean = false, listener: (newValue: Any?) -> Unit) {
+        compositeListener += { newValue, isFirstTime -> if (!isFirstTime || notifyOnFirstTime) listener(newValue) }
     }
 
     /* ****************************************
@@ -169,7 +166,7 @@ fun setPossibleValues(view: OptionalSpinner, possibleValues: List<Pair<Any, Stri
 
 @BindingAdapter(value = ["selectedValue", "selectedValueAttrChanged"], requireAll = false)
 fun bindSpinnerData(view: OptionalSpinner, newSelectedValue: Any?, changeListener: InverseBindingListener?) {
-    view.addOnValueChangeListener { changeListener?.onChange() }
+    view.addOnValueChangeListener(true) { changeListener?.onChange() }
 
     if (newSelectedValue != null) {
         view.selectedValue = newSelectedValue

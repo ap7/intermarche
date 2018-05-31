@@ -44,6 +44,7 @@ import com.intermarche.moninter.tools.analytics.TagReference.DRIVE_24_MINIMUM_OR
 import com.intermarche.moninter.tools.analytics.TagReference.DRIVE_MINIMUM_ORDER_MESSAGE_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.PICKUP_MINIMUM_ORDER_MESSAGE_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.PART_ACCOUNT_CREATION_VIEW
+import com.intermarche.moninter.tools.analytics.TagReference.SHIPPING_ADDRESS_SELECTION_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.SHIPPING_MINIMUM_ORDER_MESSAGE_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.STORE_DETAIL_VIEW
 import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.ACTION_VIEW
@@ -363,6 +364,17 @@ class AtTagFactory {
                           userId = "USER_ID",
                           userCategId = -1,
                           customVarApps = defaultCustomVarApps,
-                          customVarScreens = listOf(PICKUP_MODE_MINIMUM_MESSAGE))
+                          customVarScreens = listOf(PICKUP_MODE_MINIMUM_MESSAGE)),
+
+            SHIPPING_ADDRESS_SELECTION_VIEW to
+                    AtTag(id = "Ref#122",
+                          level2 = 6,
+                          name = "selection_adresse",
+                          chapter1 = "retrait_et_creneau",
+                          chapter2 = "livraison",
+                          action = ACTION_VIEW,
+                          userId = "USER_ID",
+                          userCategId = -1,
+                          customVarApps = defaultCustomVarApps)
     )
 }

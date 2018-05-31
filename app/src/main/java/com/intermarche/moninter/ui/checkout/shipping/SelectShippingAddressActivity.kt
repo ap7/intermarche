@@ -11,6 +11,8 @@ import android.support.v7.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.DeliveryShippingAddressesActivityBinding
 import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendShippingAddressSelectionView
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
@@ -34,6 +36,7 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
 
     lateinit var bindings: DeliveryShippingAddressesActivityBinding
     @Inject lateinit var viewModelFactory: SelectShippingAddressViewModelFactory
+    @Inject lateinit var tagManager: TagManager
 
     lateinit var viewModel: SelectShippingAddressViewModel
 
@@ -56,6 +59,7 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
 
         bindings.viewModel = viewModel
 
+        tagManager.sendShippingAddressSelectionView()
     }
 
     override fun onSupportNavigateUp(): Boolean = finish().let { return true }

@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.tools.analytics.TagParam.PICKUP_MODE_MINIMUM_MESSAGE
+import com.intermarche.moninter.tools.analytics.TagReference.SHIPPING_ADDRESS_SELECTION_VIEW
 import com.intermarche.moninter.ui.checkout.TimeSlotInfo
 import com.intermarche.moninter.utils.concat
 import org.threeten.bp.format.DateTimeFormatter
@@ -195,3 +196,5 @@ fun TagManager.sendMinimumOrderDeliveryMethodMessageView(deliveryMethod: Deliver
         SHIPPING -> send(TagReference.SHIPPING_MINIMUM_ORDER_MESSAGE_VIEW, messageParam)
     }
 }
+
+fun TagManager.sendShippingAddressSelectionView() = send(SHIPPING_ADDRESS_SELECTION_VIEW)

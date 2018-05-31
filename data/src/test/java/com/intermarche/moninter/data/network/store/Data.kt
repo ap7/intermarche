@@ -39,7 +39,8 @@ class Data {
                                   eCommerceServices = listOf("D", "D24"),
                                   openingDays = listOf(StoreJson.OpeningDayJson("monday", mutableListOf(StoreJson.TimeSlotJson("09:00", "20:00"))),
                                                        StoreJson.OpeningDayJson("tuesday", mutableListOf(StoreJson.TimeSlotJson("09:00", "20:00"))),
-                                                       StoreJson.OpeningDayJson("wednesday", mutableListOf(StoreJson.TimeSlotJson("09:00", "20:00"))))
+                                                       StoreJson.OpeningDayJson("wednesday", mutableListOf(StoreJson.TimeSlotJson("09:00", "20:00")))),
+                                  isPrivate = false
 
 
         )
@@ -70,9 +71,8 @@ class Data {
                                                                           StoreJson.OpeningDayJson("thursday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"), StoreJson.TimeSlotJson("14:00", "19:45"))),
                                                                           StoreJson.OpeningDayJson("friday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"), StoreJson.TimeSlotJson("14:00", "19:45"))),
                                                                           StoreJson.OpeningDayJson("saturday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"), StoreJson.TimeSlotJson("14:00", "19:45"))),
-                                                                          StoreJson.OpeningDayJson("sunday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"))))
-
-
+                                                                          StoreJson.OpeningDayJson("sunday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45")))),
+                                                     isPrivate = false
         )
 
         val sameDayMultipleSlotEntriesStoreJson = StoreJson(pos = "50302",
@@ -106,9 +106,8 @@ class Data {
                                                                                  StoreJson.OpeningDayJson("friday", mutableListOf(StoreJson.TimeSlotJson("14:00", "19:45"))),
                                                                                  StoreJson.OpeningDayJson("saturday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"))),
                                                                                  StoreJson.OpeningDayJson("saturday", mutableListOf(StoreJson.TimeSlotJson("14:00", "19:45"))),
-                                                                                 StoreJson.OpeningDayJson("sunday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45"))))
-
-
+                                                                                 StoreJson.OpeningDayJson("sunday", mutableListOf(StoreJson.TimeSlotJson("08:00", "12:45")))),
+                                                            isPrivate = false
         )
 
         val storeDetailsJson = StoreDetailsJson(id = "id",

@@ -11,7 +11,8 @@ data class StoreJson(
         @SerializedName("address") val address: AddressJson,
         @SerializedName("services") val services: List<ServiceJson>?,
         @SerializedName("serviceEcom") val eCommerceServices: List<String>?,
-        @SerializedName("openingHours") val openingDays: List<OpeningDayJson>?) {
+        @SerializedName("openingHours") val openingDays: List<OpeningDayJson>?,
+        @SerializedName("estPrive") val isPrivate: Boolean?) {
 
     data class AddressJson(@SerializedName("address") val address: String,
                            @SerializedName("additionalAddress") val additionalAddress: String?,

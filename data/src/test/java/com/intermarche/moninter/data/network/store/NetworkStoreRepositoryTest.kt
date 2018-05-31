@@ -1,11 +1,16 @@
 package com.intermarche.moninter.data.network.store
 
 import com.intermarche.moninter.data.network.HttpApiFactory
+import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository.Query
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
+import io.reactivex.Completable
 import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse
 import okio.Buffer
@@ -65,5 +70,54 @@ class NetworkStoreRepositoryTest {
     fun after() {
         httpApiFactory.clearCache()
         mockServer.stop()
+    }
+
+    @Test
+    fun should_check_password_fail_when_server_failure() {
+        // Given
+        val storeApi = mock<StoreApi>()
+        val repository = NetworkStoreRepository(storeApi)
+        given(storeApi.checkPassword(eq("id"), eq("pwd"))).willReturn(Completable.error(RuntimeException("Test error")))
+
+        // When
+        val test = repository.checkPassword("id", "pwd").test()
+
+        // Then
+        test.assertError { it is RuntimeException }
+
+    }
+
+    @Test
+    fun should_check_password_succeed_when_server_OK() {
+        // Given
+        val storeApi = mock<StoreApi>()
+        val repository = NetworkStoreRepository(storeApi)
+        given(storeApi.checkPassword(eq("id"), eq("pwd"))).willReturn(Completable.complete())
+
+        // When
+        val test = repository.checkPassword("id", "pwd").test()
+
+        // Then
+        test.assertNoErrors()
+                .assertValueCount(1)
+                .assertValueAt(0) { it == true }
+
+    }
+
+    @Test
+    fun should_check_password_return_false_when_server_has_401() {
+        // Given
+        val storeApi = mock<StoreApi>()
+        val repository = NetworkStoreRepository(storeApi)
+        given(storeApi.checkPassword(eq("id"), eq("pwd"))).willReturn(Completable.error(UnauthorizedException(mock())))
+
+        // When
+        val test = repository.checkPassword("id", "pwd").test()
+
+        // Then
+        test.assertNoErrors()
+                .assertValueCount(1)
+                .assertValueAt(0) { it == false }
+
     }
 }

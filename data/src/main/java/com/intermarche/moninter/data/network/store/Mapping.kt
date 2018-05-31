@@ -52,7 +52,8 @@ internal fun StoreJson.toStore(): Store {
                  eCommerceServices = eCommerceServices?.filter { it.toAccessMode() != null }?.map { ECommerceService(it.toAccessMode()!!) }
                          ?: emptyList(),
                  openingDays = openingDays,
-                 distance = distance)
+                 distance = distance,
+                 isPrivate = isPrivate ?: false)
 
 }
 

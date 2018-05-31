@@ -82,6 +82,11 @@ enum class TagReference {
      * *********************************************/
     ORDER_RECAP,
     PLACE_ORDER,
+    DRIVE_MINIMUM_ORDER_MESSAGE_VIEW,
+    DRIVE_24_MINIMUM_ORDER_MESSAGE_VIEW,
+    PICKUP_MINIMUM_ORDER_MESSAGE_VIEW,
+    SHIPPING_MINIMUM_ORDER_MESSAGE_VIEW,
+
 
     /* *********************************************
      * Other

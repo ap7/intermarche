@@ -11,9 +11,9 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.unsafeLazy
 
 open class DeliveryTabViewManager(private val view: View,
-                             private val slotInfoView: SlotInfoView,
-                             protected val emptyView: EmptyDeliveryView,
-                             private val storeInfoViewManager: StoreInfoViewManager? = null) {
+                                  private val slotInfoView: SlotInfoView,
+                                  protected val emptyView: EmptyDeliveryView,
+                                  private val storeInfoViewManager: StoreInfoViewManager? = null) {
 
     protected val subtitleView by unsafeLazy { view.findViewById<TextView>(R.id.delivery_title) }
     protected val filledViewGroup by unsafeLazy { view.findViewById<Group>(R.id.delivery_filled_view_group) }

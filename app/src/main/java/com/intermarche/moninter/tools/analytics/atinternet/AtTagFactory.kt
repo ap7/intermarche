@@ -4,6 +4,7 @@ import com.intermarche.moninter.tools.analytics.TagParam.CONNECTED
 import com.intermarche.moninter.tools.analytics.TagParam.CUSTOMER_TYPE_CRM
 import com.intermarche.moninter.tools.analytics.TagParam.PDV_CP
 import com.intermarche.moninter.tools.analytics.TagParam.PDV_ID
+import com.intermarche.moninter.tools.analytics.TagParam.PICKUP_MODE_MINIMUM_MESSAGE
 import com.intermarche.moninter.tools.analytics.TagParam.SELECTED_STORE_ID
 import com.intermarche.moninter.tools.analytics.TagParam.SELECTED_STORE_NAME
 import com.intermarche.moninter.tools.analytics.TagParam.SELECTED_STORE_PICKUP_MODES
@@ -39,7 +40,11 @@ import com.intermarche.moninter.tools.analytics.TagReference.BOTTOM_BAR_SHELVES_
 import com.intermarche.moninter.tools.analytics.TagReference.BOTTOM_BAR_STORE_NAVIGATION
 import com.intermarche.moninter.tools.analytics.TagReference.CART_EMPTY_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.CLOSE_APP
+import com.intermarche.moninter.tools.analytics.TagReference.DRIVE_24_MINIMUM_ORDER_MESSAGE_VIEW
+import com.intermarche.moninter.tools.analytics.TagReference.DRIVE_MINIMUM_ORDER_MESSAGE_VIEW
+import com.intermarche.moninter.tools.analytics.TagReference.PICKUP_MINIMUM_ORDER_MESSAGE_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.PART_ACCOUNT_CREATION_VIEW
+import com.intermarche.moninter.tools.analytics.TagReference.SHIPPING_MINIMUM_ORDER_MESSAGE_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.STORE_DETAIL_VIEW
 import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.ACTION_VIEW
 import com.intermarche.moninter.tools.analytics.atinternet.AtActionType.NAVIGATION
@@ -310,7 +315,54 @@ class AtTagFactory {
                           action = ACTION_VIEW,
                           userId = "USER_ID",
                           userCategId = -1,
-                          customVarApps = defaultCustomVarApps)
+                          customVarApps = defaultCustomVarApps),
 
+            DRIVE_MINIMUM_ORDER_MESSAGE_VIEW to
+                    AtTag(id = "Ref#118",
+                          level2 = 6,
+                          name = "message_minimum_commande",
+                          chapter1 = "retrait_et_creneau",
+                          chapter2 = "drive",
+                          action = ACTION_VIEW,
+                          userId = "USER_ID",
+                          userCategId = -1,
+                          customVarApps = defaultCustomVarApps,
+                          customVarScreens = listOf(PICKUP_MODE_MINIMUM_MESSAGE)),
+
+            DRIVE_24_MINIMUM_ORDER_MESSAGE_VIEW to
+                    AtTag(id = "Ref#118",
+                          level2 = 6,
+                          name = "message_minimum_commande",
+                          chapter1 = "retrait_et_creneau",
+                          chapter2 = "drive24",
+                          action = ACTION_VIEW,
+                          userId = "USER_ID",
+                          userCategId = -1,
+                          customVarApps = defaultCustomVarApps,
+                          customVarScreens = listOf(PICKUP_MODE_MINIMUM_MESSAGE)),
+
+            SHIPPING_MINIMUM_ORDER_MESSAGE_VIEW to
+                    AtTag(id = "Ref#118",
+                          level2 = 6,
+                          name = "message_minimum_commande",
+                          chapter1 = "retrait_et_creneau",
+                          chapter2 = "livraison",
+                          action = ACTION_VIEW,
+                          userId = "USER_ID",
+                          userCategId = -1,
+                          customVarApps = defaultCustomVarApps,
+                          customVarScreens = listOf(PICKUP_MODE_MINIMUM_MESSAGE)),
+
+            PICKUP_MINIMUM_ORDER_MESSAGE_VIEW to
+                    AtTag(id = "Ref#118",
+                          level2 = 6,
+                          name = "message_minimum_commande",
+                          chapter1 = "retrait_et_creneau",
+                          chapter2 = "drive_pieton",
+                          action = ACTION_VIEW,
+                          userId = "USER_ID",
+                          userCategId = -1,
+                          customVarApps = defaultCustomVarApps,
+                          customVarScreens = listOf(PICKUP_MODE_MINIMUM_MESSAGE))
     )
 }

@@ -14,6 +14,8 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendMinimumOrderDeliveryMethodMessageView
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.DeliverySlotPickerActivity
 import com.intermarche.moninter.ui.checkout.EmptyDeliveryView
@@ -33,6 +35,7 @@ class DeliveryDrive24Fragment : Fragment() {
     }
 
     @Inject lateinit var viewModel: CheckoutViewModel
+    @Inject lateinit var tagManager: TagManager
 
     private lateinit var viewManager: DeliveryTabDrive24ViewManager
 
@@ -72,6 +75,9 @@ class DeliveryDrive24Fragment : Fragment() {
 
         if (viewModel.isDrive24EmptyState) {
             viewManager.showEmptyView()
+            viewModel.drive24DeliveryMethod?.apply {
+                tagManager.sendMinimumOrderDeliveryMethodMessageView(this, context.getString(R.string.delivery_empty_state_title, this.minAmountLabel()))
+            }
         } else {
             if (viewModel.isSingleMode) viewManager.setSubtitle(getString(R.string.delivery_fragment_full_title,
                                                                           getString(R.string.delivery_drive24_fragment_title),

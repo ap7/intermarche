@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.tools.analytics.TagParam.PICKUP_MODE_MINIMUM_MESSAGE
 import com.intermarche.moninter.ui.checkout.TimeSlotInfo
 import com.intermarche.moninter.utils.concat
 import org.threeten.bp.format.DateTimeFormatter
@@ -184,3 +185,13 @@ fun TagManager.sendFilterTypesUsage(usedTypes: Set<Type>) {
 }
 
 fun TagManager.sendProductSearch() = send(TagReference.SEARCH_PRODUCT)
+
+fun TagManager.sendMinimumOrderDeliveryMethodMessageView(deliveryMethod: DeliveryMethod?, message: String) = deliveryMethod?.let {
+    val messageParam = mapOf(PICKUP_MODE_MINIMUM_MESSAGE to message)
+    when (it.accessMode) {
+        DRIVE -> send(TagReference.DRIVE_MINIMUM_ORDER_MESSAGE_VIEW, messageParam)
+        DRIVE24 -> send(TagReference.DRIVE_24_MINIMUM_ORDER_MESSAGE_VIEW, messageParam)
+        PICKUP -> send(TagReference.PICKUP_MINIMUM_ORDER_MESSAGE_VIEW, messageParam)
+        SHIPPING -> send(TagReference.SHIPPING_MINIMUM_ORDER_MESSAGE_VIEW, messageParam)
+    }
+}

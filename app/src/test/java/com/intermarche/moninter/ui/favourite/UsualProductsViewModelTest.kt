@@ -18,12 +18,14 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.favourite.UsualProductsViewModel.UsualProductsListener
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.FilledCart
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
@@ -31,6 +33,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
 import org.mockito.BDDMockito.verify
+import org.mockito.BDDMockito.verifyZeroInteractions
 import org.mockito.Mock
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
@@ -44,16 +47,12 @@ import com.intermarche.moninter.ui.store.Data as StoreData
 @Config(application = TestApplication::class)
 class UsualProductsViewModelTest {
 
-    @Mock
-    private lateinit var usualProductsRepository: ProductSearchRepository
-    @Mock
-    private lateinit var userProfile: UserProfile
-    @Mock
-    private lateinit var userSession: UserSession
-    @Mock
-    private lateinit var productCategoryRepository: ProductCategoryRepository
-    @Mock
-    private lateinit var productLocalPreferences: ProductLocalPreferences
+    @Mock private lateinit var usualProductsRepository: ProductSearchRepository
+    @Mock private lateinit var userProfile: UserProfile
+    @Mock private lateinit var userSession: UserSession
+    @Mock private lateinit var productCategoryRepository: ProductCategoryRepository
+    @Mock private lateinit var productLocalPreferences: ProductLocalPreferences
+
     private val resources = AndroidResources(RuntimeEnvironment.application)
     private val context = RuntimeEnvironment.application
     lateinit var shoppingCart: ShoppingCart
@@ -76,6 +75,7 @@ class UsualProductsViewModelTest {
 
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("access_token", "account_id"))
         given(userProfile.getDriveStore()).willReturn(store)
+        given(userProfile.observeStore()).willReturn(Observable.just(store))
         given(userSession.isSignedIn()).willReturn(true)
 
         given(productLocalPreferences.userHasClosedUsualProductsTutorial).willReturn(true)
@@ -170,7 +170,7 @@ class UsualProductsViewModelTest {
     @Test
     fun should_search_availability_be_unavailable() {
         //given
-        given(userProfile.getDriveStore()).willReturn(store.copy(eCommerceServices = emptyList()))
+        given(userProfile.observeStore()).willReturn(Observable.just(store.copy(eCommerceServices = emptyList())))
         //when
         viewModel = instantiateUsualProductsViewModel()
         //then
@@ -313,6 +313,30 @@ class UsualProductsViewModelTest {
         // Then
         assertThat(viewModel.productsViewModel).doesNotContain(tutorial)
         verify(productLocalPreferences).userHasClosedUsualProductsTutorial = eq(true)
+    }
+
+    @Test
+    fun should_not_try_to_fetch_products_but_show_emptystate_when_store_is_not_ecommerce() {
+        // Given
+        val noEcommerceStore = store.copy(eCommerceServices = emptyList())
+        given(userProfile.observeStore()).willReturn(Observable.just(noEcommerceStore))
+        given(userProfile.getDriveStore()).willReturn(noEcommerceStore)
+        val listener = mock<UsualProductsListener>()
+        viewModel.listener = listener
+
+        // When
+        viewModel.initContent()
+
+        // Then
+        verifyZeroInteractions(usualProductsRepository)
+        val emptyStateViewModel = viewModel.emptyStateViewModel.get()
+        assertThat(emptyStateViewModel).isNotNull()
+        assertThat(emptyStateViewModel.titleRes).isEqualTo(R.string.universes_not_an_ecommerce_store)
+        assertThat(emptyStateViewModel.infoRes).isEqualTo(R.string.universes_not_an_ecommerce_explain)
+        assertThat(emptyStateViewModel.actions).hasSize(1)
+
+        emptyStateViewModel.actions[0].onClick()
+        verify(listener).onSelectStoreClick()
     }
 
     private fun instantiateUsualProductsViewModel(): UsualProductsViewModel {

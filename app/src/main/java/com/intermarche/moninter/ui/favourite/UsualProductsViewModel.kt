@@ -22,10 +22,10 @@ import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.cart.UiUniverse
 import com.intermarche.moninter.ui.cart.toUiUniverse
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
@@ -69,6 +69,7 @@ class UsualProductsViewModel(
         fun onSignInClick()
         fun onSignUpClick()
         fun onStartShoppingClick()
+        fun onSelectStoreClick()
     }
 
     //================================================
@@ -97,7 +98,11 @@ class UsualProductsViewModel(
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun initContent() {
-        if (userSession.isSignedIn()) observeUsualProducts() else displayNotSignedInState()
+        when {
+            !userSession.isSignedIn() -> displayNotSignedInState()
+            userProfile.getDriveStore()?.eCommerceIsAvailable() != true -> displayNoECommerceState()
+            else -> observeUsualProducts()
+        }
     }
 
     fun expandView(productId: String) {
@@ -125,7 +130,8 @@ class UsualProductsViewModel(
     }
 
     private fun fetchUsualProducts(): Observable<List<ProductCellLayout.Model>> {
-        val userStoreId = userProfile.getDriveStore()?.id ?: return Observable.error(IllegalStateException("A store should be selected at that point"))
+        val userStoreId = userProfile.getDriveStore()?.id
+                ?: return Observable.error(IllegalStateException("A store should be selected at that point"))
 
         return usualProductsRepository.usualProducts(accountId = userProfile.getAuthProfile()!!.accountId,
                                                      storeId = userStoreId)
@@ -225,6 +231,18 @@ class UsualProductsViewModel(
                                                                                      onClick = { listener?.onSignUpClick() },
                                                                                      isPrimary = false,
                                                                                      actionDescriptionRes = R.string.usual_products_not_signed_state_sign_up_desc))))
+    }
+
+    private fun displayNoECommerceState() {
+        productsViewModel.clear()
+        emptyStateViewModel.set(EmptyStateViewModel(titleRes = R.string.universes_not_an_ecommerce_store,
+                                                    imageRes = R.drawable.img_store_not_ecommerce,
+                                                    infoRes = R.string.universes_not_an_ecommerce_explain,
+                                                    actions = listOf(
+                                                            ActionViewModel(actionRes = R.string.home_change_store,
+                                                                            onClick = { listener?.onSelectStoreClick() },
+                                                                            isPrimary = true)
+                                                    )))
     }
 
     private fun dismissTutorial() {

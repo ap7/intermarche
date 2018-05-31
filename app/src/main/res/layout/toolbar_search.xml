@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ImageView android:id="@id/toolbar_search"
-           xmlns:android="http://schemas.android.com/apk/res/android"
-           android:layout_width="@dimen/value_40dp"
-           android:layout_height="@dimen/value_40dp"
-           android:layout_gravity="center"
-           android:background="?attr/actionBarItemBackground"
-           android:contentDescription="@string/search"
-           android:padding="8dp"
-           android:src="@drawable/ic_search"/>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    >
+
+    <data>
+
+        <variable
+            name="visible"
+            type="boolean"/>
+    </data>
+
+    <ImageButton
+        android:id="@id/toolbar_search"
+        visible="@{visible}"
+        android:layout_width="@dimen/value_40dp"
+        android:layout_height="@dimen/value_40dp"
+        android:layout_gravity="center"
+        android:background="?attr/actionBarItemBackground"
+        android:contentDescription="@string/search"
+        android:padding="8dp"
+        android:src="@drawable/ic_search"/>
+</layout>

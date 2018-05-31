@@ -22,6 +22,7 @@ import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
+import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -135,6 +136,10 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
         override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
             showQuantityPicker(model.product)
             tagManager.sendAddToCartFromFavourites(model.product)
+        }
+
+        override fun onSelectStoreClick() {
+            goTo(StoreLocatorActivity.createIntent(this@FavouriteActivity))
         }
     }
 }

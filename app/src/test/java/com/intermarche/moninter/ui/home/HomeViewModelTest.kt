@@ -46,8 +46,7 @@ class HomeViewModelTest {
     private lateinit var productData: productData
     private lateinit var storeData: storeData
     private lateinit var orderData: orderData
-    @Mock
-    private lateinit var syncInteractor: SyncAccountInteractor
+    @Mock private lateinit var syncInteractor: SyncAccountInteractor
     @Mock private lateinit var userProfile: UserProfile
     @Mock private lateinit var userSession: UserSession
     @Mock private lateinit var prospectusRepository: ProspectusRepository
@@ -107,8 +106,7 @@ class HomeViewModelTest {
     @Test
     fun should_observe_prospectuses_with_error() {
         // Given
-        val store = storeData.domain.store
-        given(userProfile.getDriveStore()).willReturn(store)
+        given(userProfile.observeStore()).willReturn(Observable.just(storeData.domain.store))
         given(prospectusRepository.getProspectuses(any())).willReturn(Single.create { emitter -> emitter.onError(mock()) })
         // Then
         viewModel.observeProspectuses()
@@ -123,8 +121,7 @@ class HomeViewModelTest {
     @Test
     fun should_observe_prospectuses() {
         // Given
-        val store = storeData.domain.store
-        given(userProfile.getDriveStore()).willReturn(store)
+        given(userProfile.observeStore()).willReturn(Observable.just(storeData.domain.store))
         given(prospectusRepository.getProspectuses(any())).willReturn(Single.create { emitter -> emitter.onSuccess(listOf()) })
         // Then
         viewModel.observeProspectuses()
@@ -142,7 +139,7 @@ class HomeViewModelTest {
         `when`(prospectusRepository.getProspectuses(any()))
                 .thenReturn(Single.create { emitter -> emitter.onError(Exception()) })
                 .thenReturn(Single.create { emitter -> emitter.onSuccess(listOf()) })
-        given(userProfile.getDriveStore()).willReturn(storeData.domain.store)
+        given(userProfile.observeStore()).willReturn(Observable.just(storeData.domain.store))
         val observable = viewModel.observeProspectuses().test()
         // When
         viewModel.retryProspectusesLoad()
@@ -238,7 +235,6 @@ class HomeViewModelTest {
     @Test
     fun should_observe_shops() {
         // Given
-        val store = storeData.domain.store
         given(getHomeShopsUseCase.execute()).willReturn(Single.create { emitter -> emitter.onSuccess(HomeShops(listOf())) })
         // Then
         viewModel.observeShops()

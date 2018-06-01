@@ -1,9 +1,11 @@
 package com.intermarche.moninter.ui.shared.logic
 
 import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
+import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import com.intermarche.moninter.ui.product.Data as productData
@@ -58,7 +60,7 @@ class SearchAvailabilityObservableTest {
     @Test
     fun should_emit_false_when_store_not_found() {
         // Given
-        given(localPreferences.observeStore()).willReturn(Observable.empty())
+        given(localPreferences.observeStore()).willReturn(Observable.error<Store>(Exception()))
         // Then
         observeSearchAvailability(localPreferences).test()
                 .assertNoErrors()

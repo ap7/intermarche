@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.local
 import com.google.gson.Gson
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.store.NoStoreSelectedException
 import com.intermarche.moninter.domain.store.Store
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
@@ -19,8 +20,10 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
     private val storeObservable = BehaviorSubject.create<Store>()
 
     override fun observeStore(): Observable<Store> = storeObservable.startWith(Observable.create { emitter ->
-        getDriveStore()?.let(emitter::onNext)
-        emitter.onComplete()
+        getDriveStore()?.let {
+            emitter.onNext(it)
+            emitter.onComplete()
+        } ?: emitter.onError(NoStoreSelectedException())
     })
 
     override fun saveDriveStore(store: Store) {

@@ -39,9 +39,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun observeSearchAvailability() = observeSearchAvailability(userProfile)
 
     fun observeStore(): Single<Store> {
-        return Single.create<Store> { emitter ->
-            userProfile.getDriveStore()?.let(emitter::onSuccess) ?: emitter.onError(NoStoreSelectedException())
-        }
+        return userProfile.observeStore().firstOrError()
     }
 
     fun observeProspectuses(): Observable<State<List<UiProspectus>>> = observeStore().toObservable()
@@ -86,5 +84,4 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun retryProspectusesLoad(): Unit = prospectusesRetry.accept(Unit)
     fun retryShopsLoad(): Unit = shopsRetry.accept(Unit)
 
-    class NoStoreSelectedException : Exception()
 }

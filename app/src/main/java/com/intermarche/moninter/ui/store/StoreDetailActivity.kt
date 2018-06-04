@@ -12,6 +12,7 @@ import com.intermarche.moninter.R.id
 import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.databinding.StoreDetailActivityBinding
 import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.PrivateStoreException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -20,6 +21,7 @@ import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendStoreDetailViewTag
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
+import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
@@ -29,7 +31,7 @@ import java.util.Locale
 import javax.inject.Inject
 
 
-class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
+class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), PrivateStorePasswordDialogFragment.Callbacks, StoreDetailViewModel.Listener {
 
     companion object {
         private const val EXTRA_STORE = "EXTRA_STORE"
@@ -73,7 +75,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
         val viewModel: StoreDetailViewModel = getViewModel {
             storeDetailViewModelFactory.supply(store, storeType)
         }
-        viewModel.listener = ctaListeners
+        viewModel.listener = this
 
         DataBindingUtil.bind<StoreDetailActivityBinding>(findViewById(R.id.store_details)).apply {
             model = viewModel
@@ -112,34 +114,35 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity) {
      * UI hooks
      * *********************************************/
 
-    /**
-     * Listeners for ViewModel's calls to action.
-     */
-    private val ctaListeners = object : StoreDetailViewModel.Listener {
-        override fun onPhoneCall(phoneNumber: String) {
-            startActivity(createDialerIntent(phoneNumber))
-        }
-
-        override fun onGoToStore(address: Address, lastKnownLocation: LatLon?) {
-            val uri = if (lastKnownLocation != null) {
-                String.format(Locale.ENGLISH, "http://maps.google.com/maps?saddr=%f,%f&daddr=%f,%f (%s)",
-                              lastKnownLocation.latitude, lastKnownLocation.longitude, address.latLon.latitude, address.latLon.longitude, address.address)
-            } else {
-                String.format(Locale.ENGLISH, "http://maps.google.com/maps?daddr=%f,%f (%s)",
-                              address.latLon.latitude, address.latLon.longitude, address.address)
-            }
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)))
-        }
-
-        override fun onStoreChosen(store: Store) {
-            setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, store) })
-            finish()
-        }
-
-        override fun onSaveUserStoreError(error: Throwable) {
-            displaySnackbar(R.string.error_operation_failed, Snackbar.LENGTH_LONG)
-        }
+    override fun onPhoneCall(phoneNumber: String) {
+        startActivity(createDialerIntent(phoneNumber))
     }
+
+    override fun onGoToStore(address: Address, lastKnownLocation: LatLon?) {
+        val uri = if (lastKnownLocation != null) {
+            String.format(Locale.ENGLISH, "http://maps.google.com/maps?saddr=%f,%f&daddr=%f,%f (%s)",
+                          lastKnownLocation.latitude, lastKnownLocation.longitude, address.latLon.latitude, address.latLon.longitude, address.address)
+        } else {
+            String.format(Locale.ENGLISH, "http://maps.google.com/maps?daddr=%f,%f (%s)",
+                          address.latLon.latitude, address.latLon.longitude, address.address)
+        }
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)))
+    }
+
+    override fun onStoreChosen(store: Store) {
+        setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, store) })
+        finish()
+    }
+
+    override fun onSaveUserStoreError(error: Throwable) {
+        when (error) {
+            is PrivateStoreException -> PrivateStorePasswordDialogFragment.newInstance(store).show(supportFragmentManager, "TAG_PRIVATE_STORE")
+            else -> displaySnackbar(R.string.error_operation_failed, Snackbar.LENGTH_LONG)
+        }
+
+    }
+
+    override fun onStoreSaved(store: Store) = onStoreChosen(store)
 
     /* *********************************************
      * Map

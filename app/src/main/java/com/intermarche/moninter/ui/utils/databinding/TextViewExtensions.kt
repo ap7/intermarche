@@ -4,6 +4,7 @@ import android.databinding.BindingAdapter
 import android.databinding.BindingMethod
 import android.databinding.BindingMethods
 import android.graphics.Typeface
+import android.graphics.drawable.Drawable
 import android.support.annotation.ColorRes
 import android.support.annotation.DrawableRes
 import android.support.annotation.StringRes
@@ -28,6 +29,11 @@ fun setTextResource(view: TextView, @StringRes stringRes: Int) {
 @BindingAdapter("drawableLeftRes", "drawableTopRes", "drawableRightRes", "drawableBottomRes", requireAll = false)
 fun drawableRes(view: TextView, @DrawableRes left: Int?, @DrawableRes top: Int?, @DrawableRes right: Int?, @DrawableRes bottom: Int?) {
     view.setCompoundDrawablesWithIntrinsicBounds(left ?: 0, top ?: 0, right ?: 0, bottom ?: 0)
+}
+
+@BindingAdapter("drawableLeft", "drawableTop", "drawableRight", "drawableBottom", requireAll = false)
+fun drawable(view: TextView, left: Drawable?, @DrawableRes top: Drawable?, @DrawableRes right: Drawable?, @DrawableRes bottom: Drawable?) {
+    view.setCompoundDrawablesWithIntrinsicBounds(left, top, right, bottom)
 }
 
 @BindingAdapter("textColorRes")

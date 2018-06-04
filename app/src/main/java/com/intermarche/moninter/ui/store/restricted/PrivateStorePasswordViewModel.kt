@@ -67,6 +67,11 @@ class PrivateStorePasswordViewModel(private val saveDriveStore: SaveUserDriveSto
         listener?.onCancel()
     }
 
+    override fun onCleared() {
+        super.onCleared()
+        compositeDisposable.clear()
+    }
+
     /* *********************************************
      * Internal
      * *********************************************/

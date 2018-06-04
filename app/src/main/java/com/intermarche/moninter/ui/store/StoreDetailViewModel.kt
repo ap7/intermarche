@@ -112,6 +112,8 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
         else -> PHYSICAL
     }
 
+    val isPrivate: Boolean = store.isPrivate
+
     /* *********************************************
      * Hooks
      * *********************************************/

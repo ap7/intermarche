@@ -90,6 +90,8 @@ enum class TagReference {
 
     SHIPPING_ADDRESS_SELECTION_VIEW,
 
+    PAYMENT_VIEW,
+
 
     /* *********************************************
      * Other

@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendPaymentView
 import com.intermarche.moninter.tools.analytics.sendPlaceOrder
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
@@ -72,6 +73,8 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         DataBindingUtil.bind<PaymentActivityBinding>(findViewById(R.id.payment_activity)).apply {
             viewModel = paymentViewModel
         }
+
+        tagManager.sendPaymentView()
     }
 
     override fun onResume() {

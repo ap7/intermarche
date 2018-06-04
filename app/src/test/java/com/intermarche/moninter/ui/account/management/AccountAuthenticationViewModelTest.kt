@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.some
 import io.reactivex.Observable
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -30,7 +31,7 @@ class AccountAuthenticationViewModelTest {
     fun should_not_be_updated() {
 
         // Given
-        given(localPreferences.getDriveStore()).willReturn(getStore("50001"))
+        given(localPreferences.getDriveStore()).willReturn(getStore("50001").get())
         given(localPreferences.observeStore()).willReturn(Observable.just(getStore("50001")))
         viewModel = AccountAuthenticationViewModel(localPreferences)
 
@@ -49,7 +50,7 @@ class AccountAuthenticationViewModelTest {
         assertTrue(viewModel.storeUpdated)
     }
 
-    private fun getStore(id: String) = Store(id = id,
+    private fun getStore(id: String) = some(Store(id = id,
                                              tradeNameLabel = "INTERMARCHE",
                                              modelLabel = "CONTACT",
                                              address = Store.Address(address = "AVENUE DE LORRAINE",
@@ -68,7 +69,7 @@ class AccountAuthenticationViewModelTest {
                                                                   OpeningDay(WEDNESDAY, mutableListOf(ts("09:00", "20:00"))),
                                                                   OpeningDay(THURSDAY, mutableListOf())),
                                              services = emptyList(),
-                                             eCommerceServices = emptyList())
+                                             eCommerceServices = emptyList()))
 }
 
 private fun ts(start: String, end: String) = Store.TimeSlot(LocalTime.parse(start), LocalTime.parse(end))

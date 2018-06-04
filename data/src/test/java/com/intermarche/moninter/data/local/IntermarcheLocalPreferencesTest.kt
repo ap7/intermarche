@@ -27,7 +27,7 @@ class IntermarcheLocalPreferencesTest {
                 .test()
                 .assertNotComplete()
                 .assertValueCount(1)
-                .assertValue(store)
+                .assertValue { it.value == store }
                 .assertNoErrors()
     }
 
@@ -44,7 +44,7 @@ class IntermarcheLocalPreferencesTest {
         // Then
         testObserver.assertNotComplete()
                 .assertValueCount(2)
-                .assertValueAt(1) { it == newStore }
+                .assertValueAt(1) { it.value == newStore }
                 .assertNoErrors()
     }
 
@@ -60,19 +60,19 @@ class IntermarcheLocalPreferencesTest {
                 // Then
                 .assertNotComplete()
                 .assertValueCount(1)
-                .assertValueAt(0) { it == persistedStore }
+                .assertValueAt(0) { it.value == persistedStore }
                 .assertNoErrors()
     }
 
     @Test
-    fun should_emit_error_when_no_store_saved() {
+    fun should_emit_empty_when_no_store_saved() {
         // Given
         val storage = mock<PreferencesStorage>()
         val preferences = IntermarcheLocalPreferences(storage, Gson())
         val testObserver = preferences.observeStore().test()
         // Then
-        testObserver.assertError { it is NoStoreSelectedException }
-                .assertValueCount(0)
+        testObserver.assertValueCount(1)
+                .assertValueAt(0) { !it.isPresent }
     }
 
     @Test
@@ -90,9 +90,33 @@ class IntermarcheLocalPreferencesTest {
         // Then
         testObserver.assertNotComplete()
                 .assertValueCount(2)
-                .assertValueAt(0, { it == initValue })
-                .assertValueAt(1, { it == store })
+                .assertValueAt(0, { it.value == initValue })
+                .assertValueAt(1, { it.value == store })
                 .assertNoErrors()
+    }
+
+
+    @Test
+    fun should_get_an_empty_then_a_result_when_store_did_not_exist_but_now_exists() {
+        // Given
+        val storage = mock<PreferencesStorage>()
+        val preferences = IntermarcheLocalPreferences(storage, Gson())
+        given(storage.get(any())).willReturn(null)
+
+        // When
+        val test = preferences.observeStore().test()
+
+        // Then
+        test.assertValueCount(1)
+                .assertValueAt(0) { !it.isPresent }
+
+        // When
+        preferences.saveDriveStore(store)
+
+        // Then
+        test.assertValueCount(2)
+                .assertValueAt(1) { it.isPresent && it.value == store }
+
     }
 }
 

@@ -23,6 +23,7 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.inOrder
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.some
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
@@ -59,14 +60,14 @@ class StoreDetailViewModelTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        given(userProfile.observeStore()).willReturn(Observable.just(store))
+        given(userProfile.observeStore()).willReturn(Observable.just(some(store)))
         given(syncAccountInteractor.doSync()).willReturn(Completable.complete())
     }
 
     @Test
     fun should_store_not_be_chooseable_when_store_already_is_drive_store() {
         // Given
-        given(userProfile.observeStore()).willReturn(Observable.just(store))
+        given(userProfile.observeStore()).willReturn(Observable.just(some(store)))
 
         // When
         val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store, StoreType.DRIVE)
@@ -118,7 +119,7 @@ class StoreDetailViewModelTest {
     @Test
     fun should_store_be_chooseable_when_current_user_drive_store_is_different() {
         // Given
-        given(userProfile.observeStore()).willReturn(Observable.just(store.copy(id = "someOtherId")))
+        given(userProfile.observeStore()).willReturn(Observable.just(some(store.copy(id = "someOtherId"))))
 
         // When
         val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store, StoreType.DRIVE)
@@ -239,14 +240,14 @@ class StoreDetailViewModelTest {
     @Test
     fun should_update_when_store_changed() {
         // Given
-        val storeObservable = BehaviorSubject.createDefault(store)
+        val storeObservable = BehaviorSubject.createDefault(some(store))
         given(userProfile.observeStore()).willReturn(storeObservable)
 
         // When
         val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store, StoreType.DRIVE)
         Truth.assertThat(viewModel.canChoose.get()).isFalse()
 
-        storeObservable.onNext(store.copy(id = "ACompleteNewStore")) // Switch user's store
+        storeObservable.onNext(some(store.copy(id = "ACompleteNewStore"))) // Switch user's store
 
         // Then
         Truth.assertThat(viewModel.canChoose.get()).isTrue()

@@ -38,8 +38,8 @@ class TagContext(val localPreferences: LocalPreferences,
         localPreferences.observeStore()
                 .subscribeOn(ItmSchedulers.io())
                 .subscribe({ store ->
-                               pdvId = store.id
-                               pdvZipCode = store.address.postCode
+                               pdvId = store.value?.id
+                               pdvZipCode = store.value?.address?.postCode
                            })
     }
 }

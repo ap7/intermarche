@@ -26,6 +26,7 @@ import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.some
 import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
@@ -75,7 +76,7 @@ class UsualProductsViewModelTest {
 
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("access_token", "account_id"))
         given(userProfile.getDriveStore()).willReturn(store)
-        given(userProfile.observeStore()).willReturn(Observable.just(store))
+        given(userProfile.observeStore()).willReturn(Observable.just(some(store)))
         given(userSession.isSignedIn()).willReturn(true)
 
         given(productLocalPreferences.userHasClosedUsualProductsTutorial).willReturn(true)
@@ -170,7 +171,7 @@ class UsualProductsViewModelTest {
     @Test
     fun should_search_availability_be_unavailable() {
         //given
-        given(userProfile.observeStore()).willReturn(Observable.just(store.copy(eCommerceServices = emptyList())))
+        given(userProfile.observeStore()).willReturn(Observable.just(some(store.copy(eCommerceServices = emptyList()))))
         //when
         viewModel = instantiateUsualProductsViewModel()
         //then
@@ -319,7 +320,7 @@ class UsualProductsViewModelTest {
     fun should_not_try_to_fetch_products_but_show_emptystate_when_store_is_not_ecommerce() {
         // Given
         val noEcommerceStore = store.copy(eCommerceServices = emptyList())
-        given(userProfile.observeStore()).willReturn(Observable.just(noEcommerceStore))
+        given(userProfile.observeStore()).willReturn(Observable.just(some(noEcommerceStore)))
         given(userProfile.getDriveStore()).willReturn(noEcommerceStore)
         val listener = mock<UsualProductsListener>()
         viewModel.listener = listener

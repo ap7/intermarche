@@ -29,7 +29,7 @@ class StoreUpdatesTracker(localPreferences: LocalPreferences, private val tagMan
                 .observeOn(ItmSchedulers.mainThread())
                 .pairWithPrevious()
                 .filter { it.isValid }
-                .map { pair -> pair.asValid().new != pair.asValid().old }
+                .map { pair -> pair.asValid().new.value != pair.asValid().old.value }
                 .subscribe({ wasUpdated ->
                                storeUpdatesSubject.onNext(wasUpdated)
                                if (wasUpdated) {

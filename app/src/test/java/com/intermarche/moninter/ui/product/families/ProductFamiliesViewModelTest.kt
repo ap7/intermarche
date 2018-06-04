@@ -12,6 +12,7 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.some
 import com.intermarche.moninter.utils.then
 import io.reactivex.Observable
 import io.reactivex.subjects.PublishSubject
@@ -101,7 +102,7 @@ class ProductFamiliesViewModelTest {
     fun should_observe_true_when_store_is_ecommerce() {
         // Given
         val store = storeData.domain.store
-        given(localPreferences.observeStore()).willReturn(Observable.just(store.copy(eCommerceServices = listOf(mock()))))
+        given(localPreferences.observeStore()).willReturn(Observable.just(some(store.copy(eCommerceServices = listOf(mock())))))
         // Then
         viewModel.observeSearchAvailability()
                 .test()
@@ -113,7 +114,7 @@ class ProductFamiliesViewModelTest {
     fun should_observe_false_when_store_is_not_ecommerce() {
         // Given
         val store = storeData.domain.store
-        given(localPreferences.observeStore()).willReturn(Observable.just(store.copy(eCommerceServices = emptyList())))
+        given(localPreferences.observeStore()).willReturn(Observable.just(some(store.copy(eCommerceServices = emptyList()))))
         // Then
         viewModel.observeSearchAvailability()
                 .test()

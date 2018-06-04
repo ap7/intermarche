@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain
 
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.utils.Optional
 import io.reactivex.Observable
 
 interface LocalPreferences {
@@ -8,7 +9,7 @@ interface LocalPreferences {
     fun getDriveStore(): Store?
     fun removeDriveStore()
     fun containsDriveStore(): Boolean
-    fun observeStore(): Observable<Store>
+    fun observeStore(): Observable<Optional<Store>>
     fun shouldShowOnboarding(): Boolean
     fun shouldShowOnboarding(shouldShow: Boolean)
 }

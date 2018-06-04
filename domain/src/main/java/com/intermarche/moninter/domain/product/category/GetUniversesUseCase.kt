@@ -14,7 +14,7 @@ class GetUniversesUseCase(private val categoryRepository: ProductCategoryReposit
 
     fun execute(): Observable<Pair<HomeShop?, List<ProductCategory>>> = localPreferences.observeStore()
             .map { store ->
-                if (store.eCommerceIsAvailable()) store else throw NotECommerceStoreException()
+                if (store.value?.eCommerceIsAvailable() == true) store.get() else throw NotECommerceStoreException()
             }
             .map { it.id }
             .flatMap { storeId ->

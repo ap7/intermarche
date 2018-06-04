@@ -9,6 +9,7 @@ import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.some
 import com.intermarche.moninter.utils.then
 import io.reactivex.Completable
 import io.reactivex.Observable
@@ -41,7 +42,7 @@ class GetUniversesUseCaseTest {
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(categoryRepository.observeUniverses()).willReturn(observable)
         given(shopRepository.getHomeShops(any())).willReturn(Single.just(mock()))
-        given(localPreferences.observeStore()).willReturn(Observable.just(eCommerceStore))
+        given(localPreferences.observeStore()).willReturn(Observable.just(some(eCommerceStore)))
         val observer = useCase.execute().test()
         // When
         observable.onNext(listOf(category))
@@ -74,7 +75,7 @@ class GetUniversesUseCaseTest {
         given(categoryRepository.observeUniverses()).willReturn(observable)
         given(categoryRepository.refresh(any())).willReturn(Completable.complete())
         given(shopRepository.getHomeShops(any())).willReturn(Single.just(mock()))
-        given(localPreferences.observeStore()).willReturn(Observable.just(eCommerceStore))
+        given(localPreferences.observeStore()).willReturn(Observable.just(some(eCommerceStore)))
         val observer = useCase.execute().test()
         // When
         observable.onNext(listOf())
@@ -94,7 +95,7 @@ class GetUniversesUseCaseTest {
         given(categoryRepository.observeUniverses()).willReturn(observable)
         given(categoryRepository.refresh(any())).willReturn(Completable.error(Exception()))
         given(shopRepository.getHomeShops(any())).willReturn(Single.just(mock()))
-        given(localPreferences.observeStore()).willReturn(Observable.just(eCommerceStore))
+        given(localPreferences.observeStore()).willReturn(Observable.just(some(eCommerceStore)))
         val observer = useCase.execute().test()
         // When
         observable.onNext(listOf())
@@ -110,7 +111,7 @@ class GetUniversesUseCaseTest {
     fun should_observe_categories_throw_error_when_store_is_not_ecommerce() {
         // Given
         val observableUniverses = Single.just(listOf(category)).toObservable()
-        given(localPreferences.observeStore()).willReturn(Observable.just(notECommerceStore))
+        given(localPreferences.observeStore()).willReturn(Observable.just(some(notECommerceStore)))
         given(categoryRepository.observeUniverses()).willReturn(observableUniverses)
         given(shopRepository.getHomeShops(any())).willReturn(Single.just(mock()))
         // When

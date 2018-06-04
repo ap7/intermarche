@@ -6,7 +6,6 @@ import io.reactivex.Observable
 
 
 private fun observeECommerceAvailability(userPreferences: LocalPreferences): Observable<Boolean> = userPreferences.observeStore()
-        .map { it.eCommerceIsAvailable() }
-        .onErrorResumeNext(Observable.just(false))
+        .map { it.value?.eCommerceIsAvailable() == true}
 
 fun observeSearchAvailability(userPreferences: LocalPreferences): Observable<Boolean> = observeECommerceAvailability(userPreferences)

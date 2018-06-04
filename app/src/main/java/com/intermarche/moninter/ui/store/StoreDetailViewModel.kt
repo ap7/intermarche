@@ -80,8 +80,8 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
 
     private val compositeDisposables = CompositeDisposable()
 
-    private fun driveStoreChanged(userStore: Store) {
-        val storeIsUserStore = userStore.id == store.id
+    private fun driveStoreChanged(userStore: Store?) {
+        val storeIsUserStore = userStore?.id == store.id
         canChoose.set(!storeIsUserStore)
         screenTitle.set(if (storeIsUserStore) R.string.store_detail_store_title else R.string.store_detail_choose_title)
     }
@@ -189,7 +189,7 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
             DRIVE -> {
                 compositeDisposables += userProfile.observeStore()
                         .subscribeOn(ItmSchedulers.computation())
-                        .subscribe(::driveStoreChanged)
+                        .subscribe { driveStoreChanged(it.value) }
             }
             LOYALTY -> {
                 canChoose.set(!isMyFidelityStore)

@@ -12,8 +12,9 @@ class ProductCategoryRefreshStrategy(private val repository: ProductCategoryRepo
         localPreferences.observeStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.io())
+                .filter { it.isPresent }
                 .subscribe({ store ->
-                               repository.refresh(store.id)
+                               repository.refresh(store.get().id)
                                        .subscribe({
                                                       Timber.i("Catalog refreshed")
                                                   },

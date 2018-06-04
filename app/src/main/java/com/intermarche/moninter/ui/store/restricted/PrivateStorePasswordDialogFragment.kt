@@ -19,12 +19,12 @@ import javax.inject.Inject
 class PrivateStorePasswordDialogFragment : DialogFragment(), Listener {
 
     companion object {
-        private const val ARG_STORE_ID = "ARG_STORE_ID"
+        private const val ARG_STORE = "ARG_STORE"
 
         fun newInstance(store: Store): PrivateStorePasswordDialogFragment {
             return PrivateStorePasswordDialogFragment().apply {
                 arguments = Bundle().apply {
-                    putParcelable(ARG_STORE_ID, store)
+                    putParcelable(ARG_STORE, store)
                 }
             }
         }
@@ -57,7 +57,7 @@ class PrivateStorePasswordDialogFragment : DialogFragment(), Listener {
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
 
-        val store: Store = arguments.getParcelable(ARG_STORE_ID)
+        val store: Store = arguments.getParcelable(ARG_STORE)
 
         viewModel = getViewModel { factory.supply(store) }
         viewModel.listener = this

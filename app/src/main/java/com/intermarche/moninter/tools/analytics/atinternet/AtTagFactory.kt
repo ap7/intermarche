@@ -2,8 +2,12 @@ package com.intermarche.moninter.tools.analytics.atinternet
 
 import com.intermarche.moninter.tools.analytics.TagParam.CONNECTED
 import com.intermarche.moninter.tools.analytics.TagParam.CUSTOMER_TYPE_CRM
+import com.intermarche.moninter.tools.analytics.TagParam.HAS_LOYALTY
+import com.intermarche.moninter.tools.analytics.TagParam.ITM_DELIVERY_DATE
+import com.intermarche.moninter.tools.analytics.TagParam.ITM_DELIVERY_SLOT
 import com.intermarche.moninter.tools.analytics.TagParam.PDV_CP
 import com.intermarche.moninter.tools.analytics.TagParam.PDV_ID
+import com.intermarche.moninter.tools.analytics.TagParam.PDV_NAME
 import com.intermarche.moninter.tools.analytics.TagParam.PICKUP_MODE_MINIMUM_MESSAGE
 import com.intermarche.moninter.tools.analytics.TagParam.SELECTED_STORE_ID
 import com.intermarche.moninter.tools.analytics.TagParam.SELECTED_STORE_NAME
@@ -42,6 +46,8 @@ import com.intermarche.moninter.tools.analytics.TagReference.CART_EMPTY_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.CLOSE_APP
 import com.intermarche.moninter.tools.analytics.TagReference.DRIVE_24_MINIMUM_ORDER_MESSAGE_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.DRIVE_MINIMUM_ORDER_MESSAGE_VIEW
+import com.intermarche.moninter.tools.analytics.TagReference.EDIT_BILLING_ADDRESS_VIEW
+import com.intermarche.moninter.tools.analytics.TagReference.ORDER_RECAP
 import com.intermarche.moninter.tools.analytics.TagReference.PICKUP_MINIMUM_ORDER_MESSAGE_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.PART_ACCOUNT_CREATION_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.PAYMENT_VIEW
@@ -382,6 +388,25 @@ class AtTagFactory {
                     AtTag(id = "Ref#124",
                           level2 = 6,
                           name = "paiement",
+                          action = ACTION_VIEW,
+                          userId = "USER_ID",
+                          userCategId = -1,
+                          customVarApps = defaultCustomVarApps),
+
+            ORDER_RECAP to
+                    AtTag(id = "Ref#125",
+                          level2 = 6,
+                          name = "recapitulatif",
+                          action = ACTION_VIEW,
+                          userId = "USER_ID",
+                          userCategId = -1,
+                          customVarApps = defaultCustomVarApps,
+                          customVarScreens = listOf(PDV_ID, PDV_NAME, PDV_CP, HAS_LOYALTY, ITM_DELIVERY_DATE, ITM_DELIVERY_SLOT)),
+
+            EDIT_BILLING_ADDRESS_VIEW to
+                    AtTag(id = "Ref#148",
+                          level2 = 6,
+                          name = "modification_adresse_facturation",
                           action = ACTION_VIEW,
                           userId = "USER_ID",
                           userCategId = -1,

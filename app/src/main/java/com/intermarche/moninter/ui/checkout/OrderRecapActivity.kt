@@ -48,7 +48,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
         initViews()
 
         viewModel.form.pickedSlot?.let {
-            tagManager.logOrderRecap(it)
+            tagManager.logOrderRecap(it, viewModel.form.driveStore, viewModel.hasLoyaltyCard())
         }
     }
 

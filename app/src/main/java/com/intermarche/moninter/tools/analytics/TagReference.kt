@@ -49,6 +49,7 @@ enum class TagReference {
     SAVE_USER_PROFILE,
     SIGNUP_SUCCESS_FROM_ACCOUNT_COMPLETION,
     SIGNUP_SUCCESS_FROM_CHECKOUT,
+    EDIT_BILLING_ADDRESS_VIEW,
 
     /* *********************************************
      * Store

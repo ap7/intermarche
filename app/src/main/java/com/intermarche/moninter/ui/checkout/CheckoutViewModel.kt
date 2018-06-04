@@ -101,6 +101,8 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     fun loyaltyBenefitAmountExpired(timeSlot: ZonedDateTime) =
             loyaltyBenefitExpirationItemList(timeSlot).sumByDouble { (it.product.benefits.first { it is LoyaltyCardBenefit } as LoyaltyCardBenefit).amount * it.quantityIncrementCount }
 
+    fun hasLoyaltyCard() = userProfile.hasLoyaltyCard()
+
     //================================================
     // Fields observer
     //================================================
@@ -108,6 +110,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     fun observeDriveStore(): Single<Store> {
         return Single.create { emitter -> emitter.onSuccess(userProfile.getDriveStore()!!) }
     }
+
 
     fun observeSelectedSlot(): Observable<TimeSlotInfo> = deliverySlotObservable
 

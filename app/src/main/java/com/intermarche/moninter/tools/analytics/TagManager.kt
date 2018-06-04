@@ -1,5 +1,6 @@
 package com.intermarche.moninter.tools.analytics
 
+import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
@@ -12,6 +13,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.tools.analytics.TagParam.PICKUP_MODE_MINIMUM_MESSAGE
 import com.intermarche.moninter.tools.analytics.TagReference.PAYMENT_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.SHIPPING_ADDRESS_SELECTION_VIEW
@@ -82,20 +84,39 @@ fun TagManager.sendFirstValidSignUpCredentialsViewTag() = send(TagReference.ACCO
 fun TagManager.sendValidSignUpCredentialsViewTag() = send(TagReference.ACCOUNT_SIGN_UP_CREDENTIALS_VALID_VIEW)
 
 fun TagManager.sendUserActiveStore() = send(TagReference.CURRENT_ACTIVE_STORE)
-fun TagManager.logOrderRecap(timeslotInfo: TimeSlotInfo) = send(TagReference.ORDER_RECAP,
-                                                                mapOf(
-                                                                        TagParam.NEXT_DELIVERY_DATE to timeslotInfo.timeSlot.start.format(dateFormatter),
-                                                                        TagParam.NEXT_DELIVERY_SLOT_PERIOD to timeslotInfo.timeSlot.start.toLocalTime().let {
-                                                                            when (it.hour) {
-                                                                                in 0..7 -> "nuit" // 0:00 -> 7:59
-                                                                                in 8..9 -> "debut_matinee" // 8:00 -> 9:59
-                                                                                in 10..11 -> "fin_matinee" // 10:00 -> 11:59
-                                                                                in 12..15 -> "debut_apres_midi" // 12:00 -> 15:59
-                                                                                in 16..19 -> "fin_apres_midi" // 16:00 -> 19:59
-                                                                                else -> "soiree" // 20:00 -> 0:00
-                                                                            }
-                                                                        }
-                                                                ))
+fun TagManager.logOrderRecap(timeslotInfo: TimeSlotInfo,
+                             driveStore: Store,
+                             hasLoyaltyCard: Boolean) = send(TagReference.ORDER_RECAP,
+                                                             mapOf(
+                                                                     TagParam.NEXT_DELIVERY_DATE to timeslotInfo.timeSlot.start.format(dateFormatter),
+                                                                     TagParam.NEXT_DELIVERY_SLOT_PERIOD to timeslotInfo.timeSlot.start.toLocalTime().let {
+                                                                         when (it.hour) {
+                                                                             in 0..7 -> "nuit" // 0:00 -> 7:59
+                                                                             in 8..9 -> "debut_matinee" // 8:00 -> 9:59
+                                                                             in 10..11 -> "fin_matinee" // 10:00 -> 11:59
+                                                                             in 12..15 -> "debut_apres_midi" // 12:00 -> 15:59
+                                                                             in 16..19 -> "fin_apres_midi" // 16:00 -> 19:59
+                                                                             else -> "soiree" // 20:00 -> 0:00
+                                                                         }
+                                                                     },
+                                                                     TagParam.PDV_ID to driveStore.id,
+                                                                     TagParam.PDV_NAME to driveStore.fullStoreName.toLowerCase().replace(" ", "_"),
+                                                                     TagParam.PDV_CP to (driveStore.address.postCode?.let { it } ?: ""),
+                                                                     TagParam.HAS_LOYALTY to if (hasLoyaltyCard) "1" else "0",
+                                                                     TagParam.ITM_DELIVERY_DATE to timeslotInfo.timeSlot.formatDateForTag(),
+                                                                     TagParam.ITM_DELIVERY_SLOT to timeslotInfo.timeSlot.formatSlotForTag()
+
+                                                             ))
+
+private fun TimeSlot.formatDateForTag(): String {
+    val tagDateFormatter = DateTimeFormatter.ofPattern("yyyyMMdd")
+    return start.format(tagDateFormatter)
+}
+
+private fun TimeSlot.formatSlotForTag(): String {
+    val tagTimeFormatter = DateTimeFormatter.ofPattern("HHmm")
+    return "${start.format(tagTimeFormatter)}-${end.format(tagTimeFormatter)}"
+}
 
 fun TagManager.sendStoreVisited(shopName: String) = send(TagReference.SHOP_VISITED, mapOf(
         TagParam.SHOP_NAME to shopName
@@ -201,3 +222,5 @@ fun TagManager.sendMinimumOrderDeliveryMethodMessageView(deliveryMethod: Deliver
 fun TagManager.sendShippingAddressSelectionView() = send(SHIPPING_ADDRESS_SELECTION_VIEW)
 
 fun TagManager.sendPaymentView() = send(PAYMENT_VIEW)
+
+fun TagManager.sendEditBillingAddressView() = send(TagReference.EDIT_BILLING_ADDRESS_VIEW)

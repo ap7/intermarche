@@ -69,7 +69,7 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideItmInterceptor(tokenProvider: TokenProvider) =
-            ItmInterceptor(tokenProvider, ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.VERSION_NAME))
+            ItmInterceptor(tokenProvider, ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.HEADER_VERSION))
 
     @Provides
     @Singleton

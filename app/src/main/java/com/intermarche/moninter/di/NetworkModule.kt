@@ -22,7 +22,7 @@ import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.DEV
+import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
@@ -104,7 +104,7 @@ class NetworkModule {
     @Singleton
     fun provideWSConfig(): UrlEnvConfig {
         return when (LocalEnvironmentSwitch.selectedEnvironment()) {
-            DEV -> UrlEnvConfig.DEV
+            QA -> UrlEnvConfig.QA
             INT -> UrlEnvConfig.INTEG
             PREPROD -> UrlEnvConfig.PREPROD
             else -> UrlEnvConfig.PROD

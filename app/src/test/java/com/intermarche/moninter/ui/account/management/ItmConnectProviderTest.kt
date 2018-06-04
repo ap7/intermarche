@@ -32,7 +32,7 @@ class ItmConnectProviderTest {
                                                 authorizationService,
                                                 itmConnectService,
                                                 lifecycleSyncer,
-                                                UrlEnvConfig.DEV)
+                                                UrlEnvConfig.QA)
     }
 
 

@@ -19,14 +19,14 @@ class UrlEnvConfig private constructor(
 
 
     companion object {
-        val DEV = wsConfig(baseUrl = "http://qa-api-red.mousquetaires.com",
-                           appVersionApiBaseUrl = "http://api-mobile-versions.int.red.mousquetaires.com/",
-                           appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
-                           itmConnectDiscoveryUrl = "https://uat-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
-                           loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
-                           termsOfServiceUrl = "http://www.coolhunting.com/tech/leblox-3d-app/")
+        val QA = wsConfig(baseUrl = "http://qa-api-red.mousquetaires.com",
+                          appVersionApiBaseUrl = "http://api-mobile-versions.int.red.mousquetaires.com/",
+                          appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
+                          itmConnectDiscoveryUrl = "https://uat-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
+                          loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
+                          termsOfServiceUrl = "http://www.coolhunting.com/tech/leblox-3d-app/")
 
-        val INTEG = wsConfig(baseUrl = "http://api-int-red.mousquetaires.com",
+        val INTEG = wsConfig(baseUrl = "http://int-api-red.mousquetaires.com",
                              appVersionApiBaseUrl = "http://api-mobile-versions.int.red.mousquetaires.com/",
                              appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                              itmConnectDiscoveryUrl = "https://int2-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",

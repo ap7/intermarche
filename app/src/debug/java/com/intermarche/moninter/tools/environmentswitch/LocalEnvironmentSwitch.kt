@@ -4,7 +4,7 @@ import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
 import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.DEV
+import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PROD
@@ -31,8 +31,8 @@ object LocalEnvironmentSwitch : EnvironmentSwitch {
 
     private fun defaultEnvironment() : EnvironmentEnum{
         return when(BuildConfig.BUILD_TYPE) {
-            "debug" -> DEV
-            "latest" -> INT
+            "debug" -> INT
+            "latest" -> QA
             "delivery" -> PREPROD
             else -> PROD
         }

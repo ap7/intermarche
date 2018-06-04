@@ -6,10 +6,12 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.TagReference.CURRENT_ACTIVE_STORE
+import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.some
 import io.reactivex.Observable
 import io.reactivex.schedulers.Schedulers
 import io.reactivex.subjects.BehaviorSubject
@@ -26,15 +28,15 @@ class StoreUpdatesTrackerTest {
     @Mock private lateinit var initialStore: Store
     @Mock private lateinit var tagManager: TagManager
     private lateinit var storeUpdatesTracker: StoreUpdatesTracker
-    private lateinit var storeSubject: BehaviorSubject<Store>
+    private lateinit var storeSubject: BehaviorSubject<Optional<Store>>
 
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)
         ItmSchedulers.init(Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline(), Schedulers.trampoline())
 
-        storeSubject = BehaviorSubject.createDefault<Store>(initialStore)
-        given(localPreferences.observeStore()).willAnswer { storeSubject }
+        storeSubject = BehaviorSubject.createDefault<Optional<Store>>(some(initialStore))
+        given(localPreferences.observeStore()).willReturn(storeSubject)
         storeUpdatesTracker = StoreUpdatesTracker(localPreferences, tagManager)
     }
 
@@ -72,7 +74,7 @@ class StoreUpdatesTrackerTest {
         val observer = storeUpdatesTracker.observeUpdatesSubject()
                 .test()
         //when
-        storeSubject.onNext(differentStore)
+        storeSubject.onNext(some(differentStore))
 
         //then
         observer.assertValueCount(2) //Initial + onNext values
@@ -88,7 +90,7 @@ class StoreUpdatesTrackerTest {
         val observer = storeUpdatesTracker.observeUpdatesSubject()
                 .test()
         //when
-        storeSubject.onNext(sameStore)
+        storeSubject.onNext(some(sameStore))
 
         //then
         observer.assertValueCount(2) //Initial + onNext values

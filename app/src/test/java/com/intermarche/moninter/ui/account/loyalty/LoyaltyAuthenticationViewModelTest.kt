@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.some
 import io.reactivex.Observable
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -31,7 +32,7 @@ class LoyaltyAuthenticationViewModelTest {
 
         // Given
         given(localPreferences.getDriveStore()).willReturn(getStore("50001"))
-        given(localPreferences.observeStore()).willReturn(Observable.just(getStore("50001")))
+        given(localPreferences.observeStore()).willReturn(Observable.just(some(getStore("50001"))))
         viewModel = LoyaltyAuthenticationViewModel(localPreferences)
 
         // Then
@@ -42,7 +43,7 @@ class LoyaltyAuthenticationViewModelTest {
     fun should_be_updated() {
 
         // Given
-        given(localPreferences.observeStore()).willReturn(Observable.just(getStore("50001"), getStore("50002")))
+        given(localPreferences.observeStore()).willReturn(Observable.just(some(getStore("50001")), some(getStore("50002"))))
         viewModel = LoyaltyAuthenticationViewModel(localPreferences)
 
         // Then

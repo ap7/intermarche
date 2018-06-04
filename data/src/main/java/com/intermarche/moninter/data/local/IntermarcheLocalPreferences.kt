@@ -4,6 +4,9 @@ import com.google.gson.Gson
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.some
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
@@ -16,18 +19,16 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         private const val ONBOARDING_KEY = "should_display_onboarding"
     }
 
-    private val storeObservable = BehaviorSubject.create<Store>()
+    private val storeObservable = BehaviorSubject.create<Optional<Store>>()
 
-    override fun observeStore(): Observable<Store> = storeObservable.startWith(Observable.create { emitter ->
-        getDriveStore()?.let(emitter::onNext)
-        emitter.onComplete()
-    })
+    override fun observeStore(): Observable<Optional<Store>> = storeObservable
+            .startWith(Optional(getDriveStore()))
 
     override fun saveDriveStore(store: Store) {
         synchronized(this) {
             preferencesStorage.save(STORE_KEY, gson.toJson(store))
         }
-        storeObservable.onNext(store)
+        storeObservable.onNext(some(store))
     }
 
     override fun getDriveStore(): Store? {
@@ -47,6 +48,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
         synchronized(this) {
             preferencesStorage.remove(STORE_KEY)
         }
+        storeObservable.onNext(empty())
     }
 
     override fun containsDriveStore(): Boolean {

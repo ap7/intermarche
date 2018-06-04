@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.mapStateWithRetry
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
@@ -39,9 +40,9 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun observeSearchAvailability() = observeSearchAvailability(userProfile)
 
     fun observeStore(): Single<Store> {
-        return Single.create<Store> { emitter ->
-            userProfile.getDriveStore()?.let(emitter::onSuccess) ?: emitter.onError(NoStoreSelectedException())
-        }
+        return userProfile.observeStore().flatMap {
+            if (it.isPresent) Observable.just(it.get()) else Observable.error(StoreNotSelectedException())
+        }.firstOrError()
     }
 
     fun observeProspectuses(): Observable<State<List<UiProspectus>>> = observeStore().toObservable()
@@ -86,5 +87,4 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun retryProspectusesLoad(): Unit = prospectusesRetry.accept(Unit)
     fun retryShopsLoad(): Unit = shopsRetry.accept(Unit)
 
-    class NoStoreSelectedException : Exception()
 }

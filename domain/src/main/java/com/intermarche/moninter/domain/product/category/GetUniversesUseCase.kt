@@ -1,7 +1,6 @@
 package com.intermarche.moninter.domain.product.category
 
 import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.store.NoStoreException
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.shop.HomeShop
@@ -13,11 +12,9 @@ class GetUniversesUseCase(private val categoryRepository: ProductCategoryReposit
                           private val shopRepository: ShopRepository,
                           private val localPreferences: LocalPreferences) {
 
-    fun execute(): Observable<Pair<HomeShop?, List<ProductCategory>>> = Observable.fromCallable {
-        localPreferences.getDriveStore() ?: throw NoStoreException()
-    }
+    fun execute(): Observable<Pair<HomeShop?, List<ProductCategory>>> = localPreferences.observeStore()
             .map { store ->
-                if (store.eCommerceIsAvailable()) store else throw NotECommerceStoreException()
+                if (store.value?.eCommerceIsAvailable() == true) store.get() else throw NotECommerceStoreException()
             }
             .map { it.id }
             .flatMap { storeId ->

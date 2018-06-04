@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.local
 import com.google.gson.Gson
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.NoStoreSelectedException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.fullMock
@@ -26,7 +27,7 @@ class IntermarcheLocalPreferencesTest {
                 .test()
                 .assertNotComplete()
                 .assertValueCount(1)
-                .assertValue(store)
+                .assertValue { it.value == store }
                 .assertNoErrors()
     }
 
@@ -34,14 +35,16 @@ class IntermarcheLocalPreferencesTest {
     fun should_get_last_store_when_subscribing() {
         // Given
         val storage = mock<PreferencesStorage>()
+        val newStore = store.copy(id = "newStore")
+        given(storage.get(any())).willReturn(Gson().toJson(store))
         val preferences = IntermarcheLocalPreferences(storage, Gson())
-        preferences.saveDriveStore(store)
+        val testObserver = preferences.observeStore().test()
+        // When
+        preferences.saveDriveStore(newStore)
         // Then
-        preferences.observeStore()
-                .test()
-                .assertNotComplete()
-                .assertValueCount(1)
-                .assertValue(store)
+        testObserver.assertNotComplete()
+                .assertValueCount(2)
+                .assertValueAt(1) { it.value == newStore }
                 .assertNoErrors()
     }
 
@@ -49,15 +52,27 @@ class IntermarcheLocalPreferencesTest {
     fun should_get_store_when_observing() {
         // Given
         val storage = mock<PreferencesStorage>()
+        val persistedStore = store.copy(id = "oldStore")
+        given(storage.get(any())).willReturn(Gson().toJson(persistedStore))
+        val preferences = IntermarcheLocalPreferences(storage, Gson())
+        // When
+        preferences.observeStore().test()
+                // Then
+                .assertNotComplete()
+                .assertValueCount(1)
+                .assertValueAt(0) { it.value == persistedStore }
+                .assertNoErrors()
+    }
+
+    @Test
+    fun should_emit_empty_when_no_store_saved() {
+        // Given
+        val storage = mock<PreferencesStorage>()
         val preferences = IntermarcheLocalPreferences(storage, Gson())
         val testObserver = preferences.observeStore().test()
-        // When
-        preferences.saveDriveStore(store)
         // Then
-        testObserver.assertNotComplete()
-                .assertValueCount(1)
-                .assertValue(store)
-                .assertNoErrors()
+        testObserver.assertValueCount(1)
+                .assertValueAt(0) { !it.isPresent }
     }
 
     @Test
@@ -75,21 +90,33 @@ class IntermarcheLocalPreferencesTest {
         // Then
         testObserver.assertNotComplete()
                 .assertValueCount(2)
-                .assertValueAt(0, { it == initValue })
-                .assertValueAt(1, { it == store })
+                .assertValueAt(0, { it.value == initValue })
+                .assertValueAt(1, { it.value == store })
                 .assertNoErrors()
     }
 
+
     @Test
-    fun should_get_nothing_when_observing() {
+    fun should_get_an_empty_then_a_result_when_store_did_not_exist_but_now_exists() {
         // Given
         val storage = mock<PreferencesStorage>()
         val preferences = IntermarcheLocalPreferences(storage, Gson())
-        val testObserver = preferences.observeStore().test()
+        given(storage.get(any())).willReturn(null)
+
+        // When
+        val test = preferences.observeStore().test()
+
         // Then
-        testObserver.assertNotComplete()
-                .assertValueCount(0)
-                .assertNoErrors()
+        test.assertValueCount(1)
+                .assertValueAt(0) { !it.isPresent }
+
+        // When
+        preferences.saveDriveStore(store)
+
+        // Then
+        test.assertValueCount(2)
+                .assertValueAt(1) { it.isPresent && it.value == store }
+
     }
 }
 

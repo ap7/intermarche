@@ -1,8 +1,11 @@
 package com.intermarche.moninter.ui.shared.logic
 
 import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.some
+import io.reactivex.Observable
 import org.junit.Before
 import org.junit.Test
 import com.intermarche.moninter.ui.product.Data as productData
@@ -23,7 +26,7 @@ class SearchAvailabilityObservableTest {
     fun should_emit_true_when_store_has_ecommerce() {
         // Given
         val store = storeData.domain.store
-        given(localPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
+        given(localPreferences.observeStore()).willReturn(Observable.just(some(store.copy(eCommerceServices = listOf(mock())))))
         // Then
         observeSearchAvailability(localPreferences).test()
                 .assertNoErrors()
@@ -35,7 +38,7 @@ class SearchAvailabilityObservableTest {
     fun should_emit_false_when_store_has_no_ecommerce() {
         // Given
         val store = storeData.domain.store
-        given(localPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = emptyList()))
+        given(localPreferences.observeStore()).willReturn(Observable.just(some(store.copy(eCommerceServices = emptyList()))))
         // Then
         observeSearchAvailability(localPreferences).test()
                 .assertNoErrors()
@@ -46,8 +49,7 @@ class SearchAvailabilityObservableTest {
     @Test
     fun should_emit_false_when_exception() {
         // Given
-        val store = storeData.domain.store
-        given(localPreferences.getDriveStore()).willAnswer { throw Exception() }
+        given(localPreferences.observeStore()).willReturn(Observable.just(empty()))
         // Then
         observeSearchAvailability(localPreferences).test()
                 .assertNoErrors()
@@ -58,8 +60,7 @@ class SearchAvailabilityObservableTest {
     @Test
     fun should_emit_false_when_store_not_found() {
         // Given
-        val store = storeData.domain.store
-        given(localPreferences.getDriveStore()).willReturn(null)
+        given(localPreferences.observeStore()).willReturn(Observable.just(empty()))
         // Then
         observeSearchAvailability(localPreferences).test()
                 .assertNoErrors()

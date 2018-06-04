@@ -47,7 +47,7 @@ android {
 
         buildConfigField "String", "FEEDBACK_URL", "\"https://fr.surveymonkey.com/r/BGHP52H\""
 
-        buildConfigField "String", "HEADER_VERSION", generateVersion()
+        buildConfigField "String", "HEADER_VERSION", "\"${generateVersion()}\""
 
         ext.betaDistributionGroupAliases = "RED"
 

@@ -39,43 +39,52 @@ class EditCityViewModel(private val userAddressesRepository: UserAddressesReposi
         }
     }
 
+    fun retry() {
+        compositeDiposable += safelyGetCityNamesForZipcode(zipCode.get()).subscribe()
+    }
 
     private fun safelyGetCityNamesForZipcode(zipcode: String) = userAddressesRepository
             .getCityNamesForZipcode(zipcode)
             .subscribeOn(ItmSchedulers.io())
             .toMaybe()
-            .doOnSubscribe { isLoading.set(true) }
+            .doOnSubscribe {
+                isLoading.set(true)
+            }
             .doOnError { throwable ->
                 Timber.e(throwable)
                 error.set(throwable.toAddressErrorMessage())
                 isLoading.set(false)
             }
-            .doAfterSuccess {
+            .doAfterSuccess { citiesFromServer ->
                 error.set(0)
                 isLoading.set(false)
+                cities.clear()
+                cities.addAll(citiesFromServer.map { it to it })
+                citiesFromServer.singleOrNull()?.let { city.set(it) }
             }
             .onErrorComplete()
 
     init {
         compositeDiposable += zipCode.observe()
-                .doOnEach { cities.clear() }
+                .doOnEach {
+                    city.set(null)
+                    cities.clear()
+                }
                 .filter { it.isValidFrenchZipcode() }
                 .flatMapMaybe(::safelyGetCityNamesForZipcode)
-                .subscribe { citiesFromServer ->
-                    cities.clear()
-                    cities.addAll(citiesFromServer.map { it to it })
-                }
+                .subscribe()
     }
 
     public override fun onCleared() {
         super.onCleared()
         compositeDiposable.clear()
     }
-}
 
-private fun Throwable.toAddressErrorMessage(): Int = when (this) {
-    is ServiceNotFoundException -> R.string.account_address_zipcode_not_found
-    else -> this.toCommonErrorStringRes()
+    private fun Throwable.toAddressErrorMessage(): Int = when (this) {
+        is ServiceNotFoundException -> R.string.account_address_zipcode_not_found
+        else -> this.toCommonErrorStringRes()
+    }
+
 }
 
 

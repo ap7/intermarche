@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools">
+        xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
 
@@ -188,10 +187,12 @@
 
                     <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                         fieldValidator="@{model.zipCodeValidator}"
+                        validateOnTextChange="@{true}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
-                        app:isRequired="true">
+                        app:isRequired="true"
+                        errorRes="@{model.cityViewModel.error}">
 
                         <android.support.design.widget.TextInputEditText
                             style="@style/AppTheme.TextAppearance.EditText"
@@ -201,6 +202,7 @@
                             android:inputType="number"
                             android:text="@={model.cityViewModel.zipCode}"
                             />
+
                     </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                     <ProgressBar
@@ -212,13 +214,16 @@
                         />
                 </FrameLayout>
 
-                <TextView
-                    style="@style/AppTheme.TextAppearance.Warning"
-                    textRes="@{model.cityViewModel.error}"
+                <Button
+                    style="@style/AppTheme.Button.Borderless"
                     visible="@{model.cityViewModel.error != 0}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    tools:text="Error while calling the service"
+                    android:text="@string/retry"
+                    android:layout_gravity="center"
+                    android:onClick="@{() -> model.cityViewModel.retry()}"
+                    android:padding="0dp"
+                    android:minHeight="0dp"
                     />
 
                 <!-- City -->
@@ -230,7 +235,7 @@
                     android:layout_height="wrap_content"
                     android:enabled="@{!model.cityViewModel.cities.isEmpty()}"
                     android:hint="@string/account_address_edit_city"
-                    app:isEmptyAllowed="false"
+                    app:isEmptyAllowed="true"
                     app:isRequired="true"
                     />
 

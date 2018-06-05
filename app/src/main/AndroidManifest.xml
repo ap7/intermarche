@@ -272,6 +272,9 @@
                   android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
         <activity android:name=".ui.onboarding.OnboardingActivity"/>
 
+        <activity android:name=".ui.feedback.FeedbackActivity"
+                  android:theme="@style/AppTheme"/>
+
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyACQfy5KpxjY-ejVtYLQd1EO2flk5EkAJ0"/>

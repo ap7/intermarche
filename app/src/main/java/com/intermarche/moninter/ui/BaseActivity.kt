@@ -10,14 +10,16 @@ import com.intermarche.moninter.R.id
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.AT_DEBUGGER
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.shared.gestures.TwoFingerLongPressDetector
+import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.unsafeLazy
 
 
 abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity() {
 
     var toolbar: Toolbar? = null
-    private val gestureDetector by unsafeLazy { TwoFingerLongPressDetector(this) { startActivity(createIntent(BuildConfig.FEEDBACK_URL)) } }
+    private val gestureDetector by unsafeLazy { TwoFingerLongPressDetector(this) { startActivity(FeedbackActivity.createIntent(this)) } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

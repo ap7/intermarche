@@ -88,4 +88,31 @@ class SaveUserDriveStoreInteractorTest {
             verifyNoMoreInteractions()
         }
     }
+
+    @Test
+    fun should_raise_an_error_when_store_is_private_and_not_in_sharedPreferences() {
+        // Given
+        val privateStore = Data.store.copy(id="myPrivateStore", isPrivate = true)
+        given(userProfile.hasAccessToStore("myPrivateStore")).willReturn(false)
+
+        // When
+        val test = interactor.execute(privateStore).test()
+
+        // Then
+        test.assertError { it is PrivateStoreException }
+    }
+
+    @Test
+    fun should_save_store_when_it_is_private_but_granted_in_sharedPreferences() {
+        // Given
+        val privateStore = Data.store.copy(id="myPrivateStore", isPrivate = true)
+        given(userProfile.hasAccessToStore("myPrivateStore")).willReturn(true)
+
+        // When
+        val test = interactor.execute(privateStore).test()
+
+        // Then
+        test.assertNoErrors()
+        verify(userProfile).saveDriveStore(eq(privateStore))
+    }
 }

@@ -29,6 +29,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.PrivateStoreException
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
@@ -43,7 +44,9 @@ import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.store.StoreCellLayout.Model
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
+import com.intermarche.moninter.ui.store.StoreLocatorActivity.Companion
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
+import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
@@ -60,7 +63,7 @@ import java.util.Locale
 import javax.inject.Inject
 
 
-class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnConnectionFailedListener {
+class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnConnectionFailedListener, PrivateStorePasswordDialogFragment.Callbacks {
 
     companion object {
         const val EXTRA_STORE = "EXTRA_STORE"
@@ -138,18 +141,8 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                 override fun onStoreChosen(store: Store) {
                     viewModel.saveStore(store, storeType).subscribeOn(ItmSchedulers.io())
                             .observeOn(ItmSchedulers.mainThread())
-                            .subscribe({
-                                           Timber.i("Store updated")
-                                           setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, store) })
-                                           finish()
-                                       },
-                                       { throwable ->
-                                           Timber.e("Store failed to update: $throwable")
-                                           showAlertDialog {
-                                               setTitle(getString(R.string.error_ws))
-                                               setPositiveButton(getString(R.string.ok)) { dialogInterface, _ -> dialogInterface.dismiss() }
-                                           }
-                                       })
+                            .subscribe({ onSuccess(store) },
+                                       { manageSaveStoreError(store, it) })
 
                 }
 
@@ -388,10 +381,37 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         }
     }
 
+    private fun manageSaveStoreError(store: Store, throwable: Throwable) {
+        when (throwable) {
+
+            is PrivateStoreException -> PrivateStorePasswordDialogFragment.newInstance(store).show(supportFragmentManager, "TAG_REQUEST_PASSWORD")
+
+            else -> {
+                Timber.e("Store failed to update: $throwable")
+                showAlertDialog {
+                    setTitle(getString(R.string.error_ws))
+                    setMessage(throwable.toCommonErrorStringRes(isWriteOperation = true))
+                    setPositiveButton(getString(R.string.ok)) { dialogInterface, _ -> dialogInterface.dismiss() }
+                }
+            }
+        }
+    }
+
+
+    fun onSuccess(store: Store) {
+        Timber.i("Store updated")
+        setResult(Activity.RESULT_OK, Intent().apply { putExtra(StoreLocatorActivity.EXTRA_STORE, store) })
+        finish()
+    }
+
+
+    override fun onStoreSaved(store:Store) = onSuccess(store)
+
     override fun onConnectionFailed(connectionResult: ConnectionResult) {
         /** TODO
          * An unresolvable error has occurred and a connection to Google APIs could not be established.
          * Display an error message, or handle the failure silently
          **/
+
     }
 }

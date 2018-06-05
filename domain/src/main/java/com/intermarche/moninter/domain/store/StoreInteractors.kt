@@ -15,6 +15,11 @@ import io.reactivex.Completable
 class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private val accountService: AccountService, private val appLifecycleSyncer: AppLifecycleSyncer) {
 
     fun execute(driveStore: Store): Completable {
+
+        if (driveStore.isPrivate && !userProfile.hasAccessToStore(driveStore.id)) {
+            return Completable.error(PrivateStoreException())
+        }
+
         val doLocalSaveCompletable = Completable.fromAction { userProfile.saveDriveStore(driveStore) }
         val authProfile = userProfile.getAuthProfile()
 
@@ -45,3 +50,5 @@ class SaveUserLoyaltyStoreInteractor(private val userProfile: UserProfile) {
     }
 
 }
+
+class PrivateStoreException : Exception("This store is private and requires an access code")

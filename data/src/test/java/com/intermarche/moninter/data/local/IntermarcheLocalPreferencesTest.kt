@@ -1,6 +1,8 @@
 package com.intermarche.moninter.data.local
 
+import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
+import com.intermarche.moninter.data.network.IntermarcheOnlinePreferencesTest.MemoryPreferenceStorage
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.NoStoreSelectedException
@@ -116,6 +118,23 @@ class IntermarcheLocalPreferencesTest {
         // Then
         test.assertValueCount(2)
                 .assertValueAt(1) { it.isPresent && it.value == store }
+
+    }
+
+    @Test
+    fun should_keep_access_to_one_store_when_granted() {
+        // Given
+        val preferences = IntermarcheLocalPreferences(MemoryPreferenceStorage(), Gson())
+        val storeId = "myPrivateStore"
+
+        // When
+        val hadAccess = preferences.hasAccessToStore(storeId)
+        preferences.grantAccessToStore(storeId)
+        val hasAccess = preferences.hasAccessToStore(storeId)
+
+        // Then
+        assertThat(hadAccess).isFalse()
+        assertThat(hasAccess).isTrue()
 
     }
 }

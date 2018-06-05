@@ -17,6 +17,7 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
     companion object {
         private const val STORE_KEY = "selected_store"
         private const val ONBOARDING_KEY = "should_display_onboarding"
+        private const val USER_PRIVATE_STORES = "user_private_stores"
     }
 
     private val storeObservable = BehaviorSubject.create<Optional<Store>>()
@@ -66,6 +67,18 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
     override fun shouldShowOnboarding(shouldShow: Boolean) {
         synchronized(this) {
             preferencesStorage.save(ONBOARDING_KEY, shouldShow.toString())
+        }
+    }
+
+    override fun hasAccessToStore(storeId: String): Boolean {
+        synchronized(this) {
+            return preferencesStorage.getSet(USER_PRIVATE_STORES).contains(storeId)
+        }
+    }
+
+    override fun grantAccessToStore(storeId: String) {
+        synchronized(this) {
+            preferencesStorage.addToSet(USER_PRIVATE_STORES, storeId)
         }
     }
 }

@@ -24,4 +24,15 @@ class AndroidSharedPreferencesStorage(context: Context) : PreferencesStorage {
     override fun remove(key: String) {
         sharedPref.edit().remove(key).apply()
     }
+
+    override fun getSet(key: String): Set<String> =
+            sharedPref.getStringSet(key, emptySet())
+
+
+    override fun addToSet(key: String, value: String) {
+        val newSet = getSet(key) + value
+        sharedPref.edit().putStringSet(key, newSet).apply()
+    }
+
+
 }

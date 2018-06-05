@@ -910,5 +910,9 @@ VOTRE CARTE</item>
     Ça ne fonctionne pas ? Retrouvez <a href="http://www.phonandroid.com/android-comment-faire-capture-ecran-nimporte-quel-smartphone.html">sur cette page</a> la marche à suivre pour les principaux mobiles Android.]]></string>
     <string name="account_address_zipcode_not_found">Ce code postal n\'existe pas, veuillez vérifier votre saisie.</string>
     <string name="account_address_only_france">Seules les adresses de livraison en France sont disponibles pour le moment.</string>
+    <string name="store_private_password_title">Petite vérification</string>
+    <string name="store_private_password_body">L\'accès à ce magasin est restreint.\nPour le sélectionner, veuillez renseigner le code d\'accès.</string>
+    <string name="store_private_password_password">Code d\'accès</string>
+    <string name="store_private_wrong_password">Code d\'accès incorrect !</string>
 
 </resources>

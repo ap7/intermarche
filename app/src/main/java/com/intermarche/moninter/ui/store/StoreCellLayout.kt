@@ -12,8 +12,10 @@ import com.intermarche.moninter.core.computeOpenTillMessage
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.drawableTop
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.now
+import com.intermarche.moninter.utils.setDrawableTop
 import com.intermarche.moninter.utils.toEpochMilli
 
 class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
@@ -38,6 +40,11 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
             storeChoose.setTextColor(context.getColorCompat(R.color.accent))
             storeChoose.setText(R.string.store_locator_cell_choose_label)
             storeChoose.setOnClickListener { onStoreClickListener?.onStoreChosen(model.store) }
+            if (model.store.isPrivate) {
+                storeChoose.setDrawableTop(R.drawable.ic_lock)
+            } else {
+                storeChoose.drawableTop = null
+            }
         } else storeSelected()
         toggleServices(StoreService.from(model.store))
     }
@@ -53,6 +60,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
     private fun storeSelected() {
         storeChoose.setTextColor(context.getColorCompat(R.color.grey_border))
         storeChoose.setText(R.string.store_locator_cell_chosen_label)
+        storeChoose.setDrawableTop(R.drawable.ic_check_checked)
         storeChoose.setOnClickListener(null)
     }
 

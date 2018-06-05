@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.store;
 
+import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import io.reactivex.Single
@@ -19,4 +20,13 @@ class NetworkStoreRepository(private val storeApi: StoreApi) : StoreRepository {
 
     override fun getStoreDetails(id: String): Single<Store> = storeApi.storeDetails(id).map { response -> response.toStore() }
 
+    override fun checkPassword(storeId: String, accessCode: String): Single<Boolean> =
+            storeApi.checkPassword(storeId, accessCode)
+                    .toSingle { true }
+                    .onErrorResumeNext { throwable ->
+                        when (throwable) {
+                            is UnauthorizedException -> Single.just(false)
+                            else -> Single.error(throwable)
+                        }
+                    }
 }

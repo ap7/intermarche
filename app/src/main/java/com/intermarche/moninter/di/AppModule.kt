@@ -65,6 +65,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
+import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
 import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
@@ -113,6 +114,7 @@ import com.intermarche.moninter.ui.store.LocationProvider
 import com.intermarche.moninter.ui.store.LocationSource
 import com.intermarche.moninter.ui.store.StoreDetailViewModelFactory
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsViewModel
+import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordViewModelFactory
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.utils.buildGson
 import com.intermarche.moninter.utils.connectivityManager
@@ -620,4 +622,10 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideOnboardingViewModel(userProfile: UserProfile) = OnboardingViewModel(userProfile)
+
+    @Provides
+    @Singleton
+    fun provideStorePasswordViewModelFactory(saveDriveStore: SaveUserDriveStoreInteractor, localPreferences: LocalPreferences, storeRepository: StoreRepository) : PrivateStorePasswordViewModelFactory {
+        return PrivateStorePasswordViewModelFactory(saveDriveStore, localPreferences, storeRepository)
+    }
 }

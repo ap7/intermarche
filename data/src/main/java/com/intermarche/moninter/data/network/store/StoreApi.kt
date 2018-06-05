@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.store
 
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
+import io.reactivex.Completable
 import io.reactivex.Single
 import retrofit2.Response
 import retrofit2.http.GET
@@ -29,4 +30,7 @@ interface StoreApi {
             @Query("commune") city: String,
             @Query("code_postal") zipCode: String,
             @Query("pdvs") storeIds: List<String>?): Single<List<SigmaStoreDetailJson>>
+
+    @GET("pdvs/v2/pdvs/{idStore}/verification-code/{accessCode}")
+    fun checkPassword(@Path("idStore") storeId: String, @Path("accessCode") accessCode: String) : Completable
 }

@@ -162,6 +162,15 @@ class IntermarcheOnlinePreferencesTest {
         override fun remove(key: String) {
             memoryStorageMap.remove(key)
         }
+
+        override fun getSet(key: String): Set<String> {
+            return memoryStorageMap[key]?.split(",")?.toSet() ?: emptySet()
+        }
+
+        override fun addToSet(key: String, value: String) {
+            memoryStorageMap[key] = (getSet(key) + value).joinToString(",")
+        }
+
     }
 
 

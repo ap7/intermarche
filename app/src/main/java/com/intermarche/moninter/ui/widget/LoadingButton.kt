@@ -46,7 +46,7 @@ class LoadingButton : AppCompatButton {
             }
         }
         params.text = this.text.toString()
-        params.drawables = this.compoundDrawablesRelative
+        params.drawables = this.compoundDrawables
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -59,13 +59,6 @@ class LoadingButton : AppCompatButton {
             setMeasuredDimension(idleViewWidth, idleViewHeight)
         } else {
             super.onMeasure(widthMeasureSpec, heightMeasureSpec)
-        }
-    }
-
-    override fun setText(text: CharSequence?, type: BufferType?) {
-        super.setText(text, type)
-        if (!text.isNullOrBlank()) {
-            params?.text = text.toString()
         }
     }
 
@@ -106,11 +99,17 @@ class LoadingButton : AppCompatButton {
             stopAnimation()
         }
         text = params.text
-        params.drawables?.let { setCompoundDrawablesRelative(it[0], it[1], it[2], it[3]) }
+        params.drawables?.let { setCompoundDrawablesWithIntrinsicBounds(it[0], it[1], it[2], it[3]) }
         isClickable = true
     }
 
+    private fun catchParams() {
+        params.text = text
+        params.drawables = compoundDrawables
+    }
+
     fun startAnimation() {
+        catchParams()
         if (state != State.IDLE) return
         idleViewHeight = measuredHeight
         idleViewWidth = measuredWidth
@@ -121,6 +120,7 @@ class LoadingButton : AppCompatButton {
         invalidate()
     }
 
+
     fun dispose() {
         spinnerDrawable?.dispose()
     }
@@ -129,7 +129,7 @@ class LoadingButton : AppCompatButton {
         var spinningBarWidth: Float = 0f
         var spinningBarColor: Int = 0
         var paddingProgress: Float = 0f
-        var text: String? = null
+        var text: CharSequence? = null
         var drawables: Array<Drawable>? = null
     }
 

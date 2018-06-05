@@ -20,7 +20,13 @@ class OptionalSpinnerAdapter(context: Context, val possibleValues: List<Pair<Any
             notifyDataSetChanged()
         }
 
-    override fun getItem(position: Int): Any? = if (position < offset) null else currentValues[position - offset].first
+    override fun getItem(position: Int): Any? = (position - offset).let { index ->
+        when {
+            index < 0 -> null
+            index >= currentValues.size -> null
+            else -> currentValues[index].first
+        }
+    }
 
     override fun getItemId(position: Int): Long = (position - offset).toLong()
 

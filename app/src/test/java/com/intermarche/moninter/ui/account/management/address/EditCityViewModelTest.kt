@@ -91,4 +91,42 @@ class EditCityViewModelTest {
 
         verifyZeroInteractions(repository)
     }
+
+    @Test
+    fun should_force_city_value_when_one_city_possible() {
+        // Given
+        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(Single.just(listOf("City1")))
+        viewModel.zipCode.set("12345")
+
+        // When
+        val completedCities = viewModel.cities
+
+        // Then
+        assertThat(completedCities).hasSize(1)
+        assertThat(viewModel.city.get()).isEqualTo("City1")
+        assertThat(viewModel.cityValidator.validate(viewModel.city.get(), true).value).isTrue()
+        assertThat(viewModel.isLoading.get()).isFalse()
+    }
+
+    @Test
+    fun should_retry_when_first_call_failed() {
+        // Given
+        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(
+                Single.error(RuntimeException("Test error")),
+                Single.just(listOf("City1"))
+        )
+        viewModel.zipCode.set("12345")
+
+        // given assertions
+        assertThat(viewModel.cities).isEmpty()
+        assertThat(viewModel.error.get()).isEqualTo(R.string.error_unexpected)
+
+        // When
+        viewModel.retry()
+
+        // Then
+        assertThat(viewModel.error.get()).isEqualTo(0)
+        assertThat(viewModel.cities).hasSize(1)
+
+    }
 }

@@ -128,8 +128,8 @@ class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: Attribu
 
 
     private fun refreshHintState() {
-        if (spinner.selectedItem == null) {
-            hintView.hide(false)
+        if (spinner.selectedItem == null && isEmptyAllowed) {
+            hintView.hide(false) // Because hint is shown inside spinner
         } else {
             hintView.show(true)
         }

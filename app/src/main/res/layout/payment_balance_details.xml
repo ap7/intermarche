@@ -43,6 +43,20 @@
             android:text="@string/payment_reduction"/>
 
         <TableRow
+            visible="@{paymentDetails.hasDiscount}"
+            android:layout_marginBottom="@dimen/value_4dp">
+
+            <TextView android:text="@string/payment_reduction_discount_code"/>
+
+            <TextView
+                style="@style/AppTheme.TextAppearance.Reduction"
+                android:gravity="end"
+                tools:text="-5 €"
+                android:text="@{paymentDetails.discount}"/>
+        </TableRow>
+
+
+        <TableRow
             visible="@{paymentDetails.hasLoyaltyCashback}"
             android:layout_marginBottom="@dimen/value_4dp">
 
@@ -51,7 +65,7 @@
             <TextView
                 style="@style/AppTheme.TextAppearance.Reduction"
                 android:gravity="end"
-                tools:text="-8€"
+                tools:text="-8 €"
                 android:text="@{paymentDetails.loyaltyCashback}"/>
         </TableRow>
 

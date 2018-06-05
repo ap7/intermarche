@@ -11,6 +11,8 @@ import com.intermarche.moninter.data.local.product.category.LocalProductCategory
 import com.intermarche.moninter.data.local.sqlite.Transaction
 import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
+import com.intermarche.moninter.data.network.discount.DiscountCodeApi
+import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeRepository
 import com.intermarche.moninter.data.network.order.NetworkOrdersPlacedRepository
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.product.category.NetworkProductCategoryRepository
@@ -25,6 +27,7 @@ import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
+import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -112,6 +115,12 @@ class DataModule {
     @Provides
     fun provideProductLocalPreferences(application: Application): ProductLocalPreferences {
         return ProductLocalSharedPreferences(application)
+    }
+
+
+    @Provides
+    fun provideDiscountCodeRepository(discountCodeApi: DiscountCodeApi): DiscountCodeRepository {
+        return NetworkDiscountCodeRepository(discountCodeApi)
     }
 
 }

@@ -30,6 +30,7 @@
     <color name="benefit_bundle_discount_highlight_text">#fff35f</color>
     <color name="benefit_prospectus">#fff371</color>
 
+    <!-- Order status -->
     <color name="order_status_pending">@color/orange_flash_sell</color>
     <color name="order_status_confirmed">#FF8CBD32</color>
     <color name="order_status_canceled">@color/grey_shade</color>
@@ -56,4 +57,6 @@
     <!-- Onboarding -->
     <color name="page_indicator">#d8d8d8</color>
     <color name="selected_page_indicator">#d0021b</color>
+
+    <color name="payment_discounts">#FF7EAC29</color>
 </resources>

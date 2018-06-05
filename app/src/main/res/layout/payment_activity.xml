@@ -34,13 +34,25 @@
                 android:layout_height="wrap_content"
                 android:focusableInTouchMode="true">
 
+                <include
+                    android:id="@+id/payment_discount"
+                    layout="@layout/payment_discount_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintTop_toTopOf="parent"
+                    bind:model="@{viewModel.discount}"/>
+
+                <View
+                    style="@style/separatorHorizontal"
+                    app:layout_constraintBottom_toBottomOf="@+id/payment_discount"/>
+
                 <!-- Cashback -->
                 <include
                     android:id="@+id/payment_cashback"
                     layout="@layout/payment_cashback_view"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/payment_discount"
                     bind:model="@{viewModel.cashback}"/>
 
                 <!-- Fees -->
@@ -50,8 +62,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:layout_constraintTop_toBottomOf="@id/payment_cashback"
-                    bind:paymentDetails="@{viewModel.paymentDetails}"
-                    tools:layout_editor_absoluteX="0dp"/>
+                    bind:paymentDetails="@{viewModel.paymentDetails}"/>
 
                 <View
                     style="@style/separatorHorizontal"
@@ -346,4 +357,3 @@
             android:layout_alignParentBottom="true"/>
     </RelativeLayout>
 </layout>
-

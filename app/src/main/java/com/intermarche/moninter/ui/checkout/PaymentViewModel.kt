@@ -9,23 +9,30 @@ import android.support.annotation.VisibleForTesting
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.BillingAddress
+import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
-import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.utils.databinding.observe
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.toMaybe
 
-class PaymentViewModelFactory(private val userProfile: UserProfile, private val loyaltyRepository: LoyaltyRepository) {
-    fun supply(checkoutViewModel: CheckoutViewModel) = PaymentViewModel(checkoutViewModel, userProfile, loyaltyRepository)
+class PaymentViewModelFactory(private val userProfile: UserProfile,
+                              private val loyaltyRepository: LoyaltyRepository,
+                              private val discountCodeRepository: DiscountCodeRepository,
+                              private val resources: AndroidResources) {
+    fun supply(checkoutViewModel: CheckoutViewModel) = PaymentViewModel(checkoutViewModel, userProfile, loyaltyRepository, discountCodeRepository, resources)
 }
 
 class PaymentViewModel(
         @Deprecated("Bridge parameter to avoid doing complete refactoring") private val checkoutViewModel: CheckoutViewModel,
         private val userProfile: UserProfile,
         loyaltyRepository: LoyaltyRepository,
+        discountRepository: DiscountCodeRepository,
+        resources: AndroidResources,
         val formValidator: FormValidator = FormValidator()) : ViewModel(), LifecycleObserver {
 
     /* *********************************************
@@ -34,6 +41,12 @@ class PaymentViewModel(
     val billingAddress = ObservableField<BillingUserAddressViewModel>()
 
     val cashback = CashbackViewModel(userProfile, loyaltyRepository)
+
+    val discount = DiscountViewModel(userProfile = userProfile,
+                                     discountCodeRepository = discountRepository,
+                                     currentBenefitCode = checkoutViewModel.currentBenefitCode,
+                                     deliveryType = checkoutViewModel.form.pickedDeliveryMethod?.deliveryType,
+                                     resources = resources)
 
     val paymentDetails = ObservableField<PaymentDetailsViewModel>()
 
@@ -56,11 +69,21 @@ class PaymentViewModel(
     }
 
     @VisibleForTesting
-    fun subscribeToReductionChanges() {
+    fun subscribeToCashbackChanges() {
         compositeDisposable += cashback.validatedAmount.subscribe {
             refreshPaymentSummary()
             checkoutViewModel.cashbackAmount = it
         }
+    }
+
+    //TODO: test
+    @VisibleForTesting
+    fun subscribeToDiscountAmountChanges() {
+        compositeDisposable += discount.benefitCode
+                .subscribe {
+                    checkoutViewModel.currentBenefitCode = it.value
+                    refreshPaymentSummary()
+                }
     }
 
     @VisibleForTesting
@@ -73,14 +96,17 @@ class PaymentViewModel(
      * *********************************************/
     init {
         subscribeToBillingAddressChanges()
-        subscribeToReductionChanges()
+        subscribeToCashbackChanges()
         subscribeToCashbackActivationChanges()
+        subscribeToDiscountAmountChanges()
     }
 
     @OnLifecycleEvent(Event.ON_RESUME)
     fun refreshPaymentSummary() {
         cashback.maxPrefilledValue = checkoutViewModel.totalPayable - 1
-        paymentDetails.set(PaymentDetailsViewModel(checkoutViewModel.cartPrice, checkoutViewModel.fees, cashback.validatedAmount.value))
+        paymentDetails.set(PaymentDetailsViewModel(checkoutViewModel.cartPrice, checkoutViewModel.fees,
+                                                   cashback.validatedAmount.value,
+                                                   discount.validatedAmount.value))
     }
 
 

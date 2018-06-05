@@ -3,11 +3,12 @@ package com.intermarche.moninter.ui.checkout
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.account.Data.onlineAccount
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
@@ -22,6 +23,7 @@ import org.mockito.junit.MockitoJUnitRunner
 class PaymentViewModelTest {
 
     @Mock private lateinit var loyaltyRepository: LoyaltyRepository
+    @Mock private lateinit var discountViewModel: DiscountCodeRepository
     @Mock private lateinit var userProfile: UserProfile
     @Mock private lateinit var checkoutViewModel: CheckoutViewModel
     @Mock private lateinit var validator: FormValidator
@@ -31,7 +33,7 @@ class PaymentViewModelTest {
     fun setUp() {
         ItmSchedulers.initForTests()
         given(userProfile.observeAccount()).willReturn(Observable.empty())
-        viewModel = PaymentViewModel(checkoutViewModel, userProfile, loyaltyRepository, validator)
+        viewModel = PaymentViewModel(checkoutViewModel, userProfile, loyaltyRepository, discountViewModel, validator)
     }
 
     @Test

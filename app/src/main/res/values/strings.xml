@@ -3,6 +3,7 @@
 
     <!-- General -->
     <string name="apply">Appliquer</string>
+    <string name="add">Ajouter</string>
     <string name="cancel">Annuler</string>
     <string name="common_continue">Continuer</string>
     <string name="confirm">Confirmer</string>
@@ -228,7 +229,7 @@
 
     <string name="delivery_slot_picker_warning_product_title"><![CDATA[<b>%1$s -</b> %2$s]]></string>
 
-    <string name="error_service_unavailable">Une erreur est survenue</string>
+    <string name="error_service_unavailable">@string/error_ws</string>
     <string name="error_unexpected">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>
     <string name="error_operation_failed">Nous sommes désolés, nous n\'avons pas pu effectuer l\'opération</string>
     <string name="error_no_network">Connexion perdue !\nPas de panique, vous allez la retrouver…</string>
@@ -356,6 +357,9 @@
 
 
     <!-- Payment -->
+    <string name="payment_discount_code_title">Saisir un code</string>
+    <string name="payment_discount_code_immediate_msg">%s de remise immédiate</string>
+    <string name="payment_discount_code_deferred_msg">%s de réduction sur votre prochaine commande sous forme de bon d\'achat</string>
     <string name="payment_fees_shipping">Frais de livraison</string>
     <string name="payment_fees_shipping_free">@string/free</string>
     <string name="payment_fees_liquid">Frais de liquide</string>
@@ -375,6 +379,52 @@
     <string name="payment_validation_error_msg">Merci de choisir votre carte de paiement avant de confirmer votre commande.</string>
     <string name="payment_validation_error_ok">@string/ok</string>
     <string name="payment_validation_error_title">Cette fonctionnalité en cours de création. Patience\u00a0;)</string>
+    <string name="payment_billing_address">Votre adresse de facturation</string>
+    <string name="payment_security">Sécurité</string>
+    <string name="payment_security_see_more">En savoir plus</string>
+    <string name="payment_security_3d_secure_main">Pour votre sécurité, nous avons mis en place le dispositif de paiement 3D-SECURE.
+        En fonction de votre banque, un code vous a été attribué directement ou vous sera demandé lors de votre premier paiement par carte sur internet.</string>
+    <string name="payment_security_3d_secure_description">3D-secure est un processus de paiement sécurisé sur internet permettant une identification du porteur de la carte, afin d\'éviter les fraudes,
+        notamment suite à un vol de carte bancaire.\n
+        3D-secure ne concerne que les paiements par carte bancaire. Lorsque vous effectuez un achat sur internet, après avoir renseigné les informations concernant votre carte bancaire, vous êtes alors redirigé vers le site de votre banque. La procédure est alors spécifique à chaque banque. Selon votre banque, il vous faudra renseigner l\'un des éléments suivants :\n
+        \nVotre code personnel
+        \nVotre date de naissance
+        \nUn code que la banque vous envoie par SMS, pour chaque transaction.</string>
+    <string name="payment_choose_payment_card">Choisissez votre carte de paiement</string>
+    <string name="payment_choose_payment_card_error">Merci de choisir votre carte de paiement avant de confirmer votre commande</string>
+
+    <string name="payment_card_info_title">Paiement CB</string>
+
+    <string name="payment_info_online_and_cashback"><![CDATA[La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées)
+        peuvent faire varier le montant final de votre commande ainsi que le montant déduit de vos avantages fidélité. Un <b>email récapitulatif</b> avec le montant réellement débité <b>vous sera envoyé</b>
+        dès la fin de la préparation par nos équipes.]]></string>
+
+    <string name="payment_info_online"><![CDATA[La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées)
+        peuvent faire varier le montant final de votre commande. Un <b>email récapitulatif</b> avec le montant réellement débité <b>vous sera envoyé</b>
+        dès la fin de la préparation par nos équipes.]]></string>
+
+    <string name="payment_info">La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées) peuvent faire varier le montant final de votre commande.</string>
+
+    <string name="payment_fees">Frais</string>
+
+    <string name="payment_cb_content_desc">Carte bancaire</string>
+    <string name="payment_visa_content_desc">Visa</string>
+    <string name="payment_mastercard_content_desc">Mastercard</string>
+    <string name="payment_amex_content_desc">American Express</string>
+    <string name="payment_fidelity_cashback">Solde fidélité utilisé</string>
+    <string name="payment_reduction">Mes réductions</string>
+    <string name="payment_reduction_discount_code">Code de réduction</string>
+    <string name="payment_total_error_must_be_positive">Le montant à payer doit être supérieur à 1€</string>
+    <string name="payment_error_dialog_title_ko_security">Paiement refusé</string>
+    <string name="payment_error_dialog_desc_ko_security">Nous avons rencontré un problème avec votre transaction bancaire. Nous ne pouvons honorer votre commande. Merci de contacter votre établissement bancaire pour plus d\’informations.</string>
+    <string name="payment_error_dialog_title_ko">Échec de la transaction</string>
+    <string name="payment_error_dialog_desc_ko">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Merci de sélectionner une autre modalité de paiement (à la réception, à la borne ou à la livraison) ou de faire une nouvelle tentative ultérieurement.</string>
+    <string name="payment_error_dialog_title_timeout">Échec de la transaction</string>
+    <string name="payment_error_dialog_desc_timeout">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Merci de sélectionner une autre modalité de paiement (à la réception, à la borne ou à la livraison) ou de faire une nouvelle tentative ultérieurement.</string>
+    <string name="payment_error_dialog_title_error">Problème technique</string>
+    <string name="payment_error_dialog_desc_error">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Si votre commande a été validée, vous recevrez un email de confirmation d\'ici 10 minutes. Sinon, reprenez votre panier et finalisez votre commande.</string>
+
+
 
     <plurals name="product_list_header_results_nbr">
         <item quantity="zero">%d produit</item>
@@ -820,54 +870,10 @@ VOTRE CARTE</item>
     <string name="benefit_prospectus_text_right"><![CDATA[<font color="#000000">EN<br/>PROSPECTUS</font>]]></string>
     <string name="benefit_prospectus_description">"Offre valable jusqu'au %s."</string>
 
-    <string name="payment_billing_address">Votre adresse de facturation</string>
-    <string name="payment_security">Sécurité</string>
-    <string name="payment_security_see_more">En savoir plus</string>
-    <string name="payment_security_3d_secure_main">Pour votre sécurité, nous avons mis en place le dispositif de paiement 3D-SECURE.
-        En fonction de votre banque, un code vous a été attribué directement ou vous sera demandé lors de votre premier paiement par carte sur internet.</string>
-    <string name="payment_security_3d_secure_description">3D-secure est un processus de paiement sécurisé sur internet permettant une identification du porteur de la carte, afin d\'éviter les fraudes,
-        notamment suite à un vol de carte bancaire.\n
-        3D-secure ne concerne que les paiements par carte bancaire. Lorsque vous effectuez un achat sur internet, après avoir renseigné les informations concernant votre carte bancaire, vous êtes alors redirigé vers le site de votre banque. La procédure est alors spécifique à chaque banque. Selon votre banque, il vous faudra renseigner l\'un des éléments suivants :\n
-        \nVotre code personnel
-        \nVotre date de naissance
-        \nUn code que la banque vous envoie par SMS, pour chaque transaction.</string>
-    <string name="payment_choose_payment_card">Choisissez votre carte de paiement</string>
-    <string name="payment_choose_payment_card_error">Merci de choisir votre carte de paiement avant de confirmer votre commande</string>
-
-    <string name="payment_card_info_title">Paiement CB</string>
-
-    <string name="payment_info_online_and_cashback"><![CDATA[La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées)
-        peuvent faire varier le montant final de votre commande ainsi que le montant déduit de vos avantages fidélité. Un <b>email récapitulatif</b> avec le montant réellement débité <b>vous sera envoyé</b>
-        dès la fin de la préparation par nos équipes.]]></string>
-
-    <string name="payment_info_online"><![CDATA[La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées)
-        peuvent faire varier le montant final de votre commande. Un <b>email récapitulatif</b> avec le montant réellement débité <b>vous sera envoyé</b>
-        dès la fin de la préparation par nos équipes.]]></string>
-
-    <string name="payment_info">La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées) peuvent faire varier le montant final de votre commande.</string>
-
-    <string name="payment_fees">Frais</string>
-
-    <string name="payment_cb_content_desc">Carte bancaire</string>
-    <string name="payment_visa_content_desc">Visa</string>
-    <string name="payment_mastercard_content_desc">Mastercard</string>
-    <string name="payment_amex_content_desc">American Express</string>
-
-    <string name="payment_error_dialog_title_ko_security">Paiement refusé</string>
-    <string name="payment_error_dialog_desc_ko_security">Nous avons rencontré un problème avec votre transaction bancaire. Nous ne pouvons honorer votre commande. Merci de contacter votre établissement bancaire pour plus d\’informations.</string>
-    <string name="payment_error_dialog_title_ko">Échec de la transaction</string>
-    <string name="payment_error_dialog_desc_ko">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Merci de sélectionner une autre modalité de paiement (à la réception, à la borne ou à la livraison) ou de faire une nouvelle tentative ultérieurement.</string>
-    <string name="payment_error_dialog_title_timeout">Échec de la transaction</string>
-    <string name="payment_error_dialog_desc_timeout">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Merci de sélectionner une autre modalité de paiement (à la réception, à la borne ou à la livraison) ou de faire une nouvelle tentative ultérieurement.</string>
-    <string name="payment_error_dialog_title_error">Problème technique</string>
-    <string name="payment_error_dialog_desc_error">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Si votre commande a été validée, vous recevrez un email de confirmation d\'ici 10 minutes. Sinon, reprenez votre panier et finalisez votre commande.</string>
-
     <string name="home_shop_title">Exclu web</string>
     <string name="home_shop_promotions">Toutes nos promotions</string>
 
-    <string name="payment_reduction">Mes réductions</string>
-    <string name="payment_fidelity_cashback">Solde fidélité utilisé</string>
-    <string name="payment_total_error_must_be_positive">Le montant à payer doit être supérieur à 1€</string>
+
     <string name="usual_products_tutorial_title">Les habitudes, ça a du bon</string>
     <string name="usual_products_tutorial_contents">Ici retrouvez la liste des produits que vous achetez le plus souvent et gagnez du temps sur vos prochaines courses.</string>
     <string name="usual_product_dismiss">Ne plus afficher ce message à l\'avenir</string>

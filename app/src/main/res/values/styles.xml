@@ -28,7 +28,7 @@
 
     <style name="AppTheme.TextAppearance.Reduction">
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/benefit_loyalty_card</item>
+        <item name="android:textColor">@color/payment_discounts</item>
     </style>
 
     <style name="AppTheme.TextAppearance.price.unit">

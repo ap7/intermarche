@@ -28,6 +28,9 @@ class ServiceNotFoundException : Exception {
     constructor(t: Throwable) : super(t)
     constructor(message: String) : super(message)
     constructor(message: String, t: Throwable) : super(message, t)
+    constructor(body: ResponseBody?, t: Throwable) : super(t)
+
+    val body: ResponseBody? = null
 }
 
 class ServiceUnavailableException : Exception {

@@ -14,6 +14,8 @@ import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
+import com.intermarche.moninter.domain.discount.BenefitCode
+import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -68,8 +70,10 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
 
     var cashbackAmount: Double = 0.0
 
+    var currentBenefitCode: PaymentBenefit? = null
+
     val totalPayable: Double
-        get() = shoppingCartSummary.price + fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value } - cashbackAmount
+        get() = shoppingCartSummary.price + fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value } - computeReductions()
 
     val deliveryMethods = checkoutMethods.deliveryMethods
 
@@ -235,9 +239,17 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
             deliveryMethod = pickedDeliveryMethod!!.deliveryType,
             paymentType = paymentMethod!!.value.type,
             usingLoyalty = cashbackAmount,
+            discountCode = currentBenefitCode?.id,
             paymentCard = paymentCard)
 
+    //TODO: Test
+    private fun computeReductions() = cashbackAmount + (currentBenefitCode?.reductionAmount()
+            ?: .0)
+
 }
+
+//TODO : Test
+fun PaymentBenefit.reductionAmount() = if (isImmediate) (this as BenefitCode.DiscountBenefit).discountAmount else .0
 
 internal fun DeliveryMethod.isAvailable(amountCart: Double): Boolean = minAmount <= amountCart
 

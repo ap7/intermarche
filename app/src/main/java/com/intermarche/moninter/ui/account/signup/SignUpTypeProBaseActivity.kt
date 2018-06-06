@@ -20,6 +20,7 @@ import com.intermarche.moninter.ui.shared.views.form.Field.EmailField
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
+import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.ANY
 import com.intermarche.moninter.ui.shared.views.form.Field.SirenField
 import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
@@ -155,7 +156,7 @@ abstract class SignUpTypeProBaseActivity : SignUpFlowActivity(R.layout.signup_ty
                 viewModel.form.phone = it
                 optinSms.validate(checkIfEmpty = false)
             }
-            validator = { value, required -> PhoneField(false, { viewModel.form.country }).validate(value, required) }
+            validator = { value, required -> PhoneField(ANY, { viewModel.form.country }).validate(value, required) }
         }
 
         sirenInput.apply {

@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.account
 
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Corporation
+import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.auth.AuthProfile
 
 object Data {
@@ -49,4 +50,24 @@ object Data {
             phone = "0100000000",
             storeId = "StoreId"
     )
+
+    val partAccount = Account(
+            isPro = false,
+            email = "part@part.fr",
+            password = "password",
+            gender = Account.Gender(1, "Unknown"),
+            address = billingAddress,
+            birthDate = "2000-01-01",
+            cellPhone = null,
+            corporation = null,
+            firstName = "FirstName",
+            lastName = "LastName",
+            isLoyaltyPending = false,
+            loyaltyCard = null,
+            optins = null,
+            phone = "0100000000",
+            storeId = "StoreId"
+    )
+
+    val loyaltyCard = LoyaltyCard("123456789", "65787")
 }

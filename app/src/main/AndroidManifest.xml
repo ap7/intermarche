@@ -54,7 +54,7 @@
                   android:label="@string/account_profile_title"
                   android:parentActivityName=".ui.account.management.AccountInfoActivity"
                   android:theme="@style/AppTheme.NavigableActivity"
-                  android:windowSoftInputMode="adjustPan"/>
+                  android:windowSoftInputMode="adjustResize"/>
 
 
         <activity android:name=".ui.account.management.address.AccountAddressesActivity"

@@ -5,6 +5,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field
+import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.HOME
+import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.applyWithoutHintAnimation
@@ -17,8 +19,8 @@ abstract class BaseFormViewManager(view: View,
                                    submitForm: () -> Unit) : FormViewManager {
 
     private val genderView by view.bindView<OptionalSpinner>(R.id.account_profil_gender_autocomplete)
-    private val firstNameView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_firstname)
-    private val lastNameView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_lastname)
+    protected val firstNameView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_firstname)
+    protected val lastNameView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_lastname)
     private val phoneView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_phone)
     private val cellPhoneView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_cell_phone)
     override val submitButton by view.bindView<LoadingButton>(R.id.account_profil_save)
@@ -54,7 +56,7 @@ abstract class BaseFormViewManager(view: View,
         val phonesValidation: (String?) -> Boolean = { !phoneView.isEmpty() || !cellPhoneView.isEmpty() }
         phoneView.applyWithoutHintAnimation {
             validator = { value, required ->
-                Field.CompositeField(Field.PhoneField(false, { form.country }),
+                Field.CompositeField(Field.PhoneField(HOME, { form.country }),
                                      phonesValidation,
                                      R.string.account_profile_error_field_phones).validate(value, required)
             }
@@ -72,7 +74,7 @@ abstract class BaseFormViewManager(view: View,
 
         cellPhoneView.applyWithoutHintAnimation {
             validator = { value, required ->
-                Field.CompositeField(Field.PhoneField(true, { form.country }),
+                Field.CompositeField(Field.PhoneField(MOBILE, { form.country }),
                                      phonesValidation,
                                      R.string.account_profile_error_field_phones).validate(value, required)
             }

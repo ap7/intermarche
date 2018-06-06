@@ -77,12 +77,20 @@ sealed class Field<T> {
         }
     }
 
-    class PhoneField(private val mustBeMobile: Boolean, private val getCountry: (() -> Country?)) : Field<String>() {
+    enum class PhoneType(private val pattern: Pattern) {
+        MOBILE(Pattern.compile("^0[67][0-9]{8}\$")),
+        HOME(Pattern.compile("^0[123459][0-9]{8}\$")),
+        ANY(Pattern.compile("^0[12345679][0-9]{8}\$"));
+
+        fun isValid(phoneNumber: String): Boolean = pattern.matcher(phoneNumber).matches()
+    }
+
+    class PhoneField(private val phoneType: PhoneType, private val getCountry: (() -> Country?)) : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
                 val formattedPhone = it.replace(" ", "")
                 if (getCountry()?.code == Country.FRANCE_CODE) {
-                    if (!Pattern.matches("^(0([1-7]|9))[0-9]{8}\$", formattedPhone) || if (mustBeMobile) formattedPhone[1] !in arrayOf('6', '7') else false) {
+                    if (!phoneType.isValid(formattedPhone)) {
                         return Either(false, R.string.signup_error_invalid_phone_france)
                     }
                 } else if (!Pattern.matches("^[0-9]{1,15}\$", formattedPhone)) {

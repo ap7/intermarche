@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
+import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import io.reactivex.disposables.CompositeDisposable
@@ -25,7 +26,7 @@ class RequestCellPhoneViewModel(private val submitSmsInteractor: SubmitSmsOptinA
 
     val serverError = ObservableInt()
 
-    val phoneField = PhoneField(true) { Country(Country.FRANCE_CODE, "") }
+    val phoneField = PhoneField(MOBILE) { Country(Country.FRANCE_CODE, "") }
 
     fun validate() {
         if (validator.validateForm()) {

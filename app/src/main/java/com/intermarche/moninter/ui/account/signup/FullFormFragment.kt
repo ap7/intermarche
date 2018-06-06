@@ -23,6 +23,7 @@ import com.intermarche.moninter.ui.ItmLinkSpan
 import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field
+import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.ANY
 import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
@@ -193,7 +194,7 @@ abstract class FullFormFragment(private val isDisplayingTermsOfService: Boolean 
                 form.phone = it
                 optinSms.validate(checkIfEmpty = false)
             }
-            validator = { value, required -> Field.PhoneField(false, { form.country }).validate(value, required) }
+            validator = { value, required -> Field.PhoneField(ANY, { form.country }).validate(value, required) }
         }
         addressInput.apply {
             text = form.address

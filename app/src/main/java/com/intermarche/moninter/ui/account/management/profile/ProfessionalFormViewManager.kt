@@ -37,5 +37,8 @@ class ProfessionalFormViewManager(view: View,
                 showSubmitButton()
             }
         }
+
+        firstNameView.hint = view.resources.getString(R.string.signup_identity_pro_field_firstname)
+        lastNameView.hint = view.resources.getString(R.string.signup_identity_pro_field_lastname)
     }
 }

@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
@@ -14,7 +15,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel
 import com.intermarche.moninter.ui.account.management.AccountCompletionViewModel
 import com.intermarche.moninter.ui.account.management.AccountCredentialsViewModel
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModelFactory
-import com.intermarche.moninter.ui.account.management.profile.AccountProfileViewModel
+import com.intermarche.moninter.ui.account.management.profile.AccountProfileViewModelFactory
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.ui.account.signup.OptinValue
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel
@@ -49,11 +50,12 @@ class SignUpModule {
         return LoyaltyFlowViewModel(accountService, verifyLoyaltyCardUseCase, userProfile, form, barCodeEmitter, true)
     }
 
+
     @SignUpScope
     @Provides
-    fun provideAccountProfileViewModel(accountService: AccountService,
-                                       userProfile: UserProfile,
-                                       genders: List<Gender>): AccountProfileViewModel = AccountProfileViewModel(accountService, userProfile, genders)
+    fun provideAccountProfileViewModelFactory(updateProfileInteractor: UpdateProfileInteractor,
+                                              userProfile: UserProfile,
+                                              genders: List<Gender>): AccountProfileViewModelFactory = AccountProfileViewModelFactory(updateProfileInteractor, userProfile, genders)
 
     @SignUpScope
     @Provides

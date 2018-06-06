@@ -61,7 +61,7 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
                 404 -> ServiceNotFoundException(t)
                 else -> UnexpectedHttpException(t)
             }
-            is UnknownHostException -> ServiceNotFoundException(t)
+            is UnknownHostException -> ServiceUnavailableException(t)
             else -> UnexpectedException(t)
         }
 

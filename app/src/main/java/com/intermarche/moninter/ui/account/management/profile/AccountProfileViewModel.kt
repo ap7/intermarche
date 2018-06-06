@@ -1,16 +1,21 @@
 package com.intermarche.moninter.ui.account.management.profile
 
+import android.arch.lifecycle.ViewModel
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Gender
-import com.intermarche.moninter.domain.account.AccountRequestBuilder
-import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import io.reactivex.Completable
 
+class AccountProfileViewModelFactory(private val updateProfileInteractor: UpdateProfileInteractor,
+                                     private val userProfile: UserProfile,
+                                     private val genders: List<Gender>) {
+    fun supply() = AccountProfileViewModel(updateProfileInteractor, userProfile, genders)
+}
 
-class AccountProfileViewModel(private val accountService: AccountService,
+class AccountProfileViewModel(private val updateProfileInteractor: UpdateProfileInteractor,
                               val userProfile: UserProfile,
-                              val genders: List<Gender>) {
+                              val genders: List<Gender>) : ViewModel() {
 
     val form = userProfile.getAccount().let { account ->
         FormModel(isProfessionnal = account?.isPro ?: false,
@@ -25,24 +30,24 @@ class AccountProfileViewModel(private val accountService: AccountService,
                   country = account?.address?.country)
     }
 
-    fun updateAccount(): Completable {
-        AccountRequestBuilder.createAccount {
-            gender = form.gender
-            firstName = form.firstName
-            lastName = form.lastName
-            phone = form.phone
-            cellPhone = form.cellPhone
-            birthDate = form.birthDate
-            if (form.isProfessionnal) {
-                corporation {
-                    companyName = form.companyName!!
-                    siren = form.companyId!!
-                }
-            }
-        }.let {
-            return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, it)
-        }
+    fun updateAccount(removeLoyaltyOnConflict: Boolean = false): Completable {
+        return updateProfileInteractor.doUpdate(
+                gender = form.gender ?: return missingField("gender"),
+                firstName = form.firstName ?: return missingField("firstName"),
+                lastName = form.lastName ?: return missingField("lastName"),
+                phone = form.phone,
+                cellPhone = form.cellPhone,
+                birthDate = form.birthDate ?: return missingField("birthDate"),
+                companyName = form.companyName,
+                siren = form.companyId,
+                removeLoyaltyOnConflict = removeLoyaltyOnConflict
+        )
     }
+
+    private fun missingField(field: String) = Completable.error(IllegalStateException("Missing field $field !"))
+
+    private fun Account.matchesFormLoyaltyInformation(): Boolean = firstName == form.firstName && lastName == form.lastName && birthDate == form.birthDate
+
 
     data class FormModel(var isProfessionnal: Boolean,
                          var gender: Gender? = null,

@@ -6,6 +6,7 @@ import android.view.Menu
 import android.widget.CheckBox
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.views.form.Field
+import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.bindView
@@ -52,7 +53,7 @@ class CheckoutInstructionsActivity : CheckoutFlowActivity(R.layout.checkout_inst
         phoneInputLayout.apply {
             text = viewModel.form.orderPhoneNumber
             textChangeListener = viewModel.form::orderPhoneNumber::set
-            validator = { value, required -> Field.PhoneField(true, { viewModel.form.country }).validate(value, required) }
+            validator = { value, required -> Field.PhoneField(MOBILE, { viewModel.form.country }).validate(value, required) }
         }
 
         smsCheckBox.apply {

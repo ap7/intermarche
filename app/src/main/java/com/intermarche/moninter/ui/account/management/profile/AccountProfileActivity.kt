@@ -6,13 +6,16 @@ import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.view.View
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.UpdateProfileInteractor.WarningOnLostLoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendAccountProfileViewTag
 import com.intermarche.moninter.tools.analytics.sendSavedUserProfile
-import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.inflateStub
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -37,7 +40,9 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
     // Fields
     //================================================
 
-    @Inject lateinit var viewModel: AccountProfileViewModel
+
+    @Inject lateinit var factory: AccountProfileViewModelFactory
+    lateinit var viewModel: AccountProfileViewModel
     @Inject lateinit var locale: Locale
     @Inject override lateinit var tagManager: TagManager
 
@@ -59,6 +64,8 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         injector.signUpComponent().inject(this)
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+        viewModel = getViewModel { factory.supply() }
 
         val rootView = findViewById<View>(R.id.account_profil_container).apply {
             inflateStub<View>(if (viewModel.form.isProfessionnal) R.id.account_profil_pro_stub
@@ -116,8 +123,8 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
     //================================================
 
 
-    private fun updateUserAccount() {
-        compositeDisposable += viewModel.updateAccount()
+    private fun updateUserAccount(deleteLoyaltyOnConflict: Boolean = false) {
+        compositeDisposable += viewModel.updateAccount(deleteLoyaltyOnConflict)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe { viewManager.submitButton.startAnimation() }
@@ -129,10 +136,27 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
                         },
                         { t ->
                             Timber.e(t)
-                            alertDialog = showAlertDialog {
-                                setTitle(R.string.account_profile_error_dialog_unkown_title)
-                                setMessage(R.string.account_profile_error_dialog_unkown_msg)
-                                setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+                            when (t) {
+                                is WarningOnLostLoyaltyException -> {
+                                    alertDialog = showAlertDialog {
+                                        setTitle(R.string.account_profile_loyalty_warning_dialog_title)
+                                        setIcon(R.drawable.img_warning)
+                                        setMessage(R.string.account_profile_loyalty_warning_dialog_msg)
+                                        setPositiveButton(R.string.account_profile_loyalty_warning_dialog_cancel) { dialog, _ -> dialog.dismiss() }
+                                        setNegativeButton(R.string.account_profile_loyalty_warning_dialog_confirm) { _, _ -> updateUserAccount(deleteLoyaltyOnConflict = true) }
+                                    }
+                                }
+                                else -> {
+                                    alertDialog = showAlertDialog {
+                                        setTitle(R.string.account_profile_error_dialog_unkown_msg)
+                                        setMessage(t.toCommonErrorStringRes(true))
+                                        setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+                                        setPositiveButton(R.string.retry) { dialog, _ ->
+                                            dialog.dismiss()
+                                            updateUserAccount()
+                                        }
+                                    }
+                                }
                             }
                         }
                 )
@@ -142,17 +166,7 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
 
     private fun submitForm() {
         if (formValidator.validateForm()) {
-            if (viewModel.userProfile.hasLoyaltyCard() || viewModel.userProfile.isLoyaltyPending()) {
-                alertDialog = showAlertDialog {
-                    setTitle(R.string.account_profile_loyalty_warning_dialog_title)
-                    setIcon(R.drawable.img_warning)
-                    setMessage(R.string.account_profile_loyalty_warning_dialog_msg)
-                    setPositiveButton(R.string.account_profile_loyalty_warning_dialog_cancel) { dialog, _ -> dialog.dismiss() }
-                    setNegativeButton(R.string.account_profile_loyalty_warning_dialog_confirm) { _, _ -> updateUserAccount() }
-                }
-            } else {
-                updateUserAccount()
-            }
+            updateUserAccount()
         }
     }
 }

@@ -105,6 +105,8 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         super.onResume()
         tagManager.sendAccountHomeViewTag()
 
+        nameView.text = viewModel.getAccount()?.fullName
+
         disposable += viewModel.requestSync()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
@@ -140,7 +142,6 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     //================================================
 
     private fun initViews() {
-        nameView.text = viewModel.getAccount()?.fullName
         profileView.setOnClickListener { goTo(AccountInfoActivity.createIntent(this)) }
         ordersView.setOnClickListener { goTo(AccountOrdersActivity.createIntent(this)) }
         preferencesView.setOnClickListener { goTo(PreferencesActivity.createIntent(this)) }

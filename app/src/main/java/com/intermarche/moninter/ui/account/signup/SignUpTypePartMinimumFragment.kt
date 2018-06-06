@@ -23,6 +23,7 @@ import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
+import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.ANY
 import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
@@ -116,7 +117,7 @@ class SignUpTypePartMinimumFragment : Fragment() {
         }
 
         phoneInput.apply {
-            validator = { value, required -> PhoneField(false, { viewModel.form.countries.france }).validate(value, required) }
+            validator = { value, required -> PhoneField(ANY, { viewModel.form.countries.france }).validate(value, required) }
             text = viewModel.form.phone
             textChangeListener = {
                 viewModel.form.phone = it

@@ -21,6 +21,7 @@ import com.intermarche.moninter.ui.shared.views.form.Field.EmailField
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
+import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.ANY
 import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
 import com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout
@@ -188,7 +189,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
                 viewModel.form.phone = it
                 optinSms.validate()
             }
-            validator = { value, required -> PhoneField(false, { viewModel.form.country }).validate(value, required) }
+            validator = { value, required -> PhoneField(ANY, { viewModel.form.country }).validate(value, required) }
         }
         addressInput.apply {
             text = viewModel.form.address

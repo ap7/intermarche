@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.account.ItmConnectService
 import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
+import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
@@ -62,6 +63,12 @@ class DomainModule {
     fun provideSaveLoyaltyDriveStoreInteractor(userProfile: UserProfile)
             : SaveUserLoyaltyStoreInteractor {
         return SaveUserLoyaltyStoreInteractor(userProfile)
+    }
+
+    @Provides
+    @Singleton
+    fun provideUpdateProfileInteractor(accountService: AccountService, userProfile: UserProfile): UpdateProfileInteractor {
+        return UpdateProfileInteractor(accountService, userProfile)
     }
 
     /* *********************************************

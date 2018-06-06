@@ -1,6 +1,8 @@
 package com.intermarche.moninter.domain.account
 
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.Account.Gender
 import io.reactivex.Completable
 import org.threeten.bp.Duration
 import org.threeten.bp.temporal.ChronoUnit
@@ -53,4 +55,54 @@ class SubmitSmsOptinAndPhoneInteractor(private val onlinePreferences: OnlinePref
             }
         })
     }
+}
+
+class UpdateProfileInteractor(private val accountService: AccountService, private val userProfile: UserProfile) {
+
+    fun doUpdate(gender: Gender,
+                 firstName: String,
+                 lastName: String,
+                 phone: String?,
+                 cellPhone: String?,
+                 birthDate: String,
+                 companyName: String?,
+                 siren: String?,
+                 removeLoyaltyOnConflict: Boolean = false): Completable {
+
+        val account = userProfile.getAccount()
+                ?: return Completable.error(IllegalStateException("An account should be set at that point"))
+
+        val conflictOnLoyalty = when {
+            !account.isLoyaltyPending && account.loyaltyCard == null -> false
+            account.firstName != firstName || account.lastName != lastName || account.birthDate != birthDate -> true
+            else -> false
+        }
+
+        if (conflictOnLoyalty && !removeLoyaltyOnConflict) {
+            // Abort because conflict
+            return Completable.error(WarningOnLostLoyaltyException())
+        }
+
+        AccountRequestBuilder.createAccount {
+            this.gender = gender
+            this.firstName = firstName
+            this.lastName = lastName
+            this.phone = phone
+            this.cellPhone = cellPhone
+            this.birthDate = birthDate
+            if (companyName != null && siren != null) {
+                corporation {
+                    this.companyName = companyName
+                    this.siren = siren
+                }
+            }
+            if (conflictOnLoyalty) {
+                this.loyaltyCardNumber = ""
+            }
+        }.let {
+            return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, it)
+        }
+    }
+
+    class WarningOnLostLoyaltyException : Exception("Loyalty will be lost because a loyalty-bound data has changed ! Use force=true to bypass (and lose the loyalty card).")
 }

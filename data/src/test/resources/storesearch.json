@@ -1,132 +1,685 @@
 {
-                                  "latitude": 48.82,
-                                  "longitude": 2.27,
-                                  "zone": {
-                                    "nw": {
-                                      "longitude": 2.24,
-                                      "latitude": 48.86
-                                    },
-                                    "se": {
-                                      "longitude": 2.3,
-                                      "latitude": 48.78
-                                    }
-                                  },
-                                  "nombreResult": 10,
-                                  "resultats": [
-                                    {
-                                      "codePdv": "03102",
-                                      "tradeNameId": "IM",
-                                      "tradeNameLabel": "INTERMARCHE",
-                                      "modelId": "EX",
-                                      "modelLabel": "EXPRESS",
-                                      "address": {
-                                        "address": "100 BOULEVARD GALLIÉNI",
-                                        "postCode": "92130",
-                                        "longitude": 2.26789,
-                                        "latitude": 48.82374,
-                                        "townLabel": "ISSY-LES-MOULINEAUX"
-                                      },
-                                      "services": [
-                                        {
-                                          "serviceCode": "bou",
-                                          "serviceName": "Boucherie"
-                                        },
-                                        {
-                                          "serviceCode": "dis",
-                                          "serviceName": "Distributeur de billets"
-                                        },
-                                        {
-                                          "serviceCode": "fid",
-                                          "serviceName": "Carte de fidélité"
-                                        },
-                                        {
-                                          "serviceCode": "phk",
-                                          "serviceName": "Photocopies"
-                                        },
-                                        {
-                                          "serviceCode": "pil",
-                                          "serviceName": "Collecte piles usagées"
-                                        },
-                                        {
-                                          "serviceCode": "poi",
-                                          "serviceName": "Poissonnerie"
-                                        }
-                                      ],
-                                      "serviceEcom": [
-                                        "LAD"
-                                      ],
-                                      "openingHours": [
-                                        {
-                                          "day": "MONDAY",
-                                          "creneaux": [
-                                            {
-                                              "from": "09:00",
-                                              "to": "21:00"
-                                            }
-                                          ]
-                                        },
-                                        {
-                                          "day": "TUESDAY",
-                                          "creneaux": [
-                                            {
-                                              "from": "09:00",
-                                              "to": "21:00"
-                                            }
-                                          ]
-                                        },
-                                        {
-                                          "day": "WEDNESDAY",
-                                          "creneaux": [
-                                            {
-                                              "from": "09:00",
-                                              "to": "21:00"
-                                            }
-                                          ]
-                                        },
-                                        {
-                                          "day": "THURSDAY",
-                                          "creneaux": [
-                                            {
-                                              "from": "09:00",
-                                              "to": "21:00"
-                                            }
-                                          ]
-                                        },
-                                        {
-                                          "day": "FRIDAY",
-                                          "creneaux": [
-                                            {
-                                              "from": "09:00",
-                                              "to": "21:00"
-                                            }
-                                          ]
-                                        },
-                                        {
-                                          "day": "SATURDAY",
-                                          "creneaux": [
-                                            {
-                                              "from": "09:00",
-                                              "to": "21:00"
-                                            }
-                                          ]
-                                        },
-                                        {
-                                          "day": "SUNDAY",
-                                          "creneaux": [
-                                            {
-                                              "from": "09:00",
-                                              "to": "12:00"
-                                            }
-                                          ]
-                                        }
-                                      ],
-                                      "distance": 443,
-                                      "contact": {
-                                        "telephone": "0141330780",
-                                        "mail": "PDV03102@MOUSQUETAIRES.COM",
-                                        "fax": "0141330779"
-                                      },
-                                      "description": ""
-                                    }
-                                  ]
-                                }
+  "resultats": [
+    {
+      "entityId": 165150,
+      "entityCode": "01309",
+      "entityLabel": "GAUCHY RUE AUGUSTE DELAUNE",
+      "times": 201806,
+      "entityTypeId": 20,
+      "entityTypeCode": "PDV",
+      "idIdentity": 109,
+      "tradeNameId": "IM",
+      "tradeNameLabel": "INTERMARCHE",
+      "modelId": "HY",
+      "modelLabel": "HYPER",
+      "statut": 2,
+      "comment": "Insertion de nouveau pdv du 07112016",
+      "addresses": [
+        {
+          "catchmentArea": "000000",
+          "address": "Rue Auguste Delaune",
+          "additionalAddress": " ",
+          "postCode": "02430",
+          "longitude": "3.280125",
+          "latitude": "49.825181",
+          "townLabel": "Gauchy",
+          "typeAddress": 1,
+          "source": "SD",
+          "score": 0.82266366,
+          "sourceGPS": "OSM",
+          "flgCopy": null
+        }
+      ],
+      "calendar": {
+        "openingHours": [
+          {
+            "days": "1111110",
+            "is24": null,
+            "startHours": "08:30",
+            "endHours": "20:30"
+          },
+          {
+            "days": "0000001",
+            "is24": null,
+            "startHours": "09:00",
+            "endHours": "12:00"
+          }
+        ],
+        "exceptionDates": []
+      },
+      "distance": 0,
+      "contacts": [
+        {
+          "idContactCode": "4",
+          "contactCode": "mail",
+          "contactValue": "PDV01309@MOUSQUETAIRES.COM"
+        },
+        {
+          "idContactCode": "1",
+          "contactCode": "telephone",
+          "contactValue": "03 23 50 33 77"
+        },
+        {
+          "idContactCode": "3",
+          "contactCode": "fax",
+          "contactValue": "03 23 08 91 20"
+        },
+        {
+          "idContactCode": "7",
+          "contactCode": "site",
+          "contactValue": "https://www.intermarche.com"
+        }
+      ],
+      "legalStatus": {
+        "id": 158898,
+        "compagnyLabel": "SODIAG",
+        "compagnyLegalStatus": "SAS",
+        "siret": "30474892400012",
+        "apeCode": "521D",
+        "tradeRegister": "B304748924",
+        "tradeRegisterPlace": "SAINT QUENTIN",
+        "compagnyCapital": null,
+        "annualAccountsRef": null,
+        "agreementNumber": null
+      },
+      "services": [
+        {
+          "serviceRefId": 11695,
+          "codeService": "dpho"
+        },
+        {
+          "serviceRefId": 10766,
+          "codeService": "cle"
+        },
+        {
+          "serviceRefId": 11900,
+          "codeService": "drv"
+        },
+        {
+          "serviceRefId": 10737,
+          "codeService": "bou"
+        },
+        {
+          "serviceRefId": 10718,
+          "codeService": "pil"
+        },
+        {
+          "serviceRefId": 10771,
+          "codeService": "gaz"
+        },
+        {
+          "serviceRefId": 10717,
+          "codeService": "pri"
+        },
+        {
+          "serviceRefId": 10788,
+          "codeService": "cor"
+        },
+        {
+          "serviceRefId": 11016,
+          "codeService": "lavr"
+        },
+        {
+          "serviceRefId": 10818,
+          "codeService": "fleu"
+        },
+        {
+          "serviceRefId": 10844,
+          "codeService": "lav"
+        },
+        {
+          "serviceRefId": 10822,
+          "codeService": "gal"
+        },
+        {
+          "serviceRefId": 10749,
+          "codeService": "gpl"
+        },
+        {
+          "serviceRefId": 10803,
+          "codeService": "phk"
+        },
+        {
+          "serviceRefId": 10795,
+          "codeService": "dis"
+        },
+        {
+          "serviceRefId": 10734,
+          "codeService": "pre"
+        },
+        {
+          "serviceRefId": 10733,
+          "codeService": "lavp"
+        },
+        {
+          "serviceRefId": 10814,
+          "codeService": "coi"
+        },
+        {
+          "serviceRefId": 10748,
+          "codeService": "kio"
+        },
+        {
+          "serviceRefId": 4533213,
+          "codeService": "ess"
+        },
+        {
+          "serviceRefId": 10993,
+          "codeService": "poi"
+        },
+        {
+          "serviceRefId": 10777,
+          "codeService": "lad"
+        },
+        {
+          "serviceRefId": 10758,
+          "codeService": "opt"
+        },
+        {
+          "serviceRefId": 10816,
+          "codeService": "loc"
+        },
+        {
+          "serviceRefId": 10739,
+          "codeService": "let"
+        },
+        {
+          "serviceRefId": 10807,
+          "codeService": "ccpro"
+        },
+        {
+          "serviceRefId": 11902,
+          "codeService": "lce"
+        },
+        {
+          "serviceRefId": 10802,
+          "codeService": "fid"
+        },
+        {
+          "serviceRefId": 10769,
+          "codeService": "hif"
+        },
+        {
+          "serviceRefId": 11059,
+          "codeService": "ess24"
+        },
+        {
+          "serviceRefId": 11022,
+          "codeService": "amx"
+        }
+      ],
+      "geoIdentity": {
+        "regionId": 10002,
+        "regionCode": 1,
+        "regionLabel": "NORD",
+        "sectorId": null,
+        "sectorLabel": null,
+        "departementId": 10066,
+        "departmentCode": "002",
+        "departmentLabel": "AISNE",
+        "countryId": 10000,
+        "countryCode": "FR"
+      },
+      "logistic": {
+        "id": 158809,
+        "situation": null,
+        "logisticChannel": "032",
+        "structureCode": null,
+        "dryBase": 31,
+        "freshBase": 59,
+        "coldBase": 59
+      },
+      "pdvEtat": {
+        "id": 158767,
+        "codeSommeil": null,
+        "dateSommeil": null,
+        "flagTransfert": null,
+        "dateTransfert": null,
+        "flagAgrandissement": null,
+        "dateAgrandissement": null,
+        "flagPortage": false,
+        "datePortage": null,
+        "codeMouvement": "PE",
+        "dateMouvement": "1976-02-13T23:00:00Z",
+        "flagSommeil": false,
+        "idEnseigneExt": null,
+        "idPdvAncien": "00000",
+        "idPdvOld": null,
+        "idPdvFutur": null,
+        "idPDVTech": "01309",
+        "openingDate": "1975-12-31T23:00:00Z",
+        "closingDate": null,
+        "concept": "MG3",
+        "flgChgtCode": null,
+        "datePdvFutur": null,
+        "purNetto": "H",
+        "dateNewNetto": "2006-09-19T22:00:00Z",
+        "datePurNetto": null
+      },
+      "structure": {
+        "id": 158809,
+        "surfaceTerrain": 19002,
+        "surfaceCons": 13911,
+        "surfaveCc": 6656,
+        "surfaceExt": null,
+        "surfaceTot": 6656,
+        "nbParking": 699,
+        "nbPump": null,
+        "nbCheckout": 25
+      },
+      "member": {
+        "id": 12556,
+        "lastname": "LEGRAND",
+        "firstname": "MARC"
+      },
+      "ecommerce": {
+        "drive": true,
+        "boPDVOuvert": true,
+        "latitude": 49.825181,
+        "longitude": 3.280125,
+        "typeLivraisonOuvert": [
+          "DRIVE",
+          "A_DOMICILE"
+        ],
+        "typeLivraisonBientotDispo": [],
+        "typeLivraisonDrive": "DRIVE",
+        "afficherAlerteLivraison": true,
+        "estPrive": false,
+        "horaires": {
+          "lundi": {
+            "debutMatin": "08h30",
+            "finMatin": "",
+            "debutApresMidi": "",
+            "finApresMidi": "20h30"
+          },
+          "mardi": {
+            "debutMatin": "08h30",
+            "finMatin": "",
+            "debutApresMidi": "",
+            "finApresMidi": "20h30"
+          },
+          "mercredi": {
+            "debutMatin": "08h30",
+            "finMatin": "",
+            "debutApresMidi": "",
+            "finApresMidi": "20h30"
+          },
+          "jeudi": {
+            "debutMatin": "08h30",
+            "finMatin": "",
+            "debutApresMidi": "",
+            "finApresMidi": "20h30"
+          },
+          "vendredi": {
+            "debutMatin": "08h30",
+            "finMatin": "",
+            "debutApresMidi": "",
+            "finApresMidi": "20h30"
+          },
+          "samedi": {
+            "debutMatin": "08h30",
+            "finMatin": "",
+            "debutApresMidi": "",
+            "finApresMidi": "20h30"
+          },
+          "dimanche": {
+            "debutMatin": "09h00",
+            "finMatin": "",
+            "debutApresMidi": "",
+            "finApresMidi": "12h00"
+          }
+        },
+        "services": [
+          {
+            "code": "amx",
+            "libelle": "American Express",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10175",
+            "url": ""
+          },
+          {
+            "code": "ccpro",
+            "libelle": "Carte carburant pro",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10146",
+            "url": "http://www.carburantpro-intermarche.com"
+          },
+          {
+            "code": "cle",
+            "libelle": "Reproduction de clés",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10147",
+            "url": ""
+          },
+          {
+            "code": "coi",
+            "libelle": "Coiffeur",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10148",
+            "url": ""
+          },
+          {
+            "code": "cor",
+            "libelle": "Cordonnerie",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10149",
+            "url": ""
+          },
+          {
+            "code": "dis",
+            "libelle": "Distributeur de billets",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10150",
+            "url": ""
+          },
+          {
+            "code": "drv",
+            "libelle": "Drive",
+            "description": "Les courses achetées en ligne directement livrées dans le coffre de la voiture",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10758",
+            "url": ""
+          },
+          {
+            "code": "ess",
+            "libelle": "Station-service",
+            "description": "Une station-service est disponible sur le parking du magasin",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10134",
+            "url": ""
+          },
+          {
+            "code": "ess24",
+            "libelle": "Station ouverte 24 / 24",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10135",
+            "url": ""
+          },
+          {
+            "code": "fid",
+            "libelle": "Carte de fidélité",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10152",
+            "url": ""
+          },
+          {
+            "code": "fleu",
+            "libelle": "Fleurs et plantes",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10153",
+            "url": ""
+          },
+          {
+            "code": "gal",
+            "libelle": "Galerie marchande",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10154",
+            "url": ""
+          },
+          {
+            "code": "gaz",
+            "libelle": "Gaz bouteille",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10141",
+            "url": ""
+          },
+          {
+            "code": "gpl",
+            "libelle": "GPLc",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10142",
+            "url": ""
+          },
+          {
+            "code": "hif",
+            "libelle": "Espace hifi / électroménager",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10155",
+            "url": ""
+          },
+          {
+            "code": "kio",
+            "libelle": "Kiosque d'Or",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10157",
+            "url": ""
+          },
+          {
+            "code": "lad",
+            "libelle": "Livraison à domicile",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10158",
+            "url": ""
+          },
+          {
+            "code": "lav",
+            "libelle": "Laverie automatique",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10159",
+            "url": ""
+          },
+          {
+            "code": "lavp",
+            "libelle": "Lavage auto haute pression",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10137",
+            "url": ""
+          },
+          {
+            "code": "lavr",
+            "libelle": "Lavage auto rouleaux",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10136",
+            "url": ""
+          },
+          {
+            "code": "lce",
+            "libelle": "Livraison à domicile e-commerce",
+            "description": "Les courses achetées en ligne et livrées à domicile",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10132",
+            "url": ""
+          },
+          {
+            "code": "let",
+            "libelle": "Boîte aux lettres",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10160",
+            "url": ""
+          },
+          {
+            "code": "loc",
+            "libelle": "Location utilitaires",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10138",
+            "url": ""
+          },
+          {
+            "code": "opt",
+            "libelle": "Opticien",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10161",
+            "url": ""
+          },
+          {
+            "code": "phk",
+            "libelle": "Photocopies",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10165",
+            "url": ""
+          },
+          {
+            "code": "pil",
+            "libelle": "Espace collecte",
+            "description": "Collecte de piles, ampoules, cartouches, petit électroménager",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10167",
+            "url": ""
+          },
+          {
+            "code": "poi",
+            "libelle": "Poissonnerie trad",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10140",
+            "url": ""
+          },
+          {
+            "code": "pre",
+            "libelle": "Presse",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10169",
+            "url": ""
+          },
+          {
+            "code": "pri",
+            "libelle": "Pressing",
+            "description": "",
+            "imageUrl": "http://ws-ue-prd.mousquetaires.com/image/pdv/svcLarge/10170",
+            "url": ""
+          }
+        ],
+        "estSatellite": false,
+        "idPdvParent": null,
+        "configuration": {
+          "bonAchatActif": true,
+          "briActif": true,
+          "codeReductionActif": true,
+          "decagnottageFidActif": true,
+          "paiementEnLigneActif": true,
+          "promotionActif": true,
+          "consigneInPostActif": false,
+          "notifSmsActif": true,
+          "notifMailActif": true,
+          "delaiEnvoiMinutes": 0,
+          "ipPrincipale": "192.168.32.25:86",
+          "ipEntrepot": "192.168.32.25:86",
+          "prestataireBorne": "RETALIX",
+          "typeBorne": "PARKING_AVEC_TPE",
+          "gestionStock": "AUTORISEE",
+          "prestataireConsigne": "NONE",
+          "imprimerCodeBarresSurBordereauDePrep": true,
+          "imprimerBordereauxDeTrad": true,
+          "envoyerFluxStockApresLaPrepration": true,
+          "utiliserZonesStockageEnPreparation": true,
+          "utiliserZonesStockageEnLivraison": false,
+          "utiliserBacs": true,
+          "bloquerAffectationManuelle": false,
+          "suiviActiviteEcranLive": true,
+          "afficherProduitsManquantsSurPDA": true,
+          "typeValidationLivraisonPDA": "STANDARD",
+          "cheminPreparationPDV": "A_LA_TABLETTE",
+          "cheminPreparationEntrepot": "AU_PRODUIT",
+          "gestionDeStockFOActif": true,
+          "cdesEnDechargementPartielAffectesAuto": true,
+          "bloquerCircuitsSimultannees": false,
+          "tokenUnique": "a95c9be7-0f9f-46aa-8eb3-27a7c0baf136",
+          "circuits": [
+            {
+              "idCircuit": 3130,
+              "nom": "Chemin PDVs"
+            },
+            {
+              "idCircuit": 4105,
+              "nom": "Circuit Par Defaut"
+            },
+            {
+              "idCircuit": 4109,
+              "nom": "Zone 2"
+            },
+            {
+              "idCircuit": 4118,
+              "nom": "Zone 1"
+            },
+            {
+              "idCircuit": 4151,
+              "nom": "Sec"
+            },
+            {
+              "idCircuit": 4152,
+              "nom": "Frais"
+            },
+            {
+              "idCircuit": 4153,
+              "nom": "Gel"
+            },
+            {
+              "idCircuit": 4194,
+              "nom": "Circuit Bazar "
+            },
+            {
+              "idCircuit": 4223,
+              "nom": "Zone 5"
+            },
+            {
+              "idCircuit": 4236,
+              "nom": "Zone 3"
+            },
+            {
+              "idCircuit": 4237,
+              "nom": "Zone 4"
+            },
+            {
+              "idCircuit": 4390,
+              "nom": "aaaaa"
+            },
+            {
+              "idCircuit": 4411,
+              "nom": "Frais"
+            },
+            {
+              "idCircuit": 4416,
+              "nom": "volaille"
+            },
+            {
+              "idCircuit": 4417,
+              "nom": "boucherie"
+            },
+            {
+              "idCircuit": 4418,
+              "nom": "charc traiteur"
+            },
+            {
+              "idCircuit": 4419,
+              "nom": "charcuterie ls"
+            },
+            {
+              "idCircuit": 4420,
+              "nom": "yaourt"
+            },
+            {
+              "idCircuit": 4421,
+              "nom": "fromage"
+            },
+            {
+              "idCircuit": 4422,
+              "nom": "salade + saurisserie"
+            },
+            {
+              "idCircuit": 4431,
+              "nom": "Zone 1"
+            },
+            {
+              "idCircuit": 8552,
+              "nom": "Zone 6"
+            },
+            {
+              "idCircuit": 8553,
+              "nom": "Zone 2"
+            },
+            {
+              "idCircuit": 8563,
+              "nom": "PDV zone 2"
+            },
+            {
+              "idCircuit": 8564,
+              "nom": "Zone 8"
+            }
+          ],
+          "montantMaxBonAchat": 15
+        }
+      },
+      "carrelage": true,
+      "drive": true
+    }
+  ],
+  "nombreResult": 1,
+  "latitude": 49.825181,
+  "longitude": 3.280125,
+  "zone": null
+}

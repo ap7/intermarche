@@ -10,7 +10,7 @@ import retrofit2.http.Query
 
 interface StoreApi {
 
-    @GET("pdvs/v2/pdvs/zone")
+    @GET("pdvs/v3/pdvs/zone")
     fun search(@Query("nw_lat") latNW: Double,
                @Query("nw_lon") lonNW: Double,
                @Query("se_lat") latSE: Double,
@@ -19,8 +19,8 @@ interface StoreApi {
                @Query("lat") lat: Double,
                @Query("lon") long: Double): Single<Response<StoresSearchResponseJson>>
 
-    @GET("pdvs/v2/pdvs/{idStore}")
-    fun storeDetails(@Path("idStore") id: String): Single<StoreDetailsJson>
+    @GET("pdvs/v3/pdvs/{idStore}")
+    fun storeDetails(@Path("idStore") id: String): Single<StoreJson>
 
     @GET("creneaux/v1/pdvs/{storeId}/creneaux")
     fun storeTimeSlots(@Path("storeId") id: String): Single<StoreDeliveryJson>

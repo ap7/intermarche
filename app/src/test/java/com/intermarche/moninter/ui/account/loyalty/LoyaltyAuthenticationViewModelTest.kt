@@ -62,7 +62,7 @@ class LoyaltyAuthenticationViewModelTest {
                                              contact = Contact(tel = "0555765758",
                                                                mail = "PDV50302@MOUSQUETAIRES.COM",
                                                                fax = "0555765900",
-                                                               mobile = null),
+                                                               web = null),
                                              distance = 22834,
                                              openingDays = listOf(OpeningDay(MONDAY, mutableListOf(ts("09:00", "20:00"))),
                                                                   OpeningDay(TUESDAY, mutableListOf(ts("09:00", "20:00"))),

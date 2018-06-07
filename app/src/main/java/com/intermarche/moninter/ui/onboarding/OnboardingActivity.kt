@@ -20,11 +20,10 @@ import com.pixelcan.inkpageindicator.InkPageIndicator
 import javax.inject.Inject
 
 
-class OnboardingActivity: BaseActivity(R.layout.onboarding_activity) {
+class OnboardingActivity : BaseActivity(R.layout.onboarding_activity) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<OnboardingActivity>()
-
     }
 
     //================================================
@@ -48,7 +47,7 @@ class OnboardingActivity: BaseActivity(R.layout.onboarding_activity) {
         injector.appComponent().inject(this)
         pager.apply {
             adapter = OnboardingFragmentPagerAdapter(this@OnboardingActivity, supportFragmentManager)
-            addOnPageChangeListener(object: OnPageChangeListener{
+            addOnPageChangeListener(object : OnPageChangeListener {
                 override fun onPageScrollStateChanged(state: Int) {
                 }
 
@@ -65,8 +64,7 @@ class OnboardingActivity: BaseActivity(R.layout.onboarding_activity) {
                                 viewModel.updateShouldShowOnboardingNextTime(false)
                             }
                         }
-                    }
-                    else {
+                    } else {
                         skipButton.show(true)
                         actionButton.apply {
                             text = getString(R.string.onboarding_cta_next)
@@ -78,10 +76,7 @@ class OnboardingActivity: BaseActivity(R.layout.onboarding_activity) {
             })
         }
         actionButton.setOnClickListener { pager.currentItem++ }
-        skipButton.setOnClickListener {
-            viewModel.updateShouldShowOnboardingNextTime(true)
-            finish()
-        }
+        skipButton.setOnClickListener { finish() }
         pagerIndicator.setViewPager(pager)
         title = pager.adapter.getPageTitle(pager.currentItem)
     }
@@ -89,7 +84,7 @@ class OnboardingActivity: BaseActivity(R.layout.onboarding_activity) {
     private fun isLastElement(position: Int) = position == pager.adapter.count - 1
 }
 
-class OnboardingFragmentPagerAdapter(val context: Context, fragmentManager: FragmentManager): FragmentPagerAdapter(fragmentManager) {
+class OnboardingFragmentPagerAdapter(val context: Context, fragmentManager: FragmentManager) : FragmentPagerAdapter(fragmentManager) {
 
     private val steps = intArrayOf(R.string.onboarding_step1_toolbar_title, R.string.onboarding_step2_toolbar_title, R.string.onboarding_step3_toolbar_title, R.string.onboarding_step4_toolbar_title)
 

@@ -4,7 +4,9 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import android.widget.LinearLayout
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.layout
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendAccountAuthenticationTouchTag
 import com.intermarche.moninter.tools.analytics.sendAccountAuthenticationViewTag
@@ -37,6 +39,7 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
     @Inject lateinit var viewModel: AccountAuthenticationViewModel
     @Inject override lateinit var tagManager: TagManager
 
+    private val authenticationContainer by bindView<LinearLayout>(R.id.authentication_container)
     private val signInButton by bindView<LoadingButton>(R.id.sign_in_button)
     private val signUpButton by bindView<LoadingButton>(R.id.sign_up_button)
 
@@ -79,6 +82,14 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
             launchSignInActivity(AUTH_REQUEST_CODE, LEGACY_SIGN_IN_REQUEST_CODE)
         }
         signUpButton.setOnClickListener { goTo(SignUpCredentialsActivity.createIntent(this)) }
+
+        initOnboardingView()
+    }
+
+    private fun initOnboardingView() {
+        val onboardingView = layoutInflater.inflate(layout.account_beta_item, null, false)
+        authenticationContainer.addView(onboardingView)
+        authenticationContainer.setOnClickListener { goTo(AccountBetaActivity.createIntent(this)) }
     }
 
 }

@@ -270,7 +270,15 @@
         <activity android:name=".ui.account.loyalty.FullScreenLoyaltyCardActivity"
                   android:screenOrientation="sensorLandscape"
                   android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
+
         <activity android:name=".ui.onboarding.OnboardingActivity"/>
+        <activity android:name=".ui.account.management.AccountBetaActivity"
+                  android:label="@string/account_beta"
+                  android:parentActivityName=".ui.account.management.AccountActivity"/>
+
+        <activity android:name=".ui.account.management.AccountBetaQuestionsActivity"
+                  android:label="@string/account_beta_questions"
+                  android:parentActivityName=".ui.account.management.AccountBetaActivity"/>
 
         <activity android:name=".ui.feedback.FeedbackActivity"
                   android:label="@string/feedback_title"

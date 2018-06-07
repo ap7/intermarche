@@ -66,6 +66,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     private val ordersView by bindView<View>(R.id.account_item_orders)
     private val preferencesView by bindView<View>(R.id.account_item_preferences)
     private val helpView by bindView<View>(R.id.account_item_help)
+    private val betaTestView by bindView<View>(R.id.account_item_beta_test)
 
     private val disposable = CompositeDisposable()
 
@@ -146,6 +147,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         ordersView.setOnClickListener { goTo(AccountOrdersActivity.createIntent(this)) }
         preferencesView.setOnClickListener { goTo(PreferencesActivity.createIntent(this)) }
         helpView.setOnClickListener { goTo(AccountHelpActivity.createIntent(this)) }
+        betaTestView.setOnClickListener { goTo(AccountBetaActivity.createIntent(this)) }
     }
 
     private fun initCustomTabsForLogout() {

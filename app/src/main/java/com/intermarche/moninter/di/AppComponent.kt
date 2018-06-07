@@ -8,6 +8,8 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationActivity
+import com.intermarche.moninter.ui.account.management.AccountBetaActivity
+import com.intermarche.moninter.ui.account.management.AccountBetaQuestionsActivity
 import com.intermarche.moninter.ui.account.management.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountInfoActivity
@@ -90,6 +92,8 @@ interface AppComponent {
     fun inject(activity: OnboardingActivity)
     fun inject(fragment: PrivateStorePasswordDialogFragment)
     fun inject(activity: FeedbackActivity)
+    fun inject(activity: AccountBetaActivity)
+    fun inject(activity: AccountBetaQuestionsActivity)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

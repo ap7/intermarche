@@ -50,6 +50,9 @@
     <string name="account_item_orders_title">En cours et historique</string>
     <string name="account_item_preferences_subtitle">Contact et notifications</string>
     <string name="account_item_preferences_title">@string/preferences_title</string>
+    <string name="account_item_beta_test_title">Bêta test</string>
+    <string name="account_item_beta_test_subtitle">Commentaires, questions et tutoriels</string>
+
     <string name="account_menu_delete">Supprimer mon compte</string>
     <string name="account_menu_general_sales_conditions">CGV</string>
     <string name="account_menu_legal_notice">Mentions légales</string>
@@ -925,5 +928,13 @@ VOTRE CARTE</item>
     <string name="store_private_wrong_password">Code d\'accès incorrect !</string>
     <string name="feedback_title">Feedback</string>
     <string name="feedback_deeplink_title">Feedback</string>
+
+    <string name="account_beta">Bêta test</string>
+    <string name="account_beta_title">Aidez-nous à améliorer l\'application</string>
+    <string name="account_beta_subtitle">Ici, laissez-nous vos impressions, retrouvez toutes nos questions ou relancez le tutoriel.</string>
+    <string name="account_beta_leave_comment">Laisser un commentaire</string>
+    <string name="account_beta_answer_questions">Répondre à nos questions</string>
+    <string name="account_beta_start_tutorial">Revoir le tutoriel</string>
+    <string name="account_beta_questions">Répondre à nos questions</string>
 
 </resources>

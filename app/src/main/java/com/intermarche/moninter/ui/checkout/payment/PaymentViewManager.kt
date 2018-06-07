@@ -25,10 +25,11 @@ import com.intermarche.moninter.utils.setContentDescription
 import com.intermarche.moninter.utils.setDrawableRight
 import com.intermarche.moninter.utils.show
 
+
 class PaymentViewManager(val view: View,
-                         model: UiPaymentSummary,
+                         val model: UiPaymentSummary,
                          defaultPaymentOption: UiPaymentOption? = null,
-                         paymentSelectionAction: (pickedPaymentOption: UiPaymentOption) -> Unit,
+                         val paymentSelectionAction: (pickedPaymentOption: UiPaymentOption) -> Unit,
                          private val paymentCardSelectionAction: (paymentCard: PaymentCard?) -> Unit) {
 
     private val paymentScrollView by view.bindView<ScrollView>(R.id.payment_scroll_view)
@@ -37,13 +38,14 @@ class PaymentViewManager(val view: View,
     private val paymentCardsLayout by view.bindView<GridLayout>(R.id.payment_cards_layout)
     private val paymentCardSeeMoreSecurityView by view.bindView<TextView>(R.id.payment_security_3d_secure_see_more)
     private val paymentCardSeeMoreSecurityContentView by view.bindView<TextView>(R.id.payment_security_3d_secure_desc)
-    private val paymentInfoDesc by view.bindView<TextView>(R.id.payment_info_desc)
+    private val paymentTypeDesc by view.bindView<TextView>(R.id.payment_type_desc)
+    private val paymentMethodDesc by view.bindView<TextView>(R.id.payment_method_desc)
     private val paymentCardError by view.bindView<TextView>(R.id.payment_card_error)
 
     private val cardsView = mutableListOf<ImageView>()
 
-    private var paymentType: PaymentOption.Type? = null
-    private var isCashbackActive: Boolean = false
+    private var selectedPaymentType: PaymentOption.Type? = null
+    private var selectedPaymentMethods = listOf<PaymentOption.Method?>()
 
     init {
         paymentMethodView.apply {
@@ -52,43 +54,47 @@ class PaymentViewManager(val view: View,
                         || it.value.type != PaymentOption.Type.ONLINE
             }.map { it to it.label }
             addOnValueChangeListener { value ->
-                (value as UiPaymentOption?)?.let { paymentOption ->
-                    paymentSelectionAction(paymentOption)
-                    paymentType = paymentOption.value.type
-                }
-                updatePaymentCardsVisibility()
-                updatePaymentInfoDescription()
+                (value as UiPaymentOption?)?.let { onPaymentSelection(it) }
             }
             defaultPaymentOption?.let { selectedValue = it }
         }
 
-        paymentType = defaultPaymentOption?.value?.type
+        selectedPaymentType = defaultPaymentOption?.value?.type
         updatePaymentCardsVisibility()
         updatePaymentInfoDescription()
         handlePaymentCardsDisplay(model.paymentOptions)
     }
 
-    fun updatePaymentCardsVisibility() {
-        if (paymentType == ONLINE) {
-            paymentCardGroup.visibility = View.VISIBLE
-        } else {
-            paymentCardGroup.visibility = View.GONE
-            clearPaymentCardSelection()
-        }
-    }
-
     fun showCardSelectionError(show: Boolean) {
         if (show) {
-            paymentScrollView.smoothScrollTo(0, paymentCardGroup.top - 50)
+            scrollToTopOfPaymentCards()
             paymentCardError.show(animated = true)
         } else {
             paymentCardError.go(animated = true)
         }
     }
 
-    fun updateCashbackActivation(isActive: Boolean) {
-        isCashbackActive = isActive
+    private fun onPaymentSelection(selectedPaymentOption: UiPaymentOption) {
+        paymentSelectionAction(selectedPaymentOption)
+        selectedPaymentType = selectedPaymentOption.value.type
+        selectedPaymentMethods = model.paymentOptions.filter { it.value.type == selectedPaymentType }.map { it.value.method }
+
+        updatePaymentCardsVisibility()
         updatePaymentInfoDescription()
+    }
+
+    private fun updatePaymentCardsVisibility() {
+        if (selectedPaymentType == ONLINE) {
+            paymentCardGroup.visibility = View.VISIBLE
+            scrollToTopOfPaymentCards()
+        } else {
+            paymentCardGroup.visibility = View.GONE
+            clearPaymentCardSelection()
+        }
+    }
+
+    private fun scrollToTopOfPaymentCards() {
+        paymentScrollView.post({ paymentScrollView.smoothScrollTo(0, paymentMethodView.bottom - 50) })
     }
 
     private fun handlePaymentCardsDisplay(paymentOptions: List<UiPaymentOption>) {
@@ -117,12 +123,25 @@ class PaymentViewManager(val view: View,
     }
 
     private fun updatePaymentInfoDescription() {
-        if (paymentType == PaymentOption.Type.ONLINE && isCashbackActive) {
-            paymentInfoDesc.text = view.resources.getString(R.string.payment_info_online_and_cashback).toHtmlSpanned()
-        } else if (paymentType == PaymentOption.Type.ONLINE) {
-            paymentInfoDesc.text = view.resources.getString(R.string.payment_info_online).toHtmlSpanned()
+        paymentTypeDesc.text = when (selectedPaymentType) {
+            PaymentOption.Type.ONLINE -> view.resources.getString(R.string.payment_type_desc_online).toHtmlSpanned()
+            PaymentOption.Type.TERMINAL -> view.resources.getString(R.string.payment_type_desc_terminal).toHtmlSpanned()
+            PaymentOption.Type.PICKUP -> view.resources.getString(R.string.payment_type_desc_pickup).toHtmlSpanned()
+            PaymentOption.Type.DELIVERY -> view.resources.getString(R.string.payment_type_desc_delivery).toHtmlSpanned()
+            else -> ""
+        }
+
+        if (selectedPaymentType != null && selectedPaymentType != PaymentOption.Type.ONLINE) {
+            paymentMethodDesc.text = when {
+                selectedPaymentMethods.containsAll(listOf(PaymentOption.Method.CARD, PaymentOption.Method.CHECK)) -> view.resources.getString(R.string.payment_method_desc_payment_card_check).toHtmlSpanned()
+                selectedPaymentMethods.contains(PaymentOption.Method.CARD) -> view.resources.getString(R.string.payment_method_desc_payment_card).toHtmlSpanned()
+                selectedPaymentMethods.contains(PaymentOption.Method.CHECK) -> view.resources.getString(R.string.payment_method_desc_check).toHtmlSpanned()
+                else -> ""
+            }
+            paymentMethodDesc.show(animated = true)
+            paymentScrollView.post({ paymentScrollView.smoothScrollTo(0, paymentScrollView.bottom) })
         } else {
-            paymentInfoDesc.text = view.resources.getString(R.string.payment_info).toHtmlSpanned()
+            paymentMethodDesc.go(animated = true)
         }
     }
 
@@ -141,6 +160,7 @@ class PaymentViewManager(val view: View,
                         paymentCardSelectionAction(paymentCard)
                         paymentCardError.go(animated = true)
                         isSelected = true
+                        paymentScrollView.post({ paymentScrollView.fullScroll(View.FOCUS_DOWN) })
                     }
                 }
     }

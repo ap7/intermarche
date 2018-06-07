@@ -394,17 +394,23 @@
     <string name="payment_choose_payment_card">Choisissez votre carte de paiement</string>
     <string name="payment_choose_payment_card_error">Merci de choisir votre carte de paiement avant de confirmer votre commande</string>
 
-    <string name="payment_card_info_title">Paiement CB</string>
+    <string name="payment_info_title">Paiement</string>
+    <string name="payment_info">La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées) peuvent faire varier le montant final de votre commande ainsi que le montant de votre solde fidélité utilisé.</string>
 
-    <string name="payment_info_online_and_cashback"><![CDATA[La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées)
-        peuvent faire varier le montant final de votre commande ainsi que le montant déduit de vos avantages fidélité. Un <b>email récapitulatif</b> avec le montant réellement débité <b>vous sera envoyé</b>
-        dès la fin de la préparation par nos équipes.]]></string>
+    <string name="payment_type_desc_online"><![CDATA[Un <b>email récapitulatif</b> avec le montant réellement débité <b>vous sera envoyé</b> dès la fin de la préparation par nos équipes.]]></string>
+    <string name="payment_type_desc_delivery"><![CDATA[Vous paierez votre commande au livreur lors de la livraison.]]></string>
+    <string name="payment_type_desc_pickup"><![CDATA[Pour retirer vos courses, présentez vous à l\'accueil de votre magasin.
+        Vous paierez votre commande au préparateur lors de votre retrait.]]></string>
+    <string name="payment_type_desc_terminal"><![CDATA[Vous paierez votre commande à la borne Drive lors de votre retrait.
+        Vous devrez vous munir de votre numéro de commande qui se trouve dans l\'e-mail de confirmation.]]></string>
 
-    <string name="payment_info_online"><![CDATA[La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées)
-        peuvent faire varier le montant final de votre commande. Un <b>email récapitulatif</b> avec le montant réellement débité <b>vous sera envoyé</b>
-        dès la fin de la préparation par nos équipes.]]></string>
-
-    <string name="payment_info">La préparation des produits frais à la coupe ainsi que les substitutions (si vous les avez acceptées) peuvent faire varier le montant final de votre commande.</string>
+    <string name="payment_method_desc_payment_card">Le paiement s\'effectuera par carte bancaire uniquement.</string>
+    <string name="payment_method_desc_check"><![CDATA[Le paiement s\'effectuera par chèque uniquement.<br/>
+        Paiement par chèque selon conditions du magasin.<br/>
+        Ne remplissez pas le chèque à l\'avance.]]></string>
+    <string name="payment_method_desc_payment_card_check"><![CDATA[Le paiement s\'effectuera par carte bancaire ou par chèque.<br/>
+        Paiement par chèque selon conditions du magasin.<br/>
+        Ne remplissez pas le chèque à l\'avance.<br/>]]></string>
 
     <string name="payment_fees">Frais</string>
 

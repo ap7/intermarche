@@ -102,11 +102,6 @@ class PaymentViewModel(
                 }
     }
 
-    @VisibleForTesting
-    fun subscribeToCashbackActivationChanges() {
-        compositeDisposable += cashback.isCashbackActive.observe().subscribe { listener?.onCashbackActivation(it) }
-    }
-
     private fun subscribeToCouponChanges() {
         compositeDisposable += coupons.validatedAmount.subscribe {
             checkoutViewModel.form.useCoupons = it > 0.0
@@ -120,7 +115,6 @@ class PaymentViewModel(
     init {
         subscribeToBillingAddressChanges()
         subscribeToCashbackChanges()
-        subscribeToCashbackActivationChanges()
         subscribeToDiscountAmountChanges()
         subscribeToCouponChanges()
     }
@@ -155,7 +149,6 @@ class PaymentViewModel(
 
     interface Listener {
         fun onEditBillingAddress(address: BillingAddress)
-        fun onCashbackActivation(isActive: Boolean)
         fun onRequestTermsOfSale(url: String)
     }
 }

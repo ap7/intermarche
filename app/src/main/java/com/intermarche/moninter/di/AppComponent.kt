@@ -24,6 +24,7 @@ import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpSuccessActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
+import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
@@ -88,6 +89,7 @@ interface AppComponent {
     fun inject(activity: FullScreenLoyaltyCardActivity)
     fun inject(activity: OnboardingActivity)
     fun inject(fragment: PrivateStorePasswordDialogFragment)
+    fun inject(activity: FeedbackActivity)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

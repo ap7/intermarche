@@ -5,6 +5,7 @@ import android.content.Context
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.support.design.widget.Snackbar
 import android.support.v7.app.AppCompatActivity
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -14,18 +15,28 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.local.feedback.FeedbackType
 import com.intermarche.moninter.data.local.feedback.FeedbackType.IN_APP_GENERIC
+import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.makeSnackbar
 import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.toast
 import kotlinx.android.synthetic.main.feedback_webview_activity.*
+import javax.inject.Inject
+
 
 class FeedbackActivity : AppCompatActivity() {
 
+    @Inject lateinit var userProfile: UserProfile
+
     private val surveyUrl: String
         get() {
-            val queryString = "appVersion=${BuildConfig.VERSION_NAME}&deviceType=${Build.MODEL}&osVersion=Android_${Build.VERSION.RELEASE}"
+
+            val email = userProfile.getAccount()?.email ?: ""
+            val customerId = userProfile.getAuthProfile()?.accountId ?: ""
+
+            val queryString = "appVersion=${BuildConfig.VERSION_NAME}&deviceType=${Build.MODEL}&osVersion=Android_${Build.VERSION.RELEASE}&idTel=$${Build.DEVICE}&idClient=$customerId&email=$email"
 
             return when {
                 intent.hasExtra(ARG_FEEDBACK_TYPE) -> {
@@ -37,6 +48,7 @@ class FeedbackActivity : AppCompatActivity() {
                     val urlSuffix = intent.data.lastPathSegment
                     "${BuildConfig.FEEDBACK_URL}/$urlSuffix?$queryString"
                 }
+
                 else -> {
                     throw IllegalStateException("No URL provided for feedback")
                 }
@@ -60,7 +72,7 @@ class FeedbackActivity : AppCompatActivity() {
         override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
             val url = request?.url ?: return false
             when {
-                url.isFeedbackUrl() -> finish().also { toast(R.string.feedback_callback_message) }
+                url.isCallbackUrl() -> onSuccess()
                 else -> openCustomTab(url)
             }
 
@@ -83,11 +95,18 @@ class FeedbackActivity : AppCompatActivity() {
         }
     }
 
+    /* ****************************************
+     * Lifecycle
+     * ****************************************/
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        overridePendingTransition(R.anim.slide_in_down_smooth, android.R.anim.fade_out)
+
         setContentView(R.layout.feedback_webview_activity)
         setSupportActionBar(findViewById(R.id.toolbar))
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        injector.appComponent().inject(this)
 
         initWebView()
     }
@@ -103,11 +122,30 @@ class FeedbackActivity : AppCompatActivity() {
         webview.loadUrl(surveyUrl)
     }
 
+    private fun onSuccess() {
+        webview.go()
+        makeSnackbar(R.string.feedback_callback_message, Snackbar.LENGTH_LONG, view = coordinator).apply {
+            addCallback(object : Snackbar.Callback() {
+                override fun onDismissed(transientBottomBar: Snackbar?, event: Int) {
+                    super.onDismissed(transientBottomBar, event)
+                    finish()
+                }
+            })
+            show()
+        }
+    }
+
+
     override fun onSupportNavigateUp(): Boolean {
         finish()
         return true
     }
+
+    override fun finish() {
+        super.finish()
+        overridePendingTransition(0, R.anim.slide_out_up_smooth)
+    }
 }
 
-private fun Uri.isFeedbackUrl() =
+private fun Uri.isCallbackUrl() =
         host.contains("intermarche.com", true) && pathSegments.contains("feedback")

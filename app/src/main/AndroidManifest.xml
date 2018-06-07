@@ -258,10 +258,10 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
 
-                <data android:host="www.intermarche.com"
+                <data android:host="intermarche.com"
                       android:path="/feedback"
                       android:scheme="http"/>
-                <data android:host="www.intermarche.com"
+                <data android:host="intermarche.com"
                       android:path="/feedback"
                       android:scheme="https"/>
             </intent-filter>
@@ -281,7 +281,7 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
 
-                <data android:host="feedback" android:scheme="monintermarche"/>
+                <data android:scheme="monintermarche"/>
             </intent-filter>
         </activity>
 

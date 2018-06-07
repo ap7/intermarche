@@ -48,8 +48,8 @@ class DeliverySlotsView(private val view: RecyclerView,
                 spanSizeLookup = object : SpanSizeLookup() {
                     override fun getSpanSize(position: Int): Int =
                             when (adapter.getItemViewType(position)) {
-                                R.id.type_delivery_slot_header -> 3
-                                else -> 1
+                                R.id.type_delivery_slot_item -> 1
+                                else -> 3
                             }
                 }
             }

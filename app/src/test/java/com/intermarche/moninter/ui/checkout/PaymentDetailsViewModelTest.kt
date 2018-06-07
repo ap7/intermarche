@@ -18,6 +18,7 @@ class PaymentDetailsViewModelTest {
 
     @Mock
     private lateinit var context: Context
+    val discountCode = 0.0
 
     @Before
     fun setUp() {
@@ -36,7 +37,8 @@ class PaymentDetailsViewModelTest {
         val viewModel = PaymentDetailsViewModel(
                 cartPrice = cartPrice,
                 fees = fees,
-                cashbackValue = cashback
+                cashbackValue = cashback,
+                discountValue = discountCode
         )
 
         // Then
@@ -72,7 +74,8 @@ class PaymentDetailsViewModelTest {
         val viewModel = PaymentDetailsViewModel(
                 cartPrice = cartPrice,
                 fees = fees,
-                cashbackValue = cashback
+                cashbackValue = cashback,
+                discountValue = discountCode
         )
 
         // Then
@@ -110,7 +113,8 @@ class PaymentDetailsViewModelTest {
         val viewModel = PaymentDetailsViewModel(
                 cartPrice = cartPrice,
                 fees = fees,
-                cashbackValue = cashback
+                cashbackValue = cashback,
+                discountValue = discountCode
         )
 
         // Then
@@ -143,7 +147,8 @@ class PaymentDetailsViewModelTest {
         val viewModel = PaymentDetailsViewModel(
                 cartPrice = cartPrice,
                 fees = fees,
-                cashbackValue = cashback
+                cashbackValue = cashback,
+                discountValue = discountCode
         )
 
         // Then

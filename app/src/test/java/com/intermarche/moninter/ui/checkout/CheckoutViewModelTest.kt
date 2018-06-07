@@ -16,7 +16,6 @@ import com.intermarche.moninter.domain.checkout.OrderRecap
 import com.intermarche.moninter.domain.product.BenefitType.AMOUNT
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
-import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.delivery.Amount
@@ -875,7 +874,7 @@ class CheckoutViewModelTest {
                                            slotId = 1234,
                                            smsInfos = OrderPlacement.SmsInfos(optin = true, phoneNumber = "0712985212"),
                                            usingLoyalty = 0.0,
-                                           discountId = 0,
+                                           discountCode = null,
                                            nif = null,
                                            deliveryMethod = DRIVE.value,
                                            orderTypeId = "COMMANDE",
@@ -917,7 +916,7 @@ class CheckoutViewModelTest {
                                            slotId = 1234,
                                            smsInfos = OrderPlacement.SmsInfos(optin = true, phoneNumber = "0712985212"),
                                            usingLoyalty = 0.0,
-                                           discountId = 0,
+                                           discountCode = null,
                                            nif = null,
                                            deliveryMethod = DRIVE.value,
                                            orderTypeId = "COMMANDE",
@@ -980,7 +979,7 @@ class CheckoutViewModelTest {
                                            slotId = 1234,
                                            smsInfos = OrderPlacement.SmsInfos(optin = true, phoneNumber = "0712985212"),
                                            usingLoyalty = 0.0,
-                                           discountId = 0,
+                                           discountCode = null,
                                            nif = null,
                                            deliveryMethod = DRIVE.value,
                                            orderTypeId = "COMMANDE",

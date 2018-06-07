@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.checkout
 
-import android.support.v7.widget.DividerItemDecoration
-import android.support.v7.widget.LinearLayoutManager
+import android.support.v7.widget.GridLayoutManager
+import android.support.v7.widget.GridLayoutManager.SpanSizeLookup
 import android.support.v7.widget.RecyclerView
 import android.view.View
 import android.widget.TextView
@@ -44,8 +44,15 @@ class DeliverySlotsView(private val view: RecyclerView,
 
     init {
         view.apply {
-            layoutManager = LinearLayoutManager(context)
-            addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
+            layoutManager = GridLayoutManager(context, 3).apply {
+                spanSizeLookup = object : SpanSizeLookup() {
+                    override fun getSpanSize(position: Int): Int =
+                            when (adapter.getItemViewType(position)) {
+                                R.id.type_delivery_slot_header -> 3
+                                else -> 1
+                            }
+                }
+            }
         }
         setData(days)
     }
@@ -59,7 +66,8 @@ class DeliverySlotsView(private val view: RecyclerView,
                     if (!isLoyaltyWarningAlreadyShown && it.toLocalDate().isBefore(day.date) && day.availableSlots.isNotEmpty()) {
                         this.add(TimeSlotErrorMessage())
                         isLoyaltyWarningAlreadyShown = true
-                    } }
+                    }
+                }
                 day.availableSlots.takeIf { it.isNotEmpty() }?.forEach { slot -> add(UiDeliverySlotItem(slot)) }
             }
         }

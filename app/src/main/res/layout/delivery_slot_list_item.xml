@@ -4,22 +4,26 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?android:attr/selectableItemBackground"
-    android:orientation="horizontal"
-    android:padding="@dimen/value_16dp">
+    android:background="@drawable/delivery_slot_background"
+    android:orientation="vertical"
+    android:padding="@dimen/value_8dp"
+    android:gravity="center"
+    android:minHeight="@dimen/value_56dp"
+    android:layout_margin="@dimen/value_4dp">
 
     <TextView
         android:id="@+id/delivery_slot_picker_time"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/value_4dp"
+        android:gravity="center"
         android:textAppearance="@style/AppTheme.TextAppearance.Black"
         tools:text="14:00 - 14:30"/>
 
     <TextView
         android:id="@+id/delivery_slot_picker_fees"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center"
         android:textAppearance="@style/AppTheme.TextAppearance.Checkout.Slot.Fees"
         tools:text="+3,75€"/>
 </LinearLayout>

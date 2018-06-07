@@ -48,7 +48,7 @@ android {
         buildConfigField "String", "PAYMENT_ERROR_PATH", "\"/paiement/actionmobile/erreur\""
         buildConfigField "String", "PAYMENT_TIMEOUT_PATH", "\"/paiement/actionmobile/timeout\""
 
-        buildConfigField "String", "FEEDBACK_URL", "\"https://fr.surveymonkey.com/r/BGHP52H\""
+        buildConfigField "String", "FEEDBACK_URL", "\"https://fr.surveymonkey.com/r\""
 
         buildConfigField "String", "HEADER_VERSION", "\"${generateVersion()}\""
 

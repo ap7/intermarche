@@ -923,5 +923,7 @@ VOTRE CARTE</item>
     <string name="store_private_password_body">L\'accès à ce magasin est restreint.\nPour le sélectionner, veuillez renseigner le code d\'accès.</string>
     <string name="store_private_password_password">Code d\'accès</string>
     <string name="store_private_wrong_password">Code d\'accès incorrect !</string>
+    <string name="feedback_title">Feedback</string>
+    <string name="feedback_deeplink_title">Feedback</string>
 
 </resources>

@@ -16,7 +16,12 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendPaymentView
 import com.intermarche.moninter.tools.analytics.sendPlaceOrder
+import com.intermarche.moninter.ui.AlertDialogHelper
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
+import com.intermarche.moninter.ui.checkout.PaymentStatus.ERROR
+import com.intermarche.moninter.ui.checkout.PaymentStatus.FAIL
+import com.intermarche.moninter.ui.checkout.PaymentStatus.FAIL_SECURITY
+import com.intermarche.moninter.ui.checkout.PaymentStatus.TIMEOUT
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -97,10 +102,19 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                 displaySnackbar(R.string.full_form_submit_success_message, Snackbar.LENGTH_LONG)
             }
             ONLINE_PAYMENT_REQUEST_CODE -> {
-                data?.let { when(it.extras[PaymentWebViewActivity.PAYMENT_STATUS_PARAMETER]) {
-                    PaymentStatus.SUCCESS -> goTo(OrderRecapActivity.createIntent(this))
-                    else -> {displaySnackbar(R.string.error_operation_failed, Snackbar.LENGTH_LONG)}
-                } }
+                data?.let {
+                    val status = it.extras[PaymentWebViewActivity.PAYMENT_STATUS_PARAMETER] as PaymentStatus
+                    when (status) {
+                        PaymentStatus.SUCCESS -> goTo(OrderRecapActivity.createIntent(this))
+                        PaymentStatus.FAIL_SECURITY,
+                        PaymentStatus.FAIL,
+                        PaymentStatus.TIMEOUT,
+                        PaymentStatus.ERROR -> displayPaymentErrorDialog(status)
+                        else -> {
+                            displaySnackbar(R.string.error_operation_failed, Snackbar.LENGTH_LONG)
+                        }
+                    }
+                }
             }
         }
     }
@@ -168,6 +182,34 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         val validationResult = viewModel.validatePaymentOption()
         val paymentCardResult = viewModel.validatePaymentCard().apply { viewManager.showCardSelectionError(!value) }
         return validationResult.value && paymentCardResult.value
+    }
+
+    private fun displayPaymentErrorDialog(status: PaymentStatus) {
+        dialog = AlertDialogHelper(this)
+                .setTitle(getPaymentDialogTitle(status))
+                .setMessage(getPaymentDialogMessage(status))
+                .setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+                .show()
+    }
+
+    private fun getPaymentDialogTitle(status: PaymentStatus): Int {
+        return when (status) {
+            FAIL_SECURITY -> R.string.payment_error_dialog_title_ko_security
+            FAIL -> R.string.payment_error_dialog_title_ko
+            TIMEOUT -> R.string.payment_error_dialog_title_timeout
+            ERROR -> R.string.payment_error_dialog_title_error
+            else -> R.string.payment_error_dialog_title_error
+        }
+    }
+
+    private fun getPaymentDialogMessage(status: PaymentStatus): Int {
+        return when (status) {
+            FAIL_SECURITY -> R.string.payment_error_dialog_desc_ko_security
+            FAIL -> R.string.payment_error_dialog_desc_ko
+            TIMEOUT -> R.string.payment_error_dialog_desc_timeout
+            ERROR -> R.string.payment_error_dialog_desc_error
+            else -> R.string.payment_error_dialog_desc_error
+        }
     }
 
     /* *********************************************

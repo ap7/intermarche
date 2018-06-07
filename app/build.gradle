@@ -43,7 +43,10 @@ android {
 
         buildConfigField "String", "PAYMENT_SUCCESS_PATH", "\"/paiement/actionmobile/ok\""
         buildConfigField "String", "PAYMENT_FAIL_PATH", "\"/paiement/actionmobile/ko\""
+        buildConfigField "String", "PAYMENT_FAIL_SECURITY_PATH", "\"/paiement/actionmobile/kosecurite\""
         buildConfigField "String", "PAYMENT_CANCEL_PATH", "\"/paiement/actionmobile/Annuler\""
+        buildConfigField "String", "PAYMENT_ERROR_PATH", "\"/paiement/actionmobile/erreur\""
+        buildConfigField "String", "PAYMENT_TIMEOUT_PATH", "\"/paiement/actionmobile/timeout\""
 
         buildConfigField "String", "FEEDBACK_URL", "\"https://fr.surveymonkey.com/r/BGHP52H\""
 

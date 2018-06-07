@@ -850,6 +850,15 @@ VOTRE CARTE</item>
     <string name="payment_mastercard_content_desc">Mastercard</string>
     <string name="payment_amex_content_desc">American Express</string>
 
+    <string name="payment_error_dialog_title_ko_security">Paiement refusé</string>
+    <string name="payment_error_dialog_desc_ko_security">Nous avons rencontré un problème avec votre transaction bancaire. Nous ne pouvons honorer votre commande. Merci de contacter votre établissement bancaire pour plus d\’informations.</string>
+    <string name="payment_error_dialog_title_ko">Échec de la transaction</string>
+    <string name="payment_error_dialog_desc_ko">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Merci de sélectionner une autre modalité de paiement (à la réception, à la borne ou à la livraison) ou de faire une nouvelle tentative ultérieurement.</string>
+    <string name="payment_error_dialog_title_timeout">Échec de la transaction</string>
+    <string name="payment_error_dialog_desc_timeout">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Merci de sélectionner une autre modalité de paiement (à la réception, à la borne ou à la livraison) ou de faire une nouvelle tentative ultérieurement.</string>
+    <string name="payment_error_dialog_title_error">Problème technique</string>
+    <string name="payment_error_dialog_desc_error">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Si votre commande a été validée, vous recevrez un email de confirmation d\'ici 10 minutes. Sinon, reprenez votre panier et finalisez votre commande.</string>
+
     <string name="home_shop_title">Exclu web</string>
     <string name="home_shop_promotions">Toutes nos promotions</string>
 

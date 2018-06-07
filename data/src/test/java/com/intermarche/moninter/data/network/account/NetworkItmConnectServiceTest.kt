@@ -4,7 +4,6 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.store.Data
 import com.intermarche.moninter.data.network.store.StoreApi
-import com.intermarche.moninter.data.network.store.StoreDetailsJson
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
@@ -48,6 +47,8 @@ class NetworkItmConnectServiceTest {
     @Mock lateinit var currentState: AuthState
     val gson = Gson()
 
+    private val storeJson = Data.Json().storeJson
+
     lateinit var itmConnectService: NetworkItmConnectService
 
     private val authProfile = AuthProfile(ACCESS_TOKEN, EXPECTED_TOKEN_ID)
@@ -67,8 +68,6 @@ class NetworkItmConnectServiceTest {
                                   storeId = "01171",
                                   isLoyaltyPending = false,
                                   loyaltyCard = null)
-
-    private val storeDetailsJson = Data().json.storeDetailsJson
 
     @Before
     fun before() {
@@ -92,7 +91,7 @@ class NetworkItmConnectServiceTest {
     fun should_sign_in_complete() {
         //given
         given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.create { emitter -> emitter.onSuccess(account) })
-        given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(StoreDetailsJson("123", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null, null, null)) })
+        given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(storeJson) })
         //then
         itmConnectService.loadUserInfo().test()
                 .assertComplete()
@@ -144,7 +143,7 @@ class NetworkItmConnectServiceTest {
     fun should_save_store_details_when_store_details_success() {
         //given
         given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.create { emitter -> emitter.onSuccess(account) })
-        given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(StoreDetailsJson("123", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null, null, null)) })
+        given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(storeJson) })
         //when
         itmConnectService.loadUserInfo().test()
         //then
@@ -158,7 +157,7 @@ class NetworkItmConnectServiceTest {
         val localStore = Data().domain.store
         given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.just(account.copy(storeId = null)))
         given(localPreferences.getDriveStore()).willReturn(localStore)
-        given(storeApi.storeDetails(any())).willReturn(Single.just(StoreDetailsJson(localStore.id, "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null, null, null)))
+        given(storeApi.storeDetails(any())).willReturn(Single.just(storeJson))
         given(accountService.updateAccount(any(), argThat { it.storeId == localStore.id })).willReturn(Completable.complete())
 
         // When
@@ -195,8 +194,8 @@ class NetworkItmConnectServiceTest {
         val loyaltyCard = LoyaltyCard("cardNumber", "loyaltyStoreId")
         given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.just(account.copy(storeId = "driveStoreId", loyaltyCard = loyaltyCard)))
 
-        given(storeApi.storeDetails(eq("driveStoreId"))).willReturn(Single.just(StoreDetailsJson("driveStoreId", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null, null, null)))
-        given(storeApi.storeDetails(eq("loyaltyStoreId"))).willReturn(Single.just(StoreDetailsJson("loyaltyStoreId", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null, null, null)))
+        given(storeApi.storeDetails(eq("driveStoreId"))).willReturn(Single.just(storeJson.copy(pos = "driveStoreId")))
+        given(storeApi.storeDetails(eq("loyaltyStoreId"))).willReturn(Single.just(storeJson.copy(pos = "loyaltyStoreId")))
 
         // When
         itmConnectService.loadUserInfo().test()
@@ -212,7 +211,7 @@ class NetworkItmConnectServiceTest {
         val loyaltyCard = LoyaltyCard("cardNumber", "loyaltyStoreId")
         given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.just(account.copy(storeId = "driveStoreId", loyaltyCard = loyaltyCard)))
 
-        given(storeApi.storeDetails(eq("driveStoreId"))).willReturn(Single.just(StoreDetailsJson("driveStoreId", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null, null, null)))
+        given(storeApi.storeDetails(eq("driveStoreId"))).willReturn(Single.just(storeJson.copy(pos = "driveStoreId")))
         given(storeApi.storeDetails(eq("loyaltyStoreId"))).willReturn(Single.error(RuntimeException("Test error")))
 
         // When
@@ -233,8 +232,8 @@ class NetworkItmConnectServiceTest {
         given(onlinePreferences.containsLoyaltyStore()).willReturn(true)
         given(onlinePreferences.getLoyaltyStore()).willReturn(Data.Domain().store.copy(id = "anotherStoreId"))
 
-        given(storeApi.storeDetails(eq("driveStoreId"))).willReturn(Single.just(StoreDetailsJson("driveStoreId", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null, null, null)))
-        given(storeApi.storeDetails(eq("loyaltyStoreId"))).willReturn(Single.just(StoreDetailsJson("loyaltyStoreId", "", "", "", "", "", "", "", "", 0.0, 0.0, "", "", null, null, null)))
+        given(storeApi.storeDetails(eq("driveStoreId"))).willReturn(Single.just(storeJson.copy(pos = "driveStoreId")))
+        given(storeApi.storeDetails(eq("loyaltyStoreId"))).willReturn(Single.just(storeJson.copy(pos = "loyaltyStoreId")))
 
         // When
         val test = itmConnectService.loadUserInfo().test()
@@ -322,7 +321,7 @@ class NetworkItmConnectServiceTest {
         given(onlinePreferences.getAccount()).willReturn(account)
         given(onlinePreferences.getAuthProfile()).willReturn(authProfile)
         given(onlinePreferences.containsAuthProfile()).willReturn(true)
-        given(storeApi.storeDetails(any())).willReturn(Single.just(storeDetailsJson))
+        given(storeApi.storeDetails(any())).willReturn(Single.just(storeJson))
 
         itmConnectService.reloadUponTokenChanges().test()
 
@@ -345,7 +344,7 @@ class NetworkItmConnectServiceTest {
         given(onlinePreferences.getAccount()).willReturn(account)
         given(onlinePreferences.getAuthProfile()).willReturn(authProfile)
         given(onlinePreferences.containsAuthProfile()).willReturn(true)
-        given(storeApi.storeDetails(any())).willReturn(Single.just(storeDetailsJson))
+        given(storeApi.storeDetails(any())).willReturn(Single.just(storeJson))
 
         itmConnectService.reloadUponTokenChanges().test()
 
@@ -368,7 +367,7 @@ class NetworkItmConnectServiceTest {
         given(onlinePreferences.getAccount()).willReturn(account)
         given(onlinePreferences.getAuthProfile()).willReturn(authProfile)
         given(onlinePreferences.containsAuthProfile()).willReturn(false)
-        given(storeApi.storeDetails(any())).willReturn(Single.just(storeDetailsJson))
+        given(storeApi.storeDetails(any())).willReturn(Single.just(storeJson))
         val newState = mock<AuthState>()
         given(newState.accessToken).willReturn(ALTERNATE_TOKEN)
 
@@ -399,7 +398,7 @@ class NetworkItmConnectServiceTest {
                 Single.error(RuntimeException("test error")), // Will throw an error at 3rd call
                 Single.just(account),
                 Single.just(account))
-        given(storeApi.storeDetails(any())).willReturn(Single.just(storeDetailsJson))
+        given(storeApi.storeDetails(any())).willReturn(Single.just(storeJson))
 
         itmConnectService.reloadUponTokenChanges().test()
 

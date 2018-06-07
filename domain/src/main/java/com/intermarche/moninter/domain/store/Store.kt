@@ -46,7 +46,7 @@ data class Store(
     data class Contact(val tel: String?,
                        val mail: String?,
                        val fax: String?,
-                       val mobile: String?) : Parcelable
+                       val web: String?) : Parcelable
 
     @Parcelize
     data class Service(val serviceCode: String,

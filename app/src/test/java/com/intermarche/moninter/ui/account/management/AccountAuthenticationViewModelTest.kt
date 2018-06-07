@@ -51,25 +51,25 @@ class AccountAuthenticationViewModelTest {
     }
 
     private fun getStore(id: String) = some(Store(id = id,
-                                             tradeNameLabel = "INTERMARCHE",
-                                             modelLabel = "CONTACT",
-                                             address = Store.Address(address = "AVENUE DE LORRAINE",
+                                                  tradeNameLabel = "INTERMARCHE",
+                                                  modelLabel = "CONTACT",
+                                                  address = Store.Address(address = "AVENUE DE LORRAINE",
                                                                      additionalAddress = "LE REPEROUX",
                                                                      postCode = "87290",
                                                                      latLon = LatLon(46.13396, 1.27541),
                                                                      townLabel = "CHATEAUPONSAC",
                                                                      region = null),
-                                             contact = Contact(tel = "0555765758",
-                                                               mail = "PDV50302@MOUSQUETAIRES.COM",
-                                                               fax = "0555765900",
-                                                               mobile = null),
-                                             distance = 22834,
-                                             openingDays = listOf(OpeningDay(MONDAY, mutableListOf(ts("09:00", "20:00"))),
+                                                  contact = Contact(tel = "0555765758",
+                                                                    mail = "PDV50302@MOUSQUETAIRES.COM",
+                                                                    fax = "0555765900",
+                                                                    web = null),
+                                                  distance = 22834,
+                                                  openingDays = listOf(OpeningDay(MONDAY, mutableListOf(ts("09:00", "20:00"))),
                                                                   OpeningDay(TUESDAY, mutableListOf(ts("09:00", "20:00"))),
                                                                   OpeningDay(WEDNESDAY, mutableListOf(ts("09:00", "20:00"))),
                                                                   OpeningDay(THURSDAY, mutableListOf())),
-                                             services = emptyList(),
-                                             eCommerceServices = emptyList()))
+                                                  services = emptyList(),
+                                                  eCommerceServices = emptyList()))
 }
 
 private fun ts(start: String, end: String) = Store.TimeSlot(LocalTime.parse(start), LocalTime.parse(end))

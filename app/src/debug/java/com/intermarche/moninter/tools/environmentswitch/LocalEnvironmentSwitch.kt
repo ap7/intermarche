@@ -4,10 +4,11 @@ import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
 import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PROD
+import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
+import com.intermarche.moninter.utils.safeValueOf
 
 object LocalEnvironmentSwitch : EnvironmentSwitch {
 
@@ -18,11 +19,11 @@ object LocalEnvironmentSwitch : EnvironmentSwitch {
     }
 
     override fun selectedEnvironment(): EnvironmentEnum = sharedPreferences.all.filter { it.value as Boolean }
-            .keys.firstOrNull()?.let { EnvironmentEnum.valueOf(it) } ?: defaultEnvironment()
+            .keys.firstOrNull()?.let { safeValueOf<EnvironmentEnum>(it) } ?: defaultEnvironment()
 
     override fun updateSelectedEnvironment(environment: Environment) {
         sharedPreferences.all.keys.forEach {
-            saveEnvironmentInSharedPref(Environment(EnvironmentEnum.valueOf(it), false))
+            saveEnvironmentInSharedPref(Environment(safeValueOf<EnvironmentEnum>(it) ?: PROD, false))
         }
         saveEnvironmentInSharedPref(environment)
     }

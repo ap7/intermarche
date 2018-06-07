@@ -3,36 +3,54 @@ package com.intermarche.moninter.data.network.store
 import com.google.gson.annotations.SerializedName
 
 data class StoreJson(
-        @SerializedName("codePdv") val pos: String,
+        @SerializedName("entityCode") val pos: String,
         @SerializedName("tradeNameLabel") val tradeNameLabel: String,
         @SerializedName("modelLabel") val modelLabel: String,
-        @SerializedName("contact") val contact: ContactJson?,
+        @SerializedName("contacts") val contacts: List<ContactJson>?,
         @SerializedName("distance") val distance: Int?,
-        @SerializedName("address") val address: AddressJson,
-        @SerializedName("services") val services: List<ServiceJson>?,
-        @SerializedName("serviceEcom") val eCommerceServices: List<String>?,
-        @SerializedName("openingHours") val openingDays: List<OpeningDayJson>?,
-        @SerializedName("estPrive") val isPrivate: Boolean?) {
+        @SerializedName("addresses") val addresses: List<AddressJson>,
+        @SerializedName("geoIdentity") val geoIdentity: GeoIdentityJson?,
+        @SerializedName("ecommerce") val eCommerce: ECommerceJson?,
+        @SerializedName("calendar") val calendar: CalendarJson?) {
 
     data class AddressJson(@SerializedName("address") val address: String,
                            @SerializedName("additionalAddress") val additionalAddress: String?,
                            @SerializedName("longitude") val longitude: Double,
                            @SerializedName("latitude") val latitude: Double,
                            @SerializedName("postCode") val postCode: String?,
-                           @SerializedName("townLabel") val townLabel: String,
-                           @SerializedName("region") val region: String?)
+                           @SerializedName("townLabel") val townLabel: String)
 
-    data class ServiceJson(@SerializedName("serviceCode") val serviceCode: String,
-                           @SerializedName("serviceName") val serviceName: String)
+    data class ServiceJson(@SerializedName("code") val serviceCode: String,
+                           @SerializedName("libelle") val serviceName: String,
+                           @SerializedName("url") val url: String?)
 
-    data class OpeningDayJson(@SerializedName("day") val day: String,
-                              @SerializedName("creneaux") val slots: MutableList<TimeSlotJson>)
+    data class ContactJson(@SerializedName("idContactCode") val codeId: String,
+                           @SerializedName("contactCode") val code: String,
+                           @SerializedName("contactValue") val value: String)
 
-    data class TimeSlotJson(@SerializedName("from") val from: String,
-                            @SerializedName("to") val to: String)
+    data class GeoIdentityJson(@SerializedName("regionLabel") val region: String,
+                               @SerializedName("departmentCode") val departmentCode: String,
+                               @SerializedName("departmentLabel") val department: String,
+                               @SerializedName("countryCode") val countryCode: String)
 
-    data class ContactJson(@SerializedName("telephone") val tel: String?,
-                           @SerializedName("mail") val mail: String?,
-                           @SerializedName("fax") val fax: String?,
-                           @SerializedName("mobile") val mobile: String?)
+    data class ECommerceJson(@SerializedName("drive") val drive: Boolean,
+                             @SerializedName("typeLivraisonOuvert") val deliveryModes: List<String>,
+                             @SerializedName("estPrive") val isPrivate: Boolean?,
+                             @SerializedName("services") val services: List<ServiceJson>,
+                             @SerializedName("setSatellite") val isSatellite: Boolean)
+
+    data class CalendarJson(@SerializedName("openingHours") val openings: List<OpeningJson>?,
+                            @SerializedName("exceptionDates") val exceptionalDates: List<ExceptionalDateJson>?)
+
+    data class OpeningJson(@SerializedName("days") val daysRepresentation: String,
+                           @SerializedName("startHours") val startHour: String,
+                           @SerializedName("endHours") val endHour: String)
+
+    data class ExceptionalDateJson(
+            @SerializedName("endDate") val endDateISO8601: String,
+            @SerializedName("endHours") val endHour: String,
+            @SerializedName("exceptionType") val exceptionType: String,
+            @SerializedName("startDate") val startDateISO8601: String,
+            @SerializedName("startHours") val startHours: String
+    )
 }

@@ -273,7 +273,17 @@
         <activity android:name=".ui.onboarding.OnboardingActivity"/>
 
         <activity android:name=".ui.feedback.FeedbackActivity"
-                  android:theme="@style/AppTheme"/>
+                  android:label="@string/feedback_title"
+                  android:theme="@style/AppTheme">
+            <intent-filter android:label="@string/feedback_deeplink_title">
+                <action android:name="android.intent.action.VIEW"/>
+
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+
+                <data android:host="feedback" android:scheme="monintermarche"/>
+            </intent-filter>
+        </activity>
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"

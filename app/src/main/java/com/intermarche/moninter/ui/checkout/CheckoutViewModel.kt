@@ -51,12 +51,12 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                         var shouldResetCheckoutFlow: Boolean,
                         private val androidResources: AndroidResources) {
 
-    val sortedAccessModeList: List<AccessMode> = mutableListOf<AccessMode>().apply {
+    val sortedDeliveryMethodList: List<DeliveryMethod> = mutableListOf<DeliveryMethod>().apply {
         checkoutMethods.deliveryMethods.apply {
-            if (containsKey(AccessMode.DRIVE)) add(AccessMode.DRIVE)
-            if (containsKey(AccessMode.PICKUP)) add(AccessMode.PICKUP)
-            if (containsKey(AccessMode.DRIVE24)) add(AccessMode.DRIVE24)
-            if (containsKey(AccessMode.SHIPPING)) add(AccessMode.SHIPPING)
+            get(AccessMode.DRIVE)?.let { add(it) }
+            get(AccessMode.PICKUP)?.let { add(it) }
+            get(AccessMode.DRIVE24)?.let { add(it) }
+            get(AccessMode.SHIPPING)?.let { add(it) }
         }
     }.toList()
 
@@ -73,7 +73,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
 
     private val deliverySlotObservable = BehaviorSubject.create<TimeSlotInfo>()
 
-    val cartPrice = shoppingCartSummary.price
+    val cartAmount = shoppingCartSummary.price
 
     var cashbackAmount: Double = 0.0
 
@@ -84,7 +84,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
 
     val deliveryMethods = checkoutMethods.deliveryMethods
 
-    val isSingleMode = sortedAccessModeList.size == 1
+    val isSingleMode = sortedDeliveryMethodList.size == 1
 
     var fees: List<Fee> = listOf()
 
@@ -152,7 +152,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
         form.pickedShippingAddress = address
     }
 
-    fun updateDeliveryMethod(deliveryMethod: DeliveryMethod) {
+    fun updatePickedDeliveryMethod(deliveryMethod: DeliveryMethod) {
         form.pickedDeliveryMethod = deliveryMethod
     }
 

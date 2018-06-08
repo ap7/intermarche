@@ -33,8 +33,9 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
 
         layoutManager = DeliveryMethodsViewManager(rootView,
                                                    supportFragmentManager,
-                                                   viewModel.sortedAccessModeList,
-                                                   viewModel.isSingleMode)
+                                                   viewModel.sortedDeliveryMethodList,
+                                                   viewModel.isSingleMode,
+                                                   viewModel.cartAmount)
 
         initCheckoutFooter(actionNameResource = R.string.delivery_cart_footer_next_action,
                            isDisplayingCartSummary = true) { validateDeliveryMethod() }
@@ -58,10 +59,10 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     private fun validateDeliveryMethod() {
-        val accessMode = viewModel.sortedAccessModeList[layoutManager.activeTabIndex]
-        val validationResult = viewModel.validateDeliveryMethod(accessMode)
+        val deliveryMethod = viewModel.sortedDeliveryMethodList[layoutManager.activeTabIndex]
+        val validationResult = viewModel.validateDeliveryMethod(deliveryMethod.accessMode)
         if (validationResult.value) {
-            viewModel.updateDeliveryMethod(viewModel.deliveryMethods[accessMode]!!)
+            viewModel.updatePickedDeliveryMethod(deliveryMethod)
             goTo(CheckoutInstructionsActivity.createIntent(this@DeliveryMethodsActivity), INSTRUCTIONS_REQUEST_CODE)
         } else {
             dialog = showAlertDialog {

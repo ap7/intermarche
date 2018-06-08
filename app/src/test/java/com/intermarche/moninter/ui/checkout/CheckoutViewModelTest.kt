@@ -516,7 +516,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_position_drive_if_present_at_0() {
         //given
-        val deliveryMethod = viewModel.sortedAccessModeList[0]
+        val deliveryMethod = viewModel.sortedDeliveryMethodList[0]
         //then
         Truth.assertThat(deliveryMethod).isEqualTo(Store.AccessMode.DRIVE)
     }
@@ -524,7 +524,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_position_pickup_if_present_at_1() {
         //given
-        val deliveryMethod = viewModel.sortedAccessModeList[1]
+        val deliveryMethod = viewModel.sortedDeliveryMethodList[1]
         //then
         Truth.assertThat(deliveryMethod).isEqualTo(Store.AccessMode.PICKUP)
     }
@@ -532,7 +532,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_position_drive24_if_present_at_2() {
         //given
-        val deliveryMethod = viewModel.sortedAccessModeList[2]
+        val deliveryMethod = viewModel.sortedDeliveryMethodList[2]
         //then
         Truth.assertThat(deliveryMethod).isEqualTo(Store.AccessMode.DRIVE24)
     }
@@ -540,7 +540,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_position_shipping_if_present_at_3() {
         //given
-        val deliveryMethod = viewModel.sortedAccessModeList[3]
+        val deliveryMethod = viewModel.sortedDeliveryMethodList[3]
         //then
         Truth.assertThat(deliveryMethod).isEqualTo(Store.AccessMode.SHIPPING)
     }
@@ -549,7 +549,6 @@ class CheckoutViewModelTest {
     fun should_validate_drive_delivery_method() {
         //given
         viewModel.updateSlot(Store.AccessMode.DRIVE, mock())
-        viewModel.sortedAccessModeList.indexOf(Store.AccessMode.DRIVE)
         //when
         val validationResult = viewModel.validateDeliveryMethod(Store.AccessMode.DRIVE)
         //then
@@ -746,7 +745,7 @@ class CheckoutViewModelTest {
         //given
         val selectedDeliveryMethod = mock<DeliveryMethod>()
         //when
-        viewModel.updateDeliveryMethod(selectedDeliveryMethod)
+        viewModel.updatePickedDeliveryMethod(selectedDeliveryMethod)
         //then
         Truth.assertThat(viewModel.form.pickedDeliveryMethod).isEqualTo(selectedDeliveryMethod)
     }
@@ -762,7 +761,7 @@ class CheckoutViewModelTest {
                                 Fee(VOLUME, Amount(1.9, false)),
                                 Fee(LOCATION, Amount(2.1, false)))
         //when
-        viewModel.updateDeliveryMethod(selectedDeliveryMethod)
+        viewModel.updatePickedDeliveryMethod(selectedDeliveryMethod)
         //then
         Truth.assertThat(viewModel.totalPayable).isEqualTo(51.0)
     }

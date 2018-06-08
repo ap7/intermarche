@@ -14,6 +14,8 @@ import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
 import com.intermarche.moninter.domain.checkout.OrderRecap
+import com.intermarche.moninter.domain.coupon.CouponRepository
+import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
@@ -24,6 +26,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.delivery.getFees
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
@@ -33,10 +36,12 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import org.threeten.bp.ZonedDateTime
+import timber.log.Timber
 import java.util.Locale
 
 class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                         private val checkoutRepository: CheckoutRepository,
+                        private val couponRepository: CouponRepository,
                         private val shoppingCartSummary: ShoppingCartSummary,
                         private val shoppingCart: ShoppingCart,
                         private val userProfile: UserProfile,
@@ -229,6 +234,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
          * Shipping addresses not implemented yet
          */
         var pickedShippingAddress: UserAddress? = null
+        var useCoupons: Boolean = false
     }
 
     private fun CheckoutFormModel.toOrderPlacement() = OrderPlacement(
@@ -240,11 +246,26 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
             paymentType = paymentMethod!!.value.type,
             usingLoyalty = cashbackAmount,
             discountCode = currentBenefitCode?.code,
-            paymentCard = paymentCard)
+            paymentCard = paymentCard,
+            usedCreditNote = useCoupons)
 
     //TODO: Test
     private fun computeReductions() = cashbackAmount + (currentBenefitCode?.reductionAmount()
             ?: .0)
+
+
+    // TODO : Test
+    var userCoupons: List<StoreCoupons> = emptyList()
+
+    init {
+        userProfile.getAuthProfile()?.accountId?.let { userId ->
+            couponRepository.getCoupons(userId)
+                    .subscribeOn(ItmSchedulers.io())
+                    .observeOn(ItmSchedulers.io())
+                    .subscribe({ userCoupons = it },
+                               Timber::e)
+        }
+    }
 
 }
 

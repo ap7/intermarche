@@ -14,7 +14,7 @@ data class ShoppingCartJson(
 
 data class OrderRequestJson(@SerializedName("panier") val shoppingCart: ShoppingCartJson,
                             @SerializedName("pdv") val storeId: String,
-                            @SerializedName("utiliserAvoir") val usedCreditNote: Boolean = false,
+                            @SerializedName("utiliserAvoir") val useCoupons: Boolean = false,
                             @SerializedName("consigneLivraison") val deliveryInstruction: String?,
                             @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean = true,
                             @SerializedName("idCreneau") val slotId: Int,

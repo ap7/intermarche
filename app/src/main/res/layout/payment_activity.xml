@@ -8,7 +8,7 @@
 
         <variable
             name="viewModel"
-            type="com.intermarche.moninter.ui.checkout.PaymentViewModel"/>
+            type="com.intermarche.moninter.ui.checkout.payment.PaymentViewModel"/>
     </data>
 
     <RelativeLayout
@@ -57,6 +57,16 @@
                 <View
                     style="@style/separatorHorizontal"/>
 
+                <include
+                    layout="@layout/payment_coupon"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    bind:model="@{viewModel.coupons}"
+                    />
+
+                <View
+                    style="@style/separatorHorizontal"/>
+
                 <!-- Cashback -->
                 <include
                     android:id="@+id/payment_cashback"
@@ -96,7 +106,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_16dp"
                     android:hint="@string/payment_method_desc"
-                    app:isRequired="true"/>
+                    app:isRequired="true"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginEnd="@dimen/value_24dp"/>
 
                 <!-- PaymentCards -->
                 <include layout="@layout/payment_cards"/>

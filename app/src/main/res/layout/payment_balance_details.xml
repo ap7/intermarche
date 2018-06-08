@@ -6,7 +6,7 @@
 
         <variable
             name="paymentDetails"
-            type="com.intermarche.moninter.ui.checkout.PaymentDetailsViewModel"/>
+            type="com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel"/>
     </data>
 
     <TableLayout
@@ -53,6 +53,19 @@
                 android:gravity="end"
                 tools:text="-5 €"
                 android:text="@{paymentDetails.discount}"/>
+        </TableRow>
+
+        <TableRow
+            visible="@{paymentDetails.hasCoupon}"
+            android:layout_marginBottom="@dimen/value_4dp">
+
+            <TextView android:text="@string/payment_reduction_coupon"/>
+
+            <TextView
+                style="@style/AppTheme.TextAppearance.Reduction"
+                android:gravity="end"
+                tools:text="-7 €"
+                android:text="@{paymentDetails.couponDiscount}"/>
         </TableRow>
 
 

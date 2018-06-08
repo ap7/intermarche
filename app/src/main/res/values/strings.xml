@@ -942,5 +942,9 @@ VOTRE CARTE</item>
     <string name="account_beta_answer_questions">Répondre à nos questions</string>
     <string name="account_beta_start_tutorial">Revoir le tutoriel</string>
     <string name="account_beta_questions">Répondre à nos questions</string>
+    <string name="coupon_use_title">Utiliser mes bons d\'achat</string>
+    <string name="coupon_use_amount">%1$s disponibles</string>
+    <string name="coupon_minimum_1e"> Il doit rester minimum 1€ à payer sur votre commande après utilisation de vos bons d\'achats.</string>
+    <string name="payment_reduction_coupon">Bons d\'achat</string>
 
 </resources>

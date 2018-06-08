@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.payment
 
 import android.content.Context
 import android.support.annotation.VisibleForTesting
@@ -13,7 +13,7 @@ import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
 import com.intermarche.moninter.utils.PriceFormatter
 import java.util.Locale
 
-class PaymentDetailsViewModel(cartPrice: Double, fees: List<Fee>, cashbackValue: Double, discountValue: Double) {
+class PaymentDetailsViewModel(cartPrice: Double, fees: List<Fee>, cashbackValue: Double, discountValue: Double, couponValue: Double) {
 
     private val sortedFees = fees.associateBy { it.type }
 
@@ -26,7 +26,10 @@ class PaymentDetailsViewModel(cartPrice: Double, fees: List<Fee>, cashbackValue:
     val hasDiscount = discountValue > 0
     val discount = (-discountValue).toPriceLabel(trim0s = true)
 
-    val hasReduction = hasLoyaltyCashback || hasDiscount
+    val hasCoupon = couponValue > 0
+    val couponDiscount = (-couponValue).toPriceLabel(trim0s = true)
+
+    val hasReduction = hasLoyaltyCashback || hasDiscount || hasCoupon
 
     val hasFees = fees.isNotEmpty()
 
@@ -42,7 +45,8 @@ class PaymentDetailsViewModel(cartPrice: Double, fees: List<Fee>, cashbackValue:
     val hasFloorFees = sortedFees[LOCATION] != null
     fun getFloorFeeAmount(context: Context) = sortedFees[LOCATION]?.amount?.toLabel(context)
 
-    @VisibleForTesting val totalPrice = cartPrice + fees.sumByDouble { it.amount.value } - (cashbackValue + discountValue)
+    @VisibleForTesting
+    val totalPrice = cartPrice + fees.sumByDouble { it.amount.value } - (cashbackValue + discountValue + couponValue)
     val total = totalPrice.toPriceLabel()
 
     val isValid = totalPrice >= 1.0

@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.Menu
 import android.widget.CheckBox
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout

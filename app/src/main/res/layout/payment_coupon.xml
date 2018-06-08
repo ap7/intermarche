@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+    >
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.checkout.payment.PaymentCouponViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        visible="@{model.isShown}"
+        >
+
+        <Switch
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="@={model.isChecked}"
+            android:drawablePadding="@dimen/value_16dp"
+            android:drawableStart="@drawable/ic_coupon"
+            android:padding="@dimen/value_16dp"
+            android:text="@{model.text}"
+            android:enabled="@{model.isSwitchEnabled}"
+            tools:text="Utiliser mes bons d'achat\n1,28€ disponibles"
+            />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/AppTheme.TextAppearance.Legend"
+            android:text="@string/coupon_minimum_1e"
+            android:layout_marginLeft="@dimen/value_16dp"
+            android:layout_marginRight="@dimen/value_16dp"
+            visible="@{model.isMinimumWarningShown}"
+            android:layout_marginBottom="@dimen/value_8dp"
+            />
+    </LinearLayout>
+
+</layout>

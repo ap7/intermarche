@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteracto
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
+import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
@@ -125,5 +126,11 @@ class DomainModule {
                                    shopRepository: ShopRepository,
                                    localPreferences: LocalPreferences): GetUniversesUseCase {
         return GetUniversesUseCase(categoryRepository, shopRepository, localPreferences)
+    }
+
+    @Provides
+    @Singleton
+    fun provideComputeAvailableCouponsAmountInteractor(userProfile: UserProfile): ComputeAvailableCouponsAmountInteractor {
+        return ComputeAvailableCouponsAmountInteractor(userProfile)
     }
 }

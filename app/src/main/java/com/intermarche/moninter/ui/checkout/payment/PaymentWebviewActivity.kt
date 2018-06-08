@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.payment
 
 import android.app.Activity
 import android.content.Intent
@@ -10,6 +10,13 @@ import android.webkit.WebViewClient
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.checkout.OrderRecap
+import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
+import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.ERROR
+import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.FAIL
+import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.FAIL_SECURITY
+import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.SUCCESS
+import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.TIMEOUT
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -41,7 +48,7 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
                 when {
                     request.url.isPaymentUrl() -> {
                         viewModel.orderRecap = OrderRecap(request.url.getQueryParameter(ORDER_ID_QUERY_PARAM))
-                        setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, PaymentStatus.SUCCESS) })
+                        setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, SUCCESS) })
                         finish()
                     }
                     request.url.isCancelUrl() -> {
@@ -49,19 +56,19 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
                         finish()
                     }
                     request.url.isPaymentFailUrl() -> {
-                        setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, PaymentStatus.FAIL) })
+                        setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL) })
                         finish()
                     }
                     request.url.isPaymentFailSecurityUrl() -> {
-                        setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, PaymentStatus.FAIL_SECURITY) })
+                        setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL_SECURITY) })
                         finish()
                     }
                     request.url.isPaymentTimeoutUrl() -> {
-                        setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, PaymentStatus.TIMEOUT) })
+                        setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, TIMEOUT) })
                         finish()
                     }
                     request.url.isPaymentErrorUrl() -> {
-                        setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, PaymentStatus.ERROR) })
+                        setResult(Activity.RESULT_OK, Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, ERROR) })
                         finish()
                     }
                     else -> {

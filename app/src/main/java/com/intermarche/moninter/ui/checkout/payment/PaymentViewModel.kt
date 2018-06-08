@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.payment
 
 import android.arch.lifecycle.Lifecycle.Event
 import android.arch.lifecycle.LifecycleObserver
@@ -10,22 +10,28 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.BillingAddress
+import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.management.address.BillingUserAddressViewModel
+import com.intermarche.moninter.ui.checkout.CashbackViewModel
+import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.DiscountViewModel
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.utils.databinding.observe
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.toMaybe
+import timber.log.Timber
 
 class PaymentViewModelFactory(private val userProfile: UserProfile,
                               private val loyaltyRepository: LoyaltyRepository,
                               private val discountCodeRepository: DiscountCodeRepository,
+                              private val couponInteractor: ComputeAvailableCouponsAmountInteractor,
                               private val resources: AndroidResources) {
-    fun supply(checkoutViewModel: CheckoutViewModel) = PaymentViewModel(checkoutViewModel, userProfile, loyaltyRepository, discountCodeRepository, resources)
+    fun supply(checkoutViewModel: CheckoutViewModel) = PaymentViewModel(checkoutViewModel, userProfile, loyaltyRepository, discountCodeRepository, couponInteractor, resources)
 }
 
 class PaymentViewModel(
@@ -33,6 +39,7 @@ class PaymentViewModel(
         private val userProfile: UserProfile,
         loyaltyRepository: LoyaltyRepository,
         discountRepository: DiscountCodeRepository,
+        couponInteractor: ComputeAvailableCouponsAmountInteractor,
         resources: AndroidResources,
         val formValidator: FormValidator = FormValidator()) : ViewModel(), LifecycleObserver {
 
@@ -50,6 +57,8 @@ class PaymentViewModel(
                                      resources = resources)
 
     val paymentDetails = ObservableField<PaymentDetailsViewModel>()
+
+    val coupons = PaymentCouponViewModel(couponInteractor, resources, checkoutViewModel.form.pickedDeliveryMethod!!.accessMode)
 
     var listener: Listener? = null
 
@@ -78,7 +87,7 @@ class PaymentViewModel(
     @VisibleForTesting
     fun subscribeToCashbackChanges() {
         compositeDisposable += cashback.validatedAmount.subscribe {
-            refreshPaymentSummary()
+            refreshPaymentDetails()
             checkoutViewModel.cashbackAmount = it
         }
     }
@@ -89,13 +98,20 @@ class PaymentViewModel(
         compositeDisposable += discount.benefitCode
                 .subscribe {
                     checkoutViewModel.currentBenefitCode = it.value
-                    refreshPaymentSummary()
+                    refreshPaymentDetails()
                 }
     }
 
     @VisibleForTesting
     fun subscribeToCashbackActivationChanges() {
         compositeDisposable += cashback.isCashbackActive.observe().subscribe { listener?.onCashbackActivation(it) }
+    }
+
+    private fun subscribeToCouponChanges() {
+        compositeDisposable += coupons.validatedAmount.subscribe {
+            checkoutViewModel.form.useCoupons = it > 0.0
+            refreshPaymentDetails()
+        }
     }
 
     /* *********************************************
@@ -106,14 +122,23 @@ class PaymentViewModel(
         subscribeToCashbackChanges()
         subscribeToCashbackActivationChanges()
         subscribeToDiscountAmountChanges()
+        subscribeToCouponChanges()
     }
 
     @OnLifecycleEvent(Event.ON_RESUME)
     fun refreshPaymentSummary() {
-        cashback.maxPrefilledValue = checkoutViewModel.totalPayable - 1
+        val maxMinus1 = checkoutViewModel.totalPayable - 1
+        cashback.maxPrefilledValue = maxMinus1
+        coupons.maxValue = maxMinus1
+        coupons.allCoupons = checkoutViewModel.userCoupons
+        refreshPaymentDetails()
+    }
+
+    private fun refreshPaymentDetails() {
         paymentDetails.set(PaymentDetailsViewModel(checkoutViewModel.cartPrice, checkoutViewModel.fees,
                                                    cashback.validatedAmount.value,
-                                                   discount.validatedAmount.value))
+                                                   discount.validatedAmount.value,
+                                                   coupons.validatedAmount.value))
     }
 
 
@@ -121,6 +146,7 @@ class PaymentViewModel(
         super.onCleared()
         compositeDisposable.clear()
         cashback.onCleared()
+        coupons.onCleared()
     }
 
     /* *********************************************

@@ -20,6 +20,7 @@ import com.intermarche.moninter.data.local.cart.PersistedShoppingCart
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
 import com.intermarche.moninter.data.network.account.NetworkItmConnectService
 import com.intermarche.moninter.data.network.account.management.AccountApi
+import com.intermarche.moninter.data.network.account.management.CouponApi
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
 import com.intermarche.moninter.data.network.account.management.NetworkUserAddressesRepository
 import com.intermarche.moninter.data.network.account.signin.DirectAccessSignInService
@@ -30,6 +31,7 @@ import com.intermarche.moninter.data.network.cart.NetworkShoppingCartSyncer
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.NetworkCheckoutRepository
+import com.intermarche.moninter.data.network.coupon.NetworkCouponRepository
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
 import com.intermarche.moninter.data.network.store.StoreApi
@@ -57,6 +59,8 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.SyncedShoppingCart
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
+import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
+import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
@@ -96,8 +100,8 @@ import com.intermarche.moninter.ui.account.management.preferences.NotificationsV
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
 import com.intermarche.moninter.ui.account.signup.OptinValue
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
-import com.intermarche.moninter.ui.checkout.PaymentViewModelFactory
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
+import com.intermarche.moninter.ui.checkout.payment.PaymentViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressViewModelFactory
 import com.intermarche.moninter.ui.favourite.UsualProductsViewModelFactory
@@ -261,6 +265,12 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideCheckoutRepository(checkoutApi: CheckoutApi, cartSyncer: NetworkShoppingCartSyncer): CheckoutRepository {
         return NetworkCheckoutRepository(checkoutApi, cartSyncer)
+    }
+
+    @Provides
+    @Singleton
+    fun provideCouponRepository(couponApi: CouponApi): CouponRepository {
+        return NetworkCouponRepository(couponApi)
     }
 
     @Provides
@@ -572,8 +582,9 @@ class AppModule(private val application: Application) {
     fun providePaymentViewModelFactory(userProfile: UserProfile,
                                        loyaltyRepository: LoyaltyRepository,
                                        discountCodeRepository: DiscountCodeRepository,
+                                       couponInteractor: ComputeAvailableCouponsAmountInteractor,
                                        resources: AndroidResources): PaymentViewModelFactory {
-        return PaymentViewModelFactory(userProfile, loyaltyRepository, discountCodeRepository, resources)
+        return PaymentViewModelFactory(userProfile, loyaltyRepository, discountCodeRepository, couponInteractor, resources)
     }
 
     @Provides

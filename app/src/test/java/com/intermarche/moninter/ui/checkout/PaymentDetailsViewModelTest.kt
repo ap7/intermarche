@@ -5,6 +5,7 @@ import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.delivery.Amount
 import com.intermarche.moninter.domain.store.delivery.Fee
+import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.utils.given
 import org.junit.Before
 import org.junit.Test
@@ -38,7 +39,8 @@ class PaymentDetailsViewModelTest {
                 cartPrice = cartPrice,
                 fees = fees,
                 cashbackValue = cashback,
-                discountValue = discountCode
+                discountValue = discountCode,
+                couponValue = 0.0
         )
 
         // Then
@@ -75,7 +77,8 @@ class PaymentDetailsViewModelTest {
                 cartPrice = cartPrice,
                 fees = fees,
                 cashbackValue = cashback,
-                discountValue = discountCode
+                discountValue = discountCode,
+                couponValue = 0.0
         )
 
         // Then
@@ -114,7 +117,8 @@ class PaymentDetailsViewModelTest {
                 cartPrice = cartPrice,
                 fees = fees,
                 cashbackValue = cashback,
-                discountValue = discountCode
+                discountValue = discountCode,
+                couponValue = 0.0
         )
 
         // Then
@@ -148,7 +152,8 @@ class PaymentDetailsViewModelTest {
                 cartPrice = cartPrice,
                 fees = fees,
                 cashbackValue = cashback,
-                discountValue = discountCode
+                discountValue = discountCode,
+                couponValue = 0.0
         )
 
         // Then
@@ -168,5 +173,45 @@ class PaymentDetailsViewModelTest {
 
         assertThat(viewModel.isValid).isFalse()
     }
+
+    @Test
+    fun should_have_a_reduction_section_when_coupon_exists() {
+        // Given
+        val cartPrice = 25.0
+        val fees = emptyList<Fee>()
+        val cashback = 0.0
+        val coupon = 12.0
+
+        // When
+        val viewModel = PaymentDetailsViewModel(
+                cartPrice = cartPrice,
+                fees = fees,
+                cashbackValue = cashback,
+                discountValue = discountCode,
+                couponValue = coupon
+        )
+
+        // Then
+        assertThat(viewModel.cartTotal).isEqualTo("25,00 €")
+
+        assertThat(viewModel.hasReduction).isTrue()
+
+        assertThat(viewModel.hasLoyaltyCashback).isFalse()
+
+        assertThat(viewModel.hasCoupon).isTrue()
+        assertThat(viewModel.couponDiscount).isEqualTo("-12 €")
+
+        assertThat(viewModel.hasFees).isFalse()
+        assertThat(viewModel.hasDeliveryFees).isFalse()
+        assertThat(viewModel.hasPreparationFees).isFalse()
+        assertThat(viewModel.hasLiquidFees).isFalse()
+        assertThat(viewModel.hasFloorFees).isFalse()
+
+        assertThat(viewModel.totalPrice).isEqualTo(13.0)
+        assertThat(viewModel.total).isEqualTo("13,00 €")
+
+        assertThat(viewModel.isValid).isTrue()
+    }
+
 
 }

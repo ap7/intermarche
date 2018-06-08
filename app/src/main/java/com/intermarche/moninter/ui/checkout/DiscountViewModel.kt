@@ -125,7 +125,7 @@ class DiscountViewModel(private val userProfile: UserProfile,
     private fun onBenefitCodeValidated(benefitCode: BenefitCode) {
         isLoading.set(false)
         isAddDiscountButtonVisible.set(false)
-        isDeleteDiscountButtonVisible.set(!isAddDiscountButtonVisible.get())
+        isDeleteDiscountButtonVisible.set(true)
 
         benefitCode.run {
             when (this) {
@@ -145,7 +145,7 @@ class DiscountViewModel(private val userProfile: UserProfile,
         benefitCodeValue.set(null)
         isTypingEnabled.set(true)
         isDeleteDiscountButtonVisible.set(false)
-        isAddDiscountButtonVisible.set(!isDeleteDiscountButtonVisible.get())
+        isAddDiscountButtonVisible.set(true)
         validatedAmount.onNext(.0)
         benefitCode.onNext(empty())
     }
@@ -164,6 +164,7 @@ class DiscountViewModel(private val userProfile: UserProfile,
         currentBenefitCode?.let {
             onBenefitCodeValidated(it as BenefitCode)
             benefitCodeValue.set(it.code)
+            isTypingEnabled.set(false)
         }
     }
 

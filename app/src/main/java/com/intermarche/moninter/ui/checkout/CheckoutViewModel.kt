@@ -239,7 +239,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
             deliveryMethod = pickedDeliveryMethod!!.deliveryType,
             paymentType = paymentMethod!!.value.type,
             usingLoyalty = cashbackAmount,
-            discountCode = currentBenefitCode?.id,
+            discountCode = currentBenefitCode?.code,
             paymentCard = paymentCard)
 
     //TODO: Test

@@ -23,6 +23,7 @@ import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import com.intermarche.moninter.ui.store.delivery.Data as CheckoutData
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
@@ -40,6 +41,8 @@ class PaymentViewModelTest {
         MockitoAnnotations.initMocks(this)
         ItmSchedulers.initForTests()
         given(userProfile.observeAccount()).willReturn(Observable.empty())
+        given(checkoutViewModel.form).willReturn(CheckoutViewModel.CheckoutFormModel(mock(), null, mock())
+                                                         .apply { pickedDeliveryMethod = CheckoutData().domain.drive24Option })
         viewModel = PaymentViewModel(checkoutViewModel = checkoutViewModel,
                                      userProfile = userProfile,
                                      loyaltyRepository = loyaltyRepository,

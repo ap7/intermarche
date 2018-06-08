@@ -11,7 +11,6 @@ import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.formatQuantity
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
-import com.intermarche.moninter.core.toMeasureUnit
 import com.intermarche.moninter.core.toStatusColorRes
 import com.intermarche.moninter.core.toStatusLabel
 import com.intermarche.moninter.domain.order.OrderPlaced
@@ -38,7 +37,7 @@ class OrderViewManager(private val view: RecyclerView,
                        onCancelOrderClicked: (orderNumber: String) -> Unit,
                        onAddReminderClicked: (order: OrderPlaced) -> Unit,
                        onDisplayInvoiceClicked: (invoiceUrl: String) -> Unit
-                       ) {
+) {
 
     private val orderAdapter by unsafeLazy {
         ArrayAdapter<Item>(MixedDelegate(
@@ -139,7 +138,7 @@ internal fun OrderPlaced.toCreationDateTimeLabel(locale: Locale = Locale.getDefa
 }
 
 fun OrderPlaced.Item.getQuantityLabel(locale: Locale): String = when (type) {
-    Product.ProductType.PVI -> formatQuantity(resolveQuantity(firstQuantityIncrement, quantityIncrement, quantityIncrementCount), type, type.toMeasureUnit(), locale)
+    Product.ProductType.PVI -> formatQuantity(resolveQuantity(firstQuantityIncrement, quantityIncrement, quantityIncrementCount), type, locale)
     Product.ProductType.PPV, Product.ProductType.PUV, Product.ProductType.PUP, Product.ProductType.PU -> quantityIncrementCount.toString()
 }
 

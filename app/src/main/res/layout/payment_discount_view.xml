@@ -15,8 +15,6 @@
     <android.support.constraint.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
         android:paddingBottom="@dimen/value_16dp"
         android:paddingTop="@dimen/value_16dp">
 
@@ -82,7 +80,6 @@
         <TextView
             android:id="@+id/payment_discount_code_valid_text"
             visible="@{model.isValidDiscountMessageVisible}"
-            whenNotVisible='@{"gone"}'
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:drawablePadding="@dimen/value_4dp"

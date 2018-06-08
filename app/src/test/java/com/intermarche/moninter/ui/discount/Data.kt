@@ -7,26 +7,24 @@ import com.intermarche.moninter.utils.now
 
 class Data {
 
-    val discountBenefit = BenefitCode.DiscountBenefit(id = 12,
-                                                      code = "benefit1",
-                                                      termsOfUse = TermsOfUse(accessMode = TermsOfUse.AccessMode.ALL),
+    val discountBenefit = BenefitCode.DiscountBenefit(code = "benefit1",
                                                       startDate = now(),
                                                       endDate = now(),
-                                                      deferredDiscountEndDate = null,
                                                       label = "A discount code",
                                                       minCartAmount = 10.0,
+                                                      termsOfUse = TermsOfUse(accessMode = TermsOfUse.AccessMode.ALL),
+                                                      isImmediate = true,
+                                                      deferredDiscountEndDate = null,
                                                       discountAmount = 5.0,
-                                                      type = Type.AMOUNT,
-                                                      isImmediate = true)
+                                                      type = Type.AMOUNT)
 
-    val giftBenefit = BenefitCode.GiftBenefit(id = 12,
-                                              code = "benefit2",
-                                              termsOfUse = TermsOfUse(accessMode = TermsOfUse.AccessMode.ALL),
+    val giftBenefit = BenefitCode.GiftBenefit(code = "benefit2",
                                               startDate = now(),
                                               endDate = now(),
-                                              description = "A teddy bear",
                                               label = "A discount code",
-                                              minCartAmount = 10.0)
+                                              minCartAmount = 10.0,
+                                              termsOfUse = TermsOfUse(accessMode = TermsOfUse.AccessMode.ALL),
+                                              description = "A teddy bear")
 }
 
 

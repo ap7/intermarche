@@ -11,29 +11,27 @@ internal fun DiscountCodeResponse.toDiscountCode(): BenefitCode {
         "EURO",
         "POURCENTAGE" -> {
             val isImmediate: Boolean = deferredDiscountEndDate == null
-            BenefitCode.DiscountBenefit(id = id?.let { it } ?: 0,
-                                        code = code,
-                                        termsOfUse = termsOfUse?.toTermsOfUse()
-                                                ?: TermsOfUse(accessMode = TermsOfUse.AccessMode.ALL),
+            BenefitCode.DiscountBenefit(code = code,
                                         startDate = startDate,
                                         endDate = endDate,
-                                        deferredDiscountEndDate = deferredDiscountEndDate,
                                         label = label,
                                         minCartAmount = minCartAmount?.let { it } ?: 0.0,
+                                        termsOfUse = termsOfUse?.toTermsOfUse()
+                                                ?: TermsOfUse(accessMode = TermsOfUse.AccessMode.ALL),
+                                        isImmediate = isImmediate,
+                                        deferredDiscountEndDate = deferredDiscountEndDate,
                                         discountAmount = discountAmount?.let { it } ?: 0.0,
-                                        type = type.toType(),
-                                        isImmediate = isImmediate)
+                                        type = type.toType())
         }
-        "CADEAU" -> BenefitCode.GiftBenefit(id = id?.let { it } ?: 0,
-                                            code = code,
-                                            termsOfUse = termsOfUse?.toTermsOfUse()
-                                                    ?: TermsOfUse(accessMode = TermsOfUse.AccessMode.ALL),
+        "CADEAU" -> BenefitCode.GiftBenefit(code = code,
                                             startDate = startDate,
                                             endDate = endDate,
-                                            description = description?.let { it }
-                                                    ?: "Un cadeau offert", //TODO: To delete - Default value due to uncertainty of service interface contract
                                             label = label,
-                                            minCartAmount = minCartAmount?.let { it } ?: 0.0)
+                                            minCartAmount = minCartAmount?.let { it } ?: 0.0,
+                                            termsOfUse = termsOfUse?.toTermsOfUse()
+                                                    ?: TermsOfUse(accessMode = TermsOfUse.AccessMode.ALL), //TODO: To delete - Default value due to uncertainty of service interface contract
+                                            description = description?.let { it }
+                                                    ?: "Un cadeau offert")
         else -> throw IllegalArgumentException("Discount code not known $this")
     }
 }

@@ -22,6 +22,7 @@ import com.intermarche.moninter.ui.checkout.PaymentStatus.ERROR
 import com.intermarche.moninter.ui.checkout.PaymentStatus.FAIL
 import com.intermarche.moninter.ui.checkout.PaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.ui.checkout.PaymentStatus.TIMEOUT
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -222,6 +223,10 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
 
         override fun onEditBillingAddress(address: BillingAddress) {
             goTo(AccountEditBillingAddressActivity.createIntent(this@PaymentActivity, address), EDIT_ADDRESS_REQUEST_CODE)
+        }
+
+        override fun onRequestTermsOfSale(url: String) {
+            openCustomTab(url)
         }
     }
 }

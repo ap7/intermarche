@@ -6,6 +6,7 @@ import android.arch.lifecycle.OnLifecycleEvent
 import android.arch.lifecycle.ViewModel
 import android.databinding.ObservableField
 import android.support.annotation.VisibleForTesting
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.BillingAddress
@@ -54,6 +55,11 @@ class PaymentViewModel(
 
     //TODO : Check if we have proper feedback to user on why validation failed for the cases cashback.isValid() == false and paymentDetails.get().isValid == false
     fun validate(): Boolean = formValidator.validateForm() && cashback.isValid() && paymentDetails.get().isValid
+
+    fun showTermsOfSale() {
+        val storeId = userProfile.getAccount()?.storeId ?: return
+        listener?.onRequestTermsOfSale("${BuildConfig.TOS_BASE_URL}/$storeId")
+    }
 
     /* *********************************************
      * Internal
@@ -124,5 +130,6 @@ class PaymentViewModel(
     interface Listener {
         fun onEditBillingAddress(address: BillingAddress)
         fun onCashbackActivation(isActive: Boolean)
+        fun onRequestTermsOfSale(url: String)
     }
 }

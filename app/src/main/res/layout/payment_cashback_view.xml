@@ -74,13 +74,13 @@
                 android:text="@={model.usedAmount}"
                 tools:text="3,14 €"
                 />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/cashback_maximum_value"/>
-
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/cashback_maximum_value"/>
+
     </LinearLayout>
 
 </layout>

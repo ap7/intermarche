@@ -28,6 +28,7 @@ internal fun ProductJson.toProduct(): Product {
     val hasUnitDiscount = benefits.isNotEmpty() && benefits.all { it.isDiscount && (it as Discount).unitAmount != null }
     val initialPrice = if (hasUnitDiscount) strikethroughPrice!! else price
     val productType = type.toType()
+    val quantityIncrement = if (productType != PVI) 1 else pviIncrement
     return Product(ean13 = ean13,
                    brand = brand.nullIfEmpty(),
                    label = label,
@@ -36,8 +37,8 @@ internal fun ProductJson.toProduct(): Product {
                    initialPrice = initialPrice,
                    pricePerUnit = pricePerUnit,
                    firstQuantityIncrement = (minWeight
-                           ?: 0).let { if (it == 0 || productType != PVI) pviIncrement else it },
-                   quantityIncrement = pviIncrement,
+                           ?: 0).let { if (it == 0 || productType != PVI) quantityIncrement else it },
+                   quantityIncrement = quantityIncrement,
                    maxQuantityIncrementCount = maxAmount,
                    stock = stock,
                    type = productType,

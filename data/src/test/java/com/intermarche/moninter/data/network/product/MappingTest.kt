@@ -20,11 +20,13 @@ class MappingTest {
     }
 
     @Test
-    fun should_map_productjson_with_0_min_amount_to_product_with_min_quantity_equal_to_pvi_increment() {
+    fun should_map_productjson_with_0_min_amount_to_product_with_min_quantity_equal_to_pviincrement() {
         // Given
-        val json = data.json.product.copy(minWeight = 0,
+        val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PVI", ""),
+                                          minWeight = 0,
                                           pviIncrement = 6)
-        val expected = data.domain.puProduct.copy(firstQuantityIncrement = 6,
+        val expected = data.domain.puProduct.copy(type = Product.ProductType.PVI,
+                                                  firstQuantityIncrement = 6,
                                                   quantityIncrement = 6)
         // When
         val product = json.toProduct()
@@ -33,11 +35,58 @@ class MappingTest {
     }
 
     @Test
-    fun should_map_productjson_with_null_min_amount_to_product_with_min_quantity_equal_to_pvi_increment() {
+    fun should_mapping_not_affect_pvi_products_pviincrement() {
         // Given
-        val json = data.json.product.copy(minWeight = null,
+        val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PVI", ""), pviIncrement = 200)
+        val expected = data.domain.puProduct.copy(type = Product.ProductType.PVI, quantityIncrement = 200)
+        // When
+        val product = json.toProduct()
+        // Then
+        Truth.assertThat(product).isEqualTo(expected)
+    }
+
+
+    @Test
+    fun should_map_pup_product_with_pviincrement_different_of_1_to_quantity_increment_1() {
+        // Given
+        val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PUP", ""), pviIncrement = 200)
+        val expected = data.domain.puProduct.copy(type = Product.ProductType.PUP, quantityIncrement = 1)
+        // When
+        val product = json.toProduct()
+        // Then
+        Truth.assertThat(product).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_map_ppv_product_with_pviincrement_different_of_1_to_quantity_increment_1() {
+        // Given
+        val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PPV", ""), pviIncrement = 200)
+        val expected = data.domain.puProduct.copy(type = Product.ProductType.PPV, quantityIncrement = 1)
+        // When
+        val product = json.toProduct()
+        // Then
+        Truth.assertThat(product).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_map_puv_product_with_pviincrement_different_of_1_to_quantity_increment_1() {
+        // Given
+        val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PUV", ""), pviIncrement = 200)
+        val expected = data.domain.puProduct.copy(type = Product.ProductType.PUV, quantityIncrement = 1)
+        // When
+        val product = json.toProduct()
+        // Then
+        Truth.assertThat(product).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_map_productjson_with_null_min_amount_to_product_with_min_quantity_equal_to_pviincrement() {
+        // Given
+        val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PVI", ""),
+                                          minWeight = null,
                                           pviIncrement = 6)
-        val expected = data.domain.puProduct.copy(firstQuantityIncrement = 6,
+        val expected = data.domain.puProduct.copy(type = Product.ProductType.PVI,
+                                                  firstQuantityIncrement = 6,
                                                   quantityIncrement = 6)
         // When
         val product = json.toProduct()
@@ -121,10 +170,10 @@ class MappingTest {
         // Given
         val json = data.json.product.copy(type = ProductJson.ProductTypeJson("PU", ""),
                                           minWeight = 150,
-                                          pviIncrement = 3)
+                                          pviIncrement = 1)
         val expected = data.domain.puProduct.copy(type = Product.ProductType.PU,
-                                                  firstQuantityIncrement = 3,
-                                                  quantityIncrement = 3)
+                                                  firstQuantityIncrement = 1,
+                                                  quantityIncrement = 1)
         // When
         val product = json.toProduct()
         // Then

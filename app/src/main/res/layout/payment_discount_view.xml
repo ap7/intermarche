@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="com.intermarche.moninter.ui.checkout.DiscountViewModel"/>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.checkout.DiscountViewModel"/>
+    </data>
+
+    <android.support.constraint.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/value_16dp"
+        android:paddingTop="@dimen/value_16dp">
+
+        <ImageView
+            android:id="@+id/payment_discount_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:padding="@dimen/value_16dp"
+            android:src="@drawable/ic_discount_code"
+            app:layout_constraintStart_toStartOf="parent"/>
+
+
+        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+            android:id="@+id/payment_discount_text_input"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:errorRes="@{model.error}"
+            app:errorText="@{model.benefitCodeError}"
+            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+            app:isRequired="false"
+            app:layout_constraintEnd_toStartOf="@id/payment_discount_add_button"
+            app:layout_constraintStart_toEndOf="@id/payment_discount_icon">
+
+            <android.support.design.widget.TextInputEditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:enabled="@{model.isTypingEnabled}"
+                android:hint="@string/payment_discount_code_title"
+                android:inputType="text"
+                android:onTextChanged="@{(text, start, before, count) -> model.onDiscountCodeChanged(count)}"
+                android:text="@={model.benefitCodeValue}"
+                android:textAppearance="@style/AppTheme.TextAppearance.Black"
+                tools:text="12345678"/>
+
+        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+
+        <com.intermarche.moninter.ui.widget.LoadingButton
+            android:id="@+id/payment_discount_add_button"
+            style="@style/AppTheme.Button.Loading.Borderless"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:enabled="@{model.isAddDiscountButtonActive}"
+            android:onClick="@{() -> model.validateDiscountCode()}"
+            android:padding="@dimen/value_16dp"
+            android:text="@string/add"
+            app:layout_constraintEnd_toStartOf="@id/payment_discount_delete_button"
+            app:loading="@{model.isLoading}"
+            app:visible="@{model.isAddDiscountButtonVisible}"/>
+
+        <Button
+            android:id="@+id/payment_discount_delete_button"
+            style="@style/AppTheme.Button.Borderless"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> model.deleteDiscountCode()}"
+            android:padding="@dimen/value_16dp"
+            android:text="@string/delete"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:visible="@{model.isDeleteDiscountButtonVisible}"/>
+
+        <TextView
+            android:id="@+id/payment_discount_code_valid_text"
+            visible="@{model.isValidDiscountMessageVisible}"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/value_4dp"
+            android:drawableStart="@drawable/ic_check_valid"
+            android:text="@{model.validBenefitMessage}"
+            android:textAppearance="@style/AppTheme.TextAppearance.Reduction"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/payment_discount_text_input"
+            app:layout_constraintTop_toBottomOf="@id/payment_discount_text_input"
+            tools:text="5 € offerts dès 70 € d'achats"/>
+
+    </android.support.constraint.ConstraintLayout>
+
+</layout>

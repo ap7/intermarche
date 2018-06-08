@@ -30,6 +30,7 @@ class MappingTest {
                                                     storeId = "storeId",
                                                     deliveryInstruction = "instructions",
                                                     slotId = 1234,
+                                                    usingLoyalty = 0.0,
                                                     smsInfos = OrderRequestJson.SmsInfosJson(true, "0712985212"),
                                                     deliveryMethodId = Store.AccessMode.DRIVE.value,
                                                     paymentOptionId = "BORNE",
@@ -49,6 +50,7 @@ class MappingTest {
                                                     deliveryInstruction = "instructions",
                                                     slotId = 1234,
                                                     smsInfos = null,
+                                                    usingLoyalty = 0.0,
                                                     deliveryMethodId = Store.AccessMode.DRIVE.value,
                                                     paymentOptionId = "BORNE",
                                                     orderTypeId = "COMMANDE")

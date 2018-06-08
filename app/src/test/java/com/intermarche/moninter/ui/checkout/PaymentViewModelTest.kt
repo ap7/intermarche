@@ -1,13 +1,16 @@
 package com.intermarche.moninter.ui.checkout
 
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.Data.onlineAccount
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
@@ -16,12 +19,18 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
-import org.mockito.junit.MockitoJUnitRunner
+import org.mockito.MockitoAnnotations
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import com.intermarche.moninter.ui.store.delivery.Data as CheckoutData
 
-@RunWith(MockitoJUnitRunner::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class PaymentViewModelTest {
 
     @Mock private lateinit var loyaltyRepository: LoyaltyRepository
+    @Mock private lateinit var discountViewModel: DiscountCodeRepository
     @Mock private lateinit var userProfile: UserProfile
     @Mock private lateinit var checkoutViewModel: CheckoutViewModel
     @Mock private lateinit var validator: FormValidator
@@ -29,9 +38,17 @@ class PaymentViewModelTest {
 
     @Before
     fun setUp() {
+        MockitoAnnotations.initMocks(this)
         ItmSchedulers.initForTests()
         given(userProfile.observeAccount()).willReturn(Observable.empty())
-        viewModel = PaymentViewModel(checkoutViewModel, userProfile, loyaltyRepository, validator)
+        given(checkoutViewModel.form).willReturn(CheckoutViewModel.CheckoutFormModel(mock(), null, mock())
+                                                         .apply { pickedDeliveryMethod = CheckoutData().domain.drive24Option })
+        viewModel = PaymentViewModel(checkoutViewModel = checkoutViewModel,
+                                     userProfile = userProfile,
+                                     loyaltyRepository = loyaltyRepository,
+                                     discountRepository = discountViewModel,
+                                     formValidator = validator,
+                                     resources = AndroidResources(RuntimeEnvironment.application))
     }
 
     @Test

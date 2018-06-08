@@ -244,7 +244,7 @@ class Data {
                                             slotId = 1234,
                                             smsInfos = smsInfos,
                                             usingLoyalty = 0.0,
-                                            discountId = 0,
+                                            discountCode = null,
                                             nif = null,
                                             deliveryMethod = "DRIVE",
                                             orderTypeId = "COMMANDE",

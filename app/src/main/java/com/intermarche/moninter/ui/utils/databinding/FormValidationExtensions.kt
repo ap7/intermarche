@@ -28,5 +28,22 @@ fun setValidator(view: OptionalSpinner, validator: Field<*>?) {
 
 @BindingAdapter("errorRes")
 fun setError(view: TextInputLayout, resId: Int) {
-    view.error = if (resId == 0) null else view.resources.getString(resId)
+    if (resId == 0) {
+        view.isErrorEnabled = false
+        view.error = null
+    } else {
+        view.isErrorEnabled = true
+        view.error = view.resources.getString(resId)
+    }
+}
+
+@BindingAdapter("errorText")
+fun setError(view: TextInputLayout, text: CharSequence?) {
+    if (text != null && text.isNotBlank()) {
+        view.isErrorEnabled = true
+        view.error = text
+    } else {
+        view.isErrorEnabled = false
+        view.error = null
+    }
 }

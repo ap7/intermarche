@@ -14,6 +14,7 @@ import com.intermarche.moninter.data.network.account.signin.SignInApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
+import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
@@ -210,6 +211,15 @@ class NetworkModule {
         return buildRetrofit(okHttpClient = okHttpClient,
                              baseUrl = urlEnvConfig.ordersPlacedApiBaseUrl,
                              gsonConverterFactory = gsonConverterFactory).create(OrdersPlacedApi::class.java)
+
+    }
+
+    @Provides
+    @Singleton
+    fun provideDicountCodeApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): DiscountCodeApi {
+        return buildRetrofit(okHttpClient = okHttpClient,
+                             baseUrl = urlEnvConfig.ordersPlacedApiBaseUrl,
+                             gsonConverterFactory = gsonConverterFactory).create(DiscountCodeApi::class.java)
 
     }
 }

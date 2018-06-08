@@ -57,6 +57,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.cart.SyncedShoppingCart
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
+import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
@@ -568,8 +569,11 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun providePaymentViewModelFactory(userProfile: UserProfile, loyaltyRepository: LoyaltyRepository): PaymentViewModelFactory {
-        return PaymentViewModelFactory(userProfile, loyaltyRepository)
+    fun providePaymentViewModelFactory(userProfile: UserProfile,
+                                       loyaltyRepository: LoyaltyRepository,
+                                       discountCodeRepository: DiscountCodeRepository,
+                                       resources: AndroidResources): PaymentViewModelFactory {
+        return PaymentViewModelFactory(userProfile, loyaltyRepository, discountCodeRepository, resources)
     }
 
     @Provides

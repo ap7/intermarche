@@ -52,3 +52,12 @@ object PriceFormatter {
         }
     }
 }
+//TODO: Test
+fun Double.formatPrice(locale: Locale = Locale.getDefault(),
+                       currency: Currency = com.intermarche.moninter.core.currency,
+                       round: Boolean = false) = PriceFormatter.format(
+        locale = locale,
+        currency = currency,
+        price = this,
+        round = round
+)

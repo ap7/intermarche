@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.store.delivery
 
-import android.support.v7.widget.DividerItemDecoration
-import android.support.v7.widget.LinearLayoutManager
+import android.support.v7.widget.GridLayoutManager
+import android.support.v7.widget.GridLayoutManager.SpanSizeLookup
 import android.support.v7.widget.RecyclerView
 import android.view.View
 import android.widget.TextView
@@ -34,8 +34,14 @@ class TimeSlotsView(private val view: RecyclerView,
 
     init {
         view.apply {
-            layoutManager = LinearLayoutManager(context)
-            addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
+            layoutManager = GridLayoutManager(context, 3).apply {
+                spanSizeLookup = object : SpanSizeLookup() {
+                    override fun getSpanSize(position: Int): Int = when (adapter.getItemViewType(position)) {
+                        R.id.type_delivery_slot_item -> 1
+                        else -> 3
+                    }
+                }
+            }
         }
         setData(days)
     }

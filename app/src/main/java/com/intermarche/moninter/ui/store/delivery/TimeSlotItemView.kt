@@ -4,6 +4,7 @@ import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 
 class TimeSlotItemView(override val view: View) : ViewHolderDelegate<UiTimeSlotItem> {
@@ -18,6 +19,8 @@ class TimeSlotItemView(override val view: View) : ViewHolderDelegate<UiTimeSlotI
                 text = item.fees
                 show()
             }
+        } else {
+            timeSlotFeesView.go()
         }
     }
 }

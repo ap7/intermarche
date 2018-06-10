@@ -10,10 +10,9 @@ import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.unsafeLazy
 
-open class DeliveryTabViewManager(private val view: View,
-                                  private val slotInfoView: SlotInfoView,
-                                  protected val emptyView: EmptyDeliveryView,
-                                  private val storeInfoViewManager: StoreInfoViewManager? = null) {
+open class CheckoutRecapViewManager(private val view: View,
+                                    private val slotInfoView: SlotInfoView,
+                                    private val storeInfoViewManager: StoreInfoViewManager? = null) {
 
     protected val subtitleView by unsafeLazy { view.findViewById<TextView>(R.id.delivery_title) }
     protected val filledViewGroup by unsafeLazy { view.findViewById<Group>(R.id.delivery_filled_view_group) }
@@ -36,6 +35,5 @@ open class DeliveryTabViewManager(private val view: View,
 
     fun showEmptyView() {
         filledViewGroup.go()
-        emptyView.show()
     }
 }

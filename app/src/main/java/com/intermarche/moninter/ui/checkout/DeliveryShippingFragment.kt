@@ -35,7 +35,7 @@ class DeliveryShippingFragment : Fragment() {
 
     private lateinit var shippingViewModel: CheckoutShippingAddressViewModel
 
-    private lateinit var viewManager: DeliveryTabViewManager
+    private lateinit var viewManager: CheckoutRecapViewManager
 
     private val disposable = CompositeDisposable()
 
@@ -67,14 +67,14 @@ class DeliveryShippingFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewManager = DeliveryTabViewManager(view = view,
-                                             slotInfoView = SlotInfoView(view.findViewById(R.id.delivery_time_slot_detail),
-                                                                         viewModel.shippingDeliveryMethod!!) {
-                                                 startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.SHIPPING),
-                                                                        SLOT_PICKER_REQUEST_CODE)
-                                             },
-                                             emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
-                                                                           R.drawable.img_shipping, viewModel.shippingDeliveryMethod!!.minAmountLabel()))
+/*        viewManager = CheckoutRecapViewManager(view = view,
+                                               slotInfoView = SlotInfoView(view.findViewById(R.id.delivery_time_slot_detail),
+                                                                           viewModel.shippingDeliveryMethod!!,
+                                                                           {
+                                                                               startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.SHIPPING),
+                                                                                                      SLOT_PICKER_REQUEST_CODE)
+                                                                           }
+                                               ))*/
 
         if (viewModel.isShippingEmptyState) {
             viewManager.showEmptyView()

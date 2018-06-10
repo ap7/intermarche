@@ -21,11 +21,11 @@ import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.text
 import javax.inject.Inject
 
-class CheckoutInstructionsActivity : CheckoutFlowActivity(R.layout.checkout_instructions_activity) {
+class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activity) {
 
     companion object {
         const val PAYMENT_REQUEST_CODE = 1602
-        fun createIntent(source: Context) = source.intentFor<CheckoutInstructionsActivity>()
+        fun createIntent(source: Context) = source.intentFor<CheckoutRecapActivity>()
     }
 
     private val instructionsInputLayout by bindView<FormTextInputLayout>(R.id.checkout_instructions_msg_input_layout)
@@ -35,6 +35,7 @@ class CheckoutInstructionsActivity : CheckoutFlowActivity(R.layout.checkout_inst
     private val formValidator = FormValidator()
 
     @Inject override lateinit var viewModel: CheckoutViewModel
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
@@ -46,6 +47,15 @@ class CheckoutInstructionsActivity : CheckoutFlowActivity(R.layout.checkout_inst
         initCheckoutFooter(actionNameResource = R.string.delivery_cart_footer_next_action,
                            isDisplayingCartSummary = true) { validateInstructions() }
 
+        if (savedInstanceState == null) {
+            supportFragmentManager.beginTransaction()
+                    .add(R.id.checkout_recap_container, CheckoutRecapFragment.newInstance())
+                    .commit()
+        }
+//        initView()
+    }
+
+    private fun initView() {
         instructionsInputLayout.apply {
             text = viewModel.form.checkoutInstructions
             textChangeListener = viewModel.form::checkoutInstructions::set

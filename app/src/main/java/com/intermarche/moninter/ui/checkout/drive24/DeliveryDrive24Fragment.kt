@@ -63,15 +63,18 @@ class DeliveryDrive24Fragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewManager = DeliveryTabDrive24ViewManager(view = view,
+       /* viewManager = DeliveryTabDrive24ViewManager(view = view,
                                                     storeInfoViewManager = StoreInfoViewManager(view),
                                                     slotInfoView = SlotInfoView(view.findViewById(R.id.delivery_time_slot_detail),
-                                                                                viewModel.drive24DeliveryMethod!!) {
-                                                        startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.DRIVE24),
-                                                                               SLOT_PICKER_REQUEST_CODE)
-                                                    },
+                                                                                ,
+                                                                                viewModel.drive24DeliveryMethod!!,
+                                                                                {
+                                                                                    startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.DRIVE24),
+                                                                                                           SLOT_PICKER_REQUEST_CODE)
+                                                                                },
+                                                                                ),
                                                     emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
-                                                                                  R.drawable.img_drive24, viewModel.drive24DeliveryMethod!!.minAmountLabel()))
+                                                                                  R.drawable.img_drive24, viewModel.drive24DeliveryMethod!!.minAmountLabel()))*/
 
         if (viewModel.isDrive24EmptyState) {
             viewManager.showEmptyView()

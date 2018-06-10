@@ -25,7 +25,7 @@ class DeliveryPickupFragment : Fragment() {
     @Inject lateinit var viewModel: CheckoutViewModel
     @Inject lateinit var tagManager: TagManager
 
-    private lateinit var viewManager: DeliveryTabViewManager
+    private lateinit var viewManager: CheckoutRecapViewManager
 
     private val disposable = CompositeDisposable()
 
@@ -46,15 +46,15 @@ class DeliveryPickupFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewManager = DeliveryTabViewManager(view = view,
-                                             storeInfoViewManager = StoreInfoViewManager(view),
-                                             slotInfoView = SlotInfoView(view.findViewById(R.id.delivery_time_slot_detail),
-                                                                         viewModel.pickupDeliveryMethod!!) {
-                                                 startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.PICKUP),
-                                                                        SLOT_PICKER_REQUEST_CODE)
-                                             },
-                                             emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
-                                                                           R.drawable.img_pickup, viewModel.pickupDeliveryMethod!!.minAmountLabel()))
+     /*   viewManager = CheckoutRecapViewManager(view = view,
+                                               slotInfoView = SlotInfoView(view.findViewById(R.id.delivery_time_slot_detail),
+                                                                           viewModel.pickupDeliveryMethod!!,
+                                                                           {
+                                                                               startActivityForResult(DeliverySlotPickerActivity.createIntent(activity, Store.AccessMode.PICKUP),
+                                                                                                      SLOT_PICKER_REQUEST_CODE)
+                                                                           },
+                                               ),
+                                               storeInfoViewManager = StoreInfoViewManager(view))*/
 
         if (viewModel.isPickupEmptyState) {
             viewManager.showEmptyView()

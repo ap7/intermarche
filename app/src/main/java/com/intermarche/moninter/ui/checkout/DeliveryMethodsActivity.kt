@@ -4,7 +4,6 @@ import android.content.Context
 import android.os.Bundle
 import android.support.v4.app.DialogFragment
 import android.support.v7.app.AlertDialog
-import android.util.Log
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
@@ -14,7 +13,8 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import javax.inject.Inject
 
-class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_activity), DeliverySlotsDrive24Fragment.Callbacks,
+class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_activity),
+        DeliverySlotsDrive24Fragment.Callbacks,
         DeliverySlotsFragment.Callbacks {
 
     companion object {
@@ -78,7 +78,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         val deliveryMethod = viewModel.sortedDeliveryMethodList[layoutManager.activeTabIndex]
         val validationResult = viewModel.validateDeliveryMethod(deliveryMethod.accessMode)
         if (validationResult.value) {
-            goTo(CheckoutInstructionsActivity.createIntent(this@DeliveryMethodsActivity), INSTRUCTIONS_REQUEST_CODE)
+            goTo(CheckoutRecapActivity.createIntent(this@DeliveryMethodsActivity), INSTRUCTIONS_REQUEST_CODE)
         } else {
             dialog = showAlertDialog {
                 setTitle(R.string.delivery_fragment_validation_err_dialog_title)
@@ -101,7 +101,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
         val deliveryMethod = viewModel.sortedDeliveryMethodList[layoutManager.activeTabIndex]
         viewModel.updateSlot(deliveryMethod, item.slot)
 
-        goTo(CheckoutInstructionsActivity.createIntent(this@DeliveryMethodsActivity), INSTRUCTIONS_REQUEST_CODE)
+        goTo(CheckoutRecapActivity.createIntent(this@DeliveryMethodsActivity), INSTRUCTIONS_REQUEST_CODE)
     }
 
 

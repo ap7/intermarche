@@ -7,12 +7,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendMinimumOrderDeliveryMethodMessageView
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsView
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
+import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.utils.injector
 import org.threeten.bp.ZonedDateTime
 import javax.inject.Inject
@@ -25,7 +27,7 @@ open class DeliverySlotsFragment : Fragment() {
 
     @Inject lateinit var tagManager: TagManager
 
-    protected lateinit var viewManager: DeliverySlotsViewManager
+    private lateinit var viewManager: DeliverySlotsViewManager
 
     private var callbacks: Callbacks? = null
 
@@ -101,9 +103,4 @@ open class DeliverySlotsFragment : Fragment() {
 
 }
 
-private fun DeliveryMethod.toImage() = when (accessMode) {
-    Store.AccessMode.DRIVE -> R.drawable.img_drive
-    Store.AccessMode.DRIVE24 -> R.drawable.img_drive24
-    Store.AccessMode.PICKUP -> R.drawable.img_pickup
-    Store.AccessMode.SHIPPING -> R.drawable.img_shipping
-}
+private fun DeliveryMethod.toImage() = accessMode.toImageRes()

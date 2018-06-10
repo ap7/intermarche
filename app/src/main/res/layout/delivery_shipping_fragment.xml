@@ -92,7 +92,6 @@
                 android:layout_width="0dp"
                 android:layout_height="@dimen/value_48dp"
                 android:background="@drawable/bg_section"
-                android:text="@string/delivery_fragment_slots_title"
                 android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

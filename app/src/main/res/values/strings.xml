@@ -146,6 +146,12 @@
     <string name="checkout_instructions_tel_hint">Numéro de téléphone portable</string>
     <string name="checkout_instructions_title">Mes instructions</string>
 
+    <string name="checkout_recap_slots_picked_slot">%1$s • %2$s</string>
+    <string name="checkout_recap_slots_title">Mode de retrait</string>
+    <string name="checkout_recap_store_title">Point de vente</string>
+    <string name="checkout_recap_phone_notification_header">Confirmation de préparation</string>
+    <string name="checkout_recap_phone_notification">M\’envoyer un message quand ma commande est prête</string>
+
     <string name="checkout_sign_up_success_action">Me connecter</string>
     <string name="checkout_sign_up_success_message">Une fois que vous aurez activé votre compte, cliquez sur le bouton ci-dessous.</string>
 
@@ -160,7 +166,6 @@
     <string name="delivery_drive_fragment_desc">Vos courses chargées dans le coffre de votre véhicule en moins de 5 minutes.</string>
     <string name="delivery_drive_fragment_subtitle">Rapide\u00a0!</string>
     <string name="delivery_drive_fragment_title">@string/delivery_access_mode_drive</string>
-    <string name="delivery_drive_fragment_store_header">@string/delivery_fragment_store_title</string>
     <string name="delivery_drive24_cumbersome_recap_description">Le Drive 24 ne permet pas de délivrer certains articles de votre panier</string>
     <string name="delivery_drive24_cumbersome_recap_delete_button">Supprimer les articles</string>
     <string name="delivery_drive24_cumbersome_recap_delete_dialog_msg">Après avoir cliqué sur supprimer, vous serez redirigé vers votre panier.</string>
@@ -176,11 +181,7 @@
     <string name="delivery_empty_state_msg">Veuillez compléter votre panier ou choisir un autre mode de retrait.</string>
     <string name="delivery_fragment_address_title">Adresse de livraison</string>
     <string name="delivery_fragment_full_title">%1$s - %2$s</string>
-    <string name="delivery_fragment_slots_desc">Sélectionnez votre créneau de retrait</string>
-    <string name="delivery_fragment_slots_first_slot">Prochain créneau disponible\u00a0: \n%1$s à %2$s</string>
-    <string name="delivery_fragment_slots_picked_slot">%1$s • %2$s</string>
-    <string name="delivery_fragment_slots_title">Créneau</string>
-    <string name="delivery_fragment_store_title">Magasin</string>
+
     <string name="delivery_fragment_validation_err_address">Veuillez préciser votre adresse de livraison</string>
     <string name="delivery_fragment_validation_err_dialog_ok">@string/ok</string>
     <string name="delivery_fragment_validation_err_dialog_title">Pas si vite\u00a0!</string>
@@ -425,7 +426,6 @@
     <string name="payment_error_dialog_desc_timeout">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Merci de sélectionner une autre modalité de paiement (à la réception, à la borne ou à la livraison) ou de faire une nouvelle tentative ultérieurement.</string>
     <string name="payment_error_dialog_title_error">Problème technique</string>
     <string name="payment_error_dialog_desc_error">Nous avons rencontré un problème lors de votre demande de paiement en ligne. Si votre commande a été validée, vous recevrez un email de confirmation d\'ici 10 minutes. Sinon, reprenez votre panier et finalisez votre commande.</string>
-
 
 
     <plurals name="product_list_header_results_nbr">

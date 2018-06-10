@@ -61,7 +61,6 @@
             android:layout_height="@dimen/value_48dp"
             android:layout_marginTop="@dimen/value_16dp"
             android:background="@drawable/bg_section"
-            android:text="@string/delivery_fragment_store_title"
             android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -76,7 +75,7 @@
             android:paddingEnd="@dimen/value_4dp"
             android:paddingStart="@dimen/value_4dp"
             android:tint="@color/intermarche_black"
-            app:layout_constraintBottom_toBottomOf="@id/store_description"
+            app:layout_constraintBottom_toBottomOf="@id/checkout_recap_store_description"
             app:layout_constraintEnd_toStartOf="@id/delivery_vertical_guideline"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/delivery_store_header"
@@ -84,7 +83,7 @@
 
         <!-- STORE DESCRIPTION -->
         <include
-            android:id="@+id/store_description"
+            android:id="@+id/checkout_recap_store_description"
             layout="@layout/store_description"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -101,11 +100,10 @@
             android:layout_height="@dimen/value_48dp"
             android:layout_marginTop="@dimen/value_16dp"
             android:background="@drawable/bg_section"
-            android:text="@string/delivery_fragment_slots_title"
             android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/store_description"/>
+            app:layout_constraintTop_toBottomOf="@+id/checkout_recap_store_description"/>
 
         <!-- SLOT DETAIL -->
         <include layout="@layout/time_slot_detail"

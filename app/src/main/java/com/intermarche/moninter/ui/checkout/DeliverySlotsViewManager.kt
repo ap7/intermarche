@@ -7,12 +7,11 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.store.delivery.TimeSlotsView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.unsafeLazy
 
 open class DeliverySlotsViewManager(private val view: View,
-                                    private val timeSlotView: TimeSlotsView,
+                                    private val timeSlotView: DeliverySlotsView,
                                     private val emptyView: EmptyDeliveryView) {
 
     private val iconView by unsafeLazy { view.findViewById<ImageView>(R.id.delivery_icon) }

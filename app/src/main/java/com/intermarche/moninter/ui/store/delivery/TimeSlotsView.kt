@@ -8,8 +8,10 @@ import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.Day
 import com.intermarche.moninter.domain.store.delivery.availableSlots
 import com.intermarche.moninter.domain.store.delivery.format
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.DeliverySlotDescView
 import com.intermarche.moninter.ui.checkout.UiDeliverySlotDesc
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
@@ -21,7 +23,8 @@ import com.intermarche.moninter.utils.unsafeLazy
 
 class TimeSlotsView(private val view: RecyclerView,
                     private val accessMode: AccessMode,
-                    days: List<DeliveryMethod.Day>) {
+                    days: List<Day>,
+                    onSlotPicked: ((UiTimeSlotItem) -> Unit)? = null) {
 
     private val adapter by unsafeLazy {
         ArrayAdapter<Item>(MixedDelegate(
@@ -31,7 +34,7 @@ class TimeSlotsView(private val view: RecyclerView,
 
                 Binder<Item, UiTimeSlotItem>(R.id.type_delivery_slot_item,
                                              R.layout.delivery_slot_list_item,
-                                             { view -> TimeSlotItemView(view) }
+                                             { view -> TimeSlotItemView(view, onSlotPicked) }
                 ),
                 Binder<Item, Header>(R.id.type_delivery_slot_header,
                                      R.layout.delivery_slot_list_header,
@@ -57,7 +60,7 @@ class TimeSlotsView(private val view: RecyclerView,
     private fun setData(items: Collection<DeliveryMethod.Day>) {
         val listItems = items.fold(mutableListOf<Item>()) { acc, day ->
             acc.apply {
-                add(Header(day.format(), computeHeaderCount(day.availableSlots.size, day.timeSlots.size)))
+                add(Header(day.format(), day.toSlotsAvailableCount(AndroidResources(view.context))))
                 day.availableSlots.takeIf { it.isNotEmpty() }?.forEach { slot -> add(UiTimeSlotItem(slot)) }
             }
         }
@@ -68,10 +71,6 @@ class TimeSlotsView(private val view: RecyclerView,
     /* ***************** */
     /*       Header      */
     /* ***************** */
-
-    private fun computeHeaderCount(availableSlotsCount: Int, totalSlotsCount: Int) =
-            if (availableSlotsCount == 0) view.context.getString(R.string.delivery_slot_picker_list_header_full)
-            else view.context.resources.getQuantityString(R.plurals.delivery_slot_picker_list_header_count, availableSlotsCount, availableSlotsCount, totalSlotsCount)
 
     data class Header(val day: CharSequence, val count: CharSequence) : Item {
         override val viewType = R.id.type_delivery_slot_header
@@ -86,3 +85,8 @@ class TimeSlotsView(private val view: RecyclerView,
         }
     }
 }
+
+//TODO: test
+fun Day.toSlotsAvailableCount(resources: AndroidResources) =
+        if (availableSlots.isEmpty()) resources.getString(R.string.delivery_slot_picker_list_header_full)
+        else resources.getString(R.string.delivery_slot_picker_list_header_count, availableSlots.size, timeSlots.size)

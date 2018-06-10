@@ -11,26 +11,38 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendMinimumOrderDeliveryMethodMessageView
-import com.intermarche.moninter.ui.store.delivery.TimeSlotsView
+import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
 import com.intermarche.moninter.utils.injector
+import org.threeten.bp.ZonedDateTime
 import javax.inject.Inject
 
 class DeliverySlotsFragment : Fragment() {
+
+    interface Callbacks {
+        fun onTimeSlotPicked(item: UiTimeSlotItem)
+    }
 
     @Inject lateinit var tagManager: TagManager
 
     private lateinit var viewManager: DeliverySlotsViewManager
 
+    private var callbacks: Callbacks? = null
+
     companion object {
         private const val DELIVERY_METHOD_ARG = "DELIVERY_METHOD_ARG"
         private const val IS_SINGLE_ARG = "IS_SINGLE_ARG"
         private const val IS_EMPTY_ARG = "IS_EMPTY_ARG"
+        private const val BENEFIT_EXPIRATION_DATE_ARG = "BENEFIT_EXPIRATION_DATE_ARG"
 
-        fun newInstance(deliveryMethod: DeliveryMethod, isInSingleMode: Boolean, isInEmptyMode: Boolean): DeliverySlotsFragment {
+        fun newInstance(deliveryMethod: DeliveryMethod,
+                        isInSingleMode: Boolean,
+                        isInEmptyMode: Boolean,
+                        benefitExpirationDate: ZonedDateTime?): DeliverySlotsFragment {
             val bundle = Bundle().apply {
                 putParcelable(DELIVERY_METHOD_ARG, deliveryMethod)
                 putBoolean(IS_SINGLE_ARG, isInSingleMode)
                 putBoolean(IS_EMPTY_ARG, isInEmptyMode)
+                putSerializable(BENEFIT_EXPIRATION_DATE_ARG, benefitExpirationDate)
             }
             return DeliverySlotsFragment().apply { arguments = bundle }
         }
@@ -39,6 +51,7 @@ class DeliverySlotsFragment : Fragment() {
     override fun onAttach(context: Context?) {
         super.onAttach(context)
         activity.injector.checkoutComponent().inject(this)
+        if (context is Callbacks) callbacks = context
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
@@ -50,10 +63,13 @@ class DeliverySlotsFragment : Fragment() {
         val deliveryMethod: DeliveryMethod = arguments.getParcelable(DELIVERY_METHOD_ARG)
         val isInSingleMode: Boolean = arguments.getBoolean(IS_SINGLE_ARG)
         val isInEmptyState: Boolean = arguments.getBoolean(IS_EMPTY_ARG)
+        val benefitExpirationDate = arguments.getSerializable(BENEFIT_EXPIRATION_DATE_ARG) as ZonedDateTime?
 
         viewManager = DeliverySlotsViewManager(view = view,
-                                               timeSlotView = TimeSlotsView(view.findViewById(R.id.time_slot_picker_list),
-                                                                            deliveryMethod.daysList),
+                                               timeSlotView = DeliverySlotsView(view = view.findViewById(R.id.time_slot_picker_list),
+                                                                                days = deliveryMethod.daysList,
+                                                                                benefitExpirationDate = benefitExpirationDate,
+                                                                                onDeliverySlotSelected = { timeSlot -> callbacks?.onTimeSlotPicked(timeSlot) }),
                                                emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
                                                                              R.drawable.img_drive, deliveryMethod.minAmountLabel()))
 
@@ -75,6 +91,11 @@ class DeliverySlotsFragment : Fragment() {
             }
 
         }
+    }
+
+    override fun onDetach() {
+        callbacks = null
+        super.onDetach()
     }
 
 }

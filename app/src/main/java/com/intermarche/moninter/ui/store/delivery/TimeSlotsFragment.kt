@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.ui.checkout.DeliverySlotsView
 
 class TimeSlotsFragment : Fragment() {
 
@@ -26,8 +27,8 @@ class TimeSlotsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val deliveryMethod: DeliveryMethod = arguments.getParcelable(DELIVERY_METHOD_ARG)
-        TimeSlotsView(view.findViewById(R.id.time_slot_picker_list),
-                      deliveryMethod.accessMode,
-                      deliveryMethod.daysList)
+        DeliverySlotsView(view.findViewById(R.id.time_slot_picker_list),
+                          deliveryMethod.accessMode,
+                          deliveryMethod.daysList)
     }
 }

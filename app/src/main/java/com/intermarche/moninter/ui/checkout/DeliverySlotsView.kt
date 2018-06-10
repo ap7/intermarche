@@ -1,41 +1,44 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.GridLayoutManager
 import android.support.v7.widget.GridLayoutManager.SpanSizeLookup
 import android.support.v7.widget.RecyclerView
 import android.view.View
-import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.availableSlots
 import com.intermarche.moninter.domain.store.delivery.format
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
+import com.intermarche.moninter.ui.store.delivery.TimeSlotItemView
+import com.intermarche.moninter.ui.store.delivery.TimeSlotsView.Header
+import com.intermarche.moninter.ui.store.delivery.TimeSlotsView.HeaderView
+import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
+import com.intermarche.moninter.ui.store.delivery.toSlotsAvailableCount
+import com.intermarche.moninter.ui.widget.TimeSlotDividerItemDecoration
 import com.intermarche.moninter.utils.unsafeLazy
 import org.threeten.bp.ZonedDateTime
 
 class DeliverySlotsView(private val view: RecyclerView,
                         private val deliveryMethod: AccessMode,
                         days: List<DeliveryMethod.Day>,
-                        private val loyaltyBenefitExpirationDate: ZonedDateTime?,
-                        onDeliverySlotSelected: (UiDeliverySlotItem) -> Unit) {
+                        private val benefitExpirationDate: ZonedDateTime? = null,
+                        onDeliverySlotSelected: ((UiTimeSlotItem) -> Unit)? = null) {
 
     private val adapter by unsafeLazy {
-        val itemViewCallbacks = object : DeliverySlotItemView.Callbacks {
-            override fun onSlotClick(item: UiDeliverySlotItem) = onDeliverySlotSelected(item)
-        }
         ArrayAdapter<Item>(MixedDelegate(
                 Binder<Item, UiDeliverySlotDesc>(R.id.type_delivery_slot_desc,
                                                  R.layout.delivery_slot_desc,
                                                  { view -> DeliverySlotDescView(view) }),
-
-                Binder<Item, UiDeliverySlotItem>(R.id.type_delivery_slot_item,
-                                                 R.layout.delivery_slot_list_item,
-                                                 { view -> DeliverySlotItemView(view, itemViewCallbacks) }
+                Binder<Item, UiTimeSlotItem>(R.id.type_delivery_slot_item,
+                                             R.layout.delivery_slot_list_item,
+                                             { view -> TimeSlotItemView(view, onDeliverySlotSelected) }
                 ),
                 Binder<Item, Header>(R.id.type_delivery_slot_header,
                                      R.layout.delivery_slot_list_header,
@@ -59,6 +62,7 @@ class DeliverySlotsView(private val view: RecyclerView,
                             }
                 }
             }
+            addItemDecoration(TimeSlotDividerItemDecoration(context))
         }
         setData(days)
     }
@@ -67,14 +71,17 @@ class DeliverySlotsView(private val view: RecyclerView,
         var isLoyaltyWarningAlreadyShown = false
         val listItems = items.fold(mutableListOf<Item>()) { acc, day ->
             acc.apply {
-                add(Header(day.format(), computeHeaderCount(day.availableSlots.size, day.timeSlots.size)))
-                loyaltyBenefitExpirationDate?.let {
+                //                if (acc.isNotEmpty()) add(Divider())
+                add(Header(day.format(), day.toSlotsAvailableCount(AndroidResources(view.context))))
+                benefitExpirationDate?.let {
                     if (!isLoyaltyWarningAlreadyShown && it.toLocalDate().isBefore(day.date) && day.availableSlots.isNotEmpty()) {
                         this.add(TimeSlotErrorMessage())
                         isLoyaltyWarningAlreadyShown = true
                     }
                 }
-                day.availableSlots.takeIf { it.isNotEmpty() }?.forEach { slot -> add(UiDeliverySlotItem(slot)) }
+                day.availableSlots.takeIf { it.isNotEmpty() }?.let {
+                    it.forEach { slot -> add(UiTimeSlotItem(slot)) }
+                }
             }
         }
         listItems.add(0, UiDeliverySlotDesc(deliveryMethod))
@@ -82,26 +89,8 @@ class DeliverySlotsView(private val view: RecyclerView,
     }
 
     /* ***************** */
-    /*       Header      */
+    /*       VIEWS      */
     /* ***************** */
-
-    private fun computeHeaderCount(availableSlotsCount: Int, totalSlotsCount: Int): String {
-        if (availableSlotsCount == 0) return view.context.getString(R.string.delivery_slot_picker_list_header_full)
-        return view.context.resources.getQuantityString(R.plurals.delivery_slot_picker_list_header_count, availableSlotsCount, availableSlotsCount, totalSlotsCount)
-    }
-
-    data class Header(val day: CharSequence, val count: CharSequence) : Item {
-        override val viewType = R.id.type_delivery_slot_header
-    }
-
-    class HeaderView(override val view: View) : ViewHolderDelegate<Header> {
-        private val day = view.findViewById<TextView>(R.id.delivery_slot_picker_day)
-        private val count = view.findViewById<TextView>(R.id.delivery_slot_picker_slots_count)
-        override fun bindItem(item: Header) {
-            day.text = item.day
-            count.text = item.count
-        }
-    }
 
     class TimeSlotErrorMessage : Item {
         override val viewType = R.id.type_delivery_slot_bonus_expiration

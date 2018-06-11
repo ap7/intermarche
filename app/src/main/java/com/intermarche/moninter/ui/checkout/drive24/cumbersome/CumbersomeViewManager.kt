@@ -3,6 +3,8 @@ package com.intermarche.moninter.ui.checkout.drive24.cumbersome
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
+import android.view.View
+import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.decorateLabel
@@ -17,16 +19,19 @@ import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate.Item
+import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import java.util.Currency
 import java.util.Locale
 
-class CumbersomeViewManager(private val view: RecyclerView,
+class CumbersomeViewManager(rootView: View,
                             products: List<ShoppingCart.Item>,
                             productCount: Int,
                             onDeleteProductsClicked: () -> Unit) {
+
+    private var recyclerView: RecyclerView
 
     private val orderAdapter by unsafeLazy {
         ArrayAdapter<Item>(MixedDelegate(
@@ -39,30 +44,34 @@ class CumbersomeViewManager(private val view: RecyclerView,
                 Binder(R.id.type_read_only_product_item,
                        R.layout.product_list_item_read_only,
                        { view -> ReadOnlyProductView(view) })
-        )).also { view.adapter = it }
+        ))
     }
 
+
     init {
-        view.apply {
+        (rootView as ViewGroup).apply { addView((R.layout.cumbersome_product_list)) }
+        recyclerView = rootView.findViewById(R.id.delivery_cumbersome_products_list)
+        recyclerView.apply {
             layoutManager = LinearLayoutManager(context)
             addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
+            adapter = orderAdapter.apply { setItems(computeItemList(products, productCount)) }
         }
-        orderAdapter.setItems(computeItemList(products, productCount))
+
     }
 
     private fun computeItemList(cumbersomeProducts: List<ShoppingCart.Item>, productCount: Int): List<MixedDelegate.Item> {
         return mutableListOf<Item>(UiCumbersomeRecap()).apply {
-            add(UiCumbersomeHeader(count = view.resources.getString(R.string.delivery_drive24_cumbersome_list_header_count, cumbersomeProducts.size, productCount)))
-            addAll(cumbersomeProducts.map { it.toReadOnlyProduct(resources = AndroidResources(view.context)) })
+            add(UiCumbersomeHeader(count = recyclerView.resources.getString(R.string.delivery_drive24_cumbersome_list_header_count, cumbersomeProducts.size, productCount)))
+            addAll(cumbersomeProducts.map { it.toReadOnlyProduct(resources = AndroidResources(recyclerView.context)) })
         }.toList()
     }
 
     fun hide() {
-        view.hide(animated = true)
+        recyclerView.hide(animated = true)
     }
 
     fun show() {
-        view.show(animated = true)
+        recyclerView.show(animated = true)
     }
 }
 

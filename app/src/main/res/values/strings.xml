@@ -182,10 +182,8 @@
     <string name="delivery_fragment_slots_title">Créneau</string>
     <string name="delivery_fragment_store_title">Magasin</string>
     <string name="delivery_fragment_validation_err_address">Veuillez préciser votre adresse de livraison</string>
-    <string name="delivery_fragment_validation_err_address_and_slot">Merci de préciser votre adresse de livraison et le créneau souhaité</string>
     <string name="delivery_fragment_validation_err_dialog_ok">@string/ok</string>
     <string name="delivery_fragment_validation_err_dialog_title">Pas si vite\u00a0!</string>
-    <string name="delivery_fragment_validation_err_slot">Veuillez sélectionner un créneau</string>
     <string name="delivery_fragment_validation_err_cumbersome">@string/delivery_drive24_cumbersome_recap_description</string>
     <string name="delivery_methods_fee_delivery_label">Livraison</string>
     <string name="delivery_methods_fee_expand_description_open">Affiche la description</string>

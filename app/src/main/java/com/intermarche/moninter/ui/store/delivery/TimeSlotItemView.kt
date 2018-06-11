@@ -23,8 +23,8 @@ class TimeSlotItemView(override val view: View,
         } else {
             timeSlotFeesView.go()
         }
-        view.setOnClickListener {
-            onTimeSlotSelected?.invoke(item)
+        onTimeSlotSelected?.let {
+            view.setOnClickListener { it(item) }
         }
     }
 }

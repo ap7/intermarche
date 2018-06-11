@@ -1,20 +1,3 @@
-/*
- * Copyright (C) 2016 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
-
 package com.intermarche.moninter.ui.widget
 
 import android.content.Context
@@ -22,30 +5,11 @@ import android.graphics.Canvas
 import android.graphics.Rect
 import android.graphics.drawable.Drawable
 import android.support.v7.widget.GridLayoutManager
-import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
-import android.util.DisplayMetrics
 import android.util.Log
 import android.view.View
 
-/**
- * DividerItemDecoration is a [RecyclerView.ItemDecoration] that can be used as a divider
- * between items of a [LinearLayoutManager].
- *
- *
- * <pre>
- * mDividerItemDecoration = new DividerItemDecoration(recyclerView.getContext());
- * recyclerView.addItemDecoration(mDividerItemDecoration);
-</pre> *
- */
-class TimeSlotDividerItemDecoration
-/**
- * Creates a divider [RecyclerView.ItemDecoration] that can be used with a
- * [LinearLayoutManager].
- *
- * @param context Current context, it will be used to access resources.
- */
-(context: Context) : RecyclerView.ItemDecoration() {
+class TimeSlotDividerItemDecoration(context: Context) : RecyclerView.ItemDecoration() {
 
     private var mDivider: Drawable? = null
 
@@ -58,15 +22,6 @@ class TimeSlotDividerItemDecoration
             Log.w(TAG, "@android:attr/listDivider was not set in the theme used for this " + "TimeSlotDividerItemDecoration. Please set that attribute all call setDrawable()")
         }
         a.recycle()
-    }
-
-    /**
-     * Sets the [Drawable] for this divider.
-     *
-     * @param drawable Drawable that should be used as a divider.
-     */
-    fun setDrawable(drawable: Drawable) {
-        mDivider = drawable
     }
 
     override fun onDraw(c: Canvas, parent: RecyclerView, state: RecyclerView.State?) {
@@ -113,18 +68,7 @@ class TimeSlotDividerItemDecoration
         }
         val params = view.layoutParams as GridLayoutManager.LayoutParams
         params.spanSize
-        var paddingBottom = mDivider!!.intrinsicHeight
-        val nextViewPosition = parent.getChildAdapterPosition(view) + 1
-        /*if (!isViewHeader(view, parent) &&
-                isViewAtIndexHeader(nextViewPosition, parent)) {
-            paddingBottom += convertDpToPixel(view.context, 19)
-        }*/
-        outRect.set(0, 0, 0, paddingBottom)
-    }
-
-    private fun convertDpToPixel(context: Context, dp: Int): Int {
-        val metrics = context.resources.displayMetrics
-        return dp * metrics.densityDpi / DisplayMetrics.DENSITY_DEFAULT
+        outRect.set(0, 0, 0, mDivider!!.intrinsicHeight)
     }
 
     private fun isViewAtIndexHeader(index: Int, parent: RecyclerView): Boolean {
@@ -138,13 +82,6 @@ class TimeSlotDividerItemDecoration
             val params = it.layoutParams as GridLayoutManager.LayoutParams
             params.spanSize
         } ?: 0
-    }
-
-
-    private fun isViewHeader(view: View, parent: RecyclerView): Boolean {
-        val spanCount = (parent.layoutManager as GridLayoutManager).spanCount
-        val params = view.layoutParams as GridLayoutManager.LayoutParams
-        return params.spanSize == spanCount
     }
 
     companion object {

@@ -38,7 +38,7 @@
         android:id="@+id/time_slots_viewpager"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:nestedScrollingEnabled="true"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@id/time_slots_appbar"/>
 
 </android.support.constraint.ConstraintLayout>

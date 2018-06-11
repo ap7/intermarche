@@ -124,7 +124,7 @@ class DeliveryDrive24Fragment : Fragment() {
 
     private fun initCumbersomeView(view: View) {
         if (viewModel.cumbersomeProducts.isNotEmpty()) {
-            viewManager.cumbersomeViewManager = CumbersomeViewManager(view = view.findViewById(R.id.delivery_cumbersome_products_list),
+            viewManager.cumbersomeViewManager = CumbersomeViewManager(rootView = view.findViewById(R.id.delivery_cumbersome_products_list),
                                                                       products = viewModel.cumbersomeProducts,
                                                                       productCount = viewModel.productCount,
                                                                       onDeleteProductsClicked = { showCumbersomeDeletionDialog() })

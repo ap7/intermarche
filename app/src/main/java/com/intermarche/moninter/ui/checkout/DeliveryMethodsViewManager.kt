@@ -8,7 +8,10 @@ import android.support.v4.app.FragmentPagerAdapter
 import android.support.v4.view.ViewPager
 import android.view.View
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import org.threeten.bp.ZonedDateTime
@@ -17,8 +20,9 @@ class DeliveryMethodsViewManager(view: View,
                                  supportFragmentManager: FragmentManager,
                                  sortedDeliveryMethods: List<DeliveryMethod>,
                                  isInSingleMode: Boolean,
-                                 cartAmount: Double,
-                                 benefitExpirationDate: ZonedDateTime?) {
+                                 cartSummary: ShoppingCartSummary,
+                                 benefitExpirationDate: ZonedDateTime?,
+                                 cumbersome: List<ShoppingCart.Item>) {
 
     private val viewpager by view.bindView<ViewPager>(R.id.delivery_methods_viewpager)
     private val tabLayout by view.bindView<TabLayout>(R.id.delivery_methods_tablayout)
@@ -29,7 +33,8 @@ class DeliveryMethodsViewManager(view: View,
                                                                 supportFragmentManager,
                                                                 sortedDeliveryMethods,
                                                                 isInSingleMode,
-                                                                cartAmount,
+                                                                cartSummary,
+                                                                cumbersome,
                                                                 benefitExpirationDate)
         //Never more than 3 delivery methods
         viewpager.offscreenPageLimit = 3
@@ -42,14 +47,22 @@ class DeliveryMethodsViewManager(view: View,
     class DeliveryMethodsFragmentPagerAdapter(private val context: Context, fm: FragmentManager,
                                               private val deliverMethodsList: List<DeliveryMethod>,
                                               private val isInSingleMode: Boolean,
-                                              private val cartAmount: Double,
+                                              private val cartSummary: ShoppingCartSummary,
+                                              private val cumbersome: List<ShoppingCart.Item>,
                                               private val benefitExpirationDate: ZonedDateTime?) : FragmentPagerAdapter(fm) {
 
         override fun getItem(position: Int): Fragment = deliverMethodsList[position].let {
-            DeliverySlotsFragment.newInstance(deliveryMethod = it,
-                                              isInSingleMode = isInSingleMode,
-                                              isInEmptyMode = !it.isAvailable(cartAmount),
-                                              benefitExpirationDate = benefitExpirationDate)
+            when (it.accessMode) {
+                Store.AccessMode.DRIVE24 -> DeliverySlotsDrive24Fragment.newInstance(deliveryMethod = it,
+                                                                                     isInSingleMode = isInSingleMode,
+                                                                                     benefitExpirationDate = benefitExpirationDate,
+                                                                                     cumbersome = cumbersome,
+                                                                                     cartSummary = cartSummary)
+                else -> DeliverySlotsFragment.newInstance(deliveryMethod = it,
+                                                          isInSingleMode = isInSingleMode,
+                                                          cartSummary = cartSummary,
+                                                          benefitExpirationDate = benefitExpirationDate)
+            }
         }
 
         override fun getCount() = deliverMethodsList.size

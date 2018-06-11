@@ -9,9 +9,8 @@ import android.support.v4.view.ViewPager
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.isSingleMode
-import com.intermarche.moninter.domain.store.delivery.sortedAccessModeList
+import com.intermarche.moninter.domain.store.delivery.toSortedList
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 
@@ -35,18 +34,11 @@ class TimeSlotsViewManager(view: View,
                                         private val deliveryMethods: DeliveryMethods) : FragmentPagerAdapter(fm) {
 
         override fun getItem(position: Int): Fragment {
-            val deliveryMethod = deliveryMethods.deliveryMethods[deliveryMethods.sortedAccessModeList()[position]]
-            return TimeSlotsFragment.newInstance(deliveryMethod)
+            return TimeSlotsFragment.newInstance(deliveryMethods.toSortedList()[position], deliveryMethods.isSingleMode)
         }
 
         override fun getCount() = deliveryMethods.deliveryMethods.size
 
-        override fun getPageTitle(position: Int) = when (deliveryMethods.sortedAccessModeList().get(position)) {
-            Store.AccessMode.DRIVE -> context.getString(R.string.delivery_drive_fragment_title)
-            Store.AccessMode.DRIVE24 -> context.getString(R.string.delivery_drive24_fragment_title)
-            Store.AccessMode.PICKUP -> context.getString(R.string.delivery_pickup_fragment_title)
-            Store.AccessMode.SHIPPING -> context.getString(R.string.delivery_shipping_fragment_title)
-            else -> throw IllegalStateException()
-        }
+        override fun getPageTitle(position: Int): String = context.getString(deliveryMethods.toSortedList()[position].toTitle())
     }
 }

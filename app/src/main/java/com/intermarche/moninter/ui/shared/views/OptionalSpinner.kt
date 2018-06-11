@@ -4,6 +4,7 @@ import android.content.Context
 import android.databinding.BindingAdapter
 import android.databinding.InverseBindingAdapter
 import android.databinding.InverseBindingListener
+import android.graphics.Rect
 import android.support.annotation.AttrRes
 import android.util.AttributeSet
 import android.view.View
@@ -153,6 +154,14 @@ class OptionalSpinner @JvmOverloads constructor(context: Context, attrs: Attribu
 
     override val view: View
         get() = this
+
+
+    override fun requestFocus(direction: Int, previouslyFocusedRect: Rect?): Boolean {
+        return Rect().let {
+            getHitRect(it)
+            requestRectangleOnScreen(it, true)
+        }
+    }
 }
 
 /* ****************************************

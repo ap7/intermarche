@@ -271,4 +271,26 @@ class CashbackViewModelTest {
         // Then
         assertThat(viewModel.validatedAmount.value).isEqualTo(9.0)
     }
+
+    @Test
+    fun should_show_minimum_warning_when_minimum_is_reached() {
+        // Given
+        val account = onlineAccount.copy(storeId = "12345", loyaltyCard = onlineAccount.loyaltyCard!!.copy(storeId = "12345"))
+        val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 12345))
+        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        accountObservable.onNext(account)
+
+        val userInput = "12.33"
+        viewModel.maxPrefilledValue = 12.0 // Maximum is 12€ (which is < 12.33)
+
+        // When
+        viewModel.isCashbackActive.set(true)
+        viewModel.usedAmount.set(userInput)
+
+        // Then
+        assertThat(viewModel.isShown.get()).isTrue()
+        assertThat(viewModel.validatedAmount.value).isEqualTo(0.0)
+        assertThat(viewModel.amountError.get()).isEqualTo(R.string.cashback_maximum_value)
+        assertThat(viewModel.isValid()).isFalse()
+    }
 }

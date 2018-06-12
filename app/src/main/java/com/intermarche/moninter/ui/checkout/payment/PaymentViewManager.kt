@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.payment
 
 import android.support.constraint.Group
 import android.support.v7.widget.GridLayout
@@ -12,6 +12,8 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.ONLINE_PAYMENT
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.ui.checkout.UiPaymentOption
+import com.intermarche.moninter.ui.checkout.UiPaymentSummary
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.android.toHtmlSpanned

@@ -10,6 +10,8 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.Data.onlineAccount
+import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
+import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -48,6 +50,7 @@ class PaymentViewModelTest {
                                      loyaltyRepository = loyaltyRepository,
                                      discountRepository = discountViewModel,
                                      formValidator = validator,
+                                     couponInteractor = mock(),
                                      resources = AndroidResources(RuntimeEnvironment.application))
     }
 

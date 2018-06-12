@@ -48,6 +48,8 @@ android {
         buildConfigField "String", "PAYMENT_ERROR_PATH", "\"/paiement/actionmobile/erreur\""
         buildConfigField "String", "PAYMENT_TIMEOUT_PATH", "\"/paiement/actionmobile/timeout\""
 
+        buildConfigField "String", "TOS_BASE_URL", "\"https://wsmcommerce.intermarche.com/Cgv/Pdv\""
+
         buildConfigField "String", "FEEDBACK_URL", "\"https://fr.surveymonkey.com/r\""
 
         buildConfigField "String", "HEADER_VERSION", "\"${generateVersion()}\""

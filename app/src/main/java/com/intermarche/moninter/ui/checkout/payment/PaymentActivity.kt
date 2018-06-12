@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.payment
 
 import android.app.Activity
 import android.content.Context
@@ -18,10 +18,16 @@ import com.intermarche.moninter.tools.analytics.sendPaymentView
 import com.intermarche.moninter.tools.analytics.sendPlaceOrder
 import com.intermarche.moninter.ui.AlertDialogHelper
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
-import com.intermarche.moninter.ui.checkout.PaymentStatus.ERROR
-import com.intermarche.moninter.ui.checkout.PaymentStatus.FAIL
-import com.intermarche.moninter.ui.checkout.PaymentStatus.FAIL_SECURITY
-import com.intermarche.moninter.ui.checkout.PaymentStatus.TIMEOUT
+import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
+import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.OrderRecapActivity
+import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.ERROR
+import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.FAIL
+import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.FAIL_SECURITY
+import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.SUCCESS
+import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.TIMEOUT
+import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.Listener
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
@@ -105,7 +111,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                 data?.let {
                     val status = it.extras[PaymentWebViewActivity.PAYMENT_STATUS_PARAMETER] as PaymentStatus
                     when (status) {
-                        PaymentStatus.SUCCESS -> goTo(OrderRecapActivity.createIntent(this))
+                        SUCCESS -> goTo(OrderRecapActivity.createIntent(this))
                         PaymentStatus.FAIL_SECURITY,
                         PaymentStatus.FAIL,
                         PaymentStatus.TIMEOUT,
@@ -215,13 +221,17 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     /* *********************************************
      * Listener
      * *********************************************/
-    private val paymentListener = object : PaymentViewModel.Listener {
+    private val paymentListener = object : Listener {
         override fun onCashbackActivation(isActive: Boolean) {
             viewManager.updateCashbackActivation(isActive)
         }
 
         override fun onEditBillingAddress(address: BillingAddress) {
             goTo(AccountEditBillingAddressActivity.createIntent(this@PaymentActivity, address), EDIT_ADDRESS_REQUEST_CODE)
+        }
+
+        override fun onRequestTermsOfSale(url: String) {
+            openCustomTab(url)
         }
     }
 }

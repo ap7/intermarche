@@ -52,6 +52,7 @@
             android:layout_height="wrap_content"
             android:text="@{@string/cashback_not_my_fid_store(model.fidStoreName)}"
             tools:text="@string/cashback_not_my_fid_store"
+            style="@style/AppTheme.TextAppearance.Legend"
             />
 
         <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
@@ -74,13 +75,8 @@
                 android:text="@={model.usedAmount}"
                 tools:text="3,14 €"
                 />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/cashback_maximum_value"/>
-
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
     </LinearLayout>
 
 </layout>

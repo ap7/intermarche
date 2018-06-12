@@ -9,10 +9,10 @@ import com.intermarche.moninter.ui.checkout.DeliveryPickupFragment
 import com.intermarche.moninter.ui.checkout.DeliveryShippingFragment
 import com.intermarche.moninter.ui.checkout.DeliverySlotPickerActivity
 import com.intermarche.moninter.ui.checkout.OrderRecapActivity
-import com.intermarche.moninter.ui.checkout.PaymentActivity
-import com.intermarche.moninter.ui.checkout.PaymentWebViewActivity
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.drive24.DeliveryDrive24Fragment
+import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
+import com.intermarche.moninter.ui.checkout.payment.PaymentWebViewActivity
 import dagger.BindsInstance
 import dagger.Subcomponent
 

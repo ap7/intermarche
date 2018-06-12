@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                                             android:layout_width="match_parent"
+                                             android:layout_height="wrap_content"
+                                             xmlns:app="http://schemas.android.com/apk/res-auto"
+                                             xmlns:tools="http://schemas.android.com/tools">
+
+    <android.support.constraint.Group
+        android:id="@+id/payment_card_group"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:constraint_referenced_ids="payment_card_paybox, payment_card_title, payment_cards_layout, payment_card_security_group"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/payment_card_title"
+        tools:visibility="visible"/>
+
+    <android.support.constraint.Group
+        android:id="@+id/payment_card_security_group"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/off_white"
+        app:constraint_referenced_ids="payment_card_security_title, payment_card_security_separator,
+                    payment_verified_by, payment_security_3d_secure_description, payment_security_3d_secure_see_more,
+                    payment_card_security_know_more_top_separator"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/payment_card_security_title"/>
+
+    <TextView
+        android:id="@+id/payment_card_title"
+        style="@style/AppTheme.TextAppearance.Title.H4"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/payment_choose_payment_card"
+        app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+        app:layout_constraintRight_toLeftOf="@+id/payment_card_paybox"
+        app:layout_constraintTop_toBottomOf="@+id/payment_method_spinner"/>
+
+    <ImageView
+        android:id="@+id/payment_card_paybox"
+        android:layout_width="69dp"
+        android:layout_height="42dp"
+        android:src="@drawable/img_paybox_logo"
+        app:layout_constraintBottom_toBottomOf="@id/payment_card_title"
+        app:layout_constraintLeft_toRightOf="@id/payment_card_title"
+        app:layout_constraintRight_toRightOf="@id/guideline_right"
+        app:layout_constraintTop_toTopOf="@id/payment_card_title"/>
+
+    <android.support.v7.widget.GridLayout
+        android:id="@+id/payment_cards_layout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/value_12dp"
+        android:paddingLeft="@dimen/value_8dp"
+        android:paddingRight="@dimen/value_8dp"
+        android:paddingTop="@dimen/value_16dp"
+        app:columnCount="2"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/payment_card_paybox"/>
+
+    <TextView
+        android:id="@+id/payment_card_error"
+        style="@style/AppTheme.TextAppearance.Warning"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/value_8dp"
+        android:text="@string/payment_choose_payment_card_error"
+        android:visibility="gone"
+        app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+        app:layout_constraintRight_toRightOf="@id/guideline_right"
+        app:layout_constraintTop_toBottomOf="@id/payment_cards_layout"
+        tools:visibility="visible"/>
+
+    <View
+        android:id="@+id/payment_card_security_separator"
+        style="@style/separatorHorizontal"
+        app:layout_constraintTop_toBottomOf="@id/payment_card_error"/>
+
+    <TextView
+        android:id="@+id/payment_card_security_title"
+        style="@style/AppTheme.TextAppearance.Title.H4"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:drawableLeft="@drawable/ic_payment_secure"
+        android:drawablePadding="@dimen/value_16dp"
+        android:gravity="center_vertical"
+        android:paddingBottom="@dimen/value_16dp"
+        android:paddingTop="@dimen/value_16dp"
+        android:text="@string/payment_security"
+        app:layout_constraintBottom_toTopOf="@+id/payment_security_3d_secure_description"
+        app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+        app:layout_constraintRight_toLeftOf="@+id/payment_verified_by"
+        app:layout_constraintTop_toBottomOf="@id/payment_card_security_separator"/>
+
+    <ImageView
+        android:id="@+id/payment_verified_by"
+        android:layout_width="134dp"
+        android:layout_height="29dp"
+        android:contentDescription="@null"
+        android:src="@drawable/img_payment_verified_by"
+        app:layout_constraintBottom_toBottomOf="@id/payment_card_security_title"
+        app:layout_constraintLeft_toRightOf="@id/payment_card_security_title"
+        app:layout_constraintRight_toRightOf="@id/guideline_right"
+        app:layout_constraintTop_toTopOf="@id/payment_card_security_title"/>
+
+    <TextView
+        android:id="@+id/payment_security_3d_secure_description"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/value_12dp"
+        android:paddingTop="@dimen/value_8dp"
+        android:text="@string/payment_security_3d_secure_main"
+        app:layout_constraintBottom_toTopOf="@+id/payment_card_security_know_more_top_separator"
+        app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+        app:layout_constraintRight_toRightOf="@id/guideline_right"
+        app:layout_constraintTop_toBottomOf="@id/payment_card_security_title"/>
+
+    <View
+        android:id="@+id/payment_card_security_know_more_top_separator"
+        style="@style/separatorHorizontal"
+        app:layout_constraintBottom_toTopOf="@+id/payment_security_3d_secure_see_more"
+        app:layout_constraintTop_toBottomOf="@id/payment_security_3d_secure_description"/>
+
+    <TextView
+        android:id="@+id/payment_security_3d_secure_see_more"
+        style="@style/AppTheme.TextAppearance.Title.H4"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:drawableRight="@drawable/ic_keyboard_arrow_down"
+        android:paddingBottom="@dimen/value_16dp"
+        android:paddingTop="@dimen/value_16dp"
+        android:text="@string/payment_security_see_more"
+        app:layout_constraintBottom_toTopOf="@+id/payment_security_3d_secure_desc"
+        app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+        app:layout_constraintRight_toRightOf="@id/guideline_right"
+        app:layout_constraintTop_toBottomOf="@id/payment_card_security_know_more_top_separator"/>
+
+    <TextView
+        android:id="@+id/payment_security_3d_secure_desc"
+        style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/value_16dp"
+        android:paddingTop="@dimen/value_8dp"
+        android:text="@string/payment_security_3d_secure_description"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@+id/payment_info_separator"
+        app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+        app:layout_constraintRight_toRightOf="@id/guideline_right"
+        app:layout_constraintTop_toBottomOf="@id/payment_security_3d_secure_see_more"
+        tools:visibility="visible"/>
+
+    <View
+        android:id="@+id/payment_info_separator"
+        style="@style/separatorHorizontal"
+        app:layout_constraintBottom_toTopOf="@+id/payment_info_title"
+        app:layout_constraintTop_toBottomOf="@id/payment_security_3d_secure_desc"/>
+
+    <TextView
+        android:id="@+id/payment_info_title"
+        style="@style/AppTheme.TextAppearance.Title.H4"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:drawableLeft="@drawable/ic_payment_card"
+        android:drawablePadding="@dimen/value_16dp"
+        android:gravity="center_vertical"
+        android:paddingTop="@dimen/value_16dp"
+        android:text="@string/payment_card_info_title"
+        app:layout_constraintBottom_toTopOf="@+id/payment_info_desc"
+        app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+        app:layout_constraintRight_toLeftOf="@+id/guideline_right"
+        app:layout_constraintTop_toBottomOf="@id/payment_info_separator"/>
+
+    <TextView
+        android:id="@+id/payment_info_desc"
+        style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/value_12dp"
+        android:paddingTop="@dimen/value_8dp"
+        android:text="@string/payment_info"
+        app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+        app:layout_constraintRight_toRightOf="@id/guideline_right"
+        app:layout_constraintTop_toBottomOf="@id/payment_info_title"/>
+
+    <!-- Guidelines -->
+
+    <android.support.constraint.Guideline
+        android:id="@+id/guideline_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_begin="@dimen/value_16dp"/>
+
+    <android.support.constraint.Guideline
+        android:id="@+id/guideline_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_end="@dimen/value_16dp"/>
+</android.support.constraint.ConstraintLayout>

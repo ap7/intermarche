@@ -15,7 +15,9 @@ class UrlEnvConfig private constructor(
         val appProspectusApiBaseUrl: String,
         val itmConnectDiscoveryUrl: String,
         val loyaltyAdvantagesUrl: String,
-        val termsOfServiceUrl: String) {
+        val termsOfServiceUrl: String,
+        val couponApiBaseUrl: String) {
+
 
 
     companion object {
@@ -64,6 +66,7 @@ class UrlEnvConfig private constructor(
                                                                        checkoutApiBaseUrl = baseUrl,
                                                                        shoppingCartApiBaseUrl = baseUrl,
                                                                        ordersPlacedApiBaseUrl = baseUrl,
+                                                                       couponApiBaseUrl = baseUrl,
                                                                        appVersionApiBaseUrl = appVersionApiBaseUrl,
                                                                        appProspectusApiBaseUrl = appProspectusApiBaseUrl,
                                                                        itmConnectDiscoveryUrl = itmConnectDiscoveryUrl,

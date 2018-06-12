@@ -195,6 +195,7 @@ class CashbackViewModel(private val userProfile: UserProfile,
                     !isActive -> Either(0.0, 0)
                     it == null -> Either(null, R.string.cashback_error_not_a_valid_amount)
                     it > maxCashbackAmount.get() -> Either(null, R.string.cashback_error_not_enough_balance)
+                    it > maxPrefilledValue -> Either(null, R.string.cashback_maximum_value)
                     else -> Either(it, 0)
                 }
             }

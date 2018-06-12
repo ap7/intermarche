@@ -1,6 +1,12 @@
 package com.intermarche.moninter.data.network.store
 
 import com.google.common.truth.Truth
+import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
+import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
+import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import org.junit.Before
@@ -85,6 +91,20 @@ class MappingTest {
                                                              OpeningDay(FRIDAY, mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))),
                                                              OpeningDay(SATURDAY, mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))),
                                                              OpeningDay(SUNDAY, mutableListOf(timeSlot("08:00", "12:45")))))
+
+    }
+
+    @Test
+    fun should_map_deliveryModes_correctly() {
+        // Given
+        val valuesFromSwagger = listOf("CONSIGNE", "DRIVE", "DRIVE_PIETON", "A_DOMICILE", "DRIVE_LIGHT", "DRIVE_SOLO", "?????")
+        val expectedMappings = listOf(DRIVE24, DRIVE, PICKUP, SHIPPING, DRIVE, DRIVE /* And unknown will be evicted */)
+
+        // When
+        val transformed = valuesFromSwagger.toEcommerceServices().map { it.accessMode }
+
+        // Then
+        assertThat(transformed).isEqualTo(expectedMappings)
 
     }
 

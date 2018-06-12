@@ -31,7 +31,7 @@ class Data {
                                   StoreJson.ServiceJson("ess24", "Station service 24/24", url = null),
                                   StoreJson.ServiceJson("D", "Drive", url = null),
                                   StoreJson.ServiceJson("D24", "Drive 24", url = null)),
-                deliveryModes = listOf("DRIVE", "DRIVE_24"),
+                deliveryModes = listOf("DRIVE", "CONSIGNE"),
                 drive = true,
                 isPrivate = false,
                 isSatellite = false

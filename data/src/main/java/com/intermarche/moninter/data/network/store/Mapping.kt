@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.store
 
+import android.support.annotation.VisibleForTesting
 import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
 import com.intermarche.moninter.data.network.store.StoreJson.ContactJson
 import com.intermarche.moninter.data.network.store.StoreJson.ServiceJson
@@ -75,10 +76,10 @@ private fun CalendarJson.toOpeningDays(): List<OpeningDay> = openings?.flatMap {
 
 internal fun String.firstWord() = split(" ")[0]
 
-private fun List<String>.toEcommerceServices(): List<ECommerceService> = this.mapNotNull {
+@VisibleForTesting internal fun List<String>.toEcommerceServices(): List<ECommerceService> = this.mapNotNull {
     val accessMode = when (it) {
-        "DRIVE" -> AccessMode.DRIVE
-        "DRIVE_24" -> AccessMode.DRIVE24
+        "DRIVE", "DRIVE_LIGHT", "DRIVE_SOLO" -> AccessMode.DRIVE
+        "CONSIGNE" -> AccessMode.DRIVE24
         "DRIVE_PIETON" -> AccessMode.PICKUP
         "A_DOMICILE" -> AccessMode.SHIPPING
         else -> {

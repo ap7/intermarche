@@ -27,6 +27,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.makeSnackbar
 import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.toast
 import kotlinx.android.synthetic.main.feedback_webview_activity.*
 import timber.log.Timber
 import javax.inject.Inject
@@ -164,16 +165,8 @@ class FeedbackActivity : AppCompatActivity() {
     }
 
     private fun onSuccess() {
-        webview.go()
-        makeSnackbar(R.string.feedback_callback_message, Snackbar.LENGTH_LONG, view = coordinator).apply {
-            addCallback(object : Snackbar.Callback() {
-                override fun onDismissed(transientBottomBar: Snackbar?, event: Int) {
-                    super.onDismissed(transientBottomBar, event)
-                    finish()
-                }
-            })
-            show()
-        }
+        toast(R.string.feedback_callback_message)
+        finish()
     }
 
 

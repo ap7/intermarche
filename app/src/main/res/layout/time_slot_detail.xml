@@ -1,88 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<android.support.constraint.ConstraintLayout
+    android:id="@+id/time_slot_detail"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical">
+    android:background="?attr/selectableItemBackground"
+    android:paddingBottom="@dimen/value_16dp"
+    android:paddingTop="@dimen/value_16dp">
 
-    <android.support.constraint.ConstraintLayout
-        android:id="@+id/time_slot_detail"
-        android:layout_width="match_parent"
+    <ImageView
+        android:id="@+id/delivery_access_mode_icon"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="?attr/selectableItemBackground"
-        android:paddingBottom="@dimen/value_16dp"
-        android:paddingTop="@dimen/value_16dp">
-
-        <ImageView
-            android:id="@+id/delivery_access_mode_icon"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:contentDescription="@null"
-            android:paddingEnd="@dimen/value_24dp"
-            android:paddingStart="@dimen/value_24dp"
-            android:tint="@color/intermarche_black"
-            app:layout_constraintBottom_toBottomOf="@+id/delivery_picked_slot"
-            app:layout_constraintEnd_toStartOf="@id/delivery_access_mode_title"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/delivery_access_mode_title"
-            app:srcCompat="@drawable/ic_pickup"/>
+        android:contentDescription="@null"
+        android:paddingEnd="@dimen/value_24dp"
+        android:paddingStart="@dimen/value_24dp"
+        android:tint="@color/intermarche_black"
+        app:layout_constraintBottom_toBottomOf="@id/delivery_picked_slot"
+        app:layout_constraintEnd_toStartOf="@id/delivery_access_mode_title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/delivery_access_mode_title"
+        app:srcCompat="@drawable/ic_pickup"/>
 
 
-        <TextView
-            android:id="@+id/delivery_access_mode_title"
-            style="@style/AppTheme.TextAppearance.Title.H4"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            app:layout_constraintEnd_toStartOf="@+id/delivery_pick_slot_icon"
-            app:layout_constraintStart_toEndOf="@id/delivery_access_mode_icon"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="Drive piéton"/>
+    <TextView
+        android:id="@+id/delivery_access_mode_title"
+        style="@style/AppTheme.TextAppearance.Title.H4"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toStartOf="@id/delivery_pick_slot_icon"
+        app:layout_constraintStart_toEndOf="@id/delivery_access_mode_icon"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Drive piéton"/>
 
-        <TextView
-            android:id="@+id/delivery_picked_slot"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_4dp"
-            app:layout_constraintEnd_toEndOf="@id/delivery_access_mode_title"
-            app:layout_constraintStart_toStartOf="@id/delivery_access_mode_title"
-            app:layout_constraintTop_toBottomOf="@id/delivery_access_mode_title"
-            tools:text="lundi 24 septembre à 15:30 - 16:00"
-            tools:visibility="visible"/>
-
-
-        <ImageView
-            android:id="@+id/delivery_pick_slot_icon"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:importantForAccessibility="no"
-            android:paddingEnd="@dimen/value_16dp"
-            android:paddingStart="@dimen/value_16dp"
-            android:tint="@color/intermarche_black"
-            app:layout_constraintBottom_toBottomOf="@+id/delivery_picked_slot"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/delivery_access_mode_title"
-            app:srcCompat="@drawable/ic_modify"/>
+    <TextView
+        android:id="@+id/delivery_picked_slot"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/value_4dp"
+        app:layout_constraintEnd_toEndOf="@id/delivery_access_mode_title"
+        app:layout_constraintStart_toStartOf="@id/delivery_access_mode_title"
+        app:layout_constraintTop_toBottomOf="@id/delivery_access_mode_title"
+        tools:text="lundi 24 septembre à 15:30 - 16:00"
+        tools:visibility="visible"/>
 
 
-    </android.support.constraint.ConstraintLayout>
+    <ImageView
+        android:id="@+id/delivery_pick_slot_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no"
+        android:paddingEnd="@dimen/value_16dp"
+        android:paddingStart="@dimen/value_16dp"
+        android:tint="@color/intermarche_black"
+        app:layout_constraintBottom_toBottomOf="@id/delivery_picked_slot"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/delivery_access_mode_title"
+        app:srcCompat="@drawable/ic_modify"/>
 
-    <TextView android:id="@+id/delivery_fees_header"
-              android:layout_width="match_parent"
-              android:layout_height="@dimen/value_48dp"
-              android:background="@drawable/bg_section"
-              android:text="@string/delivery_methods_fee_title"
-              android:textAllCaps="true"
-              android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
-              android:visibility="gone"
-              tools:visibility="visible"/>
 
-    <LinearLayout android:id="@+id/delivery_fees"
-                  android:layout_width="match_parent"
-                  android:layout_height="wrap_content"
-                  android:divider="@drawable/divider_loyalty"
-                  android:orientation="vertical"
-                  android:showDividers="middle"/>
+</android.support.constraint.ConstraintLayout>
 
-</LinearLayout>

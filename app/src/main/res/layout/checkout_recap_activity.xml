@@ -9,8 +9,14 @@
 
     <FrameLayout
         android:id="@+id/checkout_recap_container"
-        android:clipToPadding="true"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <!-- FOOTER VIEW-->
+    <include android:id="@+id/shopping_cart_footer"
+             layout="@layout/shopping_cart_footer"
+             android:layout_width="match_parent"
+             android:layout_height="@dimen/value_56dp"/>
 
 </LinearLayout>

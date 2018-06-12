@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.shipping
 
 import android.app.Activity
 import android.content.Context
@@ -14,14 +14,11 @@ import com.intermarche.moninter.databinding.DeliveryShippingFragmentBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendMinimumOrderDeliveryMethodMessageView
-import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
-import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel
+import com.intermarche.moninter.ui.checkout.CheckoutRecapViewManager
+import com.intermarche.moninter.ui.checkout.CheckoutViewModel
+import com.intermarche.moninter.ui.checkout.DeliverySlotPickerActivity
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel.Listener
-import com.intermarche.moninter.ui.checkout.shipping.DeliveryShippingViewModelFactory
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
@@ -76,7 +73,7 @@ class DeliveryShippingFragment : Fragment() {
                                                                            }
                                                ))*/
 
-        if (viewModel.isShippingEmptyState) {
+        /*if (viewModel.isShippingEmptyState) {
             viewManager.showEmptyView()
             viewModel.shippingDeliveryMethod?.apply {
                 tagManager.sendMinimumOrderDeliveryMethodMessageView(this, context.getString(R.string.delivery_empty_state_title, this.minAmountLabel()))
@@ -86,13 +83,13 @@ class DeliveryShippingFragment : Fragment() {
                                                                           getString(R.string.delivery_shipping_fragment_title),
                                                                           getString(R.string.delivery_shipping_fragment_subtitle)))
         }
-
+*/
         bindings.shipping = shippingViewModel
     }
 
     override fun onResume() {
         super.onResume()
-        disposable += viewModel.observeSelectedSlot()
+        /*disposable += viewModel.observeSelectedSlot()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe {
@@ -101,7 +98,7 @@ class DeliveryShippingFragment : Fragment() {
                     } else {
                         viewManager.clearSlotView()
                     }
-                }
+                }*/
         shippingViewModel.observeAddress()
                 .subscribe {address->
                     viewModel.updateShippingAddress(address)

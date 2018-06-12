@@ -159,7 +159,7 @@
                   android:label="@string/checkout_authentication_title"/>
 
         <activity android:name=".ui.checkout.CheckoutRecapActivity"
-                  android:label="@string/checkout_instructions_title"
+                  android:label="@string/checkout_recap_title"
                   android:theme="@style/AppTheme.Checkout"
                   android:windowSoftInputMode="adjustPan"/>
 

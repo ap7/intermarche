@@ -144,11 +144,11 @@
     <string name="checkout_instructions_sms_desc">Je souhaite qu\’Intermarché m’envoie un SMS quand ma commande est prête à être retirée ou livrée, au numéro suivant</string>
     <string name="checkout_instructions_sms_title">Être alerté par SMS</string>
     <string name="checkout_instructions_tel_hint">Numéro de téléphone portable</string>
-    <string name="checkout_instructions_title">Mes instructions</string>
 
     <string name="checkout_recap_slots_picked_slot">%1$s • %2$s</string>
     <string name="checkout_recap_slots_title">Mode de retrait</string>
     <string name="checkout_recap_store_title">Point de vente</string>
+    <string name="checkout_recap_title">Récapitulatif</string>
     <string name="checkout_recap_phone_notification_header">Confirmation de préparation</string>
     <string name="checkout_recap_phone_notification">M\’envoyer un message quand ma commande est prête</string>
 

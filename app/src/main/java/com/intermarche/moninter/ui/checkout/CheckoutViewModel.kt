@@ -214,7 +214,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
 
     class CheckoutFormModel(val driveStore: Store, var orderPhoneNumber: String?, val country: Account.Country) {
         var checkoutInstructions: String? = null
-        var orderPhoneOptin: Boolean = false
+        var orderPhoneOptin: Boolean? = null
         var paymentMethod: UiPaymentOption? = null
         var paymentCard: PaymentCard? = null
         var pickedSlot: TimeSlotInfo? = null
@@ -230,7 +230,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
             storeId = driveStore.id,
             deliveryInstruction = checkoutInstructions,
             slotId = pickedSlot!!.timeSlot.id,
-            smsInfos = OrderPlacement.SmsInfos(orderPhoneOptin, orderPhoneNumber),
+            smsInfos = OrderPlacement.SmsInfos(orderPhoneOptin?.let { it } ?: false, orderPhoneNumber),
             deliveryMethod = pickedDeliveryMethod!!.deliveryType,
             paymentType = paymentMethod!!.value.type,
             usingLoyalty = cashbackAmount,

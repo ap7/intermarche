@@ -7,7 +7,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
@@ -42,11 +41,21 @@ class CheckoutRecapFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         viewManager = CheckoutRecapViewManager(view = view,
-                                               slotInfoView = SlotInfoView(view.findViewById(R.id.delivery_time_slot_detail),
-                                                                           viewModel.pickupDeliveryMethod!!.accessMode,
-                                                                           viewModel.form.pickedSlot!!,
-                                                                           activity::onBackPressed),
-                                               storeInfoViewManager = StoreInfoViewManager(view))
+                                               accessMode = viewModel.form.pickedDeliveryMethod!!.accessMode,
+                                               timeSlotInfo = viewModel.form.pickedSlot!!,
+                                               storeInfoViewManager = StoreInfoViewManager(view),
+                                               onSlotRequested = activity::onBackPressed)
+
+        viewModel.form.apply {
+            viewManager.bindPhone(phoneNumber = orderPhoneNumber,
+                                  country = country,
+                                  onPhoneTextChange = ::orderPhoneNumber::set)
+
+            val isSwitchOn = orderPhoneOptin?.let { it } ?: !orderPhoneNumber.isNullOrBlank()
+
+            viewManager.initSwitch(isSwitchOn, ::orderPhoneOptin::set)
+
+        }
 
     }
 
@@ -57,16 +66,6 @@ class CheckoutRecapFragment : Fragment() {
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(viewManager::bindStore)
 
-        disposable += viewModel.observeSelectedSlot()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe {
-                    if (it.method == Store.AccessMode.DRIVE) {
-                        viewManager.bindSlot(it.timeSlot, it.fees)
-                    } else {
-                        viewManager.clearSlotView()
-                    }
-                }
     }
 
     override fun onStop() {

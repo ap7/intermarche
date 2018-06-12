@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.drive24
 
 import android.content.Context
 import android.os.Bundle
@@ -7,13 +7,15 @@ import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.ui.checkout.DeliverySlotsFragment
+import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.drive24.cumbersome.CumbersomeViewManager
 import com.intermarche.moninter.ui.showAlertDialog
 import org.threeten.bp.ZonedDateTime
 
 class DeliverySlotsDrive24Fragment : DeliverySlotsFragment() {
 
-    interface Callbacks : DeliverySlotsFragment.Callbacks {
+    interface Callbacks : com.intermarche.moninter.ui.checkout.DeliverySlotsFragment.Callbacks {
         fun onCumbersomeDeletionClicked()
     }
 

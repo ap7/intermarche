@@ -14,9 +14,8 @@ import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.drawableTop
 import com.intermarche.moninter.utils.getColorCompat
-import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.setDrawableTop
-import com.intermarche.moninter.utils.toEpochMilli
+import java.lang.System.currentTimeMillis
 
 class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
     private val storeNameTextView by bindView<TextView>(R.id.store_locator_store_cell_name)
@@ -33,8 +32,13 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) : Constrain
     fun bind(model: Model) {
         storeNameTextView.text = model.storeLabel
 
-        storeDetail.text = context.getString(R.string.store_locator_cell_detail, model.storeDetail,
-                                             model.store.computeOpenTillMessage(context, now().toEpochMilli()))
+        storeDetail.text = model.store.computeOpenTillMessage(context, currentTimeMillis()).let {
+            if (it == null) {
+                model.storeDetail
+            } else {
+                context.getString(R.string.store_locator_cell_detail, model.storeDetail, it)
+            }
+        }
         setOnClickListener { onStoreClickListener?.onStoreClick(model) }
         if (!model.isUserStore) {
             storeChoose.setTextColor(context.getColorCompat(R.color.accent))

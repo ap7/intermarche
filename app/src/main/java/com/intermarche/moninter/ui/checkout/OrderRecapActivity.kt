@@ -81,6 +81,7 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
     override fun onBackPressed() = gotToHomeActivity()
 
     private fun gotToHomeActivity() {
+        viewModel.tearDown()
         injector.releaseCheckoutComponent()
         goTo(HomeActivity.createIntent(this).apply { addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP) })
     }

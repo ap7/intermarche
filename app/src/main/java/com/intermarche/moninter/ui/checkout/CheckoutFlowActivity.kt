@@ -60,6 +60,7 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
     }
 
     protected fun leaveFlow(resultCode: Int = RESULT_CANCELED) {
+        viewModel.tearDown()
         injector.releaseCheckoutComponent()
         setResult(resultCode)
         finish()

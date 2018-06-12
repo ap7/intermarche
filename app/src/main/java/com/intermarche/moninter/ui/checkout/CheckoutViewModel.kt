@@ -27,6 +27,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.delivery.getFees
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
@@ -34,6 +35,7 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
+import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.BehaviorSubject
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -257,14 +259,23 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     // TODO : Test
     var userCoupons: List<StoreCoupons> = emptyList()
 
+    /* ****************************************
+     * Lifecycle
+     * ****************************************/
+    private val compositeDisposable = CompositeDisposable()
+
     init {
         userProfile.getAuthProfile()?.accountId?.let { userId ->
-            couponRepository.getCoupons(userId)
+            compositeDisposable += couponRepository.getCoupons(userId)
                     .subscribeOn(ItmSchedulers.io())
                     .observeOn(ItmSchedulers.io())
                     .subscribe({ userCoupons = it },
                                Timber::e)
         }
+    }
+
+    fun tearDown() {
+        compositeDisposable.clear()
     }
 
 }

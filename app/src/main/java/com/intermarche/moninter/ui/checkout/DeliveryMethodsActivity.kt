@@ -46,11 +46,13 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     override fun onSupportNavigateUp(): Boolean {
+        viewModel.tearDown()
         injector.releaseCheckoutComponent()
         return finish().let { true }
     }
 
     override fun onBackPressed() {
+        viewModel.tearDown()
         injector.releaseCheckoutComponent()
         super.onBackPressed()
     }

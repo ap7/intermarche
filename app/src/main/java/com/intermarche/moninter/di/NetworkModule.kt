@@ -30,7 +30,9 @@ import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum
+import com.intermarche.moninter.tools.featureflipping.FeatureEnum.OKHTTP_LOGS
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
+import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureActivated
 import dagger.Module
 import dagger.Provides
 import net.openid.appauth.AuthorizationService
@@ -80,7 +82,7 @@ class NetworkModule {
                 .connectTimeout(CONNECTION_TIMEOUT, SECONDS)
                 .readTimeout(READ_TIMEOUT, SECONDS)
                 .addInterceptor(HttpLoggingInterceptor().apply {
-                    level = if (BuildConfig.DEBUG) BODY else NONE
+                    level = if (isFeatureActivated(OKHTTP_LOGS)) BODY else NONE
                 })
                 .addInterceptor(itmInterceptor)
                 .cache(cache)

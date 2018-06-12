@@ -13,8 +13,8 @@ class NetworkProductSearchRepository(private val productSearchApi: ProductSearch
         return productSearchApi.search(storeId, query.toJson()).map(ProductsSearchResponseJson::toProductList)
     }
 
-    override fun usualProducts(accountId: String, storeId: String): Single<List<Product>> {
-        return productSearchApi.usualProducts(accountId, storeId)
+    override fun usualProducts(accountId: String): Single<List<Product>> {
+        return productSearchApi.usualProducts(accountId)
                 .map { it.map { it.toProduct() } }
     }
 }

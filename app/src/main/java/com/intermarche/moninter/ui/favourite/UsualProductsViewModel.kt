@@ -130,11 +130,7 @@ class UsualProductsViewModel(
     }
 
     private fun fetchUsualProducts(): Observable<List<ProductCellLayout.Model>> {
-        val userStoreId = userProfile.getDriveStore()?.id
-                ?: return Observable.error(IllegalStateException("A store should be selected at that point"))
-
-        return usualProductsRepository.usualProducts(accountId = userProfile.getAuthProfile()!!.accountId,
-                                                     storeId = userStoreId)
+        return usualProductsRepository.usualProducts(accountId = userProfile.getAuthProfile()!!.accountId)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe {

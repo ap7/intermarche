@@ -80,7 +80,7 @@ class ProductSearchApiTest {
     fun should_parse_usual_products_response() {
         mockServer.setDispatcher { request ->
             when {
-                request.path.startsWith("/produits/v2/consommateurs/idAccount/pdvs/pdvId/produits-favoris") -> {
+                request.path.startsWith("/produits/v2/consommateurs/idAccount/produits-favoris") -> {
                     ProductSearchApiTest::class.java.classLoader.getResourceAsStream("usual_products_response.json").use { stream ->
                         MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
                     }
@@ -88,7 +88,7 @@ class ProductSearchApiTest {
                 else -> MockResponse().setResponseCode(404)
             }
         }
-        api.usualProducts("idAccount", "pdvId").test()
+        api.usualProducts("idAccount").test()
                 .assertValue { products -> products.size == 1 }
                 .assertValue { products ->
                     products[0] == ProductJson(

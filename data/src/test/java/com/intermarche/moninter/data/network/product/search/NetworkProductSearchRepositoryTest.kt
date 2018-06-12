@@ -35,9 +35,9 @@ class NetworkProductSearchRepositoryTest {
     @Test
     fun should_get_usual_products() {
         // Given
-        given(api.usualProducts(any(), any())).willReturn(Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(data.json.usualProductsResponse) })
+        given(api.usualProducts(any())).willReturn(Single.create<List<ProductJson>> { emitter -> emitter.onSuccess(data.json.usualProductsResponse) })
         // Then
-        repository.usualProducts("accountId", "storeId")
+        repository.usualProducts("accountId")
                 .test()
                 .assertValue(data.domain.usualProductList)
                 .assertNoErrors()

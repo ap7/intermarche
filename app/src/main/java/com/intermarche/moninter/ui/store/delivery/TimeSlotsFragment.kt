@@ -27,6 +27,7 @@ class TimeSlotsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         val deliveryMethod: DeliveryMethod = arguments.getParcelable(DELIVERY_METHOD_ARG)
         TimeSlotsView(view.findViewById(R.id.time_slot_picker_list),
+                      deliveryMethod.accessMode,
                       deliveryMethod.daysList)
     }
 }

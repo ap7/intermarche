@@ -6,9 +6,12 @@ import android.support.v7.widget.RecyclerView
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.availableSlots
 import com.intermarche.moninter.domain.store.delivery.format
+import com.intermarche.moninter.ui.checkout.DeliverySlotDescView
+import com.intermarche.moninter.ui.checkout.UiDeliverySlotDesc
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
@@ -17,10 +20,15 @@ import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.utils.unsafeLazy
 
 class TimeSlotsView(private val view: RecyclerView,
+                    private val accessMode: AccessMode,
                     days: List<DeliveryMethod.Day>) {
 
     private val adapter by unsafeLazy {
         ArrayAdapter<Item>(MixedDelegate(
+                Binder<Item, UiDeliverySlotDesc>(R.id.type_delivery_slot_desc,
+                                                 R.layout.delivery_slot_desc,
+                                                 { view -> DeliverySlotDescView(view) }),
+
                 Binder<Item, UiTimeSlotItem>(R.id.type_delivery_slot_item,
                                              R.layout.delivery_slot_list_item,
                                              { view -> TimeSlotItemView(view) }
@@ -53,6 +61,7 @@ class TimeSlotsView(private val view: RecyclerView,
                 day.availableSlots.takeIf { it.isNotEmpty() }?.forEach { slot -> add(UiTimeSlotItem(slot)) }
             }
         }
+        listItems.add(0, UiDeliverySlotDesc(accessMode))
         adapter.setItems(listItems)
     }
 

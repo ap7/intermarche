@@ -8,6 +8,7 @@
     <item name="type_addresses_item" type="id"/>
     <item name="type_addresses_empty" type="id"/>
 
+    <item name="type_delivery_slot_desc" type="id"/>
     <item name="type_delivery_slot_item" type="id"/>
     <item name="type_delivery_slot_header" type="id"/>
     <item name="type_delivery_slot_bonus_expiration" type="id"/>

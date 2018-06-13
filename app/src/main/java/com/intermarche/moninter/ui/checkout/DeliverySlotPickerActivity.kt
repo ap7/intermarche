@@ -45,6 +45,7 @@ class DeliverySlotPickerActivity : BaseActivity(R.layout.delivery_slot_picker_ac
         } ?: throw IllegalStateException("Delivery method must be passed to ${this::class.java.canonicalName}")
 
         DeliverySlotsView(rootView.findViewById(R.id.delivery_slot_picker_list),
+                          deliveryMethod,
                           viewModel.deliveryMethods[deliveryMethod]!!.daysList,
                           viewModel.loyaltyBenefitExpirationDate,
                           this::deliverySlotSelected)

@@ -6,6 +6,7 @@ import android.support.v7.widget.RecyclerView
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.availableSlots
 import com.intermarche.moninter.domain.store.delivery.format
@@ -18,6 +19,7 @@ import com.intermarche.moninter.utils.unsafeLazy
 import org.threeten.bp.ZonedDateTime
 
 class DeliverySlotsView(private val view: RecyclerView,
+                        private val deliveryMethod: AccessMode,
                         days: List<DeliveryMethod.Day>,
                         private val loyaltyBenefitExpirationDate: ZonedDateTime?,
                         onDeliverySlotSelected: (UiDeliverySlotItem) -> Unit) {
@@ -27,6 +29,10 @@ class DeliverySlotsView(private val view: RecyclerView,
             override fun onSlotClick(item: UiDeliverySlotItem) = onDeliverySlotSelected(item)
         }
         ArrayAdapter<Item>(MixedDelegate(
+                Binder<Item, UiDeliverySlotDesc>(R.id.type_delivery_slot_desc,
+                                                 R.layout.delivery_slot_desc,
+                                                 { view -> DeliverySlotDescView(view) }),
+
                 Binder<Item, UiDeliverySlotItem>(R.id.type_delivery_slot_item,
                                                  R.layout.delivery_slot_list_item,
                                                  { view -> DeliverySlotItemView(view, itemViewCallbacks) }
@@ -71,6 +77,7 @@ class DeliverySlotsView(private val view: RecyclerView,
                 day.availableSlots.takeIf { it.isNotEmpty() }?.forEach { slot -> add(UiDeliverySlotItem(slot)) }
             }
         }
+        listItems.add(0, UiDeliverySlotDesc(deliveryMethod))
         adapter.setItems(listItems, notifyChanges = false)
     }
 

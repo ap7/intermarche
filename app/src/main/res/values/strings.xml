@@ -210,8 +210,8 @@
     <string name="delivery_shipping_fragment_title">@string/delivery_access_mode_shipping</string>
 
     <plurals name="delivery_slot_picker_list_header_count">
-        <item quantity="one">%1$d dispo (sur %2$d)</item>
-        <item quantity="other">%1$d dispos (sur %2$d)</item>
+        <item quantity="one">(%1$d/%2$d)</item>
+        <item quantity="other">(%1$d/%2$d)</item>
     </plurals>
     <string name="delivery_slot_picker_list_header_full">Complet</string>
 

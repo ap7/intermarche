@@ -2,13 +2,16 @@ package com.intermarche.moninter.data.network.store
 
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.OpeningDay
 import com.intermarche.moninter.domain.store.Store.TimeSlot
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
+import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.threeten.bp.DayOfWeek.FRIDAY
@@ -19,6 +22,7 @@ import org.threeten.bp.DayOfWeek.THURSDAY
 import org.threeten.bp.DayOfWeek.TUESDAY
 import org.threeten.bp.DayOfWeek.WEDNESDAY
 import org.threeten.bp.LocalTime
+import com.intermarche.moninter.data.network.checkout.Data as DeliveryMethodsData
 
 class MappingTest {
     private lateinit var data: Data
@@ -106,6 +110,23 @@ class MappingTest {
         // Then
         assertThat(transformed).isEqualTo(expectedMappings)
 
+    }
+
+    @Test
+    fun should_observe_time_slots() {
+        //given
+        val storeApi = mock<StoreApi>()
+        val repository = NetworkStoreRepository(storeApi)
+        val responseCheckout = DeliveryMethodsData().json.responseCheckout
+        given(storeApi.storeTimeSlots(any())).willReturn(Single.just(responseCheckout))
+
+        //when
+        val observer = repository.storeTimeSlots("storeId").test()
+
+        //then
+        observer.assertComplete()
+                .assertNoErrors()
+                .assertValueCount(1)
     }
 
     private fun timeSlot(from: String, to: String): TimeSlot {

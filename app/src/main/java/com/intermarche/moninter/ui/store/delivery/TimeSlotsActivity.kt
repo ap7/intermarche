@@ -43,7 +43,7 @@ class TimeSlotsActivity : BaseActivity(R.layout.time_slots_activity) {
     }
 
     override fun onDestroy() {
-        disposable.dispose()
+        disposable.clear()
         super.onDestroy()
     }
 

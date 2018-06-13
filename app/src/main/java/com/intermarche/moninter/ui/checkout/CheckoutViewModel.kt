@@ -34,10 +34,8 @@ import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Completable
-import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.subjects.BehaviorSubject
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Locale
@@ -65,8 +63,6 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
         }
     }
 
-    private val deliverySlotObservable = BehaviorSubject.create<TimeSlotInfo>()
-
     val cartAmount = shoppingCartSummary.price
 
     var cashbackAmount: Double = 0.0
@@ -76,23 +72,12 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     val totalPayable: Double
         get() = shoppingCartSummary.price + fees.sumByDouble { if (it.amount.isFree) .0 else it.amount.value } - computeReductions()
 
-    val deliveryMethods = checkoutMethods.deliveryMethods
-
     val isSingleMode = sortedDeliveryMethodList.size == 1
 
     var fees: List<Fee> = listOf()
 
-    val driveDeliveryMethod: DeliveryMethod? = deliveryMethods[Store.AccessMode.DRIVE]
-    val drive24DeliveryMethod: DeliveryMethod? = deliveryMethods[Store.AccessMode.DRIVE24]
-    val pickupDeliveryMethod: DeliveryMethod? = deliveryMethods[Store.AccessMode.PICKUP]
-    val shippingDeliveryMethod: DeliveryMethod? = deliveryMethods[Store.AccessMode.SHIPPING]
-
-    val isDriveEmptyState = driveDeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
-    val isDrive24EmptyState = drive24DeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
-    val isPickupEmptyState = pickupDeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
-    val isShippingEmptyState = shippingDeliveryMethod?.let { !it.isAvailable(shoppingCartSummary.price) } ?: true
-
     var orderRecap: OrderRecap? = null
+
     var orderPaymentRedirection: OrderPaymentRedirection? = null
 
     var loyaltyBenefitExpirationDate = shoppingCart.getItems().map { item ->
@@ -116,9 +101,6 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
         return Single.create { emitter -> emitter.onSuccess(userProfile.getDriveStore()!!) }
     }
 
-
-    fun observeSelectedSlot(): Observable<TimeSlotInfo> = deliverySlotObservable
-
     fun observePlacingOrder(): Completable {
         return checkoutRepository.placeOrder(form.toOrderPlacement())
                 .map { orderRecap = it }
@@ -134,22 +116,10 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     //================================================
     // Form update
     //================================================
-    @Deprecated("Replaced by updateSlot(method: DeliveryMethod, timeSlot: DeliveryMethod.TimeSlot)")
-    fun updateSlot(method: AccessMode, timeSlot: DeliveryMethod.TimeSlot) {
-        fees = deliveryMethods[method]!!.getFees(timeSlot)
-        TimeSlotInfo(method, timeSlot, fees.map { it.toUiFee(androidResources) }).let {
-            form.pickedSlot = it
-            deliverySlotObservable.onNext(it)
-        }
-    }
 
     fun updateSlot(method: DeliveryMethod, timeSlot: DeliveryMethod.TimeSlot) {
-
         fees = method.getFees(timeSlot)
-        TimeSlotInfo(method.accessMode, timeSlot, fees.map { it.toUiFee(androidResources) }).let {
-            form.pickedSlot = it
-            deliverySlotObservable.onNext(it)
-        }
+        form.pickedSlot = TimeSlotInfo(method.accessMode, timeSlot, fees.map { it.toUiFee(androidResources) })
         form.pickedDeliveryMethod = method
     }
 
@@ -182,8 +152,9 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     //================================================
     // Validation
     //================================================
-    fun validateDeliveryMethod(accessMode: AccessMode): Either<Boolean, Int> {
+    fun validateDeliveryMethod(): Either<Boolean, Int> {
         val isAddressOk = form.pickedShippingAddress != null
+        val accessMode = form.pickedDeliveryMethod?.accessMode
         return if (accessMode == AccessMode.SHIPPING) {
             if (isAddressOk) {
                 return Either.OK

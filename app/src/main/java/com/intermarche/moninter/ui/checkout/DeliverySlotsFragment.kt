@@ -7,14 +7,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendMinimumOrderDeliveryMethodMessageView
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsView
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
-import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.utils.injector
 import org.threeten.bp.ZonedDateTime
 import javax.inject.Inject
@@ -27,21 +25,17 @@ open class DeliverySlotsFragment : Fragment() {
 
     @Inject lateinit var tagManager: TagManager
 
-    private lateinit var viewManager: DeliverySlotsViewManager
+    protected lateinit var viewManager: DeliverySlotsViewManager
 
     private var callbacks: Callbacks? = null
 
     protected var isInEmptyState: Boolean = false
 
     companion object {
-        @JvmStatic
-        protected val DELIVERY_METHOD_ARG = "DELIVERY_METHOD_ARG"
-        @JvmStatic
-        protected val IS_SINGLE_ARG = "IS_SINGLE_ARG"
-        @JvmStatic
-        protected val CART_SUMMARY_ARG = "CART_SUMMARY_ARG"
-        @JvmStatic
-        protected val BENEFIT_EXPIRATION_DATE_ARG = "BENEFIT_EXPIRATION_DATE_ARG"
+        private const val DELIVERY_METHOD_ARG = "DELIVERY_METHOD_ARG"
+        private const val IS_SINGLE_ARG = "IS_SINGLE_ARG"
+        private const val CART_SUMMARY_ARG = "CART_SUMMARY_ARG"
+        private const val BENEFIT_EXPIRATION_DATE_ARG = "BENEFIT_EXPIRATION_DATE_ARG"
 
         fun newInstance(deliveryMethod: DeliveryMethod,
                         isInSingleMode: Boolean,
@@ -103,4 +97,9 @@ open class DeliverySlotsFragment : Fragment() {
 
 }
 
-private fun DeliveryMethod.toImage() = accessMode.toImageRes()
+private fun DeliveryMethod.toImage() = when (accessMode) {
+    Store.AccessMode.DRIVE -> R.drawable.img_drive
+    Store.AccessMode.DRIVE24 -> R.drawable.img_drive24
+    Store.AccessMode.PICKUP -> R.drawable.img_pickup
+    Store.AccessMode.SHIPPING -> R.drawable.img_shipping
+}

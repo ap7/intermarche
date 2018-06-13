@@ -68,6 +68,6 @@ class DeliveryMethodsViewManager(view: View,
 
         override fun getCount() = deliverMethodsList.size
 
-        override fun getPageTitle(position: Int) = context.getString(deliverMethodsList[position].toTitle())!!
+        override fun getPageTitle(position: Int) = deliverMethodsList[position].toTitle(context)
     }
 }

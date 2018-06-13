@@ -48,7 +48,7 @@
     <string name="account_item_param_subtitle">Contact et notifications</string>
     <string name="account_item_param_title">@string/preferences_title</string>
     <string name="account_item_orders_subtitle">Suivi et historique</string>
-    <string name="account_item_orders_title">En cours et historique</string>
+    <string name="account_item_orders_title">Mes commandes</string>
     <string name="account_item_preferences_subtitle">Contact et notifications</string>
     <string name="account_item_preferences_title">@string/preferences_title</string>
     <string name="account_item_beta_test_title">Bêta test</string>
@@ -141,13 +141,11 @@
     <string name="checkout_instructions_msg_desc">Faites-nous part de vos commentaires sur votre commande. Nous les prendrons en compte dans la mesure du possible.</string>
     <string name="checkout_instructions_msg_hint">Votre message</string>
     <string name="checkout_instructions_msg_title">Un message pour le préparateur ou le livreur\u00a0?</string>
-    <string name="checkout_instructions_sms_desc">Je souhaite qu\’Intermarché m’envoie un SMS quand ma commande est prête à être retirée ou livrée, au numéro suivant</string>
-    <string name="checkout_instructions_sms_title">Être alerté par SMS</string>
-    <string name="checkout_instructions_tel_hint">Numéro de téléphone portable</string>
 
     <string name="checkout_recap_slots_picked_slot">%1$s • %2$s</string>
     <string name="checkout_recap_slots_title">Mode de retrait</string>
     <string name="checkout_recap_store_title">Point de vente</string>
+    <string name="checkout_recap_tel_hint">Numéro de téléphone portable</string>
     <string name="checkout_recap_title">Récapitulatif</string>
     <string name="checkout_recap_phone_notification_header">Confirmation de préparation</string>
     <string name="checkout_recap_phone_notification">M\’envoyer un message quand ma commande est prête</string>
@@ -366,7 +364,7 @@
     <string name="payment_method_title">Modalités de paiement</string>
     <string name="payment_method_desc">Sélectionner une modalité de paiement</string>
     <string name="payment_title">Paiement</string>
-    <string name="payment_tos">En confirmant votre commande, vous acceptez les <b>conditions générales d\’utilisation</b> d\'Intermarché.</string>
+    <string name="payment_tos">En confirmant votre commande, vous acceptez les <b><font color="#EF1033">conditions générales d\’utilisation</font></b> d\'Intermarché.</string>
     <string name="payment_total_cart">Total panier</string>
     <string name="payment_total_payable">Total à payer</string>
     <string name="payment_type_terminal">Paiement à la borne</string>

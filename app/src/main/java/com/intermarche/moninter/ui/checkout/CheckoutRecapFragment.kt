@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.checkout
 
-import android.content.Context
 import android.os.Bundle
 import android.support.v4.app.Fragment
 import android.view.LayoutInflater
@@ -10,27 +9,35 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.ui.checkout.CheckoutRecapActivity.OnValidationListener
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
+import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
-class CheckoutRecapFragment : Fragment() {
+open class CheckoutRecapFragment : Fragment(), OnValidationListener {
 
     @Inject lateinit var viewModel: CheckoutViewModel
     @Inject lateinit var tagManager: TagManager
 
-    private lateinit var viewManager: CheckoutRecapViewManager
+    protected lateinit var viewManager: CheckoutRecapViewManager
 
-    private val disposable = CompositeDisposable()
+    protected val disposable = CompositeDisposable()
+
+    private val formValidator = FormValidator()
 
     companion object {
 
         fun newInstance() = CheckoutRecapFragment()
     }
 
-    override fun onAttach(context: Context?) {
-        super.onAttach(context)
+    /* ******************* */
+    /*      Lifecycle      */
+    /* ******************* */
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
         activity.injector.checkoutComponent().inject(this)
     }
 
@@ -40,15 +47,16 @@ class CheckoutRecapFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        formValidator.setFormRootView(view as ViewGroup)
         viewManager = CheckoutRecapViewManager(view = view,
                                                accessMode = viewModel.form.pickedDeliveryMethod!!.accessMode,
                                                timeSlotInfo = viewModel.form.pickedSlot!!,
                                                storeInfoViewManager = StoreInfoViewManager(view),
+                                               country = viewModel.form.country,
                                                onSlotRequested = activity::onBackPressed)
 
         viewModel.form.apply {
             viewManager.bindPhone(phoneNumber = orderPhoneNumber,
-                                  country = country,
                                   onPhoneTextChange = ::orderPhoneNumber::set)
 
             val isSwitchOn = orderPhoneOptin?.let { it } ?: !orderPhoneNumber.isNullOrBlank()
@@ -57,19 +65,33 @@ class CheckoutRecapFragment : Fragment() {
 
         }
 
+        setUpStoreView()
     }
 
     override fun onResume() {
         super.onResume()
-        disposable += viewModel.observeDriveStore()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(viewManager::bindStore)
-
+        initObservers()
     }
 
     override fun onStop() {
         disposable.clear()
         super.onStop()
     }
+
+    /* ******************* */
+    /*       Methods       */
+    /* ******************* */
+
+    protected open fun initObservers() {
+        disposable += viewModel.observeDriveStore()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(viewManager::bindStore)
+    }
+
+    protected open fun setUpStoreView() {
+        viewManager.showStoreView()
+    }
+
+    override fun isFormValid() = formValidator.validateForm()
 }

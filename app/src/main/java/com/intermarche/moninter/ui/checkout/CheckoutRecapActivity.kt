@@ -2,16 +2,16 @@ package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
 import android.os.Bundle
+import android.support.v7.app.AlertDialog
 import android.view.Menu
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
-import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.rootView
 import javax.inject.Inject
 
 class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activity) {
@@ -21,37 +21,38 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
         fun createIntent(source: Context) = source.intentFor<CheckoutRecapActivity>()
     }
 
-    private val instructionsInputLayout by bindView<FormTextInputLayout>(R.id.checkout_instructions_msg_input_layout)
+    private var dialog: AlertDialog? = null
 
-    private val formValidator = FormValidator()
+    var callbacks: OnValidationListener? = null
 
     @Inject override lateinit var viewModel: CheckoutViewModel
 
+    /* ******************* */
+    /*      Lifecycle      */
+    /* ******************* */
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
         super.onCreate(savedInstanceState)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        formValidator.setFormRootView(rootView)
-
         initCheckoutFooter(actionNameResource = R.string.delivery_cart_footer_next_action,
-                           isDisplayingCartSummary = true) { validateInstructions() }
+                           isDisplayingCartSummary = true,
+                           footerAction = ::validateDeliveryMethod)
 
         if (savedInstanceState == null) {
+            val fragment = if (viewModel.form.pickedDeliveryMethod!!.accessMode == SHIPPING)
+                CheckoutRecapShippingFragment.newInstance() else CheckoutRecapFragment.newInstance()
+            callbacks = fragment
             supportFragmentManager.beginTransaction()
-                    .add(R.id.checkout_recap_container, CheckoutRecapFragment.newInstance())
+                    .add(R.id.checkout_recap_container, fragment)
                     .commit()
         }
-//        initView()
     }
 
-    private fun initView() {
-        /*instructionsInputLayout.apply {
-            text = viewModel.form.checkoutInstructions
-            textChangeListener = viewModel.form::checkoutInstructions::set
-        }*/
-
+    override fun onPause() {
+        dialog?.dismiss()
+        super.onPause()
     }
 
     override fun onSupportNavigateUp() = finish().let { true }
@@ -61,9 +62,27 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
         return super.onCreateOptionsMenu(menu)
     }
 
-    private fun validateInstructions() {
-//        val isInstructionsValid = if (smsCheckBox.isChecked) formValidator.validateForm() else true
-//        if (isInstructionsValid)
-        goTo(PaymentActivity.createIntent(this), PAYMENT_REQUEST_CODE)
+    /* ***************** */
+    /*      Private      */
+    /* ***************** */
+
+    private fun validateDeliveryMethod() {
+        if (callbacks?.isFormValid() == false) return
+        val validationResult = viewModel.validateDeliveryMethod()
+        if (validationResult.value) {
+            goTo(PaymentActivity.createIntent(this), PAYMENT_REQUEST_CODE)
+        } else {
+            dialog = showAlertDialog {
+                setTitle(R.string.delivery_fragment_validation_err_dialog_title)
+                setIcon(R.drawable.img_warning)
+                setMessage(validationResult.message)
+                setPositiveButton(R.string.delivery_fragment_validation_err_dialog_ok) { dialog, _ -> dialog.dismiss() }
+            }
+        }
+    }
+
+    interface OnValidationListener {
+        fun isFormValid(): Boolean
     }
 }
+

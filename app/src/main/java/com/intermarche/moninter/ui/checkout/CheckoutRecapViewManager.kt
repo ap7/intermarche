@@ -1,14 +1,16 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.support.constraint.Group
 import android.view.View
 import android.widget.Switch
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
-import com.intermarche.moninter.ui.shared.views.form.Field
+import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.show
@@ -19,17 +21,18 @@ open class CheckoutRecapViewManager(private val view: View,
                                     accessMode: Store.AccessMode,
                                     timeSlotInfo: TimeSlotInfo,
                                     onSlotRequested: () -> Unit,
+                                    private val country: Country,
                                     private val storeInfoViewManager: StoreInfoViewManager? = null) {
 
-
-    //    private val instructionsInputLayout by unsafeLazy { view.findViewById<FormTextInputLayout>(R.id.checkout_instructions_msg_input_layout) }
     private val phoneInputLayout by unsafeLazy { view.findViewById<FormTextInputLayout>(R.id.checkout_recap_tel_input_layout) }
     private val smsPhoneNotificationSwitch by unsafeLazy { view.findViewById<Switch>(R.id.checkout_recap_phone_notification_switch) }
+    private val storeGroupView by unsafeLazy { view.findViewById<Group>(R.id.checkout_recap_store_group) }
+    private val addressGroupView by unsafeLazy { view.findViewById<Group>(R.id.checkout_recap_address_group) }
 
     init {
         SlotInfoView(view = view.findViewById(R.id.delivery_time_slot_detail),
                      accessMode = accessMode,
-                     timeSlot = timeSlotInfo,
+                     timeSlot = timeSlotInfo.timeSlot,
                      onSlotRequested = onSlotRequested)
         SlotFeesView(view = view.findViewById(R.id.delivery_time_slot_fees),
                      fees = timeSlotInfo.fees)
@@ -39,28 +42,42 @@ open class CheckoutRecapViewManager(private val view: View,
         storeInfoViewManager?.bindStore(store)
     }
 
-    fun bindPhone(phoneNumber: String?, country: Country, onPhoneTextChange: (String?) -> Unit) {
+    fun bindPhone(phoneNumber: String?, onPhoneTextChange: (String?) -> Unit) {
         phoneInputLayout.apply {
             text = phoneNumber
             textChangeListener = onPhoneTextChange
-            validator = { value, required -> Field.PhoneField(MOBILE, { country }).validate(value, required) }
         }
     }
 
     fun initSwitch(isSwitchOn: Boolean, onSwitchChange: (Boolean) -> Unit) {
-        smsPhoneNotificationSwitch.setOnCheckedChangeListener { _, isChecked ->
-            phoneInputLayout.apply {
-                if (isChecked) {
-                    show()
-                } else {
-                    go()
-                    hideKeyboard()
-                }
-                onSwitchChange(isChecked)
-                error = null
-            }
-        }
         smsPhoneNotificationSwitch.isChecked = isSwitchOn
-        if (isSwitchOn) phoneInputLayout.show(false) else phoneInputLayout.go(false)
+        phoneInputLayout.updateUi(isSwitchOn)
+
+        smsPhoneNotificationSwitch.setOnCheckedChangeListener { _, isChecked ->
+            phoneInputLayout.updateUi(isChecked)
+            onSwitchChange(isChecked)
+        }
+    }
+
+    private fun FormTextInputLayout.updateUi(isChecked: Boolean) {
+        if (isChecked) {
+            show()
+            validator = { value, required -> PhoneField(MOBILE, { country }).validate(value, required) }
+        } else {
+            go()
+            validator = { _, _ -> Either.OK }
+            hideKeyboard()
+        }
+        error = null
+    }
+
+    fun showStoreView() {
+        addressGroupView.go()
+        storeGroupView.show()
+    }
+
+    fun showShippingView() {
+        addressGroupView.show()
+        storeGroupView.go()
     }
 }

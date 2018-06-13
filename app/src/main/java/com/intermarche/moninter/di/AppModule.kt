@@ -495,8 +495,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideTimeSlotsViewModel(storeApi: StoreApi, userProfile: UserProfile): TimeSlotsViewModel {
-        return TimeSlotsViewModel(storeApi, userProfile)
+    fun provideTimeSlotsViewModel(storeRepository: StoreRepository, userProfile: UserProfile): TimeSlotsViewModel {
+        return TimeSlotsViewModel(storeRepository, userProfile)
     }
 
     @Provides

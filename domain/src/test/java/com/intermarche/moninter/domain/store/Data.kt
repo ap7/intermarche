@@ -1,8 +1,5 @@
 package com.intermarche.moninter.domain.store
 
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
-import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
-
 object Data {
     val store = Store(
             id = "storeId",

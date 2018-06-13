@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
+import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -260,7 +261,6 @@ class CheckoutViewModelTest {
         Truth.assertThat(viewModel.form.orderPhoneNumber).isEqualTo(phoneNumber)
     }
 
-
     @Test
     fun should_order_phone_number_be_null_if_no_user_cell_phone() {
         //given
@@ -272,181 +272,6 @@ class CheckoutViewModelTest {
                                           stringResource)
         //then
         Truth.assertThat(viewModel.form.orderPhoneNumber).isNull()
-    }
-
-
-    @Test
-    fun should_delegate_delivery_methods_to_viewmodel() {
-        //then
-        Truth.assertThat(viewModel.deliveryMethods).isEqualTo(checkoutMethod.deliveryMethods)
-    }
-
-    @Test
-    fun should_delegate_drive_delivery_method_to_viewmodel() {
-        //then
-        Truth.assertThat(viewModel.driveDeliveryMethod).isEqualTo(checkoutMethod.deliveryMethods[Store.AccessMode.DRIVE])
-    }
-
-    @Test
-    fun should_delegate_pickup_delivery_method_to_viewmodel() {
-        //then
-        Truth.assertThat(viewModel.pickupDeliveryMethod).isEqualTo(checkoutMethod.deliveryMethods[Store.AccessMode.PICKUP])
-    }
-
-    @Test
-    fun should_delegate_drive24_delivery_method_to_viewmodel() {
-        //then
-        Truth.assertThat(viewModel.drive24DeliveryMethod).isEqualTo(checkoutMethod.deliveryMethods[Store.AccessMode.DRIVE24])
-    }
-
-    @Test
-    fun should_delegate_shipping_delivery_method_to_viewmodel() {
-        //then
-        Truth.assertThat(viewModel.shippingDeliveryMethod).isEqualTo(checkoutMethod.deliveryMethods[Store.AccessMode.SHIPPING])
-    }
-
-    @Test
-    fun should_compute_drive_empty_state_to_true() {
-        //given
-        given(checkoutMethod.deliveryMethods[Store.AccessMode.DRIVE]!!.minAmount).willAnswer { 50.0 }
-        given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
-        //when
-        val isEmptyState = viewModel.isDriveEmptyState
-        //then
-        Truth.assertThat(isEmptyState).isTrue()
-    }
-
-    @Test
-    fun should_compute_drive_empty_state_to_false() {
-        //given
-        given(checkoutMethod.deliveryMethods[Store.AccessMode.DRIVE]!!.minAmount).willAnswer { 30.0 }
-        given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
-        //when
-        val isEmptyState = viewModel.isDriveEmptyState
-        //then
-        Truth.assertThat(isEmptyState).isFalse()
-    }
-
-    @Test
-    fun should_compute_drive_empty_state_to_true_when_no_drive_option() {
-        //given
-        val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.PICKUP to mock()))
-        given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
-        //when
-        val isEmptyState = viewModel.isDriveEmptyState
-        //then
-        Truth.assertThat(isEmptyState).isTrue()
-    }
-
-    @Test
-    fun should_compute_pickup_empty_state_to_true() {
-        //given
-        given(checkoutMethod.deliveryMethods[Store.AccessMode.PICKUP]!!.minAmount).willAnswer { 50.0 }
-        given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
-        //whenPickup
-        val isEmptyState = viewModel.isPickupEmptyState
-        //then
-        Truth.assertThat(isEmptyState).isTrue()
-    }
-
-    @Test
-    fun should_compute_pickup_empty_state_to_false() {
-        //given
-        given(checkoutMethod.deliveryMethods[Store.AccessMode.PICKUP]!!.minAmount).willAnswer { 30.0 }
-        given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
-        //when
-        val isEmptyState = viewModel.isPickupEmptyState
-        //then
-        Truth.assertThat(isEmptyState).isFalse()
-    }
-
-    @Test
-    fun should_compute_pickup_empty_state_to_true_when_no_pickup_option() {
-        //given
-        val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.DRIVE to mock()))
-        given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
-        //when
-        val isEmptyState = viewModel.isPickupEmptyState
-        //then
-        Truth.assertThat(isEmptyState).isTrue()
-    }
-
-    @Test
-    fun should_compute_drive24_empty_state_to_true() {
-        //given
-        given(checkoutMethod.deliveryMethods[Store.AccessMode.DRIVE24]!!.minAmount).willAnswer { 50.0 }
-        given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, shoppingCart, userProfile, mock(), true, stringResource)
-        //when
-        val isEmptyState = viewModel.isDrive24EmptyState
-        //then
-        Truth.assertThat(isEmptyState).isTrue()
-    }
-
-    @Test
-    fun should_compute_drive24_empty_state_to_false() {
-        //given
-        given(checkoutMethod.deliveryMethods[Store.AccessMode.DRIVE24]!!.minAmount).willAnswer { 30.0 }
-        given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
-        //when
-        val isEmptyState = viewModel.isDrive24EmptyState
-        //then
-        Truth.assertThat(isEmptyState).isFalse()
-    }
-
-    @Test
-    fun should_compute_drive24_empty_state_to_true_when_no_drive24_option() {
-        //given
-        val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.DRIVE to mock()))
-        given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
-        //when
-        val isEmptyState = viewModel.isDrive24EmptyState
-        //then
-        Truth.assertThat(isEmptyState).isTrue()
-    }
-
-    @Test
-    fun should_compute_shipping_empty_state_to_true() {
-        //given
-        given(checkoutMethod.deliveryMethods[Store.AccessMode.SHIPPING]!!.minAmount).willAnswer { 50.0 }
-        given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
-        //when
-        val isEmptyState = viewModel.isShippingEmptyState
-        //then
-        Truth.assertThat(isEmptyState).isTrue()
-    }
-
-    @Test
-    fun should_compute_shipping_empty_state_to_false() {
-        //given
-        given(checkoutMethod.deliveryMethods[Store.AccessMode.SHIPPING]!!.minAmount).willAnswer { 30.0 }
-        given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
-        //when
-        val isEmptyState = viewModel.isShippingEmptyState
-        //then
-        Truth.assertThat(isEmptyState).isFalse()
-    }
-
-    @Test
-    fun should_compute_shipping_empty_state_to_true_when_no_shipping_option() {
-        //given
-        val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.DRIVE to mock()))
-        given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
-        //when
-        val isEmptyState = viewModel.isShippingEmptyState
-        //then
-        Truth.assertThat(isEmptyState).isTrue()
     }
 
     @Test
@@ -461,20 +286,6 @@ class CheckoutViewModelTest {
         observer.assertValueCount(1)
         observer.assertValueAt(0) { it == driveStore }
         observer.assertComplete()
-    }
-
-    @Test
-    fun should_observe_picked_delivery_slot() {
-        //given
-        val selectedSlot = mock<DeliveryMethod.TimeSlot>()
-        val observer = TestObserver<TimeSlotInfo>()
-        viewModel.observeSelectedSlot().subscribe(observer)
-        //when
-        viewModel.updateSlot(driveMock, selectedSlot)
-        //then
-        observer.assertValueCount(1)
-        observer.assertValueAt(0) { it.timeSlot == selectedSlot }
-        observer.assertNotComplete()
     }
 
     @Test
@@ -512,34 +323,6 @@ class CheckoutViewModelTest {
         Truth.assertThat(viewModel.form.pickedDeliveryMethod).isEqualTo(expected)
     }
 
-
-    @Test
-    fun should_observe_last_picked_delivery_slot_before_subscription() {
-        //given
-        val selectedSlot1 = mock<DeliveryMethod.TimeSlot>()
-        val selectedSlot2 = mock<DeliveryMethod.TimeSlot>()
-
-        viewModel.updateSlot(driveMock, selectedSlot1)
-        viewModel.updateSlot(driveMock, selectedSlot2)
-        //when
-        val observer = TestObserver<TimeSlotInfo>()
-        viewModel.observeSelectedSlot().subscribe(observer)
-        //then
-        observer.assertValueCount(1)
-        observer.assertValueAt(0) { it.timeSlot == selectedSlot2 }
-        observer.assertNotComplete()
-    }
-
-    @Test
-    fun should_wait_for_picked_delivery_slot() {
-        //given
-        val observer = TestObserver<TimeSlotInfo>()
-        viewModel.observeSelectedSlot().subscribe(observer)
-        //then
-        observer.assertValueCount(0)
-        observer.assertNotComplete()
-    }
-
     @Test
     fun should_position_drive_if_present_at_0() {
         //given
@@ -573,42 +356,13 @@ class CheckoutViewModelTest {
     }
 
     @Test
-    fun should_validate_drive_delivery_method() {
-        //given
-        viewModel.updateSlot(driveMock, mock())
-        //when
-        val validationResult = viewModel.validateDeliveryMethod(Store.AccessMode.DRIVE)
-        //then
-        Truth.assertThat(validationResult).isEqualTo(Either.OK)
-    }
-
-    @Test
-    fun should_validate_drive24_delivery_method() {
-        //given
-        viewModel.updateSlot(drive24Mock, mock())
-        //when
-        val validationResult = viewModel.validateDeliveryMethod(Store.AccessMode.DRIVE24)
-        //then
-        Truth.assertThat(validationResult).isEqualTo(Either.OK)
-    }
-
-    @Test
-    fun should_validate_pickup_delivery_method() {
-        //given
-        viewModel.updateSlot(pickupMock, mock())
-        //when
-        val validationResult = viewModel.validateDeliveryMethod(Store.AccessMode.PICKUP)
-        //then
-        Truth.assertThat(validationResult).isEqualTo(Either.OK)
-    }
-
-    @Test
     fun should_validate_shipping_delivery_method() {
         //given
+        given(shippingMock.accessMode).willReturn(SHIPPING)
         viewModel.updateShippingAddress(mock())
         viewModel.updateSlot(shippingMock, mock())
         //when
-        val validationResult = viewModel.validateDeliveryMethod(Store.AccessMode.SHIPPING)
+        val validationResult = viewModel.validateDeliveryMethod()
         //then
         Truth.assertThat(validationResult).isEqualTo(Either.OK)
     }
@@ -616,9 +370,10 @@ class CheckoutViewModelTest {
     @Test
     fun should_fail_shipping_validation_when_no_address() {
         //given
+        given(shippingMock.accessMode).willReturn(SHIPPING)
         viewModel.updateSlot(shippingMock, mock())
         //when
-        val validationResult = viewModel.validateDeliveryMethod(Store.AccessMode.SHIPPING)
+        val validationResult = viewModel.validateDeliveryMethod()
         //then
         Truth.assertThat(validationResult).isEqualTo(Either(false, R.string.delivery_fragment_validation_err_address))
     }

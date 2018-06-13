@@ -49,7 +49,7 @@ class TimeSlotDividerItemDecoration(context: Context) : RecyclerView.ItemDecorat
         val childCount = parent.childCount
         for (i in 0 until childCount) {
             val child = parent.getChildAt(i)
-            if (isViewAtIndexHeader(i + 1, parent)) {
+            if (isViewAtIndexHeader(i + 1, parent) || i == childCount - 1) {
                 parent.getDecoratedBoundsWithMargins(child, mBounds)
                 val bottom = mBounds.bottom + Math.round(child.translationY)
                 val top = bottom - mDivider!!.intrinsicHeight
@@ -82,6 +82,10 @@ class TimeSlotDividerItemDecoration(context: Context) : RecyclerView.ItemDecorat
             val params = it.layoutParams as GridLayoutManager.LayoutParams
             params.spanSize
         } ?: 0
+    }
+
+    private fun RecyclerView.isItemAtLast(index: Int): Boolean {
+        return getChildAt(index + 1) == null
     }
 
     companion object {

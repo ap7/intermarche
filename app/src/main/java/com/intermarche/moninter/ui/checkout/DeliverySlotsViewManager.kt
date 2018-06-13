@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.checkout
 
-import android.support.constraint.Group
+import android.support.v7.widget.RecyclerView
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.checkout.drive24.cumbersome.CumbersomeViewManager
@@ -14,15 +14,15 @@ open class DeliverySlotsViewManager(private val view: View,
 
     var cumbersomeViewManager: CumbersomeViewManager? = null
 
-    private val filledViewGroup: Group by unsafeLazy { view.findViewById<Group>(R.id.delivery_filled_view_group) }
+    private val slotPickerList: RecyclerView by unsafeLazy { view.findViewById<RecyclerView>(R.id.time_slot_picker_list) }
 
     fun showEmptyView() {
-        filledViewGroup.go()
+        slotPickerList.go()
         emptyView.show()
     }
 
     fun showCumbersomeView() {
-        filledViewGroup.go()
+        slotPickerList.go()
         emptyView.hide()
         cumbersomeViewManager?.show()
     }

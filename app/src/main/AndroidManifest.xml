@@ -184,10 +184,6 @@
         <activity android:name=".ui.checkout.DeliveryMethodsActivity"
                   android:label="@string/checkout_delivery_methods_title"/>
 
-        <activity android:name=".ui.checkout.DeliverySlotPickerActivity"
-                  android:label="@string/checkout_delivery_slot_picker_title"
-                  android:theme="@style/AppTheme.Modal"/>
-
         <activity android:name=".ui.checkout.payment.PaymentActivity"
                   android:label="@string/payment_title"
                   android:theme="@style/AppTheme.Checkout"

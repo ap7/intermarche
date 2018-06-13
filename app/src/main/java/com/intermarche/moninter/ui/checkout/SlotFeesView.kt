@@ -4,7 +4,6 @@ import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.addView
-import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 
@@ -22,13 +21,4 @@ class SlotFeesView(view: View, fees: List<UiFee>) {
             }
         }
     }
-
-    /*fun clear() {
-        clearFees()
-    }
-
-    private fun clearFees() {
-        feesHeaderView.go()
-        feesView.removeAllViews()
-    }*/
 }

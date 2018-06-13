@@ -15,7 +15,7 @@ import org.threeten.bp.ZonedDateTime
 
 class DeliverySlotsDrive24Fragment : DeliverySlotsFragment() {
 
-    interface Callbacks : com.intermarche.moninter.ui.checkout.DeliverySlotsFragment.Callbacks {
+    interface Callbacks : DeliverySlotsFragment.Callbacks {
         fun onCumbersomeDeletionClicked()
     }
 
@@ -24,6 +24,10 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment() {
     private var alertDialog: AlertDialog? = null
 
     companion object {
+        private const val DELIVERY_METHOD_ARG = "DELIVERY_METHOD_ARG"
+        private const val IS_SINGLE_ARG = "IS_SINGLE_ARG"
+        private const val CART_SUMMARY_ARG = "CART_SUMMARY_ARG"
+        private const val BENEFIT_EXPIRATION_DATE_ARG = "BENEFIT_EXPIRATION_DATE_ARG"
         private const val CUMBERSOME_LIST_ARG = "CUMBERSOME_LIST_ARG"
 
         fun newInstance(deliveryMethod: DeliveryMethod,

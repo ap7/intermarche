@@ -20,14 +20,10 @@
         android:paddingTop="@dimen/value_12dp">
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
-            android:layout_width="wrap_content"
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constrainedWidth="true"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0"
-            app:layout_constraintStart_toStartOf="@+id/loyalty_visits_title"
-            app:layout_constraintTop_toBottomOf="@+id/loyalty_visits_title"
+            android:gravity="center"
             tools:text="Encore 2 visites pour bénéficier de 10% tous les jours en avantage carte sur les fruits, les légumes et les produits BIO de nos marques."
             android:text="@{model.loyaltyVisitsContents}"
             />

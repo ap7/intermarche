@@ -187,7 +187,6 @@ class NetworkModule {
         return buildRetrofit(okHttpClient = okHttpClient,
                              baseUrl = urlEnvConfig.loyaltyApiBaseUrl,
                              gsonConverterFactory = gsonConverterFactory).create(LoyaltyApi::class.java)
-
     }
 
     @Provides

@@ -885,7 +885,7 @@ VOTRE CARTE</item>
     <string name="usual_products_tutorial_contents">Ici retrouvez la liste des produits que vous achetez le plus souvent et gagnez du temps sur vos prochaines courses.</string>
     <string name="usual_product_dismiss">Ne plus afficher ce message à l\'avenir</string>
 
-    <string name="feedback_callback_message">Merci ! Votre feedback a été pris en compte.</string>
+    <string name="feedback_callback_message">Merci ! Votre avis a été pris en compte.</string>
     <string name="account_profile_store_select_dialog_title">Choisissez votre Intermarché</string>
     <string name="account_profile_store_select_dialog_msg">Pour profiter de toutes nos fonctionnalités, associez un magasin à votre compte.</string>
     <string name="loyalty_card_toggle_orientation">Pour afficher votre code barres lors de votre passage en caisse, basculez votre mobile.</string>
@@ -939,8 +939,8 @@ VOTRE CARTE</item>
     <string name="store_private_password_body">L\'accès à ce magasin est restreint.\nPour le sélectionner, veuillez renseigner le code d\'accès.</string>
     <string name="store_private_password_password">Code d\'accès</string>
     <string name="store_private_wrong_password">Code d\'accès incorrect !</string>
-    <string name="feedback_title">Feedback</string>
-    <string name="feedback_deeplink_title">Feedback</string>
+    <string name="feedback_title">Avis</string>
+    <string name="feedback_deeplink_title">Avis</string>
 
     <string name="account_beta">Bêta test</string>
     <string name="account_beta_title">Aidez-nous à améliorer l\'application</string>

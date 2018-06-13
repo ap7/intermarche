@@ -37,6 +37,7 @@ class SignUpViewModel(private val accountService: AccountService,
             lastName = form.lastName
             email = form.email
             password = form.password
+            birthDate = form.birthDate
             if (form.siren != null && form.companyName != null) {
                 corporation {
                     siren = form.siren!!

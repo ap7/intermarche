@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.store
 
+import com.intermarche.moninter.data.network.store.delivery.NextTimeSlotJson
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
 import io.reactivex.Completable
 import io.reactivex.Single
@@ -24,6 +25,9 @@ interface StoreApi {
 
     @GET("creneaux/v1/pdvs/{storeId}/creneaux")
     fun storeTimeSlots(@Path("storeId") id: String): Single<StoreDeliveryJson>
+
+    @GET("creneaux/v1/pdvs/{storeId}/prochains-creneaux")
+    fun storeNextTimeSlots(@Path("storeId") id: String): Single<List<NextTimeSlotJson>>
 
     @GET("pdvs/v2/pdvs/commune")
     fun getStoresShippingInCity(

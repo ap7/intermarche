@@ -60,6 +60,8 @@
                 android:layout_marginTop="@dimen/value_4dp">
 
                 <include layout="@layout/home_store"/>
+
+
             </android.support.v7.widget.CardView>
 
             <!-- Pending order -->

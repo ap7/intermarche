@@ -70,6 +70,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
+import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
@@ -322,6 +323,7 @@ class AppModule(private val application: Application) {
                              userProfile: UserProfile,
                              prospectusRepository: ProspectusRepository,
                              ordersPlacedRepository: OrdersPlacedRepository,
+                             storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
                              getHomeShopsUseCase: GetHomeShopsUseCase,
                              userSession: UserSession,
                              syncAccountInteractor: SyncAccountInteractor,
@@ -330,6 +332,7 @@ class AppModule(private val application: Application) {
                              userProfile = userProfile,
                              prospectusRepository = prospectusRepository,
                              orderPlacedRepository = ordersPlacedRepository,
+                             storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
                              getHomeShopsUseCase = getHomeShopsUseCase,
                              userSession = userSession,
                              syncAccountInteractor = syncAccountInteractor,

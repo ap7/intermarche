@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.store.delivery
 
+import com.intermarche.moninter.data.network.order.toAccessMode
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SynchronizedItems
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
@@ -8,6 +9,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
@@ -99,6 +101,12 @@ internal fun DeliveryMethodJson.TimeSlotJson.toTimeSlot(date: LocalDate): Delive
             status = slotStatus,
             freeShipping = freeShipping ?: false)
 
+}
+
+internal fun NextTimeSlotJson.toNextTimeSlot(): NextTimeSlot {
+    val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
+    return NextTimeSlot(timeSlot = timeSlots.toTimeSlot(date),
+                        accessMode = deliveryType.toAccessMode())
 }
 
 internal fun String?.toServiceStatus(): DeliveryMethod.ServiceStatus = when (this) {

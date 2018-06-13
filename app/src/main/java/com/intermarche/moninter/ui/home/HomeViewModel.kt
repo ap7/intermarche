@@ -6,7 +6,9 @@ import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
+import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
 import com.intermarche.moninter.domain.store.shop.HomeShops
@@ -27,6 +29,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val userProfile: UserProfile,
                     private val prospectusRepository: ProspectusRepository,
                     private val orderPlacedRepository: OrdersPlacedRepository,
+                    private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
                     private val getHomeShopsUseCase: GetHomeShopsUseCase,
                     private val userSession: UserSession,
                     private val syncAccountInteractor: SyncAccountInteractor,
@@ -80,6 +83,10 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                 .toObservable()
                 .subscribeOn(ItmSchedulers.io())
                 .mapStateWithRetry(shopsRetry)
+    }
+
+    fun observeStoreNextTimeSlot(): Single<NextTimeSlot> {
+        return storeNextTimeSlotInteractor.execute()
     }
 
     fun requestAccountSync(): Completable = syncAccountInteractor.doSync()

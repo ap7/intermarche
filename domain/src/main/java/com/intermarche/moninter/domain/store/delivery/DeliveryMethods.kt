@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.store.delivery
 import android.os.Parcelable
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SynchronizedItems
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.Store.TimeSlot
 import kotlinx.android.parcel.Parcelize
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
@@ -75,6 +76,10 @@ data class DeliveryMethod(
         enum class Status { AVAILABLE, UNAVAILABLE, FULL, HOLIDAY }
     }
 }
+
+@Parcelize
+data class NextTimeSlot(val timeSlot: DeliveryMethod.TimeSlot,
+                        val accessMode: AccessMode): Parcelable
 
 data class Fee(val type: Type, val amount: Amount) {
     enum class Type { PREPARATION, DELIVERY, VOLUME, LOCATION }

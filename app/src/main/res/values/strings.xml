@@ -252,6 +252,7 @@
     <string name="home_store_menu_time_slots">Voir les créneaux</string>
     <string name="home_shops_error">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>
     <string name="home_shops_error_retry">@string/retry</string>
+    <string name="home_next_timeslot">Prochain créneau</string>
 
 
     <!-- Loyalty -->

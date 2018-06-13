@@ -20,6 +20,8 @@ import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
+import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
+import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
 import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
@@ -70,6 +72,12 @@ class DomainModule {
     @Singleton
     fun provideUpdateProfileInteractor(accountService: AccountService, userProfile: UserProfile): UpdateProfileInteractor {
         return UpdateProfileInteractor(accountService, userProfile)
+    }
+
+    @Provides
+    @Singleton
+    fun provideStoreNextTimeSlotInteractor(userProfile: UserProfile, storeRepository: StoreRepository): StoreNextTimeSlotInteractor {
+        return StoreNextTimeSlotInteractor(userProfile, storeRepository)
     }
 
     /* *********************************************

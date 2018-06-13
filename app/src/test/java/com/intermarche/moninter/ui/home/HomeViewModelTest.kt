@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
+import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
 import com.intermarche.moninter.domain.store.shop.HomeShops
@@ -48,6 +49,7 @@ class HomeViewModelTest {
     private lateinit var storeData: storeData
     private lateinit var orderData: orderData
     @Mock private lateinit var syncInteractor: SyncAccountInteractor
+    @Mock private lateinit var sotreNextTimeSlotInteractor: StoreNextTimeSlotInteractor
     @Mock private lateinit var userProfile: UserProfile
     @Mock private lateinit var userSession: UserSession
     @Mock private lateinit var prospectusRepository: ProspectusRepository
@@ -66,6 +68,7 @@ class HomeViewModelTest {
                                   userProfile,
                                   prospectusRepository,
                                   orderPlacedRepository,
+                                  sotreNextTimeSlotInteractor,
                                   getHomeShopsUseCase,
                                   userSession,
                                   syncInteractor,

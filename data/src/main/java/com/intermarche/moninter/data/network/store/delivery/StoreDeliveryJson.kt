@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.store.delivery
 
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.TimeSlotJson
 
 data class StoreDeliveryJson(
         @SerializedName("fidActive") val isLoyaltyActive: Boolean?,
@@ -48,7 +49,8 @@ data class DeliveryMethodJson(
                                  @SerializedName("montantMaxAlcool") val maxAlcoholOrderAmount: Double?,
                                  @SerializedName("cartesDisponibles") val paymentCardsList: List<String>?)
 
-    data class DayJson(@SerializedName("date") val date: String, @SerializedName("creneaux") val timeSlots: List<TimeSlotJson>?)
+    data class DayJson(@SerializedName("date") val date: String,
+                       @SerializedName("creneaux") val timeSlots: List<TimeSlotJson>?)
 
     data class TimeSlotJson(@SerializedName("heureDebut") val start: String?,
                             @SerializedName("heureFin") val end: String?,
@@ -62,5 +64,10 @@ data class DeliveryMethodJson(
 
 data class OrderResponseJson(@SerializedName("numeroCommande") val orderNumber: String?,
                              @SerializedName("url") val url: String?)
+
+data class NextTimeSlotJson(
+        @SerializedName("date") val date: String,
+        @SerializedName("creneau") val timeSlots: TimeSlotJson,
+        @SerializedName("typeLivraison") val deliveryType: String?)
 
 

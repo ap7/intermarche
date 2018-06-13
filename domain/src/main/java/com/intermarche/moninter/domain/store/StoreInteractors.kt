@@ -6,7 +6,9 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.StoreUpdated
+import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import io.reactivex.Completable
+import io.reactivex.Single
 
 
 /**
@@ -47,6 +49,17 @@ class SaveUserLoyaltyStoreInteractor(private val userProfile: UserProfile) {
 
     fun execute(loyaltyStore: Store): Completable {
         return Completable.fromAction { userProfile.saveLoyaltyStore(loyaltyStore) }
+    }
+
+}
+
+/**
+* Get store's next time slot
+*/
+class StoreNextTimeSlotInteractor(private val userProfile: UserProfile, private val storeRepository: StoreRepository) {
+
+    fun execute(): Single<NextTimeSlot> {
+        return userProfile.getDriveStore()?.let { storeRepository.getNextTimeSlot(it.id) } ?: Single.error(IllegalStateException("Store should be set at this point"))
     }
 
 }

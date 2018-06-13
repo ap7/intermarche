@@ -41,7 +41,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         fun createIntent(source: Activity) = source.intentFor<HomeActivity>()
     }
 
-    @Inject override lateinit var tagManager: TagManager
+    @Inject
+    override lateinit var tagManager: TagManager
 
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
     private val searchView by lazy {
@@ -114,6 +115,19 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                         },
                         {
                             showStoreSelectDialog()
+                        }
+                )
+
+        disposables += viewModel.observeStoreNextTimeSlot()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(
+                        { nextTimeSlot ->
+                            homeStoreLayout.updateNextTimeSlot(nextTimeSlot)
+                        },
+                        {
+                            Timber.e(it)
+                            homeStoreLayout.hideNextTImeSlot()
                         }
                 )
 

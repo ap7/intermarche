@@ -92,5 +92,27 @@ class PrivateStorePasswordViewModelTest {
         verify(listener, never()).onStoreSaved(any())
         assertThat(viewModel.error.get()).isEqualTo(R.string.store_private_wrong_password)
         assertThat(viewModel.isLoading.get()).isFalse()
+        assertThat(viewModel.continueButtonWording.get()).isEqualTo(R.string.common_continue)
     }
+
+    @Test
+    fun should_switch_to_retry_wording_when_network_call_failed() {
+        // Given
+        val listener = mock<Listener>()
+        viewModel.password.set("passw0rd")
+        viewModel.listener = listener
+        given(storeRepository.checkPassword(eq(store.id), eq("passw0rd"))).willReturn(Single.error(RuntimeException("Test error")))
+
+        // When
+        viewModel.onContinue()
+
+        // Then
+        verify(localPreferences, never()).grantAccessToStore(eq(store.id))
+        verify(saveUserDriveStoreInteractor, never()).execute(eq(store))
+        verify(listener, never()).onStoreSaved(any())
+        assertThat(viewModel.error.get()).isNotEqualTo(0)
+        assertThat(viewModel.isLoading.get()).isFalse()
+        assertThat(viewModel.continueButtonWording.get()).isEqualTo(R.string.retry)
+    }
+
 }

@@ -42,7 +42,6 @@ class PrivateStorePasswordViewModel(private val saveDriveStore: SaveUserDriveSto
                 .doOnSubscribe {
                     error.set(0)
                     isLoading.set(true)
-                    continueButtonWording.set(R.string.retry)
                 }
                 .flatMapCompletable { success ->
                     if (success) {
@@ -77,10 +76,16 @@ class PrivateStorePasswordViewModel(private val saveDriveStore: SaveUserDriveSto
      * *********************************************/
     private fun onFailure(throwable: Throwable) {
         isLoading.set(false)
-        error.set(when (throwable) {
-                      is AuthFailedException -> R.string.store_private_wrong_password
-                      else -> throwable.toCommonErrorStringRes(true)
-                  })
+        when (throwable) {
+            is AuthFailedException -> {
+                error.set(R.string.store_private_wrong_password)
+                continueButtonWording.set(R.string.common_continue)
+            }
+            else -> {
+                error.set(throwable.toCommonErrorStringRes(true))
+                continueButtonWording.set(R.string.retry)
+            }
+        }
     }
 
     /* *********************************************
@@ -89,7 +94,7 @@ class PrivateStorePasswordViewModel(private val saveDriveStore: SaveUserDriveSto
     var listener: Listener? = null
 
     interface Listener {
-        fun onStoreSaved(store:Store)
+        fun onStoreSaved(store: Store)
         fun onCancel()
     }
 }

@@ -12,14 +12,12 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.utils.TimeFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.toEpochMilli
 import org.threeten.bp.Instant
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
 import java.util.Locale
 
 
@@ -65,7 +63,7 @@ val Store.decorateStoreNameWithBold: Spannable
             .apply { setSpan(StyleSpan(Typeface.BOLD), 0, modelLabel.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) }
 
 
-fun Store.openTill(now: Long): Long? {
+fun Store.openTill(now: Long): ZonedDateTime? {
     val nowDate = ZonedDateTime.ofInstant(Instant.ofEpochMilli(now), ZONE_ID_PARIS)
     val dayOfWeek = nowDate.dayOfWeek
 
@@ -74,15 +72,12 @@ fun Store.openTill(now: Long): Long? {
     return nowDate
             .withHour(latestSlot.to.hour)
             .withMinute(latestSlot.to.minute)
-            .toEpochMilli()
 }
 
 fun Store.computeOpenTillMessage(context: Context, now: Long): CharSequence? {
     return openTill(now)?.let { openTill ->
-        val cal = Calendar.getInstance().apply { timeInMillis = now }
-        val formatter = SimpleDateFormat("HH:mm", Locale.FRENCH)
-        if (cal.timeInMillis < openTill) {
-            context.getString(R.string.store_locator_cell_open_till_msg, formatter.format(Date(openTill)))
+        if (now < openTill.toEpochMilli()) {
+            context.getString(R.string.store_locator_cell_open_till_msg, TimeFormatter.format(openTill, Locale.getDefault()))
         } else {
             context.getString(R.string.store_locator_cell_closed_msg)
         }

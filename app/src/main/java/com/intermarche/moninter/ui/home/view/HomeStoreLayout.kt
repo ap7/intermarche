@@ -19,9 +19,12 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.showPopupMenu
+import java.lang.System.currentTimeMillis
 import com.intermarche.moninter.utils.toEpochMilli
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
@@ -42,7 +45,15 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
                   onTimeSlotsClickListener: () -> Unit) {
 
         storeNameView.text = store.decorateStoreNameWithColor(context.getColorCompat(color.accent))
-        storeSchedulesView.text = store.computeOpenTillMessage(context, now().toEpochMilli())
+
+        store.computeOpenTillMessage(context, currentTimeMillis()).let {
+            if (it == null) {
+                storeSchedulesView.go()
+            } else {
+                storeSchedulesView.text = it
+                storeSchedulesView.show()
+            }
+        }
 
         setOnClickListener { onStoreDetailsClickListener() }
 

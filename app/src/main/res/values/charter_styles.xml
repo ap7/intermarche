@@ -117,7 +117,7 @@
 
     <style name="AppTheme.Button.Borderless" parent="Widget.AppCompat.Button.Borderless">
         <item name="android:textAllCaps">false</item>
-        <item name="android:textColor">?attr/colorAccent</item>
+        <item name="android:textColor">@color/color_accent_state_list</item>
         <item name="android:textStyle">bold</item>
         <item name="android:minHeight">@dimen/min_touch</item>
         <item name="android:minWidth">@dimen/min_touch</item>

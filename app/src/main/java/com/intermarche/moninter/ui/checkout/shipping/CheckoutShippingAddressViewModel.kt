@@ -3,11 +3,22 @@ package com.intermarche.moninter.ui.checkout.shipping
 import android.arch.lifecycle.ViewModel
 import android.databinding.ObservableBoolean
 import android.databinding.ObservableField
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.BillingAddress
+import com.intermarche.moninter.domain.account.CandidateUserAddress
 import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.account.UserInfo
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.empty
 import io.reactivex.Observable
+import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.BehaviorSubject
 import timber.log.Timber
@@ -28,34 +39,35 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
      * *********************************************/
     val deliveryAddress = ObservableField<UserAddressViewModel>()
     val isLoading = ObservableBoolean(false)
+    val emptyState = ObservableField<EmptyStateViewModel>()
 
     /**
-     * Force address (manual user operation)
+     * Force address changed (manual user operation)
      */
-    fun updateAddress(address: UserAddress) {
-        deliveryAddressSubject.onNext(address)
+    fun onMainAddressUpdated() {
+        refreshData()
     }
 
     /**
      * Retrocomp observer to connect with huge checkout ViewModel
      */
-    fun observeAddress(): Observable<UserAddress> = deliveryAddressSubject
+    fun observeAddress(): Observable<Optional<UserAddress>> = deliveryAddressSubject.distinctUntilChanged()
 
     /**
      * When user presses button to change address
      */
-    fun onEditShippingAddress() = listener?.onEditDeliveryAddress(deliveryAddressSubject.value)
+    fun onEditShippingAddress() = listeners.forEach { it.onChooseAnotherAddress(deliveryAddressSubject.value.value) }
 
     /* *********************************************
      * Internal
      * *********************************************/
-    private val deliveryAddressSubject = BehaviorSubject.create<UserAddress>()
+    private val deliveryAddressSubject = BehaviorSubject.createDefault<Optional<UserAddress>>(empty())
 
     init {
-        compositeDisposable += deliveryAddressSubject.subscribe {address ->
-            deliveryAddress.set(UserAddressViewModel(address))
+        compositeDisposable += deliveryAddressSubject.subscribe { address ->
+            deliveryAddress.set(address.value?.let { UserAddressViewModel(it) })
         }
-        fetchDefaultAddress()
+        refreshData()
     }
 
     /* *********************************************
@@ -66,21 +78,102 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
      * Force fetch default address. This is done at viewModel init time, but for some reason this could be re-processed
      * if necessary (network error, etc...)
      */
-    fun fetchDefaultAddress() {
+    fun refreshData() {
         isLoading.set(true)
-        compositeDisposable += userAddressesRepository.getFirstShippingAddressForUserStore()
+        compositeDisposable += userAddressesRepository.getShippableAddressesForCurrentStore()
+                .flatMap { addresses ->
+                    if (addresses.isNotEmpty()) {
+                        Single.just(addresses to null)
+                    } else {
+                        val billingAddress = userAddressesRepository.getBillingAddress()
+                                ?: return@flatMap Single.just(addresses to null)
+                        userAddressesRepository.isAvailableForCurrentStore(billingAddress.city, billingAddress.zipCode).map { available ->
+                            addresses to if (available) billingAddress else null
+                        }
+                    }
+                }
                 .subscribeOn(ItmSchedulers.io())
-                .doOnEvent { _, _ -> isLoading.set(false) }
+                .doFinally { isLoading.set(false) }
                 .subscribe(
-                        this::setDefaultAddress,
-                        { Timber.e(it, "Failed to load a shipping address") }
+                        ::setDefaultAddress,
+                        ::manageError
                 )
     }
 
-    private fun setDefaultAddress(defaultAddress: UserAddress) {
-        if (!deliveryAddressSubject.hasValue()) {
-            deliveryAddressSubject.onNext(defaultAddress)
+    private fun setDefaultAddress(result: Pair<List<CandidateUserAddress>, BillingAddress?>) {
+        val (addresses, shippableBillingAddress) = result
+        when {
+            addresses.isEmpty() && shippableBillingAddress != null -> showConvertBillingAddress(shippableBillingAddress)
+            addresses.isEmpty() -> showNoAddress()
+            addresses[0].isDelivered -> showPrincipalAddress(addresses[0])
+            addresses.any { it.isDelivered } -> showSelectOtherAddress()
         }
+
+    }
+
+    private fun showPrincipalAddress(candidateUserAddress: CandidateUserAddress) {
+        deliveryAddressSubject.onNext(Optional(candidateUserAddress.userAddress))
+        emptyState.set(null)
+    }
+
+
+    private fun showNoAddress() {
+        deliveryAddressSubject.onNext(empty())
+        emptyState.set(EmptyStateViewModel(titleRes = R.string.delivery_shipping_address_no_address_state,
+                                           imageRes = R.drawable.img_shipping_address_empty_state,
+                                           actions = listOf(
+                                                   ActionViewModel(
+                                                           actionRes = R.string.delivery_shipping_address_add_address,
+                                                           onClick = { listeners.forEach { it.onCreateAddress() } }
+                                                   )
+                                           )))
+    }
+
+    private fun showConvertBillingAddress(shippableBillingAddress: BillingAddress) {
+        deliveryAddressSubject.onNext(empty())
+        emptyState.set(EmptyStateViewModel(titleRes = R.string.delivery_shipping_address_convert_billing_address_title,
+                                           imageRes = R.drawable.img_shipping_address_empty_state,
+                                           infoRes = R.string.delivery_shipping_address_convert_billing_address_body,
+                                           actions = listOf(
+                                                   ActionViewModel(
+                                                           actionRes = R.string.delivery_shipping_address_convert_billing_address_action,
+                                                           onClick = { listeners.forEach { it.onCreateAddress(shippableBillingAddress.toUserAddressTemplate()) } }
+                                                   ),
+                                                   ActionViewModel(
+                                                           actionRes = R.string.delivery_shipping_address_add_address,
+                                                           isPrimary = false,
+                                                           onClick = { listeners.forEach { it.onCreateAddress() } }
+                                                   )
+                                           )))
+
+    }
+
+    private fun manageError(throwable: Throwable) {
+        Timber.e(throwable, "Could not fetch user addresses")
+        deliveryAddressSubject.onNext(empty())
+        emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(),
+                                           actions = listOf(
+                                                   ActionViewModel(
+                                                           actionRes = R.string.retry,
+                                                           isPrimary = false,
+                                                           onClick = ::refreshData
+                                                   )
+                                           )))
+    }
+
+
+    private fun showSelectOtherAddress() {
+        deliveryAddressSubject.onNext(empty())
+        emptyState.set(EmptyStateViewModel(titleRes = R.string.delivery_shipping_address_principal_not_served,
+                                           imageRes = R.drawable.img_shipping_address_empty_state,
+                                           actions = listOf(
+                                                   ActionViewModel(
+                                                           actionRes = R.string.delivery_shipping_address_choose_other,
+                                                           onClick = { listeners.forEach { it.onChooseAnotherAddress() } }
+                                                   )
+                                           )
+
+        ))
     }
 
 
@@ -100,14 +193,50 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
     /**
      * ViewModel Callbacks
      */
-    var listener: Listener? = null
+    private val listeners = mutableListOf<Listener>()
+
+    fun addListener(listener: Listener) {
+        listeners += listener
+    }
+
+    fun removeListener(listener: Listener) {
+        listeners -= listener
+    }
 
 
     interface Listener {
         /**
          * Invoked when user presses the address cell for edition.
          */
-        fun onEditDeliveryAddress(currentAddress: UserAddress?)
-    }
+        fun onCreateAddress(templateAddress: UserAddress? = null)
 
+        /**
+         * Invoked when user wants to choose another address
+         */
+        fun onChooseAnotherAddress(current: UserAddress? = null)
+    }
 }
+
+private fun BillingAddress.toUserAddressTemplate(): UserAddress =
+        UserAddress(label = "",
+                    isMainAddress = true,
+                    userInfo = UserInfo(
+                            firstName = "",
+                            lastName = "",
+                            mobilePhoneNumber = null,
+                            homePhoneNumber = null
+                    ),
+                    addressInfo = UserAddressInfo(
+                            floor = this.floor,
+                            cityName = this.city,
+                            zipCode = this.zipCode,
+                            adviceForDeliveryMan = null,
+                            digiCode = null,
+                            hasElevator = false,
+                            isFlat = false,
+                            isGroundFloor = true,
+                            country = this.country,
+                            postBox = this.sublocality,
+                            mainAddress = this.address,
+                            building = this.building
+                    ))

@@ -3,6 +3,7 @@ package com.intermarche.moninter.di
 import android.content.Context
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
@@ -13,6 +14,7 @@ import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel.CheckoutFormModel
 import com.intermarche.moninter.ui.checkout.DeliveryAlertDialogViewModelFactory
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
+import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel
 import dagger.Module
 import dagger.Provides
 
@@ -41,6 +43,12 @@ class CheckoutModule {
                                  form = form,
                                  shouldResetCheckoutFlow = true,
                                  androidResources = androidResources)
+    }
+
+    @Provides
+    @CheckoutScope
+    fun provideShippingAddressViewModel(userAddressesRepository: UserAddressesRepository) : CheckoutShippingAddressViewModel {
+        return CheckoutShippingAddressViewModel(userAddressesRepository)
     }
 
     @Provides

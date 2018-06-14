@@ -6,6 +6,7 @@ import com.intermarche.moninter.ui.checkout.CheckoutRecapFragment
 import com.intermarche.moninter.ui.checkout.DeliveryAlertDialogFragment
 import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.DeliverySlotsFragment
+import com.intermarche.moninter.ui.checkout.DeliverySlotsShippingFragment
 import com.intermarche.moninter.ui.checkout.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
@@ -28,6 +29,7 @@ interface CheckoutComponent {
     fun inject(fragment: CheckoutRecapShippingFragment)
     fun inject(fragment: DeliverySlotsFragment)
     fun inject(fragment: DeliveryAlertDialogFragment)
+    fun inject(fragment: DeliverySlotsShippingFragment)
 
     @dagger.Subcomponent.Builder
     interface Builder {

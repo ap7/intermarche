@@ -11,7 +11,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressEditActivityBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendSavedBillingAddress
 import com.intermarche.moninter.tools.analytics.sendSavedShippingAddress
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
@@ -28,10 +27,12 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
 
     companion object {
         const val INITIAL_ADDRESS_EXTRA = "INITIAL_ADDRESS_EXTRA"
+        private const val MARK_AS_FAVORITE_EXTRA = "MARK_AS_FAVORITE_EXTRA"
 
-        fun createIntent(source: Context, address: UserAddress? = null): Intent =
+        fun createIntent(source: Context, address: UserAddress? = null, markAsFavorite: Boolean = false): Intent =
                 source.intentFor<AccountEditShippingAddressActivity>().apply {
                     address?.let { putExtra(INITIAL_ADDRESS_EXTRA, address) }
+                    putExtra(MARK_AS_FAVORITE_EXTRA, markAsFavorite)
                 }
     }
 
@@ -45,7 +46,7 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
 
         val rootView = findViewById<View>(R.id.account_address_edit)
-        val viewModel = getViewModel { vmFactory.supply(intent.getParcelableExtra(INITIAL_ADDRESS_EXTRA)) }
+        val viewModel = getViewModel { vmFactory.supply(intent.getParcelableExtra(INITIAL_ADDRESS_EXTRA), intent.getBooleanExtra(MARK_AS_FAVORITE_EXTRA, false)) }
         viewModel.listener = listener
 
         DataBindingUtil.bind<AccountAddressEditActivityBinding>(rootView).apply {

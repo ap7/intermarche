@@ -508,8 +508,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideDeliveryShippingAddressesViewModelFactory(userAddressesRepository: UserAddressesRepository): SelectShippingAddressViewModelFactory {
-        return SelectShippingAddressViewModelFactory(userAddressesRepository)
+    fun provideDeliveryShippingAddressesViewModelFactory(userAddressesRepository: UserAddressesRepository, upsertShippingAddressInteractor: UpsertShippingAddressInteractor): SelectShippingAddressViewModelFactory {
+        return SelectShippingAddressViewModelFactory(userAddressesRepository, upsertShippingAddressInteractor)
     }
 
     @Provides

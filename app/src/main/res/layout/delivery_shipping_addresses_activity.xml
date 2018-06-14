@@ -33,13 +33,6 @@
             visible="@{viewModel.error == null}"
             />
 
-        <ProgressBar
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            visible="@{viewModel.isLoading}"
-            />
-
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -67,6 +60,20 @@
                 />
         </LinearLayout>
 
+        <!-- Opaque layer to prevent user interactions -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/transparent_white"
+            android:elevation="@dimen/value_4dp"
+            visible="@{viewModel.isLoading}"/>
+
+        <ProgressBar
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            visible="@{viewModel.isLoading}"
+            />
 
     </android.support.design.widget.CoordinatorLayout>
 </layout>

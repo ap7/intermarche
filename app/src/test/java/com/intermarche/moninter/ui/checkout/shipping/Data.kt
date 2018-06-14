@@ -1,7 +1,9 @@
 package com.intermarche.moninter.ui.checkout.shipping
 
 import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.account.Floor
+import com.intermarche.moninter.domain.account.Floor.FLOOR_2
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressInfo
 import com.intermarche.moninter.domain.account.UserInfo
@@ -40,5 +42,7 @@ object Data {
                                                    mobilePhoneNumber = "0600000000",
                                                    homePhoneNumber = "01000000000"
                                            ))
+
+    val billingAddress = BillingAddress("34 rue du chemin vert", "75011", "Paris", Country(Country.FRANCE_CODE, "France"), null, null, FLOOR_2)
 
 }

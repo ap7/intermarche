@@ -946,5 +946,12 @@ VOTRE CARTE</item>
     <string name="coupon_use_amount">%1$s disponibles</string>
     <string name="coupon_minimum_1e"> Il doit rester minimum 1€ à payer sur votre commande après utilisation de vos bons d\'achats.</string>
     <string name="payment_reduction_coupon">Bons d\'achat</string>
+    <string name="delivery_shipping_address_no_address_state">Vous n\'avez pas encore renseigné votre adresse de livraison</string>
+    <string name="delivery_shipping_address_add_address">Ajouter une adresse</string>
+    <string name="delivery_shipping_address_principal_not_served">Votre adresse principale n\'est pas desservie</string>
+    <string name="delivery_shipping_address_choose_other">Choisir une autre adresse</string>
+    <string name="delivery_shipping_address_convert_billing_address_title">Vons n\'avez pas encore renseigné d\'adresse de livraison</string>
+    <string name="delivery_shipping_address_convert_billing_address_action">Utiliser mon adresse de facturation</string>
+    <string name="delivery_shipping_address_convert_billing_address_body">Nous vous proposons de compléter et d\'utiliser votre adresse de facturation ou bien d\'ajouter une nouvelle adresse</string>
 
 </resources>

@@ -8,6 +8,11 @@ data class UserAddresses(
         @Deprecated("Use Account's nested address instead") val billingAddresses: List<UserAddress>,
         val shippingAddresses: List<UserAddress>)
 
+/**
+ * A user address that is (maybe) delivered in shipping by the current store.
+ */
+data class CandidateUserAddress(val userAddress: UserAddress, val isDelivered: Boolean)
+
 @Parcelize
 data class BillingAddress(val address: String,
                           val zipCode: String,

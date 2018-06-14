@@ -1,0 +1,93 @@
+package com.intermarche.moninter.ui.checkout
+
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.databinding.DataBindingUtil
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.DeliverySlotsShippingFragmentBinding
+import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
+import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel
+import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel.Listener
+import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
+import com.intermarche.moninter.utils.injector
+import io.reactivex.disposables.CompositeDisposable
+import org.threeten.bp.ZonedDateTime
+import javax.inject.Inject
+
+class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener {
+
+    companion object {
+        fun newInstance(deliveryMethod: DeliveryMethod,
+                        isInSingleMode: Boolean,
+                        cartSummary: ShoppingCartSummary,
+                        benefitExpirationDate: ZonedDateTime?): DeliverySlotsShippingFragment {
+            val bundle = createBundle(deliveryMethod, isInSingleMode, cartSummary, benefitExpirationDate)
+            return DeliverySlotsShippingFragment().apply { arguments = bundle }
+        }
+
+        private const val REQUEST_CODE_CREATE_ADDRESS = 3
+        private const val REQUEST_CODE_CHOOSE_ADDRESS = 5
+    }
+
+    @Inject lateinit var viewModel: CheckoutShippingAddressViewModel
+    @Inject lateinit var checkoutViewModel: CheckoutViewModel
+
+    private lateinit var bindings : DeliverySlotsShippingFragmentBinding
+
+    private val compositeDisposable = CompositeDisposable()
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        bindings = DataBindingUtil.inflate(inflater, R.layout.delivery_slots_shipping_fragment, container, false)
+        return bindings.root
+    }
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        injector.checkoutComponent().inject(this)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        bindings.viewModel = viewModel
+        viewModel.addListener(this)
+        compositeDisposable += viewModel.observeAddress()
+                .subscribe {
+                    checkoutViewModel.updateShippingAddress(it.value)
+                }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        compositeDisposable.clear()
+        viewModel.removeListener(this)
+    }
+
+    override fun onCreateAddress(templateAddress: UserAddress?) {
+        startActivityForResult(AccountEditShippingAddressActivity.createIntent(context, templateAddress, markAsFavorite = true), REQUEST_CODE_CREATE_ADDRESS)
+    }
+
+    override fun onChooseAnotherAddress(current: UserAddress?) {
+        startActivityForResult(SelectShippingAddressActivity.createIntent(context, current), REQUEST_CODE_CHOOSE_ADDRESS)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        if (resultCode != Activity.RESULT_OK) return
+
+        when(requestCode) {
+            REQUEST_CODE_CHOOSE_ADDRESS -> data?.getParcelableExtra<UserAddress>(SelectShippingAddressActivity.EXTRA_CURRENT_CHOSEN_ADDRESS)?.let {
+                viewModel.onMainAddressUpdated()
+            }
+            REQUEST_CODE_CREATE_ADDRESS -> viewModel.refreshData()
+        }
+    }
+}

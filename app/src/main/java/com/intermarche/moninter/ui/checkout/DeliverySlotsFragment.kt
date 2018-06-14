@@ -41,13 +41,18 @@ open class DeliverySlotsFragment : Fragment() {
                         isInSingleMode: Boolean,
                         cartSummary: ShoppingCartSummary,
                         benefitExpirationDate: ZonedDateTime?): DeliverySlotsFragment {
-            val bundle = Bundle().apply {
+            val bundle = createBundle(deliveryMethod, isInSingleMode, cartSummary, benefitExpirationDate)
+            return DeliverySlotsFragment().apply { arguments = bundle }
+        }
+
+        @JvmStatic
+        protected fun createBundle(deliveryMethod: DeliveryMethod, isInSingleMode: Boolean, cartSummary: ShoppingCartSummary, benefitExpirationDate: ZonedDateTime?): Bundle {
+            return Bundle().apply {
                 putParcelable(DELIVERY_METHOD_ARG, deliveryMethod)
                 putBoolean(IS_SINGLE_ARG, isInSingleMode)
                 putParcelable(CART_SUMMARY_ARG, cartSummary)
                 putSerializable(BENEFIT_EXPIRATION_DATE_ARG, benefitExpirationDate)
             }
-            return DeliverySlotsFragment().apply { arguments = bundle }
         }
     }
 

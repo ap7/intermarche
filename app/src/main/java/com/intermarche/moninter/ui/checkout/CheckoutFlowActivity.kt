@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
+import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.di.DaggerInjectionException
 import com.intermarche.moninter.ui.BaseActivity
@@ -69,9 +70,11 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
     protected fun initCheckoutFooter(actionNameResource: Int,
                                      isDisplayingCartSummary: Boolean,
                                      footerAction: () -> Unit) {
-        footerView = FooterCartView(findViewById(R.id.shopping_cart_footer),
-                                    actionNameResource = actionNameResource,
-                                    isDisplayingCartSummary = isDisplayingCartSummary)
-        { footerAction() }
+        findViewById<ViewGroup>(R.id.shopping_cart_footer)?.run {
+            footerView = FooterCartView(this,
+                                        actionNameResource = actionNameResource,
+                                        isDisplayingCartSummary = isDisplayingCartSummary,
+                                        actionCart = footerAction)
+        }
     }
 }

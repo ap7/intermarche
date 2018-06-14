@@ -129,7 +129,7 @@ class PaymentViewModel(
     }
 
     private fun refreshPaymentDetails() {
-        paymentDetails.set(PaymentDetailsViewModel(checkoutViewModel.cartPrice, checkoutViewModel.fees,
+        paymentDetails.set(PaymentDetailsViewModel(checkoutViewModel.cartAmount, checkoutViewModel.fees,
                                                    cashback.validatedAmount.value,
                                                    discount.validatedAmount.value,
                                                    coupons.validatedAmount.value))

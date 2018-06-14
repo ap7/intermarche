@@ -8,6 +8,8 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.checkout.DeliveryAlertDialogViewModel.OnDialogClickListener
+import com.intermarche.moninter.ui.store.delivery.TimeSlotsView
+import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
@@ -44,11 +46,12 @@ class DeliverySlotPickerActivity : BaseActivity(R.layout.delivery_slot_picker_ac
             deliveryMethod = Store.AccessMode.fromValue(it)!!
         } ?: throw IllegalStateException("Delivery method must be passed to ${this::class.java.canonicalName}")
 
-        DeliverySlotsView(rootView.findViewById(R.id.delivery_slot_picker_list),
-                          deliveryMethod,
-                          viewModel.deliveryMethods[deliveryMethod]!!.daysList,
-                          viewModel.loyaltyBenefitExpirationDate,
-                          this::deliverySlotSelected)
+        TimeSlotsView(rootView.findViewById(R.id.delivery_slot_picker_list),
+                      deliveryMethod,
+                      true,
+                      viewModel.deliveryMethods[deliveryMethod]!!.daysList,
+                      viewModel.loyaltyBenefitExpirationDate,
+                      this::deliverySlotSelected)
     }
 
     override fun onSupportNavigateUp() = finish().let { true }
@@ -68,7 +71,7 @@ class DeliverySlotPickerActivity : BaseActivity(R.layout.delivery_slot_picker_ac
     // Private
     //================================================
 
-    private fun deliverySlotSelected(item: UiDeliverySlotItem) {
+    private fun deliverySlotSelected(item: UiTimeSlotItem) {
 
         viewModel.loyaltyBenefitExpirationDate?.let {
             if (it.isBefore(item.slot.start)) {

@@ -1,0 +1,109 @@
+package com.intermarche.moninter.ui.checkout
+
+import android.content.Context
+import android.os.Bundle
+import android.support.v4.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendMinimumOrderDeliveryMethodMessageView
+import com.intermarche.moninter.ui.store.delivery.TimeSlotsView
+import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
+import com.intermarche.moninter.utils.injector
+import org.threeten.bp.ZonedDateTime
+import javax.inject.Inject
+
+open class DeliverySlotsFragment : Fragment() {
+
+    interface Callbacks {
+        fun onTimeSlotPicked(item: UiTimeSlotItem)
+    }
+
+    @Inject lateinit var tagManager: TagManager
+
+    protected lateinit var viewManager: DeliverySlotsViewManager
+
+    private var callbacks: Callbacks? = null
+
+    protected var isInEmptyState: Boolean = false
+
+    companion object {
+        @JvmStatic
+        protected val DELIVERY_METHOD_ARG = "DELIVERY_METHOD_ARG"
+        @JvmStatic
+        protected val IS_SINGLE_ARG = "IS_SINGLE_ARG"
+        @JvmStatic
+        protected val CART_SUMMARY_ARG = "CART_SUMMARY_ARG"
+        @JvmStatic
+        protected val BENEFIT_EXPIRATION_DATE_ARG = "BENEFIT_EXPIRATION_DATE_ARG"
+
+        fun newInstance(deliveryMethod: DeliveryMethod,
+                        isInSingleMode: Boolean,
+                        cartSummary: ShoppingCartSummary,
+                        benefitExpirationDate: ZonedDateTime?): DeliverySlotsFragment {
+            val bundle = Bundle().apply {
+                putParcelable(DELIVERY_METHOD_ARG, deliveryMethod)
+                putBoolean(IS_SINGLE_ARG, isInSingleMode)
+                putParcelable(CART_SUMMARY_ARG, cartSummary)
+                putSerializable(BENEFIT_EXPIRATION_DATE_ARG, benefitExpirationDate)
+            }
+            return DeliverySlotsFragment().apply { arguments = bundle }
+        }
+    }
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        activity.injector.checkoutComponent().inject(this)
+        if (context is Callbacks) callbacks = context
+    }
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+        return inflater.inflate(R.layout.delivery_slots_fragment, container, false)
+    }
+
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val deliveryMethod: DeliveryMethod = arguments.getParcelable(DELIVERY_METHOD_ARG)
+        val isInSingleMode: Boolean = arguments.getBoolean(IS_SINGLE_ARG)
+        val cartSummary: ShoppingCartSummary = arguments.getParcelable(CART_SUMMARY_ARG)
+        val benefitExpirationDate = arguments.getSerializable(BENEFIT_EXPIRATION_DATE_ARG) as ZonedDateTime?
+
+        isInEmptyState = !deliveryMethod.isAvailable(cartSummary.price)
+
+        viewManager = DeliverySlotsViewManager(view = view,
+                                               timeSlotView = TimeSlotsView(view = view.findViewById(R.id.time_slot_picker_list),
+                                                                            accessMode = deliveryMethod.accessMode,
+                                                                            days = deliveryMethod.daysList,
+                                                                            benefitExpirationDate = benefitExpirationDate,
+                                                                            onDeliverySlotSelected = { timeSlot -> callbacks?.onTimeSlotPicked(timeSlot) },
+                                                                            isInSingleMode = isInSingleMode),
+                                               emptyView = EmptyDeliveryView(view.findViewById(R.id.delivery_empty_view),
+                                                                             deliveryMethod.toImage(), deliveryMethod.minAmountLabel()))
+
+
+        if (isInEmptyState) {
+            viewManager.showEmptyView()
+            deliveryMethod.apply {
+                tagManager.sendMinimumOrderDeliveryMethodMessageView(this, context.getString(R.string.delivery_empty_state_title, this.minAmountLabel()))
+            }
+        }
+    }
+
+    override fun onDetach() {
+        callbacks = null
+        super.onDetach()
+    }
+
+}
+
+private fun DeliveryMethod.toImage() = when (accessMode) {
+    Store.AccessMode.DRIVE -> R.drawable.img_drive
+    Store.AccessMode.DRIVE24 -> R.drawable.img_drive24
+    Store.AccessMode.PICKUP -> R.drawable.img_pickup
+    Store.AccessMode.SHIPPING -> R.drawable.img_shipping
+}

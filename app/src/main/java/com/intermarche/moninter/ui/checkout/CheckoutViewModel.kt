@@ -26,6 +26,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.delivery.getFees
+import com.intermarche.moninter.domain.store.delivery.toSortedList
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
@@ -44,21 +45,14 @@ import java.util.Locale
 class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                         private val checkoutRepository: CheckoutRepository,
                         private val couponRepository: CouponRepository,
-                        private val shoppingCartSummary: ShoppingCartSummary,
+                        val shoppingCartSummary: ShoppingCartSummary,
                         private val shoppingCart: ShoppingCart,
                         private val userProfile: UserProfile,
                         val form: CheckoutFormModel,
                         var shouldResetCheckoutFlow: Boolean,
                         private val androidResources: AndroidResources) {
 
-    val sortedAccessModeList: List<AccessMode> = mutableListOf<AccessMode>().apply {
-        checkoutMethods.deliveryMethods.apply {
-            if (containsKey(AccessMode.DRIVE)) add(AccessMode.DRIVE)
-            if (containsKey(AccessMode.PICKUP)) add(AccessMode.PICKUP)
-            if (containsKey(AccessMode.DRIVE24)) add(AccessMode.DRIVE24)
-            if (containsKey(AccessMode.SHIPPING)) add(AccessMode.SHIPPING)
-        }
-    }.toList()
+    val sortedDeliveryMethodList: List<DeliveryMethod> = checkoutMethods.toSortedList()
 
     val productCount: Int = shoppingCartSummary.itemCount
 
@@ -73,7 +67,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
 
     private val deliverySlotObservable = BehaviorSubject.create<TimeSlotInfo>()
 
-    val cartPrice = shoppingCartSummary.price
+    val cartAmount = shoppingCartSummary.price
 
     var cashbackAmount: Double = 0.0
 
@@ -84,7 +78,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
 
     val deliveryMethods = checkoutMethods.deliveryMethods
 
-    val isSingleMode = sortedAccessModeList.size == 1
+    val isSingleMode = sortedDeliveryMethodList.size == 1
 
     var fees: List<Fee> = listOf()
 
@@ -140,6 +134,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     //================================================
     // Form update
     //================================================
+    @Deprecated("Replaced by updateSlot(method: DeliveryMethod, timeSlot: DeliveryMethod.TimeSlot)")
     fun updateSlot(method: AccessMode, timeSlot: DeliveryMethod.TimeSlot) {
         fees = deliveryMethods[method]!!.getFees(timeSlot)
         TimeSlotInfo(method, timeSlot, fees.map { it.toUiFee(androidResources) }).let {
@@ -148,12 +143,18 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
         }
     }
 
-    fun updateShippingAddress(address: UserAddress) {
-        form.pickedShippingAddress = address
+    fun updateSlot(method: DeliveryMethod, timeSlot: DeliveryMethod.TimeSlot) {
+
+        fees = method.getFees(timeSlot)
+        TimeSlotInfo(method.accessMode, timeSlot, fees.map { it.toUiFee(androidResources) }).let {
+            form.pickedSlot = it
+            deliverySlotObservable.onNext(it)
+        }
+        form.pickedDeliveryMethod = method
     }
 
-    fun updateDeliveryMethod(deliveryMethod: DeliveryMethod) {
-        form.pickedDeliveryMethod = deliveryMethod
+    fun updateShippingAddress(address: UserAddress) {
+        form.pickedShippingAddress = address
     }
 
     fun paymentSummary(): UiPaymentSummary {
@@ -181,29 +182,15 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     //================================================
     // Validation
     //================================================
-
     fun validateDeliveryMethod(accessMode: AccessMode): Either<Boolean, Int> {
-        val isSlotOk = form.pickedSlot?.method == accessMode
         val isAddressOk = form.pickedShippingAddress != null
-        return when (accessMode) {
-            Store.AccessMode.DRIVE,
-            Store.AccessMode.PICKUP -> if (isSlotOk) return Either.OK else Either(false, R.string.delivery_fragment_validation_err_slot)
-            Store.AccessMode.DRIVE24 -> if (cumbersomeProducts.isEmpty()) {
-                if (isSlotOk) return Either.OK else Either(false, R.string.delivery_fragment_validation_err_slot)
+        return if (accessMode == AccessMode.SHIPPING) {
+            if (isAddressOk) {
+                return Either.OK
             } else {
-                Either(false, R.string.delivery_fragment_validation_err_cumbersome)
+                Either(false, R.string.delivery_fragment_validation_err_address)
             }
-            AccessMode.SHIPPING ->
-                if (isSlotOk && isAddressOk) {
-                    return Either.OK
-                } else {
-                    when {
-                        isSlotOk -> Either(false, R.string.delivery_fragment_validation_err_address)
-                        isAddressOk -> Either(false, R.string.delivery_fragment_validation_err_slot)
-                        else -> Either(false, R.string.delivery_fragment_validation_err_address_and_slot)
-                    }
-                }
-        }
+        } else Either.OK
     }
 
     fun validatePaymentOption(): Either<Boolean, Int> {

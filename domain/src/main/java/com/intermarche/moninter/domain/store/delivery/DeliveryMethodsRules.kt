@@ -27,16 +27,15 @@ val DeliveryMethod.dayWithAvailableSlotsList
 val DeliveryMethods.isSingleMode: Boolean
     get () = deliveryMethods.size == 1
 
-fun DeliveryMethods.sortedAccessModeList(): List<AccessMode> {
-    val sortedAccessModeList = mutableListOf<AccessMode>()
+//TODO : test
+fun DeliveryMethods.toSortedList() = mutableListOf<DeliveryMethod>().apply {
     deliveryMethods.apply {
-        if (containsKey(AccessMode.DRIVE)) sortedAccessModeList.add(AccessMode.DRIVE)
-        if (containsKey(AccessMode.PICKUP)) sortedAccessModeList.add(AccessMode.PICKUP)
-        if (containsKey(AccessMode.DRIVE24)) sortedAccessModeList.add(AccessMode.DRIVE24)
-        if (containsKey(AccessMode.SHIPPING)) sortedAccessModeList.add(AccessMode.SHIPPING)
+        get(AccessMode.DRIVE)?.let { add(it) }
+        get(AccessMode.PICKUP)?.let { add(it) }
+        get(AccessMode.DRIVE24)?.let { add(it) }
+        get(AccessMode.SHIPPING)?.let { add(it) }
     }
-    return sortedAccessModeList
-}
+}.toList()
 
 val TimeSlot.formattedSlot
     get() = "${start.format(timeFormatter)} - ${end.format(timeFormatter)}"

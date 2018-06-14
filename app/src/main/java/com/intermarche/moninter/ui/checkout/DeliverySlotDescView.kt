@@ -8,7 +8,7 @@ class DeliverySlotDescView(override val view: View) : ViewHolderDelegate<UiDeliv
 
     override fun bindItem(item: UiDeliverySlotDesc) {
         view.delivery_slot_desc_icon.setImageResource(item.imgRes)
-        view.delivery_slot_desc_title.setText(item.titleRes)
+        view.delivery_slot_desc_title.text = item.title
         view.delivery_slot_desc_content.setText(item.descRes)
     }
 

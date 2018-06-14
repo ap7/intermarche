@@ -10,7 +10,9 @@
     android:padding="@dimen/value_8dp"
     android:gravity="center"
     android:minHeight="@dimen/value_56dp"
-    android:layout_margin="@dimen/value_4dp">
+    android:layout_marginStart="@dimen/value_8dp"
+    android:layout_marginEnd="@dimen/value_8dp"
+    android:layout_marginBottom="@dimen/value_8dp">
 
     <TextView
         android:id="@+id/delivery_slot_picker_time"

@@ -8,6 +8,7 @@ import com.intermarche.moninter.ui.checkout.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.DeliveryPickupFragment
 import com.intermarche.moninter.ui.checkout.DeliveryShippingFragment
 import com.intermarche.moninter.ui.checkout.DeliverySlotPickerActivity
+import com.intermarche.moninter.ui.checkout.DeliverySlotsFragment
 import com.intermarche.moninter.ui.checkout.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.drive24.DeliveryDrive24Fragment
@@ -27,6 +28,7 @@ interface CheckoutComponent {
     fun inject(activity: OrderRecapActivity)
     fun inject(activity: PaymentWebViewActivity)
 
+    fun inject(fragment: DeliverySlotsFragment)
     fun inject(fragment: DeliveryDriveFragment)
     fun inject(fragment: DeliveryDrive24Fragment)
     fun inject(fragment: DeliveryPickupFragment)

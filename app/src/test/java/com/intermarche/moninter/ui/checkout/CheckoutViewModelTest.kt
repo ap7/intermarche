@@ -19,14 +19,10 @@ import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
-import com.intermarche.moninter.domain.store.delivery.Amount
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.Fee
-import com.intermarche.moninter.domain.store.delivery.Fee.Type.LOCATION
-import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
-import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
@@ -52,17 +48,29 @@ import org.threeten.bp.LocalDateTime
 import org.threeten.bp.ZonedDateTime
 import java.util.Locale
 import com.intermarche.moninter.ui.product.Data as ProductData
+import com.intermarche.moninter.ui.store.delivery.Data as DeliveryMethodsData
+
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
 class CheckoutViewModelTest {
 
     private lateinit var viewModel: CheckoutViewModel
-    private val checkoutMethod = checkoutMethods(mapOf(Store.AccessMode.DRIVE to fullMock(),
-                                                       Store.AccessMode.SHIPPING to fullMock(),
-                                                       Store.AccessMode.DRIVE24 to fullMock(),
-                                                       Store.AccessMode.PICKUP to fullMock()))
-    private val product = ProductData().domain.product
+    private val driveMock = fullMock<DeliveryMethod>()
+    private val drive24Mock = fullMock<DeliveryMethod>()
+    private val shippingMock = fullMock<DeliveryMethod>()
+    private val pickupMock = fullMock<DeliveryMethod>()
+    private val checkoutMethod = checkoutMethods(mapOf(Store.AccessMode.DRIVE to driveMock,
+                                                       Store.AccessMode.SHIPPING to shippingMock,
+                                                       Store.AccessMode.DRIVE24 to drive24Mock,
+                                                       Store.AccessMode.PICKUP to pickupMock))
+
+    val productData = ProductData()
+    private val product = productData.domain.product
+    private val itemsWithCumbersome = productData.domain.itemsWithCumbersome
+    private val itemsWithoutCumbersome = productData.domain.itemsWithoutCumbersome
+
+    private val deliveryMethodsData = DeliveryMethodsData().domain
     @Mock private lateinit var shoppingCartSummary: ShoppingCartSummary
     @Mock private lateinit var shoppingCart: ShoppingCart
     @Mock private lateinit var userProfile: UserProfile
@@ -76,13 +84,6 @@ class CheckoutViewModelTest {
     private fun checkoutMethods(deliveryMethod: Map<Store.AccessMode, DeliveryMethod>) = DeliveryMethods(isDiscountActive = false,
                                                                                                          isLoyaltyActive = false,
                                                                                                          deliveryMethods = deliveryMethod)
-
-    private val itemsWithCumbersome = listOf(Item(product = product.copy(ean13 = "1", isCumbersome = false), price = 10.0, quantityIncrementCount = 3),
-                                             Item(product = product.copy(ean13 = "2", isCumbersome = true), price = 10.0, quantityIncrementCount = 2),
-                                             Item(product = product.copy(ean13 = "3", isCumbersome = false), price = 10.0, quantityIncrementCount = 4))
-    private val itemsWithoutCumbersome = listOf(Item(product = product.copy(ean13 = "1", isCumbersome = false), price = 10.0, quantityIncrementCount = 3),
-                                                Item(product = product.copy(ean13 = "2", isCumbersome = false), price = 10.0, quantityIncrementCount = 2),
-                                                Item(product = product.copy(ean13 = "3", isCumbersome = false), price = 10.0, quantityIncrementCount = 4))
 
     @Before
     fun before() {
@@ -462,7 +463,6 @@ class CheckoutViewModelTest {
         observer.assertComplete()
     }
 
-
     @Test
     fun should_observe_picked_delivery_slot() {
         //given
@@ -470,7 +470,7 @@ class CheckoutViewModelTest {
         val observer = TestObserver<TimeSlotInfo>()
         viewModel.observeSelectedSlot().subscribe(observer)
         //when
-        viewModel.updateSlot(Store.AccessMode.PICKUP, selectedSlot)
+        viewModel.updateSlot(driveMock, selectedSlot)
         //then
         observer.assertValueCount(1)
         observer.assertValueAt(0) { it.timeSlot == selectedSlot }
@@ -478,22 +478,49 @@ class CheckoutViewModelTest {
     }
 
     @Test
+    fun should_picking_slot_update_total_payable_with_fees() {
+        //given
+        val selectedSlot = mock<DeliveryMethod.TimeSlot>()
+        given(selectedSlot.fees).willReturn(2.0)
+        val method = deliveryMethodsData.drive24Option.copy(locationFees = 2.1, volumeFees = 1.9)
+        val cartSummary = ShoppingCartSummary(45.0, 12)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), cartSummary, mock(), userProfile, mock(), true, fullMock())
+        //when
+        viewModel.updateSlot(method, selectedSlot)
+        //then
+        Truth.assertThat(viewModel.totalPayable).isEqualTo(51.0)
+    }
+
+    @Test
     fun should_update_picked_delivery_slot() {
         //given
         val selectedSlot = mock<DeliveryMethod.TimeSlot>()
         //when
-        viewModel.updateSlot(Store.AccessMode.PICKUP, selectedSlot)
+        viewModel.updateSlot(driveMock, selectedSlot)
         //then
         Truth.assertThat(viewModel.form.pickedSlot!!.timeSlot).isEqualTo(selectedSlot)
     }
+
+    @Test
+    fun should_pick_delivery_method() {
+        //given
+        val selectedSlot = mock<DeliveryMethod.TimeSlot>()
+        val expected = driveMock
+        //when
+        viewModel.updateSlot(expected, selectedSlot)
+        //then
+        Truth.assertThat(viewModel.form.pickedDeliveryMethod).isEqualTo(expected)
+    }
+
 
     @Test
     fun should_observe_last_picked_delivery_slot_before_subscription() {
         //given
         val selectedSlot1 = mock<DeliveryMethod.TimeSlot>()
         val selectedSlot2 = mock<DeliveryMethod.TimeSlot>()
-        viewModel.updateSlot(Store.AccessMode.PICKUP, selectedSlot1)
-        viewModel.updateSlot(Store.AccessMode.PICKUP, selectedSlot2)
+
+        viewModel.updateSlot(driveMock, selectedSlot1)
+        viewModel.updateSlot(driveMock, selectedSlot2)
         //when
         val observer = TestObserver<TimeSlotInfo>()
         viewModel.observeSelectedSlot().subscribe(observer)
@@ -516,40 +543,39 @@ class CheckoutViewModelTest {
     @Test
     fun should_position_drive_if_present_at_0() {
         //given
-        val deliveryMethod = viewModel.sortedAccessModeList[0]
+        val deliveryMethod = viewModel.sortedDeliveryMethodList[0]
         //then
-        Truth.assertThat(deliveryMethod).isEqualTo(Store.AccessMode.DRIVE)
+        Truth.assertThat(deliveryMethod).isEqualTo(driveMock)
     }
 
     @Test
     fun should_position_pickup_if_present_at_1() {
         //given
-        val deliveryMethod = viewModel.sortedAccessModeList[1]
+        val deliveryMethod = viewModel.sortedDeliveryMethodList[1]
         //then
-        Truth.assertThat(deliveryMethod).isEqualTo(Store.AccessMode.PICKUP)
+        Truth.assertThat(deliveryMethod).isEqualTo(pickupMock)
     }
 
     @Test
     fun should_position_drive24_if_present_at_2() {
         //given
-        val deliveryMethod = viewModel.sortedAccessModeList[2]
+        val deliveryMethod = viewModel.sortedDeliveryMethodList[2]
         //then
-        Truth.assertThat(deliveryMethod).isEqualTo(Store.AccessMode.DRIVE24)
+        Truth.assertThat(deliveryMethod).isEqualTo(drive24Mock)
     }
 
     @Test
     fun should_position_shipping_if_present_at_3() {
         //given
-        val deliveryMethod = viewModel.sortedAccessModeList[3]
+        val deliveryMethod = viewModel.sortedDeliveryMethodList[3]
         //then
-        Truth.assertThat(deliveryMethod).isEqualTo(Store.AccessMode.SHIPPING)
+        Truth.assertThat(deliveryMethod).isEqualTo(shippingMock)
     }
 
     @Test
     fun should_validate_drive_delivery_method() {
         //given
-        viewModel.updateSlot(Store.AccessMode.DRIVE, mock())
-        viewModel.sortedAccessModeList.indexOf(Store.AccessMode.DRIVE)
+        viewModel.updateSlot(driveMock, mock())
         //when
         val validationResult = viewModel.validateDeliveryMethod(Store.AccessMode.DRIVE)
         //then
@@ -559,7 +585,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_validate_drive24_delivery_method() {
         //given
-        viewModel.updateSlot(Store.AccessMode.DRIVE24, mock())
+        viewModel.updateSlot(drive24Mock, mock())
         //when
         val validationResult = viewModel.validateDeliveryMethod(Store.AccessMode.DRIVE24)
         //then
@@ -569,7 +595,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_validate_pickup_delivery_method() {
         //given
-        viewModel.updateSlot(Store.AccessMode.PICKUP, mock())
+        viewModel.updateSlot(pickupMock, mock())
         //when
         val validationResult = viewModel.validateDeliveryMethod(Store.AccessMode.PICKUP)
         //then
@@ -580,7 +606,7 @@ class CheckoutViewModelTest {
     fun should_validate_shipping_delivery_method() {
         //given
         viewModel.updateShippingAddress(mock())
-        viewModel.updateSlot(Store.AccessMode.SHIPPING, mock())
+        viewModel.updateSlot(shippingMock, mock())
         //when
         val validationResult = viewModel.validateDeliveryMethod(Store.AccessMode.SHIPPING)
         //then
@@ -590,63 +616,11 @@ class CheckoutViewModelTest {
     @Test
     fun should_fail_shipping_validation_when_no_address() {
         //given
-        viewModel.updateSlot(Store.AccessMode.SHIPPING, mock())
+        viewModel.updateSlot(shippingMock, mock())
         //when
         val validationResult = viewModel.validateDeliveryMethod(Store.AccessMode.SHIPPING)
         //then
         Truth.assertThat(validationResult).isEqualTo(Either(false, R.string.delivery_fragment_validation_err_address))
-    }
-
-    @Test
-    fun should_fail_shipping_validation_when_no_slot() {
-        //given
-        viewModel.updateShippingAddress(mock())
-        //when
-        val validationResult = viewModel.validateDeliveryMethod(Store.AccessMode.SHIPPING)
-        //then
-        Truth.assertThat(validationResult).isEqualTo(Either(false, R.string.delivery_fragment_validation_err_slot))
-    }
-
-    @Test
-    fun should_fail_shipping_validation_when_slot_and_address_missing() {
-        //when
-        val validationResult = viewModel.validateDeliveryMethod(Store.AccessMode.SHIPPING)
-        //then
-        Truth.assertThat(validationResult).isEqualTo(Either(false, R.string.delivery_fragment_validation_err_address_and_slot))
-    }
-
-    @Test
-    fun should_fail_drive_validation_when_slot_missing() {
-        //when
-        val validationResult = viewModel.validateDeliveryMethod(Store.AccessMode.DRIVE)
-        //then
-        Truth.assertThat(validationResult).isEqualTo(Either(false, R.string.delivery_fragment_validation_err_slot))
-    }
-
-    @Test
-    fun should_fail_pickup_validation_when_slot_missing() {
-        //when
-        val validationResult = viewModel.validateDeliveryMethod(Store.AccessMode.PICKUP)
-        //then
-        Truth.assertThat(validationResult).isEqualTo(Either(false, R.string.delivery_fragment_validation_err_slot))
-    }
-
-    @Test
-    fun should_fail_drive24_validation_when_slot_missing() {
-        //when
-        val validationResult = viewModel.validateDeliveryMethod(Store.AccessMode.DRIVE24)
-        //then
-        Truth.assertThat(validationResult).isEqualTo(Either(false, R.string.delivery_fragment_validation_err_slot))
-    }
-
-    @Test
-    fun should_fail_drive_validation_when_slot_for_another_method() {
-        //given
-        viewModel.updateSlot(Store.AccessMode.DRIVE24, mock())
-        //when
-        val validationResult = viewModel.validateDeliveryMethod(Store.AccessMode.DRIVE)
-        //then
-        Truth.assertThat(validationResult).isEqualTo(Either(false, R.string.delivery_fragment_validation_err_slot))
     }
 
     @Test
@@ -741,36 +715,11 @@ class CheckoutViewModelTest {
         Truth.assertThat(viewModel.totalPayable).isEqualTo(45.0)
     }
 
-    @Test
-    fun should_pick_delivery_method() {
-        //given
-        val selectedDeliveryMethod = mock<DeliveryMethod>()
-        //when
-        viewModel.updateDeliveryMethod(selectedDeliveryMethod)
-        //then
-        Truth.assertThat(viewModel.form.pickedDeliveryMethod).isEqualTo(selectedDeliveryMethod)
-    }
-
-
-    @Test
-    fun should_picking_delivery_method_update_total_payable_with_fees() {
-        //given
-        val selectedDeliveryMethod = fullMock<DeliveryMethod>()
-        given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, mock(), userProfile, mock(), true, fullMock())
-        viewModel.fees = listOf(Fee(PREPARATION, Amount(2.0, false)),
-                                Fee(VOLUME, Amount(1.9, false)),
-                                Fee(LOCATION, Amount(2.1, false)))
-        //when
-        viewModel.updateDeliveryMethod(selectedDeliveryMethod)
-        //then
-        Truth.assertThat(viewModel.totalPayable).isEqualTo(51.0)
-    }
 
     @Test
     fun should_update_slot_calculate_fees() {
         //given
-        val selectedDeliveryMethod = fullMock<DeliveryMethod>()
+        val selectedDeliveryMethod = driveMock
         val selectedTimeSlot = mock<DeliveryMethod.TimeSlot>()
         given(shoppingCartSummary.price).willAnswer { 45.0 }
         given(selectedDeliveryMethod.volumeFees).willAnswer { 1.9 }
@@ -781,7 +730,7 @@ class CheckoutViewModelTest {
         val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, mock(), userProfile, mock(), true, fullMock())
 
         //when
-        viewModel.updateSlot(Store.AccessMode.PICKUP, selectedTimeSlot)
+        viewModel.updateSlot(selectedDeliveryMethod, selectedTimeSlot)
         //then
         Truth.assertThat(viewModel.fees.size).isEqualTo(3)
         Truth.assertThat(viewModel.fees[0].type).isEqualTo(Fee.Type.PREPARATION)

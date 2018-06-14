@@ -7,7 +7,8 @@ import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 
-class TimeSlotItemView(override val view: View) : ViewHolderDelegate<UiTimeSlotItem> {
+class TimeSlotItemView(override val view: View,
+                       private val onTimeSlotSelected: ((UiTimeSlotItem) -> Unit)? = null) : ViewHolderDelegate<UiTimeSlotItem> {
 
     private val timeSlotView = view.findViewById<TextView>(R.id.delivery_slot_picker_time)
     private val timeSlotFeesView = view.findViewById<TextView>(R.id.delivery_slot_picker_fees)
@@ -21,6 +22,9 @@ class TimeSlotItemView(override val view: View) : ViewHolderDelegate<UiTimeSlotI
             }
         } else {
             timeSlotFeesView.go()
+        }
+        onTimeSlotSelected?.let {
+            view.setOnClickListener { it(item) }
         }
     }
 }

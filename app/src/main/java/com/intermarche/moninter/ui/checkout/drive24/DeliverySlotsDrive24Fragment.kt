@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout
+package com.intermarche.moninter.ui.checkout.drive24
 
 import android.content.Context
 import android.os.Bundle
@@ -7,6 +7,8 @@ import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.ui.checkout.DeliverySlotsFragment
+import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.drive24.cumbersome.CumbersomeViewManager
 import com.intermarche.moninter.ui.showAlertDialog
 import org.threeten.bp.ZonedDateTime
@@ -22,6 +24,10 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment() {
     private var alertDialog: AlertDialog? = null
 
     companion object {
+        private const val DELIVERY_METHOD_ARG = "DELIVERY_METHOD_ARG"
+        private const val IS_SINGLE_ARG = "IS_SINGLE_ARG"
+        private const val CART_SUMMARY_ARG = "CART_SUMMARY_ARG"
+        private const val BENEFIT_EXPIRATION_DATE_ARG = "BENEFIT_EXPIRATION_DATE_ARG"
         private const val CUMBERSOME_LIST_ARG = "CUMBERSOME_LIST_ARG"
 
         fun newInstance(deliveryMethod: DeliveryMethod,

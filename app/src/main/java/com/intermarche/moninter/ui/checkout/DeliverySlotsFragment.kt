@@ -32,14 +32,10 @@ open class DeliverySlotsFragment : Fragment() {
     protected var isInEmptyState: Boolean = false
 
     companion object {
-        @JvmStatic
-        protected val DELIVERY_METHOD_ARG = "DELIVERY_METHOD_ARG"
-        @JvmStatic
-        protected val IS_SINGLE_ARG = "IS_SINGLE_ARG"
-        @JvmStatic
-        protected val CART_SUMMARY_ARG = "CART_SUMMARY_ARG"
-        @JvmStatic
-        protected val BENEFIT_EXPIRATION_DATE_ARG = "BENEFIT_EXPIRATION_DATE_ARG"
+        private const val DELIVERY_METHOD_ARG = "DELIVERY_METHOD_ARG"
+        private const val IS_SINGLE_ARG = "IS_SINGLE_ARG"
+        private const val CART_SUMMARY_ARG = "CART_SUMMARY_ARG"
+        private const val BENEFIT_EXPIRATION_DATE_ARG = "BENEFIT_EXPIRATION_DATE_ARG"
 
         fun newInstance(deliveryMethod: DeliveryMethod,
                         isInSingleMode: Boolean,

@@ -5,6 +5,9 @@ import com.intermarche.moninter.data.network.store.StoreJson.ContactJson
 import com.intermarche.moninter.data.network.store.StoreJson.ECommerceJson
 import com.intermarche.moninter.data.network.store.StoreJson.GeoIdentityJson
 import com.intermarche.moninter.data.network.store.StoreJson.OpeningJson
+import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson
+import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
+import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.OpeningDay
@@ -95,6 +98,244 @@ class Data {
         )
 
 
+
+            val responseOrder by lazy { OrderResponseJson("1234", "url") }
+
+            val responseCheckout by lazy {
+                StoreDeliveryJson(isLoyaltyActive = true,
+                                  isDiscountActive = true,
+                                  drive = null,
+                                  drive24 = responseDrive24,
+                                  shipping = responseShipping,
+                                  pickup = null)
+            }
+
+            val responseCheckoutWithZeroDeleiveryOption by lazy {
+                StoreDeliveryJson(isLoyaltyActive = true,
+                                  isDiscountActive = true,
+                                  drive = null,
+                                  drive24 = null,
+                                  shipping = null,
+                                  pickup = null)
+            }
+
+            val responseDrive24 by lazy {
+                DeliveryMethodJson(serviceStatus = "ACTIF",
+                                   deliveryType = "DRIVE24",
+                                   volumeFees = 0.0,
+                                   locationFees = 0.0,
+                                   minAmount = 40.0,
+                                   firstDeliveryMsg = "",
+                                   smallCartThreshold = 80,
+                                   bigCartThreshold = 120,
+                                   smallCartNormalPricing = 0.0,
+                                   normalCartNormalPricing = 0.0,
+                                   bigCartNormalPricing = 0.0,
+                                   smallCartIncreasedPricing = 0.0,
+                                   normalCartIncreasedPricing = 0.0,
+                                   bigCartIncreasedPricing = 0.0,
+                                   smallCartPromoPricing = 0.0,
+                                   normalCartPromoPricing = 0.0,
+                                   bigCartPromoPricing = 0.0,
+                                   hasLocationExtraCost = false,
+                                   locationExtraCostAmount = 0.0,
+                                   floorType = 1,
+                                   hasVolumeExtraCost = true,
+                                   volumeExtraCostAmount = 2.0,
+                                   daysList = listOf(day1, day2),
+                                   paymentsList = listOf(payment1),
+                                   hasMobileParking = false)
+            }
+
+            val responseShipping by lazy {
+                DeliveryMethodJson(serviceStatus = "ACTIF",
+                                   deliveryType = "DOMICILE",
+                                   volumeFees = 0.0,
+                                   locationFees = 0.0,
+                                   minAmount = 60.0,
+                                   firstDeliveryMsg = "",
+                                   smallCartThreshold = 80,
+                                   bigCartThreshold = 180,
+                                   smallCartNormalPricing = 7.9,
+                                   normalCartNormalPricing = 5.9,
+                                   bigCartNormalPricing = 0.0,
+                                   smallCartIncreasedPricing = 14.9,
+                                   normalCartIncreasedPricing = 7.9,
+                                   bigCartIncreasedPricing = 0.0,
+                                   smallCartPromoPricing = 7.9,
+                                   normalCartPromoPricing = 5.9,
+                                   bigCartPromoPricing = 0.0,
+                                   hasLocationExtraCost = false,
+                                   locationExtraCostAmount = 0.0,
+                                   floorType = 0,
+                                   hasVolumeExtraCost = true,
+                                   volumeExtraCostAmount = 3.0,
+                                   daysList = listOf(day3, day4),
+                                   paymentsList = listOf(payment1),
+                                   hasMobileParking = null)
+            }
+
+            private val day1 by lazy {
+                DeliveryMethodJson.DayJson(date = "2017-11-22",
+                                           timeSlots = mutableListOf(slot11, slot12, slot13))
+            }
+
+            private val day2 by lazy {
+                DeliveryMethodJson.DayJson(date = "2017-11-23",
+                                           timeSlots = mutableListOf(slot21, slot22, slot23))
+            }
+
+            private val slot11 by lazy {
+                DeliveryMethodJson.TimeSlotJson(start = "08:30",
+                                                end = "10:30",
+                                                id = 40010,
+                                                fees = 0.0,
+                                                type = "NORMALE",
+                                                status = "INDISPONIBLE",
+                                                freeShipping = true)
+            }
+
+            private val slot12 by lazy {
+                DeliveryMethodJson.TimeSlotJson(start = "10:30",
+                                                end = "12:30",
+                                                id = 40011,
+                                                fees = 0.0,
+                                                type = "NORMALE",
+                                                status = "COMPLET",
+                                                freeShipping = true)
+            }
+
+            private val slot13 by lazy {
+                DeliveryMethodJson.TimeSlotJson(start = "12:30",
+                                                end = "14:30",
+                                                id = 40012,
+                                                fees = 0.0,
+                                                type = "NORMALE",
+                                                status = "DISPONIBLE",
+                                                freeShipping = true)
+            }
+
+            private val slot21 by lazy {
+                DeliveryMethodJson.TimeSlotJson(start = "08:30",
+                                                end = "10:30",
+                                                id = 40056,
+                                                fees = 0.0,
+                                                type = "NORMALE",
+                                                status = "DISPONIBLE",
+                                                freeShipping = true)
+            }
+
+            private val slot22 by lazy {
+                DeliveryMethodJson.TimeSlotJson(start = "10:30",
+                                                end = "12:30",
+                                                id = 40057,
+                                                fees = 0.0,
+                                                type = "NORMALE",
+                                                status = "DISPONIBLE",
+                                                freeShipping = true)
+            }
+
+            val slot23 by lazy {
+                DeliveryMethodJson.TimeSlotJson(start = "12:30",
+                                                end = "14:30",
+                                                id = 40058,
+                                                fees = 0.0,
+                                                type = "NORMALE",
+                                                status = "DISPONIBLE",
+                                                freeShipping = true)
+            }
+
+            private val payment1 by lazy {
+                DeliveryMethodJson.PaymentOptionJson(
+                        paymentMethod = "CB",
+                        type = "EN_LIGNE",
+                        isBlockingOrderAmount = false,
+                        maxOrderAmount = 9999.0,
+                        isBlockingFirstOrderAmount = false,
+                        maxFirstOrderAmount = 9999.0,
+                        isBlockingAlcoholOrderAmount = false,
+                        maxAlcoholOrderAmount = 9999.0,
+                        paymentCardsList = listOf("CB",
+                                                  "VISA",
+                                                  "MASTERCARD"))
+
+            }
+
+            private val day3 by lazy {
+                DeliveryMethodJson.DayJson(date = "2017-11-22",
+                                           timeSlots = mutableListOf(slot31, slot32, slot33, slot34))
+            }
+
+            private val day4 by lazy {
+                DeliveryMethodJson.DayJson(date = "2017-11-23",
+                                           timeSlots = mutableListOf(slot41, slot42, slot43))
+            }
+
+            private val slot31 by lazy {
+                DeliveryMethodJson.TimeSlotJson(start = "09:30",
+                                                end = "11:30",
+                                                id = 23008784,
+                                                fees = 0.0,
+                                                type = "NORMALE",
+                                                status = "INDISPONIBLE",
+                                                freeShipping = false)
+            }
+            private val slot32 by lazy {
+                DeliveryMethodJson.TimeSlotJson(start = "11:30",
+                                                end = "13:30",
+                                                id = 23008251,
+                                                fees = 0.0,
+                                                type = "NORMALE",
+                                                status = "COMPLET",
+                                                freeShipping = false)
+            }
+            private val slot33 by lazy {
+                DeliveryMethodJson.TimeSlotJson(start = "13:30",
+                                                end = "15:30",
+                                                id = 23008252,
+                                                fees = 0.0,
+                                                type = "NORMALE",
+                                                status = "COMPLET",
+                                                freeShipping = false)
+            }
+
+            private val slot34 by lazy {
+                DeliveryMethodJson.TimeSlotJson(start = "15:30",
+                                                end = "17:30",
+                                                id = 23008253,
+                                                fees = 0.0,
+                                                type = "NORMALE",
+                                                status = "DISPONIBLE",
+                                                freeShipping = false)
+            }
+
+            private val slot41 by lazy {
+                DeliveryMethodJson.TimeSlotJson(start = "09:30",
+                                                end = "11:30",
+                                                id = 23024370,
+                                                fees = 0.0,
+                                                type = "NORMALE",
+                                                status = "DISPONIBLE",
+                                                freeShipping = false)
+            }
+            private val slot42 by lazy {
+                DeliveryMethodJson.TimeSlotJson(start = "11:30",
+                                                end = "13:30",
+                                                id = 23023840,
+                                                fees = 0.0,
+                                                type = "NORMALE",
+                                                status = "DISPONIBLE",
+                                                freeShipping = false)
+            }
+            private val slot43 by lazy {
+                DeliveryMethodJson.TimeSlotJson(start = "13:30",
+                                                end = "15:30",
+                                                id = 23023841,
+                                                fees = 0.0,
+                                                type = "NORMALE",
+                                                status = "DISPONIBLE",
+                                                freeShipping = false)
+            }
     }
 
     class Domain {

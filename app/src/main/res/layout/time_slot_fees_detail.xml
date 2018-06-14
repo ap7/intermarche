@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView android:id="@+id/delivery_fees_header"
+              android:layout_width="match_parent"
+              android:layout_height="@dimen/value_48dp"
+              android:background="@drawable/bg_section"
+              android:text="@string/delivery_methods_fee_title"
+              android:textAllCaps="true"
+              android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
+              android:visibility="gone"
+              tools:visibility="visible"/>
+
+    <LinearLayout android:id="@+id/delivery_fees"
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:divider="@drawable/divider_loyalty"
+                  android:orientation="vertical"
+                  android:showDividers="middle"/>
+
+</LinearLayout>

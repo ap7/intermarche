@@ -158,8 +158,8 @@
         <activity android:name=".ui.checkout.auth.CheckoutAuthenticationActivity"
                   android:label="@string/checkout_authentication_title"/>
 
-        <activity android:name=".ui.checkout.CheckoutInstructionsActivity"
-                  android:label="@string/checkout_instructions_title"
+        <activity android:name=".ui.checkout.CheckoutRecapActivity"
+                  android:label="@string/checkout_recap_title"
                   android:theme="@style/AppTheme.Checkout"
                   android:windowSoftInputMode="adjustPan"/>
 
@@ -183,10 +183,6 @@
 
         <activity android:name=".ui.checkout.DeliveryMethodsActivity"
                   android:label="@string/checkout_delivery_methods_title"/>
-
-        <activity android:name=".ui.checkout.DeliverySlotPickerActivity"
-                  android:label="@string/checkout_delivery_slot_picker_title"
-                  android:theme="@style/AppTheme.Modal"/>
 
         <activity android:name=".ui.checkout.payment.PaymentActivity"
                   android:label="@string/payment_title"

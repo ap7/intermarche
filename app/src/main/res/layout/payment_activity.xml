@@ -31,20 +31,22 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:focusableInTouchMode="true">
+                android:focusableInTouchMode="true"
+                android:orientation="vertical">
 
                 <!-- Terms of sale -->
                 <TextView
                     android:id="@+id/payment_tos"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="@dimen/value_16dp"
-                    android:text="@string/payment_tos"
-                    android:background="@color/background_grey"
+                    android:background="@color/off_white"
                     android:foreground="?selectableItemBackground"
                     android:onClick="@{() -> viewModel.showTermsOfSale()}"
+                    android:padding="@dimen/value_16dp"
+                    android:text="@string/payment_tos"
                     />
+
+                <View style="@style/separatorHorizontal"/>
 
                 <!-- Discount -->
                 <include
@@ -53,9 +55,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     bind:model="@{viewModel.discount}"/>
-
-                <View
-                    style="@style/separatorHorizontal"/>
 
                 <include
                     layout="@layout/payment_coupon"
@@ -74,6 +73,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     bind:model="@{viewModel.cashback}"/>
+
+                <View
+                    style="@style/separatorHorizontal"/>
 
                 <!-- Fees -->
                 <include
@@ -98,17 +100,25 @@
                 <View
                     style="@style/separatorHorizontal"/>
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/value_16dp"
+                    android:layout_marginTop="@dimen/value_16dp"
+                    android:text="@string/payment_method_title"
+                    android:textAppearance="@style/AppTheme.TextAppearance.Title.Bold"/>
+
                 <!-- Payment -->
                 <com.intermarche.moninter.ui.shared.views.OptionalSpinner
                     android:id="@+id/payment_method_spinner"
                     style="@style/AppTheme.TextAppearance.EditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/value_16dp"
-                    android:hint="@string/payment_method_desc"
-                    app:isRequired="true"
+                    android:layout_marginEnd="@dimen/value_24dp"
                     android:layout_marginStart="@dimen/value_16dp"
-                    android:layout_marginEnd="@dimen/value_24dp"/>
+                    android:layout_marginTop="@dimen/value_8dp"
+                    android:hint="@string/payment_method_desc"
+                    app:isRequired="true"/>
 
                 <!-- PaymentCards -->
                 <include layout="@layout/payment_cards"/>

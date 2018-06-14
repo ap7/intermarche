@@ -11,6 +11,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
 import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
@@ -67,6 +68,6 @@ class DeliveryMethodsViewManager(view: View,
 
         override fun getCount() = deliverMethodsList.size
 
-        override fun getPageTitle(position: Int) = context.getString(deliverMethodsList[position].toTitle())!!
+        override fun getPageTitle(position: Int) = deliverMethodsList[position].toTitle(context)
     }
 }

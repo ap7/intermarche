@@ -16,7 +16,7 @@ import com.intermarche.moninter.utils.go
 
 class TimeSlotsViewManager(view: View,
                            supportFragmentManager: FragmentManager,
-                           val deliveryMethods: DeliveryMethods) {
+                           deliveryMethods: DeliveryMethods) {
 
     private val viewpager by view.bindView<ViewPager>(R.id.time_slots_viewpager)
     private val tabLayout by view.bindView<TabLayout>(R.id.time_slots_tablayout)
@@ -39,6 +39,6 @@ class TimeSlotsViewManager(view: View,
 
         override fun getCount() = deliveryMethods.deliveryMethods.size
 
-        override fun getPageTitle(position: Int): String = context.getString(deliveryMethods.toSortedList()[position].toTitle())
+        override fun getPageTitle(position: Int): String = deliveryMethods.toSortedList()[position].toTitle(context)
     }
 }

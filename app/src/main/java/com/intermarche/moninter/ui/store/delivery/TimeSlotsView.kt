@@ -1,15 +1,15 @@
 package com.intermarche.moninter.ui.store.delivery
 
+import android.content.Context
 import android.support.v7.widget.GridLayoutManager
 import android.support.v7.widget.GridLayoutManager.SpanSizeLookup
 import android.support.v7.widget.RecyclerView
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.Day
 import com.intermarche.moninter.domain.store.delivery.availableSlots
 import com.intermarche.moninter.domain.store.delivery.format
 import com.intermarche.moninter.system.AndroidResources
@@ -27,7 +27,7 @@ import org.threeten.bp.ZonedDateTime
 class TimeSlotsView(private val view: RecyclerView,
                     private val accessMode: AccessMode,
                     private val isInSingleMode: Boolean = false,
-                    days: List<Day>,
+                    days: List<DeliveryMethod.Day>,
                     private val benefitExpirationDate: ZonedDateTime? = null,
                     onDeliverySlotSelected: ((UiTimeSlotItem) -> Unit)? = null) {
 
@@ -121,9 +121,4 @@ fun DeliveryMethod.Day.toSlotsAvailableCount(resources: AndroidResources) =
         if (availableSlots.isEmpty()) resources.getString(R.string.delivery_slot_picker_list_header_full)
         else resources.getString(R.string.delivery_slot_picker_list_header_count, availableSlots.size, timeSlots.size)
 
-internal fun DeliveryMethod.toTitle() = when (accessMode) {
-    Store.AccessMode.DRIVE -> R.string.delivery_drive_fragment_title
-    Store.AccessMode.DRIVE24 -> R.string.delivery_drive24_fragment_title
-    Store.AccessMode.PICKUP -> R.string.delivery_pickup_fragment_title
-    Store.AccessMode.SHIPPING -> R.string.delivery_shipping_fragment_title
-}
+internal fun DeliveryMethod.toTitle(context: Context) = accessMode.toLabel(AndroidResources(context))

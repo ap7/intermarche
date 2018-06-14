@@ -7,14 +7,6 @@
     android:layout_height="match_parent"
     tools:context=".ui.checkout.DeliveryMethodsActivity">
 
-    <android.support.constraint.Group
-        android:id="@+id/delivery_filled_view_group"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="@color/off_white"
-        app:constraint_referenced_ids="time_slot_picker_list"
-        tools:visibility="visible"/>
-
     <include android:id="@+id/time_slot_picker_list"
              layout="@layout/time_slots_fragment"
              android:layout_width="match_parent"

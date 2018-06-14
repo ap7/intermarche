@@ -28,7 +28,7 @@ class NetworkUserAddressesRepository(private val accountApi: AccountApi,
             ?: Single.error(IllegalStateException("An auth profile should be defined to fetch user addresses."))
 
 
-    override fun upsertAddress(userAddress: UserAddress): Completable = onlinePreferences.getAuthProfile()?.let {authProfile ->
+    override fun upsertAddress(userAddress: UserAddress): Completable = onlinePreferences.getAuthProfile()?.let { authProfile ->
         if (userAddress.id == UserAddress.ID_ADDRESS_IN_CREATION) {
             accountApi.createUserAddress(authProfile.accountId, userAddress.toJson())
         } else {
@@ -52,9 +52,9 @@ class NetworkUserAddressesRepository(private val accountApi: AccountApi,
 
     override fun isAvailableForCurrentStore(userAddress: UserAddress): Single<Boolean> {
         return onlinePreferences.getAccount()?.storeId
-                ?.let {
-                    storeApi.getStoresShippingInCity(userAddress.addressInfo.cityName, userAddress.addressInfo.zipCode, listOf(it))
-                            .flatMap { if (it.isEmpty()) Single.just(false) else Single.just(true) }
+                ?.let { storeId ->
+                    storeApi.getStoresShippingInCity(userAddress.addressInfo.cityName, userAddress.addressInfo.zipCode)
+                            .flatMap { if (it.any { store -> store.storeId == storeId }) Single.just(true) else Single.just(false) }
                 }
                 ?: Single.error<Boolean>(IllegalStateException("A Store ID should be set at this point"))
     }

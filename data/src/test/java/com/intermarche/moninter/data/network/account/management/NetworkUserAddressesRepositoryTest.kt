@@ -28,10 +28,10 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class NetworkUserAddressesRepositoryTest {
 
-    @Mock lateinit var userProfile: UserProfile
-    @Mock lateinit var accountApi: AccountApi
-    @Mock lateinit var storeApi: StoreApi
-    @Mock lateinit var geolocationApi: GeolocationApi
+    @Mock private lateinit var userProfile: UserProfile
+    @Mock private lateinit var accountApi: AccountApi
+    @Mock private lateinit var storeApi: StoreApi
+    @Mock private lateinit var geolocationApi: GeolocationApi
 
     private val countries = listOf(Country("FRA", "France"), Country("UK", "England"))
 
@@ -90,7 +90,7 @@ class NetworkUserAddressesRepositoryTest {
                 billingAddresses = emptyList(),
                 shippingAddresses = listOf(address1Json)
         )))
-        given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode), eq(listOf("storeId"))))
+        given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode)))
                 .willReturn(Single.just(listOf(SigmaStoreDetailJson(1, "storeId"))))
 
         // When
@@ -115,7 +115,7 @@ class NetworkUserAddressesRepositoryTest {
                 billingAddresses = emptyList(),
                 shippingAddresses = listOf(address1Json)
         )))
-        given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode), eq(listOf("storeId"))))
+        given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode)))
                 .willReturn(Single.just(emptyList()))
 
         // When
@@ -135,7 +135,7 @@ class NetworkUserAddressesRepositoryTest {
         val account = mock<Account>()
         given(userProfile.getAccount()).willReturn(account)
         given(account.storeId).willReturn("storeId")
-        given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode), eq(listOf("storeId"))))
+        given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode)))
                 .willReturn(Single.just(emptyList()))
 
         val address1 = address1Json.asUserAddress(countries.associateBy { it.code })
@@ -156,7 +156,7 @@ class NetworkUserAddressesRepositoryTest {
         val account = mock<Account>()
         given(userProfile.getAccount()).willReturn(account)
         given(account.storeId).willReturn("storeId")
-        given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode), eq(listOf("storeId"))))
+        given(storeApi.getStoresShippingInCity(eq(address1Json.cityName), eq(address1Json.zipCode)))
                 .willReturn(Single.just(listOf(SigmaStoreDetailJson(1, "storeId"))))
 
         val address1 = address1Json.asUserAddress(countries.associateBy { it.code })

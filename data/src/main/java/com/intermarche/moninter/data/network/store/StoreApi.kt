@@ -29,12 +29,11 @@ interface StoreApi {
     @GET("creneaux/v1/pdvs/{storeId}/prochains-creneaux")
     fun storeNextTimeSlots(@Path("storeId") id: String): Single<List<NextTimeSlotJson>>
 
-    @GET("pdvs/v2/pdvs/commune")
+    @GET("pdvs/v2/pdvs/search-by-commune")
     fun getStoresShippingInCity(
             @Query("commune") city: String,
-            @Query("code_postal") zipCode: String,
-            @Query("pdvs") storeIds: List<String>?): Single<List<SigmaStoreDetailJson>>
+            @Query("code_postal") zipCode: String): Single<List<SigmaStoreDetailJson>>
 
     @GET("pdvs/v2/pdvs/{idStore}/verification-code/{accessCode}")
-    fun checkPassword(@Path("idStore") storeId: String, @Path("accessCode") accessCode: String) : Completable
+    fun checkPassword(@Path("idStore") storeId: String, @Path("accessCode") accessCode: String): Completable
 }

@@ -306,7 +306,7 @@
     <string name="loyalty_store_selected_postcode_town">%1$s %2$s</string>
     <string name="loyalty_store_selected_title">MON MAGASIN FIDÉLITÉ</string>
     <string name="loyalty_store_text">Choisissez votre magasin fidélité, dans lequel vous pourrez utiliser votre solde d\'euros disponibles sur votre carte de Fidélité.</string>
-    <string name="loyalty_store_title">Voir ma Fidélité</string>
+    <string name="loyalty_store_title">Mon magasin Fidélité</string>
     <string name="loyalty_success_button">Voir la carte</string>
     <string name="loyalty_success_creation_msg">Vous recevrez un email de confirmation à l\'adresse %1$s dès qu\'elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
     <string name="loyalty_success_creation_title">Votre carte a été bien créée</string>

@@ -10,8 +10,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum.ONLINE_PAYMENT
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.checkout.UiPaymentOption
 import com.intermarche.moninter.ui.checkout.UiPaymentSummary
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
@@ -49,10 +47,9 @@ class PaymentViewManager(val view: View,
 
     init {
         paymentMethodView.apply {
-            values = model.paymentOptions.filter {
-                LocalFeatureFlipping.isFeatureActivated(ONLINE_PAYMENT)
-                        || it.value.type != PaymentOption.Type.ONLINE
-            }.map { it to it.label }
+            values = model.paymentOptions
+                    .distinctBy { it.label } // if PICKUP with check or card payment, we'll only show one pickup payment
+                    .map { it to it.label }
             addOnValueChangeListener { value ->
                 (value as UiPaymentOption?)?.let { onPaymentSelection(it) }
             }

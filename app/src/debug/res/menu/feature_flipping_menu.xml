@@ -13,10 +13,6 @@
             android:id="@+id/feature_at_debugger"
             android:checkable="true"
             android:title="@string/feature_flipping_at_debugger"/>
-        <item
-            android:id="@+id/feature_online_payment"
-            android:checkable="true"
-            android:title="@string/feature_flipping_online_payment"/>
 
         <item
             android:id="@+id/feature_okhttp_logs"

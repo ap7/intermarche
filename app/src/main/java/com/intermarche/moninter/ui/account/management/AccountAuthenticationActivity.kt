@@ -4,9 +4,10 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import android.view.Menu
+import android.view.MenuItem
 import android.widget.LinearLayout
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.layout
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendAccountAuthenticationTouchTag
 import com.intermarche.moninter.tools.analytics.sendAccountAuthenticationViewTag
@@ -71,6 +72,18 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
         tagManager.sendAccountAuthenticationViewTag()
     }
 
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.authentication_account_menu, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            R.id.authentication_beta -> goTo(AccountBetaActivity.createIntent(this))
+        }
+        return super.onOptionsItemSelected(item)
+    }
+
     //================================================
     // Private
     //================================================
@@ -82,16 +95,7 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
             launchSignInActivity(AUTH_REQUEST_CODE, LEGACY_SIGN_IN_REQUEST_CODE)
         }
         signUpButton.setOnClickListener { goTo(SignUpCredentialsActivity.createIntent(this)) }
-
-        initOnboardingView()
     }
-
-    private fun initOnboardingView() {
-        val onboardingView = layoutInflater.inflate(layout.account_beta_item, null, false)
-        authenticationContainer.addView(onboardingView)
-        authenticationContainer.setOnClickListener { goTo(AccountBetaActivity.createIntent(this)) }
-    }
-
 }
 
 private const val AUTH_REQUEST_CODE = 150

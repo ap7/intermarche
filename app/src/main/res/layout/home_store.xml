@@ -98,11 +98,11 @@
         tools:text="Lundi 03/12 à 09:00"/>
 
     <android.support.constraint.Group
-        android:id="@+id/next_time_slot_goup"
+        android:id="@+id/next_time_slot_group"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:visibility="gone"
-        app:constraint_referenced_ids="next_time_slot_title, next_time_slot_image"
+        app:constraint_referenced_ids="next_time_slot_title, next_time_slot, next_time_slot_image"
         tools:visibility="visible"/>
 
 </com.intermarche.moninter.ui.home.view.HomeStoreLayout>

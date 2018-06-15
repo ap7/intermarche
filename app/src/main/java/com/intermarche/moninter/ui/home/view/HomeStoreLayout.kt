@@ -20,12 +20,8 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.now
-import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.showPopupMenu
 import java.lang.System.currentTimeMillis
-import com.intermarche.moninter.utils.toEpochMilli
 import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
 
@@ -34,7 +30,7 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
     private val storeNameView by bindView<TextView>(R.id.home_store_name)
     private val storeSchedulesView by bindView<TextView>(R.id.home_store_schedules)
     private val homeStoreMore by bindView<View>(R.id.home_store_more)
-    private val nextTimeSlotGroup by bindView<Group>(R.id.next_time_slot_goup)
+    private val nextTimeSlotGroup by bindView<Group>(R.id.next_time_slot_group)
     private val nextTimeSlotView by bindView<TextView>(R.id.next_time_slot)
     private val nextTimeSlotImageView by bindView<ImageView>(R.id.next_time_slot_image)
 
@@ -76,6 +72,8 @@ class HomeStoreLayout(context: Context, attrs: AttributeSet? = null) : Constrain
 
     fun hideNextTImeSlot() {
         nextTimeSlotGroup.go(true)
+        nextTimeSlotView.text = ""
+        nextTimeSlotImageView.setImageResource(0)
     }
 }
 

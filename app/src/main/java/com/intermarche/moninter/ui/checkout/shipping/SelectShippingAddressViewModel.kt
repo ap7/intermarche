@@ -4,8 +4,9 @@ import android.arch.lifecycle.ViewModel
 import android.databinding.ObservableArrayList
 import android.databinding.ObservableBoolean
 import android.databinding.ObservableField
+import com.intermarche.moninter.domain.account.CandidateUserAddress
+import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
-import com.intermarche.moninter.domain.account.UserAddresses
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -14,14 +15,14 @@ import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 
 
-class SelectShippingAddressViewModelFactory(private val userAddressesRepository: UserAddressesRepository) {
-    fun supply() = SelectShippingAddressViewModel(userAddressesRepository)
+class SelectShippingAddressViewModelFactory(private val userAddressesRepository: UserAddressesRepository, private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor) {
+    fun supply() = SelectShippingAddressViewModel(userAddressesRepository, upsertShippingAddressInteractor)
 }
 
 /**
  * ViewModel that lists shipping addresses for the current [com.intermarche.moninter.domain.store.Store].
  */
-class SelectShippingAddressViewModel(private val userAddressesRepository: UserAddressesRepository) : ViewModel() {
+class SelectShippingAddressViewModel(private val userAddressesRepository: UserAddressesRepository, private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor) : ViewModel() {
 
     /* *********************************************
      * Exposed
@@ -55,7 +56,7 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
     internal fun fetchUserAddresses() {
         isLoading.set(true)
         error.set(null)
-        compositeDisposable += userAddressesRepository.getUserAddresses()
+        compositeDisposable += userAddressesRepository.getShippableAddressesForCurrentStore()
                 .subscribeOn(ItmSchedulers.io())
                 .doOnEvent { _, _ -> isLoading.set(false) }
                 .subscribe(
@@ -66,14 +67,32 @@ class SelectShippingAddressViewModel(private val userAddressesRepository: UserAd
                         })
     }
 
-    private fun setAddresses(userAddresses: UserAddresses) {
+    private fun setAddresses(userAddresses: List<CandidateUserAddress>) {
         addresses.clear()
-        addresses.addAll(userAddresses.shippingAddresses.map { SelectableShippingAddressViewModel(it, ::onSelect) })
+        addresses.addAll(userAddresses.map {
+            SelectableShippingAddressViewModel(
+                    rawAddress = it.userAddress,
+                    isAvailable = it.isDelivered,
+                    onSelect = ::onSelect
+            )
+        })
         syncSelectedAddress()
     }
 
     private fun onSelect(userAddress: UserAddress) {
-        selectedAddress = userAddress
+        if (selectedAddress?.id == userAddress.id) return
+        upsertShippingAddressInteractor
+                .execute(userAddress.id, userAddress.label, true, userAddress.addressInfo)
+                .subscribeOn(ItmSchedulers.io())
+                .doOnSubscribe { isLoading.set(true) }
+                .onErrorComplete {
+                    Timber.e(it)
+                    true
+                }
+                .doFinally { isLoading.set(false) }
+                .subscribe {
+                    selectedAddress = userAddress.copy(isMainAddress = true)
+                }
     }
 
     private fun syncSelectedAddress() {

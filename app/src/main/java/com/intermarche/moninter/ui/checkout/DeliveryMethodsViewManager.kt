@@ -59,6 +59,10 @@ class DeliveryMethodsViewManager(view: View,
                                                                                      benefitExpirationDate = benefitExpirationDate,
                                                                                      cumbersome = cumbersome,
                                                                                      cartSummary = cartSummary)
+                Store.AccessMode.SHIPPING -> DeliverySlotsShippingFragment.newInstance(deliveryMethod = it,
+                                                                                       isInSingleMode = isInSingleMode,
+                                                                                       cartSummary = cartSummary,
+                                                                                       benefitExpirationDate = benefitExpirationDate)
                 else -> DeliverySlotsFragment.newInstance(deliveryMethod = it,
                                                           isInSingleMode = isInSingleMode,
                                                           cartSummary = cartSummary,

@@ -123,7 +123,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
         form.pickedDeliveryMethod = method
     }
 
-    fun updateShippingAddress(address: UserAddress) {
+    fun updateShippingAddress(address: UserAddress?) {
         form.pickedShippingAddress = address
     }
 

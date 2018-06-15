@@ -1,6 +1,6 @@
 package com.intermarche.moninter.utils
 
-class Optional<out T>(val value: T? = null) {
+data class Optional<out T>(val value: T? = null) {
     fun get(): T = value ?: throw NoSuchElementException()
     val isPresent = value != null
 }

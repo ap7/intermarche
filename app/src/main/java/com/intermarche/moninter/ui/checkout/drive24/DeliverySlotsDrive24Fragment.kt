@@ -35,12 +35,8 @@ class DeliverySlotsDrive24Fragment : DeliverySlotsFragment() {
                         cartSummary: ShoppingCartSummary,
                         cumbersome: List<ShoppingCart.Item>,
                         benefitExpirationDate: ZonedDateTime?): DeliverySlotsDrive24Fragment {
-            val bundle = Bundle().apply {
-                putParcelable(DELIVERY_METHOD_ARG, deliveryMethod)
-                putBoolean(IS_SINGLE_ARG, isInSingleMode)
-                putParcelable(CART_SUMMARY_ARG, cartSummary)
+            val bundle = createBundle(deliveryMethod, isInSingleMode, cartSummary, benefitExpirationDate).apply {
                 putParcelableArray(CUMBERSOME_LIST_ARG, cumbersome.toTypedArray())
-                putSerializable(BENEFIT_EXPIRATION_DATE_ARG, benefitExpirationDate)
             }
             return DeliverySlotsDrive24Fragment().apply { arguments = bundle }
         }

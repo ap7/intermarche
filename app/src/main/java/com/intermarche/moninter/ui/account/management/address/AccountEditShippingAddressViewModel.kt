@@ -25,7 +25,7 @@ import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 
 class AccountEditShippingAddressViewModelFactory(private val countries: List<Country>, private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor, private val userAddressesRepository: UserAddressesRepository) {
-    fun supply(initialAddress: UserAddress?) = AccountEditShippingAddressViewModel(countries, upsertShippingAddressInteractor, userAddressesRepository, initialAddress)
+    fun supply(initialAddress: UserAddress?, forceFavorite: Boolean) = AccountEditShippingAddressViewModel(countries, upsertShippingAddressInteractor, userAddressesRepository, initialAddress, forceFavorite)
 }
 
 /**
@@ -35,6 +35,7 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
                                           private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
                                           userAddressesRepository: UserAddressesRepository,
                                           private val initialAddress: UserAddress?,
+                                          val forceFavorite: Boolean,
                                           val validator: FormValidator = FormValidator()) : ViewModel() {
 
     private val disposables = CompositeDisposable()
@@ -95,7 +96,7 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
         disposables += upsertShippingAddressInteractor.execute(
                 id = initialAddress?.id,
                 label = label.get(),
-                isMainAddress = isFavorite.get(),
+                isMainAddress = forceFavorite || isFavorite.get(),
                 addressInfo = UserAddressInfo(
                         floor = if (isFlat.get()) floor.get() else null,
                         building = building.get().nullIfEmpty(),

@@ -5,7 +5,9 @@ import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
 import io.reactivex.Completable
 import io.reactivex.Single
 import retrofit2.Response
+import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -33,6 +35,9 @@ interface StoreApi {
     fun getStoresShippingInCity(
             @Query("commune") city: String,
             @Query("code_postal") zipCode: String): Single<List<SigmaStoreDetailJson>>
+
+    @POST("pdvs/v3/pdvs/{storeId}/adresses-livraison")
+    fun getCitiesShippedByStore(@Path("storeId") storeId: String, @Body request: GetCitiesShippedByStoreRequestJson): Single<List<ShippedCityJson>>
 
     @GET("pdvs/v2/pdvs/{idStore}/verification-code/{accessCode}")
     fun checkPassword(@Path("idStore") storeId: String, @Path("accessCode") accessCode: String): Completable

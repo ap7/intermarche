@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:bind="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="viewModel"
+            type="com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel"/>
+    </data>
+
+    <android.support.constraint.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <android.support.constraint.Group
+            visible="@{viewModel.deliveryAddress != null}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:constraint_referenced_ids="delivery_slots_main_view"/>
+
+        <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+            style="@style/AppTheme.Progress.Horizontal"
+            app:layout_constraintTop_toTopOf="parent"
+            visible="@{viewModel.isLoading}"
+            />
+
+        <!-- Filled programmatically by parent fragment -->
+        <include
+            android:id="@+id/delivery_slots_main_view"
+            layout="@layout/delivery_slots_fragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+
+        <include
+            layout="@layout/commons_empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            bind:model="@{viewModel.emptyState}"/>
+
+    </android.support.constraint.ConstraintLayout>
+</layout>

@@ -1,9 +1,13 @@
 package com.intermarche.moninter.data.network.account.management
 
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
+import com.intermarche.moninter.data.network.store.GetCitiesShippedByStoreRequestJson
+import com.intermarche.moninter.data.network.store.ShippedCityJson
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.BillingAddress
+import com.intermarche.moninter.domain.account.CandidateUserAddress
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddresses
 import com.intermarche.moninter.domain.account.UserAddressesRepository
@@ -44,16 +48,16 @@ class NetworkUserAddressesRepository(private val accountApi: AccountApi,
                     if (firstAddress == null) {
                         Maybe.empty<UserAddress>()
                     } else {
-                        isAvailableForCurrentStore(firstAddress)
+                        isAvailableForCurrentStore(firstAddress.addressInfo.cityName, firstAddress.addressInfo.zipCode)
                                 .flatMapMaybe { eligible -> if (eligible) Maybe.just(firstAddress) else Maybe.empty() }
                     }
                 }
     }
 
-    override fun isAvailableForCurrentStore(userAddress: UserAddress): Single<Boolean> {
+    override fun isAvailableForCurrentStore(cityName: String, zipcode: String): Single<Boolean> {
         return onlinePreferences.getAccount()?.storeId
                 ?.let { storeId ->
-                    storeApi.getStoresShippingInCity(userAddress.addressInfo.cityName, userAddress.addressInfo.zipCode)
+                    storeApi.getStoresShippingInCity(cityName, zipcode)
                             .flatMap { if (it.any { store -> store.storeId == storeId }) Single.just(true) else Single.just(false) }
                 }
                 ?: Single.error<Boolean>(IllegalStateException("A Store ID should be set at this point"))
@@ -62,4 +66,27 @@ class NetworkUserAddressesRepository(private val accountApi: AccountApi,
     override fun getCityNamesForZipcode(zipcode: String): Single<List<String>> = geolocationApi.getCities(zipcode).map { citiesJson ->
         citiesJson.map { it.name }
     }
+
+    override fun getShippableAddressesForCurrentStore(): Single<List<CandidateUserAddress>> {
+        val storeId = onlinePreferences.getAccount()?.storeId
+                ?: return Single.error(IllegalStateException("A store id should be set at that point"))
+        return getUserAddresses()
+                .flatMap { (_, shippingAddresses) ->
+                    if (shippingAddresses.isEmpty()) {
+                        Single.just(emptyList())
+                    } else {
+                        val cities = shippingAddresses.map { ShippedCityJson(it.addressInfo.zipCode, it.addressInfo.cityName) }
+                        storeApi
+                                .getCitiesShippedByStore(storeId, GetCitiesShippedByStoreRequestJson(cities))
+                                .map {
+                                    shippingAddresses.toShippableAddresses(it)
+                                }
+                    }
+                }
+    }
+
+    override fun getBillingAddress(): BillingAddress? = onlinePreferences.getAccount()?.address
+
+    private fun List<UserAddress>.toShippableAddresses(shippedCities: List<ShippedCityJson>): List<CandidateUserAddress> =
+            map { shippingAddress -> CandidateUserAddress(shippingAddress, shippedCities.any { it.zipCode == shippingAddress.addressInfo.zipCode && it.city.equals(shippingAddress.addressInfo.cityName, ignoreCase = true) }) }
 }

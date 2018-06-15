@@ -273,12 +273,13 @@
                         />
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
-                <!-- Elevator -->
+                <!-- Favorite -->
                 <android.support.v7.widget.SwitchCompat
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:checked="@={model.isFavorite()}"
                     android:text="@string/account_address_edit_favorite"
+                    visible="@{!model.forceFavorite}"
                     />
 
                 <com.intermarche.moninter.ui.widget.LoadingButton

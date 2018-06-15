@@ -1,20 +1,21 @@
 package com.intermarche.moninter.ui.checkout.shipping
 
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.CandidateUserAddress
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel.Listener
 import com.intermarche.moninter.ui.checkout.shipping.Data.address
+import com.intermarche.moninter.ui.checkout.shipping.Data.billingAddress
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import io.reactivex.Maybe
-import io.reactivex.subjects.BehaviorSubject
+import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.ArgumentMatchers.isNull
 import org.mockito.Mock
 import org.mockito.Mockito
 import org.mockito.junit.MockitoJUnitRunner
@@ -30,7 +31,7 @@ class CheckoutShippingAddressViewModelTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        given(userAddressesRepository.getFirstShippingAddressForUserStore()).willReturn(Maybe.empty())
+        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(emptyList()))
         viewModel = CheckoutShippingAddressViewModel(userAddressesRepository)
     }
 
@@ -38,38 +39,71 @@ class CheckoutShippingAddressViewModelTest {
     @Test
     fun should_set_shipping_address_when_it_exists() {
         // Given
-        given(userAddressesRepository.getFirstShippingAddressForUserStore()).willReturn(Maybe.just(address))
+        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(listOf(
+                CandidateUserAddress(address, true)
+        )))
 
         // When
-        viewModel.fetchDefaultAddress()
+        viewModel.refreshData()
 
         // Then
         assertThat(viewModel.deliveryAddress.get()).isNotNull()
         assertThat(viewModel.deliveryAddress.get().rawAddress).isEqualTo(address)
         assertThat(viewModel.isLoading.get()).isFalse()
+        assertThat(viewModel.emptyState.get()).isNull()
     }
 
     @Test
-    fun should_get_no_address_when_it_does_not_exist_on_server_side() {
+    fun should_get_empty_state_when_no_address_exist_on_server_side() {
         // Given
-        given(userAddressesRepository.getFirstShippingAddressForUserStore()).willReturn(Maybe.empty())
+        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(emptyList()))
+        given(userAddressesRepository.getBillingAddress()).willReturn(billingAddress)
+        given(userAddressesRepository.isAvailableForCurrentStore(eq(billingAddress.city), eq(billingAddress.zipCode)))
+                .willReturn(Single.just(false))
 
         // When
-        viewModel.fetchDefaultAddress()
+        viewModel.refreshData()
 
         // Then
         assertThat(viewModel.deliveryAddress.get()).isNull()
         assertThat(viewModel.isLoading.get()).isFalse()
+        assertThat(viewModel.emptyState.get()).isNotNull()
+        assertThat(viewModel.emptyState.get().titleRes).isEqualTo(R.string.delivery_shipping_address_no_address_state)
+        assertThat(viewModel.emptyState.get().actions).hasSize(1)
+        assertThat(viewModel.emptyState.get().actions[0].actionRes).isEqualTo(R.string.delivery_shipping_address_add_address)
+    }
+
+
+    @Test
+    fun should_check_billing_address_and_suggest_convert_it_when_no_other_address_is_served_and_billing_is_served() {
+        // Given
+        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(emptyList()))
+        given(userAddressesRepository.getBillingAddress()).willReturn(billingAddress)
+        given(userAddressesRepository.isAvailableForCurrentStore(eq(billingAddress.city), eq(billingAddress.zipCode)))
+                .willReturn(Single.just(true))
+
+        // When
+        viewModel.refreshData()
+
+        // Then
+        assertThat(viewModel.deliveryAddress.get()).isNull()
+        assertThat(viewModel.isLoading.get()).isFalse()
+        assertThat(viewModel.emptyState.get()).isNotNull()
+        assertThat(viewModel.emptyState.get().titleRes).isEqualTo(R.string.delivery_shipping_address_convert_billing_address_title)
+        assertThat(viewModel.emptyState.get().infoRes).isEqualTo(R.string.delivery_shipping_address_convert_billing_address_body)
+        assertThat(viewModel.emptyState.get().actions).hasSize(2)
+        assertThat(viewModel.emptyState.get().actions[0].actionRes).isEqualTo(R.string.delivery_shipping_address_convert_billing_address_action)
+        assertThat(viewModel.emptyState.get().actions[1].actionRes).isEqualTo(R.string.delivery_shipping_address_add_address)
     }
 
     @Test
     fun should_be_loading_when_result_not_set_already() {
         // Given
-        val behaviorAddress = BehaviorSubject.create<UserAddress>()
-        given(userAddressesRepository.getFirstShippingAddressForUserStore()).willReturn(behaviorAddress.singleElement())
+        val returnNothing = Single.create<List<CandidateUserAddress>> { _ -> /* Do nothing */ }
+        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(returnNothing)
 
         // When
-        viewModel.fetchDefaultAddress()
+        viewModel.refreshData()
 
         // Then
         assertThat(viewModel.deliveryAddress.get()).isNull()
@@ -79,55 +113,48 @@ class CheckoutShippingAddressViewModelTest {
     @Test
     fun should_not_be_loading_and_result_be_null_when_error_occurred() {
         // Given
-        given(userAddressesRepository.getFirstShippingAddressForUserStore()).willReturn(Maybe.error<UserAddress>(RuntimeException("Test error")))
+        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.error<List<CandidateUserAddress>>(RuntimeException("Test error")))
 
         // When
-        viewModel.fetchDefaultAddress()
+        viewModel.refreshData()
 
         // Then
         assertThat(viewModel.deliveryAddress.get()).isNull()
         assertThat(viewModel.isLoading.get()).isFalse()
-    }
-
-    @Test
-    fun should_not_override_manual_set_deliveryAddress_when_default_address_was_fetched_late() {
-        // Given
-        given(userAddressesRepository.getFirstShippingAddressForUserStore()).willReturn(Maybe.just(address))
-        val userSetAddress = address.copy(id = 84657)
-        viewModel.updateAddress(userSetAddress)
-
-        // When
-        viewModel.fetchDefaultAddress()
-
-        // Then
-        assertThat(viewModel.deliveryAddress.get()).isNotNull()
-        assertThat(viewModel.deliveryAddress.get().rawAddress).isEqualTo(userSetAddress)
-        assertThat(viewModel.isLoading.get()).isFalse()
+        assertThat(viewModel.emptyState.get()).isNotNull()
+        assertThat(viewModel.emptyState.get().actions).hasSize(1)
+        assertThat(viewModel.emptyState.get().actions[0].actionRes).isEqualTo(R.string.retry)
     }
 
     @Test
     fun should_callback_to_provided_function_with_current_set_address_when_address_is_set() {
         // Given
-        viewModel.listener = mock()
-        viewModel.updateAddress(address)
+        val listener = mock<Listener>()
+        viewModel.addListener(listener)
+        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(listOf(
+                CandidateUserAddress(address, true)
+        )))
+        viewModel.onMainAddressUpdated()
 
         // When
         viewModel.onEditShippingAddress()
 
         // Then
-        Mockito.verify(viewModel.listener!!).onEditDeliveryAddress(eq(address))
+        Mockito.verify(listener).onChooseAnotherAddress(eq(address))
     }
 
     @Test
     fun should_callback_to_provided_function_with_null_address_when_address_not_set() {
         // Given
-        viewModel.listener = mock()
+        val listener = mock<Listener>()
+        viewModel.addListener(listener)
 
         // When
         viewModel.onEditShippingAddress()
 
         // Then
-        Mockito.verify(viewModel.listener!!).onEditDeliveryAddress(isNull())
+        Mockito.verify(listener).onChooseAnotherAddress(Mockito.isNull())
     }
+
 
 }

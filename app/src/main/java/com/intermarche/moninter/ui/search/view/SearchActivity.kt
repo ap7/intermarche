@@ -117,6 +117,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             }
 
             override fun onQueryTextChange(text: String): Boolean {
+                if (text.length > 2) {
+                    viewModel.observeAutocompletion(text)
+                }
                 return true
             }
         })

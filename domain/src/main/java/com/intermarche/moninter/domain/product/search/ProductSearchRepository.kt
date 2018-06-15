@@ -6,5 +6,6 @@ import io.reactivex.Single
 interface ProductSearchRepository {
     fun searchProduct(storeId: String, query: Query): Single<ProductList>
     fun usualProducts(accountId: String): Single<List<Product>>
+    fun autocomplete(storeId: String, keyword: String): Single<List<String>>
 }
 

@@ -12,3 +12,6 @@ data class ProductsSearchResponseJson(@SerializedName("searchResultsMetaData") v
                             @SerializedName("currentPage") val currentPage: Int,
                             @SerializedName("totalPageNbre") val totalPages: Int)
 }
+
+
+data class SearchSuggestionJson(@SerializedName("suggestions") val suggestions: List<String>)

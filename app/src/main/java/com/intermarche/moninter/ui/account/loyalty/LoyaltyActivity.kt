@@ -67,10 +67,10 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        viewModel = getViewModel { viewModelFactory.supply() }
 
         if (forkWhenNotAuthenticated()) return
 
-        viewModel = getViewModel { viewModelFactory.supply() }
         bindings = DataBindingUtil.bind(findViewById(R.id.loyalty_layout))
         bindings.model = viewModel
 

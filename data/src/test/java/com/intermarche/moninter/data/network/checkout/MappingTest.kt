@@ -28,7 +28,6 @@ class MappingTest {
         val shoppingCartJson = ShoppingCartJson(cartSnapshot, listOf())
         val orderRequestExpected = OrderRequestJson(shoppingCartJson,
                                                     storeId = "storeId",
-                                                    deliveryInstruction = "instructions",
                                                     slotId = 1234,
                                                     usingLoyalty = 0.0,
                                                     smsInfos = OrderRequestJson.SmsInfosJson(true, "0712985212"),
@@ -47,7 +46,6 @@ class MappingTest {
         val shoppingCartJson = ShoppingCartJson(cartSnapshot, listOf())
         val orderRequestExpected = OrderRequestJson(shoppingCartJson,
                                                     storeId = "storeId",
-                                                    deliveryInstruction = "instructions",
                                                     slotId = 1234,
                                                     smsInfos = null,
                                                     usingLoyalty = 0.0,

@@ -14,15 +14,15 @@
         <item>@string/floor_10</item>
     </string-array>
 
-    <string name="ground_floor">RdC</string>
+    <string name="ground_floor">Rez-de-chaussée</string>
     <string name="floor_1">1er étage</string>
-    <string name="floor_2">2ème étage</string>
-    <string name="floor_3">3ème étage</string>
-    <string name="floor_4">4ème étage</string>
-    <string name="floor_5">5ème étage</string>
-    <string name="floor_6">6ème étage</string>
-    <string name="floor_7">7ème étage</string>
-    <string name="floor_8">8ème étage</string>
-    <string name="floor_9">9ème étage</string>
-    <string name="floor_10">10ème étage et plus</string>
+    <string name="floor_2">2e étage</string>
+    <string name="floor_3">3e étage</string>
+    <string name="floor_4">4e étage</string>
+    <string name="floor_5">5e étage</string>
+    <string name="floor_6">6e étage</string>
+    <string name="floor_7">7e étage</string>
+    <string name="floor_8">8e étage</string>
+    <string name="floor_9">9e étage</string>
+    <string name="floor_10">10e étage et plus</string>
 </resources>

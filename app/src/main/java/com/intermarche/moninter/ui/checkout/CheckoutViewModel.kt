@@ -7,6 +7,7 @@ import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SynchronizedItems
@@ -43,12 +44,14 @@ import java.util.Locale
 class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                         private val checkoutRepository: CheckoutRepository,
                         private val couponRepository: CouponRepository,
+                        private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
                         val shoppingCartSummary: ShoppingCartSummary,
                         private val shoppingCart: ShoppingCart,
                         private val userProfile: UserProfile,
                         val form: CheckoutFormModel,
                         var shouldResetCheckoutFlow: Boolean,
-                        private val androidResources: AndroidResources) {
+                        private val androidResources: AndroidResources
+) {
 
     val sortedDeliveryMethodList: List<DeliveryMethod> = checkoutMethods.toSortedList()
 
@@ -80,6 +83,13 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
 
     var orderPaymentRedirection: OrderPaymentRedirection? = null
 
+    var pickedShippingAddress: UserAddress? = null
+
+    var shippingInstructions: String? = null
+
+    var shippingInstructionsSwitch: Boolean = true
+
+
     var loyaltyBenefitExpirationDate = shoppingCart.getItems().map { item ->
         item.product.benefits.filter { it is LoyaltyCardBenefit }.map { (it as LoyaltyCardBenefit).expirationDate }.min()
     }.firstOrNull()
@@ -94,7 +104,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     fun hasLoyaltyCard() = userProfile.hasLoyaltyCard()
 
     //================================================
-    // Fields observer
+    // Operations
     //================================================
 
     fun observeDriveStore(): Single<Store> {
@@ -113,6 +123,18 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                 .toCompletable()
     }
 
+    //TODO: Test
+    fun updateAddressWithShippingInstructions(): Completable {
+        return pickedShippingAddress?.let {
+            upsertShippingAddressInteractor.execute(
+                    id = it.id,
+                    label = it.label,
+                    isMainAddress = it.isMainAddress,
+                    addressInfo = it.addressInfo.copy(adviceForDeliveryMan = shippingInstructions))
+        } ?: Completable.complete() //Should this error be handled at the form validation step
+    }
+
+
     //================================================
     // Form update
     //================================================
@@ -123,8 +145,18 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
         form.pickedDeliveryMethod = method
     }
 
-    fun updateShippingAddress(address: UserAddress?) {
-        form.pickedShippingAddress = address
+    fun updateLocalShippingAddress(address: UserAddress?) {
+        pickedShippingAddress = address
+    }
+
+    //TODO: Test
+    fun updateLocalShippingInstructions(instructions: String?) {
+        shippingInstructions = instructions
+    }
+
+    //TODO: Test
+    fun updateLocalShippingInstructionsSwitch(isOn: Boolean) {
+        shippingInstructionsSwitch = isOn
     }
 
     fun paymentSummary(): UiPaymentSummary {
@@ -153,7 +185,7 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     // Validation
     //================================================
     fun validateDeliveryMethod(): Either<Boolean, Int> {
-        val isAddressOk = form.pickedShippingAddress != null
+        val isAddressOk = pickedShippingAddress != null
         val accessMode = form.pickedDeliveryMethod?.accessMode
         return if (accessMode == AccessMode.SHIPPING) {
             if (isAddressOk) {
@@ -178,28 +210,25 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
 
     fun isOnlinePayment() = form.paymentMethod?.value?.type == DeliveryMethod.PaymentOption.Type.ONLINE
 
+    //TODO: Test
+    val needsShippingAddressUpdate: Boolean
+        get() = shippingInstructionsSwitch && pickedShippingAddress?.addressInfo?.adviceForDeliveryMan != shippingInstructions
 
     //================================================
     // Form
     //================================================
 
     class CheckoutFormModel(val driveStore: Store, var orderPhoneNumber: String?, val country: Account.Country) {
-        var checkoutInstructions: String? = null
         var orderPhoneOptin: Boolean? = null
         var paymentMethod: UiPaymentOption? = null
         var paymentCard: PaymentCard? = null
         var pickedSlot: TimeSlotInfo? = null
         var pickedDeliveryMethod: DeliveryMethod? = null
-        /**
-         * Shipping addresses not implemented yet
-         */
-        var pickedShippingAddress: UserAddress? = null
         var useCoupons: Boolean = false
     }
 
     private fun CheckoutFormModel.toOrderPlacement() = OrderPlacement(
             storeId = driveStore.id,
-            deliveryInstruction = checkoutInstructions,
             slotId = pickedSlot!!.timeSlot.id,
             smsInfos = OrderPlacement.SmsInfos(orderPhoneOptin?.let { it } ?: false, orderPhoneNumber),
             deliveryMethod = pickedDeliveryMethod!!.deliveryType,
@@ -235,7 +264,6 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     fun tearDown() {
         compositeDisposable.clear()
     }
-
 }
 
 //TODO : Test

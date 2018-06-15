@@ -5,6 +5,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -78,6 +79,7 @@ class CheckoutViewModelTest {
     @Mock private lateinit var userAccount: Account
     @Mock private lateinit var checkoutRepository: CheckoutRepository
     @Mock private lateinit var couponRepository: CouponRepository
+    @Mock private lateinit var upsertShippingAddressInteractor: UpsertShippingAddressInteractor
 
     private val stringResource = AndroidResources(RuntimeEnvironment.application)
     private val formModel = CheckoutViewModel.CheckoutFormModel(fullMock(), null, country = mock())
@@ -92,13 +94,14 @@ class CheckoutViewModelTest {
         given(userProfile.getAccount()).willAnswer { userAccount }
         viewModel = CheckoutViewModel(checkoutMethods = checkoutMethod,
                                       checkoutRepository = checkoutRepository,
+                                      couponRepository = couponRepository,
                                       shoppingCartSummary = shoppingCartSummary,
                                       shoppingCart = shoppingCart,
                                       userProfile = userProfile,
                                       form = formModel,
                                       shouldResetCheckoutFlow = true,
                                       androidResources = stringResource,
-                                      couponRepository = couponRepository)
+                                      upsertShippingAddressInteractor = upsertShippingAddressInteractor)
     }
 
     @Test
@@ -134,13 +137,14 @@ class CheckoutViewModelTest {
                                                    totalDiscount = 2.02)
         val viewModel = CheckoutViewModel(checkoutMethods = checkoutMethod.copy(cartSnapshot = cartSnapshot),
                                           checkoutRepository = checkoutRepository,
+                                          couponRepository = couponRepository,
                                           shoppingCartSummary = shoppingCartSummary,
                                           shoppingCart = shoppingCart,
                                           userProfile = userProfile,
                                           form = formModel,
                                           shouldResetCheckoutFlow = true,
                                           androidResources = stringResource,
-                                          couponRepository = couponRepository)
+                                          upsertShippingAddressInteractor = upsertShippingAddressInteractor)
         val expected = listOf(Item(product = product.copy(ean13 = "2", isCumbersome = true), price = 10.0, quantityIncrementCount = 2))
         //then
         Truth.assertThat(viewModel.cumbersomeProducts).isEqualTo(expected)
@@ -155,13 +159,14 @@ class CheckoutViewModelTest {
                                                    totalDiscount = 2.02)
         val viewModel = CheckoutViewModel(checkoutMethods = checkoutMethod.copy(cartSnapshot = cartSnapshot),
                                           checkoutRepository = checkoutRepository,
+                                          couponRepository = couponRepository,
                                           shoppingCartSummary = shoppingCartSummary,
                                           shoppingCart = shoppingCart,
                                           userProfile = userProfile,
                                           form = formModel,
                                           shouldResetCheckoutFlow = true,
                                           androidResources = stringResource,
-                                          couponRepository = couponRepository)
+                                          upsertShippingAddressInteractor = upsertShippingAddressInteractor)
         val expected = emptyList<Item>()
         //then
         Truth.assertThat(viewModel.cumbersomeProducts).isEqualTo(expected)
@@ -173,13 +178,14 @@ class CheckoutViewModelTest {
         val cartSnapshot = ShoppingCartSyncer.SynchronizedItems.Empty
         val viewModel = CheckoutViewModel(checkoutMethods = checkoutMethod.copy(cartSnapshot = cartSnapshot),
                                           checkoutRepository = checkoutRepository,
+                                          couponRepository = couponRepository,
                                           shoppingCartSummary = shoppingCartSummary,
                                           shoppingCart = shoppingCart,
                                           userProfile = userProfile,
                                           form = formModel,
                                           shouldResetCheckoutFlow = true,
                                           androidResources = stringResource,
-                                          couponRepository = couponRepository)
+                                          upsertShippingAddressInteractor = upsertShippingAddressInteractor)
         val expected = emptyList<Item>()
         //then
         Truth.assertThat(viewModel.cumbersomeProducts).isEqualTo(expected)
@@ -194,13 +200,14 @@ class CheckoutViewModelTest {
                                                    totalDiscount = 2.02)
         val viewModel = CheckoutViewModel(checkoutMethods = checkoutMethod.copy(cartSnapshot = cartSnapshot),
                                           checkoutRepository = checkoutRepository,
+                                          couponRepository = couponRepository,
                                           shoppingCartSummary = shoppingCartSummary,
                                           shoppingCart = shoppingCart,
                                           userProfile = userProfile,
                                           form = formModel,
                                           shouldResetCheckoutFlow = true,
                                           androidResources = stringResource,
-                                          couponRepository = couponRepository)
+                                          upsertShippingAddressInteractor = upsertShippingAddressInteractor)
         val expected = listOf(product.copy(ean13 = "2", isCumbersome = true))
         //when
         viewModel.deleteCumbersomeProducts()
@@ -217,13 +224,14 @@ class CheckoutViewModelTest {
                                                    totalDiscount = 2.02)
         val viewModel = CheckoutViewModel(checkoutMethods = checkoutMethod.copy(cartSnapshot = cartSnapshot),
                                           checkoutRepository = checkoutRepository,
+                                          couponRepository = couponRepository,
                                           shoppingCartSummary = shoppingCartSummary,
                                           shoppingCart = shoppingCart,
                                           userProfile = userProfile,
                                           form = formModel,
                                           shouldResetCheckoutFlow = true,
                                           androidResources = stringResource,
-                                          couponRepository = couponRepository)
+                                          upsertShippingAddressInteractor = upsertShippingAddressInteractor)
         //when
         viewModel.deleteCumbersomeProducts()
         //then
@@ -235,13 +243,14 @@ class CheckoutViewModelTest {
         // given
         val viewModel = CheckoutViewModel(checkoutMethods = checkoutMethod,
                                           checkoutRepository = checkoutRepository,
+                                          couponRepository = couponRepository,
                                           shoppingCartSummary = ShoppingCartSummary(32.0, 12),
                                           shoppingCart = shoppingCart,
                                           userProfile = userProfile,
                                           form = formModel,
                                           shouldResetCheckoutFlow = true,
                                           androidResources = stringResource,
-                                          couponRepository = couponRepository)
+                                          upsertShippingAddressInteractor = upsertShippingAddressInteractor)
         val expected = 12
         //then
         Truth.assertThat(viewModel.productCount).isEqualTo(expected)
@@ -252,11 +261,12 @@ class CheckoutViewModelTest {
         //given
         val phoneNumber = "0634127683"
         val viewModel = CheckoutViewModel(checkoutMethod,
-                                          mock(), mock(), mock(), mock(),
+                                          mock(), mock(), mock(), mock(), mock(),
                                           userProfile,
                                           CheckoutViewModel.CheckoutFormModel(driveStore = mock(), orderPhoneNumber = phoneNumber, country = mock()),
                                           true,
-                                          stringResource)
+                                          stringResource
+        )
         //then
         Truth.assertThat(viewModel.form.orderPhoneNumber).isEqualTo(phoneNumber)
     }
@@ -265,11 +275,12 @@ class CheckoutViewModelTest {
     fun should_order_phone_number_be_null_if_no_user_cell_phone() {
         //given
         val viewModel = CheckoutViewModel(checkoutMethod,
-                                          mock(), mock(), mock(), mock(),
+                                          mock(), mock(), mock(), mock(), mock(),
                                           userProfile,
                                           CheckoutViewModel.CheckoutFormModel(driveStore = mock(), orderPhoneNumber = null, country = mock()),
                                           true,
-                                          stringResource)
+                                          stringResource
+        )
         //then
         Truth.assertThat(viewModel.form.orderPhoneNumber).isNull()
     }
@@ -295,7 +306,7 @@ class CheckoutViewModelTest {
         given(selectedSlot.fees).willReturn(2.0)
         val method = deliveryMethodsData.drive24Option.copy(locationFees = 2.1, volumeFees = 1.9)
         val cartSummary = ShoppingCartSummary(45.0, 12)
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), cartSummary, mock(), userProfile, mock(), true, fullMock())
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), mock(), cartSummary, mock(), userProfile, mock(), true, fullMock())
         //when
         viewModel.updateSlot(method, selectedSlot)
         //then
@@ -359,7 +370,7 @@ class CheckoutViewModelTest {
     fun should_validate_shipping_delivery_method() {
         //given
         given(shippingMock.accessMode).willReturn(SHIPPING)
-        viewModel.updateShippingAddress(mock())
+        viewModel.updateLocalShippingAddress(mock())
         viewModel.updateSlot(shippingMock, mock())
         //when
         val validationResult = viewModel.validateDeliveryMethod()
@@ -382,7 +393,7 @@ class CheckoutViewModelTest {
     fun should_be_in_single_tab_mode() {
         //given
         val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.SHIPPING to mock()))
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), mock(), mock(), userProfile, mock(), true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), mock(), mock(), mock(), userProfile, mock(), true, stringResource)
         //when
         val isSingleMode = viewModel.isSingleMode
         //then
@@ -431,7 +442,7 @@ class CheckoutViewModelTest {
         val terminalPaymentOption = mock<DeliveryMethod.PaymentOption>()
         given(terminalPaymentOption.type).willAnswer { DeliveryMethod.PaymentOption.Type.TERMINAL }
         form.paymentMethod = UiPaymentOption("", terminalPaymentOption)
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), mock(), mock(), mock(), form, true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), mock(), mock(), mock(), mock(), form, true, stringResource)
         //when
         val isValid = viewModel.validatePaymentOption()
         //then
@@ -464,7 +475,7 @@ class CheckoutViewModelTest {
     fun should_init_total_payable_with_total_cart_amount() {
         //given
         given(shoppingCartSummary.price).willAnswer { 45.0 }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), mock(), shoppingCartSummary, mock(), userProfile, mock(), true, stringResource)
 
         //then
         Truth.assertThat(viewModel.totalPayable).isEqualTo(45.0)
@@ -482,7 +493,7 @@ class CheckoutViewModelTest {
         given(selectedTimeSlot.fees).willAnswer { 2.0 }
         given(selectedTimeSlot.freeShipping).willAnswer { false }
         val checkoutMethod = checkoutMethods(mutableMapOf(Store.AccessMode.PICKUP to selectedDeliveryMethod))
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, mock(), userProfile, mock(), true, fullMock())
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), mock(), shoppingCartSummary, mock(), userProfile, mock(), true, fullMock())
 
         //when
         viewModel.updateSlot(selectedDeliveryMethod, selectedTimeSlot)
@@ -530,7 +541,7 @@ class CheckoutViewModelTest {
          */
         given(formModel.paymentMethod?.label).willAnswer { "Paiement à la borne" }
 
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, mock(), userProfile, formModel, true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), mock(), shoppingCartSummary, mock(), userProfile, formModel, true, stringResource)
         viewModel.orderRecap = OrderRecap("123")
 
         //then
@@ -544,7 +555,7 @@ class CheckoutViewModelTest {
         val expected = UiPaymentSummary(listOf())
         given(shoppingCartSummary.price).willAnswer { 45.0 }
         given(formModel.pickedDeliveryMethod?.paymentsList).willAnswer { listOf<DeliveryMethod.PaymentOption>() }
-        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), shoppingCartSummary, mock(), userProfile, formModel, true, stringResource)
+        val viewModel = CheckoutViewModel(checkoutMethod, mock(), mock(), mock(), shoppingCartSummary, mock(), userProfile, formModel, true, stringResource)
 
         //then
         Truth.assertThat(viewModel.paymentSummary()).isEqualTo(expected)
@@ -556,7 +567,7 @@ class CheckoutViewModelTest {
         val expected = UiCartFooter("45,00 €", "12 articles")
         given(shoppingCartSummary.price).willAnswer { 45.0 }
         given(shoppingCartSummary.itemCount).willAnswer { 12 }
-        val viewModel = CheckoutViewModel(mock(), mock(), mock(), shoppingCartSummary, mock(), mock(), mock(), true, stringResource)
+        val viewModel = CheckoutViewModel(mock(), mock(), mock(), mock(), shoppingCartSummary, mock(), mock(), mock(), true, stringResource)
 
         //then
         Truth.assertThat(viewModel.cartFooter(Locale.FRANCE)).isEqualTo(expected)
@@ -573,7 +584,6 @@ class CheckoutViewModelTest {
         given(deliveryMethod.deliveryType).willAnswer { Store.AccessMode.DRIVE.value }
         given(pickedSlot.timeSlot.id).willAnswer { 1234 }
         given(viewModel.form.driveStore.id).willAnswer { "storeId" }
-        viewModel.form.checkoutInstructions = "instructions"
         viewModel.form.orderPhoneOptin = true
         viewModel.form.orderPhoneNumber = "0712985212"
         viewModel.form.paymentMethod = paymentOption
@@ -582,7 +592,6 @@ class CheckoutViewModelTest {
 
         val orderExpected = OrderPlacement(storeId = "storeId",
                                            usedCreditNote = false,
-                                           deliveryInstruction = "instructions",
                                            acceptsSubstitution = false,
                                            slotId = 1234,
                                            smsInfos = OrderPlacement.SmsInfos(optin = true, phoneNumber = "0712985212"),
@@ -615,7 +624,6 @@ class CheckoutViewModelTest {
         given(deliveryMethod.deliveryType).willAnswer { Store.AccessMode.DRIVE.value }
         given(pickedSlot.timeSlot.id).willAnswer { 1234 }
         given(viewModel.form.driveStore.id).willAnswer { "storeId" }
-        viewModel.form.checkoutInstructions = "instructions"
         viewModel.form.orderPhoneOptin = true
         viewModel.form.orderPhoneNumber = "0712985212"
         viewModel.form.paymentMethod = paymentOption
@@ -624,7 +632,6 @@ class CheckoutViewModelTest {
 
         val orderExpected = OrderPlacement(storeId = "storeId",
                                            usedCreditNote = false,
-                                           deliveryInstruction = "instructions",
                                            acceptsSubstitution = false,
                                            slotId = 1234,
                                            smsInfos = OrderPlacement.SmsInfos(optin = true, phoneNumber = "0712985212"),
@@ -648,7 +655,6 @@ class CheckoutViewModelTest {
     fun should_fail_placing_order_propagate_exception() {
         //given
         given(viewModel.form.driveStore.id).willAnswer { "storeId" }
-        viewModel.form.checkoutInstructions = "instructions"
         viewModel.form.orderPhoneOptin = true
         viewModel.form.orderPhoneNumber = "0712985212"
         viewModel.form.paymentMethod = fullMock()
@@ -677,7 +683,6 @@ class CheckoutViewModelTest {
         given(deliveryMethod.deliveryType).willAnswer { Store.AccessMode.DRIVE.value }
         given(pickedSlot.timeSlot.id).willAnswer { 1234 }
         given(viewModel.form.driveStore.id).willAnswer { "storeId" }
-        viewModel.form.checkoutInstructions = "instructions"
         viewModel.form.orderPhoneOptin = true
         viewModel.form.orderPhoneNumber = "0712985212"
         viewModel.form.paymentMethod = paymentOption
@@ -687,7 +692,6 @@ class CheckoutViewModelTest {
 
         val orderExpected = OrderPlacement(storeId = "storeId",
                                            usedCreditNote = false,
-                                           deliveryInstruction = "instructions",
                                            acceptsSubstitution = false,
                                            slotId = 1234,
                                            smsInfos = OrderPlacement.SmsInfos(optin = true, phoneNumber = "0712985212"),
@@ -717,7 +721,15 @@ class CheckoutViewModelTest {
                                                          Item(product = product, price = 10.0, quantityIncrementCount = 1)))
 
         // when
-        viewModel = CheckoutViewModel(checkoutMethod, checkoutRepository, couponRepository, shoppingCartSummary, shoppingCart, userProfile, formModel, false, stringResource)
+        viewModel = CheckoutViewModel(checkoutMethod,
+                                      checkoutRepository,
+                                      couponRepository,
+                                      upsertShippingAddressInteractor,
+                                      shoppingCartSummary,
+                                      shoppingCart,
+                                      userProfile,
+                                      formModel, false,
+                                      stringResource)
 
         // then
         Truth.assertThat(viewModel.loyaltyBenefitExpirationDate).isNotNull()
@@ -730,7 +742,15 @@ class CheckoutViewModelTest {
                                                          Item(product = product.copy(benefits = listOf(amountImmediateReduction.copy(expirationDate = ZonedDateTime.now()))), price = 10.0, quantityIncrementCount = 1)))
 
         // when
-        viewModel = CheckoutViewModel(checkoutMethod, checkoutRepository, couponRepository, shoppingCartSummary, shoppingCart, userProfile, formModel, false, stringResource)
+        viewModel = CheckoutViewModel(checkoutMethod,
+                                      checkoutRepository,
+                                      couponRepository,
+                                      upsertShippingAddressInteractor,
+                                      shoppingCartSummary,
+                                      shoppingCart,
+                                      userProfile,
+                                      formModel,
+                                      false, stringResource)
 
         // then
         Truth.assertThat(viewModel.loyaltyBenefitExpirationDate).isNull()
@@ -743,7 +763,15 @@ class CheckoutViewModelTest {
                                                          Item(product = product.copy(benefits = listOf(amountImmediateReduction.copy(expirationDate = ZonedDateTime.now()))), price = 10.0, quantityIncrementCount = 1)))
 
         // when
-        viewModel = CheckoutViewModel(checkoutMethod, checkoutRepository, couponRepository, shoppingCartSummary, shoppingCart, userProfile, formModel, false, stringResource)
+        viewModel = CheckoutViewModel(checkoutMethod,
+                                      checkoutRepository,
+                                      couponRepository,
+                                      upsertShippingAddressInteractor,
+                                      shoppingCartSummary,
+                                      shoppingCart,
+                                      userProfile,
+                                      formModel,
+                                      false, stringResource)
 
         // then
         Truth.assertThat(viewModel.loyaltyBenefitExpirationItemList(ZonedDateTime.now())).isEmpty()
@@ -758,7 +786,16 @@ class CheckoutViewModelTest {
                                                          Item(product = product.copy(benefits = listOf(amountLoyaltyCardBenefit.copy(expirationDate = ZonedDateTime.now().minusHours(2)))), price = 10.0, quantityIncrementCount = 1)))
 
         // when
-        viewModel = CheckoutViewModel(checkoutMethod, checkoutRepository, couponRepository, shoppingCartSummary, shoppingCart, userProfile, formModel, false, stringResource)
+        viewModel = CheckoutViewModel(checkoutMethod,
+                                      checkoutRepository,
+                                      couponRepository,
+                                      upsertShippingAddressInteractor,
+                                      shoppingCartSummary,
+                                      shoppingCart,
+                                      userProfile,
+                                      formModel,
+                                      false,
+                                      stringResource)
 
         // then
         Truth.assertThat(viewModel.loyaltyBenefitExpirationItemList(ZonedDateTime.now())).isNotEmpty()

@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
-        tools:showIn="@layout/checkout_recap_fragment">
+        xmlns:tools="http://schemas.android.com/tools">
+    <!--tools:showIn="@layout/checkout_recap_fragment">-->
 
     <data>
 
         <variable
             name="model"
             type="com.intermarche.moninter.ui.checkout.shipping.UserAddressViewModel"/>
+
         <variable
             name="isLoading"
             type="boolean"/>
+
         <variable
             name="onClick"
             type="android.view.View.OnClickListener"/>
@@ -20,9 +22,18 @@
     <android.support.constraint.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:animateLayoutChanges="true"
         android:background="?selectableItemBackground"
-        android:onClick="@{onClick}"
         android:padding="@dimen/value_16dp">
+
+        <android.support.constraint.Group
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:onClick="@{onClick}"
+            app:layout_constraintBottom_toTopOf="@+id/delivery_address_message_group"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
 
         <ImageView
             android:id="@+id/delivery_address_pin"
@@ -44,32 +55,32 @@
             android:layout_marginStart="@dimen/value_24dp"
             android:maxLines="1"
             android:text="@{model.title}"
-            app:layout_constraintLeft_toRightOf="@+id/delivery_address_pin"
-            app:layout_constraintRight_toLeftOf="@+id/delivery_address_edit"
+            app:layout_constraintLeft_toRightOf="@id/delivery_address_pin"
+            app:layout_constraintRight_toLeftOf="@id/delivery_address_edit"
             app:layout_constraintTop_toTopOf="parent"
             tools:text="Mon adresse"/>
 
         <TextView
             android:id="@+id/delivery_address_empty"
             style="@style/AppTheme.TextAppearance.Title.H4"
+            visible="@{model == null}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_24dp"
             android:text="@string/checkout_delivery_address_empty"
-            app:layout_constraintLeft_toRightOf="@+id/delivery_address_pin"
-            app:layout_constraintRight_toLeftOf="@+id/delivery_address_edit"
+            app:layout_constraintLeft_toRightOf="@id/delivery_address_pin"
+            app:layout_constraintRight_toLeftOf="@id/delivery_address_edit"
             app:layout_constraintTop_toTopOf="parent"
-            tools:visibility="gone"
-            visible="@{model == null}"/>
+            tools:visibility="gone"/>
 
         <ProgressBar
+            visible="@{isLoading}"
             android:layout_width="@dimen/value_16dp"
             android:layout_height="@dimen/value_16dp"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="@id/delivery_address_city"
             app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintRight_toRightOf="parent"
-            visible="@{isLoading}"/>
+            app:layout_constraintTop_toTopOf="@id/delivery_address_title"/>
 
         <ImageView
             android:id="@+id/delivery_address_edit"
@@ -77,9 +88,9 @@
             android:layout_height="@dimen/value_24dp"
             android:importantForAccessibility="no"
             android:padding="@dimen/value_4dp"
-            app:layout_constraintLeft_toRightOf="@+id/delivery_address_title"
+            app:layout_constraintLeft_toRightOf="@id/delivery_address_title"
             app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/delivery_address_pin"
+            app:layout_constraintTop_toTopOf="@id/delivery_address_pin"
             app:srcCompat="@drawable/ic_modify"/>
 
         <TextView
@@ -89,12 +100,11 @@
             android:ellipsize="end"
             android:singleLine="true"
             android:text="@{model.address}"
-            app:layout_constraintLeft_toLeftOf="@+id/delivery_address_title"
-            app:layout_constraintRight_toRightOf="@+id/delivery_address_title"
-            app:layout_constraintTop_toBottomOf="@+id/delivery_address_title"
+            app:layout_constraintLeft_toLeftOf="@id/delivery_address_title"
+            app:layout_constraintRight_toRightOf="@id/delivery_address_title"
+            app:layout_constraintTop_toBottomOf="@id/delivery_address_title"
             tools:text="33 rue du chemin vert"
             />
-
 
         <TextView
             android:id="@+id/delivery_address_city"
@@ -103,12 +113,64 @@
             android:ellipsize="end"
             android:singleLine="true"
             android:text="@{model.city}"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintLeft_toLeftOf="@+id/delivery_address_title"
-            app:layout_constraintRight_toRightOf="@+id/delivery_address_title"
-            app:layout_constraintTop_toBottomOf="@+id/delivery_address_address"
+            app:layout_constraintLeft_toLeftOf="@id/delivery_address_title"
+            app:layout_constraintRight_toRightOf="@id/delivery_address_title"
+            app:layout_constraintTop_toBottomOf="@id/delivery_address_address"
             tools:text="75011 Paris"
             />
+
+        <android.support.constraint.Group
+            android:id="@+id/delivery_address_message_group"
+            visible="@{model != null}"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            app:constraint_referenced_ids="delivery_address_message_separator,
+            delivery_address_message_switch"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="@id/delivery_address_message_separator"
+            tools:visibility="visible"/>
+
+        <View android:id="@+id/delivery_address_message_separator"
+              style="@style/separatorHorizontal"
+              android:layout_marginTop="@dimen/value_16dp"
+              app:layout_constraintTop_toBottomOf="@id/delivery_address_city"/>
+
+        <Switch
+            android:id="@+id/delivery_address_message_switch"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:checked="@={model.isDeliveryInstructionsOn}"
+            android:maxLines="2"
+            android:text="@string/delivery_address_message_switch"
+            android:textAppearance="@style/AppTheme.TextAppearance"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/delivery_address_message_separator"/>
+
+        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+            android:id="@+id/delivery_address_message_input_layout"
+            visible="@{model.isDeliveryInstructionsOn}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:hint="@string/delivery_address_message_hint"
+            app:counterEnabled="true"
+            app:counterMaxLength="@integer/delivery_address_message_max_length"
+            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+            app:isRequired="false"
+            app:layout_constraintTop_toBottomOf="@id/delivery_address_message_switch">
+
+            <android.support.design.widget.TextInputEditText
+                style="@style/AppTheme.TextAppearance.EditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textMultiLine"
+                android:maxLength="@integer/delivery_address_message_max_length"
+                android:maxLines="@integer/delivery_address_message_max_height"
+                android:text="@={model.deliveryInstructions}"
+                tools:text="Porte de droite, la sonnette ne fonctionne pas il faut bien insister ou bien frapper à la porte"/>
+        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
 
     </android.support.constraint.ConstraintLayout>

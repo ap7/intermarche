@@ -5,7 +5,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOpti
 
 data class OrderPlacement(val storeId: String,
                           val usedCreditNote: Boolean = false,
-                          val deliveryInstruction: String?,
+                          @Deprecated("Instructions are now part of the address") val deliveryInstruction: String? = null,
                           val acceptsSubstitution: Boolean = false,
                           val slotId: Int,
                           val smsInfos: SmsInfos?,

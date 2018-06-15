@@ -129,7 +129,7 @@
                 android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/checkout_recap_address_details"
+                app:layout_constraintTop_toBottomOf="@id/checkout_recap_address_details"
                 app:layout_goneMarginTop="@dimen/value_16dp"/>
 
             <Switch

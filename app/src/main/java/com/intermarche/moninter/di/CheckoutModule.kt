@@ -3,6 +3,7 @@ package com.intermarche.moninter.di
 import android.content.Context
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -27,6 +28,7 @@ class CheckoutModule {
                                  userProfile: UserProfile,
                                  checkoutRepository: CheckoutRepository,
                                  couponRepository: CouponRepository,
+                                 upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
                                  shoppingCartSummary: ShoppingCartSummary,
                                  shoppingCart: ShoppingCart,
                                  countries: List<Account.Country>,
@@ -35,10 +37,11 @@ class CheckoutModule {
                                      orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
                                      country = countries.france)
         return CheckoutViewModel(checkoutMethods = deliveryMethods,
-                                 shoppingCartSummary = shoppingCartSummary,
-                                 shoppingCart = shoppingCart,
                                  checkoutRepository = checkoutRepository,
                                  couponRepository = couponRepository,
+                                 upsertShippingAddressInteractor = upsertShippingAddressInteractor,
+                                 shoppingCartSummary = shoppingCartSummary,
+                                 shoppingCart = shoppingCart,
                                  userProfile = userProfile,
                                  form = form,
                                  shouldResetCheckoutFlow = true,

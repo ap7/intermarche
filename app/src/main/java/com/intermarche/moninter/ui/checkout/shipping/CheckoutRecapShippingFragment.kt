@@ -50,7 +50,6 @@ class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
         bindings.shipping = shippingViewModel
     }
 
-
     override fun onResume() {
         super.onResume()
         shippingViewModel.addListener(shippingListener)
@@ -78,8 +77,15 @@ class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
     override fun initObservers() {
         disposable += shippingViewModel.observeAddress()
                 .subscribe { optionalAddress ->
-                    viewModel.updateShippingAddress(optionalAddress.value)
+                    viewModel.updateLocalShippingAddress(optionalAddress.value)
                 }
+        disposable += shippingViewModel.observeShippingInstructions()
+                .subscribe { instructions ->
+                    viewModel.updateLocalShippingInstructions(instructions)
+                }
+
+        disposable += shippingViewModel.observeInstructionsSwitch()
+                .subscribe { viewModel.updateLocalShippingInstructionsSwitch(it) }
     }
 
     override fun setUpStoreView() {

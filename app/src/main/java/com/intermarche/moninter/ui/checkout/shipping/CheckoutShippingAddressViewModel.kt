@@ -17,6 +17,7 @@ import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.nullIfEmpty
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
@@ -49,9 +50,33 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
     }
 
     /**
+     * Update instructions
+     */
+    fun updateShippingInstructions(instructions: String?) {
+        deliveryAddress.get()?.updateInstructions(instructions.nullIfEmpty())
+    }
+
+    /**
+     * Update instructions switch state
+     */
+    fun updateInstructionsSwitch(isOn: Boolean) {
+        deliveryAddress.get()?.updateInstructionsSwitch(isOn)
+    }
+
+    /**
      * Retrocomp observer to connect with huge checkout ViewModel
      */
     fun observeAddress(): Observable<Optional<UserAddress>> = deliveryAddressSubject.distinctUntilChanged()
+
+    /**
+     * Retrocomp observer to connect with huge checkout ViewModel
+     */
+    fun observeShippingInstructions(): Observable<String> = shippingInstructionsSubject
+
+    /**
+     * Retrocomp observer to connect with huge checkout ViewModel
+     */
+    fun observeInstructionsSwitch(): Observable<Boolean> = shippingInstructionsSwitchSubject
 
     /**
      * When user presses button to change address
@@ -63,10 +88,30 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
      * *********************************************/
     private val deliveryAddressSubject = BehaviorSubject.createDefault<Optional<UserAddress>>(empty())
 
+    private val shippingInstructionsSubject = BehaviorSubject.create<String>()
+
+    private val shippingInstructionsSwitchSubject = BehaviorSubject.create<Boolean>()
+
+    private fun updateAddress(address1: Optional<UserAddress>) {
+        address1.value?.let {
+            val userAddressViewModel = UserAddressViewModel(it)
+            userAddressViewModel.observeInstructionsChange()
+            compositeDisposable += userAddressViewModel.observeInstructionsChange().subscribe {
+                shippingInstructionsSubject.onNext(it)
+            }
+
+            compositeDisposable += userAddressViewModel.observeInstructionSwitch().subscribe {
+                shippingInstructionsSwitchSubject.onNext(it)
+            }
+
+            deliveryAddress.set(userAddressViewModel)
+
+        } ?: deliveryAddress.set(null)
+
+    }
+
     init {
-        compositeDisposable += deliveryAddressSubject.subscribe { address ->
-            deliveryAddress.set(address.value?.let { UserAddressViewModel(it) })
-        }
+        compositeDisposable += deliveryAddressSubject.subscribe(::updateAddress)
         refreshData()
     }
 

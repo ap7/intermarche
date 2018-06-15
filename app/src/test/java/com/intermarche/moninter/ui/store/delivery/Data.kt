@@ -234,7 +234,6 @@ class Data {
 
         val orderPlacement = OrderPlacement(storeId = "storeId",
                                             usedCreditNote = false,
-                                            deliveryInstruction = "instructions",
                                             acceptsSubstitution = false,
                                             slotId = 1234,
                                             smsInfos = smsInfos,

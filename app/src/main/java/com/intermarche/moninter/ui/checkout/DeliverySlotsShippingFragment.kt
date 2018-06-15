@@ -60,7 +60,7 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener {
         viewModel.addListener(this)
         compositeDisposable += viewModel.observeAddress()
                 .subscribe {
-                    checkoutViewModel.updateShippingAddress(it.value)
+                    checkoutViewModel.updateLocalShippingAddress(it.value)
                 }
     }
 

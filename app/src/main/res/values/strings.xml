@@ -164,6 +164,9 @@
     <string name="delivery_access_mode_pickup">@string/store_access_mode_pickup</string>
     <string name="delivery_access_mode_shipping">@string/store_access_mode_shipping</string>
 
+    <string name="delivery_address_message_switch">Laisser un commentaire à mon livreur</string>
+    <string name="delivery_address_message_hint">Mon message</string>
+
     <string name="delivery_cart_footer_next_action">@string/next</string>
     <string name="delivery_drive_empty_state_msg">@string/delivery_empty_state_msg</string>
     <string name="delivery_drive_empty_state_title">@string/delivery_empty_state_title</string>

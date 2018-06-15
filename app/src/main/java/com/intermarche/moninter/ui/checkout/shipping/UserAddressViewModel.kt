@@ -1,8 +1,11 @@
 package com.intermarche.moninter.ui.checkout.shipping
 
+import android.databinding.ObservableBoolean
+import android.databinding.ObservableField
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.utils.nullIfEmpty
 
 /**
@@ -16,11 +19,27 @@ class UserAddressViewModel(val rawAddress: UserAddress) {
     val postbox = rawAddress.addressInfo.postBox.nullIfEmpty()
 
     val city = "${rawAddress.addressInfo.zipCode} ${rawAddress.addressInfo.cityName}"
-    val country =  rawAddress.addressInfo.country.label
+    val country = rawAddress.addressInfo.country.label
+    val deliveryInstructions = ObservableField<String>(rawAddress.addressInfo.adviceForDeliveryMan.nullIfEmpty())
+
+    val isDeliveryInstructionsOn = ObservableBoolean(true)
+
+    fun updateInstructions(instructions: String?) {
+        deliveryInstructions.set(instructions)
+    }
+
+    fun updateInstructionsSwitch(isOn: Boolean) {
+        isDeliveryInstructionsOn.set(isOn)
+    }
+
+    fun observeInstructionsChange() = deliveryInstructions.observe()
+
+    fun observeInstructionSwitch() = isDeliveryInstructionsOn.observe()
+
 }
 
 private val Floor.resId: Int
-    get() = when(this) {
+    get() = when (this) {
         Floor.GROUND -> R.string.ground_floor
         Floor.FLOOR_1 -> R.string.floor_1
         Floor.FLOOR_2 -> R.string.floor_2

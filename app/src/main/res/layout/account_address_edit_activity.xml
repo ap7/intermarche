@@ -257,7 +257,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:counterEnabled="true"
-                    app:counterMaxLength="@integer/checkout_instructions_max_length"
+                    app:counterMaxLength="@integer/delivery_address_message_max_length"
                     app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="false">
 

@@ -2,16 +2,22 @@ package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
 import android.os.Bundle
+import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.view.Menu
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutRecapShippingFragment
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activity) {
@@ -24,6 +30,8 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
     private var dialog: AlertDialog? = null
 
     var callbacks: OnValidationListener? = null
+
+    private val disposable = CompositeDisposable()
 
     @Inject override lateinit var viewModel: CheckoutViewModel
 
@@ -70,7 +78,16 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
         if (callbacks?.isFormValid() == false) return
         val validationResult = viewModel.validateDeliveryMethod()
         if (validationResult.value) {
-            goTo(PaymentActivity.createIntent(this), PAYMENT_REQUEST_CODE)
+            if (viewModel.needsShippingAddressUpdate) {
+                disposable += viewModel.updateAddressWithShippingInstructions()
+                        .subscribeOn(ItmSchedulers.io())
+                        .observeOn(ItmSchedulers.mainThread())
+                        .doOnSubscribe { footerView?.startLoading() }
+                        .doFinally { footerView?.stopLoading() }
+                        .subscribe(::goToPayment, ::onSaveFailed)
+            } else {
+                goToPayment()
+            }
         } else {
             dialog = showAlertDialog {
                 setTitle(R.string.delivery_fragment_validation_err_dialog_title)
@@ -79,6 +96,14 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
                 setPositiveButton(R.string.delivery_fragment_validation_err_dialog_ok) { dialog, _ -> dialog.dismiss() }
             }
         }
+    }
+
+    private fun onSaveFailed(throwable: Throwable) {
+        displaySnackbar(throwable.toCommonErrorStringRes(isWriteOperation = true), Snackbar.LENGTH_LONG)
+    }
+
+    private fun goToPayment() {
+        goTo(PaymentActivity.createIntent(this), PAYMENT_REQUEST_CODE)
     }
 
     interface OnValidationListener {

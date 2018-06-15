@@ -2,6 +2,43 @@
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
        xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <android.support.constraint.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/value_24dp"
+        android:paddingLeft="@dimen/value_40dp"
+        android:paddingRight="@dimen/value_40dp"
+        android:paddingTop="@dimen/value_24dp">
+
+        <TextView
+            android:id="@+id/notifications_title"
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/preferences_notifications_settings_title"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="@+id/notifications_switch"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <TextView
+            android:id="@+id/notifications_desc"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/preferences_notifications_settings_accept_text"
+            app:layout_constraintLeft_toLeftOf="@id/notifications_title"
+            app:layout_constraintRight_toLeftOf="@id/notifications_switch"
+            app:layout_constraintTop_toBottomOf="@id/notifications_title"/>
+
+        <android.support.v7.widget.SwitchCompat
+            android:id="@+id/notifications_switch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="@id/notifications_desc"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="@id/notifications_title"/>
+
+    </android.support.constraint.ConstraintLayout>
+
     <!-- Title -->
     <TextView
         style="@style/AppTheme.TextAppearance.Title.H4"
@@ -91,9 +128,10 @@
         android:paddingTop="@dimen/form_field_vertical_margin"
         app:isRequired="true">
 
-        <com.intermarche.moninter.ui.shared.views.RadioGroupLayout android:layout_width="wrap_content"
-                                                                   android:layout_height="wrap_content"
-                                                                   android:orientation="horizontal"/>
+        <com.intermarche.moninter.ui.shared.views.RadioGroupLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"/>
     </com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout>
 
 </merge>

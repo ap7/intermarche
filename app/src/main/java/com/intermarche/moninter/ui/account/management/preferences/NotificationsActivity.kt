@@ -1,9 +1,15 @@
 package com.intermarche.moninter.ui.account.management.preferences
 
 import android.app.Activity
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.support.design.widget.CoordinatorLayout
 import android.support.design.widget.Snackbar
+import android.support.v4.app.NotificationManagerCompat
+import android.support.v7.app.AlertDialog
+import android.support.v7.widget.SwitchCompat
 import android.view.ViewGroup
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -17,6 +23,7 @@ import com.intermarche.moninter.ui.loadingDialog
 import com.intermarche.moninter.ui.shared.views.form.FormRadioGroupLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.shared.views.optInOptionsAdapter
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
@@ -43,8 +50,11 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
     private val mailOptInView by unsafeLazy { findViewById<FormRadioGroupLayout>(R.id.full_form_optin_mail).radioGroup }
     private val shareDetailsOptInView by unsafeLazy { findViewById<FormRadioGroupLayout>(R.id.full_form_optin_share_details).radioGroup }
     private val loadingDialog by lazy { loadingDialog() }
+    private var alertDialog: AlertDialog? = null
     private var snackbar: Snackbar? = null
     private val coordinator by bindView<CoordinatorLayout>(R.id.notifications)
+    private val notificationSwitch by bindView<SwitchCompat>(R.id.notifications_switch)
+
 
     private val formValidator = FormValidator()
 
@@ -81,11 +91,17 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
                                }
                            },
                            { error -> onError(error) })
+        notificationSwitch.apply {
+            isChecked = NotificationManagerCompat.from(this@NotificationsActivity).areNotificationsEnabled()
+            setOnCheckedChangeListener { _, isChecked -> if (alertDialog?.isShowing != true) displayGoToSettingsDialog(isChecked) }
+        }
     }
 
     override fun onPause() {
         disposables.clear()
         loadingDialog.dismiss()
+        alertDialog?.dismiss()
+        notificationSwitch.setOnCheckedChangeListener(null)
         super.onPause()
     }
 
@@ -152,9 +168,29 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
         }
     }
 
+    private fun displayGoToSettingsDialog(activate: Boolean) {
+        alertDialog = showAlertDialog {
+            setTitle(if (activate) R.string.preferences_notifications_enable_dialog_title else R.string.preferences_notifications_disable_dialog_title)
+            setMessage(if (activate) R.string.preferences_notifications_enable_dialog_text else R.string.preferences_notifications_disable_dialog_text)
+            setPositiveButton(R.string.ok) { dialog, _ ->
+                goToAppSettings()
+                dialog.dismiss()
+            }
+            setNegativeButton(R.string.cancel) { dialog, _ ->
+                notificationSwitch.isChecked = !activate
+                dialog.dismiss()
+            }
+        }
+    }
+
+    private fun goToAppSettings() {
+        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+    }
+
     /* ****************************************
      * Fragment callbacks
      * ****************************************/
+
     override fun onSmsOptinValidated() {
         snackbar = displaySnackbar(
                 messageResId = R.string.preferences_notifications_saved,
@@ -174,5 +210,6 @@ class NotificationsActivity : NavigableActivity(R.layout.account_preferences_not
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<NotificationsActivity>()
+        const val NOTIFICATION_SETTINGS_REQUEST_CODE = 10
     }
 }

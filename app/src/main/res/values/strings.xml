@@ -89,6 +89,12 @@
     <string name="preferences_notifications">@string/preferences_notifications_title</string>
     <string name="preferences_notifications_title">Email et notifications</string>
     <string name="preferences_notifications_saved">Super, les modifications ont été enregistrées\u00a0!</string>
+    <string name="preferences_notifications_settings_title">Notifications mobile</string>
+    <string name="preferences_notifications_settings_accept_text">Accepter les notifications de l\'application Intermarché</string>
+    <string name="preferences_notifications_enable_dialog_title">Activer les notifications</string>
+    <string name="preferences_notifications_enable_dialog_text">Souhaitez-vous ouvrir la rubrique "Réglages" de votre téléphone pour activer les notifications de l\'application Intermarché</string>
+    <string name="preferences_notifications_disable_dialog_title">Désactiver les notifications</string>
+    <string name="preferences_notifications_disable_dialog_text">Souhaitez-vous ouvrir la rubrique "Réglages" de votre téléphone pour désactiver les notifications de l\'application Intermarché</string>
 
     <string name="full_form_title">Mon compte</string>
     <string name="full_form_cta">@string/signup_create_account_cta</string>

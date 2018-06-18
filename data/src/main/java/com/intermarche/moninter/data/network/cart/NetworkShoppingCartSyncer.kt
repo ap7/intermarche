@@ -48,11 +48,10 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
                             events: Collection<Event>,
                             triggerSyncEvent: AppLifecycleSyncer.Event): Observable<SynchronizedItems.FilledSynchronizedItems> {
 
+        val valorize = false // (events.needsValorization || triggerSyncEvent is AppLifecycleSyncer.Event.ShoppingCartOpening && !triggerSyncEvent.isDone)
         return shoppingCartApi.synchronize(ShoppingCartSynchronizeRequestJson(items.toJson(),
                                                                               events.map { it.toJson() },
-                                                                              valorize = events.needsValorization
-                                                                                      || triggerSyncEvent is AppLifecycleSyncer.Event.ShoppingCartOpening
-                                                                                      && !triggerSyncEvent.isDone))
+                                                                              valorize = valorize))
                 .map { response -> response.toSynchronizedItems() }
                 .doOnSuccess {
                     eventRepository.deleteEvents(events)

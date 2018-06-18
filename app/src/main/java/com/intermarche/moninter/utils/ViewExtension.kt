@@ -8,6 +8,7 @@ import android.graphics.drawable.Drawable
 import android.support.annotation.DrawableRes
 import android.support.annotation.PluralsRes
 import android.support.annotation.StringRes
+import android.support.constraint.Group
 import android.support.design.widget.TextInputLayout
 import android.support.v7.widget.PopupMenu
 import android.support.v7.widget.Toolbar
@@ -15,6 +16,7 @@ import android.text.Editable
 import android.view.LayoutInflater
 import android.view.MenuItem
 import android.view.View
+import android.view.View.OnClickListener
 import android.view.ViewGroup
 import android.view.ViewStub
 import android.view.animation.Animation
@@ -338,3 +340,7 @@ fun TextView.clear() {
 fun RadioGroup.clear() = check(-1)
 
 fun RadioGroup.optionAt(index: Int) = getChildAt(index) as RadioButton
+
+fun Group.setOnClickListenerToViews(listener: () -> Unit) {
+    referencedIds.forEach { rootView.findViewById<View>(it).setOnClickListener { listener() } }
+}

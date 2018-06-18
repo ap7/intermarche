@@ -2,49 +2,64 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import android.content.Context
 import android.os.Bundle
-import android.support.v4.widget.NestedScrollView
+import android.support.constraint.Group
 import android.support.v7.app.AlertDialog
+import android.util.AttributeSet
 import android.view.View
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.LinearLayout
+import android.widget.ProgressBar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.ui.account.loyalty.ToSWebView.OnScrollListener
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
+import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.fadeIn
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import javax.inject.Inject
 
 
-class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity) {
+class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), OnScrollListener {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<LoyaltyTosActivity>()
     }
 
+    //================================================
+    // Fields
+    //================================================
+
     @Inject override lateinit var viewModel: LoyaltyFlowViewModel
     @Inject lateinit var urlEnvConfig: UrlEnvConfig
 
-    private val webView by bindView<WebView>(R.id.loyalty_tos_webview)
-    private val scrollView by bindView<NestedScrollView>(R.id.loyalty_tos_scrollview)
+    private val webView by bindView<ToSWebView>(R.id.loyalty_tos_webview)
     private val button by bindView<LoadingButton>(R.id.loyalty_tos_accept_button)
+    private val loader by bindView<ProgressBar>(R.id.loyalty_tos_loader)
+    private val errorLayout by bindView<LinearLayout>(R.id.loyalty_tos_error_layout)
     private var alertDialog: AlertDialog? = null
 
     private val compositeDisposable = CompositeDisposable()
 
+    //================================================
+    // Lifecycle
+    //================================================
+
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
         super.onCreate(savedInstanceState)
-        //TODO Delete after including TOS real URL
-        webView.settings.javaScriptEnabled = true
+
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 view.loadUrl(request.url.toString())
@@ -52,18 +67,38 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity) {
             }
         }
 
-        webView.loadUrl(urlEnvConfig.termsOfServiceUrl)
+        loadTermsOfUse()
+        initViews()
+    }
 
-        scrollView.setOnScrollChangeListener { v: NestedScrollView, _: Int, scrollY: Int, _: Int, _: Int ->
+    override fun onPause() {
+        alertDialog?.dismiss()
+        super.onPause()
+    }
 
-            val view = v.getChildAt(v.childCount - 1) as View
-            val diff = view.bottom - (v.height + scrollY)
+    override fun onStop() {
+        compositeDisposable.clear()
+        super.onStop()
+    }
 
-            if (diff == 0 && button.visibility != View.VISIBLE) {
-                button.fadeIn()
-            }
-        }
+    override fun onDestroy() {
+        button.dispose()
+        super.onDestroy()
+    }
 
+    //================================================
+    // WebView Scroll Listener
+    //================================================
+
+    override fun onBottomReached() {
+        if (button.visibility != View.VISIBLE) button.show()
+    }
+
+    //================================================
+    // Private
+    //================================================
+
+    private fun initViews() {
         button.setOnClickListener {
             compositeDisposable += viewModel.updateAccountWithLoyaltyInfo()
                     .subscribeOn(ItmSchedulers.io())
@@ -82,27 +117,54 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity) {
                             { t ->
                                 Timber.e(t)
                                 alertDialog = showAlertDialog {
-                                    setTitle(R.string.loyalty_form_error_dialog_unkown_title)
-                                    setMessage(R.string.loyalty_form_error_dialog_unkown_msg)
-                                    setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+                                    setTitle(string.loyalty_form_error_dialog_unkown_title)
+                                    setMessage(string.loyalty_form_error_dialog_unkown_msg)
+                                    setPositiveButton(string.ok) { dialog, _ -> dialog.dismiss() }
                                 }
                             }
                     )
         }
+
+        errorLayout.setOnClickListener { loadTermsOfUse() }
     }
 
-    override fun onPause() {
-        alertDialog?.dismiss()
-        super.onPause()
+    private fun loadTermsOfUse() {
+        viewModel.observeTermsOfService()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe {
+                    loader.show()
+                    errorLayout.hide()
+                }
+                .doOnSuccess { loader.hide() }
+                .subscribe({ rawToS ->
+                               webView.loadData(rawToS.toHtmlSpanned().toString(), "text/html", null)
+                               webView.setOnScrollListener(this)
+                           },
+                           {
+                               Timber.e("Failed to load Terms of service")
+                               loader.hide()
+                               errorLayout.show()
+                           })
+    }
+}
+
+class ToSWebView(context: Context?, attrs: AttributeSet? = null) : WebView(context, attrs) {
+
+    interface OnScrollListener {
+        fun onBottomReached()
     }
 
-    override fun onStop() {
-        compositeDisposable.clear()
-        super.onStop()
+    private var scrollListener: OnScrollListener? = null
+
+    fun setOnScrollListener(listener: OnScrollListener) {
+        scrollListener = listener
     }
 
-    override fun onDestroy() {
-        button.dispose()
-        super.onDestroy()
+    override fun onScrollChanged(l: Int, t: Int, oldl: Int, oldt: Int) {
+        super.onScrollChanged(l, t, oldl, oldt)
+        val contentHeight = Math.round(computeVerticalScrollRange() * scaleY)
+        val cutoff = contentHeight - height - 10
+        if (scrollY >= cutoff) scrollListener?.onBottomReached()
     }
 }

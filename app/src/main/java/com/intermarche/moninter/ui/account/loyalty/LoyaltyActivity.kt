@@ -55,6 +55,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     //================================================
     // Lifecycle
     //================================================
+
     private var alertDialog: AlertDialog? = null
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

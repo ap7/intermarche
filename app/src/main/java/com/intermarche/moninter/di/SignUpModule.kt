@@ -1,6 +1,7 @@
 package com.intermarche.moninter.di
 
 import com.google.android.gms.vision.barcode.Barcode
+import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -11,6 +12,7 @@ import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
+import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel
 import com.intermarche.moninter.ui.account.management.AccountCompletionViewModel
 import com.intermarche.moninter.ui.account.management.AccountCredentialsViewModel
@@ -42,12 +44,14 @@ class SignUpModule {
     fun provideLoyaltyViewModel(accountService: AccountService,
                                 verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase,
                                 userProfile: UserProfile,
+                                termsOfServiceApi: TermsOfServiceApi,
+                                urlEnvConfig: UrlEnvConfig,
                                 barCodeEmitter: PublishSubject<Barcode>,
                                 countries: List<Country>,
                                 genders: List<Gender>,
                                 optinValues: List<OptinValue>): LoyaltyFlowViewModel {
         val form = FullFormModel(defaultCountry = countries.france, countries = countries, genders = genders, optinValues = optinValues)
-        return LoyaltyFlowViewModel(accountService, verifyLoyaltyCardUseCase, userProfile, form, barCodeEmitter, true)
+        return LoyaltyFlowViewModel(accountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi, urlEnvConfig, form, barCodeEmitter, true)
     }
 
 

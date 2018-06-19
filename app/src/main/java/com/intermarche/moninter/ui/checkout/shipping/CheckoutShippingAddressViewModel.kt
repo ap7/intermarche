@@ -152,6 +152,7 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
             addresses.isEmpty() -> showNoAddress()
             addresses[0].isDelivered -> showPrincipalAddress(addresses[0])
             addresses.any { it.isDelivered } -> showSelectOtherAddress()
+            else -> showNoAvailableAddress()
         }
 
     }
@@ -165,6 +166,18 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
     private fun showNoAddress() {
         deliveryAddressSubject.onNext(empty())
         emptyState.set(EmptyStateViewModel(titleRes = R.string.delivery_shipping_address_no_address_state,
+                                           imageRes = R.drawable.img_shipping_address_empty_state,
+                                           actions = listOf(
+                                                   ActionViewModel(
+                                                           actionRes = R.string.delivery_shipping_address_add_address,
+                                                           onClick = { listeners.forEach { it.onCreateAddress() } }
+                                                   )
+                                           )))
+    }
+
+    private fun showNoAvailableAddress() {
+        deliveryAddressSubject.onNext(empty())
+        emptyState.set(EmptyStateViewModel(titleRes = R.string.delivery_shipping_address_no_delivered_address_state,
                                            imageRes = R.drawable.img_shipping_address_empty_state,
                                            actions = listOf(
                                                    ActionViewModel(

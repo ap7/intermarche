@@ -156,5 +156,23 @@ class CheckoutShippingAddressViewModelTest {
         Mockito.verify(listener).onChooseAnotherAddress(Mockito.isNull())
     }
 
+    @Test
+    fun should_get_empty_state_when_no_address_is_delivered() {
+        // Given
+        given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.just(listOf(
+                CandidateUserAddress(address, false)
+        )))
+
+        // When
+        viewModel.refreshData()
+
+        // Then
+        assertThat(viewModel.deliveryAddress.get()).isNull()
+        assertThat(viewModel.isLoading.get()).isFalse()
+        assertThat(viewModel.emptyState.get()).isNotNull()
+        assertThat(viewModel.emptyState.get().titleRes).isEqualTo(R.string.delivery_shipping_address_no_delivered_address_state)
+        assertThat(viewModel.emptyState.get().actions).hasSize(1)
+        assertThat(viewModel.emptyState.get().actions[0].actionRes).isEqualTo(R.string.delivery_shipping_address_add_address)
+    }
 
 }

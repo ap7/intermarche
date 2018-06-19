@@ -22,6 +22,7 @@ import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
+import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -33,7 +34,6 @@ import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
-import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
@@ -41,10 +41,11 @@ import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Locale
 
-class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
+class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         private val checkoutRepository: CheckoutRepository,
                         private val couponRepository: CouponRepository,
                         private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
+                        private val storeRepository: StoreRepository,
                         val shoppingCartSummary: ShoppingCartSummary,
                         private val shoppingCart: ShoppingCart,
                         private val userProfile: UserProfile,
@@ -53,18 +54,19 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
                         private val androidResources: AndroidResources
 ) {
 
-    val sortedDeliveryMethodList: List<DeliveryMethod> = checkoutMethods.toSortedList()
+    val sortedDeliveryMethodList: List<DeliveryMethod>
+        get() = checkoutMethods.toSortedList()
 
     val productCount: Int = shoppingCartSummary.itemCount
 
-    val cumbersomeProducts: List<ShoppingCart.Item> by unsafeLazy {
-        checkoutMethods.cartSnapshot.let {
+    val cumbersomeProducts: List<ShoppingCart.Item>
+        get() = checkoutMethods.cartSnapshot.let {
             when (it) {
                 is SynchronizedItems.Empty -> emptyList()
                 is SynchronizedItems.FilledSynchronizedItems -> it.items.extractCumbersome()
             }
         }
-    }
+
 
     val cartAmount = shoppingCartSummary.price
 
@@ -107,9 +109,14 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     // Operations
     //================================================
 
-    fun observeDriveStore(): Single<Store> {
-        return Single.create { emitter -> emitter.onSuccess(userProfile.getDriveStore()!!) }
-    }
+    private val store = userProfile.getDriveStore()
+
+    fun observeDriveStore(): Single<Store> =
+            if (store == null) {
+                Single.error(IllegalStateException("A store should be set at that point"))
+            } else {
+                Single.just(store)
+            }
 
     fun observePlacingOrder(): Completable {
         return checkoutRepository.placeOrder(form.toOrderPlacement())
@@ -146,7 +153,17 @@ class CheckoutViewModel(private val checkoutMethods: DeliveryMethods,
     }
 
     fun updateLocalShippingAddress(address: UserAddress?) {
+        val lastAddressId = pickedShippingAddress?.id
         pickedShippingAddress = address
+
+        if (store != null && address != null && lastAddressId != address.id) {
+            compositeDisposable += storeRepository.storeTimeSlots(store.id)
+                    .subscribeOn(ItmSchedulers.io())
+                    .subscribe({ newCheckoutMethods ->
+                                   checkoutMethods = newCheckoutMethods
+                               },
+                               Timber::e)
+        }
     }
 
     //TODO: Test

@@ -25,7 +25,7 @@ class UrlEnvConfig private constructor(
                           appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                           itmConnectDiscoveryUrl = "https://uat-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                           loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
-                          termsOfServiceUrl = "http://www.coolhunting.com/tech/leblox-3d-app/",
+                          termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
                           loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/env/8/v1/")
 
         val INTEG = wsConfig(baseUrl = "https://int-api-red.mousquetaires.com",
@@ -33,7 +33,7 @@ class UrlEnvConfig private constructor(
                              appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                              itmConnectDiscoveryUrl = "https://int2-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                              loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
-                             termsOfServiceUrl = "http://www.coolhunting.com/tech/leblox-3d-app/",
+                             termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
                              loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/env/7/v1/")
 
         val PREPROD = wsConfig(baseUrl = "https://pp-api-red.mousquetaires.com",
@@ -41,7 +41,7 @@ class UrlEnvConfig private constructor(
                                appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                                itmConnectDiscoveryUrl = "https://ppr-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                                loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
-                               termsOfServiceUrl = "http://www.coolhunting.com/tech/leblox-3d-app/",
+                               termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
                                loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/v1/")
 
 
@@ -50,7 +50,7 @@ class UrlEnvConfig private constructor(
                             appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                             itmConnectDiscoveryUrl = "https://itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                             loyaltyAdvantagesUrl = "https://www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
-                            termsOfServiceUrl = "http://www.coolhunting.com/tech/leblox-3d-app/",
+                            termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
                             loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/v1/")
 
 

@@ -4,6 +4,7 @@ package com.intermarche.moninter.ui.account.loyalty
 import com.google.android.gms.vision.barcode.Barcode
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.IntermarcheUserProfile
+import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -12,6 +13,7 @@ import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.account.signup.FullFormModel
@@ -42,6 +44,8 @@ class LoyaltyFlowViewModelTest {
     @Mock lateinit var localPreferences: LocalPreferences
 
     @Mock private lateinit var onlinePreferences: OnlinePreferences
+    @Mock private lateinit var termsOfServiceApi: TermsOfServiceApi
+    @Mock private lateinit var urlEnvConfig: UrlEnvConfig
     private lateinit var userProfile: UserProfile
     private val barcodeEmitter = PublishSubject.create<Barcode>()
 
@@ -62,6 +66,8 @@ class LoyaltyFlowViewModelTest {
         viewModel = LoyaltyFlowViewModel(mockedAccountService,
                                          verifyLoyaltyCardUseCase,
                                          userProfile,
+                                         termsOfServiceApi,
+                                         urlEnvConfig,
                                          form = form,
                                          barcodeEmitter = barcodeEmitter,
                                          shouldResetLoyaltyFlow = true)
@@ -95,7 +101,8 @@ class LoyaltyFlowViewModelTest {
         val loyaltyStore = viewModel.observeLoyaltyStore().test()
 
         // When
-        val viewModel = LoyaltyFlowViewModel(mockedAccountService, verifyLoyaltyCardUseCase, userProfile, formModel, barcodeEmitter, false)
+        val viewModel = LoyaltyFlowViewModel(mockedAccountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi,
+                                             urlEnvConfig,formModel, barcodeEmitter, false)
 
         // Then
         assertThat(formModel.lastName, equalTo(onlineAccount.lastName))

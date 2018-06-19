@@ -22,6 +22,7 @@ import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
+import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
@@ -231,5 +232,13 @@ class NetworkModule {
         return buildRetrofit(okHttpClient = okHttpClient,
                              baseUrl = urlEnvConfig.couponApiBaseUrl,
                              gsonConverterFactory = gsonConverterFactory).create(CouponApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideTermsOfServiceApi(okHttpClient: OkHttpClient, gsonConverterFactory: GsonConverterFactory, urlEnvConfig: UrlEnvConfig): TermsOfServiceApi {
+        return buildRetrofit(okHttpClient = okHttpClient,
+                             baseUrl = urlEnvConfig.termsOfServiceUrl,
+                             gsonConverterFactory = gsonConverterFactory).create(TermsOfServiceApi::class.java)
     }
 }

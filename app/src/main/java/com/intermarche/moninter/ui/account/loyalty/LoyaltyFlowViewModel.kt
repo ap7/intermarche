@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import com.google.android.gms.vision.barcode.Barcode
+import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
@@ -9,6 +10,7 @@ import com.intermarche.moninter.domain.loyalty.Quadruplet
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.utils.toLocalDate
@@ -23,6 +25,8 @@ import org.threeten.bp.format.DateTimeFormatter
 class LoyaltyFlowViewModel(private val accountService: AccountService,
                            private val verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase,
                            private val userProfile: UserProfile,
+                           val termsOfServiceApi: TermsOfServiceApi,
+                           val urlEnvConfig: UrlEnvConfig,
                            val form: FullFormModel,
                            val barcodeEmitter: PublishSubject<Barcode>,
                            var shouldResetLoyaltyFlow: Boolean) {
@@ -67,6 +71,10 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
 
     fun observeLoyaltyStore(): Single<Store> {
         return Single.create { emitter -> emitter.onSuccess(getLoyaltyStore()) }
+    }
+
+    fun observeTermsOfService(): Single<String> {
+        return termsOfServiceApi.getTermsOfService(urlEnvConfig.termsOfServiceUrl).map { it.termsOfService.termsOfServiceRaw }
     }
 
     fun updateAccountWithLoyaltyInfo(): Completable {

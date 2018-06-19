@@ -1,41 +1,81 @@
-<LinearLayout
+<android.support.constraint.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context=".ui.account.loyalty.LoyaltySetupActivity">
+    android:orientation="vertical">
 
     <include layout="@layout/toolbar"/>
 
-    <android.support.v4.widget.NestedScrollView
-        android:id="@+id/loyalty_tos_scrollview"
+    <com.intermarche.moninter.ui.account.loyalty.ToSWebView
+        android:id="@+id/loyalty_tos_webview"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/loyalty_tos_accept_button"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar"/>
+
+    <ProgressBar
+        android:id="@+id/loyalty_tos_loader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <!-- Error -->
+    <LinearLayout
+        android:id="@+id/loyalty_tos_error_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        >
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:background="?selectableItemBackground">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginEnd="@dimen/form_horizontal_margin"
-            android:layout_marginStart="@dimen/form_horizontal_margin"
-            android:orientation="vertical">
+        <ImageView android:id="@+id/loyalty_tos_webview_error_image"
+                   android:layout_width="@dimen/value_40dp"
+                   android:layout_height="@dimen/value_40dp"
+                   android:layout_marginTop="@dimen/value_80dp"
+                   android:contentDescription="@null"
+                   app:srcCompat="@drawable/ic_retry"/>
 
-            <WebView
-                android:id="@+id/loyalty_tos_webview"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/loyalty_tos_webview_error_text"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="@dimen/value_16dp"
+                  android:gravity="center_horizontal"
+                  android:text="@string/loyalty_tos_error"
+                  android:textColor="@color/text_strong_shade"/>
 
-            <com.intermarche.moninter.ui.widget.LoadingButton
-                android:id="@+id/loyalty_tos_accept_button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginBottom="@dimen/form_horizontal_margin"
-                android:layout_marginTop="29dp"
-                android:text="@string/loyalty_tos_accept_button"
-                android:visibility="invisible"/>
+        <TextView android:id="@+id/loyalty_tos_webview_error_retry"
+                  style="@style/AppTheme.Button.Borderless"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginTop="@dimen/value_16dp"
+                  android:background="@null"
+                  android:clickable="false"
+                  android:focusable="false"
+                  android:text="@string/loyalty_tos_error_retry"/>
+    </LinearLayout>
 
-        </LinearLayout>
-    </android.support.v4.widget.NestedScrollView>
-</LinearLayout>
+    <com.intermarche.moninter.ui.widget.LoadingButton
+        android:id="@+id/loyalty_tos_accept_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="@dimen/value_16dp"
+        android:layout_marginTop="@dimen/value_16dp"
+        android:text="@string/loyalty_tos_accept_button"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/loyalty_tos_webview"/>
+
+</android.support.constraint.ConstraintLayout>

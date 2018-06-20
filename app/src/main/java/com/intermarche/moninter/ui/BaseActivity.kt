@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui
 
+import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.support.v7.widget.Toolbar
 import android.view.MotionEvent
@@ -21,8 +22,11 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     var toolbar: Toolbar? = null
     private val gestureDetector by unsafeLazy { TwoFingerLongPressDetector(this) { startActivity(FeedbackActivity.createIntent(this)) } }
 
+    open fun shouldLockOrientation(): Boolean = true
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (shouldLockOrientation()) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         if (layoutId > 0) setContentView(layoutId)
     }
 

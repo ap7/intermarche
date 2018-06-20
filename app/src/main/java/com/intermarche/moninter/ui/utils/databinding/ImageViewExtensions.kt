@@ -13,6 +13,6 @@ fun drawableRes(view: ImageView, @DrawableRes drawableRes: Int) {
 }
 
 @BindingAdapter("imageUrl")
-fun loadImage(imageView: ImageView, url: String) {
+fun loadImage(imageView: ImageView, url: String?) {
     imageView.loadUrl(url)
 }

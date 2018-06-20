@@ -24,4 +24,4 @@ data class DiscountCodeResponse(
 
 }
 
-data class InvalidDiscountCodeJson(@SerializedName("code") val code: String, @SerializedName("message") val message: String)
+data class InvalidDiscountCodeJson(@SerializedName("Code") val code: String, @SerializedName("Message") val message: String)

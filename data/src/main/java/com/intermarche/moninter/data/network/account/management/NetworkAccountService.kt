@@ -52,7 +52,7 @@ class NetworkAccountService(private val accountApi: AccountApi,
         return when (t) {
             is BadRequestException -> {
                 try {
-                    Completable.error(gson.fromJson(t.body.charStream(), FieldValidationException::class.java))
+                    Completable.error(gson.fromJson(t.errorBody, FieldValidationException::class.java))
                 } catch (e: Exception) {
                     Completable.error(UnexpectedException(e))
                 }

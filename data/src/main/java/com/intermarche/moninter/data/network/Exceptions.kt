@@ -15,8 +15,6 @@ class UnexpectedException : RuntimeException {
     constructor(message: String, t: Throwable) : super(message, t)
 }
 
-class UnexpectedHttpException(val error: HttpException) : Exception(error)
-
 open class BusinessException : Exception {
     constructor(t: Throwable) : super(t)
     constructor(message: String) : super(message)
@@ -24,26 +22,19 @@ open class BusinessException : Exception {
     constructor() : super()
 }
 
-class ServiceNotFoundException : Exception {
-    constructor(t: Throwable) : super(t)
-    constructor(message: String) : super(message)
-    constructor(message: String, t: Throwable) : super(message, t)
-    constructor(body: ResponseBody?, t: Throwable) : super(t)
+abstract class ApiException(val errorBody: String?, throwable: Throwable, message: String="") : Exception(message, throwable)
 
-    val body: ResponseBody? = null
-}
+class ServiceNotFoundException(errorBody: String?, throwable: Throwable, message: String="") : ApiException(errorBody, throwable, message)
 
 class ServiceUnavailableException : Exception {
-    constructor() : super()
     constructor(t: Throwable) : super(t)
-    constructor(message: String) : super(message)
-    constructor(message: String, t: Throwable) : super(message, t)
+    constructor() : super()
 }
 
-class BadRequestException(val body: ResponseBody) : Exception()
+class BadRequestException(errorBody: String?, throwable: Throwable, message: String="") : ApiException(errorBody, throwable, message)
 
-class UnauthorizedException(val body: ResponseBody) : Exception()
+class UnauthorizedException(errorBody: String?, throwable: Throwable, message: String="") : ApiException(errorBody, throwable, message)
 
-class NotModifiedException() : Exception()
+class NotModifiedException : Exception()
 
-class NotFoundException() : Exception()
+class UnexpectedHttpException(val errorBody: String?, throwable: Throwable, message: String="") : Exception(message, throwable)

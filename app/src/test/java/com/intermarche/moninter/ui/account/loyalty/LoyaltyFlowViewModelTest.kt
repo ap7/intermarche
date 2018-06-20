@@ -16,8 +16,10 @@ import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.account.Data.store
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -57,12 +59,15 @@ class LoyaltyFlowViewModelTest {
     private lateinit var verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase
     private lateinit var form: FullFormModel
 
+    private val account = onlineAccount
+
     @Before
     fun before() {
         ItmSchedulers.initForTests()
         userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
         verifyLoyaltyCardUseCase = mock()
         form = FullFormModel(null, listOf(), listOf(), listOf())
+        given(userProfile.getAccount()).willReturn(account)
         viewModel = LoyaltyFlowViewModel(mockedAccountService,
                                          verifyLoyaltyCardUseCase,
                                          userProfile,
@@ -198,6 +203,26 @@ class LoyaltyFlowViewModelTest {
         form.configure(birthDate = null)
         // Then
         Truth.assertThat(quadruplet(viewModel.form))
+    }
+
+    @Test
+    fun should_not_update_information_when_it_is_same_as_account_data() {
+        // Given
+        // -> viewModel is initialized with account data
+        given(mockedAccountService.updateAccount(any(), any())).willReturn(Completable.complete())
+        viewModel.form.loyaltyCardNumber = "cardNumber"
+        viewModel.form.loyaltyStoreId = "storeId"
+        viewModel.flowType = LINKING
+
+        // When
+        val test = viewModel.updateAccountWithLoyaltyInfo().test()
+
+        // Then
+        test.assertComplete()
+        verify(mockedAccountService).updateAccount(eq("accountId"), argThat {
+            it.firstName ==null && it.lastName == null && it.birthDate == null && it.phone == null
+            && it.loyaltyCardNumber == "cardNumber" && it.loyaltyStoreId == "storeId" && it.isCreatingLoyaltyCard == false
+        })
     }
 }
 

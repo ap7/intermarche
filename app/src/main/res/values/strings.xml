@@ -665,6 +665,7 @@
     <string name="usual_products_not_signed_state_sign_up">Créer mon compte</string>
     <string name="usual_products_not_signed_state_sign_up_desc">Pas encore de compte\u00a0?</string>
     <string name="usual_products_not_signed_state_msg">Faites vos courses plus rapidement en retrouvant ici les produits que vous achetez le plus souvent. Pratique\u00a0!</string>
+    <string name="usual_product_add_to_cart_content_desc">Ajouter au panier</string>
 
     <!-- Validation -->
     <string name="validation_error_country">Veuillez sélectionner un pays dans la liste</string>
@@ -965,5 +966,6 @@ VOTRE CARTE</item>
     <string name="delivery_shipping_address_convert_billing_address_action">Utiliser mon adresse de facturation</string>
     <string name="delivery_shipping_address_convert_billing_address_body">Nous vous proposons de compléter et d\'utiliser votre adresse de facturation ou bien d\'ajouter une nouvelle adresse</string>
     <string name="delivery_shipping_address_no_delivered_address_state">Aucune de vos adresses n\'est desservie</string>
+    <string name="product_list_add_to_cart_content_desc">Ajouter au panier</string>
 
 </resources>

@@ -143,10 +143,10 @@
     <!-- Shopping Cart Button -->
     <ImageButton
         android:id="@+id/search_result_cell_cart_button"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
+        android:layout_width="44dp"
+        android:layout_height="40dp"
         android:background="@drawable/cart_button_shape"
-        android:contentDescription="@null"
+        android:contentDescription="@string/product_list_add_to_cart_content_desc"
         android:foreground="?attr/selectableItemBackground"
         app:layout_constraintBottom_toTopOf="@+id/search_result_cell_benefit_description"
         app:layout_constraintEnd_toEndOf="parent"
@@ -157,8 +157,8 @@
     <TextView
         android:id="@+id/search_result_cell_quantity"
         style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
+        android:layout_width="44dp"
+        android:layout_height="40dp"
         android:background="@drawable/cart_textview_shape"
         android:clickable="true"
         android:drawableEnd="@drawable/ic_up_down"

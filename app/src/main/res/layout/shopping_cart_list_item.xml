@@ -155,8 +155,8 @@
     <TextView
         android:id="@+id/cart_item_quantity"
         style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
-        android:layout_width="@dimen/value_48dp"
-        android:layout_height="@dimen/value_48dp"
+        android:layout_width="44dp"
+        android:layout_height="40dp"
         android:clickable="true"
         android:drawableEnd="@drawable/ic_up_down"
         android:focusable="true"

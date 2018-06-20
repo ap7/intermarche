@@ -16,7 +16,6 @@ import com.intermarche.moninter.utils.then
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import io.reactivex.subjects.BehaviorSubject
-import okhttp3.ResponseBody
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -135,7 +134,7 @@ class NetworkCheckoutRepositoryTest {
             BehaviorSubject.createDefault(synchronizedItems)
         }
         given(checkoutApi.placeOrder(data.domain.orderPlacement.toJson(synchronizedItems.toJson()!!))).willAnswer {
-            Single.error<OrderResponseJson>(BadRequestException(ResponseBody.create(null, "")))
+            Single.error<OrderResponseJson>(BadRequestException("", RuntimeException()))
         }
         checkoutStoreRepository.placeOrder(data.domain.orderPlacement)
                 .test()
@@ -178,7 +177,7 @@ class NetworkCheckoutRepositoryTest {
             BehaviorSubject.createDefault(synchronizedItems)
         }
         given(checkoutApi.placeOrder(data.domain.orderPlacement.toJson(synchronizedItems.toJson()!!))).willAnswer {
-            Single.error<OrderResponseJson>(BadRequestException(ResponseBody.create(null, "")))
+            Single.error<OrderResponseJson>(BadRequestException("", RuntimeException()))
         }
 
         //when
@@ -196,7 +195,7 @@ class NetworkCheckoutRepositoryTest {
             BehaviorSubject.createDefault(synchronizedItems)
         }
         given(checkoutApi.placeOrder(data.domain.orderPlacement.toJson(synchronizedItems.toJson()!!))).willAnswer {
-            Single.error<OrderResponseJson>(BadRequestException(ResponseBody.create(null, "")))
+            Single.error<OrderResponseJson>(BadRequestException("", RuntimeException()))
         }
 
         //when

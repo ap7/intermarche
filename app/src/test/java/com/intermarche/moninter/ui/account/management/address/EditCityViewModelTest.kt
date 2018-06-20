@@ -48,7 +48,7 @@ class EditCityViewModelTest {
     @Test
     fun should_get_not_found_error_message_when_ServiceNotFoundException() {
         // Given
-        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(Single.error(ServiceNotFoundException("Test error")))
+        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(Single.error(ServiceNotFoundException("Test error", RuntimeException())))
 
         // When
         viewModel.zipCode.set("12345")

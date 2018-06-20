@@ -109,7 +109,7 @@ class NetworkStoreRepositoryTest {
         // Given
         val storeApi = mock<StoreApi>()
         val repository = NetworkStoreRepository(storeApi)
-        given(storeApi.checkPassword(eq("id"), eq("pwd"))).willReturn(Completable.error(UnauthorizedException(mock())))
+        given(storeApi.checkPassword(eq("id"), eq("pwd"))).willReturn(Completable.error(UnauthorizedException("", RuntimeException())))
 
         // When
         val test = repository.checkPassword("id", "pwd").test()

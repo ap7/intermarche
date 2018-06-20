@@ -150,6 +150,12 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     override fun onDataChanged(hasData: Boolean) = invalidateOptionsMenu()
 
     //================================================
+    // BaseActivity
+    //================================================
+
+    override fun shouldLockOrientation() = false
+
+    //================================================
     // Private methods
     //================================================
 

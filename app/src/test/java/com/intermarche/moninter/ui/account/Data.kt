@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.account
 
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.Account.Country.Companion
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.BillingAddress
 import com.intermarche.moninter.domain.auth.AuthProfile
@@ -48,7 +50,7 @@ object Data {
                       emptyList(),
                       1)
 
-    private val country = Account.Country("countryCode", "countryLabel")
+    private val country = Account.Country(Country.FRANCE_CODE, "France Métropolitaine et Corse")
     private val gender = Account.Gender(0, "gender")
 
     val onlineAccount = Account(
@@ -57,7 +59,7 @@ object Data {
             password = "password",
             address = BillingAddress("Address", "zipcode", "city", country, null, null, null),
             birthDate = "birthdate",
-            cellPhone = "cellphone",
+            cellPhone = "0600000000",
             corporation = Account.Corporation("companyName", "siren"),
             firstName = "firstName",
             lastName = "lastName",
@@ -65,7 +67,7 @@ object Data {
             isLoyaltyPending = false,
             loyaltyCard = Account.LoyaltyCard("cardNumber", "storeId"),
             optins = Account.Optins(true, true, true, true),
-            phone = "phone",
+            phone = "0100000000",
             storeId = "storeId"
     )
 

@@ -78,37 +78,40 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
     }
 
     fun updateAccountWithLoyaltyInfo(): Completable {
+        val userAccount = userProfile.getAccount()
+
         val account = AccountRequestBuilder.createAccount {
 
             isCreatingLoyaltyCard = flowType == CREATION
             loyaltyCardNumber = form.loyaltyCardNumber
             loyaltyStoreId = form.loyaltyStoreId
-            gender = form.gender
-            firstName = form.firstName
-            lastName = form.lastName
-            birthDate = form.birthDate
-            email = form.email
-            password = form.password
-            address = form.address
-            sublocality = form.sublocality
-            building = form.building
-            postCode = form.postCode
-            city = form.city
-            country = form.country
+
+            gender = form.gender orAccountValue userAccount?.gender
+            firstName = form.firstName orAccountValue userAccount?.firstName
+            lastName = form.lastName orAccountValue userAccount?.lastName
+            birthDate = form.birthDate orAccountValue userAccount?.birthDate
+            email = form.email orAccountValue userAccount?.email
+            password = form.password orAccountValue userAccount?.password
+            address = form.address orAccountValue userAccount?.address?.address
+            sublocality = form.sublocality orAccountValue userAccount?.address?.sublocality
+            building = form.building orAccountValue userAccount?.address?.building
+            postCode = form.postCode orAccountValue userAccount?.address?.zipCode
+            city = form.city orAccountValue userAccount?.address?.city
+            country = form.country orAccountValue userAccount?.address?.country
 
             form.phone?.let {
                 if (it.isMobilePhone(form.country)) {
-                    cellPhone = it
+                    cellPhone = it orAccountValue userAccount?.cellPhone
                 } else {
-                    phone = it
+                    phone = it orAccountValue userAccount?.phone
                 }
             }
 
             optins {
-                mail = form.optinMail?.value ?: false
-                sms = form.optinSms?.value ?: false
-                email = form.optinEmail?.value ?: false
-                shareDetails = form.optinShareDetails?.value ?: false
+                mail = form.optinMail?.value ?: false orAccountValue userAccount?.optins?.mail
+                sms = form.optinSms?.value ?: false orAccountValue userAccount?.optins?.sms
+                email = form.optinEmail?.value ?: false orAccountValue userAccount?.optins?.email
+                shareDetails = form.optinShareDetails?.value ?: false orAccountValue userAccount?.optins?.shareDetails
             }
         }
         return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, account)
@@ -147,6 +150,22 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
         return userProfile.getAccount()!!.email!!
     }
 }
+
+/**
+ * Choose an appropriate value to update, depending on the current state of :
+ * <ul>
+ *     <li>Current account value</li>
+ *     <li>User form value</li>
+ *     <li>
+ * </ul>
+ */
+private infix fun <T> T?.orAccountValue(accountCurrentValue: T?): T? = when {
+    this == null -> null
+    accountCurrentValue == null -> this
+    this != accountCurrentValue -> this
+    else -> null
+}
+
 
 private val BIRTH_DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 

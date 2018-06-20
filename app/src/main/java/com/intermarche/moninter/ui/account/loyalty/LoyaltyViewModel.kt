@@ -12,6 +12,7 @@ import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
@@ -33,13 +34,15 @@ import timber.log.Timber
 import java.util.Locale
 
 class LoyaltyViewModelFactory(private val loyaltyRepository: LoyaltyRepository,
-                              private val userProfile: UserProfile) {
-    fun supply() = LoyaltyViewModel(loyaltyRepository, userProfile)
+                              private val userProfile: UserProfile,
+                              private val accountService: AccountService) {
+    fun supply() = LoyaltyViewModel(loyaltyRepository, userProfile, accountService)
 }
 
 
 class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
-                       private val userProfile: UserProfile) : ViewModel(), LifecycleObserver {
+                       private val userProfile: UserProfile,
+                       private val accountService: AccountService) : ViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Exposed
@@ -105,16 +108,25 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
     fun refreshData() {
-        val account = userProfile.getAccount()
-        val loyaltyCard = account?.loyaltyCard
-
-        when {
-            account == null -> manageNoAccount()
-            account.isPro -> managePro()
-            account.isLoyaltyPending -> manageLoyaltyPending()
-            loyaltyCard == null -> manageNoLoyalty()
-            else -> manageLoyalty(account, loyaltyCard)
+        val localAccount = userProfile.getAccount()
+        val accountId = userProfile.getAuthProfile()?.accountId
+        if (localAccount == null || accountId == null) {
+            manageNoAccount()
+            return
         }
+
+        accountService.getAccount(accountId).subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({account ->
+                               val loyaltyCard = account.loyaltyCard
+                               when {
+                                   account.isPro -> managePro()
+                                   account.isLoyaltyPending -> manageLoyaltyPending()
+                                   loyaltyCard == null -> manageNoLoyalty()
+                                   else -> manageLoyalty(account, loyaltyCard)
+                               }
+                           },
+                           { t -> onError(t) })
     }
 
     init {

@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.BillingAddress
+import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
 import com.intermarche.moninter.domain.store.LatLon
@@ -67,6 +68,8 @@ object Data {
             phone = "phone",
             storeId = "storeId"
     )
+
+    val authProfile = AuthProfile("accessToken", "accountId")
 
     val cancelledLoyaltyState = LoyaltyState(
             infos = null,

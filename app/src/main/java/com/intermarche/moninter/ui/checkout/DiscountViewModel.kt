@@ -129,7 +129,7 @@ class DiscountViewModel(private val userProfile: UserProfile,
 
         benefitCode.run {
             when (this) {
-                is BenefitCode.DiscountBenefit -> validBenefitMessage.set(resources.getString(toDescriptionRes(), discountAmount.formatPrice()))
+                is BenefitCode.DiscountBenefit -> validBenefitMessage.set(resources.getString(toDescriptionRes(), discountAmount.formatPrice(round = true)))
                 is BenefitCode.GiftBenefit -> validBenefitMessage.set(description)
             }
         }

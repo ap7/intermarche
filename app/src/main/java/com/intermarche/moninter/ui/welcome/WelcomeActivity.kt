@@ -64,7 +64,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
         }
         startShoppingButton.setOnClickListener { startShopping() }
 
-        if (viewModel.shouldShowOnboarding()) goTo(OnboardingActivity.createIntent(this@WelcomeActivity))
+        if (savedInstanceState == null && viewModel.shouldShowOnboarding()) goTo(OnboardingActivity.createIntent(this@WelcomeActivity))
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

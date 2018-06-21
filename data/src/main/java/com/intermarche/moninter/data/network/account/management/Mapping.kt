@@ -51,7 +51,7 @@ internal fun AccountJson.toAccount(genders: List<Account.Gender>, countries: Lis
             isPro = corporationLocal != null,
             gender = genders.find { it.value == gender },
             isLoyaltyPending = isLoyaltyPending,
-            loyaltyCard = if (loyaltyCardNumber == null) null else Account.LoyaltyCard(cardNumber = loyaltyCardNumber, storeId = loyaltyStoreId!!))
+            loyaltyCard = if (loyaltyCardNumber == null || loyaltyStoreId == null) null else Account.LoyaltyCard(cardNumber = loyaltyCardNumber, storeId = loyaltyStoreId))
 }
 
 internal fun AccountRequest.toJson() = AccountJson(

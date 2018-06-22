@@ -121,7 +121,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                                val loyaltyCard = account.loyaltyCard
                                when {
                                    account.isPro -> managePro()
-                                   account.isLoyaltyPending -> manageLoyaltyPending()
+                                   account.isLoyaltyPending -> manageLoyaltyPending(account)
                                    loyaltyCard == null -> manageNoLoyalty()
                                    else -> manageLoyalty(account, loyaltyCard)
                                }
@@ -241,11 +241,12 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         isLoading.set(false)
     }
 
-    private fun manageLoyaltyPending() {
+    private fun manageLoyaltyPending(account: Account) {
         emptyState.set(EmptyStateViewModel(
                 titleRes = R.string.loyalty_pending_title,
                 imageRes = R.drawable.img_loyalty,
-                infoRes = R.string.loyalty_pending_msg
+                infoRes = R.string.loyalty_pending_msg,
+                infoArgs = arrayOf(account.email)
         ))
         isLoading.set(false)
         hasData.set(false)

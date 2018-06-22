@@ -17,12 +17,18 @@ fun setBold(view: TextView, bold: Boolean) {
     view.setTypeface(typeface, if (bold) Typeface.BOLD else Typeface.NORMAL)
 }
 
-@BindingAdapter("textRes")
-fun setTextResource(view: TextView, @StringRes stringRes: Int) {
-    if (stringRes == 0) {
+@BindingAdapter(value = ["textRes", "textArgs"], requireAll = false)
+fun setTextResource(view: TextView, @StringRes stringRes: Int?, args: Array<Any?>?) {
+    val stringRes = stringRes?:0
+
+    if ( stringRes == 0) {
         view.text = ""
     } else {
-        view.setText(stringRes)
+        if(args == null){
+            view.setText(stringRes)
+        }else {
+            view.text = view.context.getString(stringRes, *args)
+        }
     }
 }
 

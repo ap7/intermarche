@@ -167,6 +167,7 @@ class LoyaltyViewModelTest {
         assertThat(emptyState).isNotNull()
         assertThat(emptyState.titleRes).isEqualTo(R.string.loyalty_pending_title)
         assertThat(emptyState.infoRes).isEqualTo(R.string.loyalty_pending_msg)
+        assertThat(emptyState.infoArgs).isEqualTo(arrayOf(onlineAccount.email))
     }
 
     @Test

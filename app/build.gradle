@@ -119,10 +119,10 @@ android {
             ext.versionClassifier = "latest"
         }
         release {
-            keyAlias 'release-sylvain'
-            keyPassword 'laugestime'
-            storeFile file('/Users/syldesca/dev/app-android-moninter/red-android-debug-sylvain.keystore')
-            storePassword 'laugestime'
+            keyAlias "red-android-debug"
+            keyPassword "red123"
+            storeFile file("$rootDir/red-android-debug.keystore")
+            storePassword "red123"
         }
     }
 

@@ -17,6 +17,7 @@ buildscript {
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
         classpath 'com.google.gms:google-services:4.0.1'
+        classpath 'com.octo.nicolasmouchel:appaloosa-deploy:1.5'
     }
 }
 
@@ -45,6 +46,7 @@ ext.set("forceVersions", {
         force "android.arch.core:runtime:$android_arch_version"
         force "com.google.firebase:firebase-core:15.0.2" // I had to put 15.0.+ for play-services, or parameter each one individually 15.0.0 or 15.0.2
         force "com.google.firebase:firebase-messaging:15.0.2" // Same as above
+        force "org.apache.httpcomponents:httpcore:4.2.5"
     }
 })
 

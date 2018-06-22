@@ -70,10 +70,4 @@
         app:layout_constraintRight_toRightOf="@id/guideline_right"
         app:layout_constraintTop_toBottomOf="@id/account_help_description"/>
 
-    <android.support.constraint.Group
-        android:id="@+id/account_help_email_group"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:constraint_referenced_ids="account_help_email, account_help_email_img"/>
-
 </android.support.constraint.ConstraintLayout>

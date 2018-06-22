@@ -25,6 +25,7 @@ import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.GCPPREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
@@ -112,6 +113,7 @@ class NetworkModule {
             QA -> UrlEnvConfig.QA
             INT -> UrlEnvConfig.INTEG
             PREPROD -> UrlEnvConfig.PREPROD
+            GCPPREPROD -> UrlEnvConfig.GCPPREPROD
             else -> UrlEnvConfig.PROD
         }
     }

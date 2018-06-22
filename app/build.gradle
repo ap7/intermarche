@@ -3,15 +3,15 @@ apply plugin: 'kotlin-android'
 apply plugin: 'kotlin-android-extensions'
 apply plugin: 'kotlin-kapt'
 apply plugin: 'io.fabric'
+apply plugin: 'appaloosa-deploy'
 
 apply from: "$rootDir/gradle/jacoco.gradle"
 
 ext.versionMajor = 0
 ext.versionMinor = 26
-ext.versionPatch = 0
+ext.versionPatch = 1
 ext.versionClassifier = ""
 ext.appName = "Mon Inter"
-ext.versionCode = 2
 
 /* API KEYS */
 def batch_dev_api_key = "DEV5A1EDD91B80E843DB02FADD7E0F"
@@ -33,7 +33,7 @@ android {
         minSdkVersion 21
         targetSdkVersion 26
         multiDexEnabled true
-        versionCode versionCode
+        versionCode generateVersionCode()
         versionName generateVersionName()
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -101,7 +101,7 @@ android {
         }
 
         release {
-            minifyEnabled true
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 
             resValue 'string', 'app_name', appName
@@ -117,6 +117,12 @@ android {
             keyAlias "red-android-debug"
             keyPassword "red123"
             ext.versionClassifier = "latest"
+        }
+        release {
+            keyAlias "red-android-debug"
+            keyPassword "red123"
+            storeFile file("$rootDir/red-android-debug.keystore")
+            storePassword "red123"
         }
     }
 
@@ -151,17 +157,16 @@ android {
 configurations.all rootProject.ext.get("forceVersions")
 
 dependencies {
-    implementation(project(":domain")) {
+    implementation(project(':domain')) {
         exclude group: "org.threeten", module: 'threetenbp'
     }
-    implementation(project(":data")) {
+    implementation(project(':data')) {
         exclude group: "org.threeten", module: 'threetenbp'
     }
-    implementation(project(":commons")) {
+    implementation(project(':commons')) {
         exclude group: "org.threeten", module: 'threetenbp'
     }
     implementation(name: 'Tracker', ext: 'aar')
-
     implementation "com.android.support:support-core-utils:$appcompat_version"
     implementation "com.android.support:appcompat-v7:$appcompat_version"
     implementation "com.android.support:cardview-v7:$appcompat_version"
@@ -169,48 +174,36 @@ dependencies {
     implementation "com.android.support:design:$appcompat_version"
     implementation "com.android.support.constraint:constraint-layout:$constraint_layout_version"
     implementation "com.android.support:support-v4:$appcompat_version"
-
     implementation("com.crashlytics.sdk.android:crashlytics:$crashlytics_version@aar") {
         transitive = true
     }
     implementation "com.github.bumptech.glide:glide:$glide_version"
     kapt "com.github.bumptech.glide:compiler:$glide_version"
-
     implementation "com.google.android.gms:play-services-location:$play_services_version"
     implementation "com.google.android.gms:play-services-maps:$play_services_version"
     implementation "com.google.android.gms:play-services-places:$play_services_version"
     implementation "com.google.android.gms:play-services-vision:$play_services_version"
-
     implementation "com.google.dagger:dagger:$dagger_version"
     kapt "com.google.dagger:dagger-compiler:$dagger_version"
-
     implementation "android.arch.lifecycle:runtime:$android_arch_version"
     implementation "android.arch.lifecycle:extensions:$android_arch_version"
     kapt "android.arch.lifecycle:compiler:$android_arch_version"
-
     implementation "com.google.maps.android:android-maps-utils:$android_maps_utils_version"
     implementation "com.jakewharton.rxrelay2:rxrelay:$rxrelay_version"
     implementation "com.jakewharton.threetenabp:threetenabp:$threetenabp_version"
     implementation "com.jakewharton.timber:timber:$timber_version"
-
     implementation "com.squareup.okhttp3:okhttp:$okhttp_version"
     implementation "com.squareup.okhttp3:logging-interceptor:$okhttp_version"
     implementation "com.squareup.retrofit2:retrofit:$retrofit_version"
     implementation "com.squareup.retrofit2:adapter-rxjava2:$retrofit_version"
     implementation "com.squareup.retrofit2:converter-gson:$retrofit_version"
-
     implementation "io.reactivex.rxjava2:rxandroid:$rxandroid_version"
     implementation "io.reactivex.rxjava2:rxjava:$rxjava_version"
     implementation "io.reactivex.rxjava2:rxkotlin:$rxjava_version"
-
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
-
     implementation "net.openid:appauth:$appauth_version"
-
     implementation "me.zhanghai.android.materialprogressbar:library:$materialprogressbar_version"
-
     implementation "com.pacioianu.david:ink-page-indicator:$inkpagerindicator_version"
-
     testImplementation "com.google.truth:truth:$truth_version"
     testImplementation "com.squareup.okhttp3:mockwebserver:$okhttp_version"
     testImplementation "junit:junit:$junit_version"
@@ -220,15 +213,35 @@ dependencies {
     testImplementation("org.threeten:threetenbp:$threetenbp_version") {
         exclude group: 'com.jakewharton.threetenabp', module: 'threetenabp'
     }
-    testImplementation(project(":commons-test")) {
+    testImplementation(project(':commons-test')) {
         exclude group: "org.threeten", module: 'threetenbp'
     }
-
     implementation "com.batch.android:batch-sdk:$batch_version"
     implementation "com.google.firebase:firebase-core:$play_services_version"
-    implementation("com.google.firebase:firebase-messaging:$play_services_version")
-
+    implementation "com.google.firebase:firebase-messaging:$play_services_version"
     implementation "com.google.zxing:core:$zxing_version"
+}
+
+appaloosaDeploy{
+    storeToken 'u6kvsglkezf0d9ohw08qcaklhcr2bpai'
+    apks {
+        /*debug {
+            apkName  'debug/app-debug.apk'
+            descriptionVersion 'Application de dev'
+            groupsName 'red.mobile.dev'
+        }*/
+        latest {
+            apkName  'latest/app-latest.apk'
+            descriptionVersion 'Application pour la validation/recette'
+            groupsName '17021'
+        }
+        alpha {
+            buildName 'alpha'
+            apkName  'release/app-release.apk'
+            descriptionVersion 'Intermarché Alpha'
+            groupsName 'red.mobile.dev'
+        }
+    }
 }
 
 def shouldApplyReleaseConfig = project.gradle.startParameter.taskNames.any {
@@ -251,5 +264,9 @@ private String generateVersion() {
     return version
 }
 
+private int generateVersionCode() {
+    int versionCode = Integer.parseInt(new Date().format("yyyyMMddHHmm").substring(2, 12))
+    return versionCode
+}
 
 apply plugin: 'com.google.gms.google-services'

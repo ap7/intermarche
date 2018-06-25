@@ -967,5 +967,8 @@ VOTRE CARTE</item>
     <string name="delivery_shipping_address_convert_billing_address_body">Nous vous proposons de compléter et d\'utiliser votre adresse de facturation ou bien d\'ajouter une nouvelle adresse</string>
     <string name="delivery_shipping_address_no_delivered_address_state">Aucune de vos adresses n\'est desservie</string>
     <string name="product_list_add_to_cart_content_desc">Ajouter au panier</string>
+    <string name="account_address_edit_check_zipcode_title">Petite vérification</string>
+    <string name="account_address_edit_check_zipcode_info">Avant de compléter votre adresse nous allons vérifier que celle-ci est desservie.</string>
+    <string name="delivery_shipping_address_zipcode_not_served">Cette ville n\'est pas desservie par le magasin</string>
 
 </resources>

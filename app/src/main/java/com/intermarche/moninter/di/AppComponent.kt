@@ -17,6 +17,8 @@ import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
+import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressMainFragment
+import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressRestrictZipcodeFragment
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
@@ -94,6 +96,8 @@ interface AppComponent {
     fun inject(activity: FeedbackActivity)
     fun inject(activity: AccountBetaActivity)
     fun inject(activity: AccountBetaQuestionsActivity)
+    fun inject(fragment: AccountEditShippingAddressMainFragment)
+    fun inject(fragment: AccountEditShippingAddressRestrictZipcodeFragment)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

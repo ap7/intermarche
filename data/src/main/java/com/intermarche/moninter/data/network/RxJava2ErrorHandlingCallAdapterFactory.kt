@@ -53,13 +53,13 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(private val ori
                         val error = Gson().fromJson(t.response().errorBody()!!.charStream(), HttpErrorJson::class.java)
                         BusinessException(error.response.errorMessage)
                     } catch (e: Exception) {
-                        UnexpectedHttpException(t.response().errorBody()?.string(), t, "Unknown error code")
+                        UnexpectedHttpException(t.response().errorBody()?.string(), t, "Unknown error code ${t.code()}")
                     }
                 }
                 400 -> BadRequestException(t.response().errorBody()?.string(), t, "Bad Request")
                 401, 403 -> UnauthorizedException(t.response().errorBody()?.string(), t, "Unauthorized")
                 404 -> ServiceNotFoundException(t.response().errorBody()?.string(), t, "Not Found")
-                else -> UnexpectedHttpException(t.response().errorBody()?.string(), t, "Unknown error code")
+                else -> UnexpectedHttpException(t.response().errorBody()?.string(), t, "Unknown error code ${t.code()}")
             }
             is UnknownHostException -> ServiceUnavailableException(t)
             else -> UnexpectedException(t)

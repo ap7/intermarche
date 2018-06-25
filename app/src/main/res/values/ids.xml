@@ -14,4 +14,7 @@
 
     <item name="navigable_coordinator_layout" type="id"/>
     <item name="optin_label" type="id"/>
+
+    <string name="shared_elt_zipcode" translatable="false">shared_elelement_zipcode</string>
+    <string name="shared_elt_city" translatable="false">shared_elelement_city</string>
 </resources>

@@ -71,7 +71,7 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener {
     }
 
     override fun onCreateAddress(templateAddress: UserAddress?) {
-        startActivityForResult(AccountEditShippingAddressActivity.createIntent(context, templateAddress, markAsFavorite = true), REQUEST_CODE_CREATE_ADDRESS)
+        startActivityForResult(AccountEditShippingAddressActivity.createIntent(context, templateAddress, markAsFavorite = true, restrictToCurrentStore = true), REQUEST_CODE_CREATE_ADDRESS)
     }
 
     override fun onChooseAnotherAddress(current: UserAddress?) {
@@ -84,9 +84,7 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener {
         if (resultCode != Activity.RESULT_OK) return
 
         when(requestCode) {
-            REQUEST_CODE_CHOOSE_ADDRESS -> data?.getParcelableExtra<UserAddress>(SelectShippingAddressActivity.EXTRA_CURRENT_CHOSEN_ADDRESS)?.let {
-                viewModel.onMainAddressUpdated()
-            }
+            REQUEST_CODE_CHOOSE_ADDRESS -> viewModel.onMainAddressUpdated()
             REQUEST_CODE_CREATE_ADDRESS -> viewModel.refreshData()
         }
     }

@@ -6,13 +6,17 @@ import com.intermarche.moninter.data.network.ServiceNotFoundException
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.ui.account.management.address.EditCityViewModel.Listener
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
+import org.mockito.Mockito.never
+import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
 
@@ -26,7 +30,7 @@ class EditCityViewModelTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        viewModel = EditCityViewModel(repository)
+        viewModel = EditCityViewModel(repository, false)
     }
 
     @Test
@@ -128,5 +132,56 @@ class EditCityViewModelTest {
         assertThat(viewModel.error.get()).isEqualTo(0)
         assertThat(viewModel.cities).hasSize(1)
 
+    }
+
+    @Test
+    fun should_put_error_when_city_is_not_served_by_store_and_flag_is_active() {
+        // Given
+        given(repository.isAvailableForCurrentStore(eq("cityname"), eq("12345"))).willReturn(Single.just(false))
+        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(Single.just(listOf("cityname")))
+        val viewModel = EditCityViewModel(repository, true)
+        val listener = mock<Listener>()
+        viewModel.listener = listener
+        viewModel.zipCode.set("12345")
+
+        // When
+        val error = viewModel.cityError.get()
+
+        // Then
+        assertThat(error).isEqualTo(R.string.delivery_shipping_address_zipcode_not_served)
+        verify(listener, never()).onAddressValidated()
+    }
+
+    @Test
+    fun should_get_success_when_city_is_served_by_store_and_flag_is_active() {
+        // Given
+        given(repository.isAvailableForCurrentStore(eq("cityname"), eq("12345"))).willReturn(Single.just(true))
+        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(Single.just(listOf("cityname")))
+        val viewModel = EditCityViewModel(repository, true)
+        val listener = mock<Listener>()
+        viewModel.listener = listener
+        viewModel.zipCode.set("12345")
+
+        // When
+        val error = viewModel.cityError.get()
+
+        // Then
+        assertThat(error).isEqualTo(0)
+        verify(listener).onAddressValidated()
+    }
+
+
+    @Test
+    fun should_remember_latest_entered_city_when_zipcode_changed_with_success() {
+        // Given
+        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(Single.just(listOf("cityname1", "cityname2")))
+        viewModel.city.set("cityname1")
+
+        // When
+        viewModel.zipCode.set("12345")
+
+
+        // Then
+        assertThat(viewModel.city.get()).isEqualTo("cityname1")
     }
 }

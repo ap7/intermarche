@@ -3,19 +3,17 @@ package com.intermarche.moninter.ui.account.management.address
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.view.View
 import com.intermarche.moninter.R
-import com.intermarche.moninter.databinding.AccountAddressEditActivityBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendSavedShippingAddress
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -23,21 +21,25 @@ import javax.inject.Inject
 /**
  * Edit an address.
  */
-class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address_edit_activity) {
+class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address_edit_activity), AccountEditShippingAddressMainFragment.Callbacks, AccountEditShippingAddressRestrictZipcodeFragment.Callbacks {
 
     companion object {
         const val INITIAL_ADDRESS_EXTRA = "INITIAL_ADDRESS_EXTRA"
         private const val MARK_AS_FAVORITE_EXTRA = "MARK_AS_FAVORITE_EXTRA"
+        private const val RESTRICT_TO_STORE_EXTRA = "RESTRICT_TO_STORE_EXTRA"
 
-        fun createIntent(source: Context, address: UserAddress? = null, markAsFavorite: Boolean = false): Intent =
+        fun createIntent(source: Context, address: UserAddress? = null, markAsFavorite: Boolean = false, restrictToCurrentStore: Boolean = false): Intent =
                 source.intentFor<AccountEditShippingAddressActivity>().apply {
                     address?.let { putExtra(INITIAL_ADDRESS_EXTRA, address) }
                     putExtra(MARK_AS_FAVORITE_EXTRA, markAsFavorite)
+                    putExtra(RESTRICT_TO_STORE_EXTRA, restrictToCurrentStore)
                 }
     }
 
     @Inject lateinit var tagManager: TagManager
-    @Inject lateinit var vmFactory: AccountEditShippingAddressViewModelFactory
+
+    private var initialAddress: UserAddress? = null
+    private var forceFavorite: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,25 +47,58 @@ class AccountEditShippingAddressActivity : BaseActivity(R.layout.account_address
         injector.appComponent().inject(this)
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
 
-        val rootView = findViewById<View>(R.id.account_address_edit)
-        val viewModel = getViewModel { vmFactory.supply(intent.getParcelableExtra(INITIAL_ADDRESS_EXTRA), intent.getBooleanExtra(MARK_AS_FAVORITE_EXTRA, false)) }
-        viewModel.listener = listener
+        initialAddress = intent.getParcelableExtra(INITIAL_ADDRESS_EXTRA)
+        forceFavorite = intent.getBooleanExtra(MARK_AS_FAVORITE_EXTRA, false)
 
-        DataBindingUtil.bind<AccountAddressEditActivityBinding>(rootView).apply {
-            model = viewModel
+        val restrictToCurrentStore = intent.getBooleanExtra(RESTRICT_TO_STORE_EXTRA, false)
+
+        if (savedInstanceState == null) {
+            if (restrictToCurrentStore && initialAddress == null) {
+                supportFragmentManager.beginTransaction()
+                        .replace(R.id.fragment_placeholder,
+                                 AccountEditShippingAddressRestrictZipcodeFragment.newInstance(forceFavorite)
+                                         .applyDefaultTransitions(reenterStartOffset = 300)
+                        )
+                        .commit()
+            } else {
+                supportFragmentManager.beginTransaction()
+                        .replace(R.id.fragment_placeholder, AccountEditShippingAddressMainFragment.newInstance(initialAddress, forceFavorite))
+                        .commit()
+            }
         }
+
     }
 
-    val listener = object : AccountEditShippingAddressViewModel.Listener {
-        override fun onSaveFailed(throwable: Throwable) {
-            displaySnackbar(throwable.toCommonErrorStringRes(isWriteOperation = true), Snackbar.LENGTH_LONG)
-        }
+    override fun onSaveFailed(throwable: Throwable) {
+        displaySnackbar(throwable.toCommonErrorStringRes(isWriteOperation = true), Snackbar.LENGTH_LONG)
+    }
 
-        override fun onAddressSaved() {
-            tagManager.sendSavedShippingAddress()
-            setResult(Activity.RESULT_OK)
-            finish()
-        }
+    override fun onAddressSaved() {
+        tagManager.sendSavedShippingAddress()
+        setResult(Activity.RESULT_OK)
+        finish()
+    }
+
+    override fun onBackToZipcodeRestrictedPart() {
+        supportFragmentManager.popBackStack()
+    }
+
+    override fun onZipcodeValidated(zipcodeView: View, cityView: View) {
+        supportFragmentManager.beginTransaction()
+                .replace(R.id.fragment_placeholder,
+                         AccountEditShippingAddressMainFragment
+                                 .newInstance(initialAddress, forceFavorite, true)
+                                 .applyDefaultTransitions(
+                                         sharedElementsReturnStartOffset = 300 // Animate zipcode/city fields after 300ms
+                                 ))
+                .addSharedElement(zipcodeView, getString(R.string.shared_elt_zipcode))
+                .addSharedElement(cityView, getString(R.string.shared_elt_city))
+                .addToBackStack(null)
+                .commit()
+    }
+
+    override fun onBackPressed() {
+        onSupportNavigateUp()
     }
 
     override fun onSupportNavigateUp(): Boolean {

@@ -100,7 +100,7 @@
                     android:layout_height="wrap_content"
                     android:drawableEnd="@drawable/ic_barcode"
                     android:hint="@string/loyalty_linking_card_number"
-                    android:inputType="textPersonName"
+                    android:inputType="number"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1"
                     />

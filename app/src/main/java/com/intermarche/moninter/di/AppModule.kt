@@ -627,8 +627,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService): LoyaltyViewModelFactory {
-        return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService)
+    fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService, storeRepository: StoreRepository): LoyaltyViewModelFactory {
+        return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService, storeRepository)
     }
 
 

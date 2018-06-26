@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
 import com.intermarche.moninter.domain.loyalty.currentAdvantagePercent
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
@@ -35,14 +36,16 @@ import java.util.Locale
 
 class LoyaltyViewModelFactory(private val loyaltyRepository: LoyaltyRepository,
                               private val userProfile: UserProfile,
-                              private val accountService: AccountService) {
-    fun supply() = LoyaltyViewModel(loyaltyRepository, userProfile, accountService)
+                              private val accountService: AccountService,
+                              private val storeRepository: StoreRepository) {
+    fun supply() = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository)
 }
 
 
 class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                        private val userProfile: UserProfile,
-                       private val accountService: AccountService) : ViewModel(), LifecycleObserver {
+                       private val accountService: AccountService,
+                       private val storeRepository: StoreRepository) : ViewModel(), LifecycleObserver {
 
     /* *********************************************
      * Exposed
@@ -117,7 +120,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
         accountService.getAccount(accountId).subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe({account ->
+                .subscribe({ account ->
                                val loyaltyCard = account.loyaltyCard
                                when {
                                    account.isPro -> managePro()
@@ -181,12 +184,16 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         emptyState.set(null)
         hasData.set(true)
 
-        asyncFetchStoreDetails()
+        asyncFetchStoreDetails(info.storeId)
     }
 
-    private fun asyncFetchStoreDetails() {
+    private fun asyncFetchStoreDetails(storeId: String) {
         compositeDisposable += Maybe.create<Store> { emitter ->
             userProfile.getLoyaltyStore()?.let { emitter.onSuccess(it) } ?: emitter.onComplete()
+        }.switchIfEmpty { observer ->
+            storeRepository.getStoreDetails(storeId)
+                    .subscribe({ observer.onSuccess(it) },
+                               { observer.onError(it) })
         }
                 .subscribeOn(ItmSchedulers.computation())
                 .doOnError(Timber::w)

@@ -9,11 +9,14 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status
 import com.intermarche.moninter.domain.loyalty.currentAdvantagePercent
+import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.account.Data.authProfile
 import com.intermarche.moninter.ui.account.Data.onlineAccount
+import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.Listener
 import com.intermarche.moninter.ui.store.Data.Domain
@@ -46,6 +49,7 @@ class LoyaltyViewModelTest {
     @Mock lateinit var loyaltyRepository: LoyaltyRepository
     @Mock lateinit var userProfile: UserProfile
     @Mock lateinit var accountService: AccountService
+    @Mock lateinit var storeRepository: StoreRepository
     lateinit var viewModel: LoyaltyViewModel
 
     @Before
@@ -55,8 +59,9 @@ class LoyaltyViewModelTest {
 
         val account = mock<Account>()
         given(userProfile.getAccount()).willReturn(account)
+        given(storeRepository.getStoreDetails(any())).willReturn(Single.error(RuntimeException("Test error : mock it yourself !")))
 
-        viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService)
+        viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository)
     }
 
     @Test
@@ -360,6 +365,31 @@ class LoyaltyViewModelTest {
         assertThat(should1).isFalse()
         assertThat(should2).isFalse()
         assertThat(should3).isTrue()
+    }
+
+
+    @Test
+    fun should_async_load_loyalty_store_when_not_present_in_local_storage() {
+        // Given
+        val account = onlineAccount.copy(loyaltyCard = LoyaltyCard("12345", null))
+
+        given(userProfile.getAuthProfile()).willReturn(authProfile)
+        given(userProfile.getAccount()).willReturn(account)
+        given(userProfile.getLoyaltyStore()).willReturn(null)
+        val loyaltyState = LoyaltyState(
+                LoyaltyState.Infos("12345", 2, 4, 1200, "storeId", now()),
+                Status.OK
+        )
+        given(accountService.getAccount(eq(authProfile.accountId))).willReturn(Single.just(account))
+        given(loyaltyRepository.getLoyaltyInfos(eq("12345"), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        given(storeRepository.getStoreDetails(eq("storeId"))).willReturn(Single.just(store.copy()))
+
+        // When
+        viewModel.refreshData()
+        val storeSummary = viewModel.storeSummary.get()
+
+        // Then
+        assertThat(storeSummary).isNotNull()
     }
 
     /* *********************************************

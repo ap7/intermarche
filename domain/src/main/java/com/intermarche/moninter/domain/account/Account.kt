@@ -40,6 +40,6 @@ data class Account(val isPro: Boolean,
 
     data class Corporation(val companyName: String, val siren: String)
 
-    data class LoyaltyCard(val cardNumber: String, val storeId: String)
+    data class LoyaltyCard(val cardNumber: String, val storeId: String?)
 
 }

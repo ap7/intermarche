@@ -110,21 +110,6 @@ android {
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "false"
         }
     }
-    signingConfigs {
-        debug {
-            storeFile file("$rootDir/red-android-debug.keystore")
-            storePassword "red123"
-            keyAlias "red-android-debug"
-            keyPassword "red123"
-            ext.versionClassifier = "latest"
-        }
-        release {
-            keyAlias "red-android-debug"
-            keyPassword "red123"
-            storeFile file("$rootDir/red-android-debug.keystore")
-            storePassword "red123"
-        }
-    }
 
     lintOptions {
         abortOnError false

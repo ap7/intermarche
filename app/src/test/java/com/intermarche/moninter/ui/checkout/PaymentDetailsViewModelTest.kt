@@ -213,5 +213,25 @@ class PaymentDetailsViewModelTest {
         assertThat(viewModel.isValid).isTrue()
     }
 
+    @Test
+    fun should_ignore_fee_when_free() {
+        //Given
+        val cartPrice = 10.0
+        val fee = Fee(Fee.Type.DELIVERY, Amount(24.0, true))
+        val feeNotFree = Fee(Fee.Type.DELIVERY, Amount(9.0, false))
+        val viewModel = PaymentDetailsViewModel(
+                cartPrice = cartPrice,
+                fees = listOf(fee,feeNotFree),
+                cashbackValue = 0.0,
+                discountValue = 0.0,
+                couponValue = 0.0
+        )
+
+        //When
+        val totalPrice = viewModel.totalPrice
+
+        //Then
+        assertThat(totalPrice).isEqualTo(19.0)
+    }
 
 }

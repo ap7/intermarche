@@ -46,7 +46,7 @@ class PaymentDetailsViewModel(cartPrice: Double, fees: List<Fee>, cashbackValue:
     fun getFloorFeeAmount(context: Context) = sortedFees[LOCATION]?.amount?.toLabel(context)
 
     @VisibleForTesting
-    val totalPrice = cartPrice + fees.sumByDouble { it.amount.value } - (cashbackValue + discountValue + couponValue)
+    val totalPrice = cartPrice + fees.filterNot { it.amount.isFree }.sumByDouble { it.amount.value } - (cashbackValue + discountValue + couponValue)
     val total = totalPrice.toPriceLabel()
 
     val isValid = totalPrice >= 1.0

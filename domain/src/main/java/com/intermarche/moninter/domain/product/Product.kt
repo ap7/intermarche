@@ -24,6 +24,8 @@ data class Product(
         val privateData: String?,
         val benefits: List<Benefit>,
         val isCumbersome: Boolean = false,
+        val shelveId: Int,
+        val familyId: Int,
         val pictograms: List<Pictogram>,
         val universeId: Int) : Parcelable {
 

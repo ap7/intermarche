@@ -29,6 +29,8 @@
         ],
         "compatibleConsigne": "true",
         "idUnivers": 12,
+        "idRayon": 15,
+        "idFamille": 18,
         "pictogrammes":[
           {
             "idPicto":9443,
@@ -71,6 +73,8 @@
         ],
         "compatibleConsigne": "true",
         "idUnivers": 13,
+        "idRayon": 15,
+        "idFamille": 18,
         "pictogrammes":[
           {
             "idPicto":9443,

@@ -31,6 +31,8 @@ abstract class ShoppingCartItemDao {
                    "product.image_url AS imageUrl, " +
                    "product.private_data AS privateData, " +
                    "product.universe_id AS universeId, " +
+                   "product.shelve_id AS shelveId, " +
+                   "product.family_id AS familyId, " +
                    "sci_shopping_cart_item.quantity AS shoppingCartQuantity " +
                    "FROM product, sci_shopping_cart_item " +
                    "WHERE product.product_id = sci_shopping_cart_item.product_id")
@@ -67,5 +69,7 @@ abstract class ShoppingCartItemDao {
                                    val imageUrl: String?,
                                    val privateData: String?,
                                    val universeId: Int,
+                                   val shelveId: Int,
+                                   val familyId: Int,
                                    val shoppingCartQuantity: Int)
 }

@@ -55,6 +55,8 @@ class MemoryShopRepository : ShopRepository {
                                   benefits = listOf(),
                                   isCumbersome = false,
                                   universeId = 1,
+                                  shelveId = 1,
+                                  familyId = 1,
                                   pictograms = emptyList())
 
 

@@ -48,12 +48,14 @@ class Data {
                                                           3)),
                 isDrive24Compatible = true,
                 universeId = 159,
-                pictograms = listOf(ProductJson.PictogramJson(10946,  6,
-                                                              "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
-                                                              1,"100% Lait Français")
-                                    ,ProductJson.PictogramJson(11377,  26,
-                                                               "Capacité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
-                                                               1,"")
+                shelveId = 15,
+                familyId = 18,
+                pictograms = listOf(ProductJson.PictogramJson(10946, 6,
+                                                              "Qualité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
+                                                              1, "100% Lait Français"),
+                                    ProductJson.PictogramJson(11377, 26,
+                                                              "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
+                                                              1, "")
                 ))
 
 
@@ -117,9 +119,10 @@ class Data {
                               privateData = "{\"nfProductId\":102778}",
                               benefits = listOf(ImmediateReduction(BenefitType.AMOUNT, 1.1, 1.1, 3, expirationDate)),
                               isCumbersome = false,
+                              shelveId = 15,
+                              familyId = 18,
                               universeId = 159,
-                              pictograms = listOf(qualityPictogram,pictogram)
-                              )
+                              pictograms = listOf(qualityPictogram, pictogram))
 
 
         val benefits = HomeShop(shopId = "PROMOTIONS",

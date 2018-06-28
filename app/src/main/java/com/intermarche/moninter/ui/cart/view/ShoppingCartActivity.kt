@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
@@ -66,7 +67,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
             ShoppingCartView(FilledCartView(it.findViewById(R.id.filled_view),
                                             { showQuantityPicker(it) },
                                             ::onDeleteProduct,
-                                            ::showLoyaltyDialog),
+                                            ::showLoyaltyDialog,
+                                            ::replaceProduct),
                              EmptyCartView(it,
                                            { goTo(FavouriteActivity.createIntent(this)) }),
                              NoEcommerceCartView(it,
@@ -280,6 +282,13 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun onDeleteProduct(shoppingCartItem: ShoppingCart.Item) {
         cancellableRemoveFromShoppingCart(shoppingCartItem.product, shoppingCartItem.quantityIncrementCount)
+    }
+
+    private fun replaceProduct(shoppingCartItem: ShoppingCart.Item) {
+        goTo(ProductReplacementActivity.createIntent(this,
+                                                     ProductCategory(shoppingCartItem.product.familyId, "family", null, 30, true),
+                                                     ProductCategory(shoppingCartItem.product.shelveId, "shelf", null, 30, true),
+                                                     ProductCategory(shoppingCartItem.product.universeId, "universe", null, 30, true)))
     }
 
     /* ******************* */

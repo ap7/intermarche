@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.v4.widget.DrawerLayout
+    android:id="@+id/navigable_drawer_layout"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_gravity="end">
+
+    <android.support.design.widget.CoordinatorLayout
+        android:id="@+id/product_replacement_coordinator_layout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.0">
+
+        <!-- List Header -->
+        <android.support.design.widget.AppBarLayout
+            android:id="@+id/app_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:elevation="0dp">
+
+            <!-- TOOLBAR -->
+            <android.support.v7.widget.Toolbar
+                xmlns:android="http://schemas.android.com/apk/res/android"
+                android:id="@id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:elevation="1dp"/>
+
+            <include android:id="@+id/product_list_header"
+                     layout="@layout/product_list_header"
+                     android:layout_width="match_parent"
+                     android:layout_height="wrap_content"
+                     app:layout_scrollFlags="scroll|enterAlways"/>
+        </android.support.design.widget.AppBarLayout>
+
+        <!-- List -->
+        <com.intermarche.moninter.ui.widget.EmptyRecyclerView
+            android:id="@+id/product_list_recyclerview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+
+        <!-- Empty View -->
+        <TextView
+            android:id="@+id/product_list_emptyview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+            android:visibility="gone"/>
+
+        <!-- Progress Bar -->
+        <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+            android:id="@+id/product_list_progressbar"
+            style="@style/AppTheme.Progress.Horizontal"
+            android:indeterminate="true"
+            android:visibility="invisible"
+            tools:visibility="visible"/>
+
+    </android.support.design.widget.CoordinatorLayout>
+</android.support.v4.widget.DrawerLayout>

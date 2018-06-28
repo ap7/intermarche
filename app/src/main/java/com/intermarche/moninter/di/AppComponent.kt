@@ -23,6 +23,7 @@ import com.intermarche.moninter.ui.account.management.preferences.NotificationsA
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
+import com.intermarche.moninter.ui.cart.view.ProductReplacementActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationActivity
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
@@ -97,6 +98,7 @@ interface AppComponent {
     fun inject(activity: FeedbackActivity)
     fun inject(activity: AccountBetaActivity)
     fun inject(activity: AccountBetaQuestionsActivity)
+    fun inject(activity: ProductReplacementActivity)
     fun inject(fragment: AccountEditShippingAddressMainFragment)
     fun inject(fragment: AccountEditShippingAddressRestrictZipcodeFragment)
     fun inject(activity: ProductDetailsActivity)

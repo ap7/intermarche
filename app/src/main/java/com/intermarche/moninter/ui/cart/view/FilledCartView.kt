@@ -31,12 +31,14 @@ import com.intermarche.moninter.utils.unsafeLazy
 class FilledCartView(private val view: RecyclerView,
                      modifyItemQuantity: (ShoppingCart.Item) -> Unit,
                      deleteItem: (ShoppingCart.Item) -> Unit,
-                     showLoyaltyDialog: () -> Unit) {
+                     showLoyaltyDialog: () -> Unit,
+                     replaceItem: (ShoppingCart.Item) -> Unit) {
 
     private val cartAdapter by unsafeLazy {
         val itemViewCallbacks = object : CartItemView.Callbacks {
             override fun onQuantityClick(item: ShoppingCart.Item) = modifyItemQuantity(item)
             override fun onDeleteClick(item: ShoppingCart.Item) = deleteItem(item)
+            override fun onReplaceClick(item: ShoppingCart.Item) = replaceItem(item)
         }
         ArrayAdapter<Item>(MixedDelegate(
                 Binder<Item, UiCartItem>(R.id.type_shopping_cart_item,

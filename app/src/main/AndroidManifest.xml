@@ -277,6 +277,10 @@
                   android:label="@string/account_beta_questions"
                   android:parentActivityName=".ui.account.management.AccountBetaActivity"/>
 
+        <activity android:name=".ui.cart.view.ProductReplacementActivity"
+                  android:label="Remplacement de produit"
+                  android:parentActivityName=".ui.cart.view.ShoppingCartActivity"/>
+
         <activity android:name=".ui.feedback.FeedbackActivity"
                   android:label="@string/feedback_title"
                   android:theme="@style/AppTheme">

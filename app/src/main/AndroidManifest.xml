@@ -290,7 +290,7 @@
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyACQfy5KpxjY-ejVtYLQd1EO2flk5EkAJ0"/>
+            android:value="AIzaSyDXSrqo9hMpOu0H6X5yHxkq0dZib0lzh0A"/>
 
         <meta-data
             android:name="com.google.android.gms.vision.DEPENDENCIES"

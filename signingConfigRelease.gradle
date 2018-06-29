@@ -1,5 +1,13 @@
 android {
     signingConfigs {
+        debug {
+            storeFile file("$rootDir/red-android-debug.keystore")
+            storePassword "red123"
+            keyAlias "red-android-debug"
+            keyPassword "red123"
+            ext.versionClassifier = "latest"
+            v2SigningEnabled false
+        }
         release {
             storeFile file(String.valueOf(System.getenv("RED_KEYSTORE_PATH")))
             storePassword System.getenv("RED_KEYSTORE_PASSWORD")

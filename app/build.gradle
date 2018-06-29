@@ -11,7 +11,7 @@ ext.versionMajor = 0
 ext.versionMinor = 26
 ext.versionPatch = 1
 ext.versionClassifier = ""
-ext.appName = "Mon Inter"
+ext.appName = "Intermarché"
 
 /* API KEYS */
 def batch_dev_api_key = "DEV5A1EDD91B80E843DB02FADD7E0F"
@@ -108,21 +108,6 @@ android {
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "false"
-        }
-    }
-    signingConfigs {
-        debug {
-            storeFile file("$rootDir/red-android-debug.keystore")
-            storePassword "red123"
-            keyAlias "red-android-debug"
-            keyPassword "red123"
-            ext.versionClassifier = "latest"
-        }
-        release {
-            keyAlias "red-android-debug"
-            keyPassword "red123"
-            storeFile file("$rootDir/red-android-debug.keystore")
-            storePassword "red123"
         }
     }
 

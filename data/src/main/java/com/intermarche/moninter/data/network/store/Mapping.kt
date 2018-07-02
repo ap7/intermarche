@@ -15,12 +15,8 @@ import com.intermarche.moninter.domain.store.Store.Service
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalTime
-import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
-import java.util.Locale
 
-
-val storeSourceTimeParser: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm", Locale.FRANCE)
 
 internal fun StoreJson.toStore(): Store {
     val openingDays = this.calendar?.toOpeningDays().orEmpty()
@@ -58,9 +54,9 @@ private fun StoreJson.extractAddress(): Address {
                    townLabel = mainAddress?.townLabel?.toLowerCase()?.capitalize() ?: "")
 }
 
-private fun CalendarJson.toOpeningDays(): List<OpeningDay> = openings?.flatMap { storeOpening ->
-    val timeSlot = TimeSlot(from = LocalTime.parse(storeOpening.startHour, storeSourceTimeParser),
-                            to = LocalTime.parse(storeOpening.endHour, storeSourceTimeParser))
+internal fun CalendarJson.toOpeningDays(): List<OpeningDay> = openings?.flatMap { storeOpening ->
+    val timeSlot = TimeSlot(from = storeOpening.startHour.toLocalTime(),
+                            to = storeOpening.endHour.toLocalTime())
     storeOpening.daysRepresentation.mapIndexedNotNull { dayOfWeek, isValid ->
         if (isValid == '1') {
             Pair<DayOfWeek, TimeSlot>(DayOfWeek.of(dayOfWeek + 1), timeSlot)
@@ -88,4 +84,17 @@ internal fun String.firstWord() = split(" ")[0]
         }
     }
     accessMode?.let { ECommerceService(it) }
+}
+
+/**
+ * Quick-made trivial time parser that can manage only "HH*mm"
+ */
+private fun String.toLocalTime(): LocalTime {
+    if (this.length != 5) {
+        throw IllegalArgumentException("Unparseable time $this")
+    }
+    val hour = (this[0] - '0') * 10 + (this[1] - '0')
+    val min = (this[3] - '0') * 10 + (this[4] - '0')
+
+    return LocalTime.of(hour, min)
 }

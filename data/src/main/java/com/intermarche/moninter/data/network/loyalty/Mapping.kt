@@ -27,7 +27,7 @@ private val BIRTH_DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd")
 internal fun LoyaltyResponseJson.toLoyaltyState(): LoyaltyState = LoyaltyState(
         infos = LoyaltyState.Infos(loyaltyNumber = loyaltyNumber,
                                    visitsInProgress = visitsInProgress,
-                                   minVisitsForBonus = minVisitsForBonus,
+                                   minVisitsForBonus = 4, // Don't trust the service !
                                    balance = balance,
                                    storeId = storeId,
                                    dateTime = ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME),

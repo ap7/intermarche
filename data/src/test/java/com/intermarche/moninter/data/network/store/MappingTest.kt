@@ -2,6 +2,8 @@ package com.intermarche.moninter.data.network.store
 
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
+import com.intermarche.moninter.data.network.store.StoreJson.OpeningJson
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
@@ -96,6 +98,22 @@ class MappingTest {
                                                              OpeningDay(SATURDAY, mutableListOf(timeSlot("08:00", "12:45"), timeSlot("14:00", "19:45"))),
                                                              OpeningDay(SUNDAY, mutableListOf(timeSlot("08:00", "12:45")))))
 
+    }
+
+    @Test
+    fun should_not_fail_when_time_format_changed() {
+        val strangelyFormatted = CalendarJson(openings = listOf(
+                OpeningJson(daysRepresentation = "1111111", startHour = "01h00", endHour = "23h00")
+        ), exceptionalDates = null)
+
+        val openingDays = strangelyFormatted.toOpeningDays()
+
+        assertThat(openingDays).hasSize(7)
+        val slots: List<TimeSlot> = openingDays.flatMap { it.slots }.distinct()
+        assertThat(slots).hasSize(1)
+        val slot = slots[0]
+        assertThat(slot.from).isEqualTo(LocalTime.of(1, 0))
+        assertThat(slot.to).isEqualTo(LocalTime.of(23, 0))
     }
 
     @Test

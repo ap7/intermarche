@@ -11,7 +11,7 @@ ext.versionMajor = 0
 ext.versionMinor = 26
 ext.versionPatch = 1
 ext.versionClassifier = ""
-ext.appName = "Mon Inter"
+ext.appName = "Intermarché"
 
 /* API KEYS */
 def batch_dev_api_key = "DEV5A1EDD91B80E843DB02FADD7E0F"
@@ -116,7 +116,7 @@ android {
         }
 
         release {
-            signingConfig signingConfigs.release
+            signingConfig signingConfigs.debug
 
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

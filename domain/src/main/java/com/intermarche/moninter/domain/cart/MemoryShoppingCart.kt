@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUP
 import com.intermarche.moninter.domain.product.Product.ProductType.PUV
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
+import com.intermarche.moninter.domain.product.isAvailable
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.locks.ReentrantReadWriteLock
@@ -31,8 +32,7 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
         }
 
     override val countUnique: Int
-        get() = lock.read { items.size }
-
+        get() = lock.read { items.count {it.value.product.isAvailable} } //TODO Create test
     override var countTotal: Int = 0
         private set
 

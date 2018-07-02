@@ -970,5 +970,25 @@ VOTRE CARTE</item>
     <string name="account_address_edit_check_zipcode_title">Petite vérification</string>
     <string name="account_address_edit_check_zipcode_info">Avant de compléter votre adresse nous allons vérifier que celle-ci est desservie.</string>
     <string name="delivery_shipping_address_zipcode_not_served">Cette ville n\'est pas desservie par le magasin</string>
+    <string name="product_details_nutrition_facts">Nutrition</string>
+    <string name="product_details_origin">Origine</string>
+    <string name="product_details_advantages">Avantages</string>
+    <string name="product_details_ingredients">Ingrédients</string>
+    <string name="product_details_allergens">Allergènes</string>
+    <string name="product_details_specie">Variété</string>
+    <string name="product_details_producer">Produit par :</string>
+    <string name="product_details_useful">Renseignements pratiques</string>
+    <string name="product_details_origin_country">Pays d\'origine : %1$s</string>
+    <string name="product_details_origin_killed_at">Abattu en %1$s</string>
+    <string name="product_details_origin_raised_at">Élevé en %1$s</string>
+    <string name="product_nutrition_energy">Énergie</string>
+    <string name="product_nutrition_fat">Matières grasses</string>
+    <string name="product_nutrition_carbohydrates">Glucides</string>
+    <string name="product_nutrition_carbohydrates_sugar">dont sucres</string>
+    <string name="product_nutrition_carbohydrates_starch">dont amidon</string>
+    <string name="product_nutrition_fibers">Fibres</string>
+    <string name="product_nutrition_proteins">Protéines</string>
+    <string name="product_nutrition_salt">Sel</string>
+    <string name="product_nutrition_carbohydrates_polyols">dont polyols</string>
 
 </resources>

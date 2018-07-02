@@ -5,6 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:clipChildren="false"
     android:minHeight="@dimen/product_cell_min_height"
     android:paddingBottom="@dimen/value_8dp"
     android:paddingEnd="@dimen/value_8dp"
@@ -87,22 +88,24 @@
         tools:text="La barquette de 100g"/>
 
     <!-- Voir plus... -->
-    <TextView android:id="@+id/search_result_cell_more_details_cta"
-              style="@style/AppTheme.TextAppearence.ProductCell.MoreDetails"
-              android:layout_width="wrap_content"
-              android:layout_height="wrap_content"
-              android:background="@drawable/product_more_details_label_shape"
-              android:text="@string/search_product_see_details"
-              android:visibility="gone"
-              app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
-              app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"/>
+    <TextView
+        android:id="@+id/search_result_cell_more_details_cta"
+        style="@style/AppTheme.TextAppearence.ProductCell.MoreDetails"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/product_more_details_label_shape"
+        android:text="@string/search_product_see_details"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
+        app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"/>
 
     <!-- Promo -->
-    <include android:id="@+id/search_result_cell_benefit"
-             style="@style/AppTheme.Benefit"
-             layout="@layout/benefit_view"
-             tools:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
-             tools:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"/>
+    <include
+        android:id="@+id/search_result_cell_benefit"
+        style="@style/AppTheme.Benefit"
+        layout="@layout/benefit_view"
+        tools:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
+        tools:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"/>
 
 
     <!-- PRICE -->
@@ -115,7 +118,8 @@
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="@+id/origin_price_space"
         app:layout_constraintEnd_toEndOf="@+id/search_result_cell_price"
-        tools:text="5,45 €"/>
+        tools:text="5,45 €"
+        />
 
     <!-- Price -->
     <TextView
@@ -151,10 +155,11 @@
         app:layout_constraintBottom_toTopOf="@+id/search_result_cell_benefit_description"
         app:layout_constraintEnd_toEndOf="parent"
         app:srcCompat="@drawable/ic_cart_add"
-        tools:visibility="invisible"/>
+        tools:visibility="invisible"
+        />
 
     <!-- Shopping Cart Button / Quantity -->
-    <TextView
+    <Button
         android:id="@+id/search_result_cell_quantity"
         style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
         android:layout_width="44dp"
@@ -170,7 +175,8 @@
         app:layout_constraintBottom_toTopOf="@+id/search_result_cell_benefit_description"
         app:layout_constraintEnd_toEndOf="parent"
         tools:text="10"
-        tools:visibility="visible"/>
+        tools:visibility="visible"
+        />
 
     <!-- UNAVAILABLE -->
 

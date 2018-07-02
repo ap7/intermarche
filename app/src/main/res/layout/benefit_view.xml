@@ -13,6 +13,9 @@
             name="hasBenefit"
             type="Boolean"/>
 
+        <variable
+            name="transitionName"
+            type="String"/>
     </data>
 
     <com.intermarche.moninter.ui.shared.views.benefit.BenefitView style="@style/AppTheme.Benefit"
@@ -22,7 +25,8 @@
                                                                   android:layout_width="match_parent"
                                                                   android:layout_height="match_parent"
                                                                   android:orientation="horizontal"
-                                                                  tools:background="@color/benefit_immediate_reduction">
+                                                                  tools:background="@color/benefit_immediate_reduction"
+                                                                  android:transitionName="@{transitionName}">
 
         <TextView android:id="@+id/benefit_left"
                   style="@style/AppTheme.Benefit.Text.Left"

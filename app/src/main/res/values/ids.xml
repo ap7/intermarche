@@ -15,6 +15,18 @@
     <item name="navigable_coordinator_layout" type="id"/>
     <item name="optin_label" type="id"/>
 
-    <string name="shared_elt_zipcode" translatable="false">shared_elelement_zipcode</string>
-    <string name="shared_elt_city" translatable="false">shared_elelement_city</string>
+    <string name="shared_elt_zipcode" translatable="false">shared_elt_zipcode</string>
+    <string name="shared_elt_city" translatable="false">shared_elt_city</string>
+    <string name="shared_elt_benefit" translatable="false">shared_elt_benefit</string>
+    <string name="shared_elt_product_image" translatable="false">shared_elt_product_image</string>
+    <string name="shared_elt_volume" translatable="false">shared_elt_volume</string>
+    <string name="shared_elt_description" translatable="false">shared_elt_description</string>
+    <string name="shared_elt_packaging" translatable="false">shared_elt_packaging</string>
+    <string name="shared_elt_origin_price" translatable="false">shared_elt_origin_price</string>
+    <string name="shared_elt_price" translatable="false">shared_elt_price</string>
+    <string name="shared_elt_volume_price" translatable="false">shared_elt_volume_price</string>
+    <string name="shared_elt_cart_button" translatable="false">shared_elt_cart_button</string>
+    <string name="shared_elt_picker_button" translatable="false">shared_elt_picker_button</string>
+    <string name="shared_elt_toolbar" translatable="false">shared_elt_toolbar</string>
+
 </resources>

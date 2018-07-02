@@ -134,6 +134,10 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         callbacks.onRetryRequested()
     }
 
+    override fun onShowDetails(product: Product, view: ProductCellLayout) {
+        callbacks.onShowDetails(product, view)
+    }
+
     /* ***************** */
     /*     Callbacks     */
     /* ***************** */
@@ -146,6 +150,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
         fun onFilterDelete(filter: Query.Filter)
         fun onNextPageRequested()
         fun onRetryRequested()
+        fun onShowDetails(product: Product, view: ProductCellLayout)
     }
 
 

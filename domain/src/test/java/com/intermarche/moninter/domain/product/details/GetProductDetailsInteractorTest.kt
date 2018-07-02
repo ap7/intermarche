@@ -1,0 +1,80 @@
+package com.intermarche.moninter.domain.product.details
+
+import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.Product.ProductType.PU
+import com.intermarche.moninter.domain.store.Data.store
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.utils.deepMock
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import io.reactivex.Single
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnitRunner
+
+@RunWith(MockitoJUnitRunner::class)
+class GetProductDetailsInteractorTest {
+
+    @Mock private lateinit var repository: ProductDetailsRepository
+    @Mock private lateinit var userProfile: UserProfile
+    private lateinit var interactor: GetProductDetailsInteractor
+
+    private val product = Product(ean13 = "ean13",
+                                  brand = "Tipiak",
+                                  type = PU,
+                                  label = "label",
+                                  conditioning = "conditioning",
+                                  benefits = emptyList(),
+                                  firstQuantityIncrement = 1,
+                                  imageUrl = null,
+                                  initialPrice = 12.0,
+                                  isCumbersome = true,
+                                  maxQuantityIncrementCount = 1,
+                                  pricePerUnit = 12.0,
+                                  priceUnitLabel = "kg",
+                                  privateData = null,
+                                  quantityIncrement = 1,
+                                  stock = 12,
+                                  universeId = 123456,
+                                  volume = 12)
+
+    @Before
+    fun setUp() {
+        ItmSchedulers.initForTests()
+        interactor = GetProductDetailsInteractor(repository, userProfile)
+    }
+
+    @Test
+    fun should_get_an_error_when_store_is_not_set() {
+        // Given
+        given(userProfile.getDriveStore()).willReturn(null)
+
+        // When
+        val test = interactor.get(product).test()
+
+        // Then
+        test.assertError(IllegalStateException::class.java)
+    }
+
+    @Test
+    fun should_defer_to_repository_when_both_account_store_and_externalId_are_set() {
+        // Given
+        val productDetails = deepMock<ProductDetails>()
+        val myProduct = product.copy(ean13 = "myProductId")
+        given(userProfile.getDriveStore()).willReturn(store.copy(id = "myStoreId"))
+        given(repository.getProductDetails(eq("myStoreId"), eq("myProductId")))
+                .willReturn(Single.just(productDetails))
+
+        // When
+        val test = interactor.get(myProduct).test()
+
+        // Then
+        test.assertNoErrors()
+                .assertComplete()
+                .assertValueAt(0) { it === productDetails }
+    }
+}

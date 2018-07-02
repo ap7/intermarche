@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui.utils.databinding
 
 import android.databinding.BindingAdapter
+import android.support.annotation.ColorRes
+import android.support.v4.content.res.ResourcesCompat
 import android.view.View
 import timber.log.Timber
 
@@ -25,3 +27,7 @@ fun setVisible(view: View, visible: Boolean?, whenNotVisible: String?) {
         else -> throw IllegalStateException("Unknown visibility $whenNotVisible")
     }
 }
+
+@BindingAdapter("backgroundColorRes")
+fun setBackgroundColor(view: View, @ColorRes color: Int) =
+        view.setBackgroundColor(ResourcesCompat.getColor(view.resources, color, null))

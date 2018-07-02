@@ -32,6 +32,7 @@ import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamilyFragment
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
@@ -98,6 +99,7 @@ interface AppComponent {
     fun inject(activity: AccountBetaQuestionsActivity)
     fun inject(fragment: AccountEditShippingAddressMainFragment)
     fun inject(fragment: AccountEditShippingAddressRestrictZipcodeFragment)
+    fun inject(activity: ProductDetailsActivity)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

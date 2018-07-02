@@ -8,6 +8,7 @@ import android.support.constraint.ConstraintSet
 import android.support.transition.TransitionManager
 import android.util.AttributeSet
 import android.view.View
+import android.widget.Button
 import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
@@ -30,19 +31,22 @@ import kotlin.properties.Delegates
 
 class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
 
-    private val descriptionTextView by bindView<TextView>(R.id.search_result_cell_description)
-    private val conditioningTextView by bindView<TextView>(R.id.search_result_cell_conditioning)
-    private val priceTextView by bindView<TextView>(R.id.search_result_cell_price)
-    private val originPriceTextView by bindView<TextView>(R.id.search_result_cell_origin_price)
-    private val volumePriceTextView by bindView<TextView>(R.id.search_result_cell_volume_price)
-    private val imageView by bindView<ImageView>(R.id.search_result_cell_image)
-    private val shoppingCartView by bindView<ImageButton>(R.id.search_result_cell_cart_button)
-    private val quantityTextView by bindView<TextView>(R.id.search_result_cell_quantity)
-    private val volumeTextView by bindView<TextView>(R.id.search_result_cell_volume)
-    private val unavailableProductTextView by bindView<TextView>(R.id.search_result_cell_unavailable_product)
-    private val closeQuickView by bindView<ImageView>(R.id.search_result_cell_quickview_close)
-    private val benefitView by bindView<BenefitView>(R.id.search_result_cell_benefit)
-    private val benefitDescriptionView by bindView<TextView>(R.id.search_result_cell_benefit_description)
+    /* *********************************************
+     * Views are public for sharedElements needs
+     * *********************************************/
+    val descriptionTextView by bindView<TextView>(R.id.search_result_cell_description)
+    val conditioningTextView by bindView<TextView>(R.id.search_result_cell_conditioning)
+    val priceTextView by bindView<TextView>(R.id.search_result_cell_price)
+    val originPriceTextView by bindView<TextView>(R.id.search_result_cell_origin_price)
+    val volumePriceTextView by bindView<TextView>(R.id.search_result_cell_volume_price)
+    val imageView by bindView<ImageView>(R.id.search_result_cell_image)
+    val shoppingCartView by bindView<ImageButton>(R.id.search_result_cell_cart_button)
+    val quantityTextView by bindView<Button>(R.id.search_result_cell_quantity)
+    val volumeTextView by bindView<TextView>(R.id.search_result_cell_volume)
+    val unavailableProductTextView by bindView<TextView>(R.id.search_result_cell_unavailable_product)
+    val closeQuickView by bindView<ImageView>(R.id.search_result_cell_quickview_close)
+    val benefitView by bindView<BenefitView>(R.id.search_result_cell_benefit)
+    val benefitDescriptionView by bindView<TextView>(R.id.search_result_cell_benefit_description)
 
     private var listener: ProductClickListener? = null
 
@@ -78,15 +82,19 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             tag = this
             this@ProductCellLayout.quantity = quantity
             descriptionTextView.text = description
+            descriptionTextView.transitionName = transitionName(model, R.string.shared_elt_description)
             conditioningTextView.text = product.conditioning
             priceTextView.text = price
+            priceTextView.transitionName = transitionName(model, R.string.shared_elt_price)
             volumePriceTextView.text = pricePerUnit
+            volumePriceTextView.transitionName = transitionName(model, R.string.shared_elt_volume_price)
             product.toVolumeLabel()?.let {
                 volumeTextView.apply {
                     text = it
                     show()
                 }
             } ?: volumeTextView.hide()
+            volumeTextView.transitionName = transitionName(model, R.string.shared_elt_volume)
 
             originPriceTextView.apply {
                 priceOrigin?.let {
@@ -94,12 +102,17 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     show()
                 } ?: go()
             }
+            originPriceTextView.transitionName = transitionName(model, R.string.shared_elt_origin_price)
+
             priceTextView.setTextColor(context.getColorCompat(if (benefit == null) R.color.text_black else R.color.intermarche_basket_red))
             this@ProductCellLayout.isExpanded = isExpanded
             this@ProductCellLayout.quantity = quantity
             val isProductAvailable = product.isAvailable
             setProductAvailable(this, isProductAvailable)
-            imageView.apply { product.imageUrl.let { if (isProductAvailable) loadUrl(it) else loadUrl(it, ImageOption.disabled()) } }
+            imageView.apply {
+                product.imageUrl.let { if (isProductAvailable) loadUrl(it) else loadUrl(it, ImageOption.disabled()) }
+                transitionName = transitionName(model, R.string.shared_elt_product_image)
+            }
             closeQuickView.setOnClickListener {
                 listener?.onQuickViewClose(this)
             }
@@ -108,7 +121,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 if (!this@ProductCellLayout.isExpanded) {
                     listener?.onQuickViewOpen(this)
                 } else {
-                    //TODO Open product details
+                    listener?.onShowDetails(this.product)
                 }
             }
             benefitView.apply {
@@ -118,6 +131,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     bindBenefit(benefit)
                     show()
                 }
+                transitionName = transitionName(model, R.string.shared_elt_benefit)
             }
             benefitDescriptionView.apply {
                 text = benefitDescription
@@ -130,6 +144,8 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
 
     }
+
+    private fun transitionName(model: Model, resId: Int) = "${this.resources.getString(resId)}_${model.product.ean13}"
 
     private fun collapse() {
         closeQuickView.go()
@@ -219,6 +235,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         fun onQuickViewClose(model: Model)
         fun onShoppingCartClick(view: ProductCellLayout, model: Model)
         fun onShoppingCartQuantityClick(view: ProductCellLayout, model: Model)
+        fun onShowDetails(product: Product)
     }
 
     data class Model(val product: Product,

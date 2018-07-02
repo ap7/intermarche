@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        tools:showIn="@layout/product_details_activity">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel"/>
+    </data>
+
+    <android.support.constraint.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/value_8dp"
+        android:paddingBottom="@dimen/value_8dp"
+        android:paddingStart="@dimen/value_16dp"
+        android:paddingEnd="@dimen/value_16dp"
+        android:transitionGroup="false"
+        >
+
+        <ImageView
+            android:id="@+id/product_details_image"
+            imageUrl="@{model.imageUrl}"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/value_240dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@android:drawable/ic_menu_gallery"
+            android:transitionName="@string/shared_elt_product_image"
+            android:contentDescription="@{model.description}"
+            />
+
+        <TextView
+            android:id="@+id/product_details_volume"
+            style="@style/AppTheme.TextAppearence.ProductCell.Volume"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:background="@drawable/volume_textview_shape"
+            android:text="@{model.volume}"
+            app:layout_constraintBottom_toBottomOf="@+id/product_details_image"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:text="6x50cl"
+            android:transitionName="@string/shared_elt_volume"
+            />
+
+        <TextView
+            android:id="@+id/product_details_brand"
+            style="@style/AppTheme.TextAppearance.Title.H3"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:text="@{model.brand}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/product_details_image"
+            tools:text="Pâturages"
+            android:transitionName="@string/shared_elt_description"
+            />
+
+        <TextView
+            android:id="@+id/product_details_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@{model.description}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/product_details_brand"
+            tools:text="Lait demi-écrémé stérilisé UHT origine France"
+            />
+
+        <TextView
+            android:id="@+id/product_details_conditioning"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@{model.conditioning}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/product_details_name"
+            tools:text="La bouteille de 1 Litre"/>
+
+    </android.support.constraint.ConstraintLayout>
+
+</layout>

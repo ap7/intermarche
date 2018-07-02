@@ -17,12 +17,14 @@ import com.intermarche.moninter.tools.analytics.sendQuickViewOpenedFromFavourite
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -140,6 +142,12 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
 
         override fun onSelectStoreClick() {
             goTo(StoreLocatorActivity.createIntent(this@FavouriteActivity))
+        }
+
+        override fun onShowDetails(product: Product, productCellLayout: ProductCellLayout) {
+            val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this@FavouriteActivity, productCellLayout, toolbar!!)
+            this@FavouriteActivity.window.applyDefaultTransitions()
+            startActivity(ProductDetailsActivity.createIntent(this@FavouriteActivity, product), activityOptions.toBundle())
         }
     }
 }

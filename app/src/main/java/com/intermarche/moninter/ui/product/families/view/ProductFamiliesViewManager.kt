@@ -23,30 +23,37 @@ class ProductFamiliesViewManager(view: View,
                                  private val universe: ProductCategory) {
 
     private val tabs by view.bindView<TabLayout>(R.id.families_tabs)
-    private val viewPager by unsafeLazy { view.findViewById<ViewPager>(R.id.families_pager).apply { tabs.setupWithViewPager(this) } }
-    private var adapter = PagerAdapter(supportFragmentManager, shelf = shelf, universe = universe)
+    private val viewPager by unsafeLazy {
+        view.findViewById<ViewPager>(R.id.families_pager)
+                .apply {
+                    tabs.setupWithViewPager(this)
+                    addOnPageChangeListener(object : OnPageChangeListener {
+                        override fun onPageScrollStateChanged(state: Int) {
+                        }
+
+                        override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
+                        }
+
+                        override fun onPageSelected(position: Int) {
+                            tagManager.sendFamilyVisited(familiesAdapter.families[position].name)
+                        }
+                    })
+                }
+    }
+
+    private var familiesAdapter = PagerAdapter(supportFragmentManager, shelf = shelf, universe = universe)
     val currentFragment: ProductFamilyFragment?
-        get() = adapter.currentFragment
+        get() = familiesAdapter.currentFragment
 
     fun setFamilies(items: List<UiCategory>) {
+        if (items == familiesAdapter.families) return // Do not reload pager when nothing changed
+
         PagerAdapter(supportFragmentManager, items, shelf, universe).let {
-            adapter = it
+            familiesAdapter = it
             viewPager.adapter = it
         }
 
         tagManager.sendFamilyVisited(items[viewPager.currentItem].name)
-        viewPager.addOnPageChangeListener(object : OnPageChangeListener {
-            override fun onPageScrollStateChanged(state: Int) {
-            }
-
-            override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
-            }
-
-            override fun onPageSelected(position: Int) {
-                tagManager.sendFamilyVisited(items[position].name)
-            }
-        })
-
     }
 
 
@@ -56,7 +63,7 @@ class ProductFamiliesViewManager(view: View,
 
     private class PagerAdapter(
             fragmentManager: FragmentManager,
-            private val families: List<UiCategory> = listOf(),
+            val families: List<UiCategory> = listOf(),
             private val shelf: ProductCategory,
             private val universe: ProductCategory) : FragmentPagerAdapter(fragmentManager) {
 

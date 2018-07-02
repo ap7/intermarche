@@ -211,6 +211,8 @@
                   android:launchMode="singleTask"
                   android:theme="@style/AppTheme.NavigableActivity"/>
 
+        <activity android:name=".ui.product.details.ProductDetailsActivity"/>
+
         <activity android:name=".ui.store.shop.view.ShopActivity"
                   android:label=""
                   android:parentActivityName=".ui.home.view.HomeActivity"

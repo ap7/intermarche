@@ -17,7 +17,8 @@ class EmptyStateViewModel(val titleRes: Int,
                           val infoRes: Int? = null,
                           val actions: List<ActionViewModel> = emptyList(),
                           override val layout: Int = R.layout.commons_empty_state,
-                          override val variable: Int = BR.model) : AutobindedViewModel
+                          override val variable: Int = BR.model,
+                          val infoArgs: Array<Any?>? = null) : AutobindedViewModel
 
 /**
  * An action to be added to the emptyState view

@@ -178,6 +178,10 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
         viewModel.removeFilter(filter)
     }
 
+    override fun onShowDetails(product: Product, view: ProductCellLayout) {
+        delegate?.onShowDetails(product, view)
+    }
+
     /* ***************** */
     /*      Filters      */
     /* ***************** */
@@ -209,6 +213,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
         fun showQuantityPicker(product: Product)
         fun showFilters(data: Observable<State<Pair<List<UiFilterGroup>, Int>>>)
         fun showSort()
+        fun onShowDetails(product: Product, view: ProductCellLayout)
     }
 
 }

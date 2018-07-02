@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product.search
 
 import com.intermarche.moninter.data.network.product.ProductJson
+import com.intermarche.moninter.data.network.product.details.ProductDetailsJson
 import com.intermarche.moninter.data.network.product.shops.ShopJson
 import com.intermarche.moninter.data.network.product.shops.ShopsLightJson
 import io.reactivex.Single
@@ -32,4 +33,8 @@ interface ProductSearchApi {
                                @Path("categoryId") categoryId: String,
                                @Query("page") pageIndex: Int,
                                @Query("size") pageSize: Int): Single<ShopJson.CategoryJson>
+
+    @GET("produits/v2/pdvs/{storeId}/produits/{productId}")
+    fun productDetails(@Path("storeId") storeId: String,
+                       @Path("productId") productId: String): Single<ProductDetailsJson>
 }

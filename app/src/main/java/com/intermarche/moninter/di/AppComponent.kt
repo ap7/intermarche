@@ -17,6 +17,8 @@ import com.intermarche.moninter.ui.account.management.AccountOrdersActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
+import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressMainFragment
+import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressRestrictZipcodeFragment
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
@@ -30,6 +32,7 @@ import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.order.OrderDetailActivity
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamilyFragment
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
@@ -94,6 +97,9 @@ interface AppComponent {
     fun inject(activity: FeedbackActivity)
     fun inject(activity: AccountBetaActivity)
     fun inject(activity: AccountBetaQuestionsActivity)
+    fun inject(fragment: AccountEditShippingAddressMainFragment)
+    fun inject(fragment: AccountEditShippingAddressRestrictZipcodeFragment)
+    fun inject(activity: ProductDetailsActivity)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

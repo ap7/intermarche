@@ -45,6 +45,10 @@ class ProductListAdapter(private val context: Context,
                 override fun onShoppingCartClick(view: ProductCellLayout, model: ProductCellLayout.Model) {
                     itemClickListener.onShoppingCartClick(model)
                 }
+
+                override fun onShowDetails(product: Product) {
+                    itemClickListener.onShowDetails(product, holder.view)
+                }
             })
         }
     }
@@ -86,6 +90,7 @@ class ProductListAdapter(private val context: Context,
         fun onShoppingCartQuantityClick(model: ProductCellLayout.Model)
         fun onQuickViewOpen(position: Int, product: Product)
         fun onQuickViewClose(position: Int)
+        fun onShowDetails(product: Product, view: ProductCellLayout)
     }
 
 

@@ -2,6 +2,10 @@ package com.intermarche.moninter.ui.product
 
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.details.NutritionFacts
+import com.intermarche.moninter.domain.product.details.ProductDetails
+import com.intermarche.moninter.domain.product.details.ProductInfo
+import com.intermarche.moninter.domain.product.details.ProductOrigin
 
 class Data {
 
@@ -28,12 +32,37 @@ class Data {
                               benefits = emptyList(),
                               universeId = 12)
 
+        val productDetails = ProductDetails(
+                ProductInfo(
+                        ingredients = "Du lait, des oeufs, du boeuf",
+                        origin = ProductOrigin("Paris", "Nantes", "Boeuf", "France"),
+                        packaging = "Cellophane",
+                        producer = "M. Michu",
+                        allergens = listOf("oeufs", "lait"),
+                        legal = "Attention, peut contenir des traces de cornes.",
+                        notice = "Ouvrir la barquette. Manger.",
+                        advantages = "C'est bon le boeuf."
+                ),
+                NutritionFacts(
+                        energyKCal = 12,
+                        carbohydrates = "12g",
+                        fat = "12g",
+                        fibers = "12g",
+                        polyols = "12g",
+                        salt = "12g",
+                        protein = "12g",
+                        energyKJ = 34,
+                        starch = "12g",
+                        sugar = "12g"
+                )
+        )
+
         val itemsWithCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), price = 10.0, quantityIncrementCount = 3),
-                                                 ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = true), price = 10.0, quantityIncrementCount = 2),
-                                                 ShoppingCart.Item(product = product.copy(ean13 = "3", isCumbersome = false), price = 10.0, quantityIncrementCount = 4))
+                                         ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = true), price = 10.0, quantityIncrementCount = 2),
+                                         ShoppingCart.Item(product = product.copy(ean13 = "3", isCumbersome = false), price = 10.0, quantityIncrementCount = 4))
         val itemsWithoutCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), price = 10.0, quantityIncrementCount = 3),
-                                                    ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = false), price = 10.0, quantityIncrementCount = 2),
-                                                    ShoppingCart.Item(product = product.copy(ean13 = "3", isCumbersome = false), price = 10.0, quantityIncrementCount = 4))
+                                            ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = false), price = 10.0, quantityIncrementCount = 2),
+                                            ShoppingCart.Item(product = product.copy(ean13 = "3", isCumbersome = false), price = 10.0, quantityIncrementCount = 4))
     }
 
 }

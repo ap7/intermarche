@@ -15,7 +15,9 @@ fun <T> ObservableField<T>.observe(): io.reactivex.Observable<T> {
     }
     val callback: OnPropertyChangedCallback = object : OnPropertyChangedCallback() {
         override fun onPropertyChanged(sender: Observable, propertyId: Int) {
-            subject.onNext((sender as ObservableField<T>).get())
+            (sender as ObservableField<T>).get()?.let {
+                subject.onNext(it)
+            }
         }
     }
     addOnPropertyChangedCallback(callback)

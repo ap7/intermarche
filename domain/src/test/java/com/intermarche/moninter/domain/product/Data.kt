@@ -33,7 +33,8 @@ class Data {
                             privateData = "private data",
                             isCumbersome = false,
                             benefits = listOf(amountImmediateReduction),
-                            universeId = 12)
+                            universeId = 12,
+                            externalId = "externalId1")
 
     val pviProduct = Product(ean13 = "3571492480010",
                              brand = null,
@@ -52,5 +53,6 @@ class Data {
                              privateData = "private data",
                              isCumbersome = false,
                              benefits = emptyList(),
-                             universeId = 12)
+                             universeId = 12,
+                             externalId = "externalId2")
 }

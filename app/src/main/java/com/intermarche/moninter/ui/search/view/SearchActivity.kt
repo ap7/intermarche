@@ -24,6 +24,7 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.map
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
@@ -35,6 +36,7 @@ import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManag
 import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewManager
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
+import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
@@ -293,5 +295,11 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     override fun onFilterDelete(filter: Query.Filter) {
         viewModel.removeFilter(filter)
+    }
+
+    override fun onShowDetails(product: Product, view: ProductCellLayout) {
+        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
+        this.window.applyDefaultTransitions()
+        startActivity(ProductDetailsActivity.createIntent(this, product), activityOptions.toBundle())
     }
 }

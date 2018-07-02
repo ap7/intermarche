@@ -7,6 +7,8 @@ import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.toCellModel
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
 import org.junit.Before
 import org.junit.Test
@@ -196,7 +198,7 @@ class UsualProductViewModelTest {
                                           listener = listener,
                                           isExpanded = ObservableBoolean(false))
         //when
-        viewModel.onQuickViewOpen()
+        viewModel.onQuickViewOpen(mock())
         //then
         verify(listener, once()).onQuickViewOpen(productCellModel.product)
     }
@@ -221,7 +223,7 @@ class UsualProductViewModelTest {
                                           listener = listener,
                                           isExpanded = ObservableBoolean(false))
         //when
-        viewModel.onQuickViewOpen()
+        viewModel.onQuickViewOpen(mock())
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isTrue()
     }
@@ -234,7 +236,7 @@ class UsualProductViewModelTest {
                                           listener = listener,
                                           isExpanded = ObservableBoolean(false))
         //when
-        viewModel.onQuickViewOpen()
+        viewModel.onQuickViewOpen(mock())
         //then
         assertThat(viewModel.isBenefitDescriptionVisible.get()).isFalse()
     }
@@ -258,7 +260,7 @@ class UsualProductViewModelTest {
                                           listener = listener,
                                           isExpanded = ObservableBoolean(false))
         //when
-        viewModel.onQuickViewOpen()
+        viewModel.onQuickViewOpen(mock())
         //then
         assertThat(viewModel.isExpanded.get()).isTrue()
     }
@@ -275,5 +277,20 @@ class UsualProductViewModelTest {
         assertThat(viewModel.isExpanded.get()).isFalse()
     }
 
+    @Test
+    fun should_show_details_when_quickView_was_already_open() {
+        // Given
+        viewModel = UsualProductViewModel(cellModel = productCellModel,
+                                          listener = listener,
+                                          isExpanded = ObservableBoolean(false))
+        //when
+        viewModel.onQuickViewOpen(mock<ProductCellLayout>())
+        viewModel.onQuickViewOpen(mock<ProductCellLayout>())
+
+        //then
+        assertThat(viewModel.isExpanded.get()).isTrue()
+        verify(listener, once()).onQuickViewOpen(any())
+        verify(listener, once()).onShowDetails(any(), any())
+    }
 
 }

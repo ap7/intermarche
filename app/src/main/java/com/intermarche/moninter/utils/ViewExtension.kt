@@ -13,6 +13,7 @@ import android.support.design.widget.TextInputLayout
 import android.support.v7.widget.PopupMenu
 import android.support.v7.widget.Toolbar
 import android.text.Editable
+import android.util.Pair
 import android.view.LayoutInflater
 import android.view.MenuItem
 import android.view.View
@@ -344,3 +345,8 @@ fun RadioGroup.optionAt(index: Int) = getChildAt(index) as RadioButton
 fun Group.setOnClickListenerToViews(listener: () -> Unit) {
     referencedIds.forEach { rootView.findViewById<View>(it).setOnClickListener { listener() } }
 }
+
+/**
+ * Create an Android pair of this shared element with the given transitionName (for ActivityOptions)
+ */
+infix fun View.into(transitionName: String): Pair<View, String> = Pair.create(this, transitionName)

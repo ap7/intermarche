@@ -8,13 +8,17 @@ import android.os.Bundle
 import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
+import android.view.Menu
+import android.view.MenuItem
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.DeliveryShippingAddressesActivityBinding
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendShippingAddressSelectionView
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -26,6 +30,7 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
 
     companion object {
         const val EXTRA_CURRENT_CHOSEN_ADDRESS = "EXTRA_CURRENT_CHOSEN_ADDRESS"
+        const val REQUEST_CODE_CREATE = 1
 
         fun createIntent(source: Context, currentAddress: UserAddress?): Intent {
             return source.intentFor<SelectShippingAddressActivity>().apply {
@@ -60,6 +65,29 @@ class SelectShippingAddressActivity : BaseActivity(R.layout.delivery_shipping_ad
         bindings.viewModel = viewModel
 
         tagManager.sendShippingAddressSelectionView()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (resultCode != Activity.RESULT_OK) return
+
+        when (requestCode) {
+            REQUEST_CODE_CREATE -> finish()
+        }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.select_shipping_address, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean = when (item.itemId) {
+        R.id.create_address -> onCreateAddress().let { true }
+        else -> super.onOptionsItemSelected(item)
+    }
+
+    private fun onCreateAddress() {
+        goTo(AccountEditShippingAddressActivity.createIntent(this, markAsFavorite = true, restrictToCurrentStore = true), REQUEST_CODE_CREATE)
     }
 
     override fun onSupportNavigateUp(): Boolean = finish().let { return true }

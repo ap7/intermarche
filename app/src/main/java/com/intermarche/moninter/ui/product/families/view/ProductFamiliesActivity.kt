@@ -13,14 +13,17 @@ import com.intermarche.moninter.tools.analytics.sendShelfVisited
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.map
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
 import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewManager
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.shared.views.product.sort.SortOrderDrawerManager
+import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
@@ -147,5 +150,15 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     override fun showSort() {
         sortDrawerManager.openDrawer()
     }
+
+    /* ****************************************
+     * Details
+     * ****************************************/
+    override fun onShowDetails(product: Product, view: ProductCellLayout) {
+        val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this, view, toolbar!!)
+        this.window.applyDefaultTransitions()
+        startActivity(ProductDetailsActivity.createIntent(this, product), activityOptions.toBundle())
+    }
+
 
 }

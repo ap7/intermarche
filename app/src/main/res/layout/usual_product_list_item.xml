@@ -21,7 +21,9 @@
         android:onClick="@{model::onQuickViewOpen}"
         android:paddingBottom="@dimen/value_8dp"
         android:paddingEnd="@dimen/value_8dp"
-        android:paddingStart="@dimen/value_8dp">
+        android:paddingStart="@dimen/value_8dp"
+        android:clipChildren="false"
+        android:transitionGroup="false">
 
 
         <!-- Close Quick View -->
@@ -43,7 +45,8 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/ic_close"
-            tools:visibility="visible"/>
+            tools:visibility="visible"
+            />
 
 
         <!-- IMAGE -->
@@ -60,7 +63,8 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/search_result_cell_quickview_close"
             app:layout_goneMarginTop="10dp"
-            tools:src="@android:drawable/ic_menu_gallery"/>
+            tools:src="@android:drawable/ic_menu_gallery"
+            android:transitionName="@{model.transitionName(@string/shared_elt_product_image)}"/>
 
         <!-- Volume -->
         <TextView
@@ -73,7 +77,8 @@
             android:text="@{model.volume}"
             app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
             app:layout_constraintEnd_toEndOf="@+id/search_result_cell_image_ver_guideline"
-            tools:text="6x50cl"/>
+            tools:text="6x50cl"
+            android:transitionName="@{model.transitionName(@string/shared_elt_volume)}"/>
 
 
         <!-- DESCRIPTION -->
@@ -104,7 +109,8 @@
             app:layout_constraintEnd_toEndOf="@+id/search_result_cell_description"
             app:layout_constraintStart_toStartOf="@+id/search_result_cell_description"
             app:layout_constraintTop_toBottomOf="@+id/search_result_cell_description"
-            tools:text="La barquette de 100g"/>
+            tools:text="La barquette de 100g"
+            android:transitionName="@{model.transitionName(@string/shared_elt_packaging)}"/>
 
         <!-- Voir plus... -->
         <TextView android:id="@+id/search_result_cell_more_details_cta"
@@ -123,6 +129,7 @@
                  layout="@layout/benefit_view"
                  bind:benefitView="@{model.cellModel.benefit}"
                  bind:hasBenefit="@{model.hasBenefit}"
+                 bind:transitionName="@{model.transitionName(@string/shared_elt_benefit)}"
                  tools:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
                  tools:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"/>
 
@@ -181,7 +188,7 @@
             tools:visibility="invisible"/>
 
         <!-- Shopping Cart Button / Quantity -->
-        <TextView
+        <Button
             android:id="@+id/search_result_cell_quantity"
             style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
             visible="@{model.isProductInCart}"

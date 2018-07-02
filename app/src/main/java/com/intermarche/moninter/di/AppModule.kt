@@ -67,6 +67,7 @@ import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
@@ -109,6 +110,7 @@ import com.intermarche.moninter.ui.favourite.UsualProductsViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.onboarding.OnboardingViewModel
 import com.intermarche.moninter.ui.order.OrderDetailViewModel
+import com.intermarche.moninter.ui.product.details.ProductDetailsViewModelFactory
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
@@ -627,8 +629,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService): LoyaltyViewModelFactory {
-        return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService)
+    fun provideLoyaltyViewModelFactory(loyaltyRepository: LoyaltyRepository, userProfile: UserProfile, accountService: AccountService, storeRepository: StoreRepository): LoyaltyViewModelFactory {
+        return LoyaltyViewModelFactory(loyaltyRepository, userProfile, accountService, storeRepository)
     }
 
 
@@ -644,11 +646,17 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideStorePasswordViewModelFactory(saveDriveStore: SaveUserDriveStoreInteractor, localPreferences: LocalPreferences, storeRepository: StoreRepository) : PrivateStorePasswordViewModelFactory {
+    fun provideStorePasswordViewModelFactory(saveDriveStore: SaveUserDriveStoreInteractor, localPreferences: LocalPreferences, storeRepository: StoreRepository): PrivateStorePasswordViewModelFactory {
         return PrivateStorePasswordViewModelFactory(saveDriveStore, localPreferences, storeRepository)
     }
 
     @Provides
     @Singleton
     fun provideAccountBetaQuestionsViewModelFactory(context: Context) = AccountBetaQuestionsViewModelFactory(context)
+
+    @Provides
+    @Singleton
+    fun provideProductDetailsViewModelFactory(userProfile: UserProfile, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor): ProductDetailsViewModelFactory {
+        return ProductDetailsViewModelFactory(userProfile, shoppingCart, productDetailsInteractor)
+    }
 }

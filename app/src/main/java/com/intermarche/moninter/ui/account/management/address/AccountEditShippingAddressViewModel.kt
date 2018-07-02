@@ -25,7 +25,8 @@ import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 
 class AccountEditShippingAddressViewModelFactory(private val countries: List<Country>, private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor, private val userAddressesRepository: UserAddressesRepository) {
-    fun supply(initialAddress: UserAddress?, forceFavorite: Boolean) = AccountEditShippingAddressViewModel(countries, upsertShippingAddressInteractor, userAddressesRepository, initialAddress, forceFavorite)
+    fun supply(initialAddress: UserAddress?, forceFavorite: Boolean, restrictToStore: Boolean = false) =
+            AccountEditShippingAddressViewModel(countries, upsertShippingAddressInteractor, userAddressesRepository, initialAddress, forceFavorite, restrictToStore)
 }
 
 /**
@@ -36,6 +37,7 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
                                           userAddressesRepository: UserAddressesRepository,
                                           private val initialAddress: UserAddress?,
                                           val forceFavorite: Boolean,
+                                          val restrictToStore: Boolean,
                                           val validator: FormValidator = FormValidator()) : ViewModel() {
 
     private val disposables = CompositeDisposable()
@@ -57,7 +59,7 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
     val mainAddress = ObservableField<String>(initialAddress?.addressInfo?.mainAddress)
     val postBox = ObservableField<String>(initialAddress?.addressInfo?.postBox)
 
-    val cityViewModel = EditCityViewModel(userAddressesRepository).apply {
+    val cityViewModel = EditCityViewModel(userAddressesRepository, restrictToStore).apply {
         zipCode.set(initialAddress?.addressInfo?.zipCode)
         city.set(initialAddress?.addressInfo?.cityName)
     }
@@ -86,6 +88,10 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
         } else {
             Either(false, R.string.signup_error_field_required)
         }
+    }
+
+    fun onEditRestrictedPart() {
+        listener?.onEditRestrictedPart()
     }
 
     /**
@@ -144,6 +150,7 @@ class AccountEditShippingAddressViewModel(private val countries: List<Country>,
     interface Listener {
         fun onAddressSaved()
         fun onSaveFailed(throwable: Throwable)
+        fun onEditRestrictedPart()
     }
 
     override fun onCleared() {

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:bind="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.product.details.ProductDetailsViewModel"/>
+    </data>
+
+
+    <android.support.design.widget.CoordinatorLayout
+        android:id="@+id/product_details_activity"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:transitionGroup="false">
+
+        <android.support.design.widget.AppBarLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            android:transitionGroup="false">
+
+            <android.support.v7.widget.Toolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:transitionName="@string/shared_elt_toolbar"
+                android:transitionGroup="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical|end"
+                    android:orientation="horizontal">
+
+                    <!-- View (fake one to fill space and push search and shopping cart to right) -->
+                    <android.support.v4.widget.Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1.0"/>
+                    <!-- Search View -->
+                    <ImageButton
+                        android:layout_width="@dimen/value_40dp"
+                        android:layout_height="@dimen/value_40dp"
+                        android:layout_gravity="center"
+                        android:background="?attr/actionBarItemBackground"
+                        android:contentDescription="@string/search"
+                        android:onClick="@{() -> model.onSearch()}"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_search"/>
+                    <!-- Shopping Cart -->
+                    <include
+                        layout="@layout/toolbar_shopping_cart_summary"
+                        bind:onClick="@{() -> model.onGotoShoppingCart()}"
+                        bind:shoppingCartInfo="@{model.shoppingCartInfo}"/>
+
+                </LinearLayout>
+            </android.support.v7.widget.Toolbar>
+        </android.support.design.widget.AppBarLayout>
+
+        <android.support.v4.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            android:transitionGroup="false"
+            android:clipChildren="false">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:divider="@drawable/divider_grey"
+                android:orientation="vertical"
+                android:showDividers="middle"
+                android:clipChildren="false"
+                android:transitionGroup="false">
+
+                <include
+                    layout="@layout/product_details_header"
+                    bind:model="@{model}"/>
+
+                <include
+                    layout="@layout/product_details_price_and_add"
+                    bind:model="@{model}"/>
+
+                <TextView
+                    visible="@{model.hasBenefit}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="@dimen/value_8dp"
+                    android:paddingEnd="@dimen/value_16dp"
+                    android:paddingStart="@dimen/value_16dp"
+                    android:paddingTop="@dimen/value_8dp"
+                    android:text="@{model.getBenefitConditions(context)}"
+                    tools:text="-60% sur le 2ème : pour la livraison d'un produit avant le 1 janvier 1970"
+                    />
+
+                <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+                    style="@style/AppTheme.Progress.Horizontal"
+                    visible="@{model.isLoading}"
+                    android:indeterminate="true"
+                    android:transitionGroup="false"/>
+
+                <Button
+                    style="@style/AppTheme.Button.Borderless.Toggler"
+                    toggleView="@{productDetailsInfoContainer}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_help"
+                    android:paddingBottom="@dimen/value_8dp"
+                    android:paddingEnd="@dimen/value_16dp"
+                    android:paddingStart="@dimen/value_16dp"
+                    android:paddingTop="@dimen/value_8dp"
+                    android:text="@string/information"
+                    visible="@{model.productInfo != null}"
+                    />
+
+                <FrameLayout
+                    android:id="@+id/product_details_info_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone">
+                    <!-- Wrapper to enable toggle on/off -->
+                    <include
+                        layout="@layout/product_details_info"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        bind:model="@{model.productInfo}"
+                        />
+                </FrameLayout>
+
+                <Button
+                    style="@style/AppTheme.Button.Borderless.Toggler"
+                    toggleView="@{productDetailsNutritionContainer}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawableStart="@drawable/ic_restaurant"
+                    android:paddingBottom="@dimen/value_8dp"
+                    android:paddingEnd="@dimen/value_16dp"
+                    android:paddingStart="@dimen/value_16dp"
+                    android:paddingTop="@dimen/value_8dp"
+                    android:text="@string/product_details_nutrition_facts"
+                    visible="@{model.nutritionFacts != null}"
+                    />
+
+                <LinearLayout
+                    android:id="@+id/product_details_nutrition_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    autobind="@{model.nutritionFacts.facts}"/>
+
+            </LinearLayout>
+
+
+        </android.support.v4.widget.NestedScrollView>
+    </android.support.design.widget.CoordinatorLayout>
+</layout>

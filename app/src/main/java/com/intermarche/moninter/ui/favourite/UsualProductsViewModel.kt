@@ -70,6 +70,7 @@ class UsualProductsViewModel(
         fun onSignUpClick()
         fun onStartShoppingClick()
         fun onSelectStoreClick()
+        fun onShowDetails(product: Product, productCellLayout: ProductCellLayout)
     }
 
     //================================================
@@ -310,9 +311,14 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
         listener?.onShoppingCartClick(cellModel)
     }
 
-    fun onQuickViewOpen(view: View? = null) {
-        listener?.onQuickViewOpen(cellModel.product)
-        isExpanded.set(true)
+    fun onQuickViewOpen(view: View) {
+        val wasExpanded = isExpanded.get()
+        if (wasExpanded) {
+            listener?.onShowDetails(cellModel.product, view as ProductCellLayout)
+        } else {
+            listener?.onQuickViewOpen(cellModel.product)
+            isExpanded.set(true)
+        }
         isBenefitDescriptionVisible.set(!cellModel.benefitDescription.isNullOrBlank())
     }
 
@@ -323,6 +329,7 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
         isBenefitDescriptionVisible.set(false)
     }
 
+    fun transitionName(baseName: String) = "${baseName}_${cellModel.product.ean13}"
 }
 
 class UsualProductsViewModelFactory(private val resources: AndroidResources,

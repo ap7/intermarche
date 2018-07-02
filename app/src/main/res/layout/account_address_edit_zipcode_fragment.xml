@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+    >
+
+    <data>
+
+        <variable
+            name="cityViewModel"
+            type="com.intermarche.moninter.ui.account.management.address.EditCityViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:clipChildren="false"
+        android:transitionGroup="false">
+
+        <TextView
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/off_white"
+            android:paddingEnd="@dimen/value_16dp"
+            android:paddingStart="@dimen/value_16dp"
+            android:paddingTop="@dimen/value_16dp"
+            android:text="@string/account_address_edit_check_zipcode_title"
+            />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/off_white"
+            android:paddingBottom="@dimen/value_16dp"
+            android:paddingEnd="@dimen/value_16dp"
+            android:paddingStart="@dimen/value_16dp"
+            android:paddingTop="@dimen/value_8dp"
+            android:text="@string/account_address_edit_check_zipcode_info"
+            />
+
+        <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+            style="@style/AppTheme.Progress.Horizontal"
+            visible="@{cityViewModel.isLoading()}"
+            whenNotVisible="invisible"
+            android:indeterminate="true"
+            />
+
+        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+            android:id="@+id/account_address_edit_zipcode"
+            android:transitionName="@string/shared_elt_zipcode"
+            android:transitionGroup="true"
+            errorRes="@{cityViewModel.error}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/value_16dp"
+            android:paddingEnd="@dimen/value_16dp"
+            android:paddingStart="@dimen/value_16dp"
+            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+            app:isRequired="true"
+            android:layout_marginTop="@dimen/value_8dp"
+            >
+
+            <android.support.design.widget.TextInputEditText
+                style="@style/AppTheme.TextAppearance.EditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/account_address_edit_zipcode"
+                android:inputType="number"
+                android:text="@={cityViewModel.zipCode}"
+                />
+
+        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+        <com.intermarche.moninter.ui.shared.views.OptionalSpinner
+            fieldValidator="@{cityViewModel.cityValidator}"
+            possibleValues="@{cityViewModel.cities}"
+            selectedValue="@={cityViewModel.city}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_16dp"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:enabled="@{!cityViewModel.cities.isEmpty()}"
+            android:hint="@string/account_address_edit_city"
+            app:isEmptyAllowed="true"
+            app:isRequired="true"
+            android:id="@+id/account_address_edit_city"
+            android:transitionName="@string/shared_elt_city"
+            android:transitionGroup="true"
+            />
+
+        <TextView
+            style="@style/AppTheme.TextAppearance.Warning"
+            textRes="@{cityViewModel.cityError}"
+            visible="@{cityViewModel.cityError != 0}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/value_8dp"
+            tools:text="Cette adresse n'est pas desservie"
+            />
+
+        <Button
+            style="@style/AppTheme.Button.Borderless"
+            visible="@{cityViewModel.error != 0}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> cityViewModel.retry()}"
+            android:text="@string/retry"/>
+
+    </LinearLayout>
+</layout>

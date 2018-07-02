@@ -17,6 +17,7 @@ import com.intermarche.moninter.data.network.order.NetworkOrdersPlacedRepository
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.product.category.NetworkProductCategoryRepository
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
+import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository
 import com.intermarche.moninter.data.network.product.search.NetworkProductSearchRepository
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.data.network.product.shops.NetworkShopRepository
@@ -31,6 +32,7 @@ import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
@@ -105,6 +107,12 @@ class DataModule {
     @Provides
     fun provideProductRepository(productSearchApi: ProductSearchApi): ProductSearchRepository {
         return NetworkProductSearchRepository(productSearchApi)
+    }
+
+    @Provides
+    @Singleton
+    fun provideProductDetailsRepository(productSearchApi: ProductSearchApi): ProductDetailsRepository {
+        return NetworkProductDetailsRepository(productSearchApi)
     }
 
     @Provides

@@ -61,4 +61,9 @@
             tools:visibility="visible"/>
 
     </android.support.design.widget.CoordinatorLayout>
+
+    <FrameLayout
+        android:id="@+id/product_replacement_drawer"
+        android:layout_width="@dimen/navigation_drawer_width"
+        android:layout_height="match_parent"/>
 </android.support.v4.widget.DrawerLayout>

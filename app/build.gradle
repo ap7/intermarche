@@ -11,7 +11,7 @@ ext.versionMajor = 0
 ext.versionMinor = 26
 ext.versionPatch = 1
 ext.versionClassifier = ""
-ext.appName = "Mon Inter"
+ext.appName = "Intermarché"
 
 /* API KEYS */
 def batch_dev_api_key = "DEV5A1EDD91B80E843DB02FADD7E0F"
@@ -60,6 +60,21 @@ android {
 
         multiDexEnabled true
     }
+    signingConfigs {
+        debug {
+            storeFile file("$rootDir/red-android-debug.keystore")
+            storePassword "red123"
+            keyAlias "red-android-debug"
+            keyPassword "red123"
+            ext.versionClassifier = "latest"
+        }
+        release {
+            storeFile file(String.valueOf(System.getenv("RED_KEYSTORE_PATH")))
+            storePassword System.getenv("RED_KEYSTORE_PASSWORD")
+            keyAlias System.getenv("RED_KEY_ALIAS")
+            keyPassword System.getenv("RED_KEY_PASSWORD")
+        }
+    }
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
@@ -101,6 +116,8 @@ android {
         }
 
         release {
+            signingConfig signingConfigs.debug
+
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
 
@@ -108,21 +125,6 @@ android {
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "false"
-        }
-    }
-    signingConfigs {
-        debug {
-            storeFile file("$rootDir/red-android-debug.keystore")
-            storePassword "red123"
-            keyAlias "red-android-debug"
-            keyPassword "red123"
-            ext.versionClassifier = "latest"
-        }
-        release {
-            keyAlias "red-android-debug"
-            keyPassword "red123"
-            storeFile file("$rootDir/red-android-debug.keystore")
-            storePassword "red123"
         }
     }
 
@@ -242,14 +244,6 @@ appaloosaDeploy{
             groupsName 'red.mobile.dev'
         }
     }
-}
-
-def shouldApplyReleaseConfig = project.gradle.startParameter.taskNames.any {
-    it.endsWith("signingReport") || it.endsWith("assemble") || it.toLowerCase().contains("release")
-}
-if (shouldApplyReleaseConfig) {
-    println "Applying Release signing configuration"
-    apply from: "$rootDir/signingConfigRelease.gradle"
 }
 
 private String generateVersionName() {

@@ -994,5 +994,6 @@ VOTRE CARTE</item>
     <string name="product_replace_empty_body">Qu\'est-ce qui vous ferait plaisir ?</string>
     <string name="product_replace_cta_shelf">Voir le rayon</string>
     <string name="product_replace_cta_no_replacement">Ne pas remplacer</string>
+    <string name="product_replace_success">Votre produit a été remplacé. Nous vous invitons à vérifier votre panier.</string>
 
 </resources>

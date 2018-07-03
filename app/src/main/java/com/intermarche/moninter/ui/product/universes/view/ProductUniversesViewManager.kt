@@ -80,11 +80,7 @@ class ProductUniversesViewManager(view: View,
 
     class PromotionItemView(override val view: View,
                             private val onClick: (UiShop) -> Unit) : ViewHolderDelegate<UiShop> {
-        private val nameView by unsafeLazy {
-            view.findViewById<TextView>(R.id.universe_name).apply {
-                setTextColor(context.getColorCompat(R.color.intermarche_red))
-            }
-        }
+        private val nameView by view.bindView<TextView>(R.id.universe_name)
         private val imageView by view.bindView<ImageView>(R.id.universe_image)
 
         override fun bindItem(item: UiShop) {

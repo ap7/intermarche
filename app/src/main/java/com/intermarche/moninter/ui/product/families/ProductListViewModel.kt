@@ -9,7 +9,6 @@ import com.intermarche.moninter.core.update
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
@@ -50,8 +49,8 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
 
     private val queryParams = BehaviorRelay.createDefault<QueryParams>(QueryParams.INVALID).also {
         it.filter { it.isValid }
-                .map { (page, filters, sort, category) ->
-                    Query(categoryId = category!!.id,
+                .map { (page, filters, sort, categoryId) ->
+                    Query(categoryId = categoryId,
                           pageIndex = page,
                           sortCriteria = sort.criteria,
                           sortOrder = sort.order,
@@ -82,9 +81,9 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
 
     private val retry = PublishRelay.create<Unit>()
 
-    fun setCategory(category: ProductCategory) {
-        if (category != queryParams.value.category) {
-            queryParams.accept(QueryParams(category = category))
+    fun setCategory(categoryId: Int) {
+        if (categoryId != queryParams.value.categoryId) {
+            queryParams.accept(QueryParams(categoryId = categoryId))
         }
     }
 
@@ -106,9 +105,9 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
 private data class QueryParams(val page: Int = 1,
                                val filters: List<Query.Filter> = emptyList(),
                                val sort: Sort = Sort.DEFAULT,
-                               val category: ProductCategory? = null) {
+                               val categoryId: Int? = null) {
 
-    val isValid: Boolean = category != null
+    val isValid: Boolean = categoryId != null
 
     companion object {
         val INVALID = QueryParams()

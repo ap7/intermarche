@@ -58,12 +58,15 @@
             style="@style/AppTheme.Progress.Horizontal"
             android:indeterminate="true"
             android:visibility="invisible"
-            tools:visibility="visible"/>
+            tools:visibility="visible"
+            app:layout_anchor="@id/toolbar"
+            app:layout_anchorGravity="bottom"/>
 
     </android.support.design.widget.CoordinatorLayout>
 
-    <FrameLayout
-        android:id="@+id/product_replacement_drawer"
-        android:layout_width="@dimen/navigation_drawer_width"
-        android:layout_height="match_parent"/>
+    <FrameLayout android:id="@+id/product_replacement_drawer"
+                 android:layout_width="@dimen/navigation_drawer_width"
+                 android:layout_height="match_parent"
+                 android:layout_gravity="end"
+                 android:background="@color/white"/>
 </android.support.v4.widget.DrawerLayout>

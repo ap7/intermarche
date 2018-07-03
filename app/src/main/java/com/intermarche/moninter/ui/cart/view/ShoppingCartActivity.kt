@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.cart.view
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.view.Menu
@@ -14,7 +15,6 @@ import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
@@ -52,6 +52,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     companion object {
         private const val AUTH_REQUEST_CODE = 150
         private const val CHECKOUT_REQUEST_CODE = 160
+        private const val REPLACE_REQUEST_CODE = 170
         private const val COMPLETE_FORM_REQUEST_CODE = 15
         fun createIntent(source: Activity) = source.intentFor<ShoppingCartActivity>()
     }
@@ -111,6 +112,14 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                     }
 
                 }
+
+            REPLACE_REQUEST_CODE -> {
+                if (resultCode != Activity.RESULT_OK) return
+                data!!.let {
+                    val newProduct = it.getParcelableExtra<Product>(ProductReplacementActivity.ARG_NEW_PRODUCT)
+                    view.scrollToProduct(newProduct.ean13)
+                }
+            }
 
             COMPLETE_FORM_REQUEST_CODE -> {
                 if (resultCode == Activity.RESULT_OK) {
@@ -285,10 +294,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     private fun replaceProduct(shoppingCartItem: ShoppingCart.Item) {
-        goTo(ProductReplacementActivity.createIntent(this,
-                                                     ProductCategory(shoppingCartItem.product.familyId, "family", null, 30, true),
-                                                     ProductCategory(shoppingCartItem.product.shelveId, "shelf", null, 30, true),
-                                                     ProductCategory(shoppingCartItem.product.universeId, "universe", null, 30, true)))
+        goTo(ProductReplacementActivity.createIntent(this, shoppingCartItem.product), REPLACE_REQUEST_CODE)
     }
 
     /* ******************* */

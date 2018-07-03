@@ -9,13 +9,13 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.core.product.toSelectedFilters
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendAddToCartFromUniverses
 import com.intermarche.moninter.tools.analytics.sendFilterTypesUsage
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.State
@@ -23,9 +23,9 @@ import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
+import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
-import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FilterDrawerManager
 import com.intermarche.moninter.ui.shared.views.product.filter.SearchFilterViewManager
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
@@ -40,18 +40,15 @@ import io.reactivex.subjects.BehaviorSubject
 import kotlinx.android.synthetic.main.product_replacement_activity.*
 import javax.inject.Inject
 
-class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_activity), ProductListViewManager.Callbacks {
+class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_activity), ProductListViewManager.Callbacks, QuantityPickerDialog.OnDialogInteractionListener {
 
     companion object {
-        private const val ARG_FAMILY_CATEGORY = "x-family-category"
-        private const val ARG_UNIVERSE_CATEGORY = "x-universe-category"
-        private const val ARG_SHELF_CATEGORY = "x-shelf-category"
+        private const val ARG_REPLACED_PRODUCT = "x-replaced_product"
+        const val ARG_NEW_PRODUCT = "x-new-product"
 
-        fun createIntent(source: Activity, category: ProductCategory, shelf: ProductCategory, universe: ProductCategory): Intent {
+        fun createIntent(source: Activity, product: Product): Intent {
             return source.intentFor<ProductReplacementActivity>().apply {
-                putExtra(ARG_FAMILY_CATEGORY, category)
-                putExtra(ARG_SHELF_CATEGORY, shelf)
-                putExtra(ARG_UNIVERSE_CATEGORY, universe)
+                putExtra(ARG_REPLACED_PRODUCT, product)
             }
         }
     }
@@ -63,9 +60,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
 
     private val filterData = BehaviorSubject.create<State<Pair<List<UiFilterGroup>, Int>>>()
 
-    private lateinit var family: ProductCategory
-    private lateinit var shelf: ProductCategory
-    private lateinit var universe: ProductCategory
+    private lateinit var replacedProduct: Product
 
     private val recyclerView by bindView<RecyclerView>(R.id.product_list_recyclerview)
 
@@ -74,8 +69,10 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         FilterDrawerManager(navigable_drawer_layout, product_replacement_drawer, ::applyFilters)
     }
 
-    private val sortManager = SortOrderDrawerManager(navigable_drawer_layout, product_replacement_drawer).apply {
-        onSortChangedListener = ::applySort
+    private val sortManager by unsafeLazy {
+        SortOrderDrawerManager(navigable_drawer_layout, product_replacement_drawer).apply {
+            onSortChangedListener = ::applySort
+        }
     }
 
     private var dialog: AlertDialog? = null
@@ -90,9 +87,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
 
         injector.appComponent().inject(this)
 
-        family = intent.getParcelableExtra(ARG_FAMILY_CATEGORY)
-        shelf = intent.getParcelableExtra(ARG_SHELF_CATEGORY)
-        universe = intent.getParcelableExtra(ARG_UNIVERSE_CATEGORY)
+        replacedProduct = intent.getParcelableExtra(ARG_REPLACED_PRODUCT)
 
         productListViewManager = ProductListViewManager(recyclerView,
                                                         findViewById(id.product_list_emptyview),
@@ -122,7 +117,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
                         state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
                     }
                 }
-        viewModel.setCategory(family)
+        viewModel.setCategory(replacedProduct.familyId)
     }
 
     override fun onPause() {
@@ -138,23 +133,25 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     /* ***************** */
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
-        dialog = addToShoppingCart(model.product) { quantity ->
-            viewModel.addOrUpdateShoppingCart(model.product, quantity)
-        }
-        tagManager.sendAddToCartFromUniverses(product = model.product,
-                                              familyName = family.name,
-                                              shelfName = shelf.name,
-                                              universeName = universe.name
-        )
+        QuantityPickerDialog.show(this, model.product, model.quantity)
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
-        viewModel.addOrUpdateShoppingCart(model.product, model.quantity)
-        tagManager.sendAddToCartFromUniverses(product = model.product,
-                                              familyName = family.name,
-                                              shelfName = shelf.name,
-                                              universeName = universe.name
-        )
+        QuantityPickerDialog.show(this, model.product, model.quantity)
+    }
+
+    /* *********************************************
+     * Quantity picker callbacks
+     * *********************************************/
+    override fun onQuantityItemPicked(product: Product, newQuantity: Int, oldQuantity: Int) {
+        if (newQuantity == oldQuantity) return
+
+        viewModel.addOrUpdateShoppingCart(product, newQuantity)
+        viewModel.addOrUpdateShoppingCart(replacedProduct, 0)
+        setResult(Activity.RESULT_OK, Intent().apply {
+            putExtra(ARG_NEW_PRODUCT, product)
+        })
+        finish()
     }
 
     /* ***************** */
@@ -181,11 +178,15 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         viewModel.removeFilter(filter)
     }
 
+    override fun onShowDetails(product: Product, view: ProductCellLayout) {
+        // No. Do not go to details.
+    }
+
     /* ***************** */
     /*      Filters      */
     /* ***************** */
 
-    fun applyFilters(filters: List<UiFilterGroup>) {
+    private fun applyFilters(filters: List<UiFilterGroup>) {
         productListViewManager.onLoading()
         viewModel.setFilters(filters)
     }
@@ -200,7 +201,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
      * Sort
      * *********************************************/
 
-    fun applySort(sort: Sort) {
+    private fun applySort(sort: Sort) {
         productListViewManager.onLoading()
         viewModel.setSort(sort)
     }

@@ -76,6 +76,8 @@ class FilledCartView(private val view: RecyclerView,
         view.show(animated = true)
     }
 
+    private var deferredScrollTo: String? = null
+
     fun setData(shoppingCart: UiCart,
                 universes: List<UiUniverse>) {
         processList(shoppingCart, universes, view.context).let { list ->
@@ -84,6 +86,20 @@ class FilledCartView(private val view: RecyclerView,
                 setItems(list, notifyChanges = false)
                 diff.dispatchUpdatesTo(this)
             }
+        }
+        deferredScrollTo?.let { ean13 ->
+            scrollToProduct(ean13)
+            deferredScrollTo = null
+        }
+    }
+
+    fun scrollToProduct(ean13: String) {
+        val indexOfProduct = cartAdapter.getItems().indexOfFirst { it is UiCartItem && it.cartItem.product.ean13 == ean13 }
+        if (indexOfProduct > -1) {
+            deferredScrollTo = null
+            view.smoothScrollToPosition(indexOfProduct)
+        } else {
+            deferredScrollTo = ean13
         }
     }
 }

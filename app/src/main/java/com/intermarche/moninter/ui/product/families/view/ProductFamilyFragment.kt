@@ -25,6 +25,7 @@ import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
+import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.UiFilterGroup
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
@@ -122,7 +123,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
                         state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
                     }
                 }
-        viewModel.setCategory(family)
+        viewModel.setCategory(family.id)
     }
 
     override fun onPause() {
@@ -138,24 +139,31 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     /* ***************** */
 
     override fun onShoppingCartClick(model: ProductCellLayout.Model) {
+        dialog = activity.addToShoppingCart(model.product) { quantity ->
+            viewModel.addOrUpdateShoppingCart(model.product, quantity)
+        }
         tagManager.sendAddToCartFromUniverses(product = model.product,
                                               familyName = family.name,
                                               shelfName = shelf.name,
                                               universeName = universe.name
         )
-        // TODO Finish
     }
 
     override fun onShoppingCartQuantityClick(model: ProductCellLayout.Model) {
-        // TODO should not happen
+        delegate!!.showQuantityPicker(model.product)
+        tagManager.sendAddToCartFromUniverses(product = model.product,
+                                              familyName = family.name,
+                                              shelfName = shelf.name,
+                                              universeName = universe.name
+        )
     }
 
     override fun onSortClick() {
-        //sortDrawerManager.openDrawer()
+        delegate!!.showSort()
     }
 
     override fun onFilterClick() {
-        //filterDrawerManager.bind(data.map { state -> state.map { SearchFilterViewManager.Model(it.first, it.second) } })
+        delegate!!.showFilters(filterData)
     }
 
     override fun onNextPageRequested() {

@@ -51,10 +51,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         }
     }
 
-    @Inject
-    override lateinit var tagManager: TagManager
-    @Inject
-    lateinit var viewModel: ProductFamiliesViewModel
+    @Inject override lateinit var tagManager: TagManager
+    @Inject lateinit var viewModel: ProductFamiliesViewModel
 
     private val viewManager by unsafeLazy { ProductFamiliesViewManager(rootView, supportFragmentManager, tagManager, shelf, universe) }
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
@@ -89,6 +87,7 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
         shelf = intent.extras.getParcelable(ProductFamiliesActivity.ARG_SHELF_CATEGORY)
         universe = intent.extras.getParcelable(ProductFamiliesActivity.ARG_UNIVERSE_CATEGORY)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        title = shelf.name
     }
 
     override fun onStart() {

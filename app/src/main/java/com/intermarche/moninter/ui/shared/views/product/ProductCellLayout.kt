@@ -5,6 +5,7 @@ import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.support.constraint.ConstraintLayout
 import android.support.constraint.ConstraintSet
+import android.support.constraint.Group
 import android.support.transition.TransitionManager
 import android.util.AttributeSet
 import android.view.View
@@ -21,17 +22,13 @@ import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.loadUrl
-import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.getColorCompat
-import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.hide
-import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.*
 import kotlin.properties.Delegates
 
 
 class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
 
-    /* *********************************************
+/* *********************************************
      * Views are public for sharedElements needs
      * *********************************************/
     val descriptionTextView by bindView<TextView>(R.id.search_result_cell_description)
@@ -47,6 +44,10 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     val closeQuickView by bindView<ImageView>(R.id.search_result_cell_quickview_close)
     val benefitView by bindView<BenefitView>(R.id.search_result_cell_benefit)
     val benefitDescriptionView by bindView<TextView>(R.id.search_result_cell_benefit_description)
+    val pictogramsGroupView by bindView<Group>(R.id.search_result_cell_picto_group)
+    val pictogramImage1View by bindView<ImageView>(R.id.search_result_cell_picto1)
+    val pictogramImage2View by bindView<ImageView>(R.id.search_result_cell_picto2)
+    val pictogramImage3View by bindView<ImageView>(R.id.search_result_cell_picto3)
 
     private var listener: ProductClickListener? = null
 
@@ -141,6 +142,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                     show()
                 }
             }
+            setPictogramsView(model)
         }
 
     }
@@ -151,7 +153,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         closeQuickView.go()
         benefitDescriptionView.go()
         descriptionTextView.maxLines = 2
-
+        pictogramsGroupView.go()
         TransitionManager.beginDelayedTransition(this)
         updateConstraintSet(isExpanded = false).applyTo(this)
     }
@@ -166,7 +168,9 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 show()
             }
         }
-
+        pictogramsGroupView.apply{
+            show()
+        }
         TransitionManager.beginDelayedTransition(this)
         updateConstraintSet(isExpanded = true).applyTo(this)
     }
@@ -225,6 +229,29 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             unavailableProductTextView.text = context.getString(R.string.search_product_unavailable)
         }
     }
+    private fun setPictogramsView(model: Model){
+
+        val pictogramsToShow = model.pictogramsToQuickView
+        var i = 0
+        if (pictogramsToShow.isNotEmpty()) {
+            while(i <= pictogramsToShow.size -1){
+                when(i) {
+                    0 -> pictogramImage1View.apply {
+                        setPictoView(this, pictogramsToShow[i]) }
+                    1 -> pictogramImage2View.apply {
+                        setPictoView(this, pictogramsToShow[i]) }
+                    2 -> pictogramImage3View.apply {
+                        setPictoView(this, pictogramsToShow[i]) }
+                }
+                i++
+            }
+        }
+    }
+
+    private fun setPictoView(imageView: ImageView,  pictogram:Product.Pictogram){
+        imageView.contentDescription = pictogram.tooltip
+        pictogram.imageUrl.let { imageView.loadUrl(it) }
+    }
 
     fun setOnProductClickListener(l: ProductClickListener) {
         listener = l
@@ -246,7 +273,8 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                      val priceOrigin: CharSequence?,
                      val pricePerUnit: CharSequence,
                      val benefit: UiBenefit?,
-                     val benefitDescription: String?) {
+                     val benefitDescription: String?,
+                     val pictogramsToQuickView: List<Product.Pictogram>) {
 
         override fun equals(other: Any?): Boolean {
             if (other == null || other !is Model) return false

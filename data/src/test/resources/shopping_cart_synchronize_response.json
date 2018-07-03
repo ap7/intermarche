@@ -28,9 +28,20 @@
           "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/CDC468EC5CD0ED83B4A164FCAC6D9A27.jpg"
         ],
         "compatibleConsigne": "true",
-        "idUnivers": 12
+        "idUnivers": 12,
+        "pictogrammes":[
+          {
+            "idPicto":9443,
+            "idCategorie":6,
+            "libelleCategorie":"",
+            "image":"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",
+            "idZone":1,
+            "infoBulle":"produit Bio"
+          }
+        ]
       },
       "quantity": 4
+
     },
     {
       "product": {
@@ -59,9 +70,20 @@
           "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/B148ADF4D74D395AE3F3ACF20B05F394.jpg"
         ],
         "compatibleConsigne": "true",
-        "idUnivers": 13
+        "idUnivers": 13,
+        "pictogrammes":[
+          {
+            "idPicto":9443,
+            "idCategorie":6,
+            "libelleCategorie":"",
+            "image":"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",
+            "idZone":1,
+            "infoBulle":"produit Bio"
+          }
+        ]
       },
       "quantity": 1
+
     }
   ],
   "valorisation": {

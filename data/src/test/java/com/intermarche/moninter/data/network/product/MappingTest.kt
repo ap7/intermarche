@@ -206,4 +206,29 @@ class MappingTest {
         Truth.assertThat(product.imageUrl).isNull()
     }
 
+    @Test
+    fun should_not_crash_when_no_pictograms(){
+        //Given
+        val json = data.json.product.copy(pictograms = emptyList())
+
+        //When
+        val product = json.toProduct()
+
+        //Then
+        //First of all, do not crash ! Then...
+        Truth.assertThat(product.pictograms).isEmpty()
+    }
+
+    @Test
+    fun should_have_a_pictogram(){
+        //Given
+        val json = data.json.product
+        val expected = data.domain.puProduct.pictograms
+        //When
+        val product = json.toProduct()
+        //Then
+        Truth.assertThat(product.pictograms).isEqualTo(expected)
+    }
+
+
 }

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.core
 
+import android.graphics.Picture
 import android.graphics.Typeface
 import android.text.Spannable
 import android.text.SpannableStringBuilder
@@ -21,7 +22,7 @@ import java.text.DecimalFormatSymbols
 import java.util.Currency
 import java.util.Locale
 import com.intermarche.moninter.core.currency as defaultCurrency
-
+private const val NBR_PICTO_SHOWN = 3
 val Product.measureUnit: String?
     get() = type.toMeasureUnit()
 
@@ -74,4 +75,10 @@ fun Product.toVolumeLabel(locale: Locale = Locale.getDefault()): String? {
 
 fun Product.decoratePriceBeforeDiscount(locale: Locale, currency: Currency, quantity: Int): Spannable? = discount?.let {
     PriceFormatter.format(locale, currency, computeInitialPrice(quantity)).toSpannable().withStrikethrough()
+}
+
+fun Product.pictosToQuickView():List<Product.Pictogram>{
+
+    return pictograms.filter{ it.idCategory == Product.Pictogram.categoryType.QUALITY.id }.take(NBR_PICTO_SHOWN)// Can display Only 3 images (layout
+
 }

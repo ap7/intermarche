@@ -47,7 +47,15 @@ class Data {
                                                           null,
                                                           3)),
                 isDrive24Compatible = true,
-                universeId = 159)
+                universeId = 159,
+                pictograms = listOf(ProductJson.PictogramJson(10946,  6,
+                                                              "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
+                                                              1,"100% Lait Français")
+                                    ,ProductJson.PictogramJson(11377,  26,
+                                                               "Capacité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
+                                                               1,"")
+                ))
+
 
         val benefits = ShopLightJson(shopId = "PROMOTIONS",
                                      title = "Economisez du temps et de l'argent !",
@@ -88,6 +96,8 @@ class Data {
     }
 
     class Domain {
+        val qualityPictogram = Product.Pictogram(10946,  6, "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",1,"100% Lait Français")
+        val pictogram = Product.Pictogram(11377,  26, "Capacité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",1,"")
 
         private val expirationDate = ZonedDateTime.of(LocalDateTime.of(2020, 1, 1, 23, 59, 59, 0), ZONE_ID_PARIS)
         val product = Product(ean13 = "1111000000008",
@@ -107,7 +117,9 @@ class Data {
                               privateData = "{\"nfProductId\":102778}",
                               benefits = listOf(ImmediateReduction(BenefitType.AMOUNT, 1.1, 1.1, 3, expirationDate)),
                               isCumbersome = false,
-                              universeId = 159)
+                              universeId = 159,
+                              pictograms = listOf(qualityPictogram,pictogram)
+                              )
 
 
         val benefits = HomeShop(shopId = "PROMOTIONS",

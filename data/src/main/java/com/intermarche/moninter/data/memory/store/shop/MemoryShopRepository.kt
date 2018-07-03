@@ -54,7 +54,8 @@ class MemoryShopRepository : ShopRepository {
                                   privateData = "private data",
                                   benefits = listOf(),
                                   isCumbersome = false,
-                                  universeId = 1)
+                                  universeId = 1,
+                                  pictograms = emptyList())
 
 
     private val categoryList = listOf(Shop.Category("-1", "Tous"), Shop.Category("976", "L'épicerie salée"))

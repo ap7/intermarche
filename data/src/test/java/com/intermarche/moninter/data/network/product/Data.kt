@@ -29,6 +29,9 @@ class Data {
         val unitBundleDiscount = ProductJson.BenefitJson("LV", "UNITE", 1.0, 2.5, expirationDate, 3, 12)
         val prospectusBenefit = ProductJson.BenefitJson("PROSPECTUS", "", 0.0, 0.0, expirationDate, null, 4)
 
+        val qualityPictogram = ProductJson.PictogramJson(10946,  6, "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",1,"100% Lait Français")
+        val pictogram = ProductJson.PictogramJson(11377,  26, "Capacité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",1,"")
+
         val product = ProductJson(ean13 = "3571492480009",
                                   productId = "3571492480009",
                                   weightVolume = 130,
@@ -48,7 +51,8 @@ class Data {
                                   privateData = "private data",
                                   isDrive24Compatible = true,
                                   benefits = listOf(amountImmediateReduction),
-                                  universeId = 12)
+                                  universeId = 12,
+                                  pictograms = listOf(qualityPictogram,pictogram))
     }
 
     class Domain {
@@ -61,6 +65,10 @@ class Data {
         val amountBundleDiscount = BundleDiscount(BundleDiscount.Type.AMOUNT, 1.0, 1.0, 3, 4, expirationDate)
         val unitBundleDiscount = BundleDiscount(BundleDiscount.Type.UNIT, 1.0, 2.5, 3, 4, expirationDate)
         val prospectusBenefit = ProspectusBenefit(4, expirationDate)
+
+        val qualityPictogram = Product.Pictogram(10946,  6, "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",1,"100% Lait Français")
+        val pictogram = Product.Pictogram(11377,  26, "Capacité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",1,"")
+
 
         val puProduct = Product(ean13 = "3571492480009",
                                 brand = "labeyrie",
@@ -79,7 +87,8 @@ class Data {
                                 privateData = "private data",
                                 isCumbersome = false,
                                 benefits = listOf(amountImmediateReduction),
-                                universeId = 12)
+                                universeId = 12,
+                                pictograms = listOf(qualityPictogram,pictogram))
 
 
         val pviProduct = Product(ean13 = "3571492480010",
@@ -99,7 +108,8 @@ class Data {
                                  privateData = "private data",
                                  isCumbersome = false,
                                  benefits = emptyList(),
-                                 universeId = 12)
+                                 universeId = 12,
+                                 pictograms = listOf(qualityPictogram,pictogram))
     }
 }
 

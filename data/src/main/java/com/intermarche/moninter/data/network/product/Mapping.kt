@@ -27,6 +27,9 @@ internal fun ProductJson.toProduct(): Product {
     } ?: emptyList()
     val hasUnitDiscount = benefits.isNotEmpty() && benefits.all { it.isDiscount && (it as Discount).unitAmount != null }
     val initialPrice = if (hasUnitDiscount) strikethroughPrice!! else price
+
+    val pictogram = pictograms?.map{ it.toPictogram()}.orEmpty()
+
     val productType = type.toType()
     val quantityIncrement = if (productType != PVI) 1 else pviIncrement
     return Product(ean13 = ean13,
@@ -47,7 +50,9 @@ internal fun ProductJson.toProduct(): Product {
                    benefits = benefits,
                    privateData = privateData,
                    universeId = universeId,
-                   isCumbersome = isDrive24Compatible?.let { !isDrive24Compatible } ?: false)
+                   isCumbersome = isDrive24Compatible?.let { !isDrive24Compatible } ?: false,
+                   pictograms = pictogram)
+
 }
 
 internal fun ProductJson.ProductTypeJson.toType() = when (code) {
@@ -58,6 +63,13 @@ internal fun ProductJson.ProductTypeJson.toType() = when (code) {
     "PPV" -> PPV
     else -> throw IllegalArgumentException("Product type code not known $code")
 }
+
+internal fun ProductJson.PictogramJson.toPictogram() = Product.Pictogram(id = idPicto,
+                                                                        idCategory = idCategory,
+                                                                        labelCategory = labelCategory,
+                                                                        imageUrl = imageUrl,
+                                                                        idZone = idZone,
+                                                                        tooltip =  tooltip)
 
 internal fun ProductJson.BenefitJson.toBenefit(productPrice: Double) = when (category) {
     BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> toImmediateReduction(productPrice)
@@ -111,4 +123,7 @@ private const val BENEFIT_CATEGORY_PROSPECTUS = "PROSPECTUS"
 private const val BENEFIT_TYPE_PERCENTAGE = "PCT"
 private const val BENEFIT_TYPE_AMOUNT = "DEVISE"
 private const val BENEFIT_TYPE_UNIT = "UNITE"
+
+const val PICTOGRAM_CATEGORY_QUALITY = 6
+
 

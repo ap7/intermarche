@@ -37,6 +37,8 @@ private val percentageBundleDiscount = BundleDiscount(BundleDiscount.Type.PERCEN
 private val amountBundleDiscount = BundleDiscount(BundleDiscount.Type.AMOUNT, 2.5, 2.5, 3, 3, expirationDate)
 private val unitBundleDiscount = BundleDiscount(BundleDiscount.Type.UNIT, 1.0, PRODUCT_PRICE, 3, 3, expirationDate)
 private val prospectusBenefit = ProspectusBenefit(3, expirationDate)
+
+
 private val product = Product(ean13 = "3571492480009",
                               brand = "labeyrie",
                               label = "Saumon fumé BIO",
@@ -54,7 +56,9 @@ private val product = Product(ean13 = "3571492480009",
                               privateData = "private data",
                               isCumbersome = false,
                               benefits = listOf(),
-                              universeId = 1)
+                              universeId = 1,
+                              pictograms = emptyList())
+
 private val productList = listOf(percentageImmediateReduction,
                                  amountImmediateReduction,
                                  percentageLoyaltyCardBenefit,

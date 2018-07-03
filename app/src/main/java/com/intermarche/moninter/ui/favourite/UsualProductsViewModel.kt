@@ -302,6 +302,10 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val volume: String? = cellModel.product.toVolumeLabel()
     val hasVolume: Boolean? = !cellModel.product.toVolumeLabel().isNullOrEmpty()
     val conditioning: CharSequence = cellModel.product.conditioning
+    val urlPicto1 = if ( cellModel.pictogramsToQuickView.size > 0 )  cellModel.pictogramsToQuickView[0].imageUrl else ""
+    val urlPicto2 = if( cellModel.pictogramsToQuickView.size > 1 ) cellModel.pictogramsToQuickView[1].imageUrl else ""
+    val urlPicto3 = if( cellModel.pictogramsToQuickView.size > 2 ) cellModel.pictogramsToQuickView[2].imageUrl else ""
+    var hasPictogramsShown = ObservableBoolean(!urlPicto1.equals("") && isExpanded.get())
 
     fun onShoppingCartQuantityClick(view: View? = null) {
         listener?.onShoppingCartQuantityClick(cellModel)
@@ -320,6 +324,7 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
             isExpanded.set(true)
         }
         isBenefitDescriptionVisible.set(!cellModel.benefitDescription.isNullOrBlank())
+        hasPictogramsShown.set(!urlPicto1.equals(""))
     }
 
 
@@ -327,6 +332,7 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
         listener?.onQuickViewClose(cellModel.product.ean13)
         isExpanded.set(false)
         isBenefitDescriptionVisible.set(false)
+        hasPictogramsShown.set(false)
     }
 
     fun transitionName(baseName: String) = "${baseName}_${cellModel.product.ean13}"

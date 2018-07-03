@@ -6,6 +6,7 @@ import com.intermarche.moninter.data.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceTypeJson
 import com.intermarche.moninter.data.network.product.shops.Data
 import com.intermarche.moninter.data.utils.MockServer
+import com.intermarche.moninter.domain.product.Product
 import okhttp3.mockwebserver.MockResponse
 import okio.Buffer
 import org.junit.After
@@ -71,9 +72,9 @@ class ProductSearchApiTest {
                                                      ),
                                                      benefits = emptyList(),
                                                      isDrive24Compatible = true,
-                                                     universeId = 12)
-                }
-                .assertComplete()
+                                                     universeId = 12,
+                                                     pictograms = listOf(ProductJson.PictogramJson(9443, 6,"Qualite", "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",1,"produit Bio"))
+                    )}.assertComplete()
     }
 
     @Test
@@ -119,7 +120,9 @@ class ProductSearchApiTest {
                                                                       null,
                                                                       3)),
                             isDrive24Compatible = true,
-                            universeId = 262)
+                            universeId = 262,
+                            pictograms = listOf(ProductJson.PictogramJson(7636, 10,"Type de stockage", "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/9617.png",1,"A conserver au congélateur")))
+
                 }
                 .assertComplete()
     }

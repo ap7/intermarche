@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.favourite
 import android.databinding.ObservableBoolean
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
@@ -293,4 +294,164 @@ class UsualProductViewModelTest {
         verify(listener, once()).onShowDetails(any(), any())
     }
 
+    //Test if url are filled
+    @Test
+    fun should_not_shown_picto_because_none_on_expands(){
+        //given
+        viewModel = UsualProductViewModel(cellModel = productCellModel,
+                listener = listener,
+                isExpanded = ObservableBoolean(true))
+        //when
+        viewModel.onQuickViewOpen(mock<ProductCellLayout>())
+
+        //then
+        assertThat(viewModel.urlPicto1).isEqualTo("")
+        assertThat(viewModel.urlPicto2).isEqualTo("")
+        assertThat(viewModel.urlPicto3).isEqualTo("")
+        assertThat(viewModel.hasPictogramsShown.get()).isEqualTo(false)
+    }
+
+    //Test if url are filled
+    @Test
+    fun should_not_fill_url_and_not_shown_picto(){
+        //given
+        viewModel = UsualProductViewModel(cellModel = productCellModel,
+                listener = listener,
+                isExpanded = ObservableBoolean(false))
+        //when
+        viewModel.onQuickViewClose(mock<ProductCellLayout>())
+
+        //then
+        assertThat(viewModel.urlPicto1).isEqualTo("")
+        assertThat(viewModel.urlPicto2).isEqualTo("")
+        assertThat(viewModel.urlPicto3).isEqualTo("")
+        assertThat(viewModel.hasPictogramsShown.get()).isEqualTo(false)
+    }
+
+    @Test
+    fun should_fill_url_and_shown_if_has_1picto_and_extends(){
+        //given
+        val qualityPictogram = Product.Pictogram(10946,  6, "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",1,"100% Lait Français")
+        val notQualityPictogram = Product.Pictogram(11377,  26, "Capacité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",1,"")
+        val productWithPictoQuality = product.copy(pictograms = listOf(qualityPictogram,notQualityPictogram))
+        val productCellModelWithQuality: ProductCellLayout.Model = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
+                resources = AndroidResources(RuntimeEnvironment.application))
+
+        viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
+                listener = listener,
+                isExpanded = ObservableBoolean(true))
+
+        //when
+        viewModel.onQuickViewOpen(mock<ProductCellLayout>())
+
+        //then
+        assertThat(viewModel.urlPicto1).isEqualTo(qualityPictogram.imageUrl)
+        assertThat(viewModel.urlPicto1).isNotEqualTo(notQualityPictogram.imageUrl)
+        assertThat(viewModel.urlPicto2).isEqualTo("")
+        assertThat(viewModel.urlPicto3).isEqualTo("")
+        assertThat(viewModel.hasPictogramsShown.get()).isEqualTo(true)
+    }
+
+    @Test
+    fun should_fill_url_and_not_shown_if_has_1picto_and_not_extands(){
+        //given
+        val qualityPictogram = Product.Pictogram(10946,  6, "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",1,"100% Lait Français")
+        val notQualityPictogram = Product.Pictogram(11377,  26, "Capacité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",1,"")
+        val productWithPictoQuality = product.copy(pictograms = listOf(qualityPictogram,notQualityPictogram))
+        val productCellModelWithQuality: ProductCellLayout.Model = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
+                resources = AndroidResources(RuntimeEnvironment.application))
+
+        viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
+                listener = listener,
+                isExpanded = ObservableBoolean(false))
+
+        //when
+        viewModel.onQuickViewClose(mock<ProductCellLayout>())
+
+        //then
+        assertThat(viewModel.urlPicto1).isEqualTo(qualityPictogram.imageUrl)
+        assertThat(viewModel.urlPicto1).isNotEqualTo(notQualityPictogram.imageUrl)
+        assertThat(viewModel.urlPicto2).isEqualTo("")
+        assertThat(viewModel.urlPicto3).isEqualTo("")
+        assertThat(viewModel.hasPictogramsShown.get()).isEqualTo(false)
+    }
+
+    @Test
+    fun should_fill_url_if_has_2picto_quantity(){
+        //given
+        val qualityPictogram = Product.Pictogram(10946,  6, "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",1,"100% Lait Français")
+        val qualityPictogram2 = Product.Pictogram(10946,  6, "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/abcde.png",1,"100% Lait Français")
+
+        val notQualityPictogram = Product.Pictogram(11377,  26, "Capacité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",1,"")
+        val productWithPictoQuality = product.copy(pictograms = listOf(qualityPictogram,notQualityPictogram,qualityPictogram2))
+        val productCellModelWithQuality: ProductCellLayout.Model = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
+                resources = AndroidResources(RuntimeEnvironment.application))
+
+        viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
+                listener = listener,
+                isExpanded = ObservableBoolean(true))
+
+        //when
+
+
+        //then
+        assertThat(viewModel.urlPicto1).isEqualTo(qualityPictogram.imageUrl)
+        assertThat(viewModel.urlPicto2).isEqualTo(qualityPictogram2.imageUrl)
+        assertThat(viewModel.urlPicto3).isEqualTo("")
+
+    }
+
+    @Test
+    fun should_fill_url_if_has_3picto_quantity(){
+        //given
+        val qualityPictogram = Product.Pictogram(10946,  6, "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",1,"100% Lait Français")
+        val qualityPictogram2 = Product.Pictogram(10946,  6, "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/abcde.png",1,"100% Lait Français")
+        val qualityPictogram3 = Product.Pictogram(10946,  6, "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/12345.png",1,"100% Lait Français")
+
+
+        val notQualityPictogram = Product.Pictogram(11377,  26, "Capacité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",1,"")
+        val productWithPictoQuality = product.copy(pictograms = listOf(qualityPictogram,notQualityPictogram,qualityPictogram2, qualityPictogram3))
+        val productCellModelWithQuality: ProductCellLayout.Model = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
+                resources = AndroidResources(RuntimeEnvironment.application))
+
+        viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
+                listener = listener,
+                isExpanded = ObservableBoolean(true))
+
+        //when
+
+
+        //then
+        assertThat(viewModel.urlPicto1).isEqualTo(qualityPictogram.imageUrl)
+        assertThat(viewModel.urlPicto2).isEqualTo(qualityPictogram2.imageUrl)
+        assertThat(viewModel.urlPicto3).isEqualTo(qualityPictogram3.imageUrl)
+
+    }
+
+    @Test
+    fun should_fill_url_if_has_4picto_quantity(){
+        //given
+        val qualityPictogram = Product.Pictogram(10946,  6, "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",1,"100% Lait Français")
+        val qualityPictogram2 = Product.Pictogram(10946,  6, "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/abcde.png",1,"100% Lait Français")
+        val qualityPictogram3 = Product.Pictogram(10946,  6, "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/12345.png",1,"100% Lait Français")
+        val qualityPictogram4 = Product.Pictogram(10946,  6, "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/987654.png",1,"100% Lait Français")
+
+        val notQualityPictogram = Product.Pictogram(11377,  26, "Capacité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",1,"")
+        val productWithPictoQuality = product.copy(pictograms = listOf(qualityPictogram,notQualityPictogram,qualityPictogram2, qualityPictogram3))
+        val productCellModelWithQuality: ProductCellLayout.Model = productWithPictoQuality.toCellModel(locale = Locale.FRANCE,
+                resources = AndroidResources(RuntimeEnvironment.application))
+
+        viewModel = UsualProductViewModel(cellModel = productCellModelWithQuality,
+                listener = listener,
+                isExpanded = ObservableBoolean(true))
+
+        //when
+
+
+        //then
+        assertThat(viewModel.urlPicto1).isEqualTo(qualityPictogram.imageUrl)
+        assertThat(viewModel.urlPicto2).isEqualTo(qualityPictogram2.imageUrl)
+        assertThat(viewModel.urlPicto3).isEqualTo(qualityPictogram3.imageUrl)
+
+    }
 }

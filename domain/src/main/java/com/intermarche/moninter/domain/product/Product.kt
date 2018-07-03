@@ -24,9 +24,11 @@ data class Product(
         val privateData: String?,
         val benefits: List<Benefit>,
         val isCumbersome: Boolean = false,
+        val pictograms: List<Pictogram>,
         val universeId: Int) : Parcelable {
 
-    @IgnoredOnParcel @Transient
+    @IgnoredOnParcel
+    @Transient
     val stockFlag: Boolean = true
 
     enum class ProductType {
@@ -45,4 +47,17 @@ data class Product(
     @Parcelize
     data class CountdownDiscount(val countdown: Int,
                                  val type: String) : Parcelable
+
+    @Parcelize
+    data class Pictogram( val id: Int,
+                          val idCategory: Int,
+                          val labelCategory: String,
+                          val imageUrl: String,
+                          val idZone: Int,
+                          val tooltip: String ) : Parcelable{
+
+        enum class categoryType(val id :Int){
+            QUALITY(6)
+        }
+    }
 }

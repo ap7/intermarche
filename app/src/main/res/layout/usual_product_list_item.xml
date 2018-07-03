@@ -112,6 +112,53 @@
             tools:text="La barquette de 100g"
             android:transitionName="@{model.transitionName(@string/shared_elt_packaging)}"/>
 
+
+			<android.support.constraint.Group
+				android:id="@+id/search_result_cell_picto_group"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				app:constraint_referenced_ids="search_result_cell_picto1,search_result_cell_picto2,search_result_cell_picto1"
+				visible="@{model.hasPictogramsShown}"
+				/>
+			<!-- Picto quality -->
+			<ImageView
+				android:id="@+id/search_result_cell_picto1"
+				android:layout_width="25dp"
+				android:layout_height="25dp"
+				android:contentDescription="@null"
+				imageUrl="@{model.urlPicto1}"
+				tools:src="@drawable/ic_close"
+				app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"
+				app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
+				app:layout_constraintHorizontal_chainStyle="packed"
+				tools:visibility="visible"/>
+
+			<!-- Picto quality -->
+			<ImageView
+				android:id="@+id/search_result_cell_picto2"
+				android:layout_width="25dp"
+				android:layout_height="25dp"
+				android:contentDescription="@null"
+				imageUrl="@{model.urlPicto2}"
+				tools:src="@drawable/ic_close"
+				app:layout_constraintLeft_toRightOf="@+id/search_result_cell_picto1"
+				app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
+				tools:visibility="visible" />
+
+			<!-- Picto quality -->
+			<ImageView
+				android:id="@+id/search_result_cell_picto3"
+				android:layout_width="25dp"
+				android:layout_height="25dp"
+				android:contentDescription="@null"
+				imageUrl="@{model.urlPicto3}"
+				tools:src="@drawable/ic_close"
+				app:layout_constraintLeft_toRightOf="@+id/search_result_cell_picto2"
+				app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
+				android:visibility="gone"
+				tools:visibility="visible"/>
+
+
         <!-- Voir plus... -->
         <TextView android:id="@+id/search_result_cell_more_details_cta"
                   style="@style/AppTheme.TextAppearence.ProductCell.MoreDetails"

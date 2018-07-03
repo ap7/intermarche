@@ -58,12 +58,20 @@
       "grammage":null,
       "pictogrammes":[
         {
-          "idPicto":9575,
-          "idCategorie":7,
-          "libelleCategorie":"Avantages !",
-          "image":"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
-          "idZone":4,
-          "infoBulle":"Nouveauté"
+          "idPicto":10946,
+          "idCategorie":6,
+          "libelleCategorie":"Qualité",
+          "image":"http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
+          "idZone":1,
+          "infoBulle":"100% Lait Français"
+        },
+        {
+          "idPicto":11377,
+          "idCategorie":26,
+          "libelleCategorie":"Capacité",
+          "image":"http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
+          "idZone":1,
+          "infoBulle":""
         }
       ],
       "avantages":[

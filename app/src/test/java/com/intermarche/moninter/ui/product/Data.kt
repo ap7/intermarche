@@ -30,7 +30,8 @@ class Data {
                               imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
                               privateData = "private data",
                               benefits = emptyList(),
-                              universeId = 12)
+                              universeId = 12,
+                              pictograms = emptyList())
 
         val productDetails = ProductDetails(
                 ProductInfo(

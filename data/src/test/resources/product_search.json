@@ -52,6 +52,7 @@
         {
           "idPicto": 9443,
           "idCategorie": 6,
+          "libelleCategorie":"Qualite",
           "image": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",
           "idZone": 1,
           "infoBulle": "produit Bio"

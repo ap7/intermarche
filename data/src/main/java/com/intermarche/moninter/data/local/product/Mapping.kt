@@ -37,6 +37,7 @@ internal fun ProductEntity.toProduct() = Product(ean13 = ean13,
                                                  privateData = privateData,
                                                  isCumbersome = isCumbersome,
                                                  benefits = listOf(),
-                                                 universeId = universeId)
+                                                 universeId = universeId,
+                                                 pictograms = emptyList())
 
 

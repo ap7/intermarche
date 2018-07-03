@@ -173,5 +173,7 @@ private fun newProduct(ean: Int = 1): Product {
                    privateData = null,
                    isCumbersome = false,
                    benefits = emptyList(),
-                   universeId = 12)
+                   universeId = 12,
+                   pictograms = emptyList()
+            )
 }

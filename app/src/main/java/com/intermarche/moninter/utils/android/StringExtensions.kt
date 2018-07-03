@@ -17,4 +17,4 @@ fun String.toHtmlSpanned(): Spanned = if (Build.VERSION.SDK_INT >= Build.VERSION
 } else {
     @Suppress("DEPRECATION")
     Html.fromHtml(this)
-}
+}?: SpannableString("")

@@ -31,8 +31,6 @@ class Data {
                               privateData = "private data",
                               benefits = emptyList(),
                               universeId = 12,
-                              shelveId = 15,
-                              universeId = 12,
                               pictograms = emptyList(),
                               familyId = 1,
                               shelveId = 35)

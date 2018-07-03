@@ -5,6 +5,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.support.v7.app.AlertDialog
 import android.support.v7.widget.RecyclerView
+import android.view.View
+import android.widget.Button
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.core.product.Sort
@@ -63,6 +65,8 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     private lateinit var replacedProduct: Product
 
     private val recyclerView by bindView<RecyclerView>(R.id.product_list_recyclerview)
+    private val showShelfCta by bindView<Button>(R.id.product_replacement_see_shelf)
+    private val noReplacementCta by bindView<Button>(R.id.product_replacement_no_replace)
 
     private lateinit var productListViewManager: ProductListViewManager
     private val filterManager by unsafeLazy {
@@ -96,7 +100,9 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
                                                         this,
                                                         tagManager).apply { onLoading() }
 
-        actionBar?.setDisplayHomeAsUpEnabled(true)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        showShelfCta.setOnClickListener { switchToShelfMode() }
+        noReplacementCta.setOnClickListener { doNotReplace() }
     }
 
     override fun onResume() {
@@ -153,6 +159,17 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         })
         finish()
     }
+
+    private fun doNotReplace() {
+        viewModel.addOrUpdateShoppingCart(replacedProduct, 0)
+        finish()
+    }
+
+    private fun switchToShelfMode() {
+        viewModel.setCategory(replacedProduct.shelveId)
+        showShelfCta.visibility = View.GONE
+    }
+
 
     /* ***************** */
     /*       Filters     */

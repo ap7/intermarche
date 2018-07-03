@@ -22,4 +22,6 @@ data class ProductEntity(
         @ColumnInfo(name = "image_url") val imageUrl: String?,
         @ColumnInfo(name = "private_data") val privateData: String?,
         @ColumnInfo(name = "is_cumbersome") val isCumbersome: Boolean,
-        @ColumnInfo(name = "universe_id") val universeId: Int)
+        @ColumnInfo(name = "universe_id") val universeId: Int,
+        @ColumnInfo(name = "shelve_id") val shelveId: Int,
+        @ColumnInfo(name = "family_id") val familyId: Int)

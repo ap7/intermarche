@@ -59,7 +59,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 12
+      "idUnivers": 12,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250392281656",
@@ -119,7 +121,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250392378820",
@@ -179,7 +183,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250392053659",
@@ -239,7 +245,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250392104719",
@@ -299,7 +307,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250392133870",
@@ -359,7 +369,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250392084059",
@@ -419,7 +431,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250391468454",
@@ -475,7 +489,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250392220297",
@@ -535,7 +551,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250391737079",
@@ -588,7 +606,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250391737161",
@@ -641,7 +661,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250392246631",
@@ -694,7 +716,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250391640652",
@@ -754,7 +778,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250391773848",
@@ -807,7 +833,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250391773930",
@@ -860,7 +888,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250391737109",
@@ -913,7 +943,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250391737130",
@@ -966,7 +998,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250391738229",
@@ -1019,7 +1053,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250391773909",
@@ -1072,7 +1108,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     },
     {
       "idProduit": "3250391641345",
@@ -1125,7 +1163,9 @@
         }
       ],
       "compatibleConsigne": "true",
-      "idUnivers": 13
+      "idUnivers": 13,
+      "idRayon": 15,
+      "idFamille": 18
     }
   ],
   "filtres": [

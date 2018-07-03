@@ -50,6 +50,8 @@ internal fun ProductJson.toProduct(): Product {
                    benefits = benefits,
                    privateData = privateData,
                    universeId = universeId,
+                   shelveId = shelveId,
+                   familyId = familyId,
                    isCumbersome = isDrive24Compatible?.let { !isDrive24Compatible } ?: false,
                    pictograms = pictogram)
 

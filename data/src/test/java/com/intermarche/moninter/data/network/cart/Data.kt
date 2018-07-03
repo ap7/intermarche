@@ -46,7 +46,9 @@ class Data {
                             benefits = emptyList(),
                             isDrive24Compatible = true,
                             universeId = 12,
-                            pictograms = listOf(ProductJson.PictogramJson(9443, 6,"", "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",1,"produit Bio"))),
+                            pictograms = listOf(ProductJson.PictogramJson(9443, 6,"", "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",1,"produit Bio")),
+                            shelveId = 15,
+                            familyId = 18),
                     quantity = 4
             )
         }
@@ -74,7 +76,9 @@ class Data {
                             benefits = emptyList(),
                             isDrive24Compatible = true,
                             universeId = 13,
-                            pictograms = listOf(ProductJson.PictogramJson(9443, 6,"", "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",1,"produit Bio"))),
+                            pictograms = listOf(ProductJson.PictogramJson(9443, 6,"", "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",1,"produit Bio")),
+                            shelveId = 15,
+                            familyId = 18),
                     quantity = 1)
         }
 

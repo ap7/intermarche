@@ -38,6 +38,8 @@ class Data {
                             isCumbersome = false,
                             benefits = listOf(amountImmediateReduction),
                             universeId = 12,
+                            shelveId = 15,
+                            familyId = 18,
                             pictograms = listOf(qualityPictogram, notQualityPictogram))
 
     val pviProduct = Product(ean13 = "3571492480010",
@@ -58,5 +60,7 @@ class Data {
                              isCumbersome = false,
                              benefits = emptyList(),
                              universeId = 12,
+                             shelveId = 15,
+                             familyId = 18,
                              pictograms = listOf(qualityPictogram, notQualityPictogram))
 }

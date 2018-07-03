@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.cart.view
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.view.Menu
@@ -42,6 +43,7 @@ import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.toast
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
+import kotlinx.android.synthetic.main.shopping_cart_activity.*
 import timber.log.Timber
 import java.util.Locale
 import javax.inject.Inject
@@ -51,6 +53,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     companion object {
         private const val AUTH_REQUEST_CODE = 150
         private const val CHECKOUT_REQUEST_CODE = 160
+        private const val REPLACE_REQUEST_CODE = 170
         private const val COMPLETE_FORM_REQUEST_CODE = 15
         fun createIntent(source: Activity) = source.intentFor<ShoppingCartActivity>()
     }
@@ -66,7 +69,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
             ShoppingCartView(FilledCartView(it.findViewById(R.id.filled_view),
                                             { showQuantityPicker(it) },
                                             ::onDeleteProduct,
-                                            ::showLoyaltyDialog),
+                                            ::showLoyaltyDialog,
+                                            ::replaceProduct),
                              EmptyCartView(it,
                                            { goTo(FavouriteActivity.createIntent(this)) }),
                              NoEcommerceCartView(it,
@@ -109,6 +113,17 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                     }
 
                 }
+
+            REPLACE_REQUEST_CODE -> {
+                if (resultCode != Activity.RESULT_OK) return
+                data!!.let {
+                    val newProduct = it.getParcelableExtra<Product>(ProductReplacementActivity.ARG_NEW_PRODUCT)
+                    view.scrollToProduct(newProduct.ean13)
+                }
+                displaySnackbar(messageResId = R.string.product_replace_success,
+                                duration = Snackbar.LENGTH_LONG,
+                                view = shopping_cart_snackbar_container)
+            }
 
             COMPLETE_FORM_REQUEST_CODE -> {
                 if (resultCode == Activity.RESULT_OK) {
@@ -222,14 +237,14 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     private fun showAccountCompletionFailedSnackBar() {
-        displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
+        displaySnackbar(view = shopping_cart_snackbar_container,
                         messageResId = R.string.shopping_cart_account_completion_failed,
                         actionResId = R.string.retry,
                         duration = Snackbar.LENGTH_LONG) { startAccountCompletionFlow() }
     }
 
     private fun showCumbersomeSnackbar() {
-        displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
+        displaySnackbar(view = shopping_cart_snackbar_container,
                         messageResId = R.string.shopping_cart_cumbersome_products_deleted,
                         duration = Snackbar.LENGTH_LONG)
 
@@ -265,7 +280,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun cancellableRemoveFromShoppingCart(product: Product, oldQuantity: Int) {
         viewModel.deleteFromShoppingCart(product)
-        displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
+        displaySnackbar(view = shopping_cart_snackbar_container,
                         messageResId = R.string.shopping_cart_cancel_deletion_message,
                         actionResId = R.string.shopping_cart_cancel_deletion_action,
                         duration = Snackbar.LENGTH_LONG) {
@@ -280,6 +295,10 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun onDeleteProduct(shoppingCartItem: ShoppingCart.Item) {
         cancellableRemoveFromShoppingCart(shoppingCartItem.product, shoppingCartItem.quantityIncrementCount)
+    }
+
+    private fun replaceProduct(shoppingCartItem: ShoppingCart.Item) {
+        goTo(ProductReplacementActivity.createIntent(this, shoppingCartItem.product), REPLACE_REQUEST_CODE)
     }
 
     /* ******************* */
@@ -333,7 +352,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
             }
             else -> {
                 val message = throwable.toCommonErrorStringRes()
-                displaySnackbar(view = rootView.findViewById(R.id.shopping_cart_snackbar_container),
+                displaySnackbar(view = shopping_cart_snackbar_container,
                                 messageResId = message,
                                 duration = Snackbar.LENGTH_SHORT)
             }

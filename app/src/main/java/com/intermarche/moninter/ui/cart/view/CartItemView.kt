@@ -29,7 +29,7 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
     private val availableView = view.findViewById<View>(R.id.cart_item_available)
     private val unavailableView = view.findViewById<View>(R.id.cart_item_unavailable)
     private val bottomSpacerView = view.findViewById<View>(R.id.bottom)
-    private val deleteView = view.findViewById<View>(R.id.cart_item_unavailable_delete)
+    private val replaceView = view.findViewById<View>(R.id.cart_item_unavailable_replace)
 
     override fun bindItem(item: UiCartItem) {
         item.apply {
@@ -59,7 +59,6 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                 availableView.hide()
                 bottomSpacerView.show()
                 unavailableView.show()
-                deleteView.setOnClickListener { callbacks.onDeleteClick(cartItem) }
             }
             benefitView.apply {
                 if (benefit == null) {
@@ -77,16 +76,19 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                     show()
                 }
             }
+            replaceView.apply {
+                setOnClickListener {callbacks.onReplaceClick(cartItem)}
+            }
         }
     }
 
     override fun unbindItem() {
         quantityView.removeOnClickListener()
-        deleteView.removeOnClickListener()
     }
 
     interface Callbacks {
         fun onQuantityClick(item: Item)
         fun onDeleteClick(item: Item)
+        fun onReplaceClick(item: Item)
     }
 }

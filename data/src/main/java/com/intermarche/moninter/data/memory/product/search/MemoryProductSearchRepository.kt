@@ -57,6 +57,8 @@ private val product = Product(ean13 = "3571492480009",
                               isCumbersome = false,
                               benefits = listOf(),
                               universeId = 1,
+                              shelveId = 1,
+                              familyId = 1,
                               pictograms = emptyList())
 
 private val productList = listOf(percentageImmediateReduction,

@@ -123,7 +123,7 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
                         state.error -> state.asError().throwable.let { error -> productListViewManager.onError(getString(error.toCommonErrorStringRes())) }
                     }
                 }
-        viewModel.setCategory(family)
+        viewModel.setCategory(family.id)
     }
 
     override fun onPause() {

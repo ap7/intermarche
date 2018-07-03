@@ -990,5 +990,10 @@ VOTRE CARTE</item>
     <string name="product_nutrition_proteins">Protéines</string>
     <string name="product_nutrition_salt">Sel</string>
     <string name="product_nutrition_carbohydrates_polyols">dont polyols</string>
+    <string name="product_replace_empty_title">Nous n\'avons pas trouvé de produits correspondants</string>
+    <string name="product_replace_empty_body">Qu\'est-ce qui vous ferait plaisir ?</string>
+    <string name="product_replace_cta_shelf">Voir le rayon</string>
+    <string name="product_replace_cta_no_replacement">Ne pas remplacer</string>
+    <string name="product_replace_success">Votre produit a été remplacé. Nous vous invitons à vérifier votre panier.</string>
 
 </resources>

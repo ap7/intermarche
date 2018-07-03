@@ -31,7 +31,9 @@ class Data {
                               privateData = "private data",
                               benefits = emptyList(),
                               universeId = 12,
-                              pictograms = emptyList())
+                              pictograms = emptyList(),
+                              familyId = 1,
+                              shelveId = 35)
 
         val productDetails = ProductDetails(
                 ProductInfo(

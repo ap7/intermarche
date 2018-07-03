@@ -77,5 +77,9 @@ class ShoppingCartView(private val filledView: FilledCartView,
         footerView.stopLoading()
     }
 
+    fun scrollToProduct(ean13: String) {
+        filledView.scrollToProduct(ean13)
+    }
+
     enum class State { UNDEFINED, NO_ECOMMERCE, EMPTY, FILLED }
 }

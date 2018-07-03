@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.v4.widget.DrawerLayout
+    android:id="@+id/navigable_drawer_layout"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_gravity="end">
+
+    <android.support.design.widget.CoordinatorLayout
+        android:id="@+id/product_replacement_coordinator_layout"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.0">
+
+        <!-- List Header -->
+        <android.support.design.widget.AppBarLayout
+            android:id="@+id/app_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:elevation="0dp">
+
+            <!-- TOOLBAR -->
+            <android.support.v7.widget.Toolbar
+                android:id="@id/toolbar"
+                xmlns:android="http://schemas.android.com/apk/res/android"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:elevation="1dp"/>
+
+            <include
+                android:id="@+id/product_list_header"
+                layout="@layout/product_list_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_scrollFlags="scroll|enterAlways"/>
+        </android.support.design.widget.AppBarLayout>
+
+        <!-- List -->
+        <com.intermarche.moninter.ui.widget.EmptyRecyclerView
+            android:id="@+id/product_list_recyclerview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+
+        <!-- Empty View -->
+
+        <LinearLayout
+            android:id="@+id/product_list_emptyview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+            android:visibility="gone"
+            tools:visibility="visible"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <TextView
+                style="@style/AppTheme.TextAppearance.Title.H3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/value_16dp"
+                android:drawableTop="@drawable/img_search_empty"
+                android:gravity="center"
+                android:text="@string/product_replace_empty_title"/>
+
+            <TextView
+                style="@style/AppTheme.TextAppearance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_16dp"
+                android:gravity="center"
+                android:text="@string/product_replace_empty_body"/>
+
+            <Button
+                android:id="@+id/product_replacement_see_shelf"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/value_16dp"
+                android:layout_marginStart="@dimen/value_16dp"
+                android:layout_marginTop="@dimen/value_32dp"
+                android:text="@string/product_replace_cta_shelf"/>
+
+            <Button
+                android:id="@+id/product_replacement_no_replace"
+                style="@style/AppTheme.Button.Borderless"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/value_16dp"
+                android:layout_marginStart="@dimen/value_16dp"
+                android:text="@string/product_replace_cta_no_replacement"
+                />
+
+        </LinearLayout>
+
+        <!-- Progress Bar -->
+        <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+            android:id="@+id/product_list_progressbar"
+            style="@style/AppTheme.Progress.Horizontal"
+            android:indeterminate="true"
+            android:visibility="invisible"
+            app:layout_anchor="@id/toolbar"
+            app:layout_anchorGravity="bottom"
+            tools:visibility="visible"/>
+
+    </android.support.design.widget.CoordinatorLayout>
+
+    <FrameLayout
+        android:id="@+id/product_replacement_drawer"
+        android:layout_width="@dimen/navigation_drawer_width"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:background="@color/white"/>
+</android.support.v4.widget.DrawerLayout>

@@ -31,12 +31,14 @@ import com.intermarche.moninter.utils.unsafeLazy
 class FilledCartView(private val view: RecyclerView,
                      modifyItemQuantity: (ShoppingCart.Item) -> Unit,
                      deleteItem: (ShoppingCart.Item) -> Unit,
-                     showLoyaltyDialog: () -> Unit) {
+                     showLoyaltyDialog: () -> Unit,
+                     replaceItem: (ShoppingCart.Item) -> Unit) {
 
     private val cartAdapter by unsafeLazy {
         val itemViewCallbacks = object : CartItemView.Callbacks {
             override fun onQuantityClick(item: ShoppingCart.Item) = modifyItemQuantity(item)
             override fun onDeleteClick(item: ShoppingCart.Item) = deleteItem(item)
+            override fun onReplaceClick(item: ShoppingCart.Item) = replaceItem(item)
         }
         ArrayAdapter<Item>(MixedDelegate(
                 Binder<Item, UiCartItem>(R.id.type_shopping_cart_item,
@@ -74,6 +76,8 @@ class FilledCartView(private val view: RecyclerView,
         view.show(animated = true)
     }
 
+    private var deferredScrollTo: String? = null
+
     fun setData(shoppingCart: UiCart,
                 universes: List<UiUniverse>) {
         processList(shoppingCart, universes, view.context).let { list ->
@@ -82,6 +86,20 @@ class FilledCartView(private val view: RecyclerView,
                 setItems(list, notifyChanges = false)
                 diff.dispatchUpdatesTo(this)
             }
+        }
+        deferredScrollTo?.let { ean13 ->
+            scrollToProduct(ean13)
+            deferredScrollTo = null
+        }
+    }
+
+    fun scrollToProduct(ean13: String) {
+        val indexOfProduct = cartAdapter.getItems().indexOfFirst { it is UiCartItem && it.cartItem.product.ean13 == ean13 }
+        if (indexOfProduct > -1) {
+            deferredScrollTo = null
+            view.smoothScrollToPosition(indexOfProduct)
+        } else {
+            deferredScrollTo = ean13
         }
     }
 }

@@ -7,7 +7,6 @@ import com.intermarche.moninter.data.network.NetworkUnavailableException
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.LatLon
@@ -365,11 +364,7 @@ class ProductListViewModelTest {
 
 }
 
-private val category = ProductCategory(id = 12,
-                                       name = "name",
-                                       imageUrl = "url",
-                                       productCount = 23,
-                                       hasSubCategories = true)
+private val category = 12
 
 private val store = Store(id = "50302",
                           tradeNameLabel = "Intermarche",

@@ -24,7 +24,9 @@ internal fun ShoppingCartItemDao.ProductWithQuantity.toPair(): Pair<Product, Int
                    isCumbersome = false,
                    benefits = emptyList(),
                    universeId = universeId,
-                    pictograms = emptyList()) to shoppingCartQuantity // No pictograms offline because we don't create quickview
+                   shelveId = shelveId,
+                   familyId = familyId,
+                   pictograms = emptyList()) to shoppingCartQuantity // No pictograms offline because we don't create quickview
 }
 
 // ShoppingCart.Item

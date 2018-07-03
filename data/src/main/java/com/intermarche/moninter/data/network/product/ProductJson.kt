@@ -22,6 +22,8 @@ data class ProductJson(
         @SerializedName("privateData") val privateData: String? = null,
         @SerializedName("avantages") val benefits: List<BenefitJson>?,
         @SerializedName("compatibleConsigne") val isDrive24Compatible: Boolean?,
+        @SerializedName("idRayon") val shelveId: Int,
+        @SerializedName("idFamille") val familyId: Int,
         @SerializedName("pictogrammes") val pictograms: List<PictogramJson>?,
         @SerializedName("idUnivers") val universeId: Int) {
 
@@ -34,11 +36,12 @@ data class ProductJson(
                            @SerializedName("dateFin") val endDate: String,
                            @SerializedName("quantiteLot") val bundleSize: Int?,
                            @SerializedName("maxDeclenchement") val maxAllowedCount: Int?)
+
     data class PictogramJson(
-                        @SerializedName("idPicto") val idPicto:Int,
-                        @SerializedName("idCategorie") val idCategory: Int,
-                        @SerializedName("libelleCategorie") val labelCategory: String,
-                        @SerializedName("image") val imageUrl: String,
-                        @SerializedName("idZone") val idZone: Int,
-                        @SerializedName("infoBulle") val tooltip: String)
+            @SerializedName("idPicto") val idPicto: Int,
+            @SerializedName("idCategorie") val idCategory: Int,
+            @SerializedName("libelleCategorie") val labelCategory: String,
+            @SerializedName("image") val imageUrl: String,
+            @SerializedName("idZone") val idZone: Int,
+            @SerializedName("infoBulle") val tooltip: String)
 }

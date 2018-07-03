@@ -18,7 +18,9 @@ internal fun Product.toProductEntity() = ProductEntity(ean13 = ean13,
                                                        imageUrl = imageUrl,
                                                        privateData = privateData,
                                                        isCumbersome = isCumbersome,
-                                                       universeId = universeId)
+                                                       universeId = universeId,
+                                                       shelveId = shelveId,
+                                                       familyId = familyId)
 
 internal fun ProductEntity.toProduct() = Product(ean13 = ean13,
                                                  brand = brand,
@@ -38,6 +40,8 @@ internal fun ProductEntity.toProduct() = Product(ean13 = ean13,
                                                  isCumbersome = isCumbersome,
                                                  benefits = listOf(),
                                                  universeId = universeId,
+                                                 shelveId = shelveId,
+                                                 familyId = familyId,
                                                  pictograms = emptyList())
 
 

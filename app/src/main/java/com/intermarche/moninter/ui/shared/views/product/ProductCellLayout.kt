@@ -22,15 +22,19 @@ import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
 import com.intermarche.moninter.ui.shared.views.loadUrl
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.getColorCompat
+import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.hide
+import com.intermarche.moninter.utils.show
 import kotlin.properties.Delegates
 
 
 class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : ConstraintLayout(context, attrs) {
 
-/* *********************************************
-     * Views are public for sharedElements needs
-     * *********************************************/
+    /* *********************************************
+         * Views are public for sharedElements needs
+         * *********************************************/
     val descriptionTextView by bindView<TextView>(R.id.search_result_cell_description)
     val conditioningTextView by bindView<TextView>(R.id.search_result_cell_conditioning)
     val priceTextView by bindView<TextView>(R.id.search_result_cell_price)
@@ -111,7 +115,12 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             val isProductAvailable = product.isAvailable
             setProductAvailable(this, isProductAvailable)
             imageView.apply {
-                product.imageUrl.let { if (isProductAvailable) loadUrl(it) else loadUrl(it, ImageOption.disabled()) }
+                product.imageUrl.let {
+                    if (isProductAvailable)
+                        loadUrl(it, ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_no_visual))
+                    else
+                        loadUrl(it, ImageOption.disabled(), ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_no_visual))
+                }
                 transitionName = transitionName(model, R.string.shared_elt_product_image)
             }
             closeQuickView.setOnClickListener {
@@ -168,7 +177,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 show()
             }
         }
-        pictogramsGroupView.apply{
+        pictogramsGroupView.apply {
             show()
         }
         TransitionManager.beginDelayedTransition(this)
@@ -229,26 +238,30 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             unavailableProductTextView.text = context.getString(R.string.search_product_unavailable)
         }
     }
-    private fun setPictogramsView(model: Model){
+
+    private fun setPictogramsView(model: Model) {
 
         val pictogramsToShow = model.pictogramsToQuickView
         var i = 0
         if (pictogramsToShow.isNotEmpty()) {
-            while(i <= pictogramsToShow.size -1){
-                when(i) {
+            while (i <= pictogramsToShow.size - 1) {
+                when (i) {
                     0 -> pictogramImage1View.apply {
-                        setPictoView(this, pictogramsToShow[i]) }
+                        setPictoView(this, pictogramsToShow[i])
+                    }
                     1 -> pictogramImage2View.apply {
-                        setPictoView(this, pictogramsToShow[i]) }
+                        setPictoView(this, pictogramsToShow[i])
+                    }
                     2 -> pictogramImage3View.apply {
-                        setPictoView(this, pictogramsToShow[i]) }
+                        setPictoView(this, pictogramsToShow[i])
+                    }
                 }
                 i++
             }
         }
     }
 
-    private fun setPictoView(imageView: ImageView,  pictogram:Product.Pictogram){
+    private fun setPictoView(imageView: ImageView, pictogram: Product.Pictogram) {
         imageView.contentDescription = pictogram.tooltip
         pictogram.imageUrl.let { imageView.loadUrl(it) }
     }

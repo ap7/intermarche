@@ -45,7 +45,8 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/search_result_cell_quickview_close"
         app:layout_goneMarginTop="10dp"
-        tools:src="@android:drawable/ic_menu_gallery"/>
+        tools:src="@drawable/ic_product_no_visual"
+        android:scaleType="center"/>
 
     <!-- Volume -->
     <TextView

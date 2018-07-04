@@ -27,3 +27,5 @@ data class Shop(val shopId: String,
 }
 
 private const val PROMOTION_SHOP_ID = "PROMOTIONS"
+
+fun isPromotionsById(shopId: String) = shopId == PROMOTION_SHOP_ID

@@ -8,6 +8,7 @@ import android.view.View
 import android.widget.ImageView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.store.shop.isPromotionsById
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
@@ -41,6 +42,7 @@ import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
+import kotlinx.android.synthetic.main.product_shop_activity.*
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -67,6 +69,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
             setOnClickListener { goTo(SearchActivity.createIntent(this@ShopActivity)) }
         }
     }
+    private val shopImageView by bindView<ImageView>(R.id.shop_image)
 
     private val viewPager by unsafeLazy { findViewById<ViewPager>(R.id.families_pager) }
     private val filterDrawerManager by unsafeLazy {
@@ -94,7 +97,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         injector.appComponent().inject(this)
         shopId = intent.extras.getString(ARG_SHOP_ID)
         shopImageUrl = intent.extras.getString(ARG_SHOP_IMAGE_URL)
-        findViewById<ImageView>(R.id.shop_image).loadUrl(shopImageUrl)
+        if(isPromotionsById(shopId)) shopImageView.setImageResource(R.drawable.bg_shop_promotion) else shopImageView.loadUrl(shopImageUrl)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
 

@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.view.Menu
 import android.view.MenuItem
+import android.widget.Button
 import android.widget.LinearLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.analytics.TagManager
@@ -40,7 +41,6 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
     @Inject lateinit var viewModel: AccountAuthenticationViewModel
     @Inject override lateinit var tagManager: TagManager
 
-    private val authenticationContainer by bindView<LinearLayout>(R.id.authentication_container)
     private val signInButton by bindView<LoadingButton>(R.id.sign_in_button)
     private val signUpButton by bindView<LoadingButton>(R.id.sign_up_button)
 

@@ -5,16 +5,24 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="0dp"
-    android:layout_weight="1"
-    android:background="@color/off_white"
+    android:layout_weight="3"
+    android:background="@color/white"
     android:gravity="center_vertical"
     android:orientation="vertical"
     tools:showIn="@layout/authentication">
+
+	<ImageView
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_gravity="center_horizontal|center_vertical"
+		android:layout_marginBottom="@dimen/value_24dp"
+		android:src = "@drawable/img_create_new_account"/>
 
     <TextView
         android:id="@+id/sign_up_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+		android:textAlignment="center"
         android:paddingLeft="@dimen/form_horizontal_margin"
         android:paddingRight="@dimen/form_horizontal_margin"
         android:text="@string/account_register_title"
@@ -24,6 +32,7 @@
         android:id="@+id/sign_up_description"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+		android:textAlignment="center"
         android:paddingLeft="@dimen/form_horizontal_margin"
         android:paddingRight="@dimen/form_horizontal_margin"
         android:paddingTop="@dimen/value_8dp"
@@ -37,4 +46,5 @@
         android:layout_marginRight="@dimen/form_horizontal_margin"
         android:layout_marginTop="@dimen/value_8dp"
         android:text="@string/account_register_connect"/>
+
 </LinearLayout>

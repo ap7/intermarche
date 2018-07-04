@@ -28,9 +28,11 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
+		<include layout="@layout/start_shopping"/>
+
         <include layout="@layout/registered_client"/>
 
-        <include layout="@layout/start_shopping"/>
+
 
     </LinearLayout>
 

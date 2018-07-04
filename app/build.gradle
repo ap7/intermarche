@@ -233,9 +233,10 @@ appaloosaDeploy{
             groupsName 'red.mobile.dev'
         }*/
         latest {
+            buildName 'latest'
             apkName  'latest/app-latest.apk'
             descriptionVersion 'Application pour la validation/recette'
-            groupsName '17021'
+            groupsName 'red.mobile.dev'
         }
         alpha {
             buildName 'alpha'

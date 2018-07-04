@@ -54,7 +54,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     }
 
     private val productsAdapter by unsafeLazy {
-        ProductListAdapter(recyclerView.context, this, isReplacementMode)
+        ProductListAdapter(recyclerView.context, this)
     }
 
     init {
@@ -93,6 +93,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
     fun onError(error: String) {
         progressBar.hide()
         pagingAdapter.onError(error)
+        recyclerView.smoothScrollToPosition(pagingAdapter.itemCount - 1)
         emptyView.go()
     }
 

@@ -11,8 +11,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.utils.inflate
 
 class ProductListAdapter(private val context: Context,
-                         private val onItemClickListener: OnItemClickListener,
-                         private val isReplacementMode: Boolean) : RecyclerView.Adapter<ProductListAdapter.ProductCellViewHolder>() {
+                         private val onItemClickListener: OnItemClickListener) : RecyclerView.Adapter<ProductListAdapter.ProductCellViewHolder>() {
 
     private var itemClickListener: OnItemClickListener = onItemClickListener
 
@@ -59,7 +58,7 @@ class ProductListAdapter(private val context: Context,
     override fun getItemCount(): Int = models.size
 
     override fun onCreateViewHolder(parent: ViewGroup?, viewType: Int): ProductCellViewHolder {
-        return ProductCellViewHolder(context.inflate(if (isReplacementMode) R.layout.product_list_item else R.layout.product_list_item, parent) as ProductCellLayout,
+        return ProductCellViewHolder(context.inflate(R.layout.product_list_item, parent) as ProductCellLayout,
                                      viewType == ViewType.EXPANDED.ordinal)
     }
 
@@ -74,7 +73,7 @@ class ProductListAdapter(private val context: Context,
 
     fun updateData(models: List<ProductCellLayout.Model>, diff: DiffResult? = null) {
         this.models = models.toList()
-        diff?.apply { dispatchUpdatesTo(this@ProductListAdapter) } ?: notifyDataSetChanged()
+        diff?.dispatchUpdatesTo(this) ?: notifyDataSetChanged()
     }
 
     fun clear() {

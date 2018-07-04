@@ -22,33 +22,44 @@ import com.intermarche.moninter.ui.widget.PagingRecyclerAdapter.State.LOADING
 class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
         private val adapter: RecyclerView.Adapter<T>,
         private val refreshCallbacks: RefreshCallbacks,
-        private @LayoutRes val loadingLayout: Int = R.layout.view_paging_adapter_default_loading
+        @LayoutRes private val loadingLayout: Int = R.layout.view_paging_adapter_default_loading
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     companion object {
         const val TYPE_LOADER_HOLDER: Int = 498732312 // Random Int, to avoid collision with other adapter view types
         const val TYPE_ERROR_HOLDER: Int = 213237894 // Random Int, to be replaced by dynamic value if necessary
+        const val TYPE_NO_HOLDER: Int = 0 // Empty
     }
 
-    private val observerAdapter = RelayAdapterObserver(adapter = this, defaultOnChangeBehavior = { onDelegateAdapterContentChanged() })
+    private val observerAdapter = RelayAdapterObserver(adapter = this, defaultOnCountChangeBehavior = { onDelegateAdapterCountChanged() })
 
     var maxItems = 0
         set(value) {
+            if (field == value) {
+                // Do nothing
+                return
+            }
             field = value
-            onDelegateAdapterContentChanged()
+            onDelegateAdapterCountChanged()
         }
 
-    var currentState: State = LOADING
+    private var currentState: State = LOADING
         set(value) {
             val oldLayoutType = field.viewType
             field = value
-            if (value.viewType != oldLayoutType) {
-                notifyDataSetChanged()
+            val newType = value.viewType
+            when {
+                oldLayoutType == newType -> {
+                    // Nothing changed
+                }
+                oldLayoutType == TYPE_NO_HOLDER -> notifyItemInserted(adapter.itemCount)
+                newType == TYPE_NO_HOLDER -> notifyItemRemoved(adapter.itemCount)
+                else -> notifyItemChanged(adapter.itemCount)
             }
         }
-    var currentErrorMessage: CharSequence? = null
+    private var currentErrorMessage: CharSequence? = null
 
-    fun onDelegateAdapterContentChanged() {
+    private fun onDelegateAdapterCountChanged() {
         currentState = when {
             adapter.itemCount >= maxItems -> FINISHED
             else -> IDLE
@@ -86,10 +97,11 @@ class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
 
     private fun createErrorHolder(parent: ViewGroup): ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
-        return ErrorHolder(inflater.inflate(R.layout.view_paging_adapter_error_message, parent, false), {
-            currentState = LOADING
-            refreshCallbacks.onRetry(it.adapterPosition)
-        })
+        return ErrorHolder(itemView = inflater.inflate(R.layout.view_paging_adapter_error_message, parent, false),
+                           onRetry = {
+                               currentState = LOADING
+                               refreshCallbacks.onRetry(it.adapterPosition)
+                           })
     }
 
 
@@ -139,40 +151,43 @@ class PagingRecyclerAdapter<T : RecyclerView.ViewHolder>(
         IDLE(TYPE_LOADER_HOLDER),
         LOADING(TYPE_LOADER_HOLDER),
         ERROR(TYPE_ERROR_HOLDER),
-        FINISHED(0)
+        FINISHED(TYPE_NO_HOLDER)
     }
 }
 
 /**
  * Simple adapter that observes events on delegate adapter, in order to dispatch them to own observers.
  */
-private class RelayAdapterObserver(private val adapter: Adapter<*>, private val defaultOnChangeBehavior: () -> Unit = {}) : AdapterDataObserver() {
+private class RelayAdapterObserver(private val adapter: Adapter<*>, private val defaultOnCountChangeBehavior: () -> Unit = {}) : AdapterDataObserver() {
 
     override fun onChanged() {
-        defaultOnChangeBehavior()
+        defaultOnCountChangeBehavior()
         adapter.notifyDataSetChanged()
     }
 
     override fun onItemRangeRemoved(positionStart: Int, itemCount: Int) {
-        defaultOnChangeBehavior()
+        defaultOnCountChangeBehavior()
         adapter.notifyItemRangeRemoved(positionStart, itemCount)
     }
 
     override fun onItemRangeInserted(positionStart: Int, itemCount: Int) {
-        defaultOnChangeBehavior()
+        defaultOnCountChangeBehavior()
         adapter.notifyItemRangeInserted(positionStart, itemCount)
     }
 
     override fun onItemRangeChanged(positionStart: Int, itemCount: Int) {
-        defaultOnChangeBehavior()
         adapter.notifyItemRangeChanged(positionStart, itemCount)
     }
 
     override fun onItemRangeChanged(positionStart: Int, itemCount: Int, payload: Any?) {
-        defaultOnChangeBehavior()
         adapter.notifyItemRangeChanged(positionStart, itemCount, payload)
     }
 
+    override fun onItemRangeMoved(fromPosition: Int, toPosition: Int, itemCount: Int) {
+        (0 until itemCount).forEach { offset ->
+            adapter.notifyItemMoved(fromPosition + offset, toPosition + offset)
+        }
+    }
 }
 
 

@@ -55,6 +55,8 @@
         <ImageView
             android:id="@+id/search_result_cell_image"
             imageUrl="@{model.imageUrl}"
+            placeholder="@{@drawable/bg_product_placeholder}"
+            onError="@{@drawable/ic_product_no_visual}"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:contentDescription="@null"
@@ -63,7 +65,8 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/search_result_cell_quickview_close"
             app:layout_goneMarginTop="10dp"
-            tools:src="@android:drawable/ic_menu_gallery"
+            android:scaleType="center"
+            tools:src="@drawable/ic_product_no_visual"
             android:transitionName="@{model.transitionName(@string/shared_elt_product_image)}"/>
 
         <!-- Volume -->

@@ -38,6 +38,9 @@ sealed class ImageOption {
         fun disabled(): ImageOption = Disabled()
         fun roundedCorners(): ImageOption = RoundedCorners()
         fun placeholder(resourceId: Int): ImageOption = Placeholder(resourceId)
+        fun placeholder(resource: Drawable): ImageOption = RawPlaceholder(resource)
+        fun error(resourceId: Int): ImageOption = OnError(resourceId)
+        fun error(resource: Drawable): ImageOption = RawOnError(resource)
         fun centerCrop(): ImageOption = CenterCrop()
     }
 
@@ -58,6 +61,24 @@ sealed class ImageOption {
     private class Placeholder(private val placeholder: Int) : ImageOption() {
         override fun apply(requestOptions: RequestOptions, context: Context) {
             requestOptions.placeholder(placeholder)
+        }
+    }
+
+    private class RawPlaceholder(private val placeholder: Drawable) : ImageOption() {
+        override fun apply(requestOptions: RequestOptions, context: Context) {
+            requestOptions.placeholder(placeholder)
+        }
+    }
+
+    private class OnError(private val placeholder: Int) : ImageOption() {
+        override fun apply(requestOptions: RequestOptions, context: Context) {
+            requestOptions.error(placeholder)
+        }
+    }
+
+    private class RawOnError(private val placeholder: Drawable) : ImageOption() {
+        override fun apply(requestOptions: RequestOptions, context: Context) {
+            requestOptions.error(placeholder)
         }
     }
 

@@ -33,7 +33,6 @@ class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
     companion object {
         const val EXTRA_TITLE_RESOURCE = "EXTRA_TITLE_RESOURCE"
         const val EXTRA_DESC_RESOURCE = "EXTRA_DESC_RESOURCE"
-        const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
 
         fun createIntent(source: Activity, titleId: Int = R.string.signin_default_title, descId: Int = R.string.signin_default_desc): Intent {
             return source.intentFor<LegacySignInActivity>().apply {
@@ -95,8 +94,7 @@ class LegacySignInActivity : BaseActivity(R.layout.signin_activity) {
                 .observeOn(ItmSchedulers.mainThread())
                 .doOnSubscribe { signInNextButton.startAnimation() }
                 .doFinally { signInNextButton.revertAnimation() }
-                .subscribe({ hasStoreBeenUpdated ->
-                               setResult(RESULT_OK, Intent().apply { putExtra(NEED_STORE_UPDATED_NOTIFICATION, hasStoreBeenUpdated) })
+                .subscribe({
                                finish()
                            },
                            { t ->

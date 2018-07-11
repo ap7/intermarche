@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel.CheckoutFormModel
@@ -33,10 +34,10 @@ class CheckoutModule {
                                  upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
                                  shoppingCartSummary: ShoppingCartSummary,
                                  shoppingCart: ShoppingCart,
+                                 storesManager: UserStoresManager,
                                  countries: List<Account.Country>,
                                  androidResources: AndroidResources): CheckoutViewModel {
-        val form = CheckoutFormModel(driveStore = userProfile.getDriveStore()!!,
-                                     orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
+        val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
                                      country = countries.france)
         return CheckoutViewModel(checkoutMethods = deliveryMethods,
                                  checkoutRepository = checkoutRepository,
@@ -47,6 +48,7 @@ class CheckoutModule {
                                  shoppingCart = shoppingCart,
                                  userProfile = userProfile,
                                  form = form,
+                                 storesManager = storesManager,
                                  shouldResetCheckoutFlow = true,
                                  androidResources = androidResources)
     }

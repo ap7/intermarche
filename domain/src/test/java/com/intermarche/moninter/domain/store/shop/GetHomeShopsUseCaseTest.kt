@@ -1,11 +1,12 @@
 package com.intermarche.moninter.domain.store.shop
 
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.user.StoreStatusException
+import com.intermarche.moninter.domain.store.user.UserShouldChoose
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.given
 import io.reactivex.Single
-
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -17,16 +18,16 @@ class GetHomeShopsUseCaseTest {
     @Mock
     lateinit var shopRepository: ShopRepository
     @Mock
-    lateinit var localPreferences: LocalPreferences
+    lateinit var storesManager: UserStoresManager
 
     lateinit var useCase: GetHomeShopsUseCase
 
     @Test
     fun should_return_not_empty_home_shops() {
         // given
-        given(localPreferences.getDriveStore()).willReturn(eCommerceStore)
+        given(storesManager.getStoreOrError()).willReturn(Single.just(eCommerceStore))
         given(shopRepository.getHomeShops("storeId")).willReturn(Single.just(homeShops))
-        useCase = GetHomeShopsUseCase(shopRepository, localPreferences)
+        useCase = GetHomeShopsUseCase(shopRepository, storesManager)
 
         // when
         val testObserver = useCase.execute().test()
@@ -41,8 +42,8 @@ class GetHomeShopsUseCaseTest {
     @Test
     fun should_return_empty_home_shops() {
         // given
-        given(localPreferences.getDriveStore()).willReturn(noECommerceStore)
-        useCase = GetHomeShopsUseCase(shopRepository, localPreferences)
+        given(storesManager.getStoreOrError()).willReturn(Single.just(noECommerceStore))
+        useCase = GetHomeShopsUseCase(shopRepository, storesManager)
 
         // when
         val testObserver = useCase.execute().test()
@@ -57,8 +58,8 @@ class GetHomeShopsUseCaseTest {
     @Test
     fun should_return_empty_home_shops_when_store_is_not_given() {
         // given
-        given(localPreferences.getDriveStore()).willReturn(null)
-        useCase = GetHomeShopsUseCase(shopRepository, localPreferences)
+        given(storesManager.getStoreOrError()).willReturn(Single.error(StoreStatusException(UserShouldChoose)))
+        useCase = GetHomeShopsUseCase(shopRepository, storesManager)
 
         // when
         val testObserver = useCase.execute().test()

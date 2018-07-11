@@ -29,12 +29,14 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.Fee
 import com.intermarche.moninter.domain.store.delivery.getFees
 import com.intermarche.moninter.domain.store.delivery.toSortedList
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.PriceFormatter
 import io.reactivex.Completable
+import io.reactivex.Maybe
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import org.threeten.bp.ZonedDateTime
@@ -50,6 +52,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         private val shoppingCart: ShoppingCart,
                         private val userProfile: UserProfile,
                         val form: CheckoutFormModel,
+                        private val storesManager: UserStoresManager,
                         var shouldResetCheckoutFlow: Boolean,
                         private val androidResources: AndroidResources
 ) {
@@ -109,23 +112,23 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     // Operations
     //================================================
 
-    private val store = userProfile.getDriveStore()
+//    private val store = userProfile.getDriveStore()
 
-    fun observeDriveStore(): Single<Store> =
-            if (store == null) {
-                Single.error(IllegalStateException("A store should be set at that point"))
-            } else {
-                Single.just(store)
-            }
+    fun observeDriveStore(): Single<Store> = storesManager.getStoreOrError()
 
     fun observePlacingOrder(): Completable {
-        return checkoutRepository.placeOrder(form.toOrderPlacement())
-                .map { orderRecap = it }
+        return storesManager.getStoreOrError()
+                .flatMap {
+                    checkoutRepository.placeOrder(form.toOrderPlacement(it.id))
+                }.map { orderRecap = it }
                 .toCompletable()
     }
 
     fun observePlacingOrderWithPayment(): Completable {
-        return checkoutRepository.placeOrderWithPayment(form.toOrderPlacement())
+        return storesManager.getStoreOrError()
+                .flatMap {
+                    checkoutRepository.placeOrderWithPayment(form.toOrderPlacement(it.id))
+                }
                 .map { orderPaymentRedirection = it }
                 .toCompletable()
     }
@@ -156,13 +159,14 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         val lastAddressId = pickedShippingAddress?.id
         pickedShippingAddress = address
 
-        if (store != null && address != null && lastAddressId != address.id) {
-            compositeDisposable += storeRepository.storeTimeSlots(store.id)
-                    .subscribeOn(ItmSchedulers.io())
-                    .subscribe({ newCheckoutMethods ->
-                                   checkoutMethods = newCheckoutMethods
-                               },
-                               Timber::e)
+        if (address != null && lastAddressId != address.id) {
+            compositeDisposable +=
+                    storesManager.getStoreOrError().flatMap { storeRepository.storeTimeSlots(it.id) }
+                            .subscribeOn(ItmSchedulers.io())
+                            .subscribe({ newCheckoutMethods ->
+                                           checkoutMethods = newCheckoutMethods
+                                       },
+                                       Timber::e)
         }
     }
 
@@ -180,17 +184,20 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         return UiPaymentSummary(paymentOptions = form.pickedDeliveryMethod!!.paymentsList.map { it.toUiPaymentOption(androidResources) })
     }
 
-    fun orderSummary(locale: Locale = Locale.getDefault()): UiOrderSummary? = orderRecap?.let {
-        UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, it.orderNumber),
-                       totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
-                       cartItemCountLabel = shoppingCartSummary.toItemCountLabel(androidResources),
-                       slotLabel = form.pickedSlot!!.toLabel(locale),
-                       accessModeLabel = form.pickedSlot!!.method.toLabel(androidResources),
-                       accesModeImageRes = form.pickedSlot!!.method.toImageRes(),
-                       storeLabel = form.driveStore.tradeNameLabel,
-                       storeAddressLabel = form.driveStore.fullAddress,
-                       paymentOptionLabel = form.paymentMethod!!.label)
-    }
+    fun orderSummary(locale: Locale = Locale.getDefault()): Maybe<UiOrderSummary> = orderRecap?.let { recap ->
+        storesManager.getStoreOrError().map { store ->
+            UiOrderSummary(orderNumber = androidResources.getString(R.string.order_recap_number, recap.orderNumber),
+                           totalPayableLabel = PriceFormatter.format(locale, currency, totalPayable),
+                           cartItemCountLabel = shoppingCartSummary.toItemCountLabel(androidResources),
+                           slotLabel = form.pickedSlot!!.toLabel(locale),
+                           accessModeLabel = form.pickedSlot!!.method.toLabel(androidResources),
+                           accesModeImageRes = form.pickedSlot!!.method.toImageRes(),
+                           storeLabel = store.tradeNameLabel,
+                           storeAddressLabel = store.fullAddress,
+                           paymentOptionLabel = form.paymentMethod!!.label,
+                           store = store)
+        }.toMaybe()
+    } ?: Maybe.empty<UiOrderSummary>()
 
     fun deleteCumbersomeProducts() {
         if (cumbersomeProducts.isNotEmpty()) shoppingCart.delete(cumbersomeProducts.map { it.product }, true)
@@ -235,7 +242,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     // Form
     //================================================
 
-    class CheckoutFormModel(val driveStore: Store, var orderPhoneNumber: String?, val country: Account.Country) {
+    class CheckoutFormModel(var orderPhoneNumber: String?, val country: Account.Country) {
         var orderPhoneOptin: Boolean? = null
         var paymentMethod: UiPaymentOption? = null
         var paymentCard: PaymentCard? = null
@@ -244,8 +251,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
         var useCoupons: Boolean = false
     }
 
-    private fun CheckoutFormModel.toOrderPlacement() = OrderPlacement(
-            storeId = driveStore.id,
+    private fun CheckoutFormModel.toOrderPlacement(driveStoreId: String) = OrderPlacement(
+            storeId = driveStoreId,
             slotId = pickedSlot!!.timeSlot.id,
             smsInfos = OrderPlacement.SmsInfos(orderPhoneOptin?.let { it } ?: false, orderPhoneNumber),
             deliveryMethod = pickedDeliveryMethod!!.deliveryType,
@@ -302,4 +309,5 @@ data class UiOrderSummary(val orderNumber: String,
                           val accesModeImageRes: Int,
                           val storeLabel: String,
                           val storeAddressLabel: String,
-                          val paymentOptionLabel: String)
+                          val paymentOptionLabel: String,
+                          val store: Store)

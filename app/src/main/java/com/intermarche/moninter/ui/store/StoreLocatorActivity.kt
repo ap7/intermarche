@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.store
 
 import android.Manifest.permission
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager.PERMISSION_DENIED
 import android.content.pm.PackageManager.PERMISSION_GRANTED
@@ -34,6 +35,7 @@ import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
@@ -44,7 +46,6 @@ import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.store.StoreCellLayout.Model
 import com.intermarche.moninter.ui.store.StoreCellLayout.OnStoreClickListener
 import com.intermarche.moninter.ui.store.StoreListHeaderLayout.OnFilterClickListener
-import com.intermarche.moninter.ui.store.StoreLocatorActivity.Companion
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
@@ -73,7 +74,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
         private const val DEFAULT_ZOOM = 5.2f
         private val DEFAULT_CENTER = LatLon(46.5, 2.0)
 
-        fun createIntent(source: Activity, storeType: StoreType = StoreType.DRIVE): Intent {
+        fun createIntent(source: Context, storeType: StoreType = StoreType.DRIVE): Intent {
             return source.intentFor<StoreLocatorActivity>().apply {
                 putExtra(EXTRA_STORE_TYPE, storeType.value)
             }
@@ -94,6 +95,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     @Inject lateinit var saveLoyaltyStore: SaveUserLoyaltyStoreInteractor
     @Inject lateinit var saveDriveStore: SaveUserDriveStoreInteractor
     @Inject lateinit var syncAccountInteractor: SyncAccountInteractor
+    @Inject lateinit var storesManager: UserStoresManager
 
     private val viewModel by unsafeLazy {
         StoreLocatorViewModel(
@@ -107,10 +109,12 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
                                                 Geocoder(this, Locale.getDefault())),
                 storeRepository = networkStoreRepository,
                 userProfile = userProfile,
+                userStoreType = storeType,
                 locale = Locale.getDefault(),
                 syncAccountInteractor = syncAccountInteractor,
                 saveUserDriveStoreInteractor = saveDriveStore,
-                saveUserLoyaltyStoreInteractor = saveLoyaltyStore)
+                saveUserLoyaltyStoreInteractor = saveLoyaltyStore,
+                storesManager = storesManager)
     }
 
     private val compositeDisposable = CompositeDisposable()
@@ -121,7 +125,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     private val snackbars = arrayListOf<Snackbar>()
 
-    private var storeType = StoreType.DRIVE
+    private lateinit var storeType: StoreType
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -253,7 +257,6 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
 
     override fun onResume() {
         super.onResume()
-        viewModel.setStoreType(storeType)
 
         compositeDisposable += storeMapManager.map.toMaybe()
                 .filter { shouldCenterMap }
@@ -405,7 +408,7 @@ class StoreLocatorActivity : BaseActivity(R.layout.store_locator_activity), OnCo
     }
 
 
-    override fun onStoreSaved(store:Store) = onSuccess(store)
+    override fun onStoreSaved(store: Store) = onSuccess(store)
 
     override fun onConnectionFailed(connectionResult: ConnectionResult) {
         /** TODO

@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.product.details
 
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ObservableShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -9,6 +8,8 @@ import com.intermarche.moninter.domain.cart.ShoppingCartModel
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.ECommerceService
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.account.Data.store
@@ -34,8 +35,8 @@ import org.mockito.junit.MockitoJUnitRunner
 class ProductDetailsViewModelTest {
 
     @Mock private lateinit var shoppingCart: ObservableShoppingCart
-    @Mock private lateinit var userProfile: UserProfile
     @Mock private lateinit var productDetailsInteractor: GetProductDetailsInteractor
+    @Mock private lateinit var storesManager: UserStoresManager
 
     private val product = Data.Domain().product
     private val productDetails = Data.Domain().productDetails
@@ -49,7 +50,7 @@ class ProductDetailsViewModelTest {
         given(productDetailsInteractor.get(any())).willReturn(Single.error(RuntimeException("test error")))
     }
 
-    fun viewModel() = ProductDetailsViewModel(userProfile, shoppingCart, productDetailsInteractor, product)
+    fun viewModel() = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product)
 
 
     /* ****************************************
@@ -60,7 +61,7 @@ class ProductDetailsViewModelTest {
     fun should_get_shopping_cart_when_observed() {
         // Given
         val viewModel = viewModel()
-        given(userProfile.getDriveStore()).willReturn(store)
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
 
         // When
         viewModel.onResume()
@@ -74,7 +75,7 @@ class ProductDetailsViewModelTest {
     fun should_invoke_cart_listener_when_click_and_shopping_cart_is_ecommerce() {
         // Given
         val viewModel = viewModel()
-        given(userProfile.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(ECommerceService(DRIVE))))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(ECommerceService(DRIVE))))))
         given(shoppingCart.observe()).willReturn(Observable.just(shoppingCart()))
         val listener = mock<Listener>()
         viewModel.listener = listener
@@ -91,7 +92,7 @@ class ProductDetailsViewModelTest {
     fun should_not_invoke_cart_listener_when_click_and_shopping_cart_is_not_ecommerce() {
         // Given
         val viewModel = viewModel()
-        given(userProfile.getDriveStore()).willReturn(store.copy(eCommerceServices = emptyList()))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = emptyList()))))
         val listener = mock<Listener>()
         viewModel.listener = listener
 

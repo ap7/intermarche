@@ -1,11 +1,15 @@
 package com.intermarche.moninter.domain.store
 
-import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.PeriodType.NORMAL
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.Status
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
+import com.intermarche.moninter.domain.store.user.StoreStatusException
+import com.intermarche.moninter.domain.store.user.UserShouldChoose
+import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.given
 import io.reactivex.Single
 import org.junit.Before
@@ -18,19 +22,20 @@ import org.threeten.bp.ZonedDateTime
 @RunWith(MockitoJUnitRunner::class)
 class StoreNextTimeSlotInteractorTest {
 
-    @Mock lateinit var userProfile: UserProfile
+    @Mock lateinit var storesManager: UserStoresManager
     @Mock lateinit var storeRepository: StoreRepository
 
     lateinit var interactor: StoreNextTimeSlotInteractor
 
     @Before
     fun setUp() {
-        interactor = StoreNextTimeSlotInteractor(userProfile, storeRepository)
+        ItmSchedulers.initForTests()
+        interactor = StoreNextTimeSlotInteractor(storeRepository, storesManager)
     }
 
     @Test
     fun should_get_next_time_slot() {
-        given(userProfile.getDriveStore()).willReturn(Data.store)
+        given(storesManager.getStoreOrError()).willReturn(Single.just(Data.store))
         given(storeRepository.getNextTimeSlot(Data.store.id)).willReturn(Single.just(timeSlot))
 
         val observer = interactor.execute().test()
@@ -42,11 +47,11 @@ class StoreNextTimeSlotInteractorTest {
 
     @Test
     fun should_throw_exception_when_no_drive_store() {
-        given(userProfile.getDriveStore()).willReturn(null)
+        given(storesManager.getStoreOrError()).willReturn(Single.error(StoreStatusException(UserShouldChoose)))
 
         val observer = interactor.execute().test()
 
-        observer.assertError(IllegalStateException::class.java)
+        observer.assertError(StoreStatusException::class.java)
     }
 
 

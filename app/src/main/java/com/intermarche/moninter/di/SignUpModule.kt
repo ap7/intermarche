@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.account.france
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel
 import com.intermarche.moninter.ui.account.management.AccountCompletionViewModel
@@ -31,12 +32,12 @@ class SignUpModule {
     @SignUpScope
     @Provides
     fun provideSignUpViewModel(accountService: AccountService,
-                               userPreferences: LocalPreferences,
+                               storesManager: UserStoresManager,
                                countries: List<Country>,
                                genders: List<Gender>,
                                optinValues: List<OptinValue>): SignUpViewModel {
         val form = FullFormModel(defaultCountry = countries.france, countries = countries, genders = genders, optinValues = optinValues)
-        return SignUpViewModel(accountService, userPreferences, form, true)
+        return SignUpViewModel(accountService, storesManager, form, true)
     }
 
     @SignUpScope
@@ -48,10 +49,11 @@ class SignUpModule {
                                 urlEnvConfig: UrlEnvConfig,
                                 barCodeEmitter: PublishSubject<Barcode>,
                                 countries: List<Country>,
+                                storesManager: UserStoresManager,
                                 genders: List<Gender>,
                                 optinValues: List<OptinValue>): LoyaltyFlowViewModel {
         val form = FullFormModel(defaultCountry = countries.france, countries = countries, genders = genders, optinValues = optinValues)
-        return LoyaltyFlowViewModel(accountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi, urlEnvConfig, form, barCodeEmitter, true)
+        return LoyaltyFlowViewModel(accountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi, urlEnvConfig, form, barCodeEmitter, storesManager, true)
     }
 
 

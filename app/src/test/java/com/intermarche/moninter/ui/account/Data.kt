@@ -32,7 +32,8 @@ object Data {
             corporation = null,
             storeId = "storeId",
             isLoyaltyPending = false,
-            loyaltyCard = null
+            loyaltyCard = null,
+            driveStoreId = "driveStoreId"
     )
 
 
@@ -68,7 +69,8 @@ object Data {
             loyaltyCard = Account.LoyaltyCard("cardNumber", "storeId"),
             optins = Account.Optins(true, true, true, true),
             phone = "0100000000",
-            storeId = "storeId"
+            storeId = "storeId",
+            driveStoreId = "driveStoreId"
     )
 
     val authProfile = AuthProfile("accessToken", "accountId")

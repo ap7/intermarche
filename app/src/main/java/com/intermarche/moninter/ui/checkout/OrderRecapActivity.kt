@@ -8,6 +8,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullAddress
+import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.logOrderRecap
 import com.intermarche.moninter.ui.home.view.HomeActivity
@@ -45,31 +46,30 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
             setDisplayHomeAsUpEnabled(true)
             setDisplayShowTitleEnabled(false)
         }
-        initViews()
-
-        viewModel.form.pickedSlot?.let {
-            tagManager.logOrderRecap(it, viewModel.form.driveStore, viewModel.hasLoyaltyCard())
-        }
+        viewModel.orderSummary()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe(::initViews)
     }
 
-    private fun initViews() {
-        viewModel.orderSummary()?.apply {
-            orderNumberView.text = orderNumber
-            cartAmountView.text = totalPayableLabel
-            cartCountView.text = cartItemCountLabel
-            slotLabelView.text = slotLabel
-            accessModeView.text = accessModeLabel
-            accessModeImageView.setImageResource(accesModeImageRes)
-            storeLabelView.text = storeLabel
-            storeAddressView.text = storeAddressLabel
-            paymentMethodView.text = paymentOptionLabel
-
-        }
+    private fun initViews(orderSummary: UiOrderSummary) {
+        orderNumberView.text = orderSummary.orderNumber
+        cartAmountView.text = orderSummary.totalPayableLabel
+        cartCountView.text = orderSummary.cartItemCountLabel
+        slotLabelView.text = orderSummary.slotLabel
+        accessModeView.text = orderSummary.accessModeLabel
+        accessModeImageView.setImageResource(orderSummary.accesModeImageRes)
+        storeLabelView.text = orderSummary.storeLabel
+        storeAddressView.text = orderSummary.storeAddressLabel
+        paymentMethodView.text = orderSummary.paymentOptionLabel
         addReminderButton.setOnClickListener {
             addEventToCalendar(title = getString(R.string.order_reminder_event_title),
                                startDate = viewModel.form.pickedSlot!!.startTime,
                                endDate = viewModel.form.pickedSlot!!.endTime,
-                               location = viewModel.form.driveStore.fullAddress)
+                               location = orderSummary.store.fullAddress)
+            viewModel.form.pickedSlot?.let {
+                tagManager.logOrderRecap(it, orderSummary.store, viewModel.hasLoyaltyCard())
+            }
         }
     }
 

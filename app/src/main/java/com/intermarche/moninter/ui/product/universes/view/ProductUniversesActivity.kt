@@ -6,6 +6,7 @@ import android.support.design.widget.Snackbar
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
+import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
@@ -15,6 +16,7 @@ import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
@@ -70,6 +72,10 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
                         { error ->
                             when (error) {
                                 is NotECommerceStoreException -> viewManager.setNotECommerce()
+                                is StoreStatusException -> {
+                                    viewManager.setNotECommerce()
+                                    handleStoreStatus(error.storeStatus)
+                                }
                                 else -> displaySnackbar(R.string.error_unexpected, Snackbar.LENGTH_LONG).also { Timber.e(error) }
                             }
                         }

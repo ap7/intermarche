@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import android.content.Context
 import android.os.Bundle
-import android.support.constraint.Group
 import android.support.v7.app.AlertDialog
 import android.util.AttributeSet
 import android.view.View
@@ -110,7 +109,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                                 if (viewModel.userHasCardNumber())
                                     goTo(LoyaltySuccessActivity.createIntent(this))
                                 else {
-                                    goTo(LoyaltyActivity.createIntent(this, false))
+                                    goTo(LoyaltyActivity.createIntent(this))
                                     injector.releaseSignUpComponent()
                                 }
                             },

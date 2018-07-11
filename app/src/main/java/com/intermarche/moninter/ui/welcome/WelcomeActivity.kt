@@ -7,6 +7,7 @@ import android.support.design.widget.Snackbar
 import android.widget.Button
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signin.SignInViewModel
@@ -44,6 +45,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
 
     @Inject lateinit var userPreferences: LocalPreferences
     @Inject lateinit var viewModel: SignInViewModel
+    @Inject lateinit var userLocalStoreRepository: UserLocalStoreRepository
 
     //================================================
     // Lifecycle
@@ -104,7 +106,8 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
     //================================================
 
     private fun startShopping() {
-        if (userPreferences.containsDriveStore()) {
+
+        if (userLocalStoreRepository.hasLocalStore()) {
             goTo(SignUpCredentialsActivity.createIntent(this))
             finish()
         } else {

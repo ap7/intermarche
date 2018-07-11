@@ -17,7 +17,7 @@ sealed class StreamPair<T>(val isInitial: Boolean = false,
 
     class Initial<T>() : StreamPair<T>(isInitial = true)
     class First<T>(val value: T) : StreamPair<T>(isFirst = true)
-    class Valid<T>(val old: T, val new: T) : StreamPair<T>(isValid = true)
+    data class Valid<T>(val old: T, val new: T) : StreamPair<T>(isValid = true)
 }
 
 // Cast helper methods

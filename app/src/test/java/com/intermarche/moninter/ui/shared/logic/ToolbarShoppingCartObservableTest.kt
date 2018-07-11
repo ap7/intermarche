@@ -1,29 +1,34 @@
 package com.intermarche.moninter.ui.shared.logic
 
 import com.intermarche.moninter.core.update
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatus
+import com.intermarche.moninter.domain.store.user.UserShouldChoose
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import io.reactivex.Observable
+import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
 import com.intermarche.moninter.ui.product.Data as productData
 import com.intermarche.moninter.ui.store.Data as storeData
 
-class ToolbarShoppingCartObservable {
+class ToolbarShoppingCartObservableTest {
 
-    private lateinit var localPreferences: LocalPreferences
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var productData: productData
     private lateinit var storeData: storeData
+    private lateinit var storesManager: UserStoresManager
 
 
     @Before
     fun before() {
-        localPreferences = mock()
+        storesManager = mock()
         shoppingCart = MemoryShoppingCart(emptyList())
         productData = productData()
         storeData = storeData()
@@ -33,9 +38,9 @@ class ToolbarShoppingCartObservable {
     fun should_emit_empty_cart_model() {
         // Given
         val store = storeData.domain.store
-        given(localPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
         // Then
-        observeShoppingCartForToolbar(localPreferences, shoppingCart).test()
+        observeShoppingCartForToolbar(storesManager, shoppingCart).test()
                 .assertNotComplete()
                 .assertNoErrors()
                 .assertValueCount(1)
@@ -47,11 +52,11 @@ class ToolbarShoppingCartObservable {
         // Given
         val product = productData.domain.product
         val store = storeData.domain.store
-        given(localPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
         shoppingCart.add(product)
         shoppingCart.update(product, 12)
         // Then
-        observeShoppingCartForToolbar(localPreferences, shoppingCart).test()
+        observeShoppingCartForToolbar(storesManager, shoppingCart).test()
                 .assertNotComplete()
                 .assertNoErrors()
                 .assertValueAt(0) { it is ToolbarShoppingCartSummary.Model.FilledCart && it.productCount == 1 }
@@ -61,22 +66,27 @@ class ToolbarShoppingCartObservable {
     fun should_emit_unavailable_cart_model() {
         // Given
         val store = storeData.domain.store
-        given(localPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = emptyList()))
+        val subject = BehaviorSubject.create<StoreStatus>()
+        given(storesManager.observeStoreStatus()).willReturn(subject)
+        subject.onNext(StorePresent(store.copy(eCommerceServices = emptyList())))
         // Then
-        observeShoppingCartForToolbar(localPreferences, shoppingCart).test()
+        observeShoppingCartForToolbar(storesManager, shoppingCart).test()
                 .assertNotComplete()
                 .assertNoErrors()
                 .assertValueCount(1)
-                .assertValueAt(0) { it is ToolbarShoppingCartSummary.Model.UnavailableCart }
+                .assertValueAt(0) { it == ToolbarShoppingCartSummary.Model.UnavailableCart }
     }
 
     @Test
     fun should_emit_unavailable_cart_model_when_store_not_found() {
-        observeShoppingCartForToolbar(localPreferences, shoppingCart).test()
+        val subject = BehaviorSubject.create<StoreStatus>()
+        given(storesManager.observeStoreStatus()).willReturn(subject)
+        subject.onNext(UserShouldChoose)
+        observeShoppingCartForToolbar(storesManager, shoppingCart).test()
                 .assertNotComplete()
                 .assertNoErrors()
                 .assertValueCount(1)
-                .assertValueAt(0) { it is ToolbarShoppingCartSummary.Model.UnavailableCart }
+                .assertValueAt(0) { it == ToolbarShoppingCartSummary.Model.UnavailableCart }
     }
 
     @Test
@@ -84,9 +94,9 @@ class ToolbarShoppingCartObservable {
         // Given
         val product = productData.domain.product
         val store = storeData.domain.store
-        given(localPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
         shoppingCart.add(product.copy(ean13 = "1"))
-        val observer = observeShoppingCartForToolbar(localPreferences, shoppingCart).test()
+        val observer = observeShoppingCartForToolbar(storesManager, shoppingCart).test()
         // When
         shoppingCart.add(product.copy(ean13 = "2"))
         shoppingCart.update(product.copy(ean13 = "1"), 12)

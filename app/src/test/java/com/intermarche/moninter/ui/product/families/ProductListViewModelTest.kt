@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.OpeningDay
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -51,15 +52,16 @@ class ProductListViewModelTest {
     private lateinit var viewModel: ProductListViewModel
     private lateinit var resources: AndroidResources
     private val exceptionReporter: ExceptionReporter = mock()
+    private val storesManager: UserStoresManager = mock()
 
     @Before
     fun before() {
         ItmSchedulers.init(computation = Schedulers.trampoline(),
-                           io = Schedulers.trampoline(),
-                           mainThread = Schedulers.trampoline())
-        given(localPreferences.getDriveStore()).willReturn(store)
+                io = Schedulers.trampoline(),
+                mainThread = Schedulers.trampoline())
+        given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         resources = AndroidResources(RuntimeEnvironment.application)
-        viewModel = ProductListViewModel(repository, shoppingCart, localPreferences, locale, resources, exceptionReporter)
+        viewModel = ProductListViewModel(repository, shoppingCart, locale, storesManager, resources, exceptionReporter)
     }
 
     @Test
@@ -339,10 +341,10 @@ class ProductListViewModelTest {
         given(repository.searchProduct(any(), any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(ProductList(totalCount = 0,
-                                              lastPageIndex = 1,
-                                              totalPageCount = 1,
-                                              products = listOf(),
-                                              filters = filterData.domain.all))
+                        lastPageIndex = 1,
+                        totalPageCount = 1,
+                        products = listOf(),
+                        filters = filterData.domain.all))
             }
         }
         val observer = viewModel.productList.test()
@@ -367,26 +369,26 @@ class ProductListViewModelTest {
 private val category = 12
 
 private val store = Store(id = "50302",
-                          tradeNameLabel = "Intermarche",
-                          modelLabel = "Contact",
-                          address = Store.Address(address = "Avenue de lorraine",
-                                                  additionalAddress = "Le reperoux",
-                                                  postCode = "87290",
-                                                  latLon = LatLon(46.13396, 1.27541),
-                                                  townLabel = "Chateauponsac"),
-                          services = listOf(Store.Service("bou", "Boucherie"),
-                                            Store.Service("ess24", "Station service 24/24"),
-                                            Store.Service("D", "Drive"),
-                                            Store.Service("D24", "Drive 24")),
-                          contact = Store.Contact(tel = "0555765758",
-                                                  mail = "PDV50302@MOUSQUETAIRES.COM",
-                                                  fax = "0555765900",
-                                                  web = null),
-                          distance = 22834,
-                          eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE), Store.ECommerceService(Store.AccessMode.DRIVE24)),
-                          openingDays = listOf(OpeningDay(MONDAY, mutableListOf(timeSlot("09:00", "20:00"))),
-                                               OpeningDay(TUESDAY, mutableListOf(timeSlot("09:00", "20:00"))),
-                                               OpeningDay(WEDNESDAY, mutableListOf(timeSlot("09:00", "20:00"))))
+        tradeNameLabel = "Intermarche",
+        modelLabel = "Contact",
+        address = Store.Address(address = "Avenue de lorraine",
+                additionalAddress = "Le reperoux",
+                postCode = "87290",
+                latLon = LatLon(46.13396, 1.27541),
+                townLabel = "Chateauponsac"),
+        services = listOf(Store.Service("bou", "Boucherie"),
+                Store.Service("ess24", "Station service 24/24"),
+                Store.Service("D", "Drive"),
+                Store.Service("D24", "Drive 24")),
+        contact = Store.Contact(tel = "0555765758",
+                mail = "PDV50302@MOUSQUETAIRES.COM",
+                fax = "0555765900",
+                web = null),
+        distance = 22834,
+        eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE), Store.ECommerceService(Store.AccessMode.DRIVE24)),
+        openingDays = listOf(OpeningDay(MONDAY, mutableListOf(timeSlot("09:00", "20:00"))),
+                OpeningDay(TUESDAY, mutableListOf(timeSlot("09:00", "20:00"))),
+                OpeningDay(WEDNESDAY, mutableListOf(timeSlot("09:00", "20:00"))))
 )
 
 private val product = com.intermarche.moninter.ui.product.Data().domain.product

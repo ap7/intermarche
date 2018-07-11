@@ -4,12 +4,14 @@ import android.app.Activity
 import android.content.Intent
 import android.databinding.DataBindingUtil
 import android.os.Bundle
+import android.support.design.widget.CoordinatorLayout
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteActivityBinding
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendAddToCartFromFavourites
 import com.intermarche.moninter.tools.analytics.sendFavouritesBottomBarNavigationTag
@@ -24,7 +26,9 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
+import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -50,6 +54,8 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
     lateinit var viewModel: UsualProductsViewModel
     private var dialog: AlertDialog? = null
 
+    private val coordinator by bindView<CoordinatorLayout>(R.id.usual_products)
+
     //================================================
     // Lifecycle
     //================================================
@@ -59,7 +65,7 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
         injector.appComponent().inject(this)
         viewModel = getViewModel { vmFactory.supply() }
 
-        val bindings = DataBindingUtil.bind<FavouriteActivityBinding>(findViewById(R.id.usual_products))
+        val bindings = DataBindingUtil.bind<FavouriteActivityBinding>(coordinator)
         bindings.model = viewModel
 
         initSearchBar()
@@ -148,6 +154,10 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
             val activityOptions = ProductDetailsActivity.makeTransitionAnimations(this@FavouriteActivity, productCellLayout, toolbar!!)
             this@FavouriteActivity.window.applyDefaultTransitions()
             startActivity(ProductDetailsActivity.createIntent(this@FavouriteActivity, product), activityOptions.toBundle())
+        }
+
+        override fun onStoreStatus(storeStatus: StoreStatus) {
+            handleStoreStatus(storeStatus, coordinator)
         }
     }
 }

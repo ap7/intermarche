@@ -1,0 +1,36 @@
+package com.intermarche.moninter.domain.store.user
+
+import com.intermarche.moninter.domain.store.Store
+
+sealed class StoreStatus
+
+/**
+ * Store is present and determined completely.
+ */
+data class StorePresent(val store: Store) : StoreStatus()
+
+/**
+ * User should choose between local-chosen store and distant server-chosen store
+ */
+data class UserShouldChooseBetween(val stores: List<Store>) : StoreStatus()
+
+/**
+ * User should choose a store on store selector.
+ */
+object UserShouldChoose : StoreStatus()
+
+/**
+ * Something wrong happened.
+ */
+class StoreStatusUnknown(val throwable: Throwable) : StoreStatus()
+
+/* *********************************************
+ * Status to store or throw exception
+ * *********************************************/
+@Throws(StoreStatusException::class)
+fun StoreStatus.toStoreOrException(): Store = (this as? StorePresent)?.store ?: throw StoreStatusException(this)
+
+/* *********************************************
+ * Exception wrapper
+ * *********************************************/
+class StoreStatusException(val storeStatus: StoreStatus) : Exception("Store is not present. User action is expected : $storeStatus")

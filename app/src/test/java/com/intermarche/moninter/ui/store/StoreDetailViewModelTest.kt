@@ -12,10 +12,13 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.Store.Contact
 import com.intermarche.moninter.domain.store.Store.ECommerceService
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
+import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.UIStoreType.BOTH
 import com.intermarche.moninter.ui.store.UIStoreType.PHYSICAL
 import com.intermarche.moninter.utils.any
@@ -23,7 +26,6 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.inOrder
 import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.some
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
@@ -42,9 +44,8 @@ class StoreDetailViewModelTest {
     @Mock lateinit var userProfile: UserProfile
     @Mock lateinit var saveUserDrive: SaveUserDriveStoreInteractor
     @Mock lateinit var saveUserLoyalty: SaveUserLoyaltyStoreInteractor
-    @Mock
-    lateinit var syncAccountInteractor: SyncAccountInteractor
-
+    @Mock lateinit var syncAccountInteractor: SyncAccountInteractor
+    @Mock lateinit var storesManager: UserStoresManager
 
     val store = Store(
             id = "id",
@@ -60,17 +61,17 @@ class StoreDetailViewModelTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        given(userProfile.observeStore()).willReturn(Observable.just(some(store)))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
         given(syncAccountInteractor.doSync()).willReturn(Completable.complete())
     }
 
     @Test
     fun should_store_not_be_chooseable_when_store_already_is_drive_store() {
         // Given
-        given(userProfile.observeStore()).willReturn(Observable.just(some(store)))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
 
         // When
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store, StoreType.DRIVE)
+        val viewModel = storeDetailViewModel()
 
         // Then
         Truth.assertThat(viewModel.canChoose.get()).isEqualTo(false)
@@ -79,10 +80,10 @@ class StoreDetailViewModelTest {
     @Test
     fun should_store_be_chooseable_when_no_store_already_choosen() {
         // Given
-        given(userProfile.observeStore()).willReturn(Observable.never())
+        given(storesManager.observeStoreStatus()).willReturn(Observable.never())
 
         // When
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store, StoreType.DRIVE)
+        val viewModel = storeDetailViewModel()
 
         // Then
         Truth.assertThat(viewModel.canChoose.get()).isEqualTo(true)
@@ -96,7 +97,7 @@ class StoreDetailViewModelTest {
         val store = store.copy(id = "loyaltyStoreId")
 
         // When
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store, StoreType.LOYALTY)
+        val viewModel = storeDetailViewModel(store = store, storeType = StoreType.LOYALTY)
 
         // Then
         Truth.assertThat(viewModel.canChoose.get()).isFalse()
@@ -110,7 +111,7 @@ class StoreDetailViewModelTest {
         val store = store.copy(id = "loyaltyStoreId")
 
         // When
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store, StoreType.LOYALTY)
+        val viewModel = storeDetailViewModel(store = store, storeType = StoreType.LOYALTY)
 
         // Then
         Truth.assertThat(viewModel.canChoose.get()).isTrue()
@@ -119,10 +120,10 @@ class StoreDetailViewModelTest {
     @Test
     fun should_store_be_chooseable_when_current_user_drive_store_is_different() {
         // Given
-        given(userProfile.observeStore()).willReturn(Observable.just(some(store.copy(id = "someOtherId"))))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(id = "someOtherId"))))
 
         // When
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store, StoreType.DRIVE)
+        val viewModel = storeDetailViewModel()
 
         // Then
         Truth.assertThat(viewModel.canChoose.get()).isTrue()
@@ -131,7 +132,7 @@ class StoreDetailViewModelTest {
     @Test
     fun should_invoke_save_then_invoke_listener_when_user_requested_save() {
         // Given
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store, StoreType.DRIVE)
+        val viewModel = storeDetailViewModel()
         viewModel.listener = listener
         given(saveUserDrive.execute(any())).willReturn(Completable.complete())
 
@@ -148,7 +149,7 @@ class StoreDetailViewModelTest {
     @Test
     fun should_invoke_save_then_invoke_listener_when_user_requested_save_with_loyalty() {
         // Given
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store, StoreType.LOYALTY)
+        val viewModel = storeDetailViewModel(storeType = StoreType.LOYALTY)
         viewModel.listener = listener
         given(saveUserLoyalty.execute(any())).willReturn(Completable.complete())
 
@@ -165,7 +166,7 @@ class StoreDetailViewModelTest {
     @Test
     fun should_not_crash_when_user_requested_save_but_no_listener_present() {
         // Given
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store, StoreType.DRIVE)
+        val viewModel = storeDetailViewModel()
         viewModel.listener = listener
         given(saveUserDrive.execute(any())).willReturn(Completable.complete())
 
@@ -187,7 +188,7 @@ class StoreDetailViewModelTest {
         )
         val store = store.copy(id = "loyaltyStoreId")
         given(userProfile.getAccount()).willReturn(account)
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store, StoreType.DRIVE)
+        val viewModel = storeDetailViewModel(store = store)
 
         // When
         val isFidStore = viewModel.isMyFidelityStore
@@ -199,7 +200,7 @@ class StoreDetailViewModelTest {
     @Test
     fun should_get_type_BOTH_when_store_has_both_ecommerce_and_physical() {
         // Given
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store.copy(eCommerceServices = listOf(ECommerceService(DRIVE24))), StoreType.DRIVE)
+        val viewModel = storeDetailViewModel(store = store.copy(eCommerceServices = listOf(ECommerceService(DRIVE24))))
 
         // When
         val storeCategory = viewModel.storeCategory
@@ -211,7 +212,7 @@ class StoreDetailViewModelTest {
     @Test
     fun should_get_type_PHYSICAL_when_store_has_no_ecommerce() {
         // Given
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store.copy(eCommerceServices = emptyList()), StoreType.DRIVE)
+        val viewModel = storeDetailViewModel(store = store.copy(eCommerceServices = emptyList()))
 
         // When
         val storeCategory = viewModel.storeCategory
@@ -223,7 +224,7 @@ class StoreDetailViewModelTest {
     @Test
     fun should_obtain_an_error_when_save_store_failed() {
         // Given
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store, StoreType.DRIVE)
+        val viewModel = storeDetailViewModel()
         viewModel.listener = listener
         given(saveUserDrive.execute(eq(store))).willReturn(Completable.error(RuntimeException("Test error")))
 
@@ -240,14 +241,14 @@ class StoreDetailViewModelTest {
     @Test
     fun should_update_when_store_changed() {
         // Given
-        val storeObservable = BehaviorSubject.createDefault(some(store))
-        given(userProfile.observeStore()).willReturn(storeObservable)
+        val storeObservable = BehaviorSubject.createDefault(store)
+        given(storesManager.observeStoreStatus()).willReturn(storeObservable.map { StorePresent(it) })
 
         // When
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store, StoreType.DRIVE)
+        val viewModel = storeDetailViewModel()
         Truth.assertThat(viewModel.canChoose.get()).isFalse()
 
-        storeObservable.onNext(some(store.copy(id = "ACompleteNewStore"))) // Switch user's store
+        storeObservable.onNext(store.copy(id = "ACompleteNewStore")) // Switch user's store
 
         // Then
         Truth.assertThat(viewModel.canChoose.get()).isTrue()
@@ -256,7 +257,7 @@ class StoreDetailViewModelTest {
     @Test
     fun should_trigger_account_sync_when_init_account() {
         // Given
-        val viewModel = StoreDetailViewModel(locationSource, userProfile, saveUserDrive, saveUserLoyalty, syncAccountInteractor, store, StoreType.DRIVE)
+        val viewModel = storeDetailViewModel()
 
         // When
         viewModel.refreshAccountIfNeeded()
@@ -265,4 +266,14 @@ class StoreDetailViewModelTest {
         verify(syncAccountInteractor).doSync()
 
     }
+
+    private fun storeDetailViewModel(locationSource: LocationSource = this.locationSource,
+                                     userProfile: UserProfile = this.userProfile,
+                                     storesManager: UserStoresManager = this.storesManager,
+                                     saveUserDriveStoreInteractor: SaveUserDriveStoreInteractor = saveUserDrive,
+                                     saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor = saveUserLoyalty,
+                                     syncAccountInteractor: SyncAccountInteractor = this.syncAccountInteractor,
+                                     store: Store = this.store,
+                                     storeType: StoreType = DRIVE) =
+            StoreDetailViewModel(locationSource, storesManager, userProfile, saveUserDriveStoreInteractor, saveUserLoyaltyStoreInteractor, syncAccountInteractor, store, storeType)
 }

@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.domain.loyalty.Quadruplet
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
@@ -29,6 +30,7 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                            val urlEnvConfig: UrlEnvConfig,
                            val form: FullFormModel,
                            val barcodeEmitter: PublishSubject<Barcode>,
+                           val storesManager: UserStoresManager,
                            var shouldResetLoyaltyFlow: Boolean) {
 
     enum class FlowType {
@@ -69,9 +71,7 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                 .onErrorResumeNext(Observable.empty<Barcode>())
     }
 
-    fun observeLoyaltyStore(): Single<Store> {
-        return Single.create { emitter -> emitter.onSuccess(getLoyaltyStore()) }
-    }
+    fun observeLoyaltyStore(): Single<Store> = getOrCreateLoyaltyStore()
 
     fun observeTermsOfService(): Single<String> {
         return termsOfServiceApi.getTermsOfService(urlEnvConfig.termsOfServiceUrl).map { it.termsOfService.termsOfServiceRaw }
@@ -133,13 +133,9 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
         return userProfile.getAccount()!!.address == null
     }
 
-    private fun getLoyaltyStore(): Store {
-        return if (userProfile.containsLoyaltyStore()) {
-            userProfile.getLoyaltyStore()!!
-        } else {
-            userProfile.saveLoyaltyStore(userProfile.getDriveStore()!!)
-            userProfile.getDriveStore()!!
-        }
+    private fun getOrCreateLoyaltyStore(): Single<Store> {
+        return userProfile.getLoyaltyStore()?.let { Single.just(it) }
+                ?: storesManager.getStoreOrError().doOnSuccess { userProfile.saveLoyaltyStore(it) }
     }
 
     fun getLoyaltyCardNumber(): String? {

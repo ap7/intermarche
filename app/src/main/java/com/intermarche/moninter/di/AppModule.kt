@@ -9,7 +9,6 @@ import com.google.gson.Gson
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
-import com.intermarche.moninter.core.StoreUpdatesTracker
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.ItmUserSession
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
@@ -18,7 +17,7 @@ import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
 import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.cart.PersistedShoppingCart
 import com.intermarche.moninter.data.network.IntermarcheOnlinePreferences
-import com.intermarche.moninter.data.network.account.NetworkItmConnectService
+import com.intermarche.moninter.data.network.account.NetworkSyncAccountService
 import com.intermarche.moninter.data.network.account.management.AccountApi
 import com.intermarche.moninter.data.network.account.management.CouponApi
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
@@ -45,9 +44,9 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.account.ItmConnectService
 import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
@@ -77,6 +76,8 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
 import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.ApplicationInfos
@@ -89,7 +90,6 @@ import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationViewModel
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountBetaQuestionsViewModelFactory
@@ -125,6 +125,7 @@ import com.intermarche.moninter.ui.store.StoreDetailViewModelFactory
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsViewModel
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordViewModelFactory
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
+import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogViewModelFactory
 import com.intermarche.moninter.utils.buildGson
 import com.intermarche.moninter.utils.connectivityManager
 import dagger.Module
@@ -244,8 +245,8 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideLocalPreferences(preferencesStorage: PreferencesStorage, gson: Gson): LocalPreferences {
-        return IntermarcheLocalPreferences(preferencesStorage, gson)
+    fun provideLocalPreferences(preferencesStorage: PreferencesStorage): LocalPreferences {
+        return IntermarcheLocalPreferences(preferencesStorage)
     }
 
     @Provides
@@ -292,11 +293,11 @@ class AppModule(private val application: Application) {
     fun provideSearchViewModel(networkInfoStream: NetworkInfoStream,
                                productSearchRepository: ProductSearchRepository,
                                shoppingCart: ShoppingCart,
-                               localPreferences: LocalPreferences,
+                               storesManager: UserStoresManager,
                                locale: Locale,
                                resources: AndroidResources,
                                exceptionReporter: ExceptionReporter): SearchViewModel {
-        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, localPreferences, locale, resources, exceptionReporter)
+        return SearchViewModel(networkInfoStream, productSearchRepository, shoppingCart, storesManager, locale, resources, exceptionReporter)
     }
 
     @Provides
@@ -306,6 +307,7 @@ class AppModule(private val application: Application) {
                                      userProfile: UserProfile,
                                      userSession: UserSession,
                                      locale: Locale,
+                                     storesManager: UserStoresManager,
                                      productCategoryRepository: ProductCategoryRepository,
                                      syncAccountInteractor: SyncAccountInteractor,
                                      androidResources: AndroidResources): ShoppingCartViewModel {
@@ -317,12 +319,14 @@ class AppModule(private val application: Application) {
                                      syncAccountInteractor = syncAccountInteractor,
                                      locale = locale,
                                      productCategoryRepository = productCategoryRepository,
-                                     androidResources = androidResources)
+                                     androidResources = androidResources,
+                                     userStoresManager = storesManager)
     }
 
     @Provides
     fun provideHomeViewModel(shoppingCart: ShoppingCart,
                              userProfile: UserProfile,
+                             storesManager: UserStoresManager,
                              prospectusRepository: ProspectusRepository,
                              ordersPlacedRepository: OrdersPlacedRepository,
                              storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
@@ -337,6 +341,7 @@ class AppModule(private val application: Application) {
                              storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
                              getHomeShopsUseCase = getHomeShopsUseCase,
                              userSession = userSession,
+                             storesManager = storesManager,
                              syncAccountInteractor = syncAccountInteractor,
                              androidResources = androidResources)
     }
@@ -349,8 +354,8 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideAccountViewModel(userSession: UserSession, userProfile: UserProfile, appLifeCycleSyncer: AppLifecycleSyncer, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor): AccountViewModel {
-        return AccountViewModel(userSession, userProfile, appLifeCycleSyncer, itmConnectProvider, syncAccountInteractor)
+    fun provideAccountViewModel(userSession: UserSession, storesManager: UserStoresManager, userProfile: UserProfile, appLifeCycleSyncer: AppLifecycleSyncer, itmConnectProvider: ItmConnectProvider, syncAccountInteractor: SyncAccountInteractor): AccountViewModel {
+        return AccountViewModel(userSession, userProfile, storesManager, appLifeCycleSyncer, itmConnectProvider, syncAccountInteractor)
     }
 
     @Provides
@@ -368,15 +373,11 @@ class AppModule(private val application: Application) {
     fun provideSignInService(onlinePreferences: OnlinePreferences,
                              gson: Gson,
                              signInApi: SignInApi,
-                             accountService: AccountService,
-                             storeApi: StoreApi,
-                             userProfile: UserProfile): LegacySignInService {
+                             accountService: AccountService): LegacySignInService {
 
         return DirectAccessSignInService(signInApi = signInApi,
                                          accountService = accountService,
-                                         storeApi = storeApi,
                                          onlinePreferences = onlinePreferences,
-                                         userProfile = userProfile,
                                          gson = gson)
     }
 
@@ -386,44 +387,40 @@ class AppModule(private val application: Application) {
                                  accountService: AccountService,
                                  storeApi: StoreApi,
                                  authStateManager: AuthStateManager,
-                                 localPreferences: LocalPreferences): ItmConnectService {
+                                 localPreferences: LocalPreferences): SyncAccountService {
 
-        return NetworkItmConnectService(accountService = accountService,
-                                        storeApi = storeApi,
-                                        onlinePreferences = onlinePreferences,
-                                        localPreferences = localPreferences,
-                                        authStateManager = authStateManager,
-                                        gson = gson)
+        return NetworkSyncAccountService(accountService = accountService,
+                                         onlinePreferences = onlinePreferences,
+                                         gson = gson,
+                                         authStateManager = authStateManager)
     }
 
 
     @Provides
     fun provideUniversesViewModel(usecase: GetUniversesUseCase,
-                                  localPreferences: LocalPreferences,
+                                  storesManager: UserStoresManager,
                                   shoppingCart: ShoppingCart): ProductUniversesViewModel {
-        return ProductUniversesViewModel(usecase, localPreferences, shoppingCart)
+        return ProductUniversesViewModel(usecase, storesManager, shoppingCart)
     }
 
     @Provides
     fun provideProductCategoryRefreshStrategy(repository: ProductCategoryRepository,
-                                              localPreferences: LocalPreferences): ProductCategoryRefreshStrategy {
-        return ProductCategoryRefreshStrategy(repository, localPreferences)
+                                              storesManager: UserStoresManager): ProductCategoryRefreshStrategy {
+        return ProductCategoryRefreshStrategy(repository, storesManager)
     }
 
     @Provides
     fun provideProductShelvesViewModel(productCategoryRepository: ProductCategoryRepository,
                                        shoppingCart: ShoppingCart,
-                                       localPreferences: LocalPreferences,
-                                       locale: Locale): ProductShelvesViewModel {
-        return ProductShelvesViewModel(productCategoryRepository, shoppingCart, localPreferences, locale)
+                                       storesManager: UserStoresManager): ProductShelvesViewModel {
+        return ProductShelvesViewModel(productCategoryRepository, shoppingCart, storesManager)
     }
 
     @Provides
     fun provideProductFamiliesViewModel(productCategoryRepository: ProductCategoryRepository,
                                         shoppingCart: ShoppingCart,
-                                        localPreferences: LocalPreferences,
-                                        locale: Locale): ProductFamiliesViewModel {
-        return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, localPreferences, locale)
+                                        storesManager: UserStoresManager): ProductFamiliesViewModel {
+        return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, storesManager)
     }
 
     @Provides
@@ -438,11 +435,11 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideFamilyProductListViewModel(productSearchRepository: ProductSearchRepository,
                                           shoppingCart: ShoppingCart,
-                                          localPreferences: LocalPreferences,
                                           locale: Locale,
+                                          storesManager: UserStoresManager,
                                           resources: AndroidResources,
                                           exceptionReporter: ExceptionReporter): ProductListViewModel {
-        return ProductListViewModel(productSearchRepository, shoppingCart, localPreferences, locale, resources, exceptionReporter)
+        return ProductListViewModel(productSearchRepository, shoppingCart, locale, storesManager, resources, exceptionReporter)
     }
 
     @Singleton
@@ -466,46 +463,41 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideItmConnectProvider(authStateManager: AuthStateManager,
                                   authorizationService: AuthorizationService,
-                                  itmConnectService: ItmConnectService,
+                                  syncAccountService: SyncAccountService,
                                   lifeCycleSyncer: AppLifecycleSyncer,
                                   urlEnvConfig: UrlEnvConfig): ItmConnectProvider {
-        return ItmConnectProvider(authStateManager, authorizationService, itmConnectService, lifeCycleSyncer, urlEnvConfig)
+        return ItmConnectProvider(authStateManager, authorizationService, syncAccountService, lifeCycleSyncer, urlEnvConfig)
     }
 
     @Provides
-    fun provideAccountAuthenticationViewModel(localPreferences: LocalPreferences): AccountAuthenticationViewModel {
-        return AccountAuthenticationViewModel(localPreferences)
-    }
-
-    @Provides
-    fun provideStoreUpdatesTracker(localPreferences: LocalPreferences, tagManager: TagManager): StoreUpdatesTracker {
-        return StoreUpdatesTracker(localPreferences, tagManager)
-    }
-
-    @Provides
-    fun provideLoyaltyAuthenticationViewModel(localPreferences: LocalPreferences): LoyaltyAuthenticationViewModel {
-        return LoyaltyAuthenticationViewModel(localPreferences)
+    fun provideAccountAuthenticationViewModel(storesManager: UserStoresManager): AccountAuthenticationViewModel {
+        return AccountAuthenticationViewModel(storesManager)
     }
 
     @Provides
     fun provideSplashViewModel(repository: AppVersioningRepository,
                                applicationInfos: ApplicationInfos,
-                               localPreferences: LocalPreferences,
+                               localStoreRepository: UserLocalStoreRepository,
                                userSession: UserSession,
                                remoteLogger: RemoteLogger): SplashViewModel {
-        return SplashViewModel(repository, applicationInfos, localPreferences, userSession, remoteLogger)
+        return SplashViewModel(
+                repository = repository,
+                userLocalStoreRepository = localStoreRepository,
+                applicationInfos = applicationInfos,
+                userSession = userSession,
+                remoteLogger = remoteLogger
+        )
     }
 
     @Provides
-    fun provideTimeSlotsViewModel(storeRepository: StoreRepository, userProfile: UserProfile): TimeSlotsViewModel {
-        return TimeSlotsViewModel(storeRepository, userProfile)
+    fun provideTimeSlotsViewModel(storeRepository: StoreRepository, storesManager: UserStoresManager): TimeSlotsViewModel {
+        return TimeSlotsViewModel(storeRepository, storesManager)
     }
 
     @Provides
     fun provideCheckoutAuthenticationViewModel(shoppingCart: ShoppingCart,
-                                               appLifeCycleSyncer: AppLifecycleSyncer,
-                                               storeUpdatesTracker: StoreUpdatesTracker): CheckoutAuthenticationViewModel {
-        return CheckoutAuthenticationViewModel(shoppingCart, appLifeCycleSyncer, storeUpdatesTracker)
+                                               appLifeCycleSyncer: AppLifecycleSyncer): CheckoutAuthenticationViewModel {
+        return CheckoutAuthenticationViewModel(shoppingCart, appLifeCycleSyncer)
     }
 
     @Provides
@@ -529,17 +521,18 @@ class AppModule(private val application: Application) {
     @Provides
     @Singleton
     fun provideStoreDetailViewModelSupplier(locationSource: LocationSource,
+                                            storesManager: UserStoresManager,
                                             userProfile: UserProfile,
                                             syncAccountInteractor: SyncAccountInteractor,
                                             saveDriveStore: SaveUserDriveStoreInteractor,
                                             saveLoyaltyStore: SaveUserLoyaltyStoreInteractor): StoreDetailViewModelFactory {
-        return StoreDetailViewModelFactory(locationSource, userProfile, syncAccountInteractor, saveDriveStore, saveLoyaltyStore)
+        return StoreDetailViewModelFactory(locationSource, storesManager, userProfile, syncAccountInteractor, saveDriveStore, saveLoyaltyStore)
     }
 
     @Singleton
     @Provides
-    fun provideTagContext(localPreferences: LocalPreferences, onlinePreferences: OnlinePreferences, userSession: UserSession) =
-            TagContext(localPreferences, onlinePreferences, userSession)
+    fun provideTagContext(storesManager: UserStoresManager, onlinePreferences: OnlinePreferences, userSession: UserSession) =
+            TagContext(storesManager, onlinePreferences, userSession)
 
     @Singleton
     @Provides
@@ -598,6 +591,7 @@ class AppModule(private val application: Application) {
                                              userProfile: UserProfile,
                                              userSession: UserSession,
                                              shoppingCart: ShoppingCart,
+                                             storesManager: UserStoresManager,
                                              productCategoryRepository: ProductCategoryRepository,
                                              usualProductsRepository: ProductSearchRepository,
                                              productLocalPreferences: ProductLocalPreferences): UsualProductsViewModelFactory {
@@ -605,6 +599,7 @@ class AppModule(private val application: Application) {
                                              context = context,
                                              userProfile = userProfile,
                                              userSession = userSession,
+                                             storesManager = storesManager,
                                              shoppingCart = shoppingCart,
                                              productCategoryRepository = productCategoryRepository,
                                              usualProductsRepository = usualProductsRepository,
@@ -614,9 +609,8 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideShopViewModel(getShopUseCase: GetShopUseCase,
                              shoppingCart: ShoppingCart,
-                             userPreferences: LocalPreferences,
-                             locale: Locale): ShopViewModel {
-        return ShopViewModel(getShopUseCase, shoppingCart, userPreferences, locale)
+                             storesManager: UserStoresManager): ShopViewModel {
+        return ShopViewModel(getShopUseCase, shoppingCart, storesManager)
     }
 
     @Provides
@@ -656,7 +650,13 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProductDetailsViewModelFactory(userProfile: UserProfile, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor): ProductDetailsViewModelFactory {
-        return ProductDetailsViewModelFactory(userProfile, shoppingCart, productDetailsInteractor)
+    fun provideProductDetailsViewModelFactory(storesManager: UserStoresManager, shoppingCart: ShoppingCart, productDetailsInteractor: GetProductDetailsInteractor): ProductDetailsViewModelFactory {
+        return ProductDetailsViewModelFactory(storesManager, shoppingCart, productDetailsInteractor)
+    }
+
+    @Provides
+    @Singleton
+    fun provideChooseBetweenStoresDialogViewModelFactory(saveDriveStoreInteractor: SaveUserDriveStoreInteractor): ChooseBetweenStoresDialogViewModelFactory {
+        return ChooseBetweenStoresDialogViewModelFactory(saveDriveStoreInteractor)
     }
 }

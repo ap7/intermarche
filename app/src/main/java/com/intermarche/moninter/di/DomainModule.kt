@@ -1,12 +1,11 @@
 package com.intermarche.moninter.di
 
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.account.ItmConnectService
 import com.intermarche.moninter.domain.account.SubmitSmsOptinAndPhoneInteractor
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
@@ -28,6 +27,8 @@ import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
 import com.intermarche.moninter.domain.store.shop.GetProductsByCategoryUseCase
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.ShopRepository
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.DefaultNow
 import com.intermarche.moninter.domain.utils.Now
 import dagger.Module
@@ -58,9 +59,9 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideSaveUserDriveStoreInteractor(userProfile: UserProfile, accountService: AccountService, appLifecycleSyncer: AppLifecycleSyncer)
+    fun provideSaveUserDriveStoreInteractor(userProfile: UserProfile, storesManager: UserStoresManager, appLifecycleSyncer: AppLifecycleSyncer)
             : SaveUserDriveStoreInteractor {
-        return SaveUserDriveStoreInteractor(userProfile, accountService, appLifecycleSyncer)
+        return SaveUserDriveStoreInteractor(userProfile, storesManager, appLifecycleSyncer)
     }
 
     @Provides
@@ -78,8 +79,8 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideStoreNextTimeSlotInteractor(userProfile: UserProfile, storeRepository: StoreRepository): StoreNextTimeSlotInteractor {
-        return StoreNextTimeSlotInteractor(userProfile, storeRepository)
+    fun provideStoreNextTimeSlotInteractor(storesManager: UserStoresManager, storeRepository: StoreRepository): StoreNextTimeSlotInteractor {
+        return StoreNextTimeSlotInteractor(storeRepository, storesManager)
     }
 
     /* *********************************************
@@ -88,8 +89,8 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideSyncAccountInteractor(itmConnectService: ItmConnectService): SyncAccountInteractor {
-        return SyncAccountInteractor(itmConnectService)
+    fun provideSyncAccountInteractor(syncAccountService: SyncAccountService): SyncAccountInteractor {
+        return SyncAccountInteractor(syncAccountService)
     }
 
     @Provides
@@ -117,25 +118,25 @@ class DomainModule {
     }
 
     @Provides
-    fun provideGetHomeShopsUseCase(shopRepository: ShopRepository, localPreferences: LocalPreferences): GetHomeShopsUseCase {
-        return GetHomeShopsUseCase(shopRepository, localPreferences)
+    fun provideGetHomeShopsUseCase(shopRepository: ShopRepository, storesManager: UserStoresManager): GetHomeShopsUseCase {
+        return GetHomeShopsUseCase(shopRepository, storesManager)
     }
 
     @Provides
-    fun provideGetShopUseCase(shopRepository: ShopRepository, localPreferences: LocalPreferences): GetShopUseCase {
-        return GetShopUseCase(shopRepository, localPreferences)
+    fun provideGetShopUseCase(shopRepository: ShopRepository, storesManager: UserStoresManager): GetShopUseCase {
+        return GetShopUseCase(shopRepository, storesManager)
     }
 
     @Provides
-    fun provideGetProductsByCategoryUseCase(shopRepository: ShopRepository, localPreferences: LocalPreferences): GetProductsByCategoryUseCase {
-        return GetProductsByCategoryUseCase(shopRepository, localPreferences)
+    fun provideGetProductsByCategoryUseCase(shopRepository: ShopRepository, storesManager: UserStoresManager): GetProductsByCategoryUseCase {
+        return GetProductsByCategoryUseCase(shopRepository, storesManager)
     }
 
     @Provides
     fun provideGetUniversesUseCase(categoryRepository: ProductCategoryRepository,
                                    shopRepository: ShopRepository,
-                                   localPreferences: LocalPreferences): GetUniversesUseCase {
-        return GetUniversesUseCase(categoryRepository, shopRepository, localPreferences)
+                                   storesManager: UserStoresManager): GetUniversesUseCase {
+        return GetUniversesUseCase(categoryRepository, shopRepository, storesManager)
     }
 
     @Provides
@@ -146,7 +147,13 @@ class DomainModule {
 
     @Provides
     @Singleton
-    fun provideGetProductDetailsInteractor(productDetailsRepository: ProductDetailsRepository, userProfile: UserProfile): GetProductDetailsInteractor {
-        return GetProductDetailsInteractor(productDetailsRepository, userProfile)
+    fun provideGetProductDetailsInteractor(productDetailsRepository: ProductDetailsRepository, storesManager: UserStoresManager): GetProductDetailsInteractor {
+        return GetProductDetailsInteractor(productDetailsRepository, storesManager)
+    }
+
+    @Provides
+    @Singleton
+    fun provideStoresManager(userLocalStoreRepository: UserLocalStoreRepository, storeRepository: StoreRepository, onlinePreferences: OnlinePreferences, accountService: AccountService): UserStoresManager {
+        return UserStoresManager(userLocalStoreRepository, storeRepository, onlinePreferences, accountService)
     }
 }

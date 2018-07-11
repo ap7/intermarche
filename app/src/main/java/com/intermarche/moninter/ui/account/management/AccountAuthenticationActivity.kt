@@ -6,8 +6,6 @@ import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.view.Menu
 import android.view.MenuItem
-import android.widget.Button
-import android.widget.LinearLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendAccountAuthenticationTouchTag
@@ -51,10 +49,10 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         signInButton.revertAnimation()
         when (requestCode) {
-            AUTH_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) goTo(AccountActivity.createIntent(this, viewModel.storeUpdated))
+            AUTH_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) goTo(AccountActivity.createIntent(this))
             else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
 
-            LEGACY_SIGN_IN_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) goTo(AccountActivity.createIntent(this, viewModel.storeUpdated))
+            LEGACY_SIGN_IN_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) goTo(AccountActivity.createIntent(this))
             else -> super.onActivityResult(requestCode, resultCode, data)
         }
     }

@@ -40,7 +40,8 @@ class IntermarcheOnlinePreferencesTest {
                                   corporation = null,
                                   storeId = null,
                                   isLoyaltyPending = false,
-                                  loyaltyCard = null)
+                                  loyaltyCard = null,
+                                  driveStoreId = null)
 
     private val authProfile = AuthProfile(accessToken = "fakeAccessToken",
                                           accountId = "fakeAccountId")
@@ -185,8 +186,9 @@ class IntermarcheOnlinePreferencesTest {
         onlinePreferences.saveAccount(account)
 
         // Then
-        test.assertValueCount(1)
-                .assertValueAt(0) { it === account }
+        test.assertValueCount(2)
+                .assertValueAt(0) { !it.isPresent }
+                .assertValueAt(1) { it.value === account }
     }
 
     @Test
@@ -201,11 +203,11 @@ class IntermarcheOnlinePreferencesTest {
 
         // Then
         test.assertValueCount(1)
-                .assertValueAt(0) { it == account }
+                .assertValueAt(0) { it.value == account }
     }
 
     @Test
-    fun should_not_observe_account_when_it_was_deleted() {
+    fun should_observe_account_when_it_was_deleted() {
         // Given
         val preferenceStorage = MemoryPreferenceStorage()
         val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson())
@@ -220,9 +222,11 @@ class IntermarcheOnlinePreferencesTest {
         val afterRemove = onlinePreferences.observeAccount().test()
 
         // Then
-        beforeRemove.assertValueCount(2)
-                .assertValueAt(0) { it == account }
-                .assertValueAt(1) { it.email == "myNewEmail@yopmail.com" }
-        afterRemove.assertValueCount(0)
+        beforeRemove.assertValueCount(3)
+                .assertValueAt(0) { it.value == account }
+                .assertValueAt(1) { it.value?.email == "myNewEmail@yopmail.com" }
+                .assertValueAt(2) { !it.isPresent }
+        afterRemove.assertValueCount(1)
+                .assertValueAt(0) { !it.isPresent }
     }
 }

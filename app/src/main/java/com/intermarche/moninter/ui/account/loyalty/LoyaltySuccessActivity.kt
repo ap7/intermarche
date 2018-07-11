@@ -52,7 +52,7 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
 
         button.setOnClickListener {
             injector.releaseSignUpComponent()
-            goTo(LoyaltyActivity.createIntent(this, false))
+            goTo(LoyaltyActivity.createIntent(this))
             finish()
         }
     }

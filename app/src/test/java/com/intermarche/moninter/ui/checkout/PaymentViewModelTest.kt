@@ -13,8 +13,10 @@ import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.checkout.payment.PaymentDetailsViewModel
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.some
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
@@ -43,7 +45,7 @@ class PaymentViewModelTest {
         MockitoAnnotations.initMocks(this)
         ItmSchedulers.initForTests()
         given(userProfile.observeAccount()).willReturn(Observable.empty())
-        given(checkoutViewModel.form).willReturn(CheckoutViewModel.CheckoutFormModel(mock(), null, mock())
+        given(checkoutViewModel.form).willReturn(CheckoutViewModel.CheckoutFormModel(null, mock())
                                                          .apply { pickedDeliveryMethod = CheckoutData().domain.drive24Option })
         viewModel = PaymentViewModel(checkoutViewModel = checkoutViewModel,
                                      userProfile = userProfile,
@@ -57,12 +59,12 @@ class PaymentViewModelTest {
     @Test
     fun should_update_billing_address_when_it_changes() {
         // Given
-        val accountSubject = BehaviorSubject.create<Account>()
+        val accountSubject = BehaviorSubject.create<Optional<Account>>()
         given(userProfile.observeAccount()).willReturn(accountSubject)
 
         // When
         viewModel.subscribeToBillingAddressChanges()
-        accountSubject.onNext(onlineAccount)
+        accountSubject.onNext(some(onlineAccount))
 
         // Then
         assertThat(viewModel.billingAddress.get().rawAddress).isEqualTo(onlineAccount.address)

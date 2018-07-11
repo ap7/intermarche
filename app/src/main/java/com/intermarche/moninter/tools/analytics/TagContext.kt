@@ -1,11 +1,12 @@
 package com.intermarche.moninter.tools.analytics
 
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 
-class TagContext(val localPreferences: LocalPreferences,
+class TagContext(private val storesManager: UserStoresManager,
                  private val onlinePreferences: OnlinePreferences,
                  val userSession: UserSession) {
 
@@ -35,11 +36,15 @@ class TagContext(val localPreferences: LocalPreferences,
     //================================================
 
     private fun observePdv() {
-        localPreferences.observeStore()
+        storesManager.observeStoreStatus()
                 .subscribeOn(ItmSchedulers.io())
-                .subscribe({ store ->
-                               pdvId = store.value?.id
-                               pdvZipCode = store.value?.address?.postCode
-                           })
+                .subscribe { status ->
+                    when (status) {
+                        is StorePresent -> {
+                            pdvId = status.store.id
+                            pdvZipCode = status.store.address.postCode
+                        }
+                    }
+                }
     }
 }

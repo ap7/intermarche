@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import android.app.Application
 import android.arch.persistence.room.Room
+import com.google.gson.Gson
 import com.intermarche.moninter.data.DataProductCategoryRepository
 import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.cart.ReactivePersistedShoppingCartEventRepository
@@ -11,6 +12,7 @@ import com.intermarche.moninter.data.local.product.category.LocalProductCategory
 import com.intermarche.moninter.data.local.sqlite.Transaction
 import com.intermarche.moninter.data.local.sqlite.provideSQLiteMigrations
 import com.intermarche.moninter.data.local.sqlite.toRoomMigration
+import com.intermarche.moninter.data.local.store.user.SharedPrefUserLocalStoreRepository
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeRepository
 import com.intermarche.moninter.data.network.order.NetworkOrdersPlacedRepository
@@ -37,6 +39,7 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.ShopRepository
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import dagger.Module
 import dagger.Provides
@@ -129,6 +132,12 @@ class DataModule {
     @Provides
     fun provideDiscountCodeRepository(discountCodeApi: DiscountCodeApi): DiscountCodeRepository {
         return NetworkDiscountCodeRepository(discountCodeApi)
+    }
+
+    @Provides
+    @Singleton
+    fun provideUserLocalStoreRepository(application: Application, gson: Gson): UserLocalStoreRepository {
+        return SharedPrefUserLocalStoreRepository(application, gson)
     }
 
 }

@@ -1,10 +1,13 @@
 package com.intermarche.moninter.ui.account.management
 
-import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserShouldChoose
+import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.never
@@ -27,12 +30,17 @@ class AccountViewModelTest {
     @Mock private lateinit var syncAccountInteractor: SyncAccountInteractor
     @Mock private lateinit var appLifecycleSyncer: AppLifecycleSyncer
     @Mock private lateinit var itmConnectProvider: ItmConnectProvider
+    @Mock private lateinit var storesManager: UserStoresManager
 
     lateinit var viewModel: AccountViewModel
 
+    private val store = Data().domain.store
+    private val storeStatusNotPresent = UserShouldChoose
+    private val storeStatusPresent = StorePresent(store)
+
     @Before
     fun before() {
-        viewModel = AccountViewModel(userSession, userProfile, appLifecycleSyncer, itmConnectProvider, syncAccountInteractor)
+        viewModel = AccountViewModel(userSession, userProfile, storesManager, appLifecycleSyncer, itmConnectProvider, syncAccountInteractor)
     }
 
     @Test
@@ -62,7 +70,7 @@ class AccountViewModelTest {
         val signOutNotDoneEvent: Observable<AppLifecycleSyncer.Event> = Observable.create { emitter -> emitter.onNext(AppLifecycleSyncer.Event.SignOut(false)) }
         given(appLifecycleSyncer.observeLifecycleEventResult()).willReturn(signOutNotDoneEvent)
         //when
-        val obser = viewModel.signOut().test()
+        viewModel.signOut().test()
         //then
         verify(userSession, never()).signOut()
     }
@@ -124,30 +132,19 @@ class AccountViewModelTest {
 
     }
 
-
     @Test
-    fun should_need_store_select_when_profile_has_no_storeId() {
+    fun should_simply_map_store_status_for_UI() {
         // Given
-        given(userProfile.containsDriveStore()).willReturn(false)
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(storeStatusNotPresent, storeStatusPresent))
 
         // When
-        val needsStoreSelect = viewModel.needsStoreSelect
+        val storeStatus = viewModel.observeStoreStatus().test()
 
         // Then
-        assertThat(needsStoreSelect).isTrue()
-
+        storeStatus.assertValueCount(2)
+                .assertValueAt(0) { it == storeStatusNotPresent }
+                .assertValueAt(1) { it == storeStatusPresent }
     }
 
-    @Test
-    fun should_not_need_store_select_when_profile_already_has_a_storeId() {
-        // Given
-        given(userProfile.containsDriveStore()).willReturn(true)
 
-        // When
-        val needsStoreSelect = viewModel.needsStoreSelect
-
-        // Then
-        assertThat(needsStoreSelect).isFalse()
-
-    }
 }

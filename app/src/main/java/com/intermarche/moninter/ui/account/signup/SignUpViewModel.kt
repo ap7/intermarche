@@ -1,24 +1,24 @@
 package com.intermarche.moninter.ui.account.signup
 
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.internal.operators.completable.CompletableError
 
 
 class SignUpViewModel(private val accountService: AccountService,
-                      private val userPreferences: LocalPreferences,
+                      private val storesManager: UserStoresManager,
                       val form: FullFormModel,
                       var shouldResetSignUpFlow: Boolean) {
 
-    fun observePreferredStore(): Maybe<Store> {
-        return Maybe.create { emitter -> userPreferences.getDriveStore()?.let { emitter.onSuccess(it) }.also { emitter.onComplete() } }
-    }
+    fun observePreferredStore(): Maybe<Store> = storesManager.getStoreOrError()
+            .toMaybe()
+            .onErrorComplete()
 
     fun validateCredentials(): Completable {
         val account = AccountRequestBuilder.createAccount {

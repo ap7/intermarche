@@ -14,6 +14,8 @@ import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
 import com.intermarche.moninter.domain.store.shop.HomeShops
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
@@ -21,7 +23,6 @@ import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.some
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -55,6 +56,7 @@ class HomeViewModelTest {
     @Mock private lateinit var prospectusRepository: ProspectusRepository
     @Mock private lateinit var orderPlacedRepository: OrdersPlacedRepository
     @Mock private lateinit var getHomeShopsUseCase: GetHomeShopsUseCase
+    @Mock private lateinit var storesManager: UserStoresManager
 
     @Before
     fun before() {
@@ -66,6 +68,7 @@ class HomeViewModelTest {
         shoppingCart = MemoryShoppingCart(listOf())
         viewModel = HomeViewModel(shoppingCart,
                                   userProfile,
+                                  storesManager,
                                   prospectusRepository,
                                   orderPlacedRepository,
                                   sotreNextTimeSlotInteractor,
@@ -80,7 +83,7 @@ class HomeViewModelTest {
         // Given
         val product = productData.domain.product
         val store = storeData.domain.store
-        given(userProfile.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
         val observer = viewModel.observeShoppingCart().test()
         // When
         shoppingCart.add(product)
@@ -96,7 +99,7 @@ class HomeViewModelTest {
         // Given
         val product = productData.domain.product
         val store = storeData.domain.store
-        given(userProfile.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
         val observer = viewModel.observeShoppingCart().test()
         // When
         shoppingCart.add(product)
@@ -110,7 +113,7 @@ class HomeViewModelTest {
     @Test
     fun should_observe_prospectuses_with_error() {
         // Given
-        given(userProfile.observeStore()).willReturn(Observable.just(some(storeData.domain.store)))
+        given(storesManager.getStoreOrError()).willReturn(Single.just(storeData.domain.store))
         given(prospectusRepository.getProspectuses(any())).willReturn(Single.create { emitter -> emitter.onError(mock()) })
         // Then
         viewModel.observeProspectuses()
@@ -125,7 +128,7 @@ class HomeViewModelTest {
     @Test
     fun should_observe_prospectuses() {
         // Given
-        given(userProfile.observeStore()).willReturn(Observable.just(some(storeData.domain.store)))
+        given(storesManager.getStoreOrError()).willReturn(Single.just(storeData.domain.store))
         given(prospectusRepository.getProspectuses(any())).willReturn(Single.create { emitter -> emitter.onSuccess(listOf()) })
         // Then
         viewModel.observeProspectuses()
@@ -143,7 +146,7 @@ class HomeViewModelTest {
         `when`(prospectusRepository.getProspectuses(any()))
                 .thenReturn(Single.create { emitter -> emitter.onError(Exception()) })
                 .thenReturn(Single.create { emitter -> emitter.onSuccess(listOf()) })
-        given(userProfile.observeStore()).willReturn(Observable.just(some(storeData.domain.store)))
+        given(storesManager.getStoreOrError()).willReturn(Single.just(storeData.domain.store))
         val observable = viewModel.observeProspectuses().test()
         // When
         viewModel.retryProspectusesLoad()
@@ -161,7 +164,7 @@ class HomeViewModelTest {
     fun should_observe_true_when_store_is_ecommerce() {
         // Given
         val store = storeData.domain.store
-        given(userProfile.observeStore()).willReturn(Observable.just(some(store.copy(eCommerceServices = listOf(mock())))))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
         // Then
         viewModel.observeSearchAvailability()
                 .test()
@@ -173,7 +176,7 @@ class HomeViewModelTest {
     fun should_observe_false_when_store_is_not_ecommerce() {
         // Given
         val store = storeData.domain.store
-        given(userProfile.observeStore()).willReturn(Observable.just(some(store.copy(eCommerceServices = emptyList()))))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = emptyList()))))
         // Then
         viewModel.observeSearchAvailability()
                 .test()

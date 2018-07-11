@@ -10,6 +10,8 @@ import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.StoreRepository.Query
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
@@ -18,7 +20,6 @@ import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
 import com.intermarche.moninter.utils.DistanceFormatter
 import com.intermarche.moninter.utils.Optional
-import com.intermarche.moninter.utils.map
 import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Completable
@@ -34,9 +35,11 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                             private val storeRepository: StoreRepository,
                             private val locale: Locale,
                             private val userProfile: UserProfile,
+                            private val storesManager: UserStoresManager,
                             private val saveUserDriveStoreInteractor: SaveUserDriveStoreInteractor,
                             private val saveUserLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor,
-                            private val syncAccountInteractor: SyncAccountInteractor) {
+                            private val syncAccountInteractor: SyncAccountInteractor,
+                            private val userStoreType: StoreType) {
 
     private val DEFAULT_BOUNDARIES = LatLonBounds(northEast = LatLon(49.668785, 5.217207),
                                                   southWest = LatLon(43.322318, -1.588831))
@@ -44,9 +47,6 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
     private val geocodeQueryRelay = PublishRelay.create<PlaceQuery>()
     private val errorsRelay = PublishRelay.create<Throwable>()
     private val storeServiceFilterRelay = BehaviorRelay.createDefault<List<StoreService>>(listOf(StoreService.NONE))
-
-    // private var userStore: Store? = null
-    private var userStoreType = BehaviorRelay.create<StoreType>()
 
 
     enum class StoreType(val value: Int) {
@@ -86,16 +86,14 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
     }
 
     fun requestStoresNearby(latLon: LatLon, latLonBounds: LatLonBounds, minResults: Int): Observable<StoreServiceFilter.Result> {
-        val storesNearBy = Observables.combineLatest(userStoreType.observeOn(ItmSchedulers.io())
-                                                             .map {
-                                                                 when (it) {
-                                                                     DRIVE -> Optional(userProfile.getDriveStore())
-                                                                     LOYALTY -> Optional(userProfile.getLoyaltyStore())
-                                                                 }
-                                                             }
-                                                             .map { store -> store.map { it.id } },
+        val optionalStore: Observable<Optional<Store>> = when (userStoreType) {
+            DRIVE -> storesManager.observeStoreStatus()
+                    .map { storeStatus -> Optional((storeStatus as? StorePresent)?.store) }
+            LOYALTY -> Observable.just(Optional(userProfile.getLoyaltyStore()))
+        }
+        val storesNearBy = Observables.combineLatest(optionalStore,
                                                      storeRepository.searchStores(Query(latLon, minResults, latLonBounds)).toObservable())
-                .map { (userStoreId, storeList) ->
+                .map { (userStore, storeList) ->
                     storeList.map {
                         val distance = it.address.latLon.distance(latLon)
                         StoreCellLayout.Model(
@@ -103,7 +101,7 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
                                 storeLabel = it.decorateStoreNameWithBold,
                                 distance = distance,
                                 store = it,
-                                isUserStore = userStoreId.isPresent && it.id == userStoreId.value
+                                isUserStore = userStore.value?.id == it.id
                         )
                     }.fold(StoreServiceFilter()) { filter, model -> filter.apply { add(model) } }
                 }
@@ -145,8 +143,6 @@ class StoreLocatorViewModel(private val locationSource: LocationSource,
             LOYALTY -> saveUserLoyaltyStoreInteractor.execute(store)
         }
     }
-
-    fun setStoreType(storeType: StoreType): Unit = userStoreType.accept(storeType)
 
     fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
 }

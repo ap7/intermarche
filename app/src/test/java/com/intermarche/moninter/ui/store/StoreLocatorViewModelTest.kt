@@ -11,6 +11,8 @@ import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.user.UserShouldChoose
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.store.PlaceSearch.AutocompletePrediction
@@ -27,6 +29,7 @@ import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.once
 import io.reactivex.Completable
 import io.reactivex.Maybe
+import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import io.reactivex.schedulers.Schedulers
@@ -44,7 +47,6 @@ import java.util.Locale
 @Config(application = TestApplication::class)
 class StoreLocatorViewModelTest {
 
-    private lateinit var viewModel: StoreLocatorViewModel
 
     private var locationSource: LocationSource = mock()
     private var placeSearch: PlaceSearch = mock()
@@ -53,25 +55,30 @@ class StoreLocatorViewModelTest {
     private var saveUserDrive: SaveUserDriveStoreInteractor = mock()
     private var saveUserLoyalty: SaveUserLoyaltyStoreInteractor = mock()
     private var syncAccountInteractor: SyncAccountInteractor = mock()
+    private val storesManager: UserStoresManager = mock()
     private val locale = Locale.FRANCE
+
+    private fun viewModel(storeType: StoreType) = StoreLocatorViewModel(
+            locationSource = locationSource,
+            placeSearch = placeSearch,
+            storeRepository = storeRepository,
+            locale = locale,
+            userProfile = userProfilePref,
+            saveUserDriveStoreInteractor = saveUserDrive,
+            saveUserLoyaltyStoreInteractor = saveUserLoyalty,
+            syncAccountInteractor = syncAccountInteractor,
+            storesManager = storesManager,
+            userStoreType = storeType
+    )
 
     @Before
     fun before() {
-        viewModel = StoreLocatorViewModel(
-                locationSource = locationSource,
-                placeSearch = placeSearch,
-                storeRepository = storeRepository,
-                locale = locale,
-                userProfile = userProfilePref,
-                saveUserDriveStoreInteractor = saveUserDrive,
-                saveUserLoyaltyStoreInteractor = saveUserLoyalty,
-                syncAccountInteractor = syncAccountInteractor
-        )
         ItmSchedulers.initForTests()
     }
 
     @Test
     fun should_observe_last_known_location_when_there_is_one() {
+        val viewModel = viewModel(StoreType.DRIVE)
         BDDMockito.given(locationSource.observeCurrentLocation())
                 .willReturn(Maybe.just(LatLon(2.23, 45.54)))
 
@@ -84,6 +91,7 @@ class StoreLocatorViewModelTest {
 
     @Test
     fun should_observe_no_location_when_there_is_none() {
+        val viewModel = viewModel(StoreType.DRIVE)
         BDDMockito.given(locationSource.observeCurrentLocation())
                 .willReturn(Maybe.create { it.onComplete() })
 
@@ -97,6 +105,7 @@ class StoreLocatorViewModelTest {
 
     @Test
     fun should_trigger_place_search_when_location_and_query() {
+        val viewModel = viewModel(StoreType.DRIVE)
         val expected = listOf(AutocompletePrediction("placeId1", "fullText1", "primaryText1", "secondaryText1"),
                               AutocompletePrediction("placeId2", "fullText2", "primaryText2", "secondaryText2"))
 
@@ -117,6 +126,7 @@ class StoreLocatorViewModelTest {
 
     @Test
     fun should_not_trigger_place_search_when_no_query() {
+        val viewModel = viewModel(StoreType.DRIVE)
         val expected = listOf(AutocompletePrediction("placeId1", "fullText1", "primaryText1", "secondaryText1"),
                               AutocompletePrediction("placeId2", "fullText2", "primaryText2", "secondaryText2"))
 
@@ -135,6 +145,7 @@ class StoreLocatorViewModelTest {
 
     @Test
     fun should_trigger_place_search_when_no_location_and_query() {
+        val viewModel = viewModel(StoreType.DRIVE)
         val expected = listOf(AutocompletePrediction("placeId1", "fullText1", "primaryText1", "secondaryText1"),
                               AutocompletePrediction("placeId2", "fullText2", "primaryText2", "secondaryText2"))
 
@@ -157,6 +168,7 @@ class StoreLocatorViewModelTest {
     @Test
     fun should_save_drive_store() {
         // Given
+        val viewModel = viewModel(StoreType.DRIVE)
         given(userProfilePref.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
         given(saveUserDrive.execute(eq(store))).willReturn(Completable.complete())
 
@@ -172,6 +184,7 @@ class StoreLocatorViewModelTest {
     @Test
     fun should_search_place_by_geocode_id_when_new_place_query_with_id() {
         // Given
+        val viewModel = viewModel(StoreType.DRIVE)
         val observable = viewModel.observePlaceSearchResult().test()
         val placeQuery = PlaceQuery("id", "text")
         val address = PlaceSearch.Address("Address", LatLon(1.0, 2.0))
@@ -191,6 +204,7 @@ class StoreLocatorViewModelTest {
     @Test
     fun should_geocode_search_fail_silently_and_publish_error_when_error_occurs() {
         // Given
+        val viewModel = viewModel(StoreType.DRIVE)
         val observable = viewModel.observePlaceSearchResult().test()
         val errors = viewModel.observeErrors().test()
         val placeQuery = PlaceQuery("id", "text")
@@ -209,6 +223,7 @@ class StoreLocatorViewModelTest {
     @Test
     fun should_search_place_by_geocode_text_when_new_place_query_without_id() {
         // Given
+        val viewModel = viewModel(StoreType.DRIVE)
         val placeQuery = PlaceQuery(null, "searchText")
         val address = PlaceSearch.Address("Address", LatLon(1.0, 2.0))
         given(placeSearch.geocodeSingle(eq("searchText"), any())).willReturn(Maybe.fromSingle(Single.just(address)))
@@ -228,14 +243,15 @@ class StoreLocatorViewModelTest {
     @Test
     fun should_filter_stores_when_accepting_a_filter() {
         // Given
+        val viewModel = viewModel(StoreType.DRIVE)
         val center = LatLon(0.0, 0.0)
         val bounds = LatLonBounds(center, center)
         val minResults = 10
 
-        viewModel.setStoreType(DRIVE)
         given(storeRepository.searchStores(any())).willReturn(Single.just(listOf(
                 storeDrive24Fuel, storeDrive24, storeFuel
         )))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
 
         val observable = viewModel.requestStoresNearby(center, bounds, minResults).test()
 
@@ -253,6 +269,7 @@ class StoreLocatorViewModelTest {
     @Test
     fun should_save_store_to_drive_store_when_store_is_DRIVE() {
         // Given
+        val viewModel = viewModel(StoreType.DRIVE)
         val store = storeDrive24
         val type = StoreType.DRIVE
         given(saveUserDrive.execute(eq(store))).willReturn(Completable.complete())
@@ -268,6 +285,7 @@ class StoreLocatorViewModelTest {
     @Test
     fun should_save_store_to_loyalty_store_when_store_is_LOYALTY() {
         // Given
+        val viewModel = viewModel(StoreType.LOYALTY)
         val store = storeDrive24
         val type = StoreType.LOYALTY
         given(saveUserLoyalty.execute(eq(store))).willReturn(Completable.complete())
@@ -283,6 +301,7 @@ class StoreLocatorViewModelTest {
     @Test
     fun should_save_loyalty_store() {
         // Given
+        val viewModel = viewModel(StoreType.LOYALTY)
         given(userProfilePref.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
         given(saveUserLoyalty.execute(eq(store))).willReturn(Completable.complete())
 
@@ -298,6 +317,7 @@ class StoreLocatorViewModelTest {
     @Test
     fun should_trigger_sync_when_requestSync() {
         // Given
+        val viewModel = viewModel(StoreType.DRIVE)
         given(syncAccountInteractor.doSync()).willReturn(Completable.complete())
 
         // When

@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
@@ -164,7 +165,7 @@ class ItmUserSessionTest {
             TODO("not implemented getAccount") //To change body of created functions use File | Settings | File Templates.
         }
 
-        override fun observeAccount(): Observable<Account> {
+        override fun observeAccount(): Observable<Optional<Account>> {
             throw IllegalStateException("Not implemented !")
         }
 

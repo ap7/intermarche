@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.account.signin
 
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.core.StoreUpdatesTracker
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
@@ -23,7 +22,6 @@ class SignInViewModelTest {
     @Mock private lateinit var userSession: UserSession
     @Mock private lateinit var userProfile: UserProfile
     @Mock private lateinit var appLifecycleSyncer: AppLifecycleSyncer
-    @Mock private lateinit var storeUpdatesTracker: StoreUpdatesTracker
 
     private lateinit var viewModel: SignInViewModel
     private lateinit var storeUpdatesBehavior: BehaviorSubject<Boolean>
@@ -32,31 +30,16 @@ class SignInViewModelTest {
     fun before() {
         MockitoAnnotations.initMocks(this)
         storeUpdatesBehavior = BehaviorSubject.createDefault<Boolean>(false)
-        given(storeUpdatesTracker.observeUpdatesSubject()).willAnswer { storeUpdatesBehavior }
-        viewModel = SignInViewModel(userSession, userProfile, appLifecycleSyncer, storeUpdatesTracker)
+        viewModel = SignInViewModel(userSession, userProfile, appLifecycleSyncer)
     }
 
     @Test
-    fun should_observe_sign_in_with_no_store_update() {
+    fun should_observe_sign_in() {
         //given
         given(userSession.signIn(any(), any())).willAnswer { Completable.complete() }
         //when
         viewModel.signIn("email", "password").test()
                 //then
-                .assertValueAt(0) { !it }
-                .assertNoErrors()
-                .assertComplete()
-    }
-
-    @Test
-    fun should_observe_sign_in_with_store_update() {
-        //given
-        given(storeUpdatesTracker.observeUpdatesSubject()).willAnswer { BehaviorSubject.createDefault<Boolean>(true) }
-        given(userSession.signIn(any(), any())).willAnswer { Completable.complete() }
-        //when
-        viewModel.signIn("email", "password").test()
-                //then
-                .assertValueAt(0) { it }
                 .assertNoErrors()
                 .assertComplete()
     }

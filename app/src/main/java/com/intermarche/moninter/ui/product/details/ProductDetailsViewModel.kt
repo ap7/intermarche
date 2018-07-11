@@ -22,6 +22,7 @@ import com.intermarche.moninter.domain.product.details.GetProductDetailsInteract
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.hasUnitDiscount
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
@@ -34,13 +35,13 @@ import io.reactivex.disposables.CompositeDisposable
 import timber.log.Timber
 import java.util.Locale
 
-class ProductDetailsViewModelFactory(private val userProfile: UserProfile,
+class ProductDetailsViewModelFactory(private val storesManager: UserStoresManager,
                                      private val shoppingCart: ShoppingCart,
                                      private val productDetailsInteractor: GetProductDetailsInteractor) {
-    fun supply(product: Product) = ProductDetailsViewModel(userProfile, shoppingCart, productDetailsInteractor, product)
+    fun supply(product: Product) = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product)
 }
 
-class ProductDetailsViewModel(private val userProfile: UserProfile,
+class ProductDetailsViewModel(private val storesManager: UserStoresManager,
                               private val shoppingCart: ShoppingCart,
                               private val productDetailsInteractor: GetProductDetailsInteractor,
                               private val product: Product) : ViewModel(), LifecycleObserver {
@@ -139,7 +140,7 @@ class ProductDetailsViewModel(private val userProfile: UserProfile,
 
     @OnLifecycleEvent(ON_RESUME)
     fun onResume() {
-        compositeDisposable += observeShoppingCartForToolbar(userProfile, shoppingCart)
+        compositeDisposable += observeShoppingCartForToolbar(storesManager, shoppingCart)
                 .subscribeOn(ItmSchedulers.computation())
                 .subscribe { shoppingCartInfo.set(it) }
     }

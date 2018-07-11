@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.account.management
 
 import com.intermarche.moninter.data.local.AuthStateManager
-import com.intermarche.moninter.domain.account.ItmConnectService
+import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.utils.any
@@ -20,7 +20,7 @@ class ItmConnectProviderTest {
 
     @Mock private lateinit var authStateManager: AuthStateManager
     @Mock private lateinit var authorizationService: AuthorizationService
-    @Mock private lateinit var itmConnectService: ItmConnectService
+    @Mock private lateinit var syncAccountService: SyncAccountService
     @Mock private lateinit var lifecycleSyncer: AppLifecycleSyncer
 
     private lateinit var itmConnectProvider: ItmConnectProvider
@@ -30,7 +30,7 @@ class ItmConnectProviderTest {
         MockitoAnnotations.initMocks(this)
         itmConnectProvider = ItmConnectProvider(authStateManager,
                                                 authorizationService,
-                                                itmConnectService,
+                                                syncAccountService,
                                                 lifecycleSyncer,
                                                 UrlEnvConfig.QA)
     }
@@ -39,7 +39,7 @@ class ItmConnectProviderTest {
     @Test
     fun should_load_user_info_trigger_a_sign_in_event() {
         //given
-        given(itmConnectService.loadUserInfo()).willAnswer { Completable.complete() }
+        given(syncAccountService.syncUserInfo()).willAnswer { Completable.complete() }
         //when
         itmConnectProvider.loadUserInfo().test()
         //then
@@ -49,7 +49,7 @@ class ItmConnectProviderTest {
     @Test
     fun should_a_failed_load_user_info_not_trigger_a_sign_in_event() {
         //given
-        given(itmConnectService.loadUserInfo()).willAnswer { Completable.error(Throwable()) }
+        given(syncAccountService.syncUserInfo()).willAnswer { Completable.error(Throwable()) }
         //when
         itmConnectProvider.loadUserInfo().test()
         //then

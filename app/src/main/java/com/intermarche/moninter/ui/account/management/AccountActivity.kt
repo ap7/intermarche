@@ -27,7 +27,7 @@ import com.intermarche.moninter.tools.analytics.sendAccountLogOutTouchTag
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.preferences.PreferencesActivity
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.store.showStoreSelectDialog
+import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -46,13 +46,9 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
     //================================================
 
     companion object {
-        private const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
         private const val ACCOUNT_DELETION_REQUEST_CODE = 1002
 
-        fun createIntent(source: Activity, needStoreUpdatedNotification: Boolean) =
-                source.intentFor<AccountActivity>().apply {
-                    putExtra(NEED_STORE_UPDATED_NOTIFICATION, needStoreUpdatedNotification)
-                }
+        fun createIntent(source: Activity) = source.intentFor<AccountActivity>()
     }
 
     //================================================
@@ -86,13 +82,6 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
         initViews()
         initCustomTabsForLogout()
-
-        val needStoreUpdateNotification = intent.getBooleanExtra(NEED_STORE_UPDATED_NOTIFICATION, false)
-
-        when {
-            viewModel.needsStoreSelect -> showStoreSelectDialog()
-            needStoreUpdateNotification && savedInstanceState == null -> showStoreUpdatedDialog()
-        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -113,6 +102,9 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({},
                            { Timber.w(it, "Failed to sync account") })
+
+        disposable += viewModel.observeStoreStatus().subscribe { handleStoreStatus(it) }
+
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -130,12 +122,8 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
     override fun onPause() {
         alertDialog?.dismiss()
-        super.onPause()
-    }
-
-    override fun onDestroy() {
         disposable.clear()
-        super.onDestroy()
+        super.onPause()
     }
 
     //================================================
@@ -154,10 +142,10 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         customTabsLogoutHelper = CustomTabsLogoutHelper(this,
                                                         viewModel.getEndSessionUrl(),
                                                         {
-                                                            goTo(createIntent(this@AccountActivity, false))
+                                                            goTo(createIntent(this@AccountActivity))
                                                         },
                                                         {
-                                                            goTo(createIntent(this@AccountActivity, false))
+                                                            goTo(createIntent(this@AccountActivity))
                                                             displaySnackbar(R.string.error_ws, Snackbar.LENGTH_LONG)
                                                         },
                                                         BrowserSelector.select(this, authConfig.browserMatcher)?.packageName)
@@ -178,13 +166,6 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         }
     }
 
-    private fun showStoreUpdatedDialog() {
-        alertDialog = showAlertDialog {
-            setTitle(R.string.account_profile_store_updated_dialog_title)
-            setMessage(R.string.account_profile_store_updated_dialog_msg)
-            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
-        }
-    }
 
     private fun signOut() {
         disposable += viewModel.signOut()

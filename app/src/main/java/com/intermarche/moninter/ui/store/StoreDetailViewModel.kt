@@ -24,6 +24,8 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.isPhysical
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.ItmSchedulers.io
 import com.intermarche.moninter.ext.rx.ItmSchedulers.mainThread
@@ -44,17 +46,19 @@ import java.util.concurrent.TimeUnit
  * Factory to provide dagger-context aware view models, where injected class only provides context-dependent params
  */
 class StoreDetailViewModelFactory(private val locationSource: LocationSource,
+                                  private val storesManager: UserStoresManager,
                                   private val userProfile: UserProfile,
                                   private val syncAccountInteractor: SyncAccountInteractor,
                                   private val saveDriveStore: SaveUserDriveStoreInteractor,
                                   private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor) {
-    fun supply(store: Store, storeType: StoreType) = StoreDetailViewModel(locationSource, userProfile, saveDriveStore, saveLoyaltyStore, syncAccountInteractor, store, storeType)
+    fun supply(store: Store, storeType: StoreType) = StoreDetailViewModel(locationSource, storesManager, userProfile, saveDriveStore, saveLoyaltyStore, syncAccountInteractor, store, storeType)
 }
 
 /**
  * ViewModel that describes a [Store] in details
  */
 class StoreDetailViewModel(private val locationSource: LocationSource,
+                           storesManager: UserStoresManager,
                            userProfile: UserProfile,
                            private val saveDriveStore: SaveUserDriveStoreInteractor,
                            private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
@@ -80,8 +84,8 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
 
     private val compositeDisposables = CompositeDisposable()
 
-    private fun driveStoreChanged(userStore: Store?) {
-        val storeIsUserStore = userStore?.id == store.id
+    private fun driveStoreChanged(userStoreId: String?) {
+        val storeIsUserStore = userStoreId == store.id
         canChoose.set(!storeIsUserStore)
         screenTitle.set(if (storeIsUserStore) R.string.store_detail_store_title else R.string.store_detail_choose_title)
     }
@@ -189,9 +193,12 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
     init {
         when (storeType) {
             DRIVE -> {
-                compositeDisposables += userProfile.observeStore()
+                compositeDisposables += storesManager.observeStoreStatus()
+
                         .subscribeOn(ItmSchedulers.computation())
-                        .subscribe { driveStoreChanged(it.value) }
+                        .subscribe { storeStatus ->
+                            driveStoreChanged((storeStatus as? StorePresent)?.store?.id)
+                        }
             }
             LOYALTY -> {
                 canChoose.set(!isMyFidelityStore)

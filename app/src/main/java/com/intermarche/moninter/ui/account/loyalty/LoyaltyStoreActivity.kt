@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.Activity
 import android.os.Bundle
+import android.support.design.widget.Snackbar
 import android.view.MenuItem
 import android.view.View
 import android.widget.Button
@@ -16,7 +17,9 @@ import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
 import com.intermarche.moninter.ui.store.StoreServiceFilter.StoreService
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -49,7 +52,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         injector.signUpComponent().inject(this)
         if (viewModel.userHasCardNumber() || viewModel.isLoyaltyPending()) {
             injector.releaseSignUpComponent()
-            goTo(LoyaltyActivity.createIntent(this, false))
+            goTo(LoyaltyActivity.createIntent(this))
         }
         viewModel.shouldResetLoyaltyFlow = false
         viewModel.flowType = CREATION
@@ -94,7 +97,12 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         disposable += viewModel.observeLoyaltyStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe(this::storeObtained)
+                .subscribe(this::storeObtained, this::handleStoreError)
+    }
+
+    private fun handleStoreError(throwable: Throwable) {
+        // TODO handle properly : ask user to choose a store
+        displaySnackbar(throwable.toCommonErrorStringRes(), Snackbar.LENGTH_LONG)
     }
 
     override fun onStop() {

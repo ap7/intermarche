@@ -5,17 +5,17 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
+import com.intermarche.moninter.domain.store.user.StoreStatus
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Completable
+import io.reactivex.Observable
 
 class AccountViewModel(private val userSession: UserSession,
                        private val userProfile: UserProfile,
+                       private val storesManager: UserStoresManager,
                        private val appLifecycleSyncer: AppLifecycleSyncer,
                        private val itmConnectProvider: ItmConnectProvider,
                        private val syncAccountInteractor: SyncAccountInteractor) {
-
-    val needsStoreSelect: Boolean
-        get() = ! userProfile.containsDriveStore()
-
 
     fun signOut(): Completable {
         appLifecycleSyncer.processLifecycleEvent(AppLifecycleSyncer.Event.SignOut())
@@ -31,4 +31,6 @@ class AccountViewModel(private val userSession: UserSession,
     fun getEndSessionUrl() = itmConnectProvider.authStateManager.getEndSessionUrl()
 
     fun requestSync(): Completable = syncAccountInteractor.doSync()
+
+    fun observeStoreStatus(): Observable<StoreStatus> = storesManager.observeStoreStatus()
 }

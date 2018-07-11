@@ -6,13 +6,13 @@ import com.intermarche.moninter.core.product.addPage
 import com.intermarche.moninter.core.product.applySelections
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.core.update
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.removeFilter
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -31,13 +31,10 @@ import java.util.Locale
 
 class ProductListViewModel(private val productSearchRepository: ProductSearchRepository,
                            private val shoppingCart: ShoppingCart,
-                           localPreferences: LocalPreferences,
                            private val locale: Locale,
+                           private val storesManager: UserStoresManager,
                            private val resources: AndroidResources,
                            private val exceptionReporter: ExceptionReporter) {
-
-    private val store = localPreferences.getDriveStore()
-            ?: throw IllegalStateException("A drive store should be selected at this point !")
 
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
@@ -58,7 +55,8 @@ class ProductListViewModel(private val productSearchRepository: ProductSearchRep
                 }
                 .switchMap { query ->
                     Timber.v("Requested $query")
-                    productSearchRepository.searchProduct(store.id, query)
+                    storesManager.getStoreOrError()
+                            .flatMap { productSearchRepository.searchProduct(it.id, query) }
                             .toObservable()
                             .subscribeOn(ItmSchedulers.io())
                             .map { lastProductList.addPage(it, exceptionReporter) }

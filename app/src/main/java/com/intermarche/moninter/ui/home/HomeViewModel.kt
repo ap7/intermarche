@@ -6,16 +6,17 @@ import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
-import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
 import com.intermarche.moninter.domain.store.shop.HomeShops
+import com.intermarche.moninter.domain.store.user.StoreStatus
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.account.signup.StoreNotSelectedException
 import com.intermarche.moninter.ui.mapStateWithRetry
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
@@ -27,6 +28,7 @@ import io.reactivex.Single
 
 class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val userProfile: UserProfile,
+                    private val storesManager: UserStoresManager,
                     private val prospectusRepository: ProspectusRepository,
                     private val orderPlacedRepository: OrdersPlacedRepository,
                     private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
@@ -38,17 +40,13 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     private val prospectusesRetry = PublishRelay.create<Unit>()
     private val shopsRetry = PublishRelay.create<Unit>()
 
-    fun observeShoppingCart() = observeShoppingCartForToolbar(userProfile, shoppingCart)
+    fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
-    fun observeSearchAvailability() = observeSearchAvailability(userProfile)
+    fun observeSearchAvailability() = observeSearchAvailability(storesManager)
 
-    fun observeStore(): Single<Store> {
-        return userProfile.observeStore().flatMap {
-            if (it.isPresent) Observable.just(it.get()) else Observable.error(StoreNotSelectedException())
-        }.firstOrError()
-    }
+    fun observeStore(): Observable<StoreStatus> = storesManager.observeStoreStatus()
 
-    fun observeProspectuses(): Observable<State<List<UiProspectus>>> = observeStore().toObservable()
+    fun observeProspectuses(): Observable<State<List<UiProspectus>>> = storesManager.getStoreOrError().toObservable()
             .flatMap { store ->
                 prospectusRepository.getProspectuses(store.id)
                         .toObservable()

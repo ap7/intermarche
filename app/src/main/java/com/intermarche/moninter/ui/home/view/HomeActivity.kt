@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
@@ -22,8 +23,8 @@ import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
+import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
-import com.intermarche.moninter.ui.store.showStoreSelectDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
@@ -106,17 +107,15 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         disposables += viewModel.observeStore()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe(
-                        { store ->
-                            homeStoreLayout.bindStore(store,
-                                                      onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this)) },
-                                                      onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, store, DRIVE)) },
-                                                      onTimeSlotsClickListener = { goTo(TimeSlotsActivity.createIntent(this)) })
-                        },
-                        {
-                            showStoreSelectDialog()
-                        }
-                )
+                .subscribe { storeStatus ->
+                    when (storeStatus) {
+                        is StorePresent -> homeStoreLayout.bindStore(storeStatus.store,
+                                                                     onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this)) },
+                                                                     onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE)) },
+                                                                     onTimeSlotsClickListener = { goTo(TimeSlotsActivity.createIntent(this)) })
+                        else -> handleStoreStatus(storeStatus)
+                    }
+                }
 
         disposables += viewModel.observeStoreNextTimeSlot()
                 .subscribeOn(ItmSchedulers.io())

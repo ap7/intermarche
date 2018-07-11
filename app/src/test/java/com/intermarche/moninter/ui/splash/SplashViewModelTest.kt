@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.splash
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.versioning.AppVersionInfos
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
 import com.intermarche.moninter.tools.log.RemoteLogger
@@ -17,22 +17,22 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnitRunner
 
+@RunWith(MockitoJUnitRunner::class)
 class SplashViewModelTest {
 
     lateinit var viewModel: SplashViewModel
-    lateinit var repository: AppVersioningRepository
-    lateinit var localPreferences: LocalPreferences
-    lateinit var userSession: UserSession
-    lateinit var remoteLogger: RemoteLogger
+    @Mock lateinit var repository: AppVersioningRepository
+    @Mock lateinit var userSession: UserSession
+    @Mock lateinit var remoteLogger: RemoteLogger
+    @Mock lateinit var userLocalStoreRepository: UserLocalStoreRepository
 
     @Before
     fun before() {
-        repository = mock()
-        localPreferences = mock()
-        userSession = mock()
-        remoteLogger = mock()
-        viewModel = SplashViewModel(repository, fullMock(), localPreferences, userSession, remoteLogger)
+        viewModel = SplashViewModel(repository, userLocalStoreRepository, fullMock(), userSession, remoteLogger)
     }
 
     @Test
@@ -80,7 +80,6 @@ class SplashViewModelTest {
     fun should_not_be_fresh_visitor_when_signed_in() {
         // Given
         given(userSession.isSignedIn()).willReturn(true)
-        given(localPreferences.containsDriveStore()).willReturn(false)
         // Then
         Truth.assertThat(viewModel.isFreshVisitor).isFalse()
     }
@@ -89,7 +88,7 @@ class SplashViewModelTest {
     fun should_not_be_fresh_visitor_when_contains_store() {
         // Given
         given(userSession.isSignedIn()).willReturn(false)
-        given(localPreferences.containsDriveStore()).willReturn(true)
+        given(userLocalStoreRepository.hasLocalStore()).willReturn(true)
         // Then
         Truth.assertThat(viewModel.isFreshVisitor).isFalse()
     }
@@ -98,7 +97,7 @@ class SplashViewModelTest {
     fun should_be_fresh_visitor_otherwise() {
         // Given
         given(userSession.isSignedIn()).willReturn(false)
-        given(localPreferences.containsDriveStore()).willReturn(false)
+        given(userLocalStoreRepository.hasLocalStore()).willReturn(false)
         // Then
         Truth.assertThat(viewModel.isFreshVisitor).isTrue()
     }

@@ -15,6 +15,8 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
@@ -26,7 +28,6 @@ import com.intermarche.moninter.ui.shared.views.product.toCellModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.some
 import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Before
@@ -53,6 +54,7 @@ class UsualProductsViewModelTest {
     @Mock private lateinit var userSession: UserSession
     @Mock private lateinit var productCategoryRepository: ProductCategoryRepository
     @Mock private lateinit var productLocalPreferences: ProductLocalPreferences
+    @Mock private lateinit var storesManager: UserStoresManager
 
     private val resources = AndroidResources(RuntimeEnvironment.application)
     private val context = RuntimeEnvironment.application
@@ -60,6 +62,8 @@ class UsualProductsViewModelTest {
     lateinit var viewModel: UsualProductsViewModel
     private val product = ProductData().domain.product
     private val store = StoreData().domain.store
+
+    val storeStatusPresent = StorePresent(store)
     private val productCellModel: ProductCellLayout.Model = product.toCellModel(locale = Locale.FRANCE, resources = resources)
 
     @Before
@@ -75,8 +79,8 @@ class UsualProductsViewModelTest {
                 .willAnswer { Observable.just(listOf(ProductCategory(12, "promotions", "imageUrl2", 3, false))) }
 
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("access_token", "account_id"))
-        given(userProfile.getDriveStore()).willReturn(store)
-        given(userProfile.observeStore()).willReturn(Observable.just(some(store)))
+        given(storesManager.getStoreOrError()).willReturn(Single.just(store))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent))
         given(userSession.isSignedIn()).willReturn(true)
 
         given(productLocalPreferences.userHasClosedUsualProductsTutorial).willReturn(true)
@@ -160,8 +164,8 @@ class UsualProductsViewModelTest {
     @Test
     fun should_search_availability_be_available() {
         //given
-        given(userProfile.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE),
-                                                                                            Store.ECommerceService(Store.AccessMode.DRIVE24))))
+        given(storesManager.getStoreOrError()).willReturn(Single.just(store.copy(eCommerceServices = listOf(Store.ECommerceService(Store.AccessMode.DRIVE),
+                                                                                                            Store.ECommerceService(Store.AccessMode.DRIVE24)))))
         //when
         viewModel = instantiateUsualProductsViewModel()
         //then
@@ -171,7 +175,8 @@ class UsualProductsViewModelTest {
     @Test
     fun should_search_availability_be_unavailable() {
         //given
-        given(userProfile.observeStore()).willReturn(Observable.just(some(store.copy(eCommerceServices = emptyList()))))
+
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent.copy(store = store.copy(eCommerceServices = emptyList()))))
         //when
         viewModel = instantiateUsualProductsViewModel()
         //then
@@ -191,7 +196,7 @@ class UsualProductsViewModelTest {
     @Test
     fun should_toolbar_shopping_cart_be_unavailable() {
         //given
-        given(userProfile.getDriveStore()).willReturn(store.copy(eCommerceServices = emptyList()))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = emptyList()))))
         //when
         viewModel = instantiateUsualProductsViewModel()
         //then
@@ -201,6 +206,7 @@ class UsualProductsViewModelTest {
     @Test
     fun should_toolbar_shopping_cart_be_filled() {
         //given
+        given(storesManager.getStoreOrError()).willReturn(Single.just(store.copy(eCommerceServices = listOf(mock()))))
         shoppingCart.addOrUpdate(product.copy(initialPrice = 5.0, type = PU), 2)
         //when
         viewModel = instantiateUsualProductsViewModel()
@@ -320,8 +326,8 @@ class UsualProductsViewModelTest {
     fun should_not_try_to_fetch_products_but_show_emptystate_when_store_is_not_ecommerce() {
         // Given
         val noEcommerceStore = store.copy(eCommerceServices = emptyList())
-        given(userProfile.observeStore()).willReturn(Observable.just(some(noEcommerceStore)))
-        given(userProfile.getDriveStore()).willReturn(noEcommerceStore)
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent.copy(store = noEcommerceStore)))
+        given(storesManager.getStoreOrError()).willReturn(Single.just(noEcommerceStore))
         val listener = mock<UsualProductsListener>()
         viewModel.listener = listener
 
@@ -349,7 +355,8 @@ class UsualProductsViewModelTest {
                                       usualProductsRepository = usualProductsRepository,
                                       productCategoryRepository = productCategoryRepository,
                                       locale = Locale.FRANCE,
-                                      productLocalPreferences = productLocalPreferences)
+                                      productLocalPreferences = productLocalPreferences,
+                                      storesManager = storesManager)
     }
 
 }

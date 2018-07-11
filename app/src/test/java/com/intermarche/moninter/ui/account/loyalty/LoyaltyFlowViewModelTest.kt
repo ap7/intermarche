@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -24,6 +25,7 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
+import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import io.reactivex.subjects.PublishSubject
 import org.hamcrest.CoreMatchers.equalTo
@@ -48,6 +50,7 @@ class LoyaltyFlowViewModelTest {
     @Mock private lateinit var onlinePreferences: OnlinePreferences
     @Mock private lateinit var termsOfServiceApi: TermsOfServiceApi
     @Mock private lateinit var urlEnvConfig: UrlEnvConfig
+    @Mock private lateinit var storesManager: UserStoresManager
     private lateinit var userProfile: UserProfile
     private val barcodeEmitter = PublishSubject.create<Barcode>()
 
@@ -75,7 +78,8 @@ class LoyaltyFlowViewModelTest {
                                          urlEnvConfig,
                                          form = form,
                                          barcodeEmitter = barcodeEmitter,
-                                         shouldResetLoyaltyFlow = true)
+                                         shouldResetLoyaltyFlow = true,
+                                         storesManager = storesManager)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
     }
 
@@ -100,14 +104,13 @@ class LoyaltyFlowViewModelTest {
     fun should_fill_complete_form_and_map_user_info_when_user_profile_exists() {
         // Given
         given(onlinePreferences.getAccount()).willReturn(onlineAccount)
-        given(onlinePreferences.containsLoyaltyStore()).willReturn(true)
         given(onlinePreferences.getLoyaltyStore()).willReturn(store)
         val formModel = FullFormModel(null, listOf(), listOf(), listOf())
         val loyaltyStore = viewModel.observeLoyaltyStore().test()
 
         // When
         val viewModel = LoyaltyFlowViewModel(mockedAccountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi,
-                                             urlEnvConfig,formModel, barcodeEmitter, false)
+                                             urlEnvConfig, formModel, barcodeEmitter, storesManager, false)
 
         // Then
         assertThat(formModel.lastName, equalTo(onlineAccount.lastName))
@@ -150,8 +153,7 @@ class LoyaltyFlowViewModelTest {
     @Test
     fun should_save_drive_store_as_loyalty_store_when_no_loyalty_store() {
         // Given
-        given(onlinePreferences.containsLoyaltyStore()).willReturn(false)
-        given(localPreferences.getDriveStore()).willReturn(store)
+        given(storesManager.getStoreOrError()).willReturn(Single.just(store))
 
         // When
         val loyaltyStore = viewModel.observeLoyaltyStore().test()
@@ -220,8 +222,8 @@ class LoyaltyFlowViewModelTest {
         // Then
         test.assertComplete()
         verify(mockedAccountService).updateAccount(eq("accountId"), argThat {
-            it.firstName ==null && it.lastName == null && it.birthDate == null && it.phone == null
-            && it.loyaltyCardNumber == "cardNumber" && it.loyaltyStoreId == "storeId" && it.isCreatingLoyaltyCard == false
+            it.firstName == null && it.lastName == null && it.birthDate == null && it.phone == null
+                    && it.loyaltyCardNumber == "cardNumber" && it.loyaltyStoreId == "storeId" && it.isCreatingLoyaltyCard == false
         })
     }
 }

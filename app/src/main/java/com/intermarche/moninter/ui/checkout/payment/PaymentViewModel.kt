@@ -21,10 +21,8 @@ import com.intermarche.moninter.ui.checkout.CashbackViewModel
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
 import com.intermarche.moninter.ui.checkout.DiscountViewModel
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.utils.databinding.observe
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.toMaybe
-import timber.log.Timber
 
 class PaymentViewModelFactory(private val userProfile: UserProfile,
                               private val loyaltyRepository: LoyaltyRepository,
@@ -78,6 +76,8 @@ class PaymentViewModel(
     @VisibleForTesting
     fun subscribeToBillingAddressChanges() {
         compositeDisposable += userProfile.observeAccount()
+                .filter { it.isPresent }
+                .map { it.get() }
                 .flatMapMaybe { it.address.toMaybe() }
                 .map { address -> BillingUserAddressViewModel(address, { listener?.onEditBillingAddress(address) }, R.string.payment_billing_address) }
                 .subscribeOn(ItmSchedulers.computation())

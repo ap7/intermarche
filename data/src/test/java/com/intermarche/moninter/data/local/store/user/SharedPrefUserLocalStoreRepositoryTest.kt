@@ -1,0 +1,92 @@
+package com.intermarche.moninter.data.local.store.user
+
+import android.content.Context
+import com.google.common.truth.Truth.assertThat
+import com.google.gson.Gson
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.Address
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+
+
+@RunWith(RobolectricTestRunner::class)
+class SharedPrefUserLocalStoreRepositoryTest {
+
+    val store = Store(
+            id = "storeId",
+            tradeNameLabel = "tradeNameLabel",
+            modelLabel = "modelLabel",
+            contact = null,
+            address = Address(address = "address",
+                              latLon = LatLon(0.0, 0.0),
+                              townLabel = "townLabel",
+                              postCode = "12345"),
+            services = emptyList(),
+            eCommerceServices = emptyList(),
+            openingDays = emptyList(),
+            distance = null
+    )
+
+    @Test
+    fun should_get_nothing_when_store_was_never_saved() {
+        // Given
+        val repository = SharedPrefUserLocalStoreRepository(RuntimeEnvironment.application, Gson())
+
+        // When
+        val hasLocalStore = repository.hasLocalStore()
+        val localStore = repository.getLocalStore()
+
+        // Then
+        assertThat(hasLocalStore).isFalse()
+        assertThat(localStore).isEqualTo(null)
+    }
+
+    @Test
+    fun should_get_nothing_when_data_is_corrupted() {
+        // Given
+        val repository = SharedPrefUserLocalStoreRepository(RuntimeEnvironment.application, Gson())
+
+        // When
+        RuntimeEnvironment.application.getSharedPreferences("STORE_PREFERENCES", Context.MODE_PRIVATE).edit().putString("LOCAL_STORE", "CORRUPTED").apply()
+
+        val hasLocalStore = repository.hasLocalStore()
+        val localStore = repository.getLocalStore()
+
+        // Then
+        assertThat(hasLocalStore).isFalse()
+        assertThat(localStore).isEqualTo(null)
+    }
+
+    @Test
+    fun should_retrieve_store_when_it_was_saved() {
+        // Given
+        val repository = SharedPrefUserLocalStoreRepository(RuntimeEnvironment.application, Gson())
+
+        // When
+        repository.saveLocalStore(store)
+        val hasLocalStore = repository.hasLocalStore()
+        val localStore = repository.getLocalStore()
+
+        // Then
+        assertThat(hasLocalStore).isTrue()
+        assertThat(localStore).isEqualTo(localStore)
+    }
+
+    @Test(timeout = 100)
+    fun should_be_fast_when_multiple_accesses() {
+        // Given
+        val repository = SharedPrefUserLocalStoreRepository(RuntimeEnvironment.application, Gson())
+
+        // When
+        repository.saveLocalStore(store)
+        for (i in 1..1000) {
+            repository.getLocalStore()
+        }
+
+        // Then : should not timeout
+    }
+
+}

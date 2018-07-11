@@ -14,6 +14,7 @@ import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.some
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import org.junit.Before
@@ -35,7 +36,7 @@ class CashbackViewModelTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        given(userProfile.observeAccount()).willReturn(accountObservable)
+        given(userProfile.observeAccount()).willReturn(accountObservable.map { some(it) })
         viewModel = CashbackViewModel(userProfile, loyaltyRepository)
     }
 

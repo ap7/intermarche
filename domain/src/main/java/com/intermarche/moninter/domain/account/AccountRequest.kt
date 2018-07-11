@@ -23,6 +23,7 @@ data class AccountRequest(val isPro: Boolean,
                           val country: Country?,
                           val optins: Optins?,
                           val corporation: Corporation?,
+                          val driveStoreId: String?,
                           val storeId: String?,
                           val loyaltyCardNumber: String?,
                           val loyaltyStoreId: String?,
@@ -66,6 +67,7 @@ class AccountRequestBuilder private constructor() {
                                   corporation = accountCreationBuilder.corporation,
                                   optins = accountCreationBuilder.optins,
                                   storeId = accountCreationBuilder.storeId,
+                                  driveStoreId = accountCreationBuilder.driveStoreId,
                                   loyaltyCardNumber = accountCreationBuilder.loyaltyCardNumber,
                                   loyaltyStoreId = accountCreationBuilder.loyaltyStoreId,
                                   loyaltyCardStatus = accountCreationBuilder.loyaltyCardStatus,
@@ -94,6 +96,7 @@ class AccountRequestBuilder private constructor() {
     var city: String? = null
     var country: Country? = null
     var floor: Floor? = null
+    var driveStoreId: String? = null
 
     private var optins: Optins? = null
     private var corporation: Corporation? = null

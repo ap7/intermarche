@@ -74,6 +74,51 @@ class FilledCartViewTest {
     }
 
     @Test
+    fun should_process_items_even_when_some_universes_are_missing() {
+        // Given
+        val item1 = createUiItem("1", 102, true)
+        val item2 = createUiItem("2", 100, false)
+        val item3 = createUiItem("3", 100, true)
+        val item4 = createUiItem("4", 102, true)
+        val item5 = createUiItem("5", 101, false)
+        val item6 = createUiItem("6", 102, true)
+        val item7 = createUiItem("7", 100, true)
+        val item8 = createUiItem("8", 101, true)
+        val cartItems = listOf(item1,
+                               item2,
+                               item3,
+                               item4,
+                               item5,
+                               item6,
+                               item7,
+                               item8)
+        val cart = UiCart(price = "1.0",
+                          itemCount = "12",
+                          items = cartItems,
+                          benefits = null)
+        val universes = listOf(
+                // =========!!! Universe 100 is missing !!! ==========
+                UiUniverse(101, "nom2"),
+                UiUniverse(102, "nom3"))
+        val expectedItems = listOf(Header("nom2", "nom2 (1)"),
+                                   item8,
+                                   Header("nom3", "nom3 (3)"),
+                                   item1,
+                                   item4,
+                                   item6,
+                                   Header("Autres", "Autres (2)"),
+                                   item3,
+                                   item7,
+                                   Header("x-unavailable_products", "Produits indisponibles (2)"),
+                                   item2,
+                                   item5)
+        // When
+        val processedItems = processList(cart, universes, context)
+        // Then
+        Truth.assertThat(processedItems).isEqualTo(expectedItems)
+    }
+
+    @Test
     fun should_process_benefits() {
         // Given
         val benefits = UiBenefits("1", "2", true)

@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
-import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -30,8 +29,6 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
     //================================================
 
     companion object {
-        const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
-        const val NEED_CART_CONTENT_CHANGED_NOTIFICATION = "NEED_CART_CONTENT_CHANGED_NOTIFICATION"
         private const val AUTH_REQUEST_CODE = 150
         private const val LEGACY_SIGN_IN_REQUEST_CODE = 250
 
@@ -106,20 +103,17 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
     }
 
     private fun checkForStoreAndCartUpdates() {
-        disposables += viewModel.observeStoreOrCartUpdates()
+        disposables += viewModel.observeCartUpdates()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (hasContentChanged, hasStoreBeenUpdated) ->
-                    finishAfterSuccessfulSignIn(hasStoreBeenUpdated, hasContentChanged)
+                .subscribe {
+                    finishAfterSuccessfulSignIn()
                 }
     }
 
-    private fun finishAfterSuccessfulSignIn(hasStoreBeenUpdated: Boolean, hasContentChanged: Boolean) {
+    private fun finishAfterSuccessfulSignIn() {
         signInButton.revertAnimation()
-        setResult(RESULT_OK, Intent().apply {
-            putExtra(NEED_STORE_UPDATED_NOTIFICATION, hasStoreBeenUpdated)
-            putExtra(NEED_CART_CONTENT_CHANGED_NOTIFICATION, hasContentChanged)
-        })
+        setResult(RESULT_OK)
         finish()
     }
 }

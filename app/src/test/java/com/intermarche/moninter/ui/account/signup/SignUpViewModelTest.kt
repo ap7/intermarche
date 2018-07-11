@@ -2,13 +2,16 @@ package com.intermarche.moninter.ui.account.signup
 
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldErrorJson
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.store.user.StoreStatusException
+import com.intermarche.moninter.domain.store.user.UserShouldChoose
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
+import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import org.junit.Before
 import org.junit.Rule
@@ -28,14 +31,14 @@ class SignUpViewModelTest {
     @JvmField
     val mockitoRule: MockitoRule = MockitoJUnit.rule()
 
-    @Mock private lateinit var userPreferences: LocalPreferences
+    @Mock private lateinit var storesManager: UserStoresManager
 
     private lateinit var viewModel: SignUpViewModel
 
     @Before
     fun before() {
         viewModel = SignUpViewModel(mockedAccountService,
-                                    userPreferences,
+                                    storesManager,
                                     FullFormModel(null, listOf(), listOf(), listOf()),
                                     true)
     }
@@ -99,7 +102,7 @@ class SignUpViewModelTest {
     @Test
     fun should_observe_nothing_when_no_store_selected() {
         // Given
-        given(userPreferences.getDriveStore()).willReturn(null)
+        given(storesManager.getStoreOrError()).willReturn(Single.error(StoreStatusException(UserShouldChoose)))
 
         // When
         val storeObserver = viewModel.observePreferredStore().test()
@@ -113,7 +116,7 @@ class SignUpViewModelTest {
     @Test
     fun should_get_user_store_when_store_is_selected() {
         // Given
-        given(userPreferences.getDriveStore()).willReturn(store)
+        given(storesManager.getStoreOrError()).willReturn(Single.just(store))
 
         // When
         val storeObserver = viewModel.observePreferredStore().test()

@@ -16,6 +16,7 @@ data class Account(val isPro: Boolean,
                    val optins: Optins?,
                    val corporation: Corporation?,
                    val storeId: String?,
+                   val driveStoreId: String?,
                    val isLoyaltyPending: Boolean,
                    val loyaltyCard: LoyaltyCard?) {
 

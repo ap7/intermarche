@@ -6,7 +6,6 @@ import com.intermarche.moninter.core.product.addPage
 import com.intermarche.moninter.core.product.applySelections
 import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.core.update
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -15,6 +14,7 @@ import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.removeFilter
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -34,13 +34,11 @@ import java.util.Locale
 class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                       private val productSearchRepository: ProductSearchRepository,
                       private val shoppingCart: ShoppingCart,
-                      private val localPreferences: LocalPreferences,
+                      private val storesManager: UserStoresManager,
                       private val locale: Locale,
                       private val resources: AndroidResources,
                       private val exceptionReporter: ExceptionReporter) {
 
-    private val store = localPreferences.getDriveStore()
-            ?: throw IllegalStateException("A drive store should be selected at this point !")
     /**
      * Observe the product list for the given category. Resilient to subscribe/unsubscribe, will
      * return the latest result when re-subscribing to it.
@@ -59,8 +57,9 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
                           filters = query.filters)
                 }
                 .switchMap { query ->
-                    productSearchRepository.searchProduct(store.id, query)
-                            .toObservable()
+                    storesManager.getStoreOrError().flatMap {
+                        productSearchRepository.searchProduct(it.id, query)
+                    }.toObservable()
                             .subscribeOn(ItmSchedulers.io())
                             .map { lastResults.addPage(it, exceptionReporter) }
                             .doOnNext { productList -> lastResults = productList }
@@ -95,7 +94,7 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 
     fun addOrUpdateShoppingCart(product: Product, newQuantity: Int): Unit = shoppingCart.update(product, newQuantity)
 
-    fun observeShoppingCart() = observeShoppingCartForToolbar(localPreferences, shoppingCart)
+    fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
     fun nextPage(): Unit = queryParams.onNext(queryParams.value.copy(page = lastResults.lastPageIndex + 1))
 

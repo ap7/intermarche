@@ -46,6 +46,7 @@ import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopCategoryFragment
+import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogFragment
 import dagger.Component
 import javax.inject.Singleton
 
@@ -102,6 +103,7 @@ interface AppComponent {
     fun inject(fragment: AccountEditShippingAddressMainFragment)
     fun inject(fragment: AccountEditShippingAddressRestrictZipcodeFragment)
     fun inject(activity: ProductDetailsActivity)
+    fun inject(fragment: ChooseBetweenStoresDialogFragment)
 
     fun inject(appInitializer: MonInterApplication.AppInitializer)
 }

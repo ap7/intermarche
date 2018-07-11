@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.cart.view
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.view.Menu
@@ -101,17 +100,12 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         when (requestCode) {
             AUTH_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
-                    data!!.let {
-                        val hasStoreChanged = it.getBooleanExtra(CheckoutAuthenticationActivity.NEED_STORE_UPDATED_NOTIFICATION, false)
-                        val hasCartContentChanged = it.getBooleanExtra(CheckoutAuthenticationActivity.NEED_CART_CONTENT_CHANGED_NOTIFICATION, false)
-                        if (hasStoreChanged) {
-                            showStoreChangedDialog()
-                        } else {
-                            if (hasCartContentChanged) showCartChangedDialog() else validateCart()
-                        }
-
-                    }
-
+                    // FIXME manage those cases
+//                    if (hasStoreChanged) {
+//                        showStoreChangedDialog()
+//                    } else {
+//                        if (hasCartContentChanged) showCartChangedDialog() else validateCart()
+//                    }
                 }
 
             REPLACE_REQUEST_CODE -> {
@@ -142,10 +136,10 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         super.onResume()
         disposables += viewModel.observeShoppingCart()
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe { (shoppingCart, universes) ->
+                .subscribe { (shoppingCart, universes, eCommerceAvailable) ->
                     view.setData(shoppingCart,
                                  universes,
-                                 viewModel.eCommerceAvailable)
+                                 eCommerceAvailable)
 
                     if (shoppingCart.items.isEmpty()) tagManager.sendEmptyCartViewTag()
                 }

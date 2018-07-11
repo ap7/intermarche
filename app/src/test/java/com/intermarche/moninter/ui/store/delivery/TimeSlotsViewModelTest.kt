@@ -1,8 +1,8 @@
 package com.intermarche.moninter.ui.store.delivery
 
-import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -19,19 +19,19 @@ class TimeSlotsViewModelTest {
     private lateinit var storeData: StoreData
 
     @Mock private lateinit var storeRepository: StoreRepository
-    @Mock private lateinit var userProfile: UserProfile
+    @Mock private lateinit var storesManager: UserStoresManager
 
     @Before
     fun before() {
         MockitoAnnotations.initMocks(this)
         storeData = StoreData()
-        viewModel = TimeSlotsViewModel(storeRepository, userProfile)
+        viewModel = TimeSlotsViewModel(storeRepository, storesManager)
     }
 
     @Test
     fun should_observe_time_slots() {
         //given
-        given(userProfile.getDriveStore()).willReturn(storeData.domain.store)
+        given(storesManager.getStoreOrError()).willReturn(Single.just(storeData.domain.store))
         val deliveryMethods = mock<DeliveryMethods>()
         given(storeRepository.storeTimeSlots(any())).willReturn(Single.just(deliveryMethods))
 

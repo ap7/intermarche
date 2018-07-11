@@ -4,24 +4,19 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.network.store.Data
 import com.intermarche.moninter.data.network.store.StoreApi
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.inOrder
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.times
-import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
@@ -37,19 +32,18 @@ import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
-class NetworkItmConnectServiceTest {
+class NetworkSyncAccountServiceTest {
 
     @Mock lateinit var accountService: AccountService
     @Mock lateinit var storeApi: StoreApi
     @Mock lateinit var onlinePreferences: OnlinePreferences
-    @Mock lateinit var localPreferences: LocalPreferences
     @Mock lateinit var authStateManager: AuthStateManager
     @Mock lateinit var currentState: AuthState
     val gson = Gson()
 
     private val storeJson = Data.Json().storeJson
 
-    lateinit var itmConnectService: NetworkItmConnectService
+    lateinit var itmConnectService: NetworkSyncAccountService
 
     private val authProfile = AuthProfile(ACCESS_TOKEN, EXPECTED_TOKEN_ID)
 
@@ -67,7 +61,8 @@ class NetworkItmConnectServiceTest {
                                   corporation = null,
                                   storeId = "01171",
                                   isLoyaltyPending = false,
-                                  loyaltyCard = null)
+                                  loyaltyCard = null,
+                                  driveStoreId = null)
 
     @Before
     fun before() {
@@ -79,12 +74,10 @@ class NetworkItmConnectServiceTest {
         given(currentState.accessToken).willReturn(ACCESS_TOKEN)
         given(authStateManager.observeState()).willReturn(Observable.empty<AuthState>())
 
-        itmConnectService = NetworkItmConnectService(accountService = accountService,
-                                                     storeApi = storeApi,
-                                                     onlinePreferences = onlinePreferences,
-                                                     localPreferences = localPreferences,
-                                                     authStateManager = authStateManager,
-                                                     gson = gson)
+        itmConnectService = NetworkSyncAccountService(accountService = accountService,
+                                                      onlinePreferences = onlinePreferences,
+                                                      gson = gson,
+                                                      authStateManager = authStateManager)
     }
 
     @Test
@@ -93,7 +86,7 @@ class NetworkItmConnectServiceTest {
         given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.create { emitter -> emitter.onSuccess(account) })
         given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(storeJson) })
         //then
-        itmConnectService.loadUserInfo().test()
+        itmConnectService.syncUserInfo().test()
                 .assertComplete()
     }
 
@@ -102,7 +95,7 @@ class NetworkItmConnectServiceTest {
         //given
         given(accountService.getAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
         //when
-        itmConnectService.loadUserInfo().test()
+        itmConnectService.syncUserInfo().test()
         //then
         Mockito.verify(accountService, once()).getAccount(any())
     }
@@ -113,7 +106,7 @@ class NetworkItmConnectServiceTest {
         //given
         given(accountService.getAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
         //when
-        itmConnectService.loadUserInfo().test()
+        itmConnectService.syncUserInfo().test()
         //then
         Mockito.verify(onlinePreferences, once()).saveAccount(any())
     }
@@ -123,132 +116,10 @@ class NetworkItmConnectServiceTest {
         //given
         given(accountService.getAccount(any())).willReturn(Single.create { emitter -> emitter.onSuccess(any()) })
         //when
-        itmConnectService.loadUserInfo().test()
+        itmConnectService.syncUserInfo().test()
         //then
         Mockito.verify(onlinePreferences, once()).saveAuthProfile(any())
 
-    }
-
-    @Test
-    fun should_request_store_details_when_get_account_success() {
-        //given
-        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.create { emitter -> emitter.onSuccess(account) })
-        //when
-        itmConnectService.loadUserInfo().test()
-        //then
-        Mockito.verify(storeApi, once()).storeDetails(any())
-    }
-
-    @Test
-    fun should_save_store_details_when_store_details_success() {
-        //given
-        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.create { emitter -> emitter.onSuccess(account) })
-        given(storeApi.storeDetails(any())).willReturn(Single.create { emitter -> emitter.onSuccess(storeJson) })
-        //when
-        itmConnectService.loadUserInfo().test()
-        //then
-        Mockito.verify(localPreferences, once()).saveDriveStore(any())
-    }
-
-
-    @Test
-    fun should_save_local_pdvId_into_account_then_succeed_when_remote_account_has_no_pdv_and_server_is_OK() {
-        // Given
-        val localStore = Data().domain.store
-        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.just(account.copy(storeId = null)))
-        given(localPreferences.getDriveStore()).willReturn(localStore)
-        given(storeApi.storeDetails(any())).willReturn(Single.just(storeJson))
-        given(accountService.updateAccount(any(), argThat { it.storeId == localStore.id })).willReturn(Completable.complete())
-
-        // When
-        val test = itmConnectService.loadUserInfo().test()
-
-        // Then
-        test.assertNoErrors()
-                .assertComplete()
-        verify(accountService, once()).updateAccount(eq(authProfile.accountId), argThat { it.storeId == localStore.id })
-    }
-
-
-    @Test
-    fun should_fail_when_remote_account_has_no_pdv_and_update_failed() {
-        // Given
-        val localStore = Data().domain.store
-        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.just(account.copy(storeId = null)))
-        given(localPreferences.getDriveStore()).willReturn(localStore)
-        given(accountService.updateAccount(any(), argThat { it.storeId == localStore.id })).willReturn(Completable.error(RuntimeException("Test error.")))
-
-        // When
-        val test = itmConnectService.loadUserInfo().test()
-
-        // Then
-        test.assertError { it is Exception }
-        verify(onlinePreferences).removeAccount()
-        verify(onlinePreferences).removeAuthProfile()
-        verify(authStateManager).removeAuthState()
-    }
-
-    @Test
-    fun should_fetch_loyalty_store_when_user_has_one() {
-        // Given
-        val loyaltyCard = LoyaltyCard("cardNumber", "loyaltyStoreId")
-        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.just(account.copy(storeId = "driveStoreId", loyaltyCard = loyaltyCard)))
-
-        given(storeApi.storeDetails(eq("driveStoreId"))).willReturn(Single.just(storeJson.copy(pos = "driveStoreId")))
-        given(storeApi.storeDetails(eq("loyaltyStoreId"))).willReturn(Single.just(storeJson.copy(pos = "loyaltyStoreId")))
-
-        // When
-        itmConnectService.loadUserInfo().test()
-
-        // Then
-        verify(localPreferences, once()).saveDriveStore(argThat { it.id == "driveStoreId" })
-        verify(onlinePreferences, once()).saveLoyaltyStore(argThat { it.id == "loyaltyStoreId" })
-    }
-
-    @Test
-    fun should_not_fail_whole_call_when_loyalty_store_misses() {
-        // Given
-        val loyaltyCard = LoyaltyCard("cardNumber", "loyaltyStoreId")
-        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.just(account.copy(storeId = "driveStoreId", loyaltyCard = loyaltyCard)))
-
-        given(storeApi.storeDetails(eq("driveStoreId"))).willReturn(Single.just(storeJson.copy(pos = "driveStoreId")))
-        given(storeApi.storeDetails(eq("loyaltyStoreId"))).willReturn(Single.error(RuntimeException("Test error")))
-
-        // When
-        val test = itmConnectService.loadUserInfo().test()
-
-        // Then
-        test.assertNoErrors()
-                .assertComplete()
-        verify(localPreferences, once()).saveDriveStore(argThat { it.id == "driveStoreId" })
-        verify(onlinePreferences, never()).saveLoyaltyStore(argThat { it.id == "loyaltyStoreId" })
-    }
-
-    @Test
-    fun should_remove_loyaltyStore_data_when_loyalty_store_is_in_prefs_with_bad_storeId() {
-        // Given
-        val loyaltyCard = LoyaltyCard("cardNumber", "loyaltyStoreId")
-        given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.just(account.copy(storeId = "driveStoreId", loyaltyCard = loyaltyCard)))
-        given(onlinePreferences.containsLoyaltyStore()).willReturn(true)
-        given(onlinePreferences.getLoyaltyStore()).willReturn(Data.Domain().store.copy(id = "anotherStoreId"))
-
-        given(storeApi.storeDetails(eq("driveStoreId"))).willReturn(Single.just(storeJson.copy(pos = "driveStoreId")))
-        given(storeApi.storeDetails(eq("loyaltyStoreId"))).willReturn(Single.just(storeJson.copy(pos = "loyaltyStoreId")))
-
-        // When
-        val test = itmConnectService.loadUserInfo().test()
-
-        // Then
-        test.assertNoErrors()
-                .assertComplete()
-
-        verify(storeApi, once()).storeDetails(eq("driveStoreId"))
-        verify(storeApi, once()).storeDetails(eq("loyaltyStoreId"))
-        verify(localPreferences, once()).saveDriveStore(argThat { it.id == "driveStoreId" })
-        inOrder(onlinePreferences) {
-            verify(onlinePreferences).removeLoyaltyStore()
-            verify(onlinePreferences, once()).saveLoyaltyStore(argThat { it.id == "loyaltyStoreId" })
-        }
     }
 
 
@@ -257,7 +128,7 @@ class NetworkItmConnectServiceTest {
         val throwable = Throwable("")
         given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
-        itmConnectService.loadUserInfo().test()
+        itmConnectService.syncUserInfo().test()
                 .assertNotComplete()
                 .assertError(throwable)
 
@@ -268,7 +139,7 @@ class NetworkItmConnectServiceTest {
         val throwable = Throwable("")
         given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
-        itmConnectService.loadUserInfo().test()
+        itmConnectService.syncUserInfo().test()
                 .assertNotComplete()
                 .assertError(throwable)
         Mockito.verify(onlinePreferences, once()).removeAuthProfile()
@@ -279,7 +150,7 @@ class NetworkItmConnectServiceTest {
         val throwable = Throwable("")
         given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
-        itmConnectService.loadUserInfo().test()
+        itmConnectService.syncUserInfo().test()
                 .assertNotComplete()
                 .assertError(throwable)
 
@@ -292,7 +163,7 @@ class NetworkItmConnectServiceTest {
         val throwable = Throwable("")
         given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
-        itmConnectService.loadUserInfo().test()
+        itmConnectService.syncUserInfo().test()
                 .assertNotComplete()
                 .assertError(throwable)
 
@@ -305,7 +176,7 @@ class NetworkItmConnectServiceTest {
         val throwable = Throwable("")
         given(accountService.getAccount(EXPECTED_TOKEN_ID)).willReturn(Single.error(throwable))
 
-        itmConnectService.loadUserInfo(squashDataOnFailure = false)
+        itmConnectService.syncUserInfo(squashDataOnFailure = false)
                 .test()
                 .assertNotComplete()
                 .assertError(throwable)

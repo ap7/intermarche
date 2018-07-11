@@ -208,6 +208,8 @@ class CashbackViewModel(private val userProfile: UserProfile,
 
     init {
         compositeDisposable += userProfile.observeAccount()
+                .filter { it.isPresent }
+                .map { it.get() }
                 .flatMapSingle(::getLoyaltyCardInfo)
                 .mapState()
                 .subscribeOn(ItmSchedulers.io())

@@ -6,11 +6,12 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
-import com.intermarche.moninter.utils.some
 import com.intermarche.moninter.utils.then
 import io.reactivex.Observable
 import io.reactivex.subjects.PublishSubject
@@ -29,6 +30,7 @@ class ProductShelvesViewModelTest {
     private lateinit var localPreferences: LocalPreferences
     private lateinit var productData: productData
     private lateinit var storeData: storeData
+    private lateinit var storesManager: UserStoresManager
 
     @Before
     fun before() {
@@ -38,7 +40,8 @@ class ProductShelvesViewModelTest {
         locale = Locale.FRANCE
         shoppingCart = MemoryShoppingCart(listOf())
         localPreferences = mock()
-        viewModel = ProductShelvesViewModel(repository, shoppingCart, localPreferences, locale)
+        storesManager = mock()
+        viewModel = ProductShelvesViewModel(repository, shoppingCart, storesManager)
     }
 
     @Test
@@ -46,7 +49,7 @@ class ProductShelvesViewModelTest {
         // Given
         val product = productData.domain.product
         val store = storeData.domain.store
-        given(localPreferences.getDriveStore()).willReturn(store.copy(eCommerceServices = listOf(mock())))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
         val observer = viewModel.observeShoppingCart().test()
         // When
         shoppingCart.add(product)
@@ -74,7 +77,8 @@ class ProductShelvesViewModelTest {
     fun should_observe_true_when_store_is_ecommerce() {
         // Given
         val store = storeData.domain.store
-        given(localPreferences.observeStore()).willReturn(Observable.just(some(store.copy(eCommerceServices = listOf(mock())))))
+        val storeStatusPresent = StorePresent(store)
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent.copy((store.copy(eCommerceServices = listOf(mock()))))))
         // Then
         viewModel.observeSearchAvailability()
                 .test()
@@ -86,7 +90,8 @@ class ProductShelvesViewModelTest {
     fun should_observe_false_when_store_is_not_ecommerce() {
         // Given
         val store = storeData.domain.store
-        given(localPreferences.observeStore()).willReturn(Observable.just(some(store.copy(eCommerceServices = emptyList()))))
+        val storeStatusPresent = StorePresent(store)
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent.copy(store.copy(eCommerceServices = emptyList()))))
         // Then
         viewModel.observeSearchAvailability()
                 .test()

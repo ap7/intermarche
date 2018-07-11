@@ -16,8 +16,8 @@ object NavigationBehaviour {
             0 -> source.goTo(HomeActivity.createIntent(source))
             1 -> source.goTo(ProductUniversesActivity.createIntent(source))
             2 -> source.goTo(FavouriteActivity.createIntent(source))
-            3 -> source.goTo(LoyaltyActivity.createIntent(source, false))
-            4 -> source.goTo(AccountActivity.createIntent(source, false))
+            3 -> source.goTo(LoyaltyActivity.createIntent(source))
+            4 -> source.goTo(AccountActivity.createIntent(source))
         }
     }
 

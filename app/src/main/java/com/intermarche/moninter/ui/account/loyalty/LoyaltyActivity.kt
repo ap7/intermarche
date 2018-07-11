@@ -16,7 +16,6 @@ import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.Listener
 import com.intermarche.moninter.ui.openCustomTab
-import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
 import com.intermarche.moninter.utils.getViewModel
@@ -33,9 +32,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     companion object {
         private const val DELETE_REQUEST_CODE = 1
-        const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
-        fun createIntent(source: Activity, needStoreUpdatedNotification: Boolean = false) = source.intentFor<LoyaltyActivity>().apply {
-            putExtra(NEED_STORE_UPDATED_NOTIFICATION, needStoreUpdatedNotification)
+        fun createIntent(source: Activity) = source.intentFor<LoyaltyActivity>().apply {
         }
     }
 
@@ -75,8 +72,6 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         bindings = DataBindingUtil.bind(findViewById(R.id.loyalty_layout))
         bindings.model = viewModel
 
-        val needStoreUpdatedNotification = intent.getBooleanExtra(NEED_STORE_UPDATED_NOTIFICATION, false)
-        if (needStoreUpdatedNotification && savedInstanceState == null) showStoreUpdatedDialog()
 
         if (viewModel.shouldShowFullScreenCardOnCreate(isLandscape)) showFullScreen()
     }
@@ -139,7 +134,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
      * *********************************************/
     override fun onShowAdvantages() = openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
 
-    override fun onLinkLoyalty() = goTo(LoyaltyLinkingActivity.createIntent(this, false))
+    override fun onLinkLoyalty() = goTo(LoyaltyLinkingActivity.createIntent(this))
 
     override fun onCreateLoyalty() = goTo(LoyaltyStoreActivity.createIntent(this))
 
@@ -158,14 +153,6 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     //================================================
     // Private methods
     //================================================
-
-    private fun showStoreUpdatedDialog() {
-        alertDialog = showAlertDialog {
-            setTitle(R.string.account_profile_store_updated_dialog_title)
-            setMessage(R.string.account_profile_store_updated_dialog_msg)
-            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
-        }
-    }
 
     private fun showFullScreen() = goTo(FullScreenLoyaltyCardActivity.createIntent(this))
 

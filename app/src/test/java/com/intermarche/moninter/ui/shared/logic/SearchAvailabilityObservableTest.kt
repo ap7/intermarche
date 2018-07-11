@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.shared.logic
 
-import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserShouldChoose
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import com.intermarche.moninter.utils.some
 import io.reactivex.Observable
 import org.junit.Before
 import org.junit.Test
@@ -13,12 +13,12 @@ import com.intermarche.moninter.ui.store.Data as storeData
 
 class SearchAvailabilityObservableTest {
 
-    private lateinit var localPreferences: LocalPreferences
+    private lateinit var storesManager: UserStoresManager
     private lateinit var storeData: storeData
 
     @Before
     fun before() {
-        localPreferences = mock()
+        storesManager = mock()
         storeData = storeData()
     }
 
@@ -26,9 +26,9 @@ class SearchAvailabilityObservableTest {
     fun should_emit_true_when_store_has_ecommerce() {
         // Given
         val store = storeData.domain.store
-        given(localPreferences.observeStore()).willReturn(Observable.just(some(store.copy(eCommerceServices = listOf(mock())))))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = listOf(mock())))))
         // Then
-        observeSearchAvailability(localPreferences).test()
+        observeSearchAvailability(storesManager).test()
                 .assertNoErrors()
                 .assertValueCount(1)
                 .assertValue(true)
@@ -38,9 +38,9 @@ class SearchAvailabilityObservableTest {
     fun should_emit_false_when_store_has_no_ecommerce() {
         // Given
         val store = storeData.domain.store
-        given(localPreferences.observeStore()).willReturn(Observable.just(some(store.copy(eCommerceServices = emptyList()))))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store.copy(eCommerceServices = emptyList()))))
         // Then
-        observeSearchAvailability(localPreferences).test()
+        observeSearchAvailability(storesManager).test()
                 .assertNoErrors()
                 .assertValueCount(1)
                 .assertValue(false)
@@ -49,9 +49,9 @@ class SearchAvailabilityObservableTest {
     @Test
     fun should_emit_false_when_exception() {
         // Given
-        given(localPreferences.observeStore()).willReturn(Observable.just(empty()))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
         // Then
-        observeSearchAvailability(localPreferences).test()
+        observeSearchAvailability(storesManager).test()
                 .assertNoErrors()
                 .assertValueCount(1)
                 .assertValue(false)
@@ -60,9 +60,10 @@ class SearchAvailabilityObservableTest {
     @Test
     fun should_emit_false_when_store_not_found() {
         // Given
-        given(localPreferences.observeStore()).willReturn(Observable.just(empty()))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
+
         // Then
-        observeSearchAvailability(localPreferences).test()
+        observeSearchAvailability(storesManager).test()
                 .assertNoErrors()
                 .assertValueCount(1)
                 .assertValue(false)

@@ -4,10 +4,10 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
-import android.widget.Button
 import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.management.AccountAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
@@ -38,7 +38,7 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.authentication,
     //================================================
     @Inject override lateinit var tagManager: TagManager
 
-    @Inject lateinit var viewModel: LoyaltyAuthenticationViewModel
+    @Inject lateinit var viewModel: AccountAuthenticationViewModel
 
     private val loginButton by bindView<LoadingButton>(R.id.sign_in_button)
     private val registerButton by bindView<LoadingButton>(R.id.sign_up_button)

@@ -1,12 +1,10 @@
 package com.intermarche.moninter.domain.store
 
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.AccountRequestBuilder
-import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.StoreUpdated
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Completable
 import io.reactivex.Single
 
@@ -14,7 +12,7 @@ import io.reactivex.Single
 /**
  * Save the user's drive store. Depending on whether the user is authenticated or not, this will also trigger a sync.
  */
-class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private val accountService: AccountService, private val appLifecycleSyncer: AppLifecycleSyncer) {
+class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private val storesManager: UserStoresManager, private val appLifecycleSyncer: AppLifecycleSyncer) {
 
     fun execute(driveStore: Store): Completable {
 
@@ -22,24 +20,8 @@ class SaveUserDriveStoreInteractor(private val userProfile: UserProfile, private
             return Completable.error(PrivateStoreException())
         }
 
-        val doLocalSaveCompletable = Completable.fromAction { userProfile.saveDriveStore(driveStore) }
-        val authProfile = userProfile.getAuthProfile()
-
-        return if (authProfile == null) {
-            doLocalSaveCompletable
-        } else {
-            remoteUpdateAccount(authProfile, driveStore)
-                    .andThen(doLocalSaveCompletable)
-        }.doOnComplete { appLifecycleSyncer.processLifecycleEvent(StoreUpdated()) }
+        return storesManager.saveStore(driveStore).doOnComplete { appLifecycleSyncer.processLifecycleEvent(StoreUpdated()) }
     }
-
-    private fun remoteUpdateAccount(authProfile: AuthProfile, driveStore: Store): Completable =
-            accountService.updateAccount(
-                    authProfile.accountId,
-                    AccountRequestBuilder.createAccount {
-                        storeId = driveStore.id
-                    }
-            )
 }
 
 /**
@@ -54,12 +36,13 @@ class SaveUserLoyaltyStoreInteractor(private val userProfile: UserProfile) {
 }
 
 /**
-* Get store's next time slot
-*/
-class StoreNextTimeSlotInteractor(private val userProfile: UserProfile, private val storeRepository: StoreRepository) {
+ * Get store's next time slot
+ */
+class StoreNextTimeSlotInteractor(private val storeRepository: StoreRepository, private val storesManager: UserStoresManager) {
 
     fun execute(): Single<NextTimeSlot> {
-        return userProfile.getDriveStore()?.let { storeRepository.getNextTimeSlot(it.id) } ?: Single.error(IllegalStateException("Store should be set at this point"))
+        return storesManager.getStoreOrError()
+                .flatMap { storeRepository.getNextTimeSlot(it.id) }
     }
 
 }

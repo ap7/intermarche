@@ -6,9 +6,11 @@ import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.some
 import io.reactivex.Observable
-import io.reactivex.rxkotlin.toMaybe
-import io.reactivex.subjects.PublishSubject
+import io.reactivex.subjects.BehaviorSubject
 
 
 class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesStorage,
@@ -53,8 +55,8 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
     override fun saveAccount(account: Account) {
         synchronized(this) {
             preferencesStorage.save(USER_ACCOUNT_KEY, gson.toJson(account))
-            accountObservable.onNext(account)
         }
+        accountObservable.onNext(some(account))
     }
 
     override fun getAccount(): Account? {
@@ -69,11 +71,11 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         }
     }
 
-    private val accountObservable = PublishSubject.create<Account>()
+    private val accountObservable = BehaviorSubject.create<Optional<Account>>()
 
-    override fun observeAccount(): Observable<Account> =
-            getAccount().toMaybe().toObservable().concatWith(accountObservable)
-
+    override fun observeAccount(): Observable<Optional<Account>> = accountObservable
+            .startWith(Observable.just(Optional(getAccount())))
+            .distinctUntilChanged()
 
     private fun signOut() {
         removeAccount()
@@ -85,6 +87,7 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         synchronized(this) {
             preferencesStorage.remove(USER_ACCOUNT_KEY)
         }
+        accountObservable.onNext(empty())
     }
 
     override fun containsAccount(): Boolean {

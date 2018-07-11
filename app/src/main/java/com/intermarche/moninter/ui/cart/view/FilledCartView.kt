@@ -106,24 +106,41 @@ class FilledCartView(private val view: RecyclerView,
 
 internal fun processList(shoppingCart: UiCart,
                          universes: List<UiUniverse>,
-                         context: Context): List<Item> = shoppingCart.items.partition { it.isAvailable }.run {
-    val availableItems = first.groupBy { it.cartItem.product.universeId }
-    val list = mutableListOf<Item>().apply { shoppingCart.benefits?.let { add(it) } }
-    universes.fold(list) { acc, universe ->
-        // list all available products grouped by universe
-        acc.apply {
-            availableItems[universe.id]?.let {
-                add(Header(universe.name, context.computeAvailableHeaderLabel(universe.name, it.size)))
-                addAll(it)
+                         context: Context): List<Item> {
+    shoppingCart.items.partition { it.isAvailable }.let { (available, notAvailable) ->
+
+        val universeById = universes.associateBy { it.id }
+        val availableItems: Map<UiUniverse?, List<UiCartItem>> = available.groupBy {
+            universeById[it.cartItem.product.universeId]
+        }
+
+        val result = mutableListOf<Item>()
+
+        // Benefits
+        shoppingCart.benefits?.let { result.add(it) }
+
+        // Products per universe
+        universes.forEach { universe ->
+            availableItems[universe]?.let { universeItems ->
+                result.add(Header(universe.name, context.computeAvailableHeaderLabel(universe.name, universeItems.size)))
+                result.addAll(universeItems)
             }
         }
-    }.apply {
-        with(second.size) {
+
+        // Products without universe
+        availableItems[null]?.let {
+            val otherTitle = context.getString(R.string.universe_unclassified)
+            result.add(Header(otherTitle, context.computeAvailableHeaderLabel(otherTitle, it.size)))
+            result.addAll(it)
+        }
+
+        with(notAvailable.size) {
             if (this > 0) {
-                add(Header(HEADER_UNAVAILABLE_ID, context.computeUnavailableHeaderLabel(this)))
-                addAll(second)
+                result.add(Header(HEADER_UNAVAILABLE_ID, context.computeUnavailableHeaderLabel(this)))
+                result.addAll(notAvailable)
             }
         }
+        return result
     }
 }
 

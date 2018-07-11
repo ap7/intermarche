@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.account.management
 import android.content.Intent
 import android.net.Uri
 import com.intermarche.moninter.data.local.AuthStateManager
-import com.intermarche.moninter.domain.account.ItmConnectService
+import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import io.reactivex.Completable
@@ -18,7 +18,7 @@ import net.openid.appauth.ResponseTypeValues
 
 class ItmConnectProvider(val authStateManager: AuthStateManager,
                          val authorizationService: AuthorizationService,
-                         private val itmConnectService: ItmConnectService,
+                         private val syncAccountService: SyncAccountService,
                          private val lifecycleSyncer: AppLifecycleSyncer,
                          private val urlEnvConfig: UrlEnvConfig) {
 
@@ -76,7 +76,7 @@ class ItmConnectProvider(val authStateManager: AuthStateManager,
         return authorizationService.getAuthorizationRequestIntent(authRequestBuilder.build(), builder.build())
     }
 
-    fun loadUserInfo(): Completable = itmConnectService.loadUserInfo()
+    fun loadUserInfo(): Completable = syncAccountService.syncUserInfo()
             .doOnComplete { lifecycleSyncer.processLifecycleEvent(AppLifecycleSyncer.Event.SignIn()) }
 
 }

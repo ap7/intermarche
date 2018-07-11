@@ -27,6 +27,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.NoDeliveryOptionsException
@@ -67,6 +68,7 @@ class ShoppingCartViewModelTest {
     @Mock private lateinit var syncAccInteractor: SyncAccountInteractor
     @Mock private lateinit var appLifecycleSyncer: AppLifecycleSyncer
     @Mock private lateinit var universeRepository: ProductCategoryRepository
+    @Mock private lateinit var storesManager: UserStoresManager
     private lateinit var resources: AndroidResources
 
     private fun checkoutMethods(deliveryMethod: Map<AccessMode, DeliveryMethod>) = DeliveryMethods(isDiscountActive = false,
@@ -121,7 +123,7 @@ class ShoppingCartViewModelTest {
     fun before() {
         MockitoAnnotations.initMocks(this)
         shoppingCart = MemoryShoppingCart(listOf())
-        userProfile = IntermarcheUserProfile(IntermarcheLocalPreferences(sharedPreferencesStorage, Gson()),
+        userProfile = IntermarcheUserProfile(IntermarcheLocalPreferences(sharedPreferencesStorage),
                                              IntermarcheOnlinePreferences(sharedPreferencesStorage, Gson()))
         resources = AndroidResources(RuntimeEnvironment.application)
         viewModel = ShoppingCartViewModel(shoppingCart = shoppingCart,
@@ -132,6 +134,7 @@ class ShoppingCartViewModelTest {
                                           appLifecycleSyncer = appLifecycleSyncer,
                                           syncAccountInteractor = syncAccInteractor,
                                           productCategoryRepository = universeRepository,
+                                          userStoresManager = storesManager,
                                           androidResources = resources)
     }
 
@@ -173,6 +176,7 @@ class ShoppingCartViewModelTest {
                               syncAccountInteractor = syncAccInteractor,
                               appLifecycleSyncer = appLifecycleSyncer,
                               productCategoryRepository = universeRepository,
+                              userStoresManager = storesManager,
                               androidResources = resources)
         //then
         then(appLifecycleSyncer).should(once()).processLifecycleEvent(any(AppLifecycleSyncer.Event.ShoppingCartOpening()))
@@ -191,6 +195,7 @@ class ShoppingCartViewModelTest {
                               syncAccountInteractor = syncAccInteractor,
                               appLifecycleSyncer = appLifecycleSyncer,
                               productCategoryRepository = universeRepository,
+                              userStoresManager = storesManager,
                               androidResources = resources)
         //then
         then(appLifecycleSyncer).should(never()).processLifecycleEvent(any(AppLifecycleSyncer.Event.ShoppingCartOpening()))
@@ -202,7 +207,7 @@ class ShoppingCartViewModelTest {
         val minDeliveryAmount = 40.0
         val productPrice = 40.0
         val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
-        given(sharedPreferencesStorage.get(any())).willReturn(Gson().toJson(store))
+        given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         given(checkoutRepository.getDeliveryMethods(any())).will {
             Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
@@ -229,7 +234,7 @@ class ShoppingCartViewModelTest {
         val productPrice = 25.0
         val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
 
-        given(sharedPreferencesStorage.get(any())).willReturn(Gson().toJson(store))
+        given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         given(checkoutRepository.getDeliveryMethods(any())).will {
             Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
@@ -251,7 +256,7 @@ class ShoppingCartViewModelTest {
         val minDeliveryAmount = 40.0
         val productPrice = 39.9
         val checkoutMethods = checkoutMethods(mutableMapOf(AccessMode.DRIVE to deliveryMethod(minDeliveryAmount)))
-        given(sharedPreferencesStorage.get(any())).willReturn(Gson().toJson(store))
+        given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         given(checkoutRepository.getDeliveryMethods(any())).will {
             Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
@@ -274,7 +279,7 @@ class ShoppingCartViewModelTest {
         //given
         val productPrice = 25.0
         val checkoutMethods = checkoutMethods(mutableMapOf())
-        given(sharedPreferencesStorage.get(any())).willReturn(Gson().toJson(store))
+        given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         given(checkoutRepository.getDeliveryMethods(any())).will {
             Single.create<DeliveryMethods> { emitter -> emitter.onSuccess(checkoutMethods) }
         }
@@ -329,6 +334,7 @@ class ShoppingCartViewModelTest {
                                               userSession = userSession,
                                               syncAccountInteractor = syncAccInteractor,
                                               checkoutRepository = checkoutRepository,
+                                              userStoresManager = storesManager,
                                               appLifecycleSyncer = appLifecycleSyncer,
                                               productCategoryRepository = universeRepository,
                                               androidResources = resources)

@@ -19,12 +19,12 @@ import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LoyaltyCardField
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.DateFormatter
@@ -50,11 +50,8 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
     companion object {
         const val BARCODE_REQUEST_CODE = 1002
-        const val NEED_STORE_UPDATED_NOTIFICATION = "NEED_STORE_UPDATED_NOTIFICATION"
 
-        fun createIntent(source: Activity, needStoreUpdatedNotification: Boolean) = source.intentFor<LoyaltyLinkingActivity>().apply {
-            putExtra(NEED_STORE_UPDATED_NOTIFICATION, needStoreUpdatedNotification)
-        }
+        fun createIntent(source: Activity) = source.intentFor<LoyaltyLinkingActivity>()
     }
 
     //================================================
@@ -83,11 +80,9 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
 
-        val needStoreUpdatedNotification = intent.getBooleanExtra(NEED_STORE_UPDATED_NOTIFICATION, false)
-
         if (viewModel.userHasCardNumber() || viewModel.isLoyaltyPending()) {
             injector.releaseSignUpComponent()
-            goTo(LoyaltyActivity.createIntent(this, needStoreUpdatedNotification))
+            goTo(LoyaltyActivity.createIntent(this))
         }
         viewModel.shouldResetLoyaltyFlow = false
         viewModel.flowType = LINKING
@@ -95,8 +90,6 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
 
         initFormFields()
         button.setOnClickListener { attemptIdentification() }
-
-        if (needStoreUpdatedNotification) showStoreUpdatedDialog()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -225,13 +218,6 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
         datePickerDialog = showLegalBirthDatePicker(listener, birthDate)
     }
 
-    private fun showStoreUpdatedDialog() {
-        alertDialog = showAlertDialog {
-            setTitle(R.string.account_profile_store_updated_dialog_title)
-            setMessage(R.string.account_profile_store_updated_dialog_msg)
-            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
-        }
-    }
 }
 
 internal fun Throwable.toMessage(context: Context): String {

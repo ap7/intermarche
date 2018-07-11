@@ -1,9 +1,11 @@
 package com.intermarche.moninter.domain.product.details
 
-import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.store.Data.store
+import com.intermarche.moninter.domain.store.user.StoreStatusException
+import com.intermarche.moninter.domain.store.user.UserShouldChoose
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.deepMock
@@ -20,7 +22,7 @@ import org.mockito.junit.MockitoJUnitRunner
 class GetProductDetailsInteractorTest {
 
     @Mock private lateinit var repository: ProductDetailsRepository
-    @Mock private lateinit var userProfile: UserProfile
+    @Mock private lateinit var storesManager: UserStoresManager
     private lateinit var interactor: GetProductDetailsInteractor
 
     private val product = Product(ean13 = "ean13",
@@ -48,19 +50,19 @@ class GetProductDetailsInteractorTest {
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        interactor = GetProductDetailsInteractor(repository, userProfile)
+        interactor = GetProductDetailsInteractor(repository, storesManager)
     }
 
     @Test
     fun should_get_an_error_when_store_is_not_set() {
         // Given
-        given(userProfile.getDriveStore()).willReturn(null)
+        given(storesManager.getStoreOrError()).willReturn(Single.error(StoreStatusException(UserShouldChoose)))
 
         // When
         val test = interactor.get(product).test()
 
         // Then
-        test.assertError(IllegalStateException::class.java)
+        test.assertError(StoreStatusException::class.java)
     }
 
     @Test
@@ -68,7 +70,7 @@ class GetProductDetailsInteractorTest {
         // Given
         val productDetails = deepMock<ProductDetails>()
         val myProduct = product.copy(ean13 = "myProductId")
-        given(userProfile.getDriveStore()).willReturn(store.copy(id = "myStoreId"))
+        given(storesManager.getStoreOrError()).willReturn(Single.just(store.copy(id = "myStoreId")))
         given(repository.getProductDetails(eq("myStoreId"), eq("myProductId")))
                 .willReturn(Single.just(productDetails))
 

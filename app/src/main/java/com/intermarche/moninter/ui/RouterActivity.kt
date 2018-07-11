@@ -86,13 +86,6 @@ class RouterActivity : BaseActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == SIGN_IN_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            val targetClassName = targetActivityIntent.component.className
-            when (targetClassName) {
-                LoyaltyActivity::class.java.name -> targetActivityIntent.putExtra(LoyaltyActivity.NEED_STORE_UPDATED_NOTIFICATION, data?.getBooleanExtra(LegacySignInActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
-
-                LoyaltyLinkingActivity::class.java.name -> targetActivityIntent.putExtra(LoyaltyLinkingActivity.NEED_STORE_UPDATED_NOTIFICATION, data?.getBooleanExtra(LegacySignInActivity.NEED_STORE_UPDATED_NOTIFICATION, false))
-
-            }
             startActivity(targetActivityIntent)
         }
         finish()

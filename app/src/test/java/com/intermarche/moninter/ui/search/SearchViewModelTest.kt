@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.search
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.core.product.Sort
 import com.intermarche.moninter.data.network.NetworkUnavailableException
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfo
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
@@ -13,6 +12,8 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
@@ -37,7 +38,6 @@ import org.mockito.BDDMockito.given
 import org.mockito.BDDMockito.never
 import org.mockito.BDDMockito.verify
 import org.mockito.Mock
-import org.mockito.Mockito
 import org.mockito.MockitoAnnotations
 import org.mockito.junit.MockitoJUnit
 import org.mockito.junit.MockitoRule
@@ -61,7 +61,7 @@ class SearchViewModelTest {
 
     @Mock private lateinit var networkInfoStream: NetworkInfoStream
     @Mock private lateinit var productSearchRepository: ProductSearchRepository
-    @Mock private lateinit var prefs: LocalPreferences
+    @Mock private lateinit var storesManager: UserStoresManager
     @Mock private lateinit var errorReporter: ExceptionReporter
     private val productData = ProductData()
     private val storeData = StoreData()
@@ -75,19 +75,15 @@ class SearchViewModelTest {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(SearchViewModelTest::class.java)
         shoppingCart = MemoryShoppingCart(listOf())
-        given(prefs.getDriveStore()).willReturn(storeData.domain.store.copy(id = "pdvId"))
+        given(storesManager.getStoreOrError()).willReturn(Single.just(storeData.domain.store.copy(id = "pdvId")))
         resources = AndroidResources(RuntimeEnvironment.application)
         searchViewModel = SearchViewModel(networkInfoStream,
                                           productSearchRepository,
                                           shoppingCart,
-                                          prefs,
+                                          storesManager,
                                           Locale.FRANCE,
                                           resources,
                                           errorReporter)
-    }
-
-    fun after() {
-        Mockito.validateMockitoUsage()
     }
 
     @Test
@@ -285,6 +281,7 @@ class SearchViewModelTest {
     fun should_observe_shopping_cart_change_when_add_product() {
         // Given
         val product = productData.domain.product
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(storeData.domain.store)))
         val observer = searchViewModel.observeShoppingCart().test()
         // When
         shoppingCart.add(product.copy(ean13 = "1"))
@@ -300,6 +297,7 @@ class SearchViewModelTest {
     fun should_observe_shopping_cart_change_when_remove_product() {
         // Given
         val product = productData.domain.product
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(storeData.domain.store)))
         val observer = searchViewModel.observeShoppingCart().test()
         // When
         shoppingCart.add(product)
@@ -333,6 +331,7 @@ class SearchViewModelTest {
         given(productSearchRepository.searchProduct(any(), any())).will {
             Single.create<List<Product>> { emitter -> emitter.onSuccess(listOf()) }
         }
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(storeData.domain.store)))
         searchViewModel.setSearchQuery("Any Query")
         // When
         val observer = searchViewModel.observeShoppingCart().test()

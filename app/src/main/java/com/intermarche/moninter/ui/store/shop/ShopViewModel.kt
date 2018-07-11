@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.Shop
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
@@ -18,8 +19,7 @@ import java.util.Locale
 
 class ShopViewModel(private val getShopUseCase: GetShopUseCase,
                     private val shoppingCart: ShoppingCart,
-                    private val userPreferences: LocalPreferences,
-                    private val locale: Locale) {
+                    private val storesManager: UserStoresManager) {
 
     private val retry = PublishRelay.create<Unit>()
 
@@ -36,9 +36,9 @@ class ShopViewModel(private val getShopUseCase: GetShopUseCase,
         retry.accept(Unit)
     }
 
-    fun observeShoppingCart() = observeShoppingCartForToolbar(userPreferences, shoppingCart)
+    fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
-    fun observeSearchAvailability() = observeSearchAvailability(userPreferences)
+    fun observeSearchAvailability() = observeSearchAvailability(storesManager)
 
     fun getShoppingCartItem(ean13: String): ShoppingCart.Item? = shoppingCart[ean13]
 

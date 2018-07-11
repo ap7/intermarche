@@ -22,7 +22,12 @@ import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatus
+import com.intermarche.moninter.domain.store.user.StoreStatusException
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
@@ -53,6 +58,7 @@ class UsualProductsViewModel(
         private val userProfile: UserProfile,
         private val productLocalPreferences: ProductLocalPreferences,
         private val shoppingCart: ShoppingCart,
+        private val storesManager: UserStoresManager,
         private val usualProductsRepository: ProductSearchRepository,
         private val productCategoryRepository: ProductCategoryRepository,
         private val locale: Locale = Locale.getDefault()) : ViewModel(), LifecycleObserver {
@@ -71,6 +77,7 @@ class UsualProductsViewModel(
         fun onStartShoppingClick()
         fun onSelectStoreClick()
         fun onShowDetails(product: Product, productCellLayout: ProductCellLayout)
+        fun onStoreStatus(storeStatus: StoreStatus)
     }
 
     //================================================
@@ -101,7 +108,6 @@ class UsualProductsViewModel(
     fun initContent() {
         when {
             !userSession.isSignedIn() -> displayNotSignedInState()
-            userProfile.getDriveStore()?.eCommerceIsAvailable() != true -> displayNoECommerceState()
             else -> observeUsualProducts()
         }
     }
@@ -115,7 +121,7 @@ class UsualProductsViewModel(
     }
 
     private fun observeSearchAvailability() {
-        compositeDisposable += observeSearchAvailability(userProfile)
+        compositeDisposable += observeSearchAvailability(storesManager)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ isSearchAvailable.set(it) },
@@ -123,7 +129,7 @@ class UsualProductsViewModel(
     }
 
     private fun observeShoppingCart() {
-        compositeDisposable += observeShoppingCartForToolbar(userProfile, shoppingCart, locale)
+        compositeDisposable += observeShoppingCartForToolbar(storesManager, shoppingCart, locale)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ cart -> shoppingCartInfo.set(cart) },
@@ -145,10 +151,25 @@ class UsualProductsViewModel(
     private fun observeUsualProducts() {
         clearContent()
         usualProductsDisposable.clear()
-        usualProductsDisposable += Observables.combineLatest(fetchUsualProducts(), productCategoryRepository.observeUniverses())
-                .map { (products, universes) -> products to universes.map { it.toUiUniverse() } }
+        usualProductsDisposable += observeStore()
+                .subscribeOn(ItmSchedulers.io())
+                .flatMap { storeStatus ->
+                    when {
+                        storeStatus is StorePresent && storeStatus.store.eCommerceIsAvailable() ->
+                            Observables.combineLatest(fetchUsualProducts(), productCategoryRepository.observeUniverses())
+                                    .map { (products, universes) ->
+                                        products to universes.map { it.toUiUniverse() }
+                                    }
+                        storeStatus is StorePresent -> Observable.error(NotECommerceStoreException)
+                        else -> Observable.error(StoreStatusException(storeStatus))
+
+                    }
+                }
                 .subscribe(::updateContent, ::handleError)
+
     }
+
+    private fun observeStore() = storesManager.observeStoreStatus()
 
     private fun updateContent(pair: Pair<List<ProductCellLayout.Model>, List<UiUniverse>>) {
         clearContent()
@@ -198,8 +219,16 @@ class UsualProductsViewModel(
     private fun handleError(error: Throwable) {
         productsViewModel.clear()
         Timber.e(error)
-        emptyStateViewModel.set(EmptyStateViewModel(titleRes = error.toCommonErrorStringRes(),
-                                                    actions = listOf(ActionViewModel(actionRes = R.string.retry, onClick = { observeUsualProducts() }))))
+
+        when (error) {
+            is NotECommerceStoreException -> displayNoECommerceState()
+            is StoreStatusException -> {
+                displayNoECommerceState()
+                listener?.onStoreStatus(error.storeStatus)
+            }
+            else -> emptyStateViewModel.set(EmptyStateViewModel(titleRes = error.toCommonErrorStringRes(),
+                                                                actions = listOf(ActionViewModel(actionRes = R.string.retry, onClick = { observeUsualProducts() }))))
+        }
     }
 
     fun updateShoppingCart(product: Product, newQuantity: Int) = shoppingCart.update(product, newQuantity)
@@ -302,9 +331,9 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val volume: String? = cellModel.product.toVolumeLabel()
     val hasVolume: Boolean? = !cellModel.product.toVolumeLabel().isNullOrEmpty()
     val conditioning: CharSequence = cellModel.product.conditioning
-    val urlPicto1 = if ( cellModel.pictogramsToQuickView.size > 0 )  cellModel.pictogramsToQuickView[0].imageUrl else ""
-    val urlPicto2 = if( cellModel.pictogramsToQuickView.size > 1 ) cellModel.pictogramsToQuickView[1].imageUrl else ""
-    val urlPicto3 = if( cellModel.pictogramsToQuickView.size > 2 ) cellModel.pictogramsToQuickView[2].imageUrl else ""
+    val urlPicto1 = if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
+    val urlPicto2 = if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
+    val urlPicto3 = if (cellModel.pictogramsToQuickView.size > 2) cellModel.pictogramsToQuickView[2].imageUrl else ""
     var hasPictogramsShown = ObservableBoolean(!urlPicto1.equals("") && isExpanded.get())
 
     fun onShoppingCartQuantityClick(view: View? = null) {
@@ -343,6 +372,7 @@ class UsualProductsViewModelFactory(private val resources: AndroidResources,
                                     private val userProfile: UserProfile,
                                     private val userSession: UserSession,
                                     private val shoppingCart: ShoppingCart,
+                                    private val storesManager: UserStoresManager,
                                     private val productLocalPreferences: ProductLocalPreferences,
                                     private val productCategoryRepository: ProductCategoryRepository,
                                     private val usualProductsRepository: ProductSearchRepository) {
@@ -353,5 +383,6 @@ class UsualProductsViewModelFactory(private val resources: AndroidResources,
                                           shoppingCart = shoppingCart,
                                           productCategoryRepository = productCategoryRepository,
                                           usualProductsRepository = usualProductsRepository,
-                                          productLocalPreferences = productLocalPreferences)
+                                          productLocalPreferences = productLocalPreferences,
+                                          storesManager = storesManager)
 }

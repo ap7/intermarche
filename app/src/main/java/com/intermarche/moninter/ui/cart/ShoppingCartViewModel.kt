@@ -15,6 +15,8 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.utils.PriceFormatter
@@ -28,6 +30,7 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                             private val checkoutRepository: CheckoutRepository,
                             private val userProfile: UserProfile,
                             private val userSession: UserSession,
+                            private val userStoresManager: UserStoresManager,
                             private val locale: Locale,
                             private val syncAccountInteractor: SyncAccountInteractor,
                             appLifecycleSyncer: AppLifecycleSyncer,
@@ -38,14 +41,16 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
         if (isUserSignedIn()) appLifecycleSyncer.processLifecycleEvent(ShoppingCartOpening())
     }
 
-    fun observeShoppingCart(): Observable<Pair<UiCart, List<UiUniverse>>> = Observables.combineLatest(shoppingCart.asObservable(),
-                                                                                                      productCategoryRepository.observeUniverses())
-            .map { (shoppingCart, universes) ->
-                Pair(shoppingCart.toUiCart(locale,
-                                           currency,
-                                           androidResources,
-                                           userHasLoyaltyCard = userProfile.containsAccount() && userProfile.hasLoyaltyCard()),
-                     universes.map { it.toUiUniverse() })
+    fun observeShoppingCart(): Observable<Triple<UiCart, List<UiUniverse>, Boolean>> = Observables.combineLatest(shoppingCart.asObservable(),
+                                                                                                                 productCategoryRepository.observeUniverses(),
+                                                                                                                 observeStoreEcommerceStatus())
+            .map { (shoppingCart, universes, eCommerceStatus) ->
+                Triple(shoppingCart.toUiCart(locale,
+                                             currency,
+                                             androidResources,
+                                             userHasLoyaltyCard = userProfile.containsAccount() && userProfile.hasLoyaltyCard()),
+                       universes.map { it.toUiUniverse() },
+                       eCommerceStatus)
             }
 
     fun deleteFromShoppingCart(product: Product) {
@@ -61,12 +66,10 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     }
 
     fun observeDeliverySlots(): Single<DeliveryMethods> {
-        return checkoutRepository.getDeliveryMethods(userProfile.getDriveStore()!!.id)
+        return userStoresManager.getStoreOrError()
+                .flatMap { checkoutRepository.getDeliveryMethods(it.id) }
                 .map { validateCart(it) }
     }
-
-    val eCommerceAvailable: Boolean
-        get() = userProfile.getDriveStore()?.eCommerceIsAvailable() == true
 
     fun isUserSignedIn() = userSession.isSignedIn()
     fun signOut() = userSession.signOut()
@@ -81,6 +84,14 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
         return ShoppingCartSummary(shoppingCart.totalPrice,
                                    shoppingCart.countTotal)
     }
+
+    private fun observeStoreEcommerceStatus() = userStoresManager.observeStoreStatus()
+            .map { status ->
+                when (status) {
+                    is StorePresent -> status.store.eCommerceIsAvailable()
+                    else -> false
+                }
+            }
 
     class MinimumOrderAmountNotReachedException(minDeliveryAmount: String) : BusinessException(minDeliveryAmount)
     class NoDeliveryOptionsException : BusinessException()

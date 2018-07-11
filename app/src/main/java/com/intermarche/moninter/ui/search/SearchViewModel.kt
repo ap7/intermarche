@@ -29,7 +29,6 @@ import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
-import timber.log.Timber
 import java.util.Locale
 
 class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
@@ -104,15 +103,6 @@ class SearchViewModel(private val networkInfoStream: NetworkInfoStream,
 
     fun removeFilter(filter: Query.Filter) {
         queryParams.onNext(queryParams.value.copy(filters = queryParams.value.filters.removeFilter(filter), page = 1))
-    }
-
-    val autocompleteSubject: BehaviorSubject<List<String>> = BehaviorSubject.create<List<String>>()
-
-    fun observeAutocompletion(keyword: String) {
-        productSearchRepository.autocomplete(store.id, keyword)
-                .subscribeOn(ItmSchedulers.io())
-                .subscribe({ suggestions -> autocompleteSubject.onNext(suggestions) },
-                           { t -> Timber.e("Autocomplete failed: ${t.message}") })
     }
 }
 

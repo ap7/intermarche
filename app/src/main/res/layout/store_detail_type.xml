@@ -23,7 +23,7 @@
             tools:drawableLeft="@drawable/ic_store_cadis"
             tools:text="Courses en magasin et en ligne"
             textRes="@{model.storeCategory.labelRes}"
-            drawableLeftRes="@{model.storeCategory.drawableRes}"
+            drawableStartRes="@{model.storeCategory.drawableRes}"
             android:drawablePadding="@dimen/value_8dp"
             android:gravity="start|center_vertical"
             />

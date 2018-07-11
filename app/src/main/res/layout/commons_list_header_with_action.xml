@@ -14,7 +14,7 @@
         style="@style/AppTheme.Button.Flattened.Header"
         android:gravity="start|center_vertical"
         textRes="@{model.title}"
-        drawableRightRes="@{model.drawableRes}"
+        drawableEndRes="@{model.drawableRes}"
         tools:drawableRight="@drawable/ic_add"
         tools:text="Commandes en cours"
         android:onClick="@{() -> model.onClick.invoke()}"/>

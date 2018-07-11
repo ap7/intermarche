@@ -32,14 +32,14 @@ fun setTextResource(view: TextView, @StringRes stringRes: Int?, args: Array<Any?
     }
 }
 
-@BindingAdapter("drawableLeftRes", "drawableTopRes", "drawableRightRes", "drawableBottomRes", requireAll = false)
-fun drawableRes(view: TextView, @DrawableRes left: Int?, @DrawableRes top: Int?, @DrawableRes right: Int?, @DrawableRes bottom: Int?) {
-    view.setCompoundDrawablesWithIntrinsicBounds(left ?: 0, top ?: 0, right ?: 0, bottom ?: 0)
+@BindingAdapter("drawableStartRes", "drawableTopRes", "drawableEndRes", "drawableBottomRes", requireAll = false)
+fun drawableRes(view: TextView, @DrawableRes start: Int?, @DrawableRes top: Int?, @DrawableRes end: Int?, @DrawableRes bottom: Int?) {
+    view.setCompoundDrawablesRelativeWithIntrinsicBounds(start ?: 0, top ?: 0, end ?: 0, bottom ?: 0)
 }
 
-@BindingAdapter("drawableLeft", "drawableTop", "drawableRight", "drawableBottom", requireAll = false)
-fun drawable(view: TextView, left: Drawable?, @DrawableRes top: Drawable?, @DrawableRes right: Drawable?, @DrawableRes bottom: Drawable?) {
-    view.setCompoundDrawablesWithIntrinsicBounds(left, top, right, bottom)
+@BindingAdapter("drawableStart", "drawableTop", "drawableEnd", "drawableBottom", requireAll = false)
+fun drawable(view: TextView, start: Drawable?, @DrawableRes top: Drawable?, @DrawableRes end: Drawable?, @DrawableRes bottom: Drawable?) {
+    view.setCompoundDrawablesRelativeWithIntrinsicBounds(start, top, end, bottom)
 }
 
 @BindingAdapter("textColorRes")

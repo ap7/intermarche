@@ -86,7 +86,7 @@
             loading="@{model.saveInProgress}"
             android:layout_marginBottom="@dimen/value_16dp"
             app:layout_constraintBottom_toBottomOf="parent"
-            drawableRight="@{model.isPrivate ? @drawable/ic_lock_inverse : null}"
+            drawableEnd="@{model.isPrivate ? @drawable/ic_lock_inverse : null}"
             android:paddingEnd="@dimen/value_24dp"
             android:paddingStart="@dimen/value_24dp"
             />

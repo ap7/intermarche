@@ -31,7 +31,7 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
                            eventRepository.observePendingEvents())
             .observeOn(ItmSchedulers.io())
             .distinctUntilChanged { (_, _), (newTrigger, newEvents) ->
-                //deleteEvents triggers an eventRepository event
+                //deleteEvents triggers an eventRepository event, so we need to filter those "polluting" elements
                 isSame(newTrigger, newEvents)
             }
             .concatMap { (triggerEvent, items) -> synchronize(items, triggerEvent) }

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.cart
 
+import android.support.annotation.VisibleForTesting
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.IdleEvent
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
@@ -18,37 +19,45 @@ import java.util.concurrent.Executor
 class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
                                 private val eventRepository: ShoppingCartEventRepository,
                                 private val executor: Executor) : ShoppingCartSyncer, AppLifecycleSyncer {
-    override fun clearShoppingCart(accountId: String): Completable {
-        return shoppingCartApi.clear(accountId)
-    }
 
     private val triggerSyncSubject = BehaviorSubject.create<AppLifecycleSyncer.Event>()
+    private val triggeredSyncCompletionSubject = BehaviorSubject.create<AppLifecycleSyncer.Event>()
 
-    private val synchronizedItemsSubject = BehaviorSubject.createDefault<SynchronizedItems>(SynchronizedItems.Empty)
+    @VisibleForTesting
+    val synchronizedItemsSubject = BehaviorSubject.createDefault<SynchronizedItems>(SynchronizedItems.Empty)
 
     private val synchronizedItems: Observable<SynchronizedItems.FilledSynchronizedItems> = Observables
-            .combineLatest(
-                    triggerSyncSubject.startWith(IdleEvent),
-                    synchronizedItemsSubject.startWith(SynchronizedItems.Empty),
-                    eventRepository.observePendingEvents())
+            .combineLatest(triggerSyncSubject.startWith(IdleEvent),
+                           eventRepository.observePendingEvents())
             .observeOn(ItmSchedulers.io())
-            .distinctUntilChanged { (oldTriggerEvent, oldItems, oldEvents), (newTriggerEvent, newItems, newEvents) ->
-                (oldItems == newItems && newEvents.isEmpty() || oldEvents.isEmpty() && newEvents.isEmpty())
-                        && (oldTriggerEvent == newTriggerEvent || newTriggerEvent == IdleEvent || newTriggerEvent.isDone)
+            .distinctUntilChanged { (_, _), (newTrigger, newEvents) ->
+                //deleteEvents triggers an eventRepository event
+                isSame(newTrigger, newEvents)
             }
-            .concatMap { (triggerEvent, items, events) -> synchronize(items, events, triggerEvent) }
+            .concatMap { (triggerEvent, items) -> synchronize(items, triggerEvent) }
 
     private val lastSynchronizedItems: Observable<SynchronizedItems.FilledSynchronizedItems> = synchronizedItems.replay(1).refCount()
 
+    /**
+     * Decides whether new element should trigger sync or not
+     */
+    private fun isSame(newTriggerEvent: AppLifecycleSyncer.Event,
+                       newEvents: List<Event>): Boolean {
+        return newEvents.isEmpty() && newTriggerEvent == IdleEvent
+    }
+
     override fun observeSynchronizedItems(): Observable<SynchronizedItems.FilledSynchronizedItems> = lastSynchronizedItems
 
-    fun observeLastSynchronizationResult(): BehaviorSubject<SynchronizedItems> = synchronizedItemsSubject
-
-    private fun synchronize(items: SynchronizedItems,
-                            events: Collection<Event>,
+    private fun synchronize(events: Collection<Event>,
                             triggerSyncEvent: AppLifecycleSyncer.Event): Observable<SynchronizedItems.FilledSynchronizedItems> {
 
-        val valorize = false // (events.needsValorization || triggerSyncEvent is AppLifecycleSyncer.Event.ShoppingCartOpening && !triggerSyncEvent.isDone)
+        if (triggerSyncEvent != IdleEvent) {
+            //Reset trigger Event to Idle, at this point it is considered already consumed
+            triggerSyncSubject.onNext(IdleEvent)
+        }
+
+        val valorize = false // (events.needsValorization || triggerSyncEvent is AppLifecycleSyncer.Event.ShoppingCartOpening)
+        val items = synchronizedItemsSubject.value
         return shoppingCartApi.synchronize(ShoppingCartSynchronizeRequestJson(items.toJson(),
                                                                               events.map { it.toJson() },
                                                                               valorize = valorize))
@@ -58,14 +67,21 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
                     synchronizedItemsSubject.onNext(it)
                 }
                 .doFinally {
-                    if (triggerSyncEvent != IdleEvent && !triggerSyncEvent.isDone) {
-                        triggerSyncEvent.isDone = true
-                        triggerSyncSubject.onNext(triggerSyncEvent)
-                        if (triggerSyncEvent is AppLifecycleSyncer.Event.SignOut) resetLocalData()
-                    }
+                    notifySyncCompletionObservers(triggerSyncEvent)
+                    if (triggerSyncEvent is AppLifecycleSyncer.Event.SignOut) resetLocalData()
                 }
                 .toObservable()
                 .onErrorResumeNext(Observable.empty())
+    }
+
+    /**
+     * Notify the observers that a trigger sync event has completed with a Done signal
+     */
+    private fun notifySyncCompletionObservers(triggerSyncEvent: AppLifecycleSyncer.Event) {
+        if (triggerSyncEvent != IdleEvent) {
+            triggerSyncEvent.consumeEvent()
+            triggeredSyncCompletionSubject.onNext(triggerSyncEvent)
+        }
     }
 
     private fun resetLocalData() {
@@ -77,12 +93,16 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
         executor.execute { eventRepository.deleteEvents() }
     }
 
+    override fun clearShoppingCart(accountId: String): Completable {
+        return shoppingCartApi.clear(accountId)
+    }
+
     override fun processLifecycleEvent(event: AppLifecycleSyncer.Event) {
         triggerSyncSubject.onNext(event)
     }
 
     override fun observeLifecycleEventResult(): Observable<AppLifecycleSyncer.Event> {
-        return triggerSyncSubject
+        return triggeredSyncCompletionSubject
     }
 
     override fun newShoppingCartEvent(event: ShoppingCartEvent) {

@@ -156,22 +156,11 @@ class NetworkShoppingCartSyncerTest {
         syncer.newShoppingCartEvent(ShoppingCartEvent(event1))
 
         //when
-        val observer = syncer.observeLastSynchronizationResult().test()
+        val observer = syncer.observeSynchronizedItems().test()
 
         //then
         observer.assertValueCount(1)
         observer.assertValueAt(0) { it == synchronizedItems }
-        observer.assertNotComplete()
-    }
-
-    @Test
-    fun should_observe_last_cart_snapshot_even_when_empty() {
-        //when
-        val observer = syncer.observeLastSynchronizationResult().test()
-
-        //then
-        observer.assertValueCount(1)
-        observer.assertValueAt(0) { it == ShoppingCartSyncer.SynchronizedItems.Empty }
         observer.assertNotComplete()
     }
 
@@ -250,7 +239,7 @@ class NetworkShoppingCartSyncerTest {
 
         syncer.newShoppingCartEvent(ShoppingCartEvent(event1))
         syncer.observeSynchronizedItems().test()
-        val observer = syncer.observeLastSynchronizationResult().test()
+        val observer = syncer.synchronizedItemsSubject.test()
 
         //when
         syncer.processLifecycleEvent(AppLifecycleSyncer.Event.SignOut())
@@ -260,18 +249,6 @@ class NetworkShoppingCartSyncerTest {
         observer.assertValueAt(0) { it == synchronizedItems } // triggered by event 1
         observer.assertValueAt(1) { it == synchronizedItems } // triggered by sign out event
         observer.assertValueAt(2) { it == ShoppingCartSyncer.SynchronizedItems.Empty } // flushing last synchronized cart after sign out
-    }
-
-    @Test
-    fun should_a_done_lifecycle_event_not_trigger_sync() {
-        //given
-        given(api.synchronize(any())).willAnswer { successResponse }
-        val observer = syncer.observeSynchronizedItems().test()
-        observer.assertValueCount(1)
-        //when
-        syncer.processLifecycleEvent(AppLifecycleSyncer.Event.SignIn(isDone = true))
-        //then
-        observer.assertValueCount(1)
     }
 
     @Test
@@ -302,20 +279,9 @@ class NetworkShoppingCartSyncerTest {
         //when
         syncer.processLifecycleEvent(AppLifecycleSyncer.Event.SignIn())
         //then
-        observer.assertValueCount(2)
-    }
-
-
-    @Test
-    fun should_a_done_lifecycle_event_not_emit_a_done_signal() {
-        //given
-        given(api.synchronize(any())).willAnswer { successResponse }
-        syncer.observeSynchronizedItems().test()
-        val observer = syncer.observeLifecycleEventResult().test()
-        //when
-        syncer.processLifecycleEvent(AppLifecycleSyncer.Event.SignIn(isDone = true))
-        //then
         observer.assertValueCount(1)
+                .assertValue { it is AppLifecycleSyncer.Event.SignIn }
+                .assertValue { it.isDone }
     }
 
     @Test
@@ -327,7 +293,7 @@ class NetworkShoppingCartSyncerTest {
         //when
         syncer.processLifecycleEvent(AppLifecycleSyncer.Event.IdleEvent)
         //then
-        observer.assertValueCount(1)
+        observer.assertValueCount(0)
     }
 
     @Test
@@ -339,8 +305,8 @@ class NetworkShoppingCartSyncerTest {
         //when
         syncer.processLifecycleEvent(AppLifecycleSyncer.Event.SignIn())
         //then
-        observer.assertValueCount(2)
-                .assertValueAt(1) { it is AppLifecycleSyncer.Event.SignIn && it.isDone }
+        observer.assertValueCount(1)
+                .assertValue { it is AppLifecycleSyncer.Event.SignIn && it.isDone }
     }
 
     @Test
@@ -352,8 +318,8 @@ class NetworkShoppingCartSyncerTest {
         //when
         syncer.processLifecycleEvent(AppLifecycleSyncer.Event.SignIn())
         //then
-        observer.assertValueCount(2)
-                .assertValueAt(1) { it is AppLifecycleSyncer.Event.SignIn && it.isDone }
+        observer.assertValueCount(1)
+                .assertValue{ it is AppLifecycleSyncer.Event.SignIn && it.isDone }
     }
 
     @Ignore // Due to valorize = false for now

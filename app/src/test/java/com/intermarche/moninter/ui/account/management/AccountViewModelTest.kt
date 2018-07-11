@@ -46,7 +46,7 @@ class AccountViewModelTest {
     @Test
     fun should_sign_out_trigger_sync() {
         //given
-        given(appLifecycleSyncer.observeLifecycleEventResult()).willReturn(Observable.just(AppLifecycleSyncer.Event.SignOut(true)))
+        given(appLifecycleSyncer.observeLifecycleEventResult()).willReturn(Observable.just(AppLifecycleSyncer.Event.SignOut().apply { consumeEvent() }))
         //when
         viewModel.signOut().test()
         //then
@@ -56,7 +56,7 @@ class AccountViewModelTest {
     @Test
     fun should_filter_non_sign_out_events() {
         //given
-        val nonSignOutEvent: Observable<AppLifecycleSyncer.Event> = Observable.create { emitter -> emitter.onNext(AppLifecycleSyncer.Event.SignIn(false)) }
+        val nonSignOutEvent: Observable<AppLifecycleSyncer.Event> = Observable.create { emitter -> emitter.onNext(AppLifecycleSyncer.Event.SignIn()) }
         given(appLifecycleSyncer.observeLifecycleEventResult()).willReturn(nonSignOutEvent)
         //when
         viewModel.signOut().test()
@@ -67,7 +67,7 @@ class AccountViewModelTest {
     @Test
     fun should_filter_not_done_sign_out_events() {
         //given
-        val signOutNotDoneEvent: Observable<AppLifecycleSyncer.Event> = Observable.create { emitter -> emitter.onNext(AppLifecycleSyncer.Event.SignOut(false)) }
+        val signOutNotDoneEvent: Observable<AppLifecycleSyncer.Event> = Observable.create { emitter -> emitter.onNext(AppLifecycleSyncer.Event.SignOut()) }
         given(appLifecycleSyncer.observeLifecycleEventResult()).willReturn(signOutNotDoneEvent)
         //when
         viewModel.signOut().test()
@@ -78,7 +78,7 @@ class AccountViewModelTest {
     @Test
     fun should_observe_only_done_sign_out_event() {
         //given
-        val signOutAndDoneEvent: Observable<AppLifecycleSyncer.Event> = Observable.just(AppLifecycleSyncer.Event.SignOut(true))
+        val signOutAndDoneEvent: Observable<AppLifecycleSyncer.Event> = Observable.just(AppLifecycleSyncer.Event.SignOut().apply { consumeEvent() })
         given(appLifecycleSyncer.observeLifecycleEventResult()).willReturn(signOutAndDoneEvent)
         //when
         viewModel.signOut().test()
@@ -89,7 +89,7 @@ class AccountViewModelTest {
     @Test
     fun should_observe_only_first_done_sign_out_event_and_complete() {
         //given
-        val signOutAndDoneEvent: Observable<AppLifecycleSyncer.Event> = Observable.just(AppLifecycleSyncer.Event.SignOut(true))
+        val signOutAndDoneEvent: Observable<AppLifecycleSyncer.Event> = Observable.just(AppLifecycleSyncer.Event.SignOut().apply { consumeEvent() })
         given(appLifecycleSyncer.observeLifecycleEventResult()).willReturn(signOutAndDoneEvent)
         //when
         viewModel.signOut().test()

@@ -26,7 +26,7 @@
         android:paddingLeft="@dimen/form_horizontal_margin"
         android:paddingRight="@dimen/form_horizontal_margin"
         android:text="@string/account_register_title"
-        android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"/>
+        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"/>
 
     <TextView
         android:id="@+id/sign_up_description"
@@ -35,7 +35,8 @@
 		android:textAlignment="center"
         android:paddingLeft="@dimen/form_horizontal_margin"
         android:paddingRight="@dimen/form_horizontal_margin"
-        android:paddingTop="@dimen/value_8dp"
+		android:paddingTop="@dimen/value_16dp"
+		android:paddingBottom="@dimen/value_16dp"
         android:text="@string/account_register_description"/>
 
     <com.intermarche.moninter.ui.widget.LoadingButton

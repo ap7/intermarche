@@ -62,6 +62,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
         }
 
         signInButton.setOnClickListener {
+            signInButton.startAnimation()
             launchSignInActivity(AUTH_REQUEST_CODE, LEGACY_SIGN_IN_REQUEST_CODE)
         }
         startShoppingButton.setOnClickListener { startShopping() }
@@ -70,6 +71,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        signInButton.revertAnimation()
         when (requestCode) {
             AUTH_REQUEST_CODE ->
                 if (resultCode == RESULT_OK) {

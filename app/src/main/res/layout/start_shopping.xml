@@ -25,14 +25,14 @@
         android:paddingRight="@dimen/form_horizontal_margin"
 		android:textAlignment="center"
         android:text="@string/welcome_start_shopping_title"
-        android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"/>
+        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"/>
 
     <TextView
         android:id="@+id/welcome_store_description"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingTop="@dimen/value_24dp"
-		android:paddingBottom="@dimen/value_24dp"
+        android:paddingTop="@dimen/value_16dp"
+		android:paddingBottom="@dimen/value_16dp"
         android:paddingLeft="@dimen/form_horizontal_margin"
         android:paddingRight="@dimen/form_horizontal_margin"
 		android:textAlignment="center"

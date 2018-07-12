@@ -735,7 +735,7 @@
 
     <!-- Account -->
     <string name="account_login_title">Déjà enregistré\u00a0?</string>
-    <string name="account_login_description">Connectez-vous à votre compte pour accéder à l’ensemble des fonctionnalités de votre application.</string>
+    <string name="account_login_description">Connectez-vous à votre compte et accédez à l’ensemble des fonctionnalités de votre application !</string>
     <string name="account_login_connect">Me connecter</string>
 
     <string name="account_register_title">Nouveau client\u00a0?</string>

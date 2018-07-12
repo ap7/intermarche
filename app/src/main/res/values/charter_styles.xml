@@ -151,7 +151,9 @@
         <item name="android:background">@color/transparent</item>
         <item name="itm_spinner_color">@color/intermarche_red</item>
         <item name="android:textColor">@color/text_accent</item>
-    </style>
+		<item name="android:minHeight">@dimen/min_touch</item>
+		<item name="android:minWidth">@dimen/min_touch</item>
+	</style>
 
     <style name="AppTheme.SpinnerItem" parent="@style/Widget.AppCompat.TextView.SpinnerItem">
         <item name="android:textAppearance">@style/AppTheme.TextAppearance</item>

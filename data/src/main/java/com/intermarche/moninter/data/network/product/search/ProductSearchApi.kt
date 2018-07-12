@@ -37,4 +37,8 @@ interface ProductSearchApi {
     @GET("produits/v2/pdvs/{storeId}/produits/{productId}")
     fun productDetails(@Path("storeId") storeId: String,
                        @Path("productId") productId: String): Single<ProductDetailsJson>
+
+    @GET("produits/v2/pdvs/{pdvId}/produits/suggestions")
+    fun autocomplete(@Path("pdvId") storeId: String,
+                     @Query("mot-cle") keyword: String): Single<SearchSuggestionJson>
 }

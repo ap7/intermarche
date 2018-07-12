@@ -115,6 +115,7 @@ import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModel
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
+import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
 import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.splash.SplashViewModel
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
@@ -658,5 +659,11 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideChooseBetweenStoresDialogViewModelFactory(saveDriveStoreInteractor: SaveUserDriveStoreInteractor): ChooseBetweenStoresDialogViewModelFactory {
         return ChooseBetweenStoresDialogViewModelFactory(saveDriveStoreInteractor)
+    }
+
+    @Provides
+    @Singleton
+    fun provideProductSearchAutocompleteViewModelFactory(productSearchRepository: ProductSearchRepository, storesManager: UserStoresManager) : ProductSearchAutocompleteViewModelFactory {
+        return ProductSearchAutocompleteViewModelFactory(productSearchRepository, storesManager)
     }
 }

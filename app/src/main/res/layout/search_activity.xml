@@ -1,121 +1,138 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:compat="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:compat="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Toolbar -->
-    <android.support.v7.widget.Toolbar
-        android:id="@id/toolbar"
+    <data>
+
+        <variable
+            name="autocomplete"
+            type="com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:id="@+id/search_activity"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
-        android:transitionName="@string/shared_elt_toolbar">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <LinearLayout
+        <!-- Toolbar -->
+        <android.support.v7.widget.Toolbar
+            android:id="@id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="horizontal">
+            android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
+            android:transitionName="@string/shared_elt_toolbar">
 
-            <android.support.v7.widget.SearchView
-                android:id="@+id/search_toolbar_searchview"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/value_40dp"
-                android:layout_gravity="center"
-                android:layout_weight="1"
-                compat:iconifiedByDefault="false"
-                compat:queryHint="@string/search_query_hint"
-                compat:searchIcon="@null"
-                compat:searchHintIcon="@null"
-                compat:queryBackground="@color/transparent"
-                compat:submitBackground="@color/transparent"/>
-
-            <TextView
-                android:id="@+id/search_terms"
-                android:layout_width="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_weight="1"
-                tools:text='"Choucroute"'
-                style="@style/AppTheme.TextAppearance.Title.H3"
-                android:gravity="start|center_vertical"
-                android:singleLine="true"
-                android:ellipsize="end"/>
+                android:orientation="horizontal">
 
-            <ImageButton
-                android:id="@+id/search_toggle_button"
-                android:layout_width="wrap_content"
+                <android.support.v7.widget.SearchView
+                    android:id="@+id/search_toolbar_searchview"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/value_40dp"
+                    android:layout_gravity="center"
+                    android:layout_weight="1"
+                    compat:iconifiedByDefault="false"
+                    compat:queryBackground="@color/transparent"
+                    compat:queryHint="@string/search_query_hint"
+                    compat:searchHintIcon="@null"
+                    compat:searchIcon="@null"
+                    compat:submitBackground="@color/transparent"/>
+
+                <TextView
+                    android:id="@+id/search_terms"
+                    style="@style/AppTheme.TextAppearance.Title.H3"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:gravity="start|center_vertical"
+                    android:singleLine="true"
+                    tools:text='"Choucroute"'/>
+
+                <ImageButton
+                    android:id="@+id/search_toggle_button"
+                    style="@style/AppTheme.ImageButton.NoBg"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_margin="@dimen/value_8dp"
+                    android:contentDescription="@string/search"
+                    android:importantForAccessibility="yes"
+                    android:src="@drawable/ic_search"/>
+
+                <include layout="@layout/toolbar_shopping_cart_summary"/>
+
+            </LinearLayout>
+
+        </android.support.v7.widget.Toolbar>
+
+        <android.support.design.widget.CoordinatorLayout
+            android:id="@id/navigable_coordinator_layout"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1.0">
+
+            <!-- List Header -->
+            <android.support.design.widget.AppBarLayout
+                android:id="@+id/app_bar"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                style="@style/AppTheme.ImageButton.NoBg"
-                android:src="@drawable/ic_search"
-                android:layout_gravity="center"
-                android:layout_margin="@dimen/value_8dp"
-                android:contentDescription="@string/search"
-                android:importantForAccessibility="yes"/>
+                compat:elevation="0dp">
 
-            <include layout="@layout/toolbar_shopping_cart_summary"/>
+                <include
+                    android:id="@+id/product_list_header"
+                    layout="@layout/product_list_header"
+                    compat:layout_scrollFlags="scroll|enterAlways"/>
+            </android.support.design.widget.AppBarLayout>
 
-        </LinearLayout>
+            <!-- Progress Bar -->
+            <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+                android:id="@+id/search_progressbar"
+                style="@style/AppTheme.Progress.Horizontal"
+                android:indeterminate="true"
+                android:visibility="invisible"
+                tools:visibility="visible"/>
 
-    </android.support.v7.widget.Toolbar>
+            <!-- List -->
+            <android.support.v7.widget.RecyclerView
+                android:id="@+id/search_recyclerview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipChildren="false"
+                compat:layout_behavior="@string/appbar_scrolling_view_behavior"/>
 
-    <android.support.design.widget.CoordinatorLayout
-        android:id="@id/navigable_coordinator_layout"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1.0">
+            <!-- Empty View -->
+            <TextView
+                android:id="@+id/search_emptyview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:drawablePadding="@dimen/value_40dp"
+                android:drawableTop="@drawable/img_search_empty"
+                android:gravity="center_horizontal"
+                android:text="@string/search_zero_results"
+                android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                android:visibility="gone"/>
 
-        <!-- List Header -->
-        <android.support.design.widget.AppBarLayout
-            android:id="@+id/app_bar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            compat:elevation="0dp">
+            <!-- Suggestions layer -->
+            <android.support.v7.widget.RecyclerView
+                android:id="@+id/search_completion_layout"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/white"
+                autobind="@{autocomplete.suggestions}"
+                itemDecoration="@{autocomplete.getDecorations(context)}"/>
 
-            <include android:id="@+id/product_list_header"
-                     layout="@layout/product_list_header"
-                     compat:layout_scrollFlags="scroll|enterAlways"/>
-        </android.support.design.widget.AppBarLayout>
+            <!-- Progress Bar -->
+            <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+                style="@style/AppTheme.Progress.Horizontal"
+                visible="@{autocomplete.isLoading}"
+                android:indeterminate="true"
+                compat:layout_behavior="@string/appbar_scrolling_view_behavior"/>
 
-        <!-- Progress Bar -->
-        <me.zhanghai.android.materialprogressbar.MaterialProgressBar
-            android:id="@+id/search_progressbar"
-            style="@style/AppTheme.Progress.Horizontal"
-            android:indeterminate="true"
-            android:visibility="invisible"
-            tools:visibility="visible"/>
-
-        <!-- List -->
-        <android.support.v7.widget.RecyclerView
-            android:id="@+id/search_recyclerview"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipChildren="false"
-            compat:layout_behavior="@string/appbar_scrolling_view_behavior"/>
-
-        <!-- Empty View -->
-        <TextView
-            android:id="@+id/search_emptyview"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
-            android:gravity="center_horizontal"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-            android:visibility="gone"
-            android:text="@string/search_zero_results"
-            android:drawableTop="@drawable/img_search_empty"
-            android:drawablePadding="@dimen/value_40dp"/>
-
-        <!-- Suggestions layer -->
-        <FrameLayout
-            android:id="@+id/search_completion_layout"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@color/white">
-            <!-- Empty layout for now, to emulate future completion behaviours, and
-            allow search/results toggle -->
-        </FrameLayout>
-
-    </android.support.design.widget.CoordinatorLayout>
-</LinearLayout>
+        </android.support.design.widget.CoordinatorLayout>
+    </LinearLayout>
+</layout>

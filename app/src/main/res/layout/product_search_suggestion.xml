@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.search.SearchSuggestionViewModel"/>
+    </data>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/value_8dp"
+        android:paddingEnd="@dimen/value_16dp"
+        android:paddingStart="@dimen/value_16dp"
+        android:paddingTop="@dimen/value_8dp"
+        android:text="@{model.getText(context)}"
+        tools:text="Poisson cru"
+        drawableStartRes="@{model.drawable}"
+        android:onClick="@{() -> model.onSuggestionSelected()}"
+        />
+</layout>

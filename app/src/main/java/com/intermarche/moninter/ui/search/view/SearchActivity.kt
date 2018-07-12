@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.search.view
 
 import android.app.Activity
+import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
@@ -11,6 +12,7 @@ import android.widget.ImageButton
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.toSelectedFilters
+import com.intermarche.moninter.databinding.SearchActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
@@ -25,6 +27,9 @@ import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.map
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel
+import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModel.Listener
+import com.intermarche.moninter.ui.search.ProductSearchAutocompleteViewModelFactory
 import com.intermarche.moninter.ui.search.SearchViewModel
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogInteractionListener
@@ -41,6 +46,7 @@ import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
@@ -52,12 +58,13 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
+import kotlinx.android.synthetic.main.notification_template_lines_media.view.*
+import kotlinx.android.synthetic.main.search_activity.*
 import timber.log.Timber
 import javax.inject.Inject
 
 
-class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES, useNavigableCoordinatorLayout = false), ProductListViewManager.Callbacks, OnDialogInteractionListener {
-
+class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES, useNavigableCoordinatorLayout = false), ProductListViewManager.Callbacks, OnDialogInteractionListener, Listener {
     companion object {
         fun createIntent(source: Activity) = source.intentFor<SearchActivity>()
 
@@ -67,6 +74,9 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
 
     @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModel: SearchViewModel
+    @Inject lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory
+    private lateinit var autocompleteViewModel: ProductSearchAutocompleteViewModel
+    private lateinit var bindings: SearchActivityBinding
 
     private val disposables = CompositeDisposable()
 
@@ -109,6 +119,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
+        autocompleteViewModel = getViewModel { autocompleteViewModelFactory.supply() }
+        bindings = DataBindingUtil.bind(search_activity)
+        bindings.autocomplete = autocompleteViewModel
+
         searchView.setOnQueryTextListener(object : OnQueryTextListener {
             override fun onQueryTextSubmit(text: String): Boolean {
                 tagManager.sendProductSearch()
@@ -117,6 +131,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
             }
 
             override fun onQueryTextChange(text: String): Boolean {
+                autocompleteViewModel.terms = text
                 return true
             }
         })
@@ -175,6 +190,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ shoppingCartInfos -> shoppingCartView.update(shoppingCartInfos) },
                            { error -> Timber.w(error) })
+
+        autocompleteViewModel.listener = this
     }
 
     private fun tagFilters(selectedFilters: List<Filter>) {
@@ -187,6 +204,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         dialog?.dismiss()
         dialog = null
         searchView.hideKeyboard()
+        autocompleteViewModel.listener = null
         super.onPause()
     }
 
@@ -214,12 +232,18 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         return true
     }
 
+    /* *********************************************
+     * Autocomplete listeners
+     * *********************************************/
+    override fun onSuggestionChosen(suggestion: String) {
+        searchView.setQuery(suggestion, true)
+    }
 
     /* *********************************************
      * Search mode
      * *********************************************/
 
-    fun setSearchMode() {
+    private fun setSearchMode() {
         searchView.show()
         searchView.requestFocus()
         searchView.post { searchView.showKeyboard() }
@@ -230,7 +254,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         completionLayout.show(true)
     }
 
-    fun setResultsMode(currentTerms: String, forceReload: Boolean = true) {
+    private fun setResultsMode(currentTerms: String, forceReload: Boolean = true) {
         completionLayout.go()
         currentFocus?.windowToken?.let { inputMethodManager.hideSoftInputFromWindow(it, 0) }
         searchView.clearFocus()

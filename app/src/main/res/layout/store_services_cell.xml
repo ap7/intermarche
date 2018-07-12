@@ -25,7 +25,7 @@
         android:text="@{model.serviceName}"
         tools:drawableStart="@drawable/ic_gas_station"
         tools:text="Carburant"
-        drawableLeftRes="@{model.icon}"
+        drawableStartRes="@{model.icon}"
         />
 
 </layout>

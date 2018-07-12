@@ -103,10 +103,9 @@ class ProductSearchAutocompleteViewModelTest {
     }
 
     @Test
-    fun should_not_get_an_error_when_store_is_absent() {
+    fun should_not_search_on_WS_but_return_empty_list_when_store_is_absent_for_any_reason() {
         // Given
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StoreStatusUnknown(RuntimeException("Test error"))))
-        given(productSearchRepository.autocomplete(eq("storeId"), eq("poisson frais"))).willReturn(Single.just(listOf("poisson frais", "sushi")))
         viewModel.init()
 
         // When
@@ -116,6 +115,7 @@ class ProductSearchAutocompleteViewModelTest {
         // Then
         assertThat(viewModel.suggestions).hasSize(0)
         assertThat(viewModel.isLoading.get()).isFalse()
+        verifyZeroInteractions(productSearchRepository)
     }
 
     /**

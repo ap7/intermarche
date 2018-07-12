@@ -8,7 +8,7 @@ data class Optional<out T>(val value: T? = null) {
 private val EMPTY = Optional<Nothing>()
 
 fun <T> empty(): Optional<T> = EMPTY
-fun <T> some(value: T) = Optional(value)
+fun <T : Any> some(value: T) = Optional(value)
 
 inline fun <T> Optional<T>.ifPresent(action: (T) -> Unit) {
     if (isPresent) action(get())

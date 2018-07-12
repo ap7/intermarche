@@ -2,25 +2,27 @@ package com.intermarche.moninter.data.network
 
 import com.google.common.truth.Expect
 import com.google.common.truth.Truth
+import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
-import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
-import org.junit.Before
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.never
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.Mockito.atMost
+import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
 class IntermarcheOnlinePreferencesTest {
-
-    lateinit private var onlinePreferences: OnlinePreferences
-    lateinit private var preferenceStorage: MemoryPreferenceStorage
 
     @Rule
     @JvmField
@@ -48,26 +50,18 @@ class IntermarcheOnlinePreferencesTest {
 
     private val loyaltyStore = mockedStore("fakeId")
 
-    @Before
-    fun before() {
-        preferenceStorage = object : MemoryPreferenceStorage() {
-            override fun get(key: String): String? {
-                throw Exception()
-            }
+    private fun failingStorage(): PreferencesStorage {
+        return mock<PreferencesStorage>().apply {
+            given(get(any())).willThrow(RuntimeException("Error for test."))
         }
-        onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson())
     }
-
 
     @Test
     fun should_remove_account_profile_and_loyalty_store_when_parsing_account_failed() {
+        val alwaysFailStorage = failingStorage()
 
         //given
-        onlinePreferences.apply {
-            saveAuthProfile(authProfile)
-            saveLoyaltyStore(loyaltyStore)
-            saveAccount(account)
-        }
+        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson())
 
         //when
         val account = onlinePreferences.getAccount()
@@ -81,13 +75,9 @@ class IntermarcheOnlinePreferencesTest {
 
     @Test
     fun should_remove_account_profile_and_loyalty_store_when_parsing_profile_failed() {
-
         //given
-        onlinePreferences.apply {
-            saveAuthProfile(authProfile)
-            saveLoyaltyStore(loyaltyStore)
-            saveAccount(account)
-        }
+        val alwaysFailStorage = failingStorage()
+        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson())
 
         //when
         val account = onlinePreferences.getAuthProfile()
@@ -101,9 +91,9 @@ class IntermarcheOnlinePreferencesTest {
 
     @Test
     fun should_remove_loyalty_store_when_parsing_store_failed() {
-
         //given
-        onlinePreferences.saveLoyaltyStore(loyaltyStore)
+        val alwaysFailStorage = failingStorage()
+        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson())
 
         //when
         val account = onlinePreferences.getLoyaltyStore()
@@ -114,17 +104,23 @@ class IntermarcheOnlinePreferencesTest {
     }
 
     @Test
-    fun should_get_null_auth_profile() {
+    fun should_get_null_auth_profile_when_storage_fails() {
+        val alwaysFailStorage = failingStorage()
+        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson())
         Truth.assertThat(onlinePreferences.getAuthProfile()).isNull()
     }
 
     @Test
-    fun should_get_null_account() {
+    fun should_get_null_account_when_storage_fails() {
+        val alwaysFailStorage = failingStorage()
+        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson())
         Truth.assertThat(onlinePreferences.getAccount()).isNull()
     }
 
     @Test
-    fun should_get_null_loyalty_store() {
+    fun should_get_null_loyalty_store_when_storage_fails() {
+        val alwaysFailStorage = failingStorage()
+        val onlinePreferences = IntermarcheOnlinePreferences(alwaysFailStorage, Gson())
         Truth.assertThat(onlinePreferences.getLoyaltyStore()).isNull()
     }
 
@@ -188,7 +184,21 @@ class IntermarcheOnlinePreferencesTest {
         // Then
         test.assertValueCount(2)
                 .assertValueAt(0) { !it.isPresent }
-                .assertValueAt(1) { it.value === account }
+                .assertValueAt(1) { it.isPresent && it.get() == account }
+    }
+
+    @Test
+    fun should_observe_empty_when_nothing_was_saved_ever() {
+        // Given
+        val preferenceStorage = MemoryPreferenceStorage()
+        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson())
+
+        // When
+        val test = onlinePreferences.observeAccount().test()
+
+        // Then
+        test.assertValueCount(1)
+                .assertValueAt(0) { !it.isPresent }
     }
 
     @Test
@@ -228,5 +238,38 @@ class IntermarcheOnlinePreferencesTest {
                 .assertValueAt(2) { !it.isPresent }
         afterRemove.assertValueCount(1)
                 .assertValueAt(0) { !it.isPresent }
+    }
+
+    @Test
+    fun should_only_use_deserialization_once_when_result_is_already_in_memory() {
+        // Given
+        val preferenceStorage = mock<PreferencesStorage>()
+        val gson = Gson()
+        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, gson)
+        given(preferenceStorage.get(any())).willReturn(gson.toJson(account))
+
+        // When
+        val accounts = (1..10).toList().map { onlinePreferences.getAccount() }
+
+        // Then
+        assertThat(accounts.distinct()).hasSize(1)
+        assertThat(accounts[0]).isEqualTo(account)
+        verify(preferenceStorage, atMost(1)).get(any())
+    }
+
+    @Test
+    fun should_not_use_deserialization_when_result_is_recently_saved_in_memory() {
+        // Given
+        val preferenceStorage = mock<MemoryPreferenceStorage>()
+        val onlinePreferences = IntermarcheOnlinePreferences(preferenceStorage, Gson())
+
+        // When
+        onlinePreferences.saveAccount(account)
+        val accounts = (1..10).toList().map { onlinePreferences.getAccount() }
+
+        // Then
+        assertThat(accounts.distinct()).hasSize(1)
+        assertThat(accounts[0]).isEqualTo(account)
+        verify(preferenceStorage, never()).get(any())
     }
 }

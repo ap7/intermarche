@@ -304,6 +304,7 @@
                 android:hint="@string/account_address_edit_comment"
                 android:inputType="textMultiLine"
                 android:maxLines="5"
+                android:maxLength="@integer/delivery_address_message_max_length"
                 android:minLines="2"
                 android:text="@={model.advice}"
                 />

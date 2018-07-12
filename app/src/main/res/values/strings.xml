@@ -775,7 +775,7 @@
     <string name="account_address_edit_building">Bât, résidence, immeuble</string>
     <string name="account_address_edit_city">Ville</string>
     <string name="account_address_edit_comment">Commentaire à l\'attention du livreur</string>
-    <string name="account_address_edit_comment_error_message">Le commentaire ne doit pas dépasser les 128 caractères</string>
+    <string name="account_address_edit_comment_error_message">Le commentaire ne doit pas dépasser les 256 caractères</string>
     <string name="account_address_edit_country">Pays</string>
     <string name="account_address_edit_digicode">Digicode</string>
     <string name="account_address_edit_elevator">Avec ascenseur</string>

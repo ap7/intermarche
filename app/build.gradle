@@ -60,6 +60,7 @@ android {
 
         multiDexEnabled true
     }
+
     signingConfigs {
         debug {
             storeFile file("$rootDir/red-android-debug.keystore")
@@ -75,6 +76,21 @@ android {
             keyPassword System.getenv("RED_KEY_PASSWORD")
         }
     }
+
+    flavorDimensions "channel"
+    productFlavors {
+
+        betaChannel {
+            dimension "channel"
+            buildConfigField "boolean", "HAS_BETA_FEATURES", "true"
+        }
+
+        prodChannel {
+            dimension "channel"
+            buildConfigField "boolean", "HAS_BETA_FEATURES", "false"
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
@@ -88,19 +104,6 @@ android {
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
             buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "true"
-        }
-
-        delivery {
-            initWith(buildTypes.debug)
-            applicationIdSuffix = ".delivery"
-            versionClassifier = "delivery"
-            versionNameSuffix = "-delivery"
-            resValue 'string', 'app_name', appName + "-" + generateVersion()
-            minifyEnabled false
-
-            buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
-            buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
-            buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "false"
         }
 
         latest {
@@ -135,8 +138,6 @@ android {
     sourceSets {
         latest.java.srcDirs += "src/debug/java"
         latest.res.srcDirs += "src/debug/res"
-        delivery.java.srcDirs += "src/debug/java"
-        delivery.res.srcDirs += "src/debug/res"
     }
 
     testOptions {
@@ -227,21 +228,22 @@ dependencies {
 appaloosaDeploy{
     storeToken 'u6kvsglkezf0d9ohw08qcaklhcr2bpai'
     apks {
-        /*debug {
-            apkName  'debug/app-debug.apk'
-            descriptionVersion 'Application de dev'
-            groupsName 'red.mobile.dev'
-        }*/
         latest {
             buildName 'latest'
-            apkName  'latest/app-latest.apk'
+            apkName  'betaChannel/latest/app-latest.apk'
             descriptionVersion 'Application pour la validation/recette'
             groupsName 'red.mobile.dev'
         }
         alpha {
             buildName 'alpha'
-            apkName  'release/app-release.apk'
+            apkName  'betaChannel/release/app-release.apk'
             descriptionVersion 'Intermarché Alpha'
+            groupsName 'red.mobile.dev'
+        }
+        beta {
+            buildName 'beta'
+            apkName  'betaChannel/release/app-beta.apk'
+            descriptionVersion 'Intermarché Beta'
             groupsName 'red.mobile.dev'
         }
     }

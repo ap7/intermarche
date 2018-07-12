@@ -36,7 +36,7 @@ abstract class BaseActivity(private val layoutId: Int = 0) : BuildTypeActivity()
     }
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
-        if (gestureDetector.onTouchEvent(event)) {
+        if (BuildConfig.HAS_BETA_FEATURES && gestureDetector.onTouchEvent(event)) {
             event.action = MotionEvent.ACTION_CANCEL
         }
         return super.dispatchTouchEvent(event)

@@ -17,6 +17,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.TextView
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.fullName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -30,9 +31,11 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.browser.BrowserSelector
@@ -135,7 +138,14 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
         ordersView.setOnClickListener { goTo(AccountOrdersActivity.createIntent(this)) }
         preferencesView.setOnClickListener { goTo(PreferencesActivity.createIntent(this)) }
         helpView.setOnClickListener { goTo(AccountHelpActivity.createIntent(this)) }
-        betaTestView.setOnClickListener { goTo(AccountBetaActivity.createIntent(this)) }
+        betaTestView.apply {
+            if (BuildConfig.HAS_BETA_FEATURES) {
+                show()
+                setOnClickListener { goTo(AccountBetaActivity.createIntent(this@AccountActivity)) }
+            } else {
+                go()
+            }
+        }
     }
 
     private fun initCustomTabsForLogout() {

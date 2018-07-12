@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.local.feedback
 
 enum class FeedbackType(val urlSuffix: String) {
     IN_APP_GENERIC("7GRBWB9"),
+    BETA_TESTERS_CONTACT_US("GLS762F"),
     BATCH_ACCOUNT_CREATION("CDDBZDH"),
     BATCH_PDV_CHOICE("2ZDQ7WP"),
     BATCH_FID_ASSOC("C7MNQY2"),

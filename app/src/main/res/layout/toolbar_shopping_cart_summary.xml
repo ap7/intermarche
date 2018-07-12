@@ -22,7 +22,7 @@
         android:layout_height="@dimen/value_56dp"
         android:background="?colorAccent"
         android:foreground="?selectableItemBackground"
-        android:onClick="@{onClick}"
+        overrideOnClick="@{onClick}"
         tools:context=".ui.home.view.HomeActivity">
 
         <TextView

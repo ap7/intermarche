@@ -135,6 +135,10 @@ class ToolbarShoppingCartSummary : FrameLayout {
         circleAnimation.start()
     }
 
+    fun overrideOnClick(listener: OnClickListener?) {
+        if (listener != null) setOnClickListener(listener)
+    }
+
     /* *********************************************
      * Other states
      * *********************************************/

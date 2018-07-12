@@ -230,19 +230,19 @@ appaloosaDeploy{
     apks {
         latest {
             buildName 'latest'
-            apkName  'betaChannel/latest/app-latest.apk'
+            apkName  'betaChannel/latest/app-betaChannel-latest.apk'
             descriptionVersion 'Application pour la validation/recette'
             groupsName 'red.mobile.dev'
         }
         alpha {
             buildName 'alpha'
-            apkName  'betaChannel/release/app-release.apk'
+            apkName  'betaChannel/release/app-betaChannel-release.apk'
             descriptionVersion 'Intermarché Alpha'
             groupsName 'red.mobile.dev'
         }
         beta {
             buildName 'beta'
-            apkName  'betaChannel/release/app-beta.apk'
+            apkName  'betaChannel/release/app-betaChannel-release.apk'
             descriptionVersion 'Intermarché Beta'
             groupsName 'red.mobile.dev'
         }

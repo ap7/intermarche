@@ -52,26 +52,31 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
         }
     }
 
+    private val accountObservable = BehaviorSubject.create<Optional<Account>>()
+
     override fun saveAccount(account: Account) {
+        accountObservable.onNext(some(account))
         synchronized(this) {
             preferencesStorage.save(USER_ACCOUNT_KEY, gson.toJson(account))
         }
-        accountObservable.onNext(some(account))
     }
 
     override fun getAccount(): Account? {
+        if (accountObservable.hasValue()) {
+            return accountObservable.value.value
+        }
         synchronized(this) {
             return try {
                 val storeJson = preferencesStorage.get(USER_ACCOUNT_KEY)
-                storeJson?.let { gson.fromJson(it, Account::class.java) }
+                storeJson?.let { gson.fromJson(it, Account::class.java) }?.also { account ->
+                    accountObservable.onNext(some(account))
+                }
             } catch (e: Exception) {
                 signOut()
                 null
             }
         }
     }
-
-    private val accountObservable = BehaviorSubject.create<Optional<Account>>()
 
     override fun observeAccount(): Observable<Optional<Account>> = accountObservable
             .startWith(Observable.just(Optional(getAccount())))
@@ -84,10 +89,10 @@ class IntermarcheOnlinePreferences(private val preferencesStorage: PreferencesSt
     }
 
     override fun removeAccount() {
+        accountObservable.onNext(empty())
         synchronized(this) {
             preferencesStorage.remove(USER_ACCOUNT_KEY)
         }
-        accountObservable.onNext(empty())
     }
 
     override fun containsAccount(): Boolean {

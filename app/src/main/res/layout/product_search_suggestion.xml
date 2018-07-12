@@ -12,13 +12,15 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="@dimen/value_8dp"
+        android:paddingBottom="@dimen/value_16dp"
         android:paddingEnd="@dimen/value_16dp"
         android:paddingStart="@dimen/value_16dp"
-        android:paddingTop="@dimen/value_8dp"
+        android:paddingTop="@dimen/value_16dp"
         android:text="@{model.getText(context)}"
         tools:text="Poisson cru"
         drawableStartRes="@{model.drawable}"
         android:onClick="@{() -> model.onSuggestionSelected()}"
+        android:background="@color/white"
+        android:foreground="?selectableItemBackground"
         />
 </layout>

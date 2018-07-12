@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.search
 
+import android.accounts.NetworkErrorException
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -116,6 +117,33 @@ class ProductSearchAutocompleteViewModelTest {
         assertThat(viewModel.suggestions).hasSize(0)
         assertThat(viewModel.isLoading.get()).isFalse()
         verifyZeroInteractions(productSearchRepository)
+    }
+
+
+    @Test
+    fun should_not_crash_and_not_break_feature_when_an_unexpected_error_happens() {
+        // Given
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
+        given(productSearchRepository.autocomplete(any(), eq("Oups"))).willReturn(
+                Single.error(NetworkErrorException("Test error"))
+        )
+        given(productSearchRepository.autocomplete(any(), eq("poisson frais"))).willReturn(
+                Single.just(listOf("poisson frais"))
+        )
+        viewModel.init()
+
+        // When error
+        viewModel.terms = "Oups"
+        waitForRxDebounce()
+        // Then
+        assertThat(viewModel.suggestions).hasSize(0)
+
+        // When success
+        viewModel.terms = "poisson frais"
+        waitForRxDebounce()
+
+        // Then
+        assertThat(viewModel.suggestions).hasSize(1)
     }
 
     /**

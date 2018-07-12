@@ -96,7 +96,7 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
 
     private fun completeOnTermsChange() {
         currentTermsBehavior
-                .debounce(300, MILLISECONDS)
+                .debounce(500, MILLISECONDS)
                 .subscribeOn(ItmSchedulers.io())
                 .doOnNext { isLoading.set(true) }
                 .switchMapSingle { searchTerms ->
@@ -113,6 +113,8 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
                                 .map { results ->
                                     results.map { SearchSuggestionViewModel(suggestion = it, searchTerm = searchTerms, onChoose = ::onChoose) }
                                 }
+                                .doOnError(Timber::w)
+                                .onErrorReturn { emptyList() }
                     }
                 }
                 .doOnNext { isLoading.set(false) }

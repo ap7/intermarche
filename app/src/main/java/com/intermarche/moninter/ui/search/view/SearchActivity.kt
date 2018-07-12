@@ -58,6 +58,7 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
+import kotlinx.android.synthetic.main.hit_detail_viewer_layout.*
 import kotlinx.android.synthetic.main.notification_template_lines_media.view.*
 import kotlinx.android.synthetic.main.search_activity.*
 import timber.log.Timber
@@ -98,10 +99,10 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private val snackbars = arrayListOf<Snackbar>()
 
     private val productListViewManager by unsafeLazy {
-        ProductListViewManager(findViewById(R.id.search_recyclerview),
-                               findViewById(R.id.search_emptyview),
-                               findViewById(R.id.product_list_header),
-                               findViewById(R.id.search_progressbar),
+        ProductListViewManager(search_recyclerview,
+                               search_emptyview,
+                               product_list_header,
+                               search_progressbar,
                                this,
                                tagManager)
     }

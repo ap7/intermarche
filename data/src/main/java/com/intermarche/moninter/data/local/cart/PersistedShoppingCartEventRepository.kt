@@ -6,6 +6,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
+import java.util.concurrent.TimeUnit
 
 class ReactivePersistedShoppingCartEventRepository(private val dao: ShoppingCartEventDao) : ShoppingCartEventRepository {
 
@@ -27,7 +28,11 @@ class ReactivePersistedShoppingCartEventRepository(private val dao: ShoppingCart
         eventsStream.onNext(dao.insertAllAndGet(events.map { it.toEventEntity() }).map { it.toEvent() })
     }
 
-    override fun observePendingEvents(): Observable<List<Event>> = eventsStream.startWith(Single.create<List<Event>> {
-        if (!it.isDisposed) it.onSuccess(dao.getEvents().map { it.toEvent() })
-    }.toObservable().subscribeOn(ItmSchedulers.io()))
+    override fun observePendingEvents(): Observable<List<Event>> {
+        return eventsStream.startWith(Single.create<List<Event>> {
+            if (!it.isDisposed) it.onSuccess(dao.getEvents().map { it.toEvent() })
+        }.toObservable().subscribeOn(ItmSchedulers.io()))
+                .debounce(1000, TimeUnit.MILLISECONDS)
+
+    }
 }

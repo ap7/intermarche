@@ -6,15 +6,13 @@ import com.intermarche.moninter.data.network.cart.toJson
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.then
 import io.reactivex.Single
-import io.reactivex.observers.TestObserver
 import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
@@ -39,11 +37,11 @@ class NetworkCheckoutRepositoryTest {
     @Test
     fun should_use_observed_cart_snapshot_in_delivery_methods_call() {
         //given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
-                                                                                             items = emptyList(),
-                                                                                             totalLoyaltyCardBenefit = 1.01,
-                                                                                             totalDiscount = 2.02)
-        given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
+        val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                        items = emptyList(),
+                                                        totalLoyaltyCardBenefit = 1.01,
+                                                        totalDiscount = 2.02)
+        given(cartSyncer.observeSynchronizedItems()).willAnswer {
             BehaviorSubject.createDefault(synchronizedItems)
         }
         given(checkoutApi.getDeliveryMethods(CheckoutRequestJson(ShoppingCartJson(synchronizedItems.toJson(), listOf()), "storeId"))).willAnswer {
@@ -59,36 +57,19 @@ class NetworkCheckoutRepositoryTest {
     }
 
     @Test
-    fun should_delivery_methods_succeed_even_when_no_last_synchronized_cart() {
-        //given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.Empty
-        given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
-            BehaviorSubject.createDefault(synchronizedItems)
-        }
-        given(checkoutApi.getDeliveryMethods(CheckoutRequestJson(ShoppingCartJson(synchronizedItems.toJson(), listOf()), "storeId"))).willAnswer {
-            Single.create<StoreDeliveryJson> {
-                it.onSuccess(data.json.responseCheckout)
-            }
-        }
-        //when
-        val observer = TestObserver<DeliveryMethods>()
-        checkoutStoreRepository.getDeliveryMethods("storeId").subscribe(observer)
-        //then
-        observer.assertValueCount(1)
-        observer.assertComplete()
-        observer.assertNoErrors()
-    }
-
-    @Test
     fun should_delivery_methods_throw_exception_event() {
         //given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.Empty
-        given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
+        val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                        items = emptyList(),
+                                                        totalLoyaltyCardBenefit = 1.01,
+                                                        totalDiscount = 2.02)
+        given(cartSyncer.observeSynchronizedItems()).willAnswer {
             BehaviorSubject.createDefault(synchronizedItems)
         }
-        given(checkoutApi.getDeliveryMethods(CheckoutRequestJson(ShoppingCartJson(synchronizedItems.toJson(), listOf()), "storeId"))).willAnswer {
+        val expectedMessage = "Nasty exception !"
+        given(checkoutApi.getDeliveryMethods(any())).willAnswer {
             Single.create<StoreDeliveryJson> {
-                it.onError(Exception())
+                it.onError(Exception("Nasty exception !"))
             }
         }
         //then
@@ -97,16 +78,17 @@ class NetworkCheckoutRepositoryTest {
                 .assertNoValues()
                 .assertNotComplete()
                 .assertError(Throwable::class.java)
+                .assertError { it.message == expectedMessage }
     }
 
     @Test
     fun should_use_observed_cart_snapshot_in_placing_order_call() {
         //given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
-                                                                                             items = emptyList(),
-                                                                                             totalLoyaltyCardBenefit = 1.01,
-                                                                                             totalDiscount = 2.02)
-        given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
+        val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                        items = emptyList(),
+                                                        totalLoyaltyCardBenefit = 1.01,
+                                                        totalDiscount = 2.02)
+        given(cartSyncer.observeSynchronizedItems()).willAnswer {
             BehaviorSubject.createDefault(synchronizedItems)
         }
         given(checkoutApi.placeOrder(data.domain.orderPlacement.toJson(synchronizedItems.toJson()!!))).willAnswer {
@@ -126,11 +108,11 @@ class NetworkCheckoutRepositoryTest {
     @Test
     fun should_handle_exceptions_in_placing_order_call() {
         //given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
-                                                                                             items = emptyList(),
-                                                                                             totalLoyaltyCardBenefit = 1.01,
-                                                                                             totalDiscount = 2.02)
-        given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
+        val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                        items = emptyList(),
+                                                        totalLoyaltyCardBenefit = 1.01,
+                                                        totalDiscount = 2.02)
+        given(cartSyncer.observeSynchronizedItems()).willAnswer {
             BehaviorSubject.createDefault(synchronizedItems)
         }
         given(checkoutApi.placeOrder(data.domain.orderPlacement.toJson(synchronizedItems.toJson()!!))).willAnswer {
@@ -147,11 +129,11 @@ class NetworkCheckoutRepositoryTest {
     @Test
     fun should_trigger_sync_on_placing_order_success() {
         //given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
-                                                                                             items = emptyList(),
-                                                                                             totalLoyaltyCardBenefit = 1.01,
-                                                                                             totalDiscount = 2.02)
-        given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
+        val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                        items = emptyList(),
+                                                        totalLoyaltyCardBenefit = 1.01,
+                                                        totalDiscount = 2.02)
+        given(cartSyncer.observeSynchronizedItems()).willAnswer {
             BehaviorSubject.createDefault(synchronizedItems)
         }
         given(checkoutApi.placeOrder(data.domain.orderPlacement.toJson(synchronizedItems.toJson()!!))).willAnswer {
@@ -169,11 +151,11 @@ class NetworkCheckoutRepositoryTest {
     @Test
     fun should_not_trigger_sync_on_placing_order_failure() {
         //given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
-                                                                                             items = emptyList(),
-                                                                                             totalLoyaltyCardBenefit = 1.01,
-                                                                                             totalDiscount = 2.02)
-        given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
+        val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
+                                                        items = emptyList(),
+                                                        totalLoyaltyCardBenefit = 1.01,
+                                                        totalDiscount = 2.02)
+        given(cartSyncer.observeSynchronizedItems()).willAnswer {
             BehaviorSubject.createDefault(synchronizedItems)
         }
         given(checkoutApi.placeOrder(data.domain.orderPlacement.toJson(synchronizedItems.toJson()!!))).willAnswer {
@@ -190,8 +172,8 @@ class NetworkCheckoutRepositoryTest {
     @Test
     fun should_handle_exceptions_in_placing_order_with_payment_call() {
         //given
-        val synchronizedItems = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(LocalDateTime.now(), listOf(), 2.0, 1.0)
-        given(cartSyncer.observeLastSynchronizationResult()).willAnswer {
+        val synchronizedItems = FilledSynchronizedItems(LocalDateTime.now(), listOf(), 2.0, 1.0)
+        given(cartSyncer.observeSynchronizedItems()).willAnswer {
             BehaviorSubject.createDefault(synchronizedItems)
         }
         given(checkoutApi.placeOrder(data.domain.orderPlacement.toJson(synchronizedItems.toJson()!!))).willAnswer {

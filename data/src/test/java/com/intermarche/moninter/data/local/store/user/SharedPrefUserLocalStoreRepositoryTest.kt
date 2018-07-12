@@ -6,8 +6,12 @@ import com.google.gson.Gson
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.never
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.Mockito.verify
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 
@@ -75,18 +79,17 @@ class SharedPrefUserLocalStoreRepositoryTest {
         assertThat(localStore).isEqualTo(localStore)
     }
 
-    @Test(timeout = 100)
+    @Test
     fun should_be_fast_when_multiple_accesses() {
         // Given
-        val repository = SharedPrefUserLocalStoreRepository(RuntimeEnvironment.application, Gson())
-
+        val gson = mock<Gson>()
+        val repository = SharedPrefUserLocalStoreRepository(RuntimeEnvironment.application, gson)
         // When
         repository.saveLocalStore(store)
-        for (i in 1..1000) {
+        for (i in 1..10) {
             repository.getLocalStore()
         }
-
-        // Then : should not timeout
+        // Then
+        verify(gson, never()).fromJson<Store>(any<String>(), any(Store::class.java))
     }
-
 }

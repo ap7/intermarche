@@ -24,7 +24,9 @@ class SharedPrefUserLocalStoreRepository(application: Application, private val g
     override fun getLocalStore(): Store? {
         return storeRef.get() ?: prefs.getString(LOCAL_STORE, null)?.let {
             try {
-                gson.fromJson(it, Store::class.java)
+                gson.fromJson(it, Store::class.java).also { store ->
+                    storeRef.set(store)
+                }
             } catch (e: Exception) {
                 Timber.w(e)
                 null
@@ -36,4 +38,5 @@ class SharedPrefUserLocalStoreRepository(application: Application, private val g
             .putString(LOCAL_STORE, gson.toJson(store))
             .apply()
             .also { storeRef.set(store) }
+
 }

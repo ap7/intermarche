@@ -42,7 +42,7 @@ class CheckoutAuthenticationViewModelTest {
     @Test
     fun should_isStorePresent_equal_true_and_hasCartChanged_equal_true_when_storePresent_is_returned_and_cart_has_changed() {
         //Given
-        given(appLifeCycleSyncer.observeLifecycleEventResult()).willReturn(Observable.just(AppLifecycleSyncer.Event.SignIn(true)))
+        given(appLifeCycleSyncer.observeLifecycleEventResult()).willReturn(Observable.just(AppLifecycleSyncer.Event.SignIn().apply{consumeEvent()}))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
         given(shoppingCart.hasContentChanged).willReturn(true)
 
@@ -58,7 +58,7 @@ class CheckoutAuthenticationViewModelTest {
     @Test
     fun should_isStorePresent_equal_false_and_hasCartChanged_equal_false_when_storePresent_is_not_returned_and_cart_has_not_changed() {
         //Given
-        given(appLifeCycleSyncer.observeLifecycleEventResult()).willReturn(Observable.just(AppLifecycleSyncer.Event.SignIn(true)))
+        given(appLifeCycleSyncer.observeLifecycleEventResult()).willReturn(Observable.just(AppLifecycleSyncer.Event.SignIn().apply{consumeEvent()}))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChooseBetween(listOf(store, store))))
         given(shoppingCart.hasContentChanged).willReturn(false)
 

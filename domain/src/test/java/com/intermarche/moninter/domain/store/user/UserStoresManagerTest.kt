@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.Data.partAccount
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.Data.store
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
@@ -79,7 +80,7 @@ class UserStoresManagerTest {
     @Test
     fun should_get_local_store_when_account_is_present_and_storeId_matches_local_store() {
         // Given
-        given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount.copy(storeId = "storeId",driveStoreId = null))))
+        given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount.copy(storeId = "storeId", driveStoreId = null))))
         given(userLocalStoreRepository.getLocalStore()).willReturn(store.copy(id = "storeId"))
 
         // When
@@ -234,7 +235,7 @@ class UserStoresManagerTest {
     }
 
     @Test
-    fun should_save_faveStore_in_local_when_driveStore_absent_and_favStore_exist_and_ecommerce(){
+    fun should_save_faveStore_in_local_when_driveStore_absent_and_favStore_exist_and_ecommerce() {
         //Given
         given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount.copy(storeId = "favStore", driveStoreId = null))))
         val storeCopy = store.copy(id = "favStore", eCommerceServices = listOf(mock()))
@@ -249,13 +250,13 @@ class UserStoresManagerTest {
         //Then
         test.assertValueCount(1)
                 .assertNoErrors()
-                .assertValueAt(0){it is StorePresent && it.store == storeCopy}
+                .assertValueAt(0) { it is StorePresent && it.store == storeCopy }
         verify(userLocalStoreRepository).saveLocalStore(storeCopy)
-        verify(accountService).updateAccount(eq("accountId"), argThat { it.driveStoreId == storeCopy.id  })
+        verify(accountService).updateAccount(eq("accountId"), argThat { it.driveStoreId == storeCopy.id })
     }
 
     @Test
-    fun should_save_faveStore_in_local_when_driveStore_absent_and_favStore_exist_and_not_ecommerce(){
+    fun should_save_faveStore_in_local_when_driveStore_absent_and_favStore_exist_and_not_ecommerce() {
         //Given
         given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount.copy(storeId = "favStore", driveStoreId = null))))
         val storeCopy = store.copy(id = "favStore", eCommerceServices = emptyList())
@@ -268,15 +269,15 @@ class UserStoresManagerTest {
         //Then
         test.assertValueCount(1)
                 .assertNoErrors()
-                .assertValueAt(0){it is StorePresent && it.store == storeCopy}
+                .assertValueAt(0) { it is StorePresent && it.store == storeCopy }
         verify(userLocalStoreRepository).saveLocalStore(storeCopy)
         verify(accountService, never()).updateAccount(eq("accountId"), any())
     }
 
     @Test
-    fun should_write_driveStore_in_favStore_in_account_and_local_when_favStore_absent_and_driveStore_is_ecommerce(){
+    fun should_write_driveStore_in_favStore_in_account_and_local_when_favStore_absent_and_driveStore_is_ecommerce() {
         //Given
-        given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount.copy(storeId = null , driveStoreId = "driveStore"))))
+        given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount.copy(storeId = null, driveStoreId = "driveStore"))))
         val storeCopy = store.copy(id = "driveStore", eCommerceServices = listOf(mock()))
         given(storeRepository.getStoreDetails("driveStore")).willReturn(Single.just(storeCopy))
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
@@ -289,15 +290,15 @@ class UserStoresManagerTest {
         //Then
         test.assertValueCount(1)
                 .assertNoErrors()
-                .assertValueAt(0){it is StorePresent && it.store == storeCopy}
+                .assertValueAt(0) { it is StorePresent && it.store == storeCopy }
         verify(userLocalStoreRepository).saveLocalStore(storeCopy)
-        verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == storeCopy.id  })
+        verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == storeCopy.id })
     }
 
     @Test
-    fun should_get_UserShouldChoose_when_has_account_and_favStore_driveStore_absent(){
+    fun should_get_UserShouldChoose_when_has_account_and_favStore_driveStore_absent() {
         //Given
-        given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount.copy(storeId = null , driveStoreId = null))))
+        given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount.copy(storeId = null, driveStoreId = null))))
 
         //When
         val test = userStoreManager.observeStoreStatus().test()
@@ -305,7 +306,119 @@ class UserStoresManagerTest {
         //Then
         test.assertValueCount(1)
                 .assertNoErrors()
-                .assertValueAt(0){it is UserShouldChoose}
+                .assertValueAt(0) { it is UserShouldChoose }
+
+    }
+
+    @Test
+    fun should_get_localStore_when_favStore_localStore_is_equal() {
+        //Given
+        given(userLocalStoreRepository.getLocalStore()).willReturn(store.copy(id = "favStoreId"))
+        given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount.copy(storeId = "favStoreId", driveStoreId = null))))
+
+        //When
+        val test = userStoreManager.observeStoreStatus().test()
+
+
+        //Then
+        test.assertValueCount(1)
+                .assertNoErrors()
+                .assertValueAt(0) { it is StorePresent && it.store.id == "favStoreId" }
+
+    }
+
+    @Test
+    fun should_get_localStore_when_favStore_localStore_are_different() {
+
+        //Given
+        val localStore = store.copy(id = "localStore", eCommerceServices = listOf(mock()))
+        val favStore = store.copy("favStoreId", eCommerceServices = listOf(mock()))
+        given(userLocalStoreRepository.getLocalStore()).willReturn(localStore)
+        given(storeRepository.getStoreDetails("favStoreId")).willReturn(Single.just(favStore))
+        given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount.copy(storeId = "favStoreId", driveStoreId = null))))
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
+        given(accountService.updateAccount(eq("accountId"), any())).willReturn(Completable.complete())
+
+
+        //When
+        val test = userStoreManager.observeStoreStatus().test()
+
+
+        //Then
+        test.assertValueCount(1)
+                .assertNoErrors()
+                .assertValueAt(0) { it is UserShouldChooseBetween && it.stores.contains(localStore) && it.stores.contains(favStore) }
+
+    }
+
+
+    @Test
+    fun should_get_driveStore_when_favStore_driveStore_are_different() {
+
+        //Given
+        val localStore = store.copy(id = "localStore", eCommerceServices = listOf(mock()))
+        val driveStore = store.copy("driveStoreId", eCommerceServices = listOf(mock()))
+        given(userLocalStoreRepository.getLocalStore()).willReturn(localStore)
+        given(storeRepository.getStoreDetails("driveStoreId")).willReturn(Single.just(driveStore))
+        given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount.copy(storeId = null, driveStoreId = "driveStoreId"))))
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
+        given(accountService.updateAccount(eq("accountId"), any())).willReturn(Completable.complete())
+
+
+        //When
+        val test = userStoreManager.observeStoreStatus().test()
+
+
+        //Then
+        test.assertValueCount(1)
+                .assertNoErrors()
+                .assertValueAt(0) { it is UserShouldChooseBetween && it.stores.contains(localStore) && it.stores.contains(driveStore) }
+
+    }
+
+    @Test
+    fun should_get_userShouldChangeStore_with_localStore_favStore_driveStore_when_favStore_localStore_driveStore_are_different() {
+        //Given
+        val localStore = store.copy(id = "localStore", eCommerceServices = listOf(mock()))
+        val favStore = store.copy("favStoreId", eCommerceServices = listOf(mock()))
+        val driveStore = store.copy("driveStoreId", eCommerceServices = listOf(mock()))
+
+        given(userLocalStoreRepository.getLocalStore()).willReturn(localStore)
+        given(storeRepository.getStoreDetails("favStoreId")).willReturn(Single.just(favStore))
+        given(storeRepository.getStoreDetails("driveStoreId")).willReturn(Single.just(driveStore))
+        given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount.copy(storeId = "favStoreId", driveStoreId = "driveStoreId"))))
+
+
+        //When
+        val test = userStoreManager.observeStoreStatus().test()
+
+
+        //Then
+        test.assertValueCount(1)
+                .assertNoErrors()
+                .assertValueAt(0) { it is UserShouldChooseBetween && it.stores.contains(localStore) && it.stores.contains(favStore) && it.stores.contains(driveStore) }
+
+    }
+
+    @Test
+    fun should_gget_userShouldChangeStore_with_favStore_driveStore_when_favStore_driveStore_are_different_and_localStore_same_as_favStore() {
+        //Given
+        val favStore = store.copy("favStoreId", eCommerceServices = listOf(mock()))
+        val driveStore = store.copy("driveStoreId", eCommerceServices = listOf(mock()))
+
+        given(userLocalStoreRepository.getLocalStore()).willReturn(favStore)
+        given(storeRepository.getStoreDetails("driveStoreId")).willReturn(Single.just(driveStore))
+        given(onlinePreferences.observeAccount()).willReturn(Observable.just(some(partAccount.copy(storeId = "favStoreId", driveStoreId = "driveStoreId"))))
+
+
+        //When
+        val test = userStoreManager.observeStoreStatus().test()
+
+
+        //Then
+        test.assertValueCount(1)
+                .assertNoErrors()
+                .assertValueAt(0) { it is UserShouldChooseBetween && it.stores.contains(favStore) && it.stores.contains(driveStore) }
 
     }
 
@@ -390,24 +503,24 @@ class UserStoresManagerTest {
         //Given
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("abcd", "accountId"))
         given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = "myStoreId", driveStoreId = "driveStore"))
-        given(accountService.updateAccount(eq("accountId"),any())).willReturn(Completable.complete())
+        given(accountService.updateAccount(eq("accountId"), any())).willReturn(Completable.complete())
         //When
         val driveStore = store.copy(id = "driveStore", eCommerceServices = listOf(mock()))
         val test = userStoreManager.saveStore(driveStore).test()
 
         //Then
-        verify(accountService).updateAccount(eq("accountId"), argThat {it.storeId == driveStore.id && it.driveStoreId == driveStore.id})
+        verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == driveStore.id && it.driveStoreId == driveStore.id })
         verify(userLocalStoreRepository).saveLocalStore(driveStore)
         test.assertComplete()
     }
 
 
     @Test
-    fun should_write_store_in_favStore_in_account_when_account_stores_are_absents_store_is_not_ecommerce(){
+    fun should_write_store_in_favStore_in_account_when_account_stores_are_absents_store_is_not_ecommerce() {
         //Given
-        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("abcd","accountId"))
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("abcd", "accountId"))
         given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = null, driveStoreId = null))
-        given(accountService.updateAccount(eq("accountId"),any())).willReturn(Completable.complete())
+        given(accountService.updateAccount(eq("accountId"), any())).willReturn(Completable.complete())
 
         //When
         val store = store.copy(id = "storeId", eCommerceServices = emptyList())
@@ -420,11 +533,11 @@ class UserStoresManagerTest {
     }
 
     @Test
-    fun should_write_store_in_favStore_driveStore_in_account_when_store_is_ecommerce_and_favStore_driveStore_are_absent_in_account(){
+    fun should_write_store_in_favStore_driveStore_in_account_when_store_is_ecommerce_and_favStore_driveStore_are_absent_in_account() {
         //Given
-        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("abcd","accountId"))
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("abcd", "accountId"))
         given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = null, driveStoreId = null))
-        given(accountService.updateAccount(eq("accountId"),any())).willReturn(Completable.complete())
+        given(accountService.updateAccount(eq("accountId"), any())).willReturn(Completable.complete())
 
         //When
         val store = store.copy(id = "storeId", eCommerceServices = listOf(mock()))

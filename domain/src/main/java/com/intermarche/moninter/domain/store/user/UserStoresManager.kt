@@ -13,6 +13,7 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.rxkotlin.Singles
+import timber.log.Timber
 
 class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepository,
                         private val storeRepository: StoreRepository,
@@ -44,6 +45,8 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
      * ****************************************/
 
     private fun getStoreStatus(account: Account?): Single<StoreStatus> {
+
+        Timber.e("is account null : $account")
         val favStoreId = account?.storeId
         val driveStoreId = account?.driveStoreId
 
@@ -53,6 +56,20 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
             driveStoreId == null && favStoreId != null -> manageFavOnlyPresent(favStoreId)
             driveStoreId != null && favStoreId == null -> manageDriveOnlyPresent(driveStoreId)
             else -> manageDriveAndFavAbsent()
+        }.map<StoreStatus> { storeStatus ->
+            val localStore = userLocalStoreRepository.getLocalStore()
+            when {
+                localStore == null -> storeStatus
+                storeStatus is StorePresent && storeStatus.store.id == localStore.id -> storeStatus
+                storeStatus is StorePresent && storeStatus.store.id != localStore.id -> UserShouldChooseBetween(listOf(storeStatus.store, localStore))
+                storeStatus is UserShouldChooseBetween
+                        && !storeStatus.stores.any { store -> store.id == localStore.id } -> UserShouldChooseBetween(storeStatus.stores.plus(localStore))
+                else ->
+                    storeStatus
+            }
+
+        }.doAfterSuccess { storeStatus ->
+            if (storeStatus is StorePresent) saveToLocalStorageIfNecessary(storeStatus.store)
         }
     }
 
@@ -66,20 +83,17 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         return getStore(driveStoreId).flatMap<StoreStatus> { driveStore ->
             if (driveStore.eCommerceIsAvailable()) {
                 if (driveStore.id == favStoreId) {
-                    saveToLocalStorageIfNecessary(driveStore)
                     Single.just(StorePresent(driveStore))
                 } else {
                     getStore(favStoreId).flatMap { favStore ->
                         if (favStore.eCommerceIsAvailable()) {
                             Single.just(UserShouldChooseBetween((listOf(driveStore, favStore))))
                         } else {
-                            saveToLocalStorageIfNecessary(favStore)
                             Single.just(StorePresent(favStore))
                         }
                     }
                 }
             } else {
-                saveToLocalStorageIfNecessary(driveStore)
                 updateAccount(favStoreId = driveStoreId).andThen(Single.just(StorePresent(driveStore)))
 
             }
@@ -90,10 +104,8 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
     private fun manageFavOnlyPresent(favStoreId: String): Single<StoreStatus> {
         return getStore(favStoreId).flatMap<StoreStatus> { favStore ->
             if (favStore.eCommerceIsAvailable()) {
-                saveToLocalStorageIfNecessary(favStore)
                 updateAccount(driveStoreId = favStoreId).andThen(Single.just(StorePresent(favStore)))
             } else {
-                saveToLocalStorageIfNecessary(favStore)
                 Single.just(StorePresent(favStore))
             }
 
@@ -102,7 +114,6 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
 
     private fun manageDriveOnlyPresent(driveStoreId: String): Single<StoreStatus> {
         return getStore(driveStoreId).flatMap<StoreStatus> { driveStore ->
-            saveToLocalStorageIfNecessary(driveStore)
             updateAccount(favStoreId = driveStoreId).andThen(Single.just(StorePresent(driveStore)))
         }
 

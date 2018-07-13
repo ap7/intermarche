@@ -29,6 +29,9 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
     //================================================
 
     companion object {
+
+        const val NEED_CART_CHANGED_NOTIFICATION = "NEED_CART_CONTENT_CHANGED_NOTIFICATION"
+        const val NEED_STORE_CHANGED = "NEED_STORE_CHANGED"
         private const val AUTH_REQUEST_CODE = 150
         private const val LEGACY_SIGN_IN_REQUEST_CODE = 250
 
@@ -44,7 +47,8 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
     private val signUpButton by bindView<LoadingButton>(R.id.sign_up_button)
     private val signUpDescription by bindView<TextView>(R.id.sign_up_description)
 
-    @Inject lateinit var viewModel: CheckoutAuthenticationViewModel
+    @Inject
+    lateinit var viewModel: CheckoutAuthenticationViewModel
 
     var disposables = CompositeDisposable()
 
@@ -103,17 +107,21 @@ class CheckoutAuthenticationActivity : BaseActivity(R.layout.authentication) {
     }
 
     private fun checkForStoreAndCartUpdates() {
-        disposables += viewModel.observeCartUpdates()
+        disposables += viewModel.observeShopOrCartUpdates()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .subscribe {
-                    finishAfterSuccessfulSignIn()
+                .subscribe { (hasCartChanged, isStorePresent) ->
+                    finishAfterSuccessfulSignIn(hasCartChanged, isStorePresent)
                 }
     }
 
-    private fun finishAfterSuccessfulSignIn() {
+    private fun finishAfterSuccessfulSignIn(hasCartChanged: Boolean, isStorePresent: Boolean) {
         signInButton.revertAnimation()
-        setResult(RESULT_OK)
+        setResult(RESULT_OK, Intent().apply {
+            putExtra(NEED_CART_CHANGED_NOTIFICATION, hasCartChanged)
+            putExtra(NEED_STORE_CHANGED, !isStorePresent)
+        })
         finish()
     }
+
 }

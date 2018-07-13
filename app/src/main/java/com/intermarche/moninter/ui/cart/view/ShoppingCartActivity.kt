@@ -33,6 +33,7 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog.OnDialogIn
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
+import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -57,27 +58,30 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         fun createIntent(source: Activity) = source.intentFor<ShoppingCartActivity>()
     }
 
-    @Inject lateinit var viewModel: ShoppingCartViewModel
-    @Inject lateinit var locale: Locale
-    @Inject lateinit var tagManager: TagManager
+    @Inject
+    lateinit var viewModel: ShoppingCartViewModel
+    @Inject
+    lateinit var locale: Locale
+    @Inject
+    lateinit var tagManager: TagManager
 
     private lateinit var androidResources: AndroidResources
 
     private val view by unsafeLazy {
         rootView.let {
             ShoppingCartView(FilledCartView(it.findViewById(R.id.filled_view),
-                                            { showQuantityPicker(it) },
-                                            ::onDeleteProduct,
-                                            ::showLoyaltyDialog,
-                                            ::replaceProduct),
-                             EmptyCartView(it,
-                                           { goTo(FavouriteActivity.createIntent(this)) }),
-                             NoEcommerceCartView(it,
-                                                 { goTo(StoreLocatorActivity.createIntent(this)) }),
-                             FooterCartView(it.findViewById(R.id.shopping_cart_footer),
-                                            actionNameResource = R.string.shopping_cart_footer_validate_action)
-                             { validateUserStatus() },
-                             onStateChange = { invalidateOptionsMenu() })
+                    { showQuantityPicker(it) },
+                    ::onDeleteProduct,
+                    ::showLoyaltyDialog,
+                    ::replaceProduct),
+                    EmptyCartView(it,
+                            { goTo(FavouriteActivity.createIntent(this)) }),
+                    NoEcommerceCartView(it,
+                            { goTo(StoreLocatorActivity.createIntent(this)) }),
+                    FooterCartView(it.findViewById(R.id.shopping_cart_footer),
+                            actionNameResource = R.string.shopping_cart_footer_validate_action)
+                    { validateUserStatus() },
+                    onStateChange = { invalidateOptionsMenu() })
         }
     }
 
@@ -100,12 +104,18 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         when (requestCode) {
             AUTH_REQUEST_CODE ->
                 if (resultCode == Activity.RESULT_OK) {
-                    // FIXME manage those cases
-//                    if (hasStoreChanged) {
-//                        showStoreChangedDialog()
-//                    } else {
-//                        if (hasCartContentChanged) showCartChangedDialog() else validateCart()
-//                    }
+
+                    data!!.let {
+                        val hasCartChanged = it.getBooleanExtra(CheckoutAuthenticationActivity.NEED_CART_CHANGED_NOTIFICATION, false)
+                        val hasToChangeStore = it.getBooleanExtra(CheckoutAuthenticationActivity.NEED_STORE_CHANGED, false)
+
+                        when {
+                            !hasToChangeStore && hasCartChanged -> showCartChangedDialog()
+                            !hasToChangeStore && !hasCartChanged -> validateCart()
+                        }
+
+                    }
+
                 }
 
             REPLACE_REQUEST_CODE -> {
@@ -115,8 +125,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                     view.scrollToProduct(newProduct.ean13)
                 }
                 displaySnackbar(messageResId = R.string.product_replace_success,
-                                duration = Snackbar.LENGTH_LONG,
-                                view = shopping_cart_snackbar_container)
+                        duration = Snackbar.LENGTH_LONG,
+                        view = shopping_cart_snackbar_container)
             }
 
             COMPLETE_FORM_REQUEST_CODE -> {
@@ -134,12 +144,13 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     override fun onResume() {
         super.onResume()
+
         disposables += viewModel.observeShoppingCart()
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { (shoppingCart, universes, eCommerceAvailable) ->
                     view.setData(shoppingCart,
-                                 universes,
-                                 eCommerceAvailable)
+                            universes,
+                            eCommerceAvailable)
 
                     if (shoppingCart.items.isEmpty()) tagManager.sendEmptyCartViewTag()
                 }
@@ -147,6 +158,11 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({}, { Timber.w(it, "Account sync failed") })
+
+        disposables += viewModel.observeStore()
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribeOn(ItmSchedulers.io())
+                .subscribe { handleStoreStatus(it) }
     }
 
     override fun onPause() {
@@ -232,15 +248,15 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     private fun showAccountCompletionFailedSnackBar() {
         displaySnackbar(view = shopping_cart_snackbar_container,
-                        messageResId = R.string.shopping_cart_account_completion_failed,
-                        actionResId = R.string.retry,
-                        duration = Snackbar.LENGTH_LONG) { startAccountCompletionFlow() }
+                messageResId = R.string.shopping_cart_account_completion_failed,
+                actionResId = R.string.retry,
+                duration = Snackbar.LENGTH_LONG) { startAccountCompletionFlow() }
     }
 
     private fun showCumbersomeSnackbar() {
         displaySnackbar(view = shopping_cart_snackbar_container,
-                        messageResId = R.string.shopping_cart_cumbersome_products_deleted,
-                        duration = Snackbar.LENGTH_LONG)
+                messageResId = R.string.shopping_cart_cumbersome_products_deleted,
+                duration = Snackbar.LENGTH_LONG)
 
     }
 
@@ -275,9 +291,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     private fun cancellableRemoveFromShoppingCart(product: Product, oldQuantity: Int) {
         viewModel.deleteFromShoppingCart(product)
         displaySnackbar(view = shopping_cart_snackbar_container,
-                        messageResId = R.string.shopping_cart_cancel_deletion_message,
-                        actionResId = R.string.shopping_cart_cancel_deletion_action,
-                        duration = Snackbar.LENGTH_LONG) {
+                messageResId = R.string.shopping_cart_cancel_deletion_message,
+                actionResId = R.string.shopping_cart_cancel_deletion_action,
+                duration = Snackbar.LENGTH_LONG) {
             viewModel.addOrUpdateToShoppingCart(product, oldQuantity)
 
         }
@@ -347,8 +363,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
             else -> {
                 val message = throwable.toCommonErrorStringRes()
                 displaySnackbar(view = shopping_cart_snackbar_container,
-                                messageResId = message,
-                                duration = Snackbar.LENGTH_SHORT)
+                        messageResId = message,
+                        duration = Snackbar.LENGTH_SHORT)
             }
         }
     }

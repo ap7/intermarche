@@ -7,8 +7,10 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.once
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mockito.verify
@@ -92,4 +94,6 @@ class SharedPrefUserLocalStoreRepositoryTest {
         // Then
         verify(gson, never()).fromJson<Store>(any<String>(), any(Store::class.java))
     }
+
+
 }

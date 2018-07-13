@@ -33,7 +33,7 @@ private fun showStoreLocatorDialog(supportFragmentManager: FragmentManager) {
 
 private fun showChooserDialog(supportFragmentManager: FragmentManager, storeStatus: UserShouldChooseBetween) {
     if (supportFragmentManager.findFragmentByTag(TAG_CHOOSER_DIALOG) == null) {
-        ChooseBetweenStoresDialogFragment.newInstance().show(supportFragmentManager, TAG_CHOOSER_DIALOG)
+        ChooseBetweenStoresDialogFragment.newInstance(storeStatus.stores).show(supportFragmentManager, TAG_CHOOSER_DIALOG)
     }
 }
 

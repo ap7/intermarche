@@ -4,6 +4,7 @@ import android.content.Context
 import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.support.v4.app.DialogFragment
+import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -20,9 +21,9 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
     companion object {
         private const val ARG_STORES = "ARG_STORES"
 
-        fun newInstance(vararg stores: Store) = ChooseBetweenStoresDialogFragment().apply {
+        fun newInstance( stores: List<Store>) = ChooseBetweenStoresDialogFragment().apply {
             arguments = Bundle().apply {
-                putParcelableArray(ARG_STORES, stores)
+                putParcelableArray(ARG_STORES, stores.toTypedArray())
             }
         }
     }
@@ -36,7 +37,8 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
      * ****************************************/
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        binding = DataBindingUtil.inflate(inflater, R.layout.store_status_choose_between, container, false)
+        val themedInflater = LayoutInflater.from(ContextThemeWrapper(context, R.style.AppTheme))
+        binding = DataBindingUtil.inflate(themedInflater, R.layout.store_status_choose_between, container, false)
         return binding.root
     }
 
@@ -47,6 +49,10 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
 
         val stores: Array<Store> = arguments.getParcelableArray(ARG_STORES) as Array<Store>
         viewModel = getViewModel { factory.supply(stores) }
+    }
+
+    override fun onActivityCreated(savedInstanceState: Bundle?) {
+        super.onActivityCreated(savedInstanceState)
         binding.model = viewModel
     }
 

@@ -40,6 +40,25 @@ class MappingTest {
     }
 
     @Test
+    fun should_map_order_placement_coupons_to_request() {
+        //given
+        val cartSnapshot = mock<LastSynchronizedShoppingCartJson>()
+        val shoppingCartJson = ShoppingCartJson(cartSnapshot, listOf())
+        val orderRequestExpected = OrderRequestJson(shoppingCartJson,
+                                                    storeId = "storeId",
+                                                    slotId = 1234,
+                                                    usingLoyalty = 0.0,
+                                                    smsInfos = OrderRequestJson.SmsInfosJson(true, "0712985212"),
+                                                    deliveryMethodId = Store.AccessMode.DRIVE.value,
+                                                    paymentOptionId = "BORNE",
+                                                    orderTypeId = "COMMANDE",
+                                                    useCoupons = true)
+        val orderPlacement = data.domain.orderPlacement.copy(useCoupons = true)
+        //then
+        Truth.assertThat(orderPlacement.toJson(cartSnapshot)).isEqualTo(orderRequestExpected)
+    }
+
+    @Test
     fun should_map_order_placement_with_null_values_to_request() {
         //given
         val cartSnapshot = mock<LastSynchronizedShoppingCartJson>()

@@ -21,6 +21,7 @@ internal fun OrderPlacement.toJson(shoppingCart: LastSynchronizedShoppingCartJso
         orderTypeId = orderTypeId,
         paymentCard = paymentCard?.toJson(),
         dicsountCode = discountCode,
+        useCoupons = useCoupons,
         usingLoyalty = usingLoyalty)
 
 internal fun OrderPlacement.SmsInfos.toJson(): OrderRequestJson.SmsInfosJson? = if (optin) OrderRequestJson.SmsInfosJson(optin = optin, phoneNumber = phoneNumber) else null

@@ -630,7 +630,7 @@ class CheckoutViewModelTest {
         viewModel.form.pickedDeliveryMethod = deliveryMethod
 
         val orderExpected = OrderPlacement(storeId = store.id,
-                                           usedCreditNote = false,
+                                           useCoupons = false,
                                            acceptsSubstitution = false,
                                            slotId = 1234,
                                            smsInfos = OrderPlacement.SmsInfos(optin = true, phoneNumber = "0712985212"),
@@ -669,7 +669,7 @@ class CheckoutViewModelTest {
         viewModel.form.pickedDeliveryMethod = deliveryMethod
 
         val orderExpected = OrderPlacement(storeId = store.id,
-                                           usedCreditNote = false,
+                                           useCoupons = false,
                                            acceptsSubstitution = false,
                                            slotId = 1234,
                                            smsInfos = OrderPlacement.SmsInfos(optin = true, phoneNumber = "0712985212"),
@@ -727,7 +727,7 @@ class CheckoutViewModelTest {
         viewModel.form.paymentCard = PaymentCard.CB
 
         val orderExpected = OrderPlacement(storeId = store.id,
-                                           usedCreditNote = false,
+                                           useCoupons = false,
                                            acceptsSubstitution = false,
                                            slotId = 1234,
                                            smsInfos = OrderPlacement.SmsInfos(optin = true, phoneNumber = "0712985212"),

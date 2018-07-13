@@ -112,8 +112,6 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     // Operations
     //================================================
 
-//    private val store = userProfile.getDriveStore()
-
     fun observeDriveStore(): Single<Store> = storesManager.getStoreOrError()
 
     fun observePlacingOrder(): Completable {
@@ -260,7 +258,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
             usingLoyalty = cashbackAmount,
             discountCode = currentBenefitCode?.code,
             paymentCard = paymentCard,
-            usedCreditNote = useCoupons)
+            useCoupons = useCoupons)
 
     //TODO: Test
     private fun computeReductions() = cashbackAmount + (currentBenefitCode?.reductionAmount()

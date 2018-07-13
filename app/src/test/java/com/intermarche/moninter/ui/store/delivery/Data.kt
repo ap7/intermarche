@@ -233,7 +233,7 @@ class Data {
         val smsInfos = OrderPlacement.SmsInfos(optin = true, phoneNumber = "0712985212")
 
         val orderPlacement = OrderPlacement(storeId = "storeId",
-                                            usedCreditNote = false,
+                                            useCoupons = false,
                                             acceptsSubstitution = false,
                                             slotId = 1234,
                                             smsInfos = smsInfos,

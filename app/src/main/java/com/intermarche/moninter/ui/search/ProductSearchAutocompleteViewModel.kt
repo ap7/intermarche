@@ -49,7 +49,11 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
             currentTermsBehavior.onNext(value)
         }
 
-    fun getDecorations(context: Context): Collection<ItemDecoration> = listOf(DividerItemDecoration(context, VERTICAL))
+    fun getDecorations(context: Context): Collection<ItemDecoration> = listOf(
+            DividerItemDecoration(context, VERTICAL).apply {
+                setDrawable(context.getDrawable(R.drawable.recyclerview_horizontal_divider))
+            }
+    )
 
     /* *********************************************
      * Internal
@@ -95,7 +99,7 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
     private val currentTermsBehavior = BehaviorSubject.createDefault<String>("")
 
     private fun completeOnTermsChange() {
-        currentTermsBehavior
+        compositeDisposable += currentTermsBehavior
                 .debounce(500, MILLISECONDS)
                 .subscribeOn(ItmSchedulers.io())
                 .doOnNext { isLoading.set(true) }
@@ -128,6 +132,7 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
         listener?.onSuggestionChosen(suggestion)
     }
 }
+
 
 /**
  * Unit suggestion

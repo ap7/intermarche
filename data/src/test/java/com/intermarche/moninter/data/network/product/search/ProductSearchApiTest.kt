@@ -74,7 +74,8 @@ class ProductSearchApiTest {
                                                      universeId = 12,
                                                      shelveId = 15,
                                                      familyId = 18,
-                                                     pictograms = listOf(ProductJson.PictogramJson(9443, 6, "Qualite", "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg", 1, "produit Bio"))
+                                                     pictograms = listOf(ProductJson.PictogramJson(9443, 6, "Qualite", "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg", 1, "produit Bio")),
+                                                     isAvailableInStore = true
                     )
                 }.assertComplete()
     }
@@ -125,7 +126,9 @@ class ProductSearchApiTest {
                             universeId = 262,
                             shelveId = 15,
                             familyId = 18,
-                            pictograms = listOf(ProductJson.PictogramJson(7636, 10, "Type de stockage", "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/9617.png", 1, "A conserver au congélateur")))
+                            pictograms = listOf(ProductJson.PictogramJson(7636, 10, "Type de stockage", "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/9617.png", 1, "A conserver au congélateur")),
+                            isAvailableInStore = true
+                    )
 
                 }
                 .assertComplete()

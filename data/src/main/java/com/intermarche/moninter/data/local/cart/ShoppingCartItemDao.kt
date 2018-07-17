@@ -33,6 +33,7 @@ abstract class ShoppingCartItemDao {
                    "product.universe_id AS universeId, " +
                    "product.shelve_id AS shelveId, " +
                    "product.family_id AS familyId, " +
+                   "product.is_available_Store AS isAvailableInStore, " +
                    "sci_shopping_cart_item.quantity AS shoppingCartQuantity " +
                    "FROM product, sci_shopping_cart_item " +
                    "WHERE product.product_id = sci_shopping_cart_item.product_id")
@@ -71,5 +72,6 @@ abstract class ShoppingCartItemDao {
                                    val universeId: Int,
                                    val shelveId: Int,
                                    val familyId: Int,
-                                   val shoppingCartQuantity: Int)
+                                   val shoppingCartQuantity: Int,
+                                   val isAvailableInStore: Boolean)
 }

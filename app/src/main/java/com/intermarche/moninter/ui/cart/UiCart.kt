@@ -39,7 +39,8 @@ data class UiCartItem(val cartItem: Item,
                       val totalInitialPrice: Spannable?,
                       val volume: String?,
                       val benefit: UiBenefit?,
-                      val isAvailable: Boolean) : MixedDelegate.Item {
+                      val isAvailable: Boolean,
+                      val isAvailableInStore: Boolean) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_item
 }
 
@@ -83,7 +84,8 @@ fun Item.toUiCartItem(locale: Locale,
                                                                                totalInitialPrice = decoratePriceBeforeDiscount(locale, currency),
                                                                                volume = product.toVolumeLabel(locale),
                                                                                benefit = product.benefit?.toUiBenefit(resources, locale, currency),
-                                                                               isAvailable = isAvailable)
+                                                                               isAvailable = isAvailable, //don't have Stock
+                                                                               isAvailableInStore = product.isAvailableInStore) //is not present in pdv
 
 fun ShoppingCart.Item.decoratePrice(resources: AndroidResources, locale: Locale, currency: Currency): Spannable {
     return decoratePrice(price, locale, currency, resources, product)

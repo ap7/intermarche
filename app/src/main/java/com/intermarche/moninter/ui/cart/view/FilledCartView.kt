@@ -107,7 +107,8 @@ class FilledCartView(private val view: RecyclerView,
 internal fun processList(shoppingCart: UiCart,
                          universes: List<UiUniverse>,
                          context: Context): List<Item> {
-    shoppingCart.items.partition { it.isAvailable }.let { (available, notAvailable) ->
+
+    shoppingCart.items.filter { it.isAvailableInStore }.partition { it.isAvailable }.let { (available, notAvailable) ->
 
         val universeById = universes.associateBy { it.id }
         val availableItems: Map<UiUniverse?, List<UiCartItem>> = available.groupBy {

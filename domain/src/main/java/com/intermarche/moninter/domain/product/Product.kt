@@ -27,7 +27,8 @@ data class Product(
         val shelveId: Int,
         val familyId: Int,
         val pictograms: List<Pictogram>,
-        val universeId: Int) : Parcelable {
+        val universeId: Int,
+        val isAvailableInStore: Boolean) : Parcelable {
 
     @IgnoredOnParcel
     @Transient
@@ -51,14 +52,14 @@ data class Product(
                                  val type: String) : Parcelable
 
     @Parcelize
-    data class Pictogram( val id: Int,
-                          val idCategory: Int,
-                          val labelCategory: String,
-                          val imageUrl: String,
-                          val idZone: Int,
-                          val tooltip: String ) : Parcelable{
+    data class Pictogram(val id: Int,
+                         val idCategory: Int,
+                         val labelCategory: String,
+                         val imageUrl: String,
+                         val idZone: Int,
+                         val tooltip: String) : Parcelable {
 
-        enum class categoryType(val id :Int){
+        enum class categoryType(val id: Int) {
             QUALITY(6)
         }
     }

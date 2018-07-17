@@ -25,7 +25,8 @@ data class ProductJson(
         @SerializedName("idRayon") val shelveId: Int,
         @SerializedName("idFamille") val familyId: Int,
         @SerializedName("pictogrammes") val pictograms: List<PictogramJson>?,
-        @SerializedName("idUnivers") val universeId: Int) {
+        @SerializedName("idUnivers") val universeId: Int,
+        @SerializedName("dispoCataloguePdv") val isAvailableInStore: Boolean) {
 
     data class ProductTypeJson(val code: String, val value: String)
     data class UnitSalesPriceTypeJson(val code: String? = null, val value: String)

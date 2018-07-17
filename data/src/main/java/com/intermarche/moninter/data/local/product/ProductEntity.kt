@@ -24,4 +24,5 @@ data class ProductEntity(
         @ColumnInfo(name = "is_cumbersome") val isCumbersome: Boolean,
         @ColumnInfo(name = "universe_id") val universeId: Int,
         @ColumnInfo(name = "shelve_id") val shelveId: Int,
-        @ColumnInfo(name = "family_id") val familyId: Int)
+        @ColumnInfo(name = "family_id") val familyId: Int,
+        @ColumnInfo(name = "is_available_store") val isAvailableInStore: Boolean)

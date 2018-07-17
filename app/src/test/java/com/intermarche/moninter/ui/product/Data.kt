@@ -33,7 +33,8 @@ class Data {
                               universeId = 12,
                               pictograms = emptyList(),
                               familyId = 1,
-                              shelveId = 35)
+                              shelveId = 35,
+                              isAvailableInStore = true)
 
         val productDetails = ProductDetails(
                 ProductInfo(

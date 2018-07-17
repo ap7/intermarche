@@ -42,6 +42,7 @@
       "nbProduitBri": 0,
       "typeVenteFlash": 0,
       "ac": false,
+      "dispoCataloguePdv": true,
       "stock": 999999,
       "favori": false,
       "precommande": false,
@@ -52,7 +53,7 @@
         {
           "idPicto": 9443,
           "idCategorie": 6,
-          "libelleCategorie":"Qualite",
+          "libelleCategorie": "Qualite",
           "image": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",
           "idZone": 1,
           "infoBulle": "produit Bio"

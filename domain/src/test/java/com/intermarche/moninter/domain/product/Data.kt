@@ -16,8 +16,8 @@ class Data {
     val prospectusBenefit = ProspectusBenefit(4, ZonedDateTime.now())
     val benefitList1 = listOf(amountLoyaltyCardBenefit)
 
-    val qualityPictogram = Product.Pictogram(10946,  6, "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",1,"100% Lait Français")
-    val notQualityPictogram = Product.Pictogram(11377,  26, "Capacité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",1,"")
+    val qualityPictogram = Product.Pictogram(10946, 6, "Qualité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png", 1, "100% Lait Français")
+    val notQualityPictogram = Product.Pictogram(11377, 26, "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png", 1, "")
 
 
     val puProduct = Product(ean13 = "3571492480009",
@@ -40,7 +40,8 @@ class Data {
                             universeId = 12,
                             shelveId = 15,
                             familyId = 18,
-                            pictograms = listOf(qualityPictogram, notQualityPictogram))
+                            pictograms = listOf(qualityPictogram, notQualityPictogram),
+                            isAvailableInStore = true)
 
     val pviProduct = Product(ean13 = "3571492480010",
                              brand = null,
@@ -62,5 +63,6 @@ class Data {
                              universeId = 12,
                              shelveId = 15,
                              familyId = 18,
+                             isAvailableInStore = true,
                              pictograms = listOf(qualityPictogram, notQualityPictogram))
 }

@@ -23,6 +23,7 @@
         "prix": 0.79,
         "prixKg": 0.79,
         "prixBarre": 0.0,
+        "dispoCataloguePdv": true,
         "stock": 4000,
         "images": [
           "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/CDC468EC5CD0ED83B4A164FCAC6D9A27.jpg"
@@ -31,19 +32,18 @@
         "idUnivers": 12,
         "idRayon": 15,
         "idFamille": 18,
-        "pictogrammes":[
+        "pictogrammes": [
           {
-            "idPicto":9443,
-            "idCategorie":6,
-            "libelleCategorie":"",
-            "image":"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",
-            "idZone":1,
-            "infoBulle":"produit Bio"
+            "idPicto": 9443,
+            "idCategorie": 6,
+            "libelleCategorie": "",
+            "image": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",
+            "idZone": 1,
+            "infoBulle": "produit Bio"
           }
         ]
       },
       "quantity": 4
-
     },
     {
       "product": {
@@ -67,6 +67,7 @@
         "prix": 2,
         "prixKg": 2,
         "prixBarre": 0.0,
+        "dispoCataloguePdv": true,
         "stock": 344,
         "images": [
           "http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/B148ADF4D74D395AE3F3ACF20B05F394.jpg"
@@ -75,19 +76,18 @@
         "idUnivers": 13,
         "idRayon": 15,
         "idFamille": 18,
-        "pictogrammes":[
+        "pictogrammes": [
           {
-            "idPicto":9443,
-            "idCategorie":6,
-            "libelleCategorie":"",
-            "image":"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",
-            "idZone":1,
-            "infoBulle":"produit Bio"
+            "idPicto": 9443,
+            "idCategorie": 6,
+            "libelleCategorie": "",
+            "image": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg",
+            "idZone": 1,
+            "infoBulle": "produit Bio"
           }
         ]
       },
       "quantity": 1
-
     }
   ],
   "valorisation": {

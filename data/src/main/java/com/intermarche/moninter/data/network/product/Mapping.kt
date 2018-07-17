@@ -28,7 +28,7 @@ internal fun ProductJson.toProduct(): Product {
     val hasUnitDiscount = benefits.isNotEmpty() && benefits.all { it.isDiscount && (it as Discount).unitAmount != null }
     val initialPrice = if (hasUnitDiscount) strikethroughPrice!! else price
 
-    val pictogram = pictograms?.map{ it.toPictogram()}.orEmpty()
+    val pictogram = pictograms?.map { it.toPictogram() }.orEmpty()
 
     val productType = type.toType()
     val quantityIncrement = if (productType != PVI) 1 else pviIncrement
@@ -53,7 +53,8 @@ internal fun ProductJson.toProduct(): Product {
                    shelveId = shelveId,
                    familyId = familyId,
                    isCumbersome = isDrive24Compatible?.let { !isDrive24Compatible } ?: false,
-                   pictograms = pictogram)
+                   pictograms = pictogram,
+                   isAvailableInStore = isAvailableInStore)
 
 }
 
@@ -67,11 +68,11 @@ internal fun ProductJson.ProductTypeJson.toType() = when (code) {
 }
 
 internal fun ProductJson.PictogramJson.toPictogram() = Product.Pictogram(id = idPicto,
-                                                                        idCategory = idCategory,
-                                                                        labelCategory = labelCategory,
-                                                                        imageUrl = imageUrl,
-                                                                        idZone = idZone,
-                                                                        tooltip =  tooltip)
+                                                                         idCategory = idCategory,
+                                                                         labelCategory = labelCategory,
+                                                                         imageUrl = imageUrl,
+                                                                         idZone = idZone,
+                                                                         tooltip = tooltip)
 
 internal fun ProductJson.BenefitJson.toBenefit(productPrice: Double) = when (category) {
     BENEFIT_CATEGORY_IMMEDIATE_REDUCTION -> toImmediateReduction(productPrice)

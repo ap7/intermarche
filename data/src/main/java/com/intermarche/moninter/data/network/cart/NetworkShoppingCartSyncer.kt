@@ -56,7 +56,7 @@ class NetworkShoppingCartSyncer(private val shoppingCartApi: ShoppingCartApi,
             triggerSyncSubject.onNext(IdleEvent)
         }
 
-        val valorize = false // (events.needsValorization || triggerSyncEvent is AppLifecycleSyncer.Event.ShoppingCartOpening)
+        val valorize = (events.needsValorization || triggerSyncEvent is AppLifecycleSyncer.Event.ShoppingCartOpening)
         val items = synchronizedItemsSubject.value
         return shoppingCartApi.synchronize(ShoppingCartSynchronizeRequestJson(items.toJson(),
                                                                               events.map { it.toJson() },

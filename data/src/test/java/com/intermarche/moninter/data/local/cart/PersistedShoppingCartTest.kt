@@ -176,6 +176,7 @@ private fun newProduct(ean: Int = 1): Product {
                    universeId = 12,
                    shelveId = 15,
                    familyId = 18,
-                   pictograms = emptyList()
-            )
+                   pictograms = emptyList(),
+                   isAvailableInStore = true
+    )
 }

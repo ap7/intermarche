@@ -29,8 +29,8 @@ class Data {
         val unitBundleDiscount = ProductJson.BenefitJson("LV", "UNITE", 1.0, 2.5, expirationDate, 3, 12)
         val prospectusBenefit = ProductJson.BenefitJson("PROSPECTUS", "", 0.0, 0.0, expirationDate, null, 4)
 
-        val qualityPictogram = ProductJson.PictogramJson(10946,  6, "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",1,"100% Lait Français")
-        val pictogram = ProductJson.PictogramJson(11377,  26, "Capacité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",1,"")
+        val qualityPictogram = ProductJson.PictogramJson(10946, 6, "Qualité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png", 1, "100% Lait Français")
+        val pictogram = ProductJson.PictogramJson(11377, 26, "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png", 1, "")
 
         val product = ProductJson(ean13 = "3571492480009",
                                   productId = "3571492480009",
@@ -54,7 +54,8 @@ class Data {
                                   universeId = 12,
                                   pictograms = listOf(qualityPictogram, pictogram),
                                   shelveId = 15,
-                                  familyId = 18)
+                                  familyId = 18,
+                                  isAvailableInStore = true)
     }
 
     class Domain {
@@ -68,8 +69,8 @@ class Data {
         val unitBundleDiscount = BundleDiscount(BundleDiscount.Type.UNIT, 1.0, 2.5, 3, 4, expirationDate)
         val prospectusBenefit = ProspectusBenefit(4, expirationDate)
 
-        val qualityPictogram = Product.Pictogram(10946,  6, "Qualité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",1,"100% Lait Français")
-        val pictogram = Product.Pictogram(11377,  26, "Capacité","http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",1,"")
+        val qualityPictogram = Product.Pictogram(10946, 6, "Qualité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png", 1, "100% Lait Français")
+        val pictogram = Product.Pictogram(11377, 26, "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png", 1, "")
 
 
         val puProduct = Product(ean13 = "3571492480009",
@@ -92,7 +93,8 @@ class Data {
                                 universeId = 12,
                                 pictograms = listOf(qualityPictogram, pictogram),
                                 shelveId = 15,
-                                familyId = 18)
+                                familyId = 18,
+                                isAvailableInStore = true)
 
 
         val pviProduct = Product(ean13 = "3571492480010",
@@ -115,7 +117,8 @@ class Data {
                                  universeId = 12,
                                  shelveId = 15,
                                  familyId = 18,
-                                 pictograms = listOf(qualityPictogram,pictogram))
+                                 pictograms = listOf(qualityPictogram, pictogram),
+                                 isAvailableInStore = true)
     }
 }
 

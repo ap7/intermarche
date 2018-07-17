@@ -1,777 +1,778 @@
 {
-  "id":"PROMOTIONS",
-  "titre":"Toutes nos promotions",
-  "rubriques":[
+  "id": "PROMOTIONS",
+  "titre": "Toutes nos promotions",
+  "rubriques": [
     {
-      "id":"-1",
-      "libelle":"Tous"
+      "id": "-1",
+      "libelle": "Tous"
     },
     {
-      "id":"2875",
-      "libelle":"Beauté & hygiène"
+      "id": "2875",
+      "libelle": "Beauté & hygiène"
     },
     {
-      "id":"159",
-      "libelle":"Boissons"
+      "id": "159",
+      "libelle": "Boissons"
     },
     {
-      "id":"2215",
-      "libelle":"Entretien"
+      "id": "2215",
+      "libelle": "Entretien"
     },
     {
-      "id":"2217",
-      "libelle":"Mon marché frais"
+      "id": "2217",
+      "libelle": "Mon marché frais"
     }
   ],
-  "produits":[
+  "produits": [
     {
-      "idProduit":"1111000000008",
-      "produitEan13":"1111000000008",
-      "typeProduit":{
-        "code":"PU",
-        "value":"Pièce unitaire"
+      "idProduit": "1111000000008",
+      "produitEan13": "1111000000008",
+      "typeProduit": {
+        "code": "PU",
+        "value": "Pièce unitaire"
       },
-      "unitePrixVente":{
-        "value":"€/Pièce"
+      "unitePrixVente": {
+        "value": "€/Pièce"
       },
-      "pviIncrement":1,
-      "capacite":null,
-      "qteMaxPanier":3,
-      "marque":"Paquito",
-      "libelle":"Lv hétérogène peu de coupon - 1111000000008 - Paquito",
-      "conditionnement":"Le lot",
-      "prix":6.3100,
-      "images":[
+      "pviIncrement": 1,
+      "capacite": null,
+      "qteMaxPanier": 3,
+      "marque": "Paquito",
+      "libelle": "Lv hétérogène peu de coupon - 1111000000008 - Paquito",
+      "conditionnement": "Le lot",
+      "prix": 6.3100,
+      "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/DDD979BD7DEE818CA05BAF8C3A4B76FD.jpg"
       ],
-      "privateData":"{\"nfProductId\":102778}",
-      "prixBarre":7.4100,
-      "prixKg":6.3100,
-      "stock":999999,
-      "favori":false,
-      "precommande":false,
-      "collectorPartenaire":false,
-      "libelleVignette":null,
-      "vignetteCollector":0,
-      "pictoCollector":null,
-      "origine":null,
-      "grammage":null,
-      "pictogrammes":[
+      "privateData": "{\"nfProductId\":102778}",
+      "prixBarre": 7.4100,
+      "prixKg": 6.3100,
+      "dispoCataloguePdv": true,
+      "stock": 999999,
+      "favori": false,
+      "precommande": false,
+      "collectorPartenaire": false,
+      "libelleVignette": null,
+      "vignetteCollector": 0,
+      "pictoCollector": null,
+      "origine": null,
+      "grammage": null,
+      "pictogrammes": [
         {
-          "idPicto":10946,
-          "idCategorie":6,
-          "libelleCategorie":"Qualité",
-          "image":"http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
-          "idZone":1,
-          "infoBulle":"100% Lait Français"
+          "idPicto": 10946,
+          "idCategorie": 6,
+          "libelleCategorie": "Qualité",
+          "image": "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/13525.png",
+          "idZone": 1,
+          "infoBulle": "100% Lait Français"
         },
         {
-          "idPicto":11377,
-          "idCategorie":26,
-          "libelleCategorie":"Capacité",
-          "image":"http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
-          "idZone":1,
-          "infoBulle":""
+          "idPicto": 11377,
+          "idCategorie": 26,
+          "libelleCategorie": "Capacité",
+          "image": "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
+          "idZone": 1,
+          "infoBulle": ""
         }
       ],
-      "avantages":[
+      "avantages": [
         {
-          "id":null,
-          "dateFin":1577919599,
-          "remise":1.1000,
-          "maxDeclenchement":3,
-          "dateDebut":1451602800,
-          "categorie":"RI",
-          "type":"DEVISE"
+          "id": null,
+          "dateFin": 1577919599,
+          "remise": 1.1000,
+          "maxDeclenchement": 3,
+          "dateDebut": 1451602800,
+          "categorie": "RI",
+          "type": "DEVISE"
         }
       ],
-      "poidsMinimum":0,
-      "idUnivers":159,
-      "idRayon":15,
-      "idFamille":18,
-      "idSousFamille":1840,
-      "compatibleConsigne":true,
-      "titreCategorie":null
+      "poidsMinimum": 0,
+      "idUnivers": 159,
+      "idRayon": 15,
+      "idFamille": 18,
+      "idSousFamille": 1840,
+      "compatibleConsigne": true,
+      "titreCategorie": null
     },
     {
-      "idProduit":"1111000000008",
-      "produitEan13":"1111000000008",
-      "typeProduit":{
-        "code":"PU",
-        "value":"Pièce unitaire"
+      "idProduit": "1111000000008",
+      "produitEan13": "1111000000008",
+      "typeProduit": {
+        "code": "PU",
+        "value": "Pièce unitaire"
       },
-      "unitePrixVente":{
-        "value":"€/Pièce"
+      "unitePrixVente": {
+        "value": "€/Pièce"
       },
-      "pviIncrement":1,
-      "capacite":null,
-      "qteMaxPanier":3,
-      "marque":"Paquito",
-      "libelle":"Lv hétérogène peu de coupon - 1111000000008 - Paquito",
-      "conditionnement":"Le lot",
-      "prix":6.3100,
-      "images":[
+      "pviIncrement": 1,
+      "capacite": null,
+      "qteMaxPanier": 3,
+      "marque": "Paquito",
+      "libelle": "Lv hétérogène peu de coupon - 1111000000008 - Paquito",
+      "conditionnement": "Le lot",
+      "prix": 6.3100,
+      "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/DDD979BD7DEE818CA05BAF8C3A4B76FD.jpg"
       ],
-      "privateData":"{\"nfProductId\":102778}",
-      "prixBarre":7.4100,
-      "prixKg":6.3100,
-      "stock":999999,
-      "favori":false,
-      "precommande":false,
-      "collectorPartenaire":false,
-      "libelleVignette":null,
-      "vignetteCollector":0,
-      "pictoCollector":null,
-      "origine":null,
-      "grammage":null,
-      "pictogrammes":[
+      "privateData": "{\"nfProductId\":102778}",
+      "prixBarre": 7.4100,
+      "prixKg": 6.3100,
+      "stock": 999999,
+      "favori": false,
+      "precommande": false,
+      "collectorPartenaire": false,
+      "libelleVignette": null,
+      "vignetteCollector": 0,
+      "pictoCollector": null,
+      "origine": null,
+      "grammage": null,
+      "pictogrammes": [
         {
-          "idPicto":9575,
-          "idCategorie":7,
-          "libelleCategorie":"Avantages !",
-          "image":"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
-          "idZone":4,
-          "infoBulle":"Nouveauté"
+          "idPicto": 9575,
+          "idCategorie": 7,
+          "libelleCategorie": "Avantages !",
+          "image": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
+          "idZone": 4,
+          "infoBulle": "Nouveauté"
         }
       ],
-      "avantages":[
+      "avantages": [
         {
-          "id":null,
-          "dateFin":1577919599.999999999,
-          "remise":1.1000,
-          "maxDeclenchement":3,
-          "dateDebut":1451602800.000000000,
-          "categorie":"RI",
-          "type":"DEVISE"
+          "id": null,
+          "dateFin": 1577919599.999999999,
+          "remise": 1.1000,
+          "maxDeclenchement": 3,
+          "dateDebut": 1451602800.000000000,
+          "categorie": "RI",
+          "type": "DEVISE"
         }
       ],
-      "poidsMinimum":0,
-      "idUnivers":159,
-      "idRayon":2221,
-      "idFamille":165,
-      "idSousFamille":1840,
-      "compatibleConsigne":true,
-      "titreCategorie":null
+      "poidsMinimum": 0,
+      "idUnivers": 159,
+      "idRayon": 2221,
+      "idFamille": 165,
+      "idSousFamille": 1840,
+      "compatibleConsigne": true,
+      "titreCategorie": null
     },
     {
-      "idProduit":"1111000000039",
-      "produitEan13":"1111000000039",
-      "typeProduit":{
-        "code":"PUV",
-        "value":"Pièce avec volume"
+      "idProduit": "1111000000039",
+      "produitEan13": "1111000000039",
+      "typeProduit": {
+        "code": "PUV",
+        "value": "Pièce avec volume"
       },
-      "unitePrixVente":{
-        "value":"€/L"
+      "unitePrixVente": {
+        "value": "€/L"
       },
-      "pviIncrement":1,
-      "capacite":1000,
-      "qteMaxPanier":3,
-      "marque":"Adélie",
-      "libelle":"Lv hétérogène identique off - 1111000000039 - Adélie",
-      "conditionnement":"Le lot",
-      "prix":6.2900,
-      "images":[
+      "pviIncrement": 1,
+      "capacite": 1000,
+      "qteMaxPanier": 3,
+      "marque": "Adélie",
+      "libelle": "Lv hétérogène identique off - 1111000000039 - Adélie",
+      "conditionnement": "Le lot",
+      "prix": 6.2900,
+      "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/13FFAC027F8F311E8F12BF6B74B5034A.jpg"
       ],
-      "privateData":"{\"nfProductId\":102784}",
-      "prixBarre":7.2900,
-      "prixKg":6.2900,
-      "stock":999999,
-      "favori":false,
-      "precommande":false,
-      "collectorPartenaire":false,
-      "libelleVignette":null,
-      "vignetteCollector":0,
-      "pictoCollector":null,
-      "origine":null,
-      "grammage":null,
-      "pictogrammes":[
+      "privateData": "{\"nfProductId\":102784}",
+      "prixBarre": 7.2900,
+      "prixKg": 6.2900,
+      "stock": 999999,
+      "favori": false,
+      "precommande": false,
+      "collectorPartenaire": false,
+      "libelleVignette": null,
+      "vignetteCollector": 0,
+      "pictoCollector": null,
+      "origine": null,
+      "grammage": null,
+      "pictogrammes": [
         {
-          "idPicto":9575,
-          "idCategorie":7,
-          "libelleCategorie":"Avantages !",
-          "image":"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
-          "idZone":4,
-          "infoBulle":"Nouveauté"
+          "idPicto": 9575,
+          "idCategorie": 7,
+          "libelleCategorie": "Avantages !",
+          "image": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
+          "idZone": 4,
+          "infoBulle": "Nouveauté"
         }
       ],
-      "avantages":[
+      "avantages": [
         {
-          "id":null,
-          "dateFin":1577919599.999999999,
-          "remise":1.0000,
-          "maxDeclenchement":3,
-          "dateDebut":1451602800.000000000,
-          "categorie":"RI",
-          "type":"DEVISE"
+          "id": null,
+          "dateFin": 1577919599.999999999,
+          "remise": 1.0000,
+          "maxDeclenchement": 3,
+          "dateDebut": 1451602800.000000000,
+          "categorie": "RI",
+          "type": "DEVISE"
         }
       ],
-      "poidsMinimum":1571,
-      "idUnivers":159,
-      "idRayon":2220,
-      "idFamille":163,
-      "idSousFamille":1892,
-      "compatibleConsigne":true,
-      "titreCategorie":null
+      "poidsMinimum": 1571,
+      "idUnivers": 159,
+      "idRayon": 2220,
+      "idFamille": 163,
+      "idSousFamille": 1892,
+      "compatibleConsigne": true,
+      "titreCategorie": null
     },
     {
-      "idProduit":"3000000000005",
-      "produitEan13":"3000000000005",
-      "typeProduit":{
-        "code":"PU",
-        "value":"Pièce unitaire"
+      "idProduit": "3000000000005",
+      "produitEan13": "3000000000005",
+      "typeProduit": {
+        "code": "PU",
+        "value": "Pièce unitaire"
       },
-      "unitePrixVente":{
-        "value":"€/Pièce"
+      "unitePrixVente": {
+        "value": "€/Pièce"
       },
-      "pviIncrement":1,
-      "capacite":null,
-      "qteMaxPanier":3,
-      "marque":"Apta",
-      "libelle":"Lv hétérogène double EAN - 3000000000005 - Apta",
-      "conditionnement":"Le lot",
-      "prix":3.8600,
-      "images":[
+      "pviIncrement": 1,
+      "capacite": null,
+      "qteMaxPanier": 3,
+      "marque": "Apta",
+      "libelle": "Lv hétérogène double EAN - 3000000000005 - Apta",
+      "conditionnement": "Le lot",
+      "prix": 3.8600,
+      "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/9350A18C7AD6A414D8FE623FE026BEC8.jpg"
       ],
-      "privateData":"{\"nfProductId\":102775}",
-      "prixBarre":4.7100,
-      "prixKg":3.8600,
-      "stock":999999,
-      "favori":false,
-      "precommande":false,
-      "collectorPartenaire":false,
-      "libelleVignette":null,
-      "vignetteCollector":0,
-      "pictoCollector":null,
-      "origine":null,
-      "grammage":null,
-      "pictogrammes":[
+      "privateData": "{\"nfProductId\":102775}",
+      "prixBarre": 4.7100,
+      "prixKg": 3.8600,
+      "stock": 999999,
+      "favori": false,
+      "precommande": false,
+      "collectorPartenaire": false,
+      "libelleVignette": null,
+      "vignetteCollector": 0,
+      "pictoCollector": null,
+      "origine": null,
+      "grammage": null,
+      "pictogrammes": [
         {
-          "idPicto":9575,
-          "idCategorie":7,
-          "libelleCategorie":"Avantages !",
-          "image":"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
-          "idZone":4,
-          "infoBulle":"Nouveauté"
+          "idPicto": 9575,
+          "idCategorie": 7,
+          "libelleCategorie": "Avantages !",
+          "image": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
+          "idZone": 4,
+          "infoBulle": "Nouveauté"
         }
       ],
-      "avantages":[
+      "avantages": [
         {
-          "id":null,
-          "dateFin":1577919599.999999999,
-          "remise":0.8500,
-          "maxDeclenchement":3,
-          "dateDebut":1451602800.000000000,
-          "categorie":"RI",
-          "type":"DEVISE"
+          "id": null,
+          "dateFin": 1577919599.999999999,
+          "remise": 0.8500,
+          "maxDeclenchement": 3,
+          "dateDebut": 1451602800.000000000,
+          "categorie": "RI",
+          "type": "DEVISE"
         },
         {
-          "id":null,
-          "dateFin":1577919599.999999999,
-          "categorie":"VENTE_FLASH",
-          "type":"CHAQUE_JOUR",
-          "heureDebut":null,
-          "heureFin":null
+          "id": null,
+          "dateFin": 1577919599.999999999,
+          "categorie": "VENTE_FLASH",
+          "type": "CHAQUE_JOUR",
+          "heureDebut": null,
+          "heureFin": null
         }
       ],
-      "poidsMinimum":0,
-      "idUnivers":2215,
-      "idRayon":3524,
-      "idFamille":3525,
-      "idSousFamille":0,
-      "compatibleConsigne":true,
-      "titreCategorie":null
+      "poidsMinimum": 0,
+      "idUnivers": 2215,
+      "idRayon": 3524,
+      "idFamille": 3525,
+      "idSousFamille": 0,
+      "compatibleConsigne": true,
+      "titreCategorie": null
     },
     {
-      "idProduit":"1111000000030",
-      "produitEan13":"1111000000030",
-      "typeProduit":{
-        "code":"PUV",
-        "value":"Pièce avec volume"
+      "idProduit": "1111000000030",
+      "produitEan13": "1111000000030",
+      "typeProduit": {
+        "code": "PUV",
+        "value": "Pièce avec volume"
       },
-      "unitePrixVente":{
-        "value":"€/L"
+      "unitePrixVente": {
+        "value": "€/L"
       },
-      "pviIncrement":1,
-      "capacite":1000,
-      "qteMaxPanier":3,
-      "marque":"Monique Ranou",
-      "libelle":"LV homogène sur groupe 1 - 1111000000030 - Monique Ranou",
-      "conditionnement":"Le lot",
-      "prix":5.1000,
-      "images":[
+      "pviIncrement": 1,
+      "capacite": 1000,
+      "qteMaxPanier": 3,
+      "marque": "Monique Ranou",
+      "libelle": "LV homogène sur groupe 1 - 1111000000030 - Monique Ranou",
+      "conditionnement": "Le lot",
+      "prix": 5.1000,
+      "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/D5530E04DD49A67D7A4CA5910822118A.jpg"
       ],
-      "privateData":"{\"nfProductId\":102781}",
-      "prixBarre":5.2500,
-      "prixKg":5.1000,
-      "stock":999999,
-      "favori":false,
-      "precommande":false,
-      "collectorPartenaire":false,
-      "libelleVignette":null,
-      "vignetteCollector":0,
-      "pictoCollector":null,
-      "origine":null,
-      "grammage":null,
-      "pictogrammes":[
+      "privateData": "{\"nfProductId\":102781}",
+      "prixBarre": 5.2500,
+      "prixKg": 5.1000,
+      "stock": 999999,
+      "favori": false,
+      "precommande": false,
+      "collectorPartenaire": false,
+      "libelleVignette": null,
+      "vignetteCollector": 0,
+      "pictoCollector": null,
+      "origine": null,
+      "grammage": null,
+      "pictogrammes": [
         {
-          "idPicto":9575,
-          "idCategorie":7,
-          "libelleCategorie":"Avantages !",
-          "image":"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
-          "idZone":4,
-          "infoBulle":"Nouveauté"
+          "idPicto": 9575,
+          "idCategorie": 7,
+          "libelleCategorie": "Avantages !",
+          "image": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
+          "idZone": 4,
+          "infoBulle": "Nouveauté"
         }
       ],
-      "avantages":[
+      "avantages": [
         {
-          "id":null,
-          "dateFin":1577919599.999999999,
-          "remise":0.1500,
-          "maxDeclenchement":3,
-          "dateDebut":1451602800.000000000,
-          "categorie":"RI",
-          "type":"DEVISE"
+          "id": null,
+          "dateFin": 1577919599.999999999,
+          "remise": 0.1500,
+          "maxDeclenchement": 3,
+          "dateDebut": 1451602800.000000000,
+          "categorie": "RI",
+          "type": "DEVISE"
         }
       ],
-      "poidsMinimum":350,
-      "idUnivers":2217,
-      "idRayon":49,
-      "idFamille":57,
-      "idSousFamille":2012,
-      "compatibleConsigne":true,
-      "titreCategorie":null
+      "poidsMinimum": 350,
+      "idUnivers": 2217,
+      "idRayon": 49,
+      "idFamille": 57,
+      "idSousFamille": 2012,
+      "compatibleConsigne": true,
+      "titreCategorie": null
     },
     {
-      "idProduit":"1111000000031",
-      "produitEan13":"1111000000031",
-      "typeProduit":{
-        "code":"PUV",
-        "value":"Pièce avec volume"
+      "idProduit": "1111000000031",
+      "produitEan13": "1111000000031",
+      "typeProduit": {
+        "code": "PUV",
+        "value": "Pièce avec volume"
       },
-      "unitePrixVente":{
-        "value":"€/L"
+      "unitePrixVente": {
+        "value": "€/L"
       },
-      "pviIncrement":1,
-      "capacite":1000,
-      "qteMaxPanier":3,
-      "marque":"Monique Ranou",
-      "libelle":"Lv hétérogène sur groupe 1 - 1111000000031 - Monique Ranou",
-      "conditionnement":"Le lot",
-      "prix":8.1700,
-      "images":[
+      "pviIncrement": 1,
+      "capacite": 1000,
+      "qteMaxPanier": 3,
+      "marque": "Monique Ranou",
+      "libelle": "Lv hétérogène sur groupe 1 - 1111000000031 - Monique Ranou",
+      "conditionnement": "Le lot",
+      "prix": 8.1700,
+      "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/45728BE401418B457AD5E431EC5F9786.jpg"
       ],
-      "privateData":"{\"nfProductId\":102782}",
-      "prixBarre":9.2700,
-      "prixKg":8.1700,
-      "stock":999999,
-      "favori":false,
-      "precommande":false,
-      "collectorPartenaire":false,
-      "libelleVignette":null,
-      "vignetteCollector":0,
-      "pictoCollector":null,
-      "origine":null,
-      "grammage":null,
-      "pictogrammes":[
+      "privateData": "{\"nfProductId\":102782}",
+      "prixBarre": 9.2700,
+      "prixKg": 8.1700,
+      "stock": 999999,
+      "favori": false,
+      "precommande": false,
+      "collectorPartenaire": false,
+      "libelleVignette": null,
+      "vignetteCollector": 0,
+      "pictoCollector": null,
+      "origine": null,
+      "grammage": null,
+      "pictogrammes": [
         {
-          "idPicto":9575,
-          "idCategorie":7,
-          "libelleCategorie":"Avantages !",
-          "image":"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
-          "idZone":4,
-          "infoBulle":"Nouveauté"
+          "idPicto": 9575,
+          "idCategorie": 7,
+          "libelleCategorie": "Avantages !",
+          "image": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
+          "idZone": 4,
+          "infoBulle": "Nouveauté"
         }
       ],
-      "avantages":[
+      "avantages": [
         {
-          "id":null,
-          "dateFin":1577919599.999999999,
-          "remise":1.1000,
-          "maxDeclenchement":3,
-          "dateDebut":1451602800.000000000,
-          "categorie":"RI",
-          "type":"DEVISE"
+          "id": null,
+          "dateFin": 1577919599.999999999,
+          "remise": 1.1000,
+          "maxDeclenchement": 3,
+          "dateDebut": 1451602800.000000000,
+          "categorie": "RI",
+          "type": "DEVISE"
         }
       ],
-      "poidsMinimum":480,
-      "idUnivers":2217,
-      "idRayon":49,
-      "idFamille":50,
-      "idSousFamille":2007,
-      "compatibleConsigne":true,
-      "titreCategorie":null
+      "poidsMinimum": 480,
+      "idUnivers": 2217,
+      "idRayon": 49,
+      "idFamille": 50,
+      "idSousFamille": 2007,
+      "compatibleConsigne": true,
+      "titreCategorie": null
     },
     {
-      "idProduit":"1111000000002",
-      "produitEan13":"1111000000002",
-      "typeProduit":{
-        "code":"PU",
-        "value":"Pièce unitaire"
+      "idProduit": "1111000000002",
+      "produitEan13": "1111000000002",
+      "typeProduit": {
+        "code": "PU",
+        "value": "Pièce unitaire"
       },
-      "unitePrixVente":{
-        "value":"€/Pièce"
+      "unitePrixVente": {
+        "value": "€/Pièce"
       },
-      "pviIncrement":1,
-      "capacite":null,
-      "qteMaxPanier":3,
-      "marque":"Panzani",
-      "libelle":"Lv hétérogène - 1111000000002 - Panzani",
-      "conditionnement":"Le lot",
-      "prix":25.4300,
-      "images":[
+      "pviIncrement": 1,
+      "capacite": null,
+      "qteMaxPanier": 3,
+      "marque": "Panzani",
+      "libelle": "Lv hétérogène - 1111000000002 - Panzani",
+      "conditionnement": "Le lot",
+      "prix": 25.4300,
+      "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/563C01D980ED57C8408E7A7132958BFB.jpg"
       ],
-      "privateData":"{\"nfProductId\":102777}",
-      "prixBarre":26.4300,
-      "prixKg":25.4300,
-      "stock":999999,
-      "favori":false,
-      "precommande":false,
-      "collectorPartenaire":false,
-      "libelleVignette":null,
-      "vignetteCollector":0,
-      "pictoCollector":null,
-      "origine":null,
-      "grammage":null,
-      "pictogrammes":[
+      "privateData": "{\"nfProductId\":102777}",
+      "prixBarre": 26.4300,
+      "prixKg": 25.4300,
+      "stock": 999999,
+      "favori": false,
+      "precommande": false,
+      "collectorPartenaire": false,
+      "libelleVignette": null,
+      "vignetteCollector": 0,
+      "pictoCollector": null,
+      "origine": null,
+      "grammage": null,
+      "pictogrammes": [
         {
-          "idPicto":9575,
-          "idCategorie":7,
-          "libelleCategorie":"Avantages !",
-          "image":"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
-          "idZone":4,
-          "infoBulle":"Nouveauté"
+          "idPicto": 9575,
+          "idCategorie": 7,
+          "libelleCategorie": "Avantages !",
+          "image": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
+          "idZone": 4,
+          "infoBulle": "Nouveauté"
         }
       ],
-      "avantages":[
+      "avantages": [
         {
-          "id":null,
-          "dateFin":1577919599.999999999,
-          "remise":1.0000,
-          "maxDeclenchement":3,
-          "dateDebut":1451602800.000000000,
-          "categorie":"RI",
-          "type":"DEVISE"
+          "id": null,
+          "dateFin": 1577919599.999999999,
+          "remise": 1.0000,
+          "maxDeclenchement": 3,
+          "dateDebut": 1451602800.000000000,
+          "categorie": "RI",
+          "type": "DEVISE"
         }
       ],
-      "poidsMinimum":3646,
-      "idUnivers":288,
-      "idRayon":295,
-      "idFamille":5411,
-      "idSousFamille":0,
-      "compatibleConsigne":true,
-      "titreCategorie":null
+      "poidsMinimum": 3646,
+      "idUnivers": 288,
+      "idRayon": 295,
+      "idFamille": 5411,
+      "idSousFamille": 0,
+      "compatibleConsigne": true,
+      "titreCategorie": null
     },
     {
-      "idProduit":"1111000000030",
-      "produitEan13":"1111000000030",
-      "typeProduit":{
-        "code":"PUV",
-        "value":"Pièce avec volume"
+      "idProduit": "1111000000030",
+      "produitEan13": "1111000000030",
+      "typeProduit": {
+        "code": "PUV",
+        "value": "Pièce avec volume"
       },
-      "unitePrixVente":{
-        "value":"€/L"
+      "unitePrixVente": {
+        "value": "€/L"
       },
-      "pviIncrement":1,
-      "capacite":1000,
-      "qteMaxPanier":3,
-      "marque":"Monique Ranou",
-      "libelle":"LV homogène sur groupe 1 - 1111000000030 - Monique Ranou",
-      "conditionnement":"Le lot",
-      "prix":5.1000,
-      "images":[
+      "pviIncrement": 1,
+      "capacite": 1000,
+      "qteMaxPanier": 3,
+      "marque": "Monique Ranou",
+      "libelle": "LV homogène sur groupe 1 - 1111000000030 - Monique Ranou",
+      "conditionnement": "Le lot",
+      "prix": 5.1000,
+      "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/D5530E04DD49A67D7A4CA5910822118A.jpg"
       ],
-      "privateData":"{\"nfProductId\":102781}",
-      "prixBarre":5.2500,
-      "prixKg":5.1000,
-      "stock":999999,
-      "favori":false,
-      "precommande":false,
-      "collectorPartenaire":false,
-      "libelleVignette":null,
-      "vignetteCollector":0,
-      "pictoCollector":null,
-      "origine":null,
-      "grammage":null,
-      "pictogrammes":[
+      "privateData": "{\"nfProductId\":102781}",
+      "prixBarre": 5.2500,
+      "prixKg": 5.1000,
+      "stock": 999999,
+      "favori": false,
+      "precommande": false,
+      "collectorPartenaire": false,
+      "libelleVignette": null,
+      "vignetteCollector": 0,
+      "pictoCollector": null,
+      "origine": null,
+      "grammage": null,
+      "pictogrammes": [
         {
-          "idPicto":9575,
-          "idCategorie":7,
-          "libelleCategorie":"Avantages !",
-          "image":"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
-          "idZone":4,
-          "infoBulle":"Nouveauté"
+          "idPicto": 9575,
+          "idCategorie": 7,
+          "libelleCategorie": "Avantages !",
+          "image": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
+          "idZone": 4,
+          "infoBulle": "Nouveauté"
         }
       ],
-      "avantages":[
+      "avantages": [
         {
-          "id":null,
-          "dateFin":1577919599.999999999,
-          "remise":0.1500,
-          "maxDeclenchement":3,
-          "dateDebut":1451602800.000000000,
-          "categorie":"RI",
-          "type":"DEVISE"
+          "id": null,
+          "dateFin": 1577919599.999999999,
+          "remise": 0.1500,
+          "maxDeclenchement": 3,
+          "dateDebut": 1451602800.000000000,
+          "categorie": "RI",
+          "type": "DEVISE"
         }
       ],
-      "poidsMinimum":350,
-      "idUnivers":2217,
-      "idRayon":49,
-      "idFamille":57,
-      "idSousFamille":2012,
-      "compatibleConsigne":true,
-      "titreCategorie":null
+      "poidsMinimum": 350,
+      "idUnivers": 2217,
+      "idRayon": 49,
+      "idFamille": 57,
+      "idSousFamille": 2012,
+      "compatibleConsigne": true,
+      "titreCategorie": null
     },
     {
-      "idProduit":"1111000000031",
-      "produitEan13":"1111000000031",
-      "typeProduit":{
-        "code":"PUV",
-        "value":"Pièce avec volume"
+      "idProduit": "1111000000031",
+      "produitEan13": "1111000000031",
+      "typeProduit": {
+        "code": "PUV",
+        "value": "Pièce avec volume"
       },
-      "unitePrixVente":{
-        "value":"€/L"
+      "unitePrixVente": {
+        "value": "€/L"
       },
-      "pviIncrement":1,
-      "capacite":1000,
-      "qteMaxPanier":3,
-      "marque":"Monique Ranou",
-      "libelle":"Lv hétérogène sur groupe 1 - 1111000000031 - Monique Ranou",
-      "conditionnement":"Le lot",
-      "prix":8.1700,
-      "images":[
+      "pviIncrement": 1,
+      "capacite": 1000,
+      "qteMaxPanier": 3,
+      "marque": "Monique Ranou",
+      "libelle": "Lv hétérogène sur groupe 1 - 1111000000031 - Monique Ranou",
+      "conditionnement": "Le lot",
+      "prix": 8.1700,
+      "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/45728BE401418B457AD5E431EC5F9786.jpg"
       ],
-      "privateData":"{\"nfProductId\":102782}",
-      "prixBarre":9.2700,
-      "prixKg":8.1700,
-      "stock":999999,
-      "favori":false,
-      "precommande":false,
-      "collectorPartenaire":false,
-      "libelleVignette":null,
-      "vignetteCollector":0,
-      "pictoCollector":null,
-      "origine":null,
-      "grammage":null,
-      "pictogrammes":[
+      "privateData": "{\"nfProductId\":102782}",
+      "prixBarre": 9.2700,
+      "prixKg": 8.1700,
+      "stock": 999999,
+      "favori": false,
+      "precommande": false,
+      "collectorPartenaire": false,
+      "libelleVignette": null,
+      "vignetteCollector": 0,
+      "pictoCollector": null,
+      "origine": null,
+      "grammage": null,
+      "pictogrammes": [
         {
-          "idPicto":9575,
-          "idCategorie":7,
-          "libelleCategorie":"Avantages !",
-          "image":"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
-          "idZone":4,
-          "infoBulle":"Nouveauté"
+          "idPicto": 9575,
+          "idCategorie": 7,
+          "libelleCategorie": "Avantages !",
+          "image": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
+          "idZone": 4,
+          "infoBulle": "Nouveauté"
         }
       ],
-      "avantages":[
+      "avantages": [
         {
-          "id":null,
-          "dateFin":1577919599.999999999,
-          "remise":1.1000,
-          "maxDeclenchement":3,
-          "dateDebut":1451602800.000000000,
-          "categorie":"RI",
-          "type":"DEVISE"
+          "id": null,
+          "dateFin": 1577919599.999999999,
+          "remise": 1.1000,
+          "maxDeclenchement": 3,
+          "dateDebut": 1451602800.000000000,
+          "categorie": "RI",
+          "type": "DEVISE"
         }
       ],
-      "poidsMinimum":480,
-      "idUnivers":2217,
-      "idRayon":49,
-      "idFamille":50,
-      "idSousFamille":2007,
-      "compatibleConsigne":true,
-      "titreCategorie":null
+      "poidsMinimum": 480,
+      "idUnivers": 2217,
+      "idRayon": 49,
+      "idFamille": 50,
+      "idSousFamille": 2007,
+      "compatibleConsigne": true,
+      "titreCategorie": null
     },
     {
-      "idProduit":"3000000000002",
-      "produitEan13":"3000000000002",
-      "typeProduit":{
-        "code":"PUP",
-        "value":"Pièce avec poids"
+      "idProduit": "3000000000002",
+      "produitEan13": "3000000000002",
+      "typeProduit": {
+        "code": "PUP",
+        "value": "Pièce avec poids"
       },
-      "unitePrixVente":{
-        "value":"€/Kg"
+      "unitePrixVente": {
+        "value": "€/Kg"
       },
-      "pviIncrement":1,
-      "capacite":4000,
-      "qteMaxPanier":3,
-      "marque":"Yoplait",
-      "libelle":"Lv hétérogène - 3000000000002 - Yoplait",
-      "conditionnement":"Le lot",
-      "prix":5.4400,
-      "images":[
+      "pviIncrement": 1,
+      "capacite": 4000,
+      "qteMaxPanier": 3,
+      "marque": "Yoplait",
+      "libelle": "Lv hétérogène - 3000000000002 - Yoplait",
+      "conditionnement": "Le lot",
+      "prix": 5.4400,
+      "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/EB600782B663F700F0B6C630D9CF236E.jpg"
       ],
-      "privateData":"{\"nfProductId\":102774}",
-      "prixBarre":6.4400,
-      "prixKg":1.3600,
-      "stock":999999,
-      "favori":false,
-      "precommande":false,
-      "collectorPartenaire":false,
-      "libelleVignette":null,
-      "vignetteCollector":0,
-      "pictoCollector":null,
-      "origine":null,
-      "grammage":null,
-      "pictogrammes":[
+      "privateData": "{\"nfProductId\":102774}",
+      "prixBarre": 6.4400,
+      "prixKg": 1.3600,
+      "stock": 999999,
+      "favori": false,
+      "precommande": false,
+      "collectorPartenaire": false,
+      "libelleVignette": null,
+      "vignetteCollector": 0,
+      "pictoCollector": null,
+      "origine": null,
+      "grammage": null,
+      "pictogrammes": [
         {
-          "idPicto":9575,
-          "idCategorie":7,
-          "libelleCategorie":"Avantages !",
-          "image":"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
-          "idZone":4,
-          "infoBulle":"Nouveauté"
+          "idPicto": 9575,
+          "idCategorie": 7,
+          "libelleCategorie": "Avantages !",
+          "image": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
+          "idZone": 4,
+          "infoBulle": "Nouveauté"
         }
       ],
-      "avantages":[
+      "avantages": [
         {
-          "id":null,
-          "dateFin":1577919599.999999999,
-          "remise":1.0000,
-          "maxDeclenchement":3,
-          "dateDebut":1451602800.000000000,
-          "categorie":"RI",
-          "type":"PCT",
-          "valeur":15
+          "id": null,
+          "dateFin": 1577919599.999999999,
+          "remise": 1.0000,
+          "maxDeclenchement": 3,
+          "dateDebut": 1451602800.000000000,
+          "categorie": "RI",
+          "type": "PCT",
+          "valeur": 15
         }
       ],
-      "poidsMinimum":4000,
-      "idUnivers":2212,
-      "idRayon":63,
-      "idFamille":72,
-      "idSousFamille":95,
-      "compatibleConsigne":true,
-      "titreCategorie":null
+      "poidsMinimum": 4000,
+      "idUnivers": 2212,
+      "idRayon": 63,
+      "idFamille": 72,
+      "idSousFamille": 95,
+      "compatibleConsigne": true,
+      "titreCategorie": null
     },
     {
-      "idProduit":"1111000000039",
-      "produitEan13":"1111000000039",
-      "typeProduit":{
-        "code":"PUV",
-        "value":"Pièce avec volume"
+      "idProduit": "1111000000039",
+      "produitEan13": "1111000000039",
+      "typeProduit": {
+        "code": "PUV",
+        "value": "Pièce avec volume"
       },
-      "unitePrixVente":{
-        "value":"€/L"
+      "unitePrixVente": {
+        "value": "€/L"
       },
-      "pviIncrement":1,
-      "capacite":1000,
-      "qteMaxPanier":3,
-      "marque":"Adélie",
-      "libelle":"Lv hétérogène identique off - 1111000000039 - Adélie",
-      "conditionnement":"Le lot",
-      "prix":6.2900,
-      "images":[
+      "pviIncrement": 1,
+      "capacite": 1000,
+      "qteMaxPanier": 3,
+      "marque": "Adélie",
+      "libelle": "Lv hétérogène identique off - 1111000000039 - Adélie",
+      "conditionnement": "Le lot",
+      "prix": 6.2900,
+      "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/13FFAC027F8F311E8F12BF6B74B5034A.jpg"
       ],
-      "privateData":"{\"nfProductId\":102784}",
-      "prixBarre":7.2900,
-      "prixKg":6.2900,
-      "stock":999999,
-      "favori":false,
-      "precommande":false,
-      "collectorPartenaire":false,
-      "libelleVignette":null,
-      "vignetteCollector":0,
-      "pictoCollector":null,
-      "origine":null,
-      "grammage":null,
-      "pictogrammes":[
+      "privateData": "{\"nfProductId\":102784}",
+      "prixBarre": 7.2900,
+      "prixKg": 6.2900,
+      "stock": 999999,
+      "favori": false,
+      "precommande": false,
+      "collectorPartenaire": false,
+      "libelleVignette": null,
+      "vignetteCollector": 0,
+      "pictoCollector": null,
+      "origine": null,
+      "grammage": null,
+      "pictogrammes": [
         {
-          "idPicto":9575,
-          "idCategorie":7,
-          "libelleCategorie":"Avantages !",
-          "image":"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
-          "idZone":4,
-          "infoBulle":"Nouveauté"
+          "idPicto": 9575,
+          "idCategorie": 7,
+          "libelleCategorie": "Avantages !",
+          "image": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
+          "idZone": 4,
+          "infoBulle": "Nouveauté"
         }
       ],
-      "avantages":[
+      "avantages": [
         {
-          "id":null,
-          "dateFin":1577919599.999999999,
-          "remise":1.0000,
-          "maxDeclenchement":3,
-          "dateDebut":1451602800.000000000,
-          "categorie":"RI",
-          "type":"DEVISE"
+          "id": null,
+          "dateFin": 1577919599.999999999,
+          "remise": 1.0000,
+          "maxDeclenchement": 3,
+          "dateDebut": 1451602800.000000000,
+          "categorie": "RI",
+          "type": "DEVISE"
         }
       ],
-      "poidsMinimum":1571,
-      "idUnivers":159,
-      "idRayon":2220,
-      "idFamille":163,
-      "idSousFamille":1892,
-      "compatibleConsigne":true,
-      "titreCategorie":null
+      "poidsMinimum": 1571,
+      "idUnivers": 159,
+      "idRayon": 2220,
+      "idFamille": 163,
+      "idSousFamille": 1892,
+      "compatibleConsigne": true,
+      "titreCategorie": null
     },
     {
-      "idProduit":"1111000000002",
-      "produitEan13":"1111000000002",
-      "typeProduit":{
-        "code":"PU",
-        "value":"Pièce unitaire"
+      "idProduit": "1111000000002",
+      "produitEan13": "1111000000002",
+      "typeProduit": {
+        "code": "PU",
+        "value": "Pièce unitaire"
       },
-      "unitePrixVente":{
-        "value":"€/Pièce"
+      "unitePrixVente": {
+        "value": "€/Pièce"
       },
-      "pviIncrement":1,
-      "capacite":null,
-      "qteMaxPanier":3,
-      "marque":"Panzani",
-      "libelle":"Lv hétérogène - 1111000000002 - Panzani",
-      "conditionnement":"Le lot",
-      "prix":25.4300,
-      "images":[
+      "pviIncrement": 1,
+      "capacite": null,
+      "qteMaxPanier": 3,
+      "marque": "Panzani",
+      "libelle": "Lv hétérogène - 1111000000002 - Panzani",
+      "conditionnement": "Le lot",
+      "prix": 25.4300,
+      "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/563C01D980ED57C8408E7A7132958BFB.jpg"
       ],
-      "privateData":"{\"nfProductId\":102777}",
-      "prixBarre":26.4300,
-      "prixKg":25.4300,
-      "stock":999999,
-      "favori":false,
-      "precommande":false,
-      "collectorPartenaire":false,
-      "libelleVignette":null,
-      "vignetteCollector":0,
-      "pictoCollector":null,
-      "origine":null,
-      "grammage":null,
-      "pictogrammes":[
+      "privateData": "{\"nfProductId\":102777}",
+      "prixBarre": 26.4300,
+      "prixKg": 25.4300,
+      "stock": 999999,
+      "favori": false,
+      "precommande": false,
+      "collectorPartenaire": false,
+      "libelleVignette": null,
+      "vignetteCollector": 0,
+      "pictoCollector": null,
+      "origine": null,
+      "grammage": null,
+      "pictogrammes": [
         {
-          "idPicto":9575,
-          "idCategorie":7,
-          "libelleCategorie":"Avantages !",
-          "image":"http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
-          "idZone":4,
-          "infoBulle":"Nouveauté"
+          "idPicto": 9575,
+          "idCategorie": 7,
+          "libelleCategorie": "Avantages !",
+          "image": "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11949.png",
+          "idZone": 4,
+          "infoBulle": "Nouveauté"
         }
       ],
-      "avantages":[
+      "avantages": [
         {
-          "id":null,
-          "dateFin":1577919599.999999999,
-          "remise":1.0000,
-          "maxDeclenchement":3,
-          "dateDebut":1451602800.000000000,
-          "categorie":"RI",
-          "type":"DEVISE"
+          "id": null,
+          "dateFin": 1577919599.999999999,
+          "remise": 1.0000,
+          "maxDeclenchement": 3,
+          "dateDebut": 1451602800.000000000,
+          "categorie": "RI",
+          "type": "DEVISE"
         }
       ],
-      "poidsMinimum":3646,
-      "idUnivers":288,
-      "idRayon":295,
-      "idFamille":5411,
-      "idSousFamille":0,
-      "compatibleConsigne":true,
-      "titreCategorie":null
+      "poidsMinimum": 3646,
+      "idUnivers": 288,
+      "idRayon": 295,
+      "idFamille": 5411,
+      "idSousFamille": 0,
+      "compatibleConsigne": true,
+      "titreCategorie": null
     }
   ]
 }

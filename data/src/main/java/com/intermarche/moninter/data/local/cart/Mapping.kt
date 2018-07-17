@@ -17,6 +17,7 @@ internal fun ShoppingCartItemDao.ProductWithQuantity.toPair(): Pair<Product, Int
                    quantityIncrement = quantityInterval,
                    maxQuantityIncrementCount = maxQuantity,
                    stock = stock,
+                   isSubstitutable = isSubstitutable,
                    type = Product.ProductType.valueOf(type),
                    priceUnitLabel = pricePerUnitLabel,
                    imageUrl = imageUrl,
@@ -32,14 +33,22 @@ internal fun ShoppingCartItemDao.ProductWithQuantity.toPair(): Pair<Product, Int
 
 // ShoppingCart.Item
 internal fun ShoppingCart.Item.toShoppingCartItemEntity(): ShoppingCartItemEntity {
-    return ShoppingCartItemEntity(product.ean13, quantityIncrementCount)
+    return ShoppingCartItemEntity(product.ean13, quantityIncrementCount, product.isSubstitutable)
+    //TODO handle substitution
 }
 
 // ShoppingCartEventRepository.Event
 internal fun ShoppingCartEventRepository.Event.toEventEntity(): ShoppingCartEventEntity {
-    return ShoppingCartEventEntity(productId, productPrivateData, quantityDiff, date, needsValorization)
+    return ShoppingCartEventEntity(productId = productId,
+                                   productPrivateData = productPrivateData,
+                                   quantityDiff = quantityDiff,
+                                   date = date,
+                                   needsValorization = needsValorization,
+                                   acceptsSubstitution = false)
+    //TODO handle substitution
 }
 
 internal fun ShoppingCartEventEntity.toEvent(): ShoppingCartEventRepository.Event {
     return ShoppingCartEventRepository.Event(productId, productPrivateData, quantityDiff, needsValorization, date)
+    //TODO handle substitution
 }

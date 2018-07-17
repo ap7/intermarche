@@ -18,6 +18,7 @@ data class ProductEntity(
         @ColumnInfo(name = "max_quantity") val maxQuantity: Int,
         @ColumnInfo(name = "quantity_interval") val quantityInterval: Int,
         @ColumnInfo(name = "stock") val stock: Int,
+        @ColumnInfo(name = "is_substitutable") val isSubstitutable: Boolean,
         @ColumnInfo(name = "type") val type: String,
         @ColumnInfo(name = "image_url") val imageUrl: String?,
         @ColumnInfo(name = "private_data") val privateData: String?,

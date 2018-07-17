@@ -43,6 +43,7 @@ class Data {
                             imageUrls = listOf("http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/CDC468EC5CD0ED83B4A164FCAC6D9A27.jpg"),
                             minWeight = null,
                             stock = 4000,
+                            isSubstitutable = true,
                             benefits = emptyList(),
                             isDrive24Compatible = true,
                             universeId = 12,
@@ -74,6 +75,7 @@ class Data {
                             imageUrls = listOf("http://ecorct5-img2.mousquetaires.com/fr/Ressources/images/produit/zoom/B148ADF4D74D395AE3F3ACF20B05F394.jpg"),
                             minWeight = null,
                             stock = 344,
+                            isSubstitutable = true,
                             benefits = emptyList(),
                             isDrive24Compatible = true,
                             universeId = 13,
@@ -91,7 +93,9 @@ class Data {
         val requestCartItem1 by lazy {
             LastSynchronizedShoppingCartJson.ItemJson(
                     ItemJson.ProductJson("3410280026190", "{\"nfProductId\": 2302}"),
-                    3)
+                    3
+            //TODO handle substitution
+            )
         }
 
         val event1 by lazy {

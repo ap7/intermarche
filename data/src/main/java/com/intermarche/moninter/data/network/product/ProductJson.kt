@@ -19,6 +19,7 @@ data class ProductJson(
         @SerializedName("unitePrixVente") val unitSalesPriceType: UnitSalesPriceTypeJson,
         @SerializedName("images") val imageUrls: List<String>?,
         @SerializedName("stock") val stock: Int,
+        @SerializedName("substituable") val isSubstitutable: Boolean,
         @SerializedName("privateData") val privateData: String? = null,
         @SerializedName("avantages") val benefits: List<BenefitJson>?,
         @SerializedName("compatibleConsigne") val isDrive24Compatible: Boolean?,

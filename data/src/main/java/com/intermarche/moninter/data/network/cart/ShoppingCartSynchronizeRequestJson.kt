@@ -13,7 +13,8 @@ data class LastSynchronizedShoppingCartJson(
 
     data class ItemJson(
             @SerializedName("product") val product: ProductJson,
-            @SerializedName("quantity") val quantity: Int) {
+            @SerializedName("quantity") val quantity: Int,
+            @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean = true) {
 
         data class ProductJson(
                 @SerializedName("idProduit") val productId: String,

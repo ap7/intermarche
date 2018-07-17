@@ -25,7 +25,7 @@ class PersistedShoppingCart(private val shoppingCart: ShoppingCart,
         executor.execute {
             val item = get(product.ean13)!!
             productDao.insertOrUpdate(product.toProductEntity())
-            shoppingCartItemDao.insert(ShoppingCartItemEntity(item.product.ean13, item.quantityIncrementCount))
+            shoppingCartItemDao.insert(ShoppingCartItemEntity(item.product.ean13, item.quantityIncrementCount, item.product.isSubstitutable))
         }
     }
 
@@ -37,7 +37,7 @@ class PersistedShoppingCart(private val shoppingCart: ShoppingCart,
             } else {
                 val item = get(product.ean13)!!
                 productDao.insertOrUpdate(product.toProductEntity())
-                shoppingCartItemDao.insert(ShoppingCartItemEntity(item.product.ean13, item.quantityIncrementCount))
+                shoppingCartItemDao.insert(ShoppingCartItemEntity(item.product.ean13, item.quantityIncrementCount, item.product.isSubstitutable))
             }
         }
     }
@@ -51,7 +51,7 @@ class PersistedShoppingCart(private val shoppingCart: ShoppingCart,
                         shoppingCartItemDao.delete(deletions.map { it.product.ean13 })
                     }
                     if (insertions.isNotEmpty()) {
-                        shoppingCartItemDao.insert(insertions.map { ShoppingCartItemEntity(it.product.ean13, it.quantityIncrementCount) })
+                        shoppingCartItemDao.insert(insertions.map { ShoppingCartItemEntity(it.product.ean13, it.quantityIncrementCount, it.product.isSubstitutable) })
                     }
                 }
             }

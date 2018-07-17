@@ -45,6 +45,7 @@ class Data {
                                   minWeight = 1,
                                   maxAmount = 99,
                                   stock = 500,
+                                  isSubstitutable = true,
                                   type = ProductJson.ProductTypeJson("PUP", "Pièce avec poids"),
                                   pviIncrement = 1,
                                   imageUrls = listOf("http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg"),

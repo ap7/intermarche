@@ -44,6 +44,7 @@ internal fun ProductJson.toProduct(): Product {
                    quantityIncrement = quantityIncrement,
                    maxQuantityIncrementCount = maxAmount,
                    stock = stock,
+                   isSubstitutable = isSubstitutable,
                    type = productType,
                    priceUnitLabel = unitSalesPriceType.value,
                    imageUrl = imageUrls?.firstOrNull(),

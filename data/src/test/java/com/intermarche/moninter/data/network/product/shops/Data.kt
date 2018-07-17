@@ -36,6 +36,7 @@ class Data {
                 pricePerUnit = 6.3100,
                 strikethroughPrice = 7.4100,
                 stock = 999999,
+                isSubstitutable = true,
                 privateData = "{\"nfProductId\":102778}",
                 imageUrls = listOf(
                         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/DDD979BD7DEE818CA05BAF8C3A4B76FD.jpg"

@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data.local.sqlite;
 
-public class ItmMigration_7_8 : SQLiteMigration(7, 8) {
+class ItmMigration_7_8 : SQLiteMigration(7, 8) {
     override fun migrate(): List<String> {
         return arrayListOf<String>().apply {
 

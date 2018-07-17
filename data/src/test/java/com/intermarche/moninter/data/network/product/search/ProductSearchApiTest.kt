@@ -64,6 +64,7 @@ class ProductSearchApiTest {
                                                      pricePerUnit = 15.48,
                                                      strikethroughPrice = 0.0,
                                                      stock = 999999,
+                                                     isSubstitutable = true,
                                                      privateData = "{\"nfProductId\":39512}",
                                                      imageUrls = listOf(
                                                              "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/E40EB69A4A04D12619C366068D966ACD.jpg",
@@ -111,6 +112,7 @@ class ProductSearchApiTest {
                             pricePerUnit = 2.2300,
                             strikethroughPrice = 1.88,
                             stock = 999999,
+                            isSubstitutable = true,
                             privateData = "{\"nfProductId\":19431}",
                             imageUrls = listOf(
                                     "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/23AB506D93A0137E7A12B129C0FB7FC6.jpg"

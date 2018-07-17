@@ -26,6 +26,7 @@ abstract class ShoppingCartItemDao {
                    "product.max_quantity AS maxQuantity, " +
                    "product.quantity_interval AS quantityInterval, " +
                    "product.stock AS stock, " +
+                   "product.is_substitutable AS isSubstitutable, " +
                    "product.type AS type, " +
                    "product.price_unit_label AS pricePerUnitLabel, " +
                    "product.image_url AS imageUrl, " +
@@ -65,6 +66,7 @@ abstract class ShoppingCartItemDao {
                                    val maxQuantity: Int,
                                    val quantityInterval: Int,
                                    val stock: Int,
+                                   val isSubstitutable: Boolean,
                                    val type: String,
                                    val pricePerUnitLabel: String,
                                    val imageUrl: String?,

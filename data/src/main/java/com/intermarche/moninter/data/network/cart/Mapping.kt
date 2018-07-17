@@ -34,7 +34,9 @@ internal fun ShoppingCartSyncer.SynchronizedItems.toJson(zoneId: ZoneId = defaul
 // Item
 internal fun ShoppingCart.Item.toJson() = LastSynchronizedShoppingCartJson.ItemJson(
         product.toJson(),
-        quantityIncrementCount)
+        quantityIncrementCount,
+        product.isSubstitutable //TODO drop the constant value and handle substitution
+)
 
 // Product
 internal fun Product.toJson() = LastSynchronizedShoppingCartJson.ItemJson.ProductJson(

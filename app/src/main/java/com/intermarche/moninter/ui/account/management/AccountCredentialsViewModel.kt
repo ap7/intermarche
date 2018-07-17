@@ -1,9 +1,8 @@
 package com.intermarche.moninter.ui.account.management
 
-import com.intermarche.moninter.domain.account.AccountRequestBuilder
-
-import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.AccountRequestBuilder
+import com.intermarche.moninter.domain.account.AccountService
 import io.reactivex.Completable
 
 class AccountCredentialsViewModel(private val accountService: AccountService,
@@ -21,7 +20,10 @@ class AccountCredentialsViewModel(private val accountService: AccountService,
     }
 
     fun updatePassword(): Completable {
-        val account = AccountRequestBuilder.createAccount { password = this@AccountCredentialsViewModel.newPassword }
+        val account = AccountRequestBuilder.createAccount {
+            oldPassword = this@AccountCredentialsViewModel.currentPassword
+            password = this@AccountCredentialsViewModel.newPassword
+        }
         return accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, account)
     }
 }

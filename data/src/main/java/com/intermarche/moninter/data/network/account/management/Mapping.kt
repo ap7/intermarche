@@ -66,6 +66,7 @@ internal fun AccountRequest.toJson() = AccountJson(
         birthDate = birthDate,
         email = email,
         password = password,
+        oldPassword = oldPassword,
         address = address,
         building = building,
         sublocality = sublocality,

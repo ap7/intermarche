@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.account.Account.Optins
 data class AccountRequest(val isPro: Boolean,
                           val email: String?,
                           val password: String?,
+                          val oldPassword: String?,
                           val gender: Gender?,
                           val firstName: String?,
                           val lastName: String?,
@@ -51,6 +52,7 @@ class AccountRequestBuilder private constructor() {
             return AccountRequest(isPro = accountCreationBuilder.isPro,
                                   email = accountCreationBuilder.email,
                                   password = accountCreationBuilder.password,
+                                  oldPassword = accountCreationBuilder.oldPassword,
                                   firstName = accountCreationBuilder.firstName,
                                   lastName = accountCreationBuilder.lastName,
                                   birthDate = accountCreationBuilder.birthDate,
@@ -86,6 +88,7 @@ class AccountRequestBuilder private constructor() {
     var birthDate: String? = null
     var email: String? = null
     var password: String? = null
+    var oldPassword: String? = null
     var phone: String? = null
     var cellPhone: String? = null
     var gender: Gender? = null

@@ -10,3 +10,5 @@ interface AccountService {
     fun getAccount(accountId: String): Single<Account>
     fun delete(accountId: String): Completable
 }
+
+class UpdateAccountException(val apiErrorMessage: String, cause: Throwable) : Exception(cause)

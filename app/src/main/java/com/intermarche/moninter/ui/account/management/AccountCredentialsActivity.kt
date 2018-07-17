@@ -7,16 +7,18 @@ import android.support.design.widget.TextInputEditText
 import android.view.inputmethod.EditorInfo
 import android.widget.TextView.OnEditorActionListener
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendAccountCredentialsViewTag
 import com.intermarche.moninter.tools.analytics.sendSaveNewEmail
 import com.intermarche.moninter.tools.analytics.sendSaveNewPassword
+import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.bindView
@@ -173,10 +175,14 @@ class AccountCredentialsActivity : NavigableActivity(R.layout.account_credential
                                                 duration = Snackbar.LENGTH_LONG
                                 )
                             },
-                            {
+                            { throwable ->
                                 showAlertDialog {
-                                    setMessage(getString(R.string.account_credentials_password_fail))
-                                    setPositiveButton(getString(R.string.ok), { dialog, _ -> dialog.dismiss() })
+                                    setTitle(getString(R.string.account_credentials_password_fail))
+                                    when (throwable) {
+                                        is UpdateAccountException -> setMessage(throwable.apiErrorMessage)
+                                        else -> setMessage(throwable.toCommonErrorStringRes(true))
+                                    }
+                                    setPositiveButton(getString(R.string.ok)) { dialog, _ -> dialog.dismiss() }
                                 }
                             }
                     )

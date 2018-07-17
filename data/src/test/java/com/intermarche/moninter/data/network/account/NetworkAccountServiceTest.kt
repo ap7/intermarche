@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import io.reactivex.observers.TestObserver
@@ -211,5 +212,21 @@ class NetworkAccountServiceTest {
         val testObserver = accountService.createAccount(accountRequest).test()
         //then
         testObserver.assertError(Exception::class.java)
+    }
+
+    @Test
+    fun should_wrap_error_when_updateAccount_and_response_has_an_API_message() {
+        // Given
+        val accountRequest = AccountRequestBuilder.createAccount { storeId = "aNewStore" }
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(400).setBody("{\"code\":\"erreur.id.mdp.inconnu\",\"message\":\"L'identifiant ou le mot de passe est inconnu.\"}")
+        }
+
+        // When
+        val testObserver = accountService.updateAccount("accountId", accountRequest).test()
+
+        // Then
+        testObserver
+                .assertError { it is UpdateAccountException && it.apiErrorMessage == "L'identifiant ou le mot de passe est inconnu." }
     }
 }

@@ -20,6 +20,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.local.feedback.FeedbackType
 import com.intermarche.moninter.data.local.feedback.FeedbackType.IN_APP_GENERIC
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.system.createFileChooserIntent
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.go
@@ -50,11 +51,15 @@ class FeedbackActivity : AppCompatActivity() {
     private val surveyUrl: String
         get() {
 
-            val email = userProfile.getAccount()?.email ?: ""
+            val account: Account? = userProfile.getAccount()
+
+
+            val email = account?.email?: ""
             val customerId = userProfile.getAuthProfile()?.accountId ?: ""
+            val loyaltyID: String = account?.loyaltyCard?.cardNumber ?: ""
             val batchId: String = Batch.User.getInstallationID() ?: ""
 
-            val queryString = "appVersion=${BuildConfig.VERSION_NAME}&deviceType=${Build.MODEL}&osVersion=Android_${Build.VERSION.RELEASE}&idTel=$batchId&idClient=$customerId&email=$email"
+            val queryString = "appVersion=${BuildConfig.VERSION_NAME}&deviceType=${Build.MODEL}&osVersion=Android_${Build.VERSION.RELEASE}&idTel=$batchId&idClient=$customerId&email=$email&idFID=$loyaltyID"
 
             return when {
                 intent.hasExtra(ARG_FEEDBACK_TYPE) -> {

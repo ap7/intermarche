@@ -19,6 +19,7 @@ data class Product(
         val quantityIncrement: Int,
         val maxQuantityIncrementCount: Int,
         val stock: Int,
+        val isSubstitutable: Boolean = true,
         val type: ProductType,
         val imageUrl: String?,
         val privateData: String?,

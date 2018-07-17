@@ -17,6 +17,7 @@ class MappingTest {
     private val expectedItem = LastSynchronizedShoppingCartJson.ItemJson(
             LastSynchronizedShoppingCartJson.ItemJson.ProductJson("3571492480009", "private data"),
             12
+    //TODO handle isSubstituable
     )
     private val dateTime = LocalDateTime.of(2017,
                                             3,

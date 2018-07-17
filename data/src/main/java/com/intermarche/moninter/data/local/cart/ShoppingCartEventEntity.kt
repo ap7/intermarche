@@ -11,4 +11,5 @@ data class ShoppingCartEventEntity(
         @ColumnInfo(name = "private_data") val productPrivateData: String?,
         @ColumnInfo(name = "diff") val quantityDiff: Int,
         @ColumnInfo(name = "date") val date: LocalDateTime,
+        @ColumnInfo(name = "accepts_substitution") val acceptsSubstitution: Boolean,
         @ColumnInfo(name = "needs_valorization") val needsValorization: Boolean)

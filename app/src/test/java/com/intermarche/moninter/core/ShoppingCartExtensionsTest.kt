@@ -126,7 +126,8 @@ class ShoppingCartExtensionsTest {
     fun should_format_quantity_label_for_pu() {
         //given
         val item = ShoppingCart.Item.create(product = product.copy(type = Product.ProductType.PU),
-                                            units = 5)
+                                            units = 5,
+                                            acceptsSubstitution = product.isSubstitutable)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
     }
@@ -135,7 +136,8 @@ class ShoppingCartExtensionsTest {
     fun should_format_quantity_label_for_puv() {
         //given
         val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PUV),
-                                         units = 5)
+                                            units = 5,
+                                            acceptsSubstitution = product.isSubstitutable)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
     }
@@ -144,7 +146,8 @@ class ShoppingCartExtensionsTest {
     fun should_format_quantity_label_for_pup() {
         //given
         val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PUP),
-                                         units = 5)
+                                            units = 5,
+                                            acceptsSubstitution = product.isSubstitutable)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
     }
@@ -153,7 +156,8 @@ class ShoppingCartExtensionsTest {
     fun should_format_quantity_label_for_ppv() {
         //given
         val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PPV),
-                                         units = 5)
+                                            units = 5,
+                                            acceptsSubstitution = product.isSubstitutable)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("5")
     }
@@ -162,9 +166,11 @@ class ShoppingCartExtensionsTest {
     fun should_format_quantity_label_pvi_when_quantity_greater_than_ratio() {
         //given
         val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PVI,
-                                                                                   firstQuantityIncrement = 500,
-                                                                                   quantityIncrement = 250),
-                                         units = 5)
+                                                         firstQuantityIncrement = 500,
+                                                         quantityIncrement = 250,
+                                                         isSubstitutable = false),
+                                            units = 5,
+                                            acceptsSubstitution = false)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1,5kg")
     }
@@ -173,9 +179,11 @@ class ShoppingCartExtensionsTest {
     fun should_format_quantity_label_pvi_when_quantity_less_than_ratio() {
         //given
         val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PVI,
-                                                                                   firstQuantityIncrement = 500,
-                                                                                   quantityIncrement = 250),
-                                         units = 1)
+                                                         firstQuantityIncrement = 500,
+                                                         quantityIncrement = 250,
+                                                         isSubstitutable = false),
+                                            units = 1,
+                                            acceptsSubstitution = false)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("500g")
     }
@@ -184,9 +192,11 @@ class ShoppingCartExtensionsTest {
     fun should_format_quantity_label_pvi_when_quantity_equals_ratio() {
         //given
         val item = ShoppingCart.Item.create(product.copy(type = Product.ProductType.PVI,
-                                                                                   firstQuantityIncrement = 500,
-                                                                                   quantityIncrement = 250),
-                                            units = 3)
+                                                         firstQuantityIncrement = 500,
+                                                         quantityIncrement = 250,
+                                                         isSubstitutable = false),
+                                            units = 3,
+                                            acceptsSubstitution = false)
         //then
         Truth.assertThat(item.getQuantityLabel(Locale.FRANCE)).isEqualTo("1kg")
     }

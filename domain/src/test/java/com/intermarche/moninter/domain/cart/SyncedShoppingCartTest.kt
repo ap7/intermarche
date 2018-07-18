@@ -195,9 +195,9 @@ class SyncedShoppingCartTest {
         val product2 = product.copy(ean13 = "2")
         val product3 = product.copy(ean13 = "3")
 
-        val oldToNewItems = listOf(ShoppingCart.Item(product1, 2.0, 1) to ShoppingCart.Item(product1, 4.0, 2),
-                                   ShoppingCart.Item(product2, 3.0, 4) to ShoppingCart.Item(product2, 0.75, 1),
-                                   ShoppingCart.Item(product3, 4.0, 3) to ShoppingCart.Item(product3, 8.0, 6))
+        val oldToNewItems = listOf(ShoppingCart.Item(product1, 2.0, 1, product1.isSubstitutable) to ShoppingCart.Item(product1, 4.0, 2, product1.isSubstitutable),
+                                   ShoppingCart.Item(product2, 3.0, 4, product2.isSubstitutable) to ShoppingCart.Item(product2, 0.75, 1, product2.isSubstitutable),
+                                   ShoppingCart.Item(product3, 4.0, 3, product3.isSubstitutable) to ShoppingCart.Item(product3, 8.0, 6, product3.isSubstitutable))
         val date = LocalDateTime.now()
         val expected = listOf(
                 ShoppingCartSyncer.ShoppingCartEvent(ShoppingCartEventRepository.Event(productId = product1.ean13,

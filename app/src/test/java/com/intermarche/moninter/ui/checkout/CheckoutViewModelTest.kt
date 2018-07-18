@@ -123,7 +123,7 @@ class CheckoutViewModelTest {
     @Test
     fun should_extract_cumbersome_items_from_list() {
         // given
-        val expected = listOf(Item(product = product.copy(ean13 = "2", isCumbersome = true), price = 10.0, quantityIncrementCount = 2))
+        val expected = listOf(Item(product = product.copy(ean13 = "2", isCumbersome = true), price = 10.0, quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable))
         //then
         Truth.assertThat(itemsWithCumbersome.extractCumbersome()).isEqualTo(expected)
     }
@@ -163,7 +163,7 @@ class CheckoutViewModelTest {
                                           androidResources = stringResource,
                                           storesManager = storesManager,
                                           upsertShippingAddressInteractor = upsertShippingAddressInteractor)
-        val expected = listOf(Item(product = product.copy(ean13 = "2", isCumbersome = true), price = 10.0, quantityIncrementCount = 2))
+        val expected = listOf(Item(product = product.copy(ean13 = "2", isCumbersome = true), price = 10.0, quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable))
         //then
         Truth.assertThat(viewModel.cumbersomeProducts).isEqualTo(expected)
     }
@@ -753,8 +753,8 @@ class CheckoutViewModelTest {
     @Test
     fun should_have_loyalty_expiration_date() {
         // given
-        given(shoppingCart.getItems()).willReturn(listOf(Item(product = product.copy(benefits = listOf(amountLoyaltyCardBenefit)), price = 10.0, quantityIncrementCount = 1),
-                                                         Item(product = product, price = 10.0, quantityIncrementCount = 1)))
+        given(shoppingCart.getItems()).willReturn(listOf(Item(product = product.copy(benefits = listOf(amountLoyaltyCardBenefit)), price = 10.0, quantityIncrementCount = 1, acceptsSubstitution = product.isSubstitutable),
+                                                         Item(product = product, price = 10.0, quantityIncrementCount = 1, acceptsSubstitution = product.isSubstitutable)))
 
         // when
         viewModel = CheckoutViewModel(checkoutMethod,
@@ -777,8 +777,8 @@ class CheckoutViewModelTest {
     @Test
     fun should_not_have_loyalty_expiration_date() {
         // given
-        given(shoppingCart.getItems()).willReturn(listOf(Item(product = product.copy(benefits = emptyList()), price = 10.0, quantityIncrementCount = 1),
-                                                         Item(product = product.copy(benefits = listOf(amountImmediateReduction.copy(expirationDate = ZonedDateTime.now()))), price = 10.0, quantityIncrementCount = 1)))
+        given(shoppingCart.getItems()).willReturn(listOf(Item(product = product.copy(benefits = emptyList()), price = 10.0, quantityIncrementCount = 1, acceptsSubstitution = product.isSubstitutable),
+                                                         Item(product = product.copy(benefits = listOf(amountImmediateReduction.copy(expirationDate = ZonedDateTime.now()))), price = 10.0, quantityIncrementCount = 1, acceptsSubstitution = product.isSubstitutable)))
 
         // when
         viewModel = CheckoutViewModel(checkoutMethod,
@@ -801,9 +801,9 @@ class CheckoutViewModelTest {
     @Test
     fun should_have_no_item_with_expiration() {
         // given
-        given(shoppingCart.getItems()).willReturn(listOf(Item(product = product.copy(benefits = emptyList()), price = 10.0, quantityIncrementCount = 1),
-                                                         Item(product = product.copy(benefits = listOf(amountLoyaltyCardBenefit.copy(expirationDate = ZonedDateTime.now().plusDays(2)))), price = 10.0, quantityIncrementCount = 1),
-                                                         Item(product = product.copy(benefits = listOf(amountImmediateReduction.copy(expirationDate = ZonedDateTime.now()))), price = 10.0, quantityIncrementCount = 1)))
+        given(shoppingCart.getItems()).willReturn(listOf(Item(product = product.copy(benefits = emptyList()), price = 10.0, quantityIncrementCount = 1, acceptsSubstitution = product.isSubstitutable),
+                                                         Item(product = product.copy(benefits = listOf(amountLoyaltyCardBenefit.copy(expirationDate = ZonedDateTime.now().plusDays(2)))), price = 10.0, quantityIncrementCount = 1, acceptsSubstitution = product.isSubstitutable),
+                                                         Item(product = product.copy(benefits = listOf(amountImmediateReduction.copy(expirationDate = ZonedDateTime.now()))), price = 10.0, quantityIncrementCount = 1, acceptsSubstitution = product.isSubstitutable)))
 
         // when
         viewModel = CheckoutViewModel(checkoutMethod,
@@ -826,10 +826,10 @@ class CheckoutViewModelTest {
     @Test// TODO this test was not annotated, so it was not played. Find out why !
     fun should_have_one_item_with_expiration() {
         // given
-        given(shoppingCart.getItems()).willReturn(listOf(Item(product = product.copy(benefits = emptyList()), price = 10.0, quantityIncrementCount = 1),
-                                                         Item(product = product.copy(benefits = listOf(amountLoyaltyCardBenefit.copy(expirationDate = ZonedDateTime.now().plusDays(2)))), price = 10.0, quantityIncrementCount = 1),
-                                                         Item(product = product.copy(benefits = listOf(amountImmediateReduction.copy(expirationDate = ZonedDateTime.now()))), price = 10.0, quantityIncrementCount = 1),
-                                                         Item(product = product.copy(benefits = listOf(amountLoyaltyCardBenefit.copy(expirationDate = ZonedDateTime.now().minusHours(2)))), price = 10.0, quantityIncrementCount = 1)))
+        given(shoppingCart.getItems()).willReturn(listOf(Item(product = product.copy(benefits = emptyList()), price = 10.0, quantityIncrementCount = 1, acceptsSubstitution = product.isSubstitutable),
+                                                         Item(product = product.copy(benefits = listOf(amountLoyaltyCardBenefit.copy(expirationDate = ZonedDateTime.now().plusDays(2)))), price = 10.0, quantityIncrementCount = 1, acceptsSubstitution = product.isSubstitutable),
+                                                         Item(product = product.copy(benefits = listOf(amountImmediateReduction.copy(expirationDate = ZonedDateTime.now()))), price = 10.0, quantityIncrementCount = 1, acceptsSubstitution = product.isSubstitutable),
+                                                         Item(product = product.copy(benefits = listOf(amountLoyaltyCardBenefit.copy(expirationDate = ZonedDateTime.now().minusHours(2)))), price = 10.0, quantityIncrementCount = 1, acceptsSubstitution = product.isSubstitutable)))
 
         // when
         viewModel = CheckoutViewModel(checkoutMethod,

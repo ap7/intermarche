@@ -194,7 +194,7 @@ class FilledCartViewTest {
     private fun createUiItem(id: String,
                              universeId: Int,
                              isAvailable: Boolean,
-                             isAvailableInStore: Boolean = true) = UiCartItem(ShoppingCart.Item.create(data.domain.product.copy(universeId = universeId), 2),
+                             isAvailableInStore: Boolean = true) = UiCartItem(ShoppingCart.Item.create(data.domain.product.copy(universeId = universeId), 2, true),
                                                                               id = id,
                                                                               description = "",
                                                                               conditioning = "",

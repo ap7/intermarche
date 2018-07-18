@@ -24,6 +24,7 @@ class Data {
                               quantityIncrement = 1,
                               maxQuantityIncrementCount = 99,
                               stock = 500,
+                              isSubstitutable = true,
                               type = Product.ProductType.PU,
                               priceUnitLabel = "€/Kilo",
                               isCumbersome = false,
@@ -61,12 +62,12 @@ class Data {
                 )
         )
 
-        val itemsWithCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), price = 10.0, quantityIncrementCount = 3),
-                                         ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = true), price = 10.0, quantityIncrementCount = 2),
-                                         ShoppingCart.Item(product = product.copy(ean13 = "3", isCumbersome = false), price = 10.0, quantityIncrementCount = 4))
-        val itemsWithoutCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), price = 10.0, quantityIncrementCount = 3),
-                                            ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = false), price = 10.0, quantityIncrementCount = 2),
-                                            ShoppingCart.Item(product = product.copy(ean13 = "3", isCumbersome = false), price = 10.0, quantityIncrementCount = 4))
+        val itemsWithCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), price = 10.0, quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable),
+                                         ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = true), price = 10.0, quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable),
+                                         ShoppingCart.Item(product = product.copy(ean13 = "3", isCumbersome = false), price = 10.0, quantityIncrementCount = 4, acceptsSubstitution = product.isSubstitutable))
+        val itemsWithoutCumbersome = listOf(ShoppingCart.Item(product = product.copy(ean13 = "1", isCumbersome = false), price = 10.0, quantityIncrementCount = 3, acceptsSubstitution = product.isSubstitutable),
+                                            ShoppingCart.Item(product = product.copy(ean13 = "2", isCumbersome = false), price = 10.0, quantityIncrementCount = 2, acceptsSubstitution = product.isSubstitutable),
+                                            ShoppingCart.Item(product = product.copy(ean13 = "3", isCumbersome = false), price = 10.0, quantityIncrementCount = 4, acceptsSubstitution = product.isSubstitutable))
     }
 
 }

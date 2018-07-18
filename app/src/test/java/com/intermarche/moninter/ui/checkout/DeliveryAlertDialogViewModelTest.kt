@@ -90,7 +90,7 @@ class DeliveryAlertDialogViewModelTest {
 
     private fun getShoppingCartItems(size: Int, product: Product = Data().domain.product): List<ShoppingCart.Item> =
             mutableListOf<ShoppingCart.Item>().apply {
-                for (i in 1..size) add(ShoppingCart.Item(product, 10.0, 1))
+                for (i in 1..size) add(ShoppingCart.Item(product, 10.0, 1, product.isSubstitutable))
             }
 
     private val start = ZonedDateTime.now().withDayOfYear(1)

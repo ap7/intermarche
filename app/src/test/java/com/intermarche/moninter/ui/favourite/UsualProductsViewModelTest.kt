@@ -226,14 +226,14 @@ class UsualProductsViewModelTest {
         //then
         assertThat(shoppingCart.countTotal).isEqualTo(2)
         assertThat(shoppingCart.countUnique).isEqualTo(1)
-        assertThat(shoppingCart["newProductId"]).isEqualTo(ShoppingCart.Item(product, 10.00, 2))
+        assertThat(shoppingCart["newProductId"]).isEqualTo(ShoppingCart.Item(product, 10.00, 2, product.isSubstitutable))
     }
 
     @Test
     fun should_get_shopping_cart_item() {
         //given
         val product = product.copy(ean13 = "newProductId", initialPrice = 5.0, type = PU)
-        val expectedItem = ShoppingCart.Item(product, 10.00, 2)
+        val expectedItem = ShoppingCart.Item(product, 10.00, 2, product.isSubstitutable)
         shoppingCart.addOrUpdate(product, 2)
         //when
         val item = viewModel.getShoppingCartItem("newProductId")

@@ -160,7 +160,7 @@ class ShoppingCartViewModelTest {
         //then
         assertThat(shoppingCart.countTotal).isEqualTo(2)
         assertThat(shoppingCart.countUnique).isEqualTo(1)
-        assertThat(shoppingCart["newProductId"]).isEqualTo(ShoppingCart.Item(product, 10.00, 2))
+        assertThat(shoppingCart["newProductId"]).isEqualTo(ShoppingCart.Item(product, 10.00, 2, product.isSubstitutable))
     }
 
     @Test

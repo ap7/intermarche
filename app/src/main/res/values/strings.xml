@@ -303,7 +303,8 @@
     <string name="loyalty_setup_linking_cta">Associer ma carte</string>
     <string name="loyalty_setup_text">Bénéficiez sans plus attendre des avantages exclusifs fidélité en associant votre carte à votre compte. Ou créez-la en quelques secondes seulement.</string>
     <string name="loyalty_setup_title">À vous les avantages fidélité\u00a0!</string>
-    <string name="loyalty_signin_desc">Avant de créer ou d\'associer une carte de fidélité, vous devez être identifié.</string>
+    <string name="loyalty_signup_desc">Avant de créer ou d\'associer votre carte de Fidélité, vous devez vous enregistrer. À vous les avantages Intermarché.</string>
+    <string name="loyalty_signin_desc">Connectez-vous à votre compte pour accéder à votre espace fidélité, associer ou créer une carte.</string>
     <string name="loyalty_store_button">@string/next</string>
     <string name="loyalty_store_selected_change">Changer</string>
     <string name="loyalty_store_selected_postcode_town">%1$s %2$s</string>

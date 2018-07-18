@@ -16,6 +16,7 @@ import kotlin.concurrent.read
 import kotlin.concurrent.write
 
 class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
+
     private val listeners = CopyOnWriteArrayList<OnShoppingCartChangeListener>()
 
     private val items = ConcurrentHashMap<String, Item>()
@@ -32,11 +33,14 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
         }
 
     override val countUnique: Int
-        get() = lock.read { items.count {it.value.product.isAvailable} } //TODO Create test
+        get() = lock.read { items.count { it.value.product.isAvailable } } //TODO Create test
     override var countTotal: Int = 0
         private set
 
     override var hasContentChanged: Boolean = false
+        private set
+
+    override var acceptsSubstitution: Boolean = true
         private set
 
     init {
@@ -52,7 +56,7 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
 
         val (oldItem, newItem) = lock.write {
             val oldItem = removeProduct(product.ean13)
-            val newItem = addOrUpdateProduct(product, units)
+            val newItem = addOrUpdateProduct(product, units, oldItem?.acceptsSubstitution ?: product.isSubstitutable) //TODO test substitution
             oldItem to newItem
         }
 
@@ -76,6 +80,20 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
         }
     }
 
+    //TODO Useful when activating substitution
+    /*override fun updateSubstitutionStatus(products: List<Product>, acceptsSubstitution: Boolean) {
+        lock.write {
+            //TODO Useful later to update each cart element
+            *//*products.forEach {
+                items[it.ean13]?.let {
+                    if (it.product.isSubstitutable && it.acceptsSubstitution) it.copy(acceptsSubstitution = acceptsSubstitution)
+                }
+            }*//*
+            this.acceptsSubstitution = acceptsSubstitution
+            listeners.forEach { it.onCartSubstitutionStatusUpdate(getItems().filter { it.product.isSubstitutable }, acceptsSubstitution) }
+        }
+    }*/
+
     override fun getItems(): Collection<Item> = lock.read { items.values.toList() }
 
     override fun setItems(items: Collection<Item>,
@@ -84,7 +102,10 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
         lock.write {
             val previousItems = reset()
             hasContentChanged = !previousItems.isEqualTo(items)
-            items.forEach { item -> addOrUpdateProduct(item.product, item.quantityIncrementCount) }
+
+            //TODO test
+            updateSubstitutionStatus(items)
+            items.forEach { item -> addOrUpdateProduct(item.product, item.quantityIncrementCount, item.acceptsSubstitution) }
             this.totalLoyaltyCardBenefit = totalLoyaltyCardBenefit
             this.totalDiscount = totalDiscount
             listeners.forEach { it.onReset(items) }
@@ -122,8 +143,8 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
     private fun removeProducts(products: List<Product>) =
             mutableListOf<Item>().apply { products.forEach { removeProduct(it.ean13)?.let { add(it) } } }
 
-    private fun addOrUpdateProduct(product: Product, units: Int): Item {
-        val newItem = Item.create(product, units)
+    private fun addOrUpdateProduct(product: Product, units: Int, acceptsSubstitution: Boolean): Item {
+        val newItem = Item.create(product, units, acceptsSubstitution)
         when (newItem.product.type) {
             PU -> countTotal += newItem.quantityIncrementCount
             PPV, PVI, PUV, PUP -> countTotal++
@@ -140,4 +161,9 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
         countTotal = 0
         return oldItems
     }
+
+    private fun updateSubstitutionStatus(items: Collection<Item>) {
+        acceptsSubstitution = items.find { it.acceptsSubstitution }?.let { acceptsSubstitution } ?: false
+    }
+
 }

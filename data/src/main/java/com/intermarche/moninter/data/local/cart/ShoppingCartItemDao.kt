@@ -35,7 +35,8 @@ abstract class ShoppingCartItemDao {
                    "product.shelve_id AS shelveId, " +
                    "product.family_id AS familyId, " +
                    "product.is_available_Store AS isAvailableInStore, " +
-                   "sci_shopping_cart_item.quantity AS shoppingCartQuantity " +
+                   "sci_shopping_cart_item.quantity AS shoppingCartQuantity, " +
+                   "sci_shopping_cart_item.acceptsSubstitution AS acceptsSubstitution " +
                    "FROM product, sci_shopping_cart_item " +
                    "WHERE product.product_id = sci_shopping_cart_item.product_id")
     abstract fun getAll(): List<ProductWithQuantity>
@@ -75,5 +76,6 @@ abstract class ShoppingCartItemDao {
                                    val shelveId: Int,
                                    val familyId: Int,
                                    val shoppingCartQuantity: Int,
-                                   val isAvailableInStore: Boolean)
+                                   val isAvailableInStore: Boolean,
+                                   val acceptsSubstitution: Boolean)
 }

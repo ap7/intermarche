@@ -43,7 +43,7 @@ class ItmMigration_8_9 : SQLiteMigration(8, 9) {
             add("CREATE TABLE IF NOT EXISTS sci_shopping_cart_item (" +
                         " product_id TEXT NOT NULL," +
                         " quantity INTEGER NOT NULL," +
-                        " acceptsSubstitution INTEGER NOT NULL," +
+                        " acceptsSubstitution INTEGER NOT NULL," + //TODO rename to accepts_substitution (for consistency) in the next migration
                         " PRIMARY KEY(product_id))")
 
 

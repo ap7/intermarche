@@ -16,6 +16,8 @@ interface ShoppingCart : Iterable<Item> {
     val totalLoyaltyCardBenefit: Double?
     val totalDiscount: Double?
 
+    val acceptsSubstitution: Boolean
+
     fun clear()
 
     fun setItems(items: Collection<Item>,
@@ -30,6 +32,9 @@ interface ShoppingCart : Iterable<Item> {
 
     fun delete(products: List<Product>, needsValorization: Boolean = false)
 
+    //TODO Useful when activation substitution
+//    fun updateSubstitutionStatus(products: List<Product>, acceptsSubstitution: Boolean)
+
     operator fun get(ean13: String): Item?
 
     fun contains(ean13: String): Boolean
@@ -40,13 +45,15 @@ interface ShoppingCart : Iterable<Item> {
     @Parcelize
     data class Item(val product: Product,
                     val price: Double,
-                    val quantityIncrementCount: Int): Parcelable {
+                    val quantityIncrementCount: Int,
+                    val acceptsSubstitution: Boolean) : Parcelable {
 
         companion object {
-            fun create(product: Product, units: Int): Item {
+            fun create(product: Product, units: Int, acceptsSubstitution: Boolean): Item {
                 return Item(product = product,
                             price = product.computePrice(units),
-                            quantityIncrementCount = units)
+                            quantityIncrementCount = units,
+                            acceptsSubstitution = acceptsSubstitution)
             }
         }
     }
@@ -57,6 +64,9 @@ interface ShoppingCart : Iterable<Item> {
         fun onClear()
         fun onReset(items: Collection<Item>)
         fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>, date: LocalDateTime = LocalDateTime.now())
+        //TODO Useful later to update substitution state
+        /*fun onProductSubstitutionStatusUpdate(product: Product, acceptsSubstitution: Boolean)*/
+        /*fun onCartSubstitutionStatusUpdate(items: Collection<Item>, acceptsSubstitution: Boolean)*/
     }
 
 }

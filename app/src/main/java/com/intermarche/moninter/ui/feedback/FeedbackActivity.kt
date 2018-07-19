@@ -59,7 +59,7 @@ class FeedbackActivity : AppCompatActivity() {
             val loyaltyID: String = account?.loyaltyCard?.cardNumber ?: ""
             val batchId: String = Batch.User.getInstallationID() ?: ""
 
-            val queryString = "appVersion=${BuildConfig.VERSION_NAME}&deviceType=${Build.MODEL}&osVersion=Android_${Build.VERSION.RELEASE}&idTel=$batchId&idClient=$customerId&email=$email&idFID=$loyaltyID"
+            val queryString = "appVersion=${BuildConfig.VERSION_NAME}&deviceType=${Build.MODEL}&osVersion=Android_${Build.VERSION.RELEASE}&idTel=$batchId&idClient=$customerId&email=$email&idFID=fid-$loyaltyID"
 
             return when {
                 intent.hasExtra(ARG_FEEDBACK_TYPE) -> {

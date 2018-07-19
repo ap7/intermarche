@@ -28,7 +28,7 @@ class UiCartItemTest {
     private val productData = ProductData()
     private val resources = AndroidResources(RuntimeEnvironment.application)
 
-    private val shoppingCartItem = ShoppingCart.Item.create(productData.domain.product, 5)
+    private val shoppingCartItem = ShoppingCart.Item.create(productData.domain.product, 5, productData.domain.product.isSubstitutable)
 
     private val currency = Currency.getInstance("EUR")
 

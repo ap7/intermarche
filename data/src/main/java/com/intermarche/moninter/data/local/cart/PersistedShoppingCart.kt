@@ -16,7 +16,7 @@ class PersistedShoppingCart(private val shoppingCart: ShoppingCart,
 
     init {
         executor.execute {
-            setItems(shoppingCartItemDao.getAll().map { it.toPair().let { (product, quantity) -> Item.create(product, quantity) } })
+            setItems(shoppingCartItemDao.getAll().map { it.toCartItem() }) //TODO test
             addListener(this)
         }
     }

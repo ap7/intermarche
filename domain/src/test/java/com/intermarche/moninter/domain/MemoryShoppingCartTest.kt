@@ -9,7 +9,6 @@ import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.cart.isEqualTo
 import com.intermarche.moninter.domain.product.Data
-import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.utils.fullMock
 import io.reactivex.observers.TestObserver
 import org.junit.Before
@@ -39,9 +38,9 @@ class MemoryShoppingCartTest {
         val item = shoppingCart.add(puProduct)
 
         expect.that(shoppingCart).containsExactly(item)
-        expect.that(item).isEqualTo(ShoppingCart.Item(quantityIncrementCount = 1,
-                                                      product = puProduct,
-                                                      price = puProduct.price))
+        expect.that(item).isEqualTo(ShoppingCart.Item.create(product = puProduct,
+                                                             units = 1,
+                                                             acceptsSubstitution = puProduct.isSubstitutable))
     }
 
     @Test
@@ -50,9 +49,9 @@ class MemoryShoppingCartTest {
         val item = shoppingCart.add(puProduct)
 
         expect.that(shoppingCart).containsNoDuplicates()
-        expect.that(item).isEqualTo(ShoppingCart.Item(quantityIncrementCount = 2,
-                                                      product = puProduct,
-                                                      price = 2 * puProduct.price))
+        expect.that(item).isEqualTo(ShoppingCart.Item.create(product = puProduct,
+                                                             units = 2,
+                                                             acceptsSubstitution = puProduct.isSubstitutable))
     }
 
     @Test
@@ -62,9 +61,9 @@ class MemoryShoppingCartTest {
         val item = shoppingCart.addOrUpdate(puProduct, 2)
 
         expect.that(shoppingCart).isNotEmpty()
-        expect.that(item).isEqualTo(ShoppingCart.Item(quantityIncrementCount = 2,
-                                                      product = puProduct,
-                                                      price = 2 * puProduct.price))
+        expect.that(item).isEqualTo(ShoppingCart.Item.create(product = puProduct,
+                                                             units = 2,
+                                                             acceptsSubstitution = puProduct.isSubstitutable))
     }
 
     @Test
@@ -257,36 +256,41 @@ class MemoryShoppingCartTest {
 
     @Test
     fun should_item_is_equal_be_true() {
-        val isEqual = ShoppingCart.Item(puProduct, 2.0, 5)
-                .isEqualTo(ShoppingCart.Item(puProduct, 2.0, 5))
+        val isEqual = ShoppingCart.Item.create(product = puProduct.copy(pricePerUnit = 2.0),
+                                               units = 5,
+                                               acceptsSubstitution = puProduct.isSubstitutable)
+                .isEqualTo(ShoppingCart.Item.create(product = puProduct.copy(pricePerUnit = 2.0),
+                                                    units = 5,
+                                                    acceptsSubstitution = puProduct.isSubstitutable))
         expect.that(isEqual).isTrue()
     }
 
     @Test
     fun should_item_is_equal_be_false_when_price_is_different() {
-        val isEqual = ShoppingCart.Item(puProduct, 2.0, 5)
-                .isEqualTo(ShoppingCart.Item(puProduct, 4.0, 5))
+        val isEqual = ShoppingCart.Item.create(product = puProduct.copy(pricePerUnit = 2.0),
+                                               units = 5,
+                                               acceptsSubstitution = puProduct.isSubstitutable)
+                .isEqualTo(ShoppingCart.Item.create(product = puProduct.copy(pricePerUnit = 4.0),
+                                                    units = 5,
+                                                    acceptsSubstitution = puProduct.isSubstitutable))
         expect.that(isEqual).isFalse()
     }
 
     @Test
     fun should_item_is_equal_be_false_when_quantity_is_different() {
-        val isEqual = ShoppingCart.Item(puProduct, 2.0, 5)
-                .isEqualTo(ShoppingCart.Item(puProduct, 2.0, 6))
-        expect.that(isEqual).isFalse()
-    }
-
-    @Test
-    fun should_item_is_equal_be_false_when_units_is_different() {
-        val isEqual = ShoppingCart.Item(puProduct, 2.0, 5)
-                .isEqualTo(ShoppingCart.Item(puProduct, 2.0, 10))
+        val isEqual = ShoppingCart.Item.create(product = puProduct.copy(pricePerUnit = 2.0),
+                                               units = 5,
+                                               acceptsSubstitution = puProduct.isSubstitutable)
+                .isEqualTo(ShoppingCart.Item.create(product = puProduct.copy(pricePerUnit = 2.0),
+                                                    units = 6,
+                                                    acceptsSubstitution = puProduct.isSubstitutable))
         expect.that(isEqual).isFalse()
     }
 
     @Test
     fun should_items_be_equal_when_empty() {
         val isEqual = listOf<ShoppingCart.Item>()
-                .isEqualTo(listOf<ShoppingCart.Item>())
+                .isEqualTo(listOf())
         expect.that(isEqual).isTrue()
     }
 

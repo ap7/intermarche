@@ -35,7 +35,7 @@ internal fun ShoppingCartSyncer.SynchronizedItems.toJson(zoneId: ZoneId = defaul
 internal fun ShoppingCart.Item.toJson() = LastSynchronizedShoppingCartJson.ItemJson(
         product.toJson(),
         quantityIncrementCount,
-        product.isSubstitutable //TODO drop the constant value and handle substitution
+        acceptsSubstitution
 )
 
 // Product
@@ -50,7 +50,7 @@ internal fun LocalDateTime.toJson(zoneId: ZoneId = defaultZone): String = format
 // SynchronizedItems
 internal fun ShoppingCartSynchronizeResponseJson.ShoppingCartJson.toSynchronizedItems() = ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems(
         lastSynchronizedDateTime = ZonedDateTime.parse(lastSynchronizedDate).toLocalDateTime(),
-        items = products.map { ShoppingCart.Item.create(it.product.toProduct(), it.quantity) },
+        items = products.map { ShoppingCart.Item.create(it.product.toProduct(), it.quantity, it.acceptsSubstitution) },
         totalLoyaltyCardBenefit = if (valorization?.totalLoyaltyCardBenefitStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null,
         totalDiscount = if (valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null)
 

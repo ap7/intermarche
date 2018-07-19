@@ -5,6 +5,9 @@ import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.product.Product
 
 // Product
+//TODO delete after migrating tests to [ShoppingCartItemDao.ProductWithQuantity::toCartItem]
+@Deprecated("Substitution introduced the need of more than a Pair, so instead we create the cart Item",
+            ReplaceWith("ShoppingCartItemDao.ProductWithQuantity::toCartItem"))
 internal fun ShoppingCartItemDao.ProductWithQuantity.toPair(): Pair<Product, Int> {
     return Product(ean13 = ean13,
                    brand = brand,
@@ -29,6 +32,35 @@ internal fun ShoppingCartItemDao.ProductWithQuantity.toPair(): Pair<Product, Int
                    familyId = familyId,
                    pictograms = emptyList(),
                    isAvailableInStore = isAvailableInStore) to shoppingCartQuantity
+}
+
+//TODO test
+internal fun ShoppingCartItemDao.ProductWithQuantity.toCartItem(): ShoppingCart.Item {
+    return ShoppingCart.Item.create(product = Product(ean13 = ean13,
+                                                      brand = brand,
+                                                      label = label,
+                                                      conditioning = conditioning,
+                                                      volume = volume,
+                                                      initialPrice = initialPrice,
+                                                      pricePerUnit = pricePerUnit,
+                                                      firstQuantityIncrement = minQuantity,
+                                                      quantityIncrement = quantityInterval,
+                                                      maxQuantityIncrementCount = maxQuantity,
+                                                      stock = stock,
+                                                      isSubstitutable = isSubstitutable,
+                                                      type = Product.ProductType.valueOf(type),
+                                                      priceUnitLabel = pricePerUnitLabel,
+                                                      imageUrl = imageUrl,
+                                                      privateData = privateData,
+                                                      isCumbersome = false,
+                                                      benefits = emptyList(),
+                                                      universeId = universeId,
+                                                      shelveId = shelveId,
+                                                      familyId = familyId,
+                                                      pictograms = emptyList(),
+                                                      isAvailableInStore = isAvailableInStore),
+                                    units = shoppingCartQuantity,
+                                    acceptsSubstitution = acceptsSubstitution)
 }
 
 // ShoppingCart.Item

@@ -13,11 +13,11 @@ import org.threeten.bp.ZonedDateTime
 class MappingTest {
 
     private val product = Data().domain.puProduct
-    private val cartItem = ShoppingCart.Item.create(product, 12)
+    private val cartItem = ShoppingCart.Item.create(product, 12, product.isSubstitutable)
     private val expectedItem = LastSynchronizedShoppingCartJson.ItemJson(
             LastSynchronizedShoppingCartJson.ItemJson.ProductJson("3571492480009", "private data"),
-            12
-    //TODO handle isSubstituable
+            12,
+            product.isSubstitutable
     )
     private val dateTime = LocalDateTime.of(2017,
                                             3,

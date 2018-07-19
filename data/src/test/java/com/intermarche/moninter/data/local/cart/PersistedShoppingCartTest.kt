@@ -141,9 +141,9 @@ class PersistedShoppingCartTest {
         val product1 = newProduct(1)
         val product2 = product1.copy(ean13 = "2")
         val product3 = product1.copy(ean13 = "3")
-        val oldToNewItems = listOf(ShoppingCart.Item(product1, 2.0, 1) to ShoppingCart.Item(product1, 4.0, 2),
-                                   ShoppingCart.Item(product2, 3.0, 1) to ShoppingCart.Item(product2, 6.0, 2),
-                                   ShoppingCart.Item(product3, 4.0, 1) to ShoppingCart.Item(product3, 8.0, 2))
+        val oldToNewItems = listOf(ShoppingCart.Item(product1, 2.0, 1, product1.isSubstitutable) to ShoppingCart.Item(product1, 4.0, 2, product1.isSubstitutable),
+                                   ShoppingCart.Item(product2, 3.0, 1, product2.isSubstitutable) to ShoppingCart.Item(product2, 6.0, 2, product2.isSubstitutable),
+                                   ShoppingCart.Item(product3, 4.0, 1, product3.isSubstitutable) to ShoppingCart.Item(product3, 8.0, 2, product3.isSubstitutable))
         //when
         persistedCart.onProductsUpdated(oldToNewItems)
 

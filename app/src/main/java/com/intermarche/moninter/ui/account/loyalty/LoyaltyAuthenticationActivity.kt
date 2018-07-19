@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
@@ -42,6 +43,8 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.authentication,
 
     private val loginButton by bindView<LoadingButton>(R.id.sign_in_button)
     private val registerButton by bindView<LoadingButton>(R.id.sign_up_button)
+    private val signUpDescText by bindView<TextView>(R.id.sign_up_description)
+    private val signInDescText by bindView<TextView>(R.id.sign_in_description)
 
     //================================================
     // Lifecycle
@@ -80,6 +83,8 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.authentication,
     //================================================
 
     private fun initViews() {
+        signUpDescText.text = getString(R.string.loyalty_signup_desc)
+        signInDescText.text = getString(R.string.loyalty_signin_desc)
         loginButton.setOnClickListener {
             loginButton.startAnimation()
             launchSignInActivity(AUTH_REQUEST_CODE, LEGACY_SIGN_IN_REQUEST_CODE)

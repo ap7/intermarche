@@ -44,6 +44,7 @@
       "ac": false,
       "dispoCataloguePdv": true,
       "stock": 999999,
+      "substituable": true,
       "favori": false,
       "precommande": false,
       "collectorPartenaire": false,

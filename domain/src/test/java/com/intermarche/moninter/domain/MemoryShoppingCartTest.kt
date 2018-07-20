@@ -256,10 +256,10 @@ class MemoryShoppingCartTest {
 
     @Test
     fun should_item_is_equal_be_true() {
-        val isEqual = ShoppingCart.Item.create(product = puProduct.copy(pricePerUnit = 2.0),
+        val isEqual = ShoppingCart.Item.create(product = puProduct.copy(initialPrice = 2.0),
                                                units = 5,
                                                acceptsSubstitution = puProduct.isSubstitutable)
-                .isEqualTo(ShoppingCart.Item.create(product = puProduct.copy(pricePerUnit = 2.0),
+                .isEqualTo(ShoppingCart.Item.create(product = puProduct.copy(initialPrice = 2.0),
                                                     units = 5,
                                                     acceptsSubstitution = puProduct.isSubstitutable))
         expect.that(isEqual).isTrue()
@@ -267,10 +267,10 @@ class MemoryShoppingCartTest {
 
     @Test
     fun should_item_is_equal_be_false_when_price_is_different() {
-        val isEqual = ShoppingCart.Item.create(product = puProduct.copy(pricePerUnit = 2.0),
+        val isEqual = ShoppingCart.Item.create(product = puProduct.copy(initialPrice = 2.0),
                                                units = 5,
                                                acceptsSubstitution = puProduct.isSubstitutable)
-                .isEqualTo(ShoppingCart.Item.create(product = puProduct.copy(pricePerUnit = 4.0),
+                .isEqualTo(ShoppingCart.Item.create(product = puProduct.copy(initialPrice = 4.0),
                                                     units = 5,
                                                     acceptsSubstitution = puProduct.isSubstitutable))
         expect.that(isEqual).isFalse()
@@ -278,10 +278,10 @@ class MemoryShoppingCartTest {
 
     @Test
     fun should_item_is_equal_be_false_when_quantity_is_different() {
-        val isEqual = ShoppingCart.Item.create(product = puProduct.copy(pricePerUnit = 2.0),
+        val isEqual = ShoppingCart.Item.create(product = puProduct.copy(initialPrice = 2.0),
                                                units = 5,
                                                acceptsSubstitution = puProduct.isSubstitutable)
-                .isEqualTo(ShoppingCart.Item.create(product = puProduct.copy(pricePerUnit = 2.0),
+                .isEqualTo(ShoppingCart.Item.create(product = puProduct.copy(initialPrice = 2.0),
                                                     units = 6,
                                                     acceptsSubstitution = puProduct.isSubstitutable))
         expect.that(isEqual).isFalse()

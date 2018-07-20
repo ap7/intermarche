@@ -6,7 +6,6 @@ apply from: "$rootDir/gradle/jacoco.gradle"
 
 kapt {
     correctErrorTypes = true
-    generateStubs = true
 }
 
 

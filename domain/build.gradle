@@ -7,7 +7,6 @@ apply from: "$rootDir/gradle/jacoco.gradle"
 
 kapt {
     correctErrorTypes = true
-    generateStubs = true
 }
 
 android {
@@ -28,8 +27,6 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
-
-    publishNonDefault true
 
     androidExtensions {
         experimental = true

@@ -49,6 +49,7 @@
       "prixKg": 6.3100,
       "dispoCataloguePdv": true,
       "stock": 999999,
+      "substituable": true,
       "favori": false,
       "precommande": false,
       "collectorPartenaire": false,

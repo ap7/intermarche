@@ -75,4 +75,5 @@ private val expectedAccountRequest = AccountRequest(isPro = true,
                                                     loyaltyCardNumber = "123456789",
                                                     loyaltyStoreId = "012345",
                                                     loyaltyCardStatus = 1,
-                                                    isCreatingLoyaltyCard = false)
+                                                    isCreatingLoyaltyCard = false,
+                                                    oldPassword = null)

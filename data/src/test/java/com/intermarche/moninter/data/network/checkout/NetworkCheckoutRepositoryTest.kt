@@ -12,6 +12,7 @@ import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.then
+import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
@@ -20,6 +21,8 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.LocalDateTime
+import java.util.concurrent.TimeUnit.SECONDS
+import java.util.concurrent.TimeoutException
 
 @RunWith(MockitoJUnitRunner::class)
 class NetworkCheckoutRepositoryTest {
@@ -191,5 +194,17 @@ class NetworkCheckoutRepositoryTest {
                 .assertNoValues()
                 .assertNotComplete()
                 .assertError(Exception::class.java)
+    }
+
+    @Test(expected = RuntimeException::class, timeout = 5000)
+    fun should_fail_and_not_hang_indefinitely_when_synchro_never_happened() {
+        // Given
+        given(cartSyncer.observeSynchronizedItems()).willReturn(Observable.create { /* Never emit*/ })
+
+        // When
+        checkoutStoreRepository.getDeliveryMethods("storeId").blockingGet()
+
+        // Then
+        // Should fail with timeout
     }
 }

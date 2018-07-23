@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.cart
 
-import android.support.v7.app.AppCompatActivity
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.data.network.BusinessException
 import com.intermarche.moninter.domain.UserProfile
@@ -17,9 +16,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategoryRepositor
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
-import com.intermarche.moninter.domain.store.user.UserShouldChooseBetween
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.utils.PriceFormatter
@@ -45,15 +42,15 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     }
 
     fun observeShoppingCart(): Observable<Triple<UiCart, List<UiUniverse>, Boolean>> = Observables.combineLatest(shoppingCart.asObservable(),
-            productCategoryRepository.observeUniverses(),
-            observeStoreEcommerceStatus())
+                                                                                                                 productCategoryRepository.observeUniverses(),
+                                                                                                                 observeStoreEcommerceStatus())
             .map { (shoppingCart, universes, eCommerceStatus) ->
                 Triple(shoppingCart.toUiCart(locale,
-                        currency,
-                        androidResources,
-                        userHasLoyaltyCard = userProfile.containsAccount() && userProfile.hasLoyaltyCard()),
-                        universes.map { it.toUiUniverse() },
-                        eCommerceStatus)
+                                             currency,
+                                             androidResources,
+                                             userHasLoyaltyCard = userProfile.containsAccount() && userProfile.hasLoyaltyCard()),
+                       universes.map { it.toUiUniverse() },
+                       eCommerceStatus)
             }
 
     fun deleteFromShoppingCart(product: Product) {
@@ -85,7 +82,7 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
 
     fun getCartSummary(): ShoppingCartSummary {
         return ShoppingCartSummary(shoppingCart.totalPrice,
-                shoppingCart.countTotal)
+                                   shoppingCart.countTotal)
     }
 
     private fun observeStoreEcommerceStatus() = userStoresManager.observeStoreStatus()

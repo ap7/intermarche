@@ -109,3 +109,21 @@ allprojects {
 task clean(type: Delete) {
     delete rootProject.buildDir
 }
+
+task jenkinsTest(type: GradleBuild) {
+    tasks = [':app:testProdChannelDebugUnitTest', 'testDebugUnitTest']
+}
+
+// Appaloosa tasks
+
+task deployLatestAppaloosa(type: GradleBuild) {
+    tasks = [':app:assembleBetaAppaloosaPublicDebug', ':app:appaloosaDeployLatest']
+}
+
+task deployBetaAppaloosa(type: GradleBuild) {
+    tasks = [':app:assembleBetaAppaloosaPublicRelease', ':app:appaloosaDeployBeta']
+}
+
+task deployBetaInternalAppaloosa(type: GradleBuild) {
+    tasks = [':app:assembleBetaAppaloosaInternalRelease', ':app:appaloosaDeployBetai']
+}

@@ -22,7 +22,7 @@ node {
 
                     if (branchName == "develop") {
                         stage('Deploy') {
-                            exec(c, "./gradlew crashlyticsUploadDistributionProdChannelLatest")
+                            exec(c, "./gradlew crashlyticsUploadDistributionProdCrashlyticsLatest")
                         }
                     }
                 }

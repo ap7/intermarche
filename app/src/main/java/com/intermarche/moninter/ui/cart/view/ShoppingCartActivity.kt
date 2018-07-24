@@ -146,6 +146,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         super.onResume()
 
         disposables += viewModel.observeShoppingCart()
+                .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe { (shoppingCart, universes, eCommerceAvailable) ->
                     view.setData(shoppingCart,

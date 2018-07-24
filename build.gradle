@@ -112,3 +112,17 @@ task clean(type: Delete) {
 task jenkinsTest(type: GradleBuild) {
     tasks = [':app:testProdChannelDebugUnitTest', 'testDebugUnitTest']
 }
+
+// Appaloosa tasks
+
+task deployLatestAppaloosa(type: GradleBuild) {
+    tasks = [':app:assembleAppaloosaPublic', ':app:appaloosaDeployLatest']
+}
+
+task deployBetaAppaloosa(type: GradleBuild) {
+    tasks = [':app:assembleBetaAppaloosaPublic', ':app:appaloosaDeployBeta']
+}
+
+task deployBetaInternalAppaloosa(type: GradleBuild) {
+    tasks = [':app:assembleBetaAppaloosaInternal', ':app:appaloosaDeployBetai']
+}

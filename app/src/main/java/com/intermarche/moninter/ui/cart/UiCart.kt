@@ -11,6 +11,7 @@ import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartModel
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.system.AndroidResources
@@ -39,10 +40,16 @@ data class UiCartItem(val cartItem: Item,
                       val totalInitialPrice: Spannable?,
                       val volume: String?,
                       val benefit: UiBenefit?,
+                      val collector: UiCollector?,
                       val isAvailable: Boolean,
                       val isAvailableInStore: Boolean) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_item
 }
+
+data class UiCollector(val label: String,
+                       val url: String,
+                       val pointNbr: String
+)
 
 data class UiBenefits(val totalLoyaltyCardBenefit: String?,
                       val totalDiscount: String?,
@@ -85,7 +92,13 @@ fun Item.toUiCartItem(locale: Locale,
                                                                                volume = product.toVolumeLabel(locale),
                                                                                benefit = product.benefit?.toUiBenefit(resources, locale, currency),
                                                                                isAvailable = isAvailable, //don't have Stock
-                                                                               isAvailableInStore = product.isAvailableInStore) //is not present in pdv
+                                                                               isAvailableInStore = product.isAvailableInStore,//is not present in pdv
+                                                                               collector = product.collector?.toUiCollector(resources)
+)
+
+private fun Product.Collector.toUiCollector(resources: AndroidResources): UiCollector? {
+    return UiCollector(collectorLabel, collectorIcon, resources.getString(R.string.search_product_collector_count, collectorPoint))
+}
 
 fun ShoppingCart.Item.decoratePrice(resources: AndroidResources, locale: Locale, currency: Currency): Spannable {
     return decoratePrice(price, locale, currency, resources, product)

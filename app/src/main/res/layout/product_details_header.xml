@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:bind="http://schemas.android.com/apk/res-auto"
         xmlns:tools="http://schemas.android.com/tools"
         tools:showIn="@layout/product_details_activity">
 
@@ -14,26 +15,41 @@
     <android.support.constraint.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingTop="@dimen/value_8dp"
         android:paddingBottom="@dimen/value_8dp"
-        android:paddingStart="@dimen/value_16dp"
         android:paddingEnd="@dimen/value_16dp"
+        android:paddingStart="@dimen/value_16dp"
+        android:paddingTop="@dimen/value_8dp"
         android:transitionGroup="false"
         >
 
         <ImageView
             android:id="@+id/product_details_image"
             imageUrl="@{model.imageUrl}"
-            placeholder="@{@drawable/bg_product_placeholder}"
             onError="@{@drawable/ic_product_no_visual}"
+            placeholder="@{@drawable/bg_product_placeholder}"
             android:layout_width="0dp"
             android:layout_height="@dimen/value_240dp"
+            android:contentDescription="@{model.description}"
+            android:transitionName="@string/shared_elt_product_image"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:src="@drawable/ic_product_no_visual"
-            android:transitionName="@string/shared_elt_product_image"
-            android:contentDescription="@{model.description}"
+            />
+
+        <!-- Collector -->
+        <include
+            android:id="@+id/search_result_cell_collector"
+            layout="@layout/product_collector_view"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/value_24dp"
+            android:layout_marginBottom="@dimen/value_4dp"
+            android:layout_marginStart="@dimen/value_16dp"
+            app:layout_constraintBottom_toBottomOf="@+id/product_details_image"
+            app:layout_constraintBottom_toTopOf="@+id/product_details_volume"
+            app:layout_constraintStart_toStartOf="parent"
+            bind:model="@{model.collectorViewModel}"
+            bind:transitionName="@{@string/shared_elt_collector}"
             />
 
         <TextView
@@ -44,10 +60,10 @@
             android:layout_marginStart="@dimen/value_16dp"
             android:background="@drawable/volume_textview_shape"
             android:text="@{model.volume}"
+            android:transitionName="@string/shared_elt_volume"
             app:layout_constraintBottom_toBottomOf="@+id/product_details_image"
             app:layout_constraintStart_toStartOf="parent"
             tools:text="6x50cl"
-            android:transitionName="@string/shared_elt_volume"
             />
 
         <TextView
@@ -57,11 +73,11 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_16dp"
             android:text="@{model.brand}"
+            android:transitionName="@string/shared_elt_description"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/product_details_image"
             tools:text="Pâturages"
-            android:transitionName="@string/shared_elt_description"
             />
 
         <TextView

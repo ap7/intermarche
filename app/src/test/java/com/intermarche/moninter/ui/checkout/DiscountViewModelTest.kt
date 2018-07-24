@@ -27,6 +27,7 @@ import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.*
 import com.intermarche.moninter.ui.discount.Data as benefitData
 
 @RunWith(RobolectricTestRunner::class)
@@ -41,6 +42,7 @@ class DiscountViewModelTest {
 
     @Before
     fun before() {
+        Locale.setDefault(Locale.FRANCE)
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))

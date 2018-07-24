@@ -35,7 +35,8 @@ class Data {
                               pictograms = emptyList(),
                               familyId = 1,
                               shelveId = 35,
-                              isAvailableInStore = true)
+                              isAvailableInStore = true,
+                              collector = null)
 
         val productDetails = ProductDetails(
                 ProductInfo(

@@ -29,7 +29,8 @@ data class Product(
         val familyId: Int,
         val pictograms: List<Pictogram>,
         val universeId: Int,
-        val isAvailableInStore: Boolean) : Parcelable {
+        val isAvailableInStore: Boolean,
+        val collector: Collector?) : Parcelable {
 
     @IgnoredOnParcel
     @Transient
@@ -64,4 +65,7 @@ data class Product(
             QUALITY(6)
         }
     }
+
+    @Parcelize
+    data class Collector(val collectorLabel: String, val collectorIcon: String, val collectorPoint: Int) : Parcelable
 }

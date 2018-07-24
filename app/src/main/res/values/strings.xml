@@ -476,6 +476,7 @@
     <string name="search_product_see_details">Voir plus de détails</string>
     <string name="search_product_unavailable">Bientôt disponible</string>
     <string name="search_product_volume">%1$d%2$s</string>
+    <string name="search_product_collector_count">+%1$d</string>
     <string name="search_query_hint">Rechercher un produit…</string>
     <string name="search_snackbar_cta_ok">@string/ok</string>
     <string name="search_snackbar_cta_retry">réessayer</string>

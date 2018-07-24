@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.local.product
 
+import com.intermarche.moninter.data.network.product.toCollector
 import com.intermarche.moninter.domain.product.Product
 
 internal fun Product.toProductEntity() = ProductEntity(ean13 = ean13,
@@ -22,7 +23,11 @@ internal fun Product.toProductEntity() = ProductEntity(ean13 = ean13,
                                                        universeId = universeId,
                                                        shelveId = shelveId,
                                                        familyId = familyId,
-                                                       isAvailableInStore = isAvailableInStore)
+                                                       isAvailableInStore = isAvailableInStore,
+                                                       isCollector = if (collector != null) true else false,
+                                                       collectorLabel = collector?.collectorLabel ?: null,
+                                                       collectorIcon = collector?.collectorIcon ?: null,
+                                                       collectorPoint = collector?.collectorPoint ?: 0)
 
 internal fun ProductEntity.toProduct() = Product(ean13 = ean13,
                                                  brand = brand,
@@ -46,6 +51,7 @@ internal fun ProductEntity.toProduct() = Product(ean13 = ean13,
                                                  shelveId = shelveId,
                                                  familyId = familyId,
                                                  pictograms = emptyList(),
-                                                 isAvailableInStore = isAvailableInStore)
+                                                 isAvailableInStore = isAvailableInStore,
+                                                 collector = isCollector.let { toCollector(isCollector, collectorLabel, collectorPoint, collectorIcon) })
 
 

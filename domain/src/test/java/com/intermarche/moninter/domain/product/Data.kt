@@ -42,7 +42,9 @@ class Data {
                             shelveId = 15,
                             familyId = 18,
                             pictograms = listOf(qualityPictogram, notQualityPictogram),
-                            isAvailableInStore = true)
+                            isAvailableInStore = true,
+                            collector =  null
+                            )
 
     val pviProduct = Product(ean13 = "3571492480010",
                              brand = null,
@@ -66,5 +68,6 @@ class Data {
                              shelveId = 15,
                              familyId = 18,
                              isAvailableInStore = true,
-                             pictograms = listOf(qualityPictogram, notQualityPictogram))
+                             pictograms = listOf(qualityPictogram, notQualityPictogram),
+                             collector = null)
 }

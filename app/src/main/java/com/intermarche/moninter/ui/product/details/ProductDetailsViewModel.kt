@@ -27,6 +27,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
+import com.intermarche.moninter.ui.shared.viewmodel.CollectorViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.UnavailableCart
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
@@ -93,6 +94,8 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
     val currentQuantity = ObservableField<CharSequence>()
 
     val isLoading = ObservableBoolean()
+
+    val collectorViewModel: CollectorViewModel = CollectorViewModel(product.collector)
 
     /* ****************************************
      * Exposed events (user interactions)

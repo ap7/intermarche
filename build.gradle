@@ -110,7 +110,7 @@ task clean(type: Delete) {
 }
 
 task jenkinsTest(type: GradleBuild) {
-    tasks = [':app:testProdChannelDebugUnitTest', 'testDebugUnitTest']
+    tasks = [':app:testProdCrashlyticsDebugUnitTest', 'testDebugUnitTest']
 }
 
 // Appaloosa tasks

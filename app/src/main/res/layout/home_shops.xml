@@ -39,15 +39,22 @@
 
     <TextView
         style="@style/AppTheme.TextAppearance.Title.H3"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:paddingLeft="@dimen/value_16dp"
+        android:layout_marginStart="@dimen/value_16dp"
         android:text="@string/home_shop_promotions"
         android:textColor="@color/white"
-        app:layout_constraintBottom_toBottomOf="@id/home_shop_promotion"
-        app:layout_constraintLeft_toLeftOf="@id/home_shop_promotion"
-        app:layout_constraintTop_toTopOf="@id/home_shop_promotion"
+        android:lines="2"
+        android:gravity="center_vertical"
+        app:layout_constraintBottom_toBottomOf="@+id/home_shop_promotion"
+        app:layout_constraintStart_toStartOf="@+id/home_shop_promotion"
+        app:layout_constraintEnd_toEndOf="@+id/home_shop_promotion"
+        app:layout_constraintTop_toTopOf="@+id/home_shop_promotion"
+        app:layout_constraintWidth_percent=".48"
+        app:layout_constraintHorizontal_bias="0"
         />
+
+
 
     <!-- Shop List -->
     <HorizontalScrollView android:id="@+id/home_shop_list_container"
@@ -121,6 +128,5 @@
                  app:layout_constraintRight_toRightOf="parent"
                  app:layout_constraintTop_toBottomOf="@id/home_shop_promotion"
                  tools:visibility="visible"/>
-
 
 </android.support.constraint.ConstraintLayout>

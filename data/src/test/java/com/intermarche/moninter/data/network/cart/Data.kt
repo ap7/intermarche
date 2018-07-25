@@ -51,7 +51,8 @@ class Data {
                             shelveId = 15,
                             familyId = 18,
                             isAvailableInStore = true),
-                    quantity = 4
+                    quantity = 4,
+                    acceptsSubstitution = true
             )
         }
 
@@ -83,7 +84,8 @@ class Data {
                             shelveId = 15,
                             familyId = 18,
                             isAvailableInStore = true),
-                    quantity = 1)
+                    quantity = 1,
+                    acceptsSubstitution = true)
         }
 
         val requestShoppingCart1 by lazy {
@@ -93,9 +95,9 @@ class Data {
         val requestCartItem1 by lazy {
             LastSynchronizedShoppingCartJson.ItemJson(
                     ItemJson.ProductJson("3410280026190", "{\"nfProductId\": 2302}"),
-                    3
+                    3,
             //TODO handle substitution
-            )
+                    acceptsSubstitution = true)
         }
 
         val event1 by lazy {

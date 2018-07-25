@@ -2,55 +2,62 @@ package com.intermarche.moninter.ui.account.management
 
 import android.content.Context
 import android.content.res.Resources.NotFoundException
+import android.databinding.ObservableBoolean
 import android.view.View
-import com.intermarche.moninter.data.local.feedback.FeedbackType
-import com.intermarche.moninter.data.local.feedback.FeedbackType.BATCH_ACCOUNT_CREATION
-import com.intermarche.moninter.data.local.feedback.FeedbackType.BATCH_ACCOUNT_UPDATE
-import com.intermarche.moninter.data.local.feedback.FeedbackType.BATCH_ADD_TO_CART
-import com.intermarche.moninter.data.local.feedback.FeedbackType.BATCH_APP_LAUNCH
-import com.intermarche.moninter.data.local.feedback.FeedbackType.BATCH_FID_ASSOC
-import com.intermarche.moninter.data.local.feedback.FeedbackType.BATCH_FILTERS
-import com.intermarche.moninter.data.local.feedback.FeedbackType.BATCH_NAVIGATE_UNIVERSES
-import com.intermarche.moninter.data.local.feedback.FeedbackType.BATCH_NO_ADD_TO_CART
-import com.intermarche.moninter.data.local.feedback.FeedbackType.BATCH_ORDER
-import com.intermarche.moninter.data.local.feedback.FeedbackType.BATCH_PDV_CHOICE
-import com.intermarche.moninter.data.local.feedback.FeedbackType.BATCH_SEARCH
+import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.feedback.FeedbackType
+import com.intermarche.moninter.domain.feedback.FeedbackType.ACCOUNT_CREATION
+import com.intermarche.moninter.domain.feedback.FeedbackType.ACCOUNT_UPDATE
+import com.intermarche.moninter.domain.feedback.FeedbackType.ADD_TO_CART
+import com.intermarche.moninter.domain.feedback.FeedbackType.APP_LAUNCH
+import com.intermarche.moninter.domain.feedback.FeedbackType.FID_ASSOC
+import com.intermarche.moninter.domain.feedback.FeedbackType.FILTERS
+import com.intermarche.moninter.domain.feedback.FeedbackType.NAVIGATE_UNIVERSES
+import com.intermarche.moninter.domain.feedback.FeedbackType.NO_ADD_TO_CART
+import com.intermarche.moninter.domain.feedback.FeedbackType.ORDER
+import com.intermarche.moninter.domain.feedback.FeedbackType.PDV_CHOICE
+import com.intermarche.moninter.domain.feedback.FeedbackType.SEARCH
 import timber.log.Timber
 
 interface OnQuestionClickListener{
     fun onClick(feedbackType: FeedbackType)
 }
 
-class AccountBetaQuestionsViewModelFactory(val context: Context) {
-    fun supplyViewModel(listener: OnQuestionClickListener) = AccountBetaQuestionsViewModel(context, listener)
+class AccountBetaQuestionsViewModelFactory(val context: Context, val localPreferences: LocalPreferences) {
+    fun supplyViewModel(listener: OnQuestionClickListener) = AccountBetaQuestionsViewModel(context, localPreferences, listener)
 }
 
-class AccountBetaQuestionsViewModel(val context: Context, listener: OnQuestionClickListener) {
+class AccountBetaQuestionsViewModel(val context: Context, val localPreferences: LocalPreferences, listener: OnQuestionClickListener) {
 
     private val questions = mutableListOf<FeedbackType>().apply {
-        add(BATCH_PDV_CHOICE)
-        add(BATCH_ACCOUNT_CREATION)
-        add(BATCH_ACCOUNT_UPDATE)
-        add(BATCH_FID_ASSOC)
-        add(BATCH_APP_LAUNCH)
-        add(BATCH_NAVIGATE_UNIVERSES)
-        add(BATCH_SEARCH)
-        add(BATCH_ADD_TO_CART)
-        add(BATCH_FILTERS)
-        add(BATCH_NO_ADD_TO_CART)
-        add(BATCH_ORDER)
+        add(PDV_CHOICE)
+        add(ACCOUNT_CREATION)
+        add(ACCOUNT_UPDATE)
+        add(FID_ASSOC)
+        add(APP_LAUNCH)
+        add(NAVIGATE_UNIVERSES)
+        add(SEARCH)
+        add(ADD_TO_CART)
+        add(FILTERS)
+        add(NO_ADD_TO_CART)
+        add(ORDER)
     }
 
-    val questionsViewModel = questions.map { AccountBetaQuestionViewModel(context, it, listener) }
+    val questionsViewModel = questions.map { AccountBetaQuestionViewModel(context, localPreferences, it, listener) }
+
+    fun refreshData() = questionsViewModel.forEach { it.refreshData() }
 }
 
-class AccountBetaQuestionViewModel(val context: Context, private val feedbackType: FeedbackType, val listener: OnQuestionClickListener) {
+class AccountBetaQuestionViewModel(val context: Context, val localPreferences: LocalPreferences, private val feedbackType: FeedbackType, val listener: OnQuestionClickListener) {
 
     val question = context.getString("account_beta_question_${feedbackType.name}")
+    var isAnswered= ObservableBoolean(localPreferences.hasAnsweredBetaQuestion(feedbackType))
 
     fun onClick(view: View) {
         listener.onClick(feedbackType)
     }
+
+    fun refreshData() = isAnswered.set(localPreferences.hasAnsweredBetaQuestion(feedbackType))
 }
 
 fun Context.getString(resName: String): String {

@@ -4,12 +4,11 @@ import android.app.Activity
 import android.databinding.DataBindingUtil
 import android.os.Bundle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.local.feedback.FeedbackType
+import com.intermarche.moninter.domain.feedback.FeedbackType
 import com.intermarche.moninter.databinding.AccountBetaQuestionsActivityBinding
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
-import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -33,6 +32,7 @@ class AccountBetaQuestionsActivity : NavigableActivity(R.layout.account_beta_que
 
     @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModelFactory: AccountBetaQuestionsViewModelFactory
+    lateinit var model: AccountBetaQuestionsViewModel
 
 
     //================================================
@@ -47,8 +47,14 @@ class AccountBetaQuestionsActivity : NavigableActivity(R.layout.account_beta_que
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         DataBindingUtil.bind<AccountBetaQuestionsActivityBinding>(findViewById(R.id.account_beta_questions)).apply {
-            model = viewModelFactory.supplyViewModel(this@AccountBetaQuestionsActivity)
+            this@AccountBetaQuestionsActivity.model = viewModelFactory.supplyViewModel(this@AccountBetaQuestionsActivity)
+            model = this@AccountBetaQuestionsActivity.model
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        model.refreshData()
     }
 
     //================================================

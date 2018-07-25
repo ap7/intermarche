@@ -9,7 +9,7 @@
             type="com.intermarche.moninter.ui.account.management.AccountBetaQuestionViewModel"/>
     </data>
 
-    <TextView
+    <CheckedTextView
         android:id="@+id/account_beta_question_item"
         xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:tools="http://schemas.android.com/tools"
@@ -21,5 +21,9 @@
         android:padding="@dimen/value_16dp"
         android:text="@{model.question}"
         android:textAppearance="@style/AppTheme.TextAppearance.Title.H4.Regular"
-        tools:text="Création de compte"/>
+		android:checked="@{model.isAnswered}"
+		android:checkMark="@drawable/ic_check"
+		android:gravity="center_vertical"
+		tools:checked="true"
+		tools:text="Création de compte"/>
 </layout>

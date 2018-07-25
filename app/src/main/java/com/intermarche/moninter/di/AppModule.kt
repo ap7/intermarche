@@ -648,7 +648,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideAccountBetaQuestionsViewModelFactory(context: Context) = AccountBetaQuestionsViewModelFactory(context)
+    fun provideAccountBetaQuestionsViewModelFactory(context: Context, localPreferences: LocalPreferences) = AccountBetaQuestionsViewModelFactory(context, localPreferences)
 
     @Provides
     @Singleton

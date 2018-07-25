@@ -2,12 +2,14 @@ package com.intermarche.moninter.data.local
 
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.PreferencesStorage
+import com.intermarche.moninter.domain.feedback.FeedbackType
 
 class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesStorage) : LocalPreferences {
 
     companion object {
         private const val ONBOARDING_KEY = "should_display_onboarding"
         private const val USER_PRIVATE_STORES = "user_private_stores"
+        private const val USER_BETA_QUESTIONS_ANSWERED = "user_beta_questions_answered"
     }
 
     override fun shouldShowOnboarding(): Boolean {
@@ -33,4 +35,17 @@ class IntermarcheLocalPreferences(private val preferencesStorage: PreferencesSto
             preferencesStorage.addToSet(USER_PRIVATE_STORES, storeId)
         }
     }
+
+    override fun answeredBetaQuestion(feedbackType: FeedbackType) {
+        synchronized(this) {
+            preferencesStorage.addToSet(USER_BETA_QUESTIONS_ANSWERED, feedbackType.name)
+        }
+    }
+
+    override fun hasAnsweredBetaQuestion(feedbackType: FeedbackType): Boolean {
+        synchronized(this) {
+            return preferencesStorage.getSet(USER_BETA_QUESTIONS_ANSWERED).contains(feedbackType.name)
+        }
+    }
+
 }

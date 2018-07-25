@@ -72,7 +72,7 @@ val Context.networkInfo: NetworkInfo
 fun Context.getColorCompat(resId: Int) = ContextCompat.getColor(this, resId)
 
 fun Activity.hideKeyboard(view: View?) {
-    view ?: window.currentFocus?.apply { hideKeyboard() }
+    (view ?: window.currentFocus)?.apply { hideKeyboard() }
 }
 
 fun Activity.goTo(intent: Intent) {

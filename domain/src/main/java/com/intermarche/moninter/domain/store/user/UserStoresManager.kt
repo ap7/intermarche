@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.store.user
 
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.store.Store
@@ -10,6 +11,8 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
+import io.reactivex.rxkotlin.Observables
+import io.reactivex.rxkotlin.Singles
 import timber.log.Timber
 
 class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepository,
@@ -151,14 +154,14 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
             authProfile == null && account == null -> Completable.complete()
             account != null && account.storeId == store.id -> Completable.complete()
             authProfile != null && account != null -> accountService.updateAccount(authProfile.accountId,
-                                                                                   AccountRequestBuilder.createAccount {
-                                                                                       if (store.eCommerceIsAvailable()) {
-                                                                                           this.storeId = store.id
-                                                                                           this.driveStoreId = store.id
-                                                                                       } else
-                                                                                           this.storeId = store.id
+                    AccountRequestBuilder.createAccount {
+                        if (store.eCommerceIsAvailable()) {
+                            this.storeId = store.id
+                            this.driveStoreId = store.id
+                        } else
+                            this.storeId = store.id
 
-                                                                                   })
+                    })
             else -> Completable.error(IllegalStateException("AuthProfile and account should be null or non-null simultaneously."))
         }
     }

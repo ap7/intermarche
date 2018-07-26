@@ -15,10 +15,11 @@ import org.threeten.bp.format.DateTimeFormatter
 
 // Event
 internal fun Event.toJson() = EventJson(
-        productId,
-        productPrivateData,
-        date.toJson(),
-        quantityDiff)
+        productId = productId,
+        privateData = productPrivateData,
+        modificationDate = date.toJson(),
+        quantityDiff = (this as? Event.CartEvent)?.quantityDiff,
+        acceptsSubstitution = (this as? Event.SubstitutionEvent)?.acceptsSubstitution)
 
 // Cart Items
 internal fun ShoppingCartSyncer.SynchronizedItems.toJson(zoneId: ZoneId = defaultZone) = when (this) {
@@ -52,6 +53,7 @@ internal fun ShoppingCartSynchronizeResponseJson.ShoppingCartJson.toSynchronized
         lastSynchronizedDateTime = ZonedDateTime.parse(lastSynchronizedDate).toLocalDateTime(),
         items = products.map { ShoppingCart.Item.create(it.product.toProduct(), it.quantity, it.acceptsSubstitution) },
         totalLoyaltyCardBenefit = if (valorization?.totalLoyaltyCardBenefitStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null,
-        totalDiscount = if (valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null)
+        totalDiscount = if (valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null,
+        isSubstitutable = acceptsSubstitution ?: true)
 
 private const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"

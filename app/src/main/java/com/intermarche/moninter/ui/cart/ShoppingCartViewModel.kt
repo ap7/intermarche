@@ -44,7 +44,7 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     }
 
     fun syncCart() {
-        if (isUserSignedIn()) appLifecycleSyncer.processLifecycleEvent(ShoppingCartOpening())
+        if (isUserSignedIn) appLifecycleSyncer.processLifecycleEvent(ShoppingCartOpening())
     }
 
     fun observeShoppingCart(): Observable<Triple<UiCart, List<UiUniverse>, Boolean>> {
@@ -62,7 +62,8 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
         return Triple(shoppingCart.toUiCart(locale,
                                             currency,
                                             androidResources,
-                                            userHasLoyaltyCard = userProfile.containsAccount() && userProfile.hasLoyaltyCard()),
+                                            userHasLoyaltyCard = isUserSignedIn && userProfile.hasLoyaltyCard(),
+                                            acceptsSubstitution = isUserSignedIn && shoppingCart.acceptsSubstitution),
                       universes.map { it.toUiUniverse() },
                       eCommerceStatus)
     }
@@ -85,7 +86,13 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                 .map { validateCart(it) }
     }
 
-    fun isUserSignedIn() = userSession.isSignedIn()
+    fun updateSubstitution(acceptsSubstitution: Boolean) {
+        shoppingCart.updateCartSubstitutionStatus(acceptsSubstitution = acceptsSubstitution)
+    }
+
+    val isUserSignedIn: Boolean
+        get() = userSession.isSignedIn()
+
     fun signOut() = userSession.signOut()
 
     private fun validateCart(deliveryMethods: DeliveryMethods): DeliveryMethods {

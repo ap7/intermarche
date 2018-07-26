@@ -721,6 +721,9 @@
     <string name="shopping_cart_empty_action_label">Mes produits habituels</string>
     <string name="shopping_cart_list_header_available">%1$s (%2$d)</string>
     <string name="shopping_cart_list_header_unavailable">Produits indisponibles (%d)</string>
+    <string name="shopping_cart_list_accepts_substitution">J\'autorise le remplacement (%d)</string>
+    <string name="shopping_cart_list_refuses_substitution">Je n\'autorise pas le remplacement</string>
+    <string name="shopping_cart_list_update_substitution">@string/modify</string>
     <string name="shopping_cart_list_unavailable_message">Ce produit n\'est plus disponible</string>
     <string name="shopping_cart_list_unavailable_delete">@string/delete</string>
     <string name="shopping_cart_list_unavailable_replace">@string/replace</string>

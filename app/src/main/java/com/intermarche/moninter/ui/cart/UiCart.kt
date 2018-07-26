@@ -27,7 +27,8 @@ import com.intermarche.moninter.core.currency as defaultCurrency
 data class UiCart(val price: String,
                   val itemCount: String,
                   val items: Collection<UiCartItem>,
-                  val benefits: UiBenefits?)
+                  val benefits: UiBenefits?,
+                  val uiSubstitution: UiSubstitution)
 
 data class UiCartItem(val cartItem: Item,
                       val id: String,
@@ -56,6 +57,10 @@ data class UiBenefits(val totalLoyaltyCardBenefit: String?,
     override val viewType = R.id.type_shopping_cart_benefits
 }
 
+data class UiSubstitution(val isAccepted: Boolean, val products: Collection<Item>) : MixedDelegate.Item {
+    override val viewType = R.id.type_shopping_cart_substitution
+}
+
 
 /* ***************** */
 /*      Mapping      */
@@ -64,10 +69,14 @@ data class UiBenefits(val totalLoyaltyCardBenefit: String?,
 fun ShoppingCartModel.toUiCart(locale: Locale,
                                currency: Currency,
                                resources: AndroidResources,
-                               userHasLoyaltyCard: Boolean) = UiCart(PriceFormatter.format(locale, currency, price),
-                                                                     resources.getPluralString(R.plurals.shopping_cart_item_count, itemCount, itemCount),
-                                                                     products.map { it.toUiCartItem(locale, currency, resources) },
-                                                                     toUiBenefits(locale, currency, userHasLoyaltyCard))
+                               userHasLoyaltyCard: Boolean,
+                               acceptsSubstitution: Boolean) = UiCart(PriceFormatter.format(locale, currency, price),
+                                                                      resources.getPluralString(R.plurals.shopping_cart_item_count, itemCount, itemCount),
+                                                                      products.map { it.toUiCartItem(locale, currency, resources) },
+                                                                      toUiBenefits(locale, currency, userHasLoyaltyCard),
+                                                                      UiSubstitution(acceptsSubstitution, products)
+
+)
 
 fun ShoppingCartModel.toUiBenefits(locale: Locale,
                                    currency: Currency,

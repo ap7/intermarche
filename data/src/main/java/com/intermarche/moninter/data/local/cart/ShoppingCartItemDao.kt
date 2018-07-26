@@ -15,6 +15,9 @@ abstract class ShoppingCartItemDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     abstract fun insert(items: Collection<ShoppingCartItemEntity>)
 
+    @Query("UPDATE sci_shopping_cart_item SET acceptsSubstitution = :acceptsSubstitution WHERE product_id in (:productIds) ")
+    abstract fun updateSubstitutableStatus(acceptsSubstitution: Boolean, productIds: List<String>)
+
     @Query("SELECT  product.product_id AS ean13, " +
                    "product.brand AS brand, " +
                    "product.label AS label, " +

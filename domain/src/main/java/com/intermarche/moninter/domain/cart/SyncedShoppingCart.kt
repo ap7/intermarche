@@ -58,11 +58,12 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
     //================================================
 
     override fun onProductAdded(product: Product, quantity: Int) {
-        syncEvent(product, quantity)
+        syncEvent(product, quantity, product.isSubstitutable)
     }
 
     override fun onProductUpdated(product: Product, previousQuantity: Int, newQuantity: Int) {
-        syncEvent(product, newQuantity - previousQuantity)
+        val item = get(product.ean13)
+        syncEvent(product, newQuantity - previousQuantity, item?.acceptsSubstitution ?: product.isSubstitutable)
     }
 
     override fun onClear() {
@@ -84,27 +85,55 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
         syncEvents(oldToNewItems, date)
     }
 
+    /*override fun onProductSubstitutionStatusUpdate(product: Product, acceptsSubstitution: Boolean) {
+        //TODO Useful later to update each cart element
+    }*/
+
+    override fun onCartSubstitutionStatusUpdate(items: Collection<Item>, acceptsSubstitution: Boolean) {
+        syncCartSubstitutionEvent(items, acceptsSubstitution)
+    }
+
     //================================================
     // Private
     //================================================
 
-    private fun syncEvent(product: Product, quantity: Int) {
-        val event = Event(product.ean13, product.privateData, quantity, needsValorization)
+    private fun syncEvent(product: Product, quantity: Int, acceptsSubstitution: Boolean) {
+        val event = Event.CartEvent(productId = product.ean13,
+                                    productPrivateData = product.privateData,
+                                    quantityDiff = quantity,
+                                    acceptsSubstitution = acceptsSubstitution,
+                                    needsValorization = needsValorization)
         needsValorization = false
         syncer.newShoppingCartEvent(ShoppingCartEvent(event))
     }
 
     private fun syncEvents(oldToNewItems: Collection<Pair<Item, Item>>, date: LocalDateTime) {
         val items = oldToNewItems.map { (old, new) ->
-            ShoppingCartEvent(Event(productId = new.product.ean13,
-                                    productPrivateData = new.product.privateData,
-                                    quantityDiff = new.quantityIncrementCount - old.quantityIncrementCount,
-                                    needsValorization = needsValorization,
-                                    date = date))
+            ShoppingCartEvent(Event.CartEvent(productId = new.product.ean13,
+                                              productPrivateData = new.product.privateData,
+                                              quantityDiff = new.quantityIncrementCount - old.quantityIncrementCount,
+                                              needsValorization = needsValorization,
+                                              acceptsSubstitution = new.acceptsSubstitution,
+                                              date = date))
 
         }
         needsValorization = false
         syncer.newShoppingCartEvents(items)
+    }
+
+    /* private fun syncCartSubstitutionEvent(acceptsSubstitution: Boolean) {
+         val event = Event.CartSubstitutionEvent(acceptsSubstitution)
+         needsValorization = false
+         syncer.newShoppingCartEvent(ShoppingCartEvent(event))
+     }*/
+
+    private fun syncCartSubstitutionEvent(items: Collection<Item>, acceptsSubstitution: Boolean) {
+        syncer.newShoppingCartEvents(items.map {
+            ShoppingCartEvent(Event.SubstitutionEvent(productId = it.product.ean13,
+                                                      needsValorization = true,
+                                                      productPrivateData = it.product.privateData,
+                                                      acceptsSubstitution = acceptsSubstitution))
+        })
     }
 }
 

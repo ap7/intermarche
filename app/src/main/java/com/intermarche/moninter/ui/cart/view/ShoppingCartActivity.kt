@@ -73,7 +73,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                                             { showQuantityPicker(it) },
                                             ::onDeleteProduct,
                                             ::showLoyaltyDialog,
-                                            ::replaceProduct),
+                                            ::replaceProduct,
+                                            ::onSubstitutionClicked),
                              EmptyCartView(it,
                                            { goTo(FavouriteActivity.createIntent(this)) }),
                              NoEcommerceCartView(it,
@@ -146,10 +147,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     override fun onResume() {
         super.onResume()
-        disposables += viewModel.requestAccountSync()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({}, { Timber.w(it, "Account sync failed") })
 
         disposables += viewModel.observeStore()
                 .observeOn(ItmSchedulers.mainThread())
@@ -167,8 +164,6 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
                     if (shoppingCart.items.isEmpty()) tagManager.sendEmptyCartViewTag()
                 }
-
-
     }
 
     private fun refreshData() {
@@ -330,7 +325,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     /* ******************* */
 
     private fun validateUserStatus() {
-        if (viewModel.isUserSignedIn()) {
+        if (viewModel.isUserSignedIn) {
             disposables += viewModel.observeAccount()
                     .subscribe { account ->
                         if (account.isMinimal) showAccountCompletionDialog() else validateCart()
@@ -354,6 +349,10 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                         },
                         { throwable -> handleError(throwable) }
                 )
+    }
+
+    private fun onSubstitutionClicked(acceptsSubstitution: Boolean) {
+        viewModel.updateSubstitution(acceptsSubstitution)
     }
 
     private fun startAccountCompletionFlow() {

@@ -8,7 +8,8 @@ class ShoppingCartSynchronizeResponseJson {
     data class ShoppingCartJson(
             @SerializedName("lastSynchronizedDate") val lastSynchronizedDate: String,
             @SerializedName("products") val products: List<ItemJson>,
-            @SerializedName("valorisation") val valorization: ValorizationJson?) {
+            @SerializedName("valorisation") val valorization: ValorizationJson?,
+            @SerializedName("accepteSubstitution") val acceptsSubstitution: Boolean?) {
 
         data class ItemJson(
                 @SerializedName("product") val product: ProductJson,

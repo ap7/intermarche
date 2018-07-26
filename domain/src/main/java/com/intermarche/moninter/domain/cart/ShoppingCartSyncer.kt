@@ -20,6 +20,7 @@ interface ShoppingCartSyncer {
                 val lastSynchronizedDateTime: LocalDateTime,
                 val items: List<ShoppingCart.Item>,
                 val totalLoyaltyCardBenefit: Double?,
-                val totalDiscount: Double?) : SynchronizedItems()
+                val totalDiscount: Double?,
+                val isSubstitutable: Boolean) : SynchronizedItems()
     }
 }

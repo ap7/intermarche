@@ -33,7 +33,7 @@ internal fun ShoppingCartItemDao.ProductWithQuantity.toPair(): Pair<Product, Int
                    familyId = familyId,
                    pictograms = emptyList(),
                    isAvailableInStore = isAvailableInStore,
-                   collector = isCollector.let { toCollector(isCollector, collectorLabel, collectorPoint, collectorIcon) }) to shoppingCartQuantity
+                   collector = toCollector(isCollector, collectorLabel, collectorPoint, collectorIcon)) to shoppingCartQuantity
 }
 
 //TODO test
@@ -61,29 +61,108 @@ internal fun ShoppingCartItemDao.ProductWithQuantity.toCartItem(): ShoppingCart.
                                                       familyId = familyId,
                                                       pictograms = emptyList(),
                                                       isAvailableInStore = isAvailableInStore,
-                                                      collector = isCollector.let { toCollector(isCollector, collectorLabel, collectorPoint, collectorIcon)}),
+                                                      collector = toCollector(isCollector, collectorLabel, collectorPoint, collectorIcon)),
                                     units = shoppingCartQuantity,
                                     acceptsSubstitution = acceptsSubstitution)
 }
 
 // ShoppingCart.Item
 internal fun ShoppingCart.Item.toShoppingCartItemEntity(): ShoppingCartItemEntity {
-    return ShoppingCartItemEntity(product.ean13, quantityIncrementCount, product.isSubstitutable)
-    //TODO handle substitution
+    return ShoppingCartItemEntity(product.ean13, quantityIncrementCount, acceptsSubstitution)
 }
 
-// ShoppingCartEventRepository.Event
+/**
+ * A constant used to fill quantityDiff with a fictive value
+ * for Substitution events
+ */
+const val CART_SUBSTITUTION_DIFF_VALUE: Int = -99
+
 internal fun ShoppingCartEventRepository.Event.toEventEntity(): ShoppingCartEventEntity {
+    return when (this) {
+        is ShoppingCartEventRepository.Event.CartEvent -> {
+            ShoppingCartEventEntity(productId = productId,
+                                    productPrivateData = productPrivateData,
+                                    quantityDiff = quantityDiff,
+                                    date = date,
+                                    needsValorization = needsValorization,
+                                    acceptsSubstitution = acceptsSubstitution)
+        }
+        is ShoppingCartEventRepository.Event.SubstitutionEvent -> {
+            ShoppingCartEventEntity(productId = productId,
+                                    productPrivateData = productPrivateData,
+                                    quantityDiff = CART_SUBSTITUTION_DIFF_VALUE,
+                                    date = date,
+                                    needsValorization = needsValorization,
+                                    acceptsSubstitution = acceptsSubstitution)
+        }
+    }
+}
+
+/*
+internal fun ShoppingCartEventEntity.toEvent(): ShoppingCartEventRepository.Event {
+    return ShoppingCartEventRepository.Event(productId, productPrivateData, quantityDiff, needsValorization, date)
+}
+*/
+
+internal fun ShoppingCartEventEntity.toEvent(): ShoppingCartEventRepository.Event {
+    return if (quantityDiff == CART_SUBSTITUTION_DIFF_VALUE) {
+        ShoppingCartEventRepository.Event.SubstitutionEvent(productId = productId,
+                                                            productPrivateData = productPrivateData,
+                                                            acceptsSubstitution = acceptsSubstitution,
+                                                            needsValorization = needsValorization,
+                                                            date = date)
+    } else {
+        ShoppingCartEventRepository.Event.CartEvent(productId = productId,
+                                                    productPrivateData = productPrivateData,
+                                                    quantityDiff = quantityDiff,
+                                                    acceptsSubstitution = acceptsSubstitution,
+                                                    needsValorization = needsValorization,
+                                                    date = date)
+    }
+}
+
+/*
+// ShoppingCartEventRepository.Event
+internal fun ShoppingCartEventRepository.Event.CartEvent.toEventEntity(): ShoppingCartEventEntity {
     return ShoppingCartEventEntity(productId = productId,
                                    productPrivateData = productPrivateData,
                                    quantityDiff = quantityDiff,
                                    date = date,
-                                   needsValorization = needsValorization,
-                                   acceptsSubstitution = false)
-    //TODO handle substitution
+                                   needsValorization = needsValorization)
 }
 
-internal fun ShoppingCartEventEntity.toEvent(): ShoppingCartEventRepository.Event {
-    return ShoppingCartEventRepository.Event(productId, productPrivateData, quantityDiff, needsValorization, date)
-    //TODO handle substitution
+
+// ShoppingCartEventRepository.Event
+internal fun ShoppingCartEventRepository.Event.SubstitutionEvent.toEventEntity(): ShoppingCartEventEntity {
+    return ShoppingCartEventEntity(productId = productId,
+                                   productPrivateData = productPrivateData,
+                                   acceptsSubstitution = acceptsSubstitution,
+                                   date = date,
+                                   needsValorization = needsValorization)
 }
+
+// ShoppingCartEventRepository.Event
+internal fun ShoppingCartEventRepository.Event.toEventEntity(): ShoppingCartEventEntity {
+    return ShoppingCartEventEntity(productId, productPrivateData, quantityDiff, date, needsValorization)
+    return when(this) {
+        is ShoppingCartEventRepository.Event.CartEvent -> ShoppingCartEventEntity(productId = productId,
+                                                                                  productPrivateData = productPrivateData,
+                                                                                  quantityDiff = quantityDiff,
+                                                                                  date = date,
+                                                                                  needsValorization = needsValorization)
+        is ShoppingCartEventRepository.Event.SubstitutionEvent -> ShoppingCartEventEntity(productId = productId,
+                                                                                          productPrivateData = productPrivateData,
+                                                                                          acceptsSubstitution = acceptsSubstitution,
+                                                                                          date = date,
+                                                                                          needsValorization = needsValorization)
+        is ShoppingCartEventRepository.Event.CartSubstitutionEvent -> ShoppingCartEventEntity(productId = productId,
+                                                                                              productPrivateData = productPrivateData,
+                                                                                              quantityDiff = quantityDiff,
+                                                                                              date = date,
+                                                                                              needsValorization = needsValorization)
+
+    }
+}
+
+
+*/

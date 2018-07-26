@@ -323,7 +323,7 @@ class ShoppingCartViewModelTest {
         //given
         given(userSession.isSignedIn()).willReturn(false)
         //when
-        val isLoggedIn = viewModel.isUserSignedIn()
+        val isLoggedIn = viewModel.isUserSignedIn
         //then
         Truth.assertThat(isLoggedIn).isFalse()
     }
@@ -333,7 +333,7 @@ class ShoppingCartViewModelTest {
         //given
         given(userSession.isSignedIn()).willReturn(true)
         //when
-        val isLoggedIn = viewModel.isUserSignedIn()
+        val isLoggedIn = viewModel.isUserSignedIn
         //then
         Truth.assertThat(isLoggedIn).isTrue()
     }

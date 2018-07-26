@@ -7,12 +7,14 @@ import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.support.v7.widget.helper.ItemTouchHelper
 import android.view.View
+import android.widget.Button
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.cart.UiBenefits
 import com.intermarche.moninter.ui.cart.UiCart
 import com.intermarche.moninter.ui.cart.UiCartItem
+import com.intermarche.moninter.ui.cart.UiSubstitution
 import com.intermarche.moninter.ui.cart.UiUniverse
 import com.intermarche.moninter.ui.shared.widget.ArrayAdapter
 import com.intermarche.moninter.ui.shared.widget.Binder
@@ -32,7 +34,8 @@ class FilledCartView(private val view: RecyclerView,
                      modifyItemQuantity: (ShoppingCart.Item) -> Unit,
                      deleteItem: (ShoppingCart.Item) -> Unit,
                      showLoyaltyDialog: () -> Unit,
-                     replaceItem: (ShoppingCart.Item) -> Unit) {
+                     replaceItem: (ShoppingCart.Item) -> Unit,
+                     onSubstitutionClicked: (Boolean) -> Unit) {
 
     private val cartAdapter by unsafeLazy {
         val itemViewCallbacks = object : CartItemView.Callbacks {
@@ -49,7 +52,10 @@ class FilledCartView(private val view: RecyclerView,
                                      ::HeaderView),
                 Binder<Item, UiBenefits>(R.id.type_shopping_cart_benefits,
                                          R.layout.shopping_cart_list_benefits,
-                                         { view -> BenefitsView(view, showLoyaltyDialog) })
+                                         { view -> BenefitsView(view, showLoyaltyDialog) }),
+                Binder<Item, UiSubstitution>(R.id.type_shopping_cart_substitution,
+                                             R.layout.shopping_cart_list_substitution,
+                                             { view -> SubstitutionView(view, onSubstitutionClicked) })
         )).also { view.adapter = it }
     }
 
@@ -104,6 +110,10 @@ class FilledCartView(private val view: RecyclerView,
     }
 }
 
+fun onSubstitutionClicked(isAccepted: Boolean) {
+//    viewModel.updateSubstitution(products, isAccepted)
+}
+
 internal fun processList(shoppingCart: UiCart,
                          universes: List<UiUniverse>,
                          context: Context): List<Item> {
@@ -119,6 +129,8 @@ internal fun processList(shoppingCart: UiCart,
 
         // Benefits
         shoppingCart.benefits?.let { result.add(it) }
+        // Substitution
+        result.add(shoppingCart.uiSubstitution)
 
         // Products per universe
         universes.forEach { universe ->
@@ -154,6 +166,7 @@ private class DiffUtilCallback(private val oldItems: List<Item>,
 
         return when {
             oldItem is Header && newItem is Header -> oldItem.id == newItem.id
+            oldItem is UiSubstitution && newItem is UiSubstitution -> true
             oldItem is UiCartItem && newItem is UiCartItem -> oldItem.id == newItem.id
             oldItem is UiBenefits && newItem is UiBenefits -> true
             else -> false
@@ -170,6 +183,28 @@ private class DiffUtilCallback(private val oldItems: List<Item>,
     override fun getNewListSize() = newItems.size
 }
 
+/* ********************* */
+/*      Substitution     */
+/* ********************* */
+
+class SubstitutionView(override val view: View,
+                       private val onSubstitutionClicked: (Boolean) -> Unit) : ViewHolderDelegate<UiSubstitution> {
+
+    private val labelView = view.findViewById<TextView>(R.id.shopping_cart_list_substitution_label)
+    private val updateButton = view.findViewById<Button>(R.id.shopping_cart_list_substitution_update_button)
+
+    override fun bindItem(item: UiSubstitution) {
+        if (item.isAccepted) {
+            labelView.text = view.context.getString(R.string.shopping_cart_list_accepts_substitution, 2)
+        } else {
+            labelView.text = view.context.getString(R.string.shopping_cart_list_refuses_substitution)
+        }
+        updateButton.setOnClickListener {
+            onSubstitutionClicked(!item.isAccepted)
+        }
+    }
+
+}
 
 /* ***************** */
 /*      Benefits     */

@@ -32,8 +32,9 @@ interface ShoppingCart : Iterable<Item> {
 
     fun delete(products: List<Product>, needsValorization: Boolean = false)
 
-    //TODO Useful when activation substitution
-//    fun updateSubstitutionStatus(products: List<Product>, acceptsSubstitution: Boolean)
+    fun updateSubstitutionStatus(products: List<Product>, acceptsSubstitution: Boolean)
+
+    fun updateCartSubstitutionStatus(acceptsSubstitution: Boolean)
 
     operator fun get(ean13: String): Item?
 
@@ -66,7 +67,7 @@ interface ShoppingCart : Iterable<Item> {
         fun onProductsUpdated(oldToNewItems: Collection<Pair<Item, Item>>, date: LocalDateTime = LocalDateTime.now())
         //TODO Useful later to update substitution state
         /*fun onProductSubstitutionStatusUpdate(product: Product, acceptsSubstitution: Boolean)*/
-        /*fun onCartSubstitutionStatusUpdate(items: Collection<Item>, acceptsSubstitution: Boolean)*/
+        fun onCartSubstitutionStatusUpdate(items: Collection<Item>, acceptsSubstitution: Boolean)
     }
 
 }

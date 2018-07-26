@@ -2,7 +2,7 @@ package com.intermarche.moninter.tools.analytics
 
 import com.intermarche.moninter.core.fullStoreName
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.search.Query.Filter.Type
+import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.BRAND
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CATEGORY
 import com.intermarche.moninter.domain.product.search.Query.Filter.Type.CRITERIA
@@ -15,6 +15,8 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.tools.analytics.TagParam.PICKUP_MODE_MINIMUM_MESSAGE
+import com.intermarche.moninter.tools.analytics.TagReference.CURRENT_ACTIVE_STORE
+import com.intermarche.moninter.tools.analytics.TagReference.LOYALTY_TERMS_CONFIRMED
 import com.intermarche.moninter.tools.analytics.TagReference.PAYMENT_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.SHIPPING_ADDRESS_SELECTION_VIEW
 import com.intermarche.moninter.ui.checkout.TimeSlotInfo
@@ -101,7 +103,8 @@ fun TagManager.logOrderRecap(timeslotInfo: TimeSlotInfo,
                                                                      },
                                                                      TagParam.PDV_ID to driveStore.id,
                                                                      TagParam.PDV_NAME to driveStore.fullStoreName.toLowerCase().replace(" ", "_"),
-                                                                     TagParam.PDV_CP to (driveStore.address.postCode?.let { it } ?: ""),
+                                                                     TagParam.PDV_CP to (driveStore.address.postCode?.let { it }
+                                                                             ?: ""),
                                                                      TagParam.HAS_LOYALTY to if (hasLoyaltyCard) "1" else "0",
                                                                      TagParam.ITM_DELIVERY_DATE to timeslotInfo.timeSlot.formatDateForTag(),
                                                                      TagParam.ITM_DELIVERY_SLOT to timeslotInfo.timeSlot.formatSlotForTag()
@@ -196,16 +199,18 @@ fun TagManager.sendQuickViewOpenedFromFavourites(product: Product) = send(TagRef
         TagParam.PRODUCT_NAME to product.label
 ))
 
-fun TagManager.sendFilterTypesUsage(usedTypes: Set<Type>) {
+fun TagManager.sendFilterTypesUsage(usedTypes: Set<Filter>) {
     usedTypes.forEach {
-        when (it) {
-            BRAND -> send(TagReference.FILTER_BRAND)
-            CRITERIA -> send(TagReference.FILTER_CRITERIA)
-            PROMO -> send(TagReference.FILTER_PROMO)
-            CATEGORY -> send(TagReference.FILTER_CATEGORY)
+        when (it.type) {
+            BRAND -> send(TagReference.FILTER_BRAND, mapOf(TagParam.FILTER_BRAND_NAME to it.name))
+            CRITERIA -> send(TagReference.FILTER_CRITERIA, mapOf(TagParam.FILTER_CRITERIA_NAME to it.name))
+            PROMO -> send(TagReference.FILTER_PROMO, mapOf(TagParam.FILTER_PROMO_NAME to it.name))
+            CATEGORY -> send(TagReference.FILTER_CATEGORY, mapOf(TagParam.FILTER_CATEGORY_NAME to it.name))
         }
     }
 }
+
+fun TagManager.sendFilterButtonPressed() = send(TagReference.FILTER_PRODUCTS)
 
 fun TagManager.sendProductSearch() = send(TagReference.SEARCH_PRODUCT)
 
@@ -224,3 +229,5 @@ fun TagManager.sendShippingAddressSelectionView() = send(SHIPPING_ADDRESS_SELECT
 fun TagManager.sendPaymentView() = send(PAYMENT_VIEW)
 
 fun TagManager.sendEditBillingAddressView() = send(TagReference.EDIT_BILLING_ADDRESS_VIEW)
+
+fun TagManager.sendLoyaltyTermsConfirmed() = send(LOYALTY_TERMS_CONFIRMED)

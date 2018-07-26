@@ -2,6 +2,10 @@ package com.intermarche.moninter.tools.analytics.batch
 
 import com.intermarche.moninter.tools.analytics.TagParam
 import com.intermarche.moninter.tools.analytics.TagParam.FAMILY_NAME
+import com.intermarche.moninter.tools.analytics.TagParam.FILTER_BRAND_NAME
+import com.intermarche.moninter.tools.analytics.TagParam.FILTER_CATEGORY_NAME
+import com.intermarche.moninter.tools.analytics.TagParam.FILTER_CRITERIA_NAME
+import com.intermarche.moninter.tools.analytics.TagParam.FILTER_PROMO_NAME
 import com.intermarche.moninter.tools.analytics.TagParam.NEXT_DELIVERY_DATE
 import com.intermarche.moninter.tools.analytics.TagParam.NEXT_DELIVERY_SLOT_PERIOD
 import com.intermarche.moninter.tools.analytics.TagParam.PDV_ID
@@ -28,6 +32,7 @@ object BatchTagFactory {
      * Common events (used on multiple tags)
      * *********************************************/
     private val accountChangedEvent = BatchEvent(id = "saved_account_change")
+
     private fun otherPageView(pageName: String) = BatchEvent(id = "visited_page", rawLabel = pageName)
 
     /* *********************************************
@@ -39,7 +44,11 @@ object BatchTagFactory {
              * Transverse
              * *********************************************/
 
-            APP_LAUNCH to BatchGeolocation,
+            APP_LAUNCH to
+                    BatchAggregate(
+                            BatchGeolocation,
+                            BatchEvent(id = "app_launched")
+                    ),
 
             /* *********************************************
              * Shopping
@@ -108,10 +117,12 @@ object BatchTagFactory {
                             labelParam = TagParam.SHOP_NAME
                     ),
             SHOW_PROSPECTUS to
-                    BatchEvent(id = "select_flyer",
+                    BatchEvent(id = "selected_flyer",
                                labelParam = PROSPECTUS_NAME
                     ),
-
+            LOYALTY_TERMS_CONFIRMED to
+                    BatchEvent(id = "loyalty_terms_confirmed"
+                    ),
             UNIVERSE_VISITED to
                     BatchEvent(
                             id = "visited_univers",
@@ -146,15 +157,16 @@ object BatchTagFactory {
 
             ADD_TO_CART_FROM_FAVOURITES to
                     BatchEvent(
-                            id = "visited_favorite_product",
+                            id = "added_favorite_product",
                             labelParam = PRODUCT_NAME
                     ),
 
-            FILTER_BRAND to BatchEvent(id= "filtered_marque"),
-            FILTER_CATEGORY to BatchEvent(id= "filtered_sous_famille"),
-            FILTER_CRITERIA to BatchEvent(id= "filtered_critere"),
-            FILTER_PROMO to BatchEvent(id= "filtered_promos"),
+            FILTER_BRAND to BatchEvent(id = "filtered_marque", labelParam = FILTER_BRAND_NAME),
+            FILTER_CATEGORY to BatchEvent(id = "filtered_sous_famille", labelParam = FILTER_CATEGORY_NAME),
+            FILTER_CRITERIA to BatchEvent(id = "filtered_critere", labelParam = FILTER_CRITERIA_NAME),
+            FILTER_PROMO to BatchEvent(id = "filtered_promos", labelParam = FILTER_PROMO_NAME),
             SEARCH_PRODUCT to BatchEvent(id = "searched_product"),
+            FILTER_PRODUCTS to BatchEvent(id = "filtered_products"),
 
             /* *********************************************
              * Checkout
@@ -182,7 +194,6 @@ object BatchTagFactory {
             SAVE_BILLING_ADDRESS to accountChangedEvent,
 
 
-
             SAVE_SHIPPING_ADDRESS to accountChangedEvent,
             SAVE_USER_EMAIL to accountChangedEvent,
             SAVE_USER_PROFILE to accountChangedEvent,
@@ -192,7 +203,7 @@ object BatchTagFactory {
             SIGNUP_SUCCESS_FROM_CHECKOUT to otherPageView("account_confirmation"),
             FAVOURITE_QUICK_VIEW_VISITED to
                     BatchEvent(
-                            id = "added_favorite_product",
+                            id = "visited_favorite_product",
                             labelParam = PRODUCT_NAME
                     ),
 
@@ -213,7 +224,8 @@ object BatchTagFactory {
                             BatchAttributeSet(
                                     attributeId = "my_stores",
                                     tagParam = PDV_ID
-                            )
+                            ),
+                            BatchEvent("store_drive_changed")
                     )
     )
 

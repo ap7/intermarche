@@ -84,6 +84,7 @@ import com.intermarche.moninter.system.ApplicationInfos
 import com.intermarche.moninter.tools.analytics.TagContext
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.TagSender
+import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.analytics.atinternet.AtTagProvider
 import com.intermarche.moninter.tools.analytics.batch.BatchTagProvider
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -208,10 +209,10 @@ class AppModule(private val application: Application) {
         val memoryShoppingCart = MemoryShoppingCart(listOf())
         val persistedShoppingCart = PersistedShoppingCart(memoryShoppingCart, db.productDao(), db.shoppingCartItemDao(), Executors.newSingleThreadExecutor())
         val syncedShoppingCart = SyncedShoppingCart(shoppingCart = persistedShoppingCart,
-                networkInfoStream = networkInfoStream,
-                syncer = syncer,
-                userProfile = userProfile,
-                lifecycleSyncer = lifecycleSyncer)
+                                                    networkInfoStream = networkInfoStream,
+                                                    syncer = syncer,
+                                                    userProfile = userProfile,
+                                                    lifecycleSyncer = lifecycleSyncer)
         return ObservableShoppingCart(syncedShoppingCart)
     }
 
@@ -313,15 +314,15 @@ class AppModule(private val application: Application) {
                                      syncAccountInteractor: SyncAccountInteractor,
                                      androidResources: AndroidResources): ShoppingCartViewModel {
         return ShoppingCartViewModel(shoppingCart = shoppingCart,
-                appLifecycleSyncer = appLifeCycleSyncer,
-                checkoutRepository = checkoutRepository,
-                userProfile = userProfile,
-                userSession = userSession,
-                syncAccountInteractor = syncAccountInteractor,
-                locale = locale,
-                productCategoryRepository = productCategoryRepository,
-                androidResources = androidResources,
-                userStoresManager = storesManager)
+                                     appLifecycleSyncer = appLifeCycleSyncer,
+                                     checkoutRepository = checkoutRepository,
+                                     userProfile = userProfile,
+                                     userSession = userSession,
+                                     syncAccountInteractor = syncAccountInteractor,
+                                     locale = locale,
+                                     productCategoryRepository = productCategoryRepository,
+                                     androidResources = androidResources,
+                                     userStoresManager = storesManager)
     }
 
     @Provides
@@ -336,22 +337,22 @@ class AppModule(private val application: Application) {
                              syncAccountInteractor: SyncAccountInteractor,
                              androidResources: AndroidResources): HomeViewModel {
         return HomeViewModel(shoppingCart = shoppingCart,
-                userProfile = userProfile,
-                prospectusRepository = prospectusRepository,
-                orderPlacedRepository = ordersPlacedRepository,
-                storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
-                getHomeShopsUseCase = getHomeShopsUseCase,
-                userSession = userSession,
-                storesManager = storesManager,
-                syncAccountInteractor = syncAccountInteractor,
-                androidResources = androidResources)
+                             userProfile = userProfile,
+                             prospectusRepository = prospectusRepository,
+                             orderPlacedRepository = ordersPlacedRepository,
+                             storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
+                             getHomeShopsUseCase = getHomeShopsUseCase,
+                             userSession = userSession,
+                             storesManager = storesManager,
+                             syncAccountInteractor = syncAccountInteractor,
+                             androidResources = androidResources)
     }
 
     @Provides
     fun provideOrderDetailViewModel(userProfile: UserProfile,
                                     ordersPlacedRepository: OrdersPlacedRepository): OrderDetailViewModel {
         return OrderDetailViewModel(userProfile = userProfile,
-                orderPlacedRepository = ordersPlacedRepository)
+                                    orderPlacedRepository = ordersPlacedRepository)
     }
 
     @Provides
@@ -365,9 +366,9 @@ class AppModule(private val application: Application) {
                            authStateManager: AuthStateManager,
                            shoppingCart: ShoppingCart): UserSession {
         return ItmUserSession(signInService = signInService,
-                onlinePreferences = onlinePreferences,
-                authStateManager = authStateManager,
-                shoppingCart = shoppingCart)
+                              onlinePreferences = onlinePreferences,
+                              authStateManager = authStateManager,
+                              shoppingCart = shoppingCart)
     }
 
     @Provides
@@ -377,9 +378,9 @@ class AppModule(private val application: Application) {
                              accountService: AccountService): LegacySignInService {
 
         return DirectAccessSignInService(signInApi = signInApi,
-                accountService = accountService,
-                onlinePreferences = onlinePreferences,
-                gson = gson)
+                                         accountService = accountService,
+                                         onlinePreferences = onlinePreferences,
+                                         gson = gson)
     }
 
     @Provides
@@ -391,9 +392,9 @@ class AppModule(private val application: Application) {
                                  localPreferences: LocalPreferences): SyncAccountService {
 
         return NetworkSyncAccountService(accountService = accountService,
-                onlinePreferences = onlinePreferences,
-                gson = gson,
-                authStateManager = authStateManager)
+                                         onlinePreferences = onlinePreferences,
+                                         gson = gson,
+                                         authStateManager = authStateManager)
     }
 
 
@@ -598,14 +599,14 @@ class AppModule(private val application: Application) {
                                              usualProductsRepository: ProductSearchRepository,
                                              productLocalPreferences: ProductLocalPreferences): UsualProductsViewModelFactory {
         return UsualProductsViewModelFactory(resources = resources,
-                context = context,
-                userProfile = userProfile,
-                userSession = userSession,
-                storesManager = storesManager,
-                shoppingCart = shoppingCart,
-                productCategoryRepository = productCategoryRepository,
-                usualProductsRepository = usualProductsRepository,
-                productLocalPreferences = productLocalPreferences)
+                                             context = context,
+                                             userProfile = userProfile,
+                                             userSession = userSession,
+                                             storesManager = storesManager,
+                                             shoppingCart = shoppingCart,
+                                             productCategoryRepository = productCategoryRepository,
+                                             usualProductsRepository = usualProductsRepository,
+                                             productLocalPreferences = productLocalPreferences)
     }
 
     @Provides
@@ -664,7 +665,13 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
-    fun provideProductSearchAutocompleteViewModelFactory(productSearchRepository: ProductSearchRepository, storesManager: UserStoresManager) : ProductSearchAutocompleteViewModelFactory {
+    fun provideProductSearchAutocompleteViewModelFactory(productSearchRepository: ProductSearchRepository, storesManager: UserStoresManager): ProductSearchAutocompleteViewModelFactory {
         return ProductSearchAutocompleteViewModelFactory(productSearchRepository, storesManager)
+    }
+
+    @Provides
+    @Singleton
+    fun provideTagTasks(storesManager: UserStoresManager, tagManager: TagManager): TagTasks {
+        return TagTasks(storesManager, tagManager)
     }
 }

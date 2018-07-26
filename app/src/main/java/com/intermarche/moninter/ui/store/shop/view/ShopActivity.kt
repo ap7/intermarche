@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.store.shop.isPromotionsById
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendFilterButtonPressed
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError
@@ -42,7 +43,6 @@ import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
-import kotlinx.android.synthetic.main.product_shop_activity.*
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -75,7 +75,8 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     private val filterDrawerManager by unsafeLazy {
         FilterDrawerManager(drawerLayout,
                             navigationDrawerContentView,
-                            onFiltersSelectionUpdate = { viewManager.currentFragment?.applyFilters(it) })
+                            onFiltersSelectionUpdate = { viewManager.currentFragment?.applyFilters(it) },
+                            onFilterClosed = ::onFilterClosed)
     }
 
     private val sortDrawerManager by unsafeLazy {
@@ -97,7 +98,7 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
         injector.appComponent().inject(this)
         shopId = intent.extras.getString(ARG_SHOP_ID)
         shopImageUrl = intent.extras.getString(ARG_SHOP_IMAGE_URL)
-        if(isPromotionsById(shopId)) shopImageView.setImageResource(R.drawable.bg_shop_promotion) else shopImageView.loadUrl(shopImageUrl)
+        if (isPromotionsById(shopId)) shopImageView.setImageResource(R.drawable.bg_shop_promotion) else shopImageView.loadUrl(shopImageUrl)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
 
@@ -173,6 +174,8 @@ class ShopActivity : NavigableActivity(R.layout.product_shop_activity, Type.SHEL
     override fun showSort() {
         sortDrawerManager.openDrawer()
     }
+
+    private fun onFilterClosed() = tagManager.sendFilterButtonPressed()
 
     /* ****************************************
      * Details

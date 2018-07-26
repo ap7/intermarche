@@ -12,6 +12,7 @@ import com.intermarche.moninter.tools.analytics.batch.BatchTag.BatchAttributeSet
 import com.intermarche.moninter.tools.analytics.batch.BatchTag.BatchEvent
 import com.intermarche.moninter.tools.analytics.batch.BatchTag.BatchGeolocation
 import com.intermarche.moninter.ui.store.LocationSource
+import com.intermarche.moninter.utils.android.toSlugify
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
@@ -105,7 +106,7 @@ class BatchTagProvider(private val tagDateFormatter: DateTimeFormatter, private 
             acc.put(key, value)
         }
 
-        val label = tag.labelParam?.let { params[it] } ?: tag.rawLabel
+        val label = tag.labelParam?.let { params[it]?.toSlugify() } ?: tag.rawLabel
 
         if (BuildConfig.DEBUG) {
             Timber.d("Logging Batch event [${tag.id}] with label='$label' and data=${data?.toString(1)}")

@@ -10,6 +10,7 @@ import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
 import io.fabric.sdk.android.Fabric
@@ -22,6 +23,8 @@ class MonInterApplication : BuildTypeApplication() {
 
     val injector by unsafeLazy { DaggerComponentInjector(this) }
 
+    private lateinit var appInitializer: AppInitializer
+
     override fun onCreate() {
         super.onCreate()
         Fabric.with(this,
@@ -30,16 +33,24 @@ class MonInterApplication : BuildTypeApplication() {
                                     .disabled(!BuildConfig.CRASHLYTICS_ENABLED)
                                     .build()
                     ).build())
-        Batch.setConfig(Config(BuildConfig.BATCH_API_KEY).setCanUseAdvertisingID(false))
+        Batch.setConfig(Config(BuildConfig.BATCH_API_KEY))
         AndroidThreeTen.init(this)
         ItmSchedulers.init(mainThread = AndroidSchedulers.mainThread())
         if (BuildConfig.DEBUG) Timber.plant(DebugTree())
-        AppInitializer().init()
+
+        appInitializer = AppInitializer()
+        appInitializer.init()
+    }
+
+    override fun onTerminate() {
+        appInitializer.tearDown()
+        super.onTerminate()
     }
 
     inner class AppInitializer {
         @Inject lateinit var productCategoryRefreshStrategy: ProductCategoryRefreshStrategy
         @Inject lateinit var tagManager: TagManager
+        @Inject lateinit var tagTasks: TagTasks
 
         init {
             injector.appComponent().inject(this)
@@ -49,6 +60,11 @@ class MonInterApplication : BuildTypeApplication() {
             productCategoryRefreshStrategy.refreshProductCategories()
             registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
             registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
+            tagTasks.init()
+        }
+
+        fun tearDown() {
+            tagTasks.tearDown()
         }
     }
 }

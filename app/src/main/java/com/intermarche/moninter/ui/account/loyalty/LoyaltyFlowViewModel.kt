@@ -11,6 +11,8 @@ import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendLoyaltyTermsConfirmed
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.signup.FullFormModel
@@ -31,7 +33,8 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
                            val form: FullFormModel,
                            val barcodeEmitter: PublishSubject<Barcode>,
                            val storesManager: UserStoresManager,
-                           var shouldResetLoyaltyFlow: Boolean) {
+                           var shouldResetLoyaltyFlow: Boolean,
+                           val tagManager: TagManager) {
 
     enum class FlowType {
         CREATION,
@@ -79,7 +82,7 @@ class LoyaltyFlowViewModel(private val accountService: AccountService,
 
     fun updateAccountWithLoyaltyInfo(): Completable {
         val userAccount = userProfile.getAccount()
-
+        tagManager.sendLoyaltyTermsConfirmed()
         val account = AccountRequestBuilder.createAccount {
 
             isCreatingLoyaltyCard = flowType == CREATION

@@ -2,7 +2,6 @@ package com.intermarche.moninter.domain.store.user
 
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.store.Store
@@ -11,9 +10,6 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.rxkotlin.Observables
-import io.reactivex.rxkotlin.Singles
-import timber.log.Timber
 
 class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepository,
                         private val storeRepository: StoreRepository,
@@ -36,17 +32,17 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
     /**
      * Save store to local storage and to RCU if necessary
      */
-    fun saveStore(store: Store): Completable =
-            saveToServerIfNecessary(store)
-                    .doOnComplete { saveToLocalStorageIfNecessary(store) }
+    fun saveStore(store: Store): Completable {
+        saveToLocalStorageIfNecessary(store)
+        return saveToServerIfNecessary(store)
+    }
+
 
     /* ****************************************
      * Internal implementation
      * ****************************************/
 
     private fun getStoreStatus(account: Account?): Single<StoreStatus> {
-
-        Timber.e("is account null : $account")
         val favStoreId = account?.storeId
         val driveStoreId = account?.driveStoreId
 
@@ -56,7 +52,7 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
             driveStoreId == null && favStoreId != null -> manageFavOnlyPresent(favStoreId)
             driveStoreId != null && favStoreId == null -> manageDriveOnlyPresent(driveStoreId)
             else -> manageDriveAndFavAbsent()
-        }.map<StoreStatus> { storeStatus ->
+        }.map { storeStatus ->
             val localStore = userLocalStoreRepository.getLocalStore()
             when {
                 localStore == null -> storeStatus
@@ -154,14 +150,14 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
             authProfile == null && account == null -> Completable.complete()
             account != null && account.storeId == store.id -> Completable.complete()
             authProfile != null && account != null -> accountService.updateAccount(authProfile.accountId,
-                    AccountRequestBuilder.createAccount {
-                        if (store.eCommerceIsAvailable()) {
-                            this.storeId = store.id
-                            this.driveStoreId = store.id
-                        } else
-                            this.storeId = store.id
+                                                                                   AccountRequestBuilder.createAccount {
+                                                                                       if (store.eCommerceIsAvailable()) {
+                                                                                           this.storeId = store.id
+                                                                                           this.driveStoreId = store.id
+                                                                                       } else
+                                                                                           this.storeId = store.id
 
-                    })
+                                                                                   })
             else -> Completable.error(IllegalStateException("AuthProfile and account should be null or non-null simultaneously."))
         }
     }

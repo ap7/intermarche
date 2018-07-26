@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendAddToCartFromSearch
+import com.intermarche.moninter.tools.analytics.sendFilterButtonPressed
 import com.intermarche.moninter.tools.analytics.sendFilterTypesUsage
 import com.intermarche.moninter.tools.analytics.sendProductSearch
 import com.intermarche.moninter.ui.NavigableActivity
@@ -58,8 +59,6 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import io.reactivex.subjects.BehaviorSubject
-import kotlinx.android.synthetic.main.hit_detail_viewer_layout.*
-import kotlinx.android.synthetic.main.notification_template_lines_media.view.*
 import kotlinx.android.synthetic.main.search_activity.*
 import timber.log.Timber
 import javax.inject.Inject
@@ -93,7 +92,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     private val filterDrawerManager by unsafeLazy {
         FilterDrawerManager(drawerLayout,
                             navigationDrawerContentView,
-                            onFiltersSelectionUpdate = { viewModel.setFilters(it) })
+                            onFiltersSelectionUpdate = { viewModel.setFilters(it) },
+                            onFilterClosed = ::onFilterClosed)
     }
 
     private val snackbars = arrayListOf<Snackbar>()
@@ -196,8 +196,8 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
     }
 
     private fun tagFilters(selectedFilters: List<Filter>) {
-        val usedTypes = selectedFilters.map { it.type }.toSet()
-        tagManager.sendFilterTypesUsage(usedTypes)
+        val usedFilters = selectedFilters.toSet()
+        tagManager.sendFilterTypesUsage(usedFilters)
     }
 
     override fun onPause() {
@@ -327,4 +327,7 @@ class SearchActivity : NavigableActivity(R.layout.search_activity, Type.SHELVES,
         this.window.applyDefaultTransitions()
         startActivity(ProductDetailsActivity.createIntent(this, product), activityOptions.toBundle())
     }
+
+    private fun onFilterClosed() = tagManager.sendFilterButtonPressed()
+
 }

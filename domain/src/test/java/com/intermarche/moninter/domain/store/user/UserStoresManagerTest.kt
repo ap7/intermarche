@@ -5,11 +5,19 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.Data.partAccount
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.Data.store
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.argThat
+import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.inOrder
+import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.some
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -441,13 +449,13 @@ class UserStoresManagerTest {
         test.assertComplete()
 
         inOrder(accountService, userLocalStoreRepository) {
-            verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == store.id })
             verify(userLocalStoreRepository).saveLocalStore(eq(store))
+            verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == store.id })
         }
     }
 
     @Test
-    fun should_not_write_store_to_local_storage_when_RCU_update_failed() {
+    fun should_write_store_to_local_storage_even_when_RCU_update_failed() {
         // Given
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
         given(onlinePreferences.getAccount()).willReturn(partAccount)
@@ -460,7 +468,7 @@ class UserStoresManagerTest {
         test.assertError(RuntimeException::class.java)
 
         verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == store.id })
-        verify(userLocalStoreRepository, never()).saveLocalStore(any())
+        verify(userLocalStoreRepository, once()).saveLocalStore(any())
     }
 
     @Test

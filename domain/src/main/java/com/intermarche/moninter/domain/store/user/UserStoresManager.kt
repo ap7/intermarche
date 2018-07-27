@@ -10,15 +10,20 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
+import io.reactivex.rxkotlin.Observables
+import io.reactivex.subjects.BehaviorSubject
+import timber.log.Timber
 
 class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepository,
                         private val storeRepository: StoreRepository,
                         private val onlinePreferences: OnlinePreferences,
                         private val accountService: AccountService) {
 
-    fun observeStoreStatus(): Observable<StoreStatus> = onlinePreferences.observeAccount()
-            .flatMapSingle {
-                getStoreStatus(it.value)
+    private val onNewLocalStorage = BehaviorSubject.createDefault(Unit)
+
+    fun observeStoreStatus(): Observable<StoreStatus> = Observables.combineLatest(onlinePreferences.observeAccount(), onNewLocalStorage)
+            .switchMapSingle { (optAccount, _) ->
+                getStoreStatus(optAccount.value)
                         .onErrorReturn { StoreStatusUnknown(it) }
             }
 
@@ -32,17 +37,21 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
     /**
      * Save store to local storage and to RCU if necessary
      */
-    fun saveStore(store: Store): Completable {
-        saveToLocalStorageIfNecessary(store)
-        return saveToServerIfNecessary(store)
-    }
-
+    fun saveStore(store: Store): Completable =
+            saveToServerIfNecessary(store)
+                    .doOnComplete {
+                        if (saveToLocalStorageIfNecessary(store)) {
+                            onNewLocalStorage.onNext(Unit)
+                        }
+                    }
 
     /* ****************************************
      * Internal implementation
      * ****************************************/
 
     private fun getStoreStatus(account: Account?): Single<StoreStatus> {
+
+        Timber.e("is account null : $account")
         val favStoreId = account?.storeId
         val driveStoreId = account?.driveStoreId
 
@@ -148,25 +157,28 @@ class UserStoresManager(private val userLocalStoreRepository: UserLocalStoreRepo
         val account = onlinePreferences.getAccount()
         return when {
             authProfile == null && account == null -> Completable.complete()
-            account != null && account.storeId == store.id -> Completable.complete()
-            authProfile != null && account != null -> accountService.updateAccount(authProfile.accountId,
-                                                                                   AccountRequestBuilder.createAccount {
-                                                                                       if (store.eCommerceIsAvailable()) {
-                                                                                           this.storeId = store.id
-                                                                                           this.driveStoreId = store.id
-                                                                                       } else
-                                                                                           this.storeId = store.id
+            account != null && account.storeId == store.id && !store.eCommerceIsAvailable() -> Completable.complete()
+            authProfile != null && account != null ->
+                accountService.updateAccount(authProfile.accountId,
+                                             AccountRequestBuilder.createAccount {
+                                                 if (store.eCommerceIsAvailable()) {
+                                                     this.storeId = store.id
+                                                     this.driveStoreId = store.id
+                                                 } else
+                                                     this.storeId = store.id
 
-                                                                                   })
+                                             })
             else -> Completable.error(IllegalStateException("AuthProfile and account should be null or non-null simultaneously."))
         }
     }
 
-    private fun saveToLocalStorageIfNecessary(store: Store) {
+    private fun saveToLocalStorageIfNecessary(store: Store): Boolean {
         val localStoreId = userLocalStoreRepository.getLocalStore()?.id
         if (localStoreId != store.id) {
             userLocalStoreRepository.saveLocalStore(store)
+            return true
         }
+        return false
     }
 
 }

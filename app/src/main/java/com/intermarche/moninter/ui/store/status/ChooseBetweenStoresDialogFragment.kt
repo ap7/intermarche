@@ -25,6 +25,7 @@ class ChooseBetweenStoresDialogFragment : DialogFragment(), Listener {
             arguments = Bundle().apply {
                 putParcelableArray(ARG_STORES, stores.toTypedArray())
             }
+            isCancelable = false
         }
     }
 

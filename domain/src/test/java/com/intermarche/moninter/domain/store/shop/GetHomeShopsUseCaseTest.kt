@@ -2,10 +2,11 @@ package com.intermarche.moninter.domain.store.shop
 
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.user.StoreStatusException
+import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.given
+import io.reactivex.Observable
 import io.reactivex.Single
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -15,17 +16,15 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class GetHomeShopsUseCaseTest {
 
-    @Mock
-    lateinit var shopRepository: ShopRepository
-    @Mock
-    lateinit var storesManager: UserStoresManager
+    @Mock lateinit var shopRepository: ShopRepository
+    @Mock lateinit var storesManager: UserStoresManager
 
     lateinit var useCase: GetHomeShopsUseCase
 
     @Test
     fun should_return_not_empty_home_shops() {
         // given
-        given(storesManager.getStoreOrError()).willReturn(Single.just(eCommerceStore))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
         given(shopRepository.getHomeShops("storeId")).willReturn(Single.just(homeShops))
         useCase = GetHomeShopsUseCase(shopRepository, storesManager)
 
@@ -42,7 +41,7 @@ class GetHomeShopsUseCaseTest {
     @Test
     fun should_return_empty_home_shops() {
         // given
-        given(storesManager.getStoreOrError()).willReturn(Single.just(noECommerceStore))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
         useCase = GetHomeShopsUseCase(shopRepository, storesManager)
 
         // when
@@ -58,7 +57,7 @@ class GetHomeShopsUseCaseTest {
     @Test
     fun should_return_empty_home_shops_when_store_is_not_given() {
         // given
-        given(storesManager.getStoreOrError()).willReturn(Single.error(StoreStatusException(UserShouldChoose)))
+        given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
         useCase = GetHomeShopsUseCase(shopRepository, storesManager)
 
         // when

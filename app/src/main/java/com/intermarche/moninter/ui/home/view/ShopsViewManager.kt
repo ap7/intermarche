@@ -11,7 +11,6 @@ import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.utils.addView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
-import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.removeOnClickListener
 import com.intermarche.moninter.utils.show
 
@@ -34,6 +33,7 @@ class ShopsViewManager(private val view: View,
         if (homeShops.promotionShop != null) {
             shopPromotion.setOnClickListener { onShopSelected(homeShops.promotionShop!!) }
             shopPromotion.show(animated = true)
+            view.show(animated = true)
         } else {
             view.go(animated = true)
             return

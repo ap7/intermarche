@@ -124,6 +124,18 @@ android {
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "true"
         }
 
+        latest {
+            initWith(buildTypes.debug)
+            applicationIdSuffix = ".latest"
+            versionClassifier = "latest"
+            versionNameSuffix = "-latest"
+            resValue 'string', 'app_name', "Latest-" + generateVersionName()
+
+            buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
+            buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
+            buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "false"
+        }
+
         release {
             signingConfig signingConfigs.debug
 
@@ -139,6 +151,11 @@ android {
 
     lintOptions {
         abortOnError false
+    }
+
+    sourceSets {
+        latest.java.srcDirs += "src/debug/java"
+        latest.res.srcDirs += "src/debug/res"
     }
 
     testOptions {

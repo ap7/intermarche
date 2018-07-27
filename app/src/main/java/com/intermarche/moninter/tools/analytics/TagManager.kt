@@ -15,7 +15,6 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.tools.analytics.TagParam.PICKUP_MODE_MINIMUM_MESSAGE
-import com.intermarche.moninter.tools.analytics.TagReference.CURRENT_ACTIVE_STORE
 import com.intermarche.moninter.tools.analytics.TagReference.LOYALTY_TERMS_CONFIRMED
 import com.intermarche.moninter.tools.analytics.TagReference.PAYMENT_VIEW
 import com.intermarche.moninter.tools.analytics.TagReference.SHIPPING_ADDRESS_SELECTION_VIEW
@@ -86,6 +85,7 @@ fun TagManager.sendFirstValidSignUpCredentialsViewTag() = send(TagReference.ACCO
 fun TagManager.sendValidSignUpCredentialsViewTag() = send(TagReference.ACCOUNT_SIGN_UP_CREDENTIALS_VALID_VIEW)
 
 fun TagManager.sendUserActiveStore() = send(TagReference.CURRENT_ACTIVE_STORE)
+fun TagManager.sendUserChoseAStore() = send(TagReference.USER_CHOSE_A_STORE)
 fun TagManager.logOrderRecap(timeslotInfo: TimeSlotInfo,
                              driveStore: Store,
                              hasLoyaltyCard: Boolean) = send(TagReference.ORDER_RECAP,

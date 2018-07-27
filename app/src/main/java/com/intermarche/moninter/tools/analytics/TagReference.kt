@@ -55,6 +55,7 @@ enum class TagReference {
      * Store
      * *********************************************/
     CURRENT_ACTIVE_STORE,
+    USER_CHOSE_A_STORE,
     STORE_DETAIL_VIEW,
 
     /* *********************************************

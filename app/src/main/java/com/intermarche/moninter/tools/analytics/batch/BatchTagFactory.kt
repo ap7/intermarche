@@ -15,10 +15,37 @@ import com.intermarche.moninter.tools.analytics.TagParam.PROSPECTUS_NAME
 import com.intermarche.moninter.tools.analytics.TagParam.SHELF_NAME
 import com.intermarche.moninter.tools.analytics.TagParam.UNIVERSE_NAME
 import com.intermarche.moninter.tools.analytics.TagReference
-import com.intermarche.moninter.tools.analytics.TagReference.*
+import com.intermarche.moninter.tools.analytics.TagReference.ADD_TO_CART_FROM_FAVOURITES
+import com.intermarche.moninter.tools.analytics.TagReference.ADD_TO_CART_FROM_SEARCH
+import com.intermarche.moninter.tools.analytics.TagReference.ADD_TO_CART_FROM_SHOP
+import com.intermarche.moninter.tools.analytics.TagReference.ADD_TO_CART_FROM_UNIVERSE
+import com.intermarche.moninter.tools.analytics.TagReference.APP_LAUNCH
+import com.intermarche.moninter.tools.analytics.TagReference.CURRENT_ACTIVE_STORE
+import com.intermarche.moninter.tools.analytics.TagReference.FAMILY_VISITED
+import com.intermarche.moninter.tools.analytics.TagReference.FAVOURITE_QUICK_VIEW_VISITED
+import com.intermarche.moninter.tools.analytics.TagReference.FILTER_BRAND
+import com.intermarche.moninter.tools.analytics.TagReference.FILTER_CATEGORY
+import com.intermarche.moninter.tools.analytics.TagReference.FILTER_CRITERIA
+import com.intermarche.moninter.tools.analytics.TagReference.FILTER_PRODUCTS
+import com.intermarche.moninter.tools.analytics.TagReference.FILTER_PROMO
+import com.intermarche.moninter.tools.analytics.TagReference.LOYALTY_TERMS_CONFIRMED
 import com.intermarche.moninter.tools.analytics.TagReference.ORDER_RECAP
-import com.intermarche.moninter.tools.analytics.TagReference.UNIVERSE_VISITED
+import com.intermarche.moninter.tools.analytics.TagReference.QUICK_VIEW_VISITED
+import com.intermarche.moninter.tools.analytics.TagReference.SAVE_BILLING_ADDRESS
+import com.intermarche.moninter.tools.analytics.TagReference.SAVE_SHIPPING_ADDRESS
+import com.intermarche.moninter.tools.analytics.TagReference.SAVE_USER_EMAIL
+import com.intermarche.moninter.tools.analytics.TagReference.SAVE_USER_PASSWORD
+import com.intermarche.moninter.tools.analytics.TagReference.SAVE_USER_PROFILE
+import com.intermarche.moninter.tools.analytics.TagReference.SEARCH_PRODUCT
+import com.intermarche.moninter.tools.analytics.TagReference.SHELF_VISITED
 import com.intermarche.moninter.tools.analytics.TagReference.SHOP_VISITED
+import com.intermarche.moninter.tools.analytics.TagReference.SHOW_PROSPECTUS
+import com.intermarche.moninter.tools.analytics.TagReference.SIGNUP_SUCCESS_FROM_ACCOUNT_COMPLETION
+import com.intermarche.moninter.tools.analytics.TagReference.SIGNUP_SUCCESS_FROM_CHECKOUT
+import com.intermarche.moninter.tools.analytics.TagReference.STORE_DETAIL_VIEW
+import com.intermarche.moninter.tools.analytics.TagReference.UNIVERSE_VISITED
+import com.intermarche.moninter.tools.analytics.TagReference.USED_QUANTITY_PICKER
+import com.intermarche.moninter.tools.analytics.TagReference.USER_CHOSE_A_STORE
 import com.intermarche.moninter.tools.analytics.batch.BatchTag.BatchAggregate
 import com.intermarche.moninter.tools.analytics.batch.BatchTag.BatchAttribute
 import com.intermarche.moninter.tools.analytics.batch.BatchTag.BatchAttributeSet
@@ -224,9 +251,11 @@ object BatchTagFactory {
                             BatchAttributeSet(
                                     attributeId = "my_stores",
                                     tagParam = PDV_ID
-                            ),
-                            BatchEvent("store_drive_changed")
-                    )
+                            )
+                    ),
+
+            USER_CHOSE_A_STORE to BatchEvent("store_drive_changed")
+
     )
 
 }

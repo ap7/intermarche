@@ -7,7 +7,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.support.design.widget.Snackbar
 import android.support.v7.app.AppCompatActivity
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -17,8 +16,10 @@ import android.webkit.WebViewClient
 import com.batch.android.Batch
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.local.feedback.FeedbackType
-import com.intermarche.moninter.data.local.feedback.FeedbackType.IN_APP_GENERIC
+import com.intermarche.moninter.data.local.feedback.urlSuffix
+import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.feedback.FeedbackType
+import com.intermarche.moninter.domain.feedback.FeedbackType.IN_APP_GENERIC
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.system.createFileChooserIntent
@@ -26,7 +27,6 @@ import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.makeSnackbar
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.toast
 import kotlinx.android.synthetic.main.feedback_webview_activity.*
@@ -46,7 +46,9 @@ class FeedbackActivity : AppCompatActivity() {
     }
 
     @Inject lateinit var userProfile: UserProfile
+    @Inject lateinit var localPreferences: LocalPreferences
 
+    private lateinit var feedbackType: FeedbackType
 
     private val surveyUrl: String
         get() {
@@ -63,7 +65,7 @@ class FeedbackActivity : AppCompatActivity() {
 
             return when {
                 intent.hasExtra(ARG_FEEDBACK_TYPE) -> {
-                    val feedbackType = intent.getSerializableExtra(ARG_FEEDBACK_TYPE) as FeedbackType
+                    feedbackType = intent.getSerializableExtra(ARG_FEEDBACK_TYPE) as FeedbackType
                     "${BuildConfig.FEEDBACK_URL}/${feedbackType.urlSuffix}?$queryString"
                 }
 
@@ -171,6 +173,7 @@ class FeedbackActivity : AppCompatActivity() {
 
     private fun onSuccess() {
         toast(R.string.feedback_callback_message)
+        localPreferences.answeredBetaQuestion(feedbackType)
         finish()
     }
 

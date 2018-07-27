@@ -192,8 +192,8 @@ class ProductFamilyFragment : Fragment(), ProductListViewManager.Callbacks {
     }
 
     private fun tagSelectedFilters(selectedFilters: List<Filter>) {
-        val filterTypes = selectedFilters.map { it.type }.toSet()
-        tagManager.sendFilterTypesUsage(filterTypes)
+        val filters = selectedFilters.toSet()
+        tagManager.sendFilterTypesUsage(filters)
     }
 
     /* *********************************************

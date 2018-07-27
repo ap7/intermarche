@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendFilterButtonPressed
 import com.intermarche.moninter.tools.analytics.sendFilterTypesUsage
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.State
@@ -65,7 +66,7 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
 
     private lateinit var productListViewManager: ProductListViewManager
     private val filterManager by unsafeLazy {
-        FilterDrawerManager(navigable_drawer_layout, product_replacement_drawer, ::applyFilters)
+        FilterDrawerManager(navigable_drawer_layout, product_replacement_drawer, ::applyFilters, ::onFilterClosed)
     }
 
     private val sortManager by unsafeLazy {
@@ -182,6 +183,8 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
         // No. Do not go to details.
     }
 
+    private fun onFilterClosed() = tagManager.sendFilterButtonPressed()
+
     /* ***************** */
     /*      Filters      */
     /* ***************** */
@@ -192,8 +195,8 @@ class ProductReplacementActivity : BaseActivity(R.layout.product_replacement_act
     }
 
     private fun tagSelectedFilters(selectedFilters: List<Filter>) {
-        val filterTypes = selectedFilters.map { it.type }.toSet()
-        tagManager.sendFilterTypesUsage(filterTypes)
+        val filters = selectedFilters.toSet()
+        tagManager.sendFilterTypesUsage(filters)
     }
 
 

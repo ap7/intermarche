@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
-import com.intermarche.moninter.data.local.feedback.FeedbackType
+import com.intermarche.moninter.domain.feedback.FeedbackType
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 
 /**

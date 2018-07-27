@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.Data.onlineAccount
 import com.intermarche.moninter.ui.account.Data.store
@@ -51,6 +52,7 @@ class LoyaltyFlowViewModelTest {
     @Mock private lateinit var termsOfServiceApi: TermsOfServiceApi
     @Mock private lateinit var urlEnvConfig: UrlEnvConfig
     @Mock private lateinit var storesManager: UserStoresManager
+    @Mock private lateinit var tagManager: TagManager
     private lateinit var userProfile: UserProfile
     private val barcodeEmitter = PublishSubject.create<Barcode>()
 
@@ -79,7 +81,8 @@ class LoyaltyFlowViewModelTest {
                                          form = form,
                                          barcodeEmitter = barcodeEmitter,
                                          shouldResetLoyaltyFlow = true,
-                                         storesManager = storesManager)
+                                         storesManager = storesManager,
+                                         tagManager = tagManager)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
     }
 
@@ -110,7 +113,7 @@ class LoyaltyFlowViewModelTest {
 
         // When
         val viewModel = LoyaltyFlowViewModel(mockedAccountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi,
-                                             urlEnvConfig, formModel, barcodeEmitter, storesManager, false)
+                                             urlEnvConfig, formModel, barcodeEmitter, storesManager, false, tagManager)
 
         // Then
         assertThat(formModel.lastName, equalTo(onlineAccount.lastName))

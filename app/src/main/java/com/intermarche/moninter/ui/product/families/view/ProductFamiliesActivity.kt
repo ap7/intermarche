@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
+import com.intermarche.moninter.tools.analytics.sendFilterButtonPressed
 import com.intermarche.moninter.tools.analytics.sendShelfVisited
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
@@ -64,7 +65,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     private val filterDrawerManager by unsafeLazy {
         FilterDrawerManager(drawerLayout,
                             navigationDrawerContentView,
-                            onFiltersSelectionUpdate = { viewManager.currentFragment?.applyFilters(it) })
+                            onFiltersSelectionUpdate = { viewManager.currentFragment?.applyFilters(it) },
+                            onFilterClosed = ::onFilterClosed)
     }
 
     private val sortDrawerManager by unsafeLazy {
@@ -155,6 +157,8 @@ class ProductFamiliesActivity : NavigableActivity(R.layout.product_families_acti
     override fun showFilters(data: Observable<State<Pair<List<UiFilterGroup>, Int>>>) {
         filterDrawerManager.bind(data.map { state -> state.map { SearchFilterViewManager.Model(it.first, it.second) } })
     }
+
+    private fun onFilterClosed() = tagManager.sendFilterButtonPressed()
 
     override fun showSort() {
         sortDrawerManager.openDrawer()

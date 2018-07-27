@@ -10,7 +10,7 @@ apply from: "$rootDir/gradle/jacoco.gradle"
 
 ext.versionMajor = 0
 ext.versionMinor = 2
-ext.versionPatch = 0
+ext.versionPatch = 1
 ext.versionClassifier = ""
 ext.appName = "Intermarché"
 
@@ -204,6 +204,7 @@ dependencies {
     implementation "com.google.android.gms:play-services-maps:$play_services_version"
     implementation "com.google.android.gms:play-services-places:$play_services_version"
     implementation "com.google.android.gms:play-services-vision:$play_services_version"
+    implementation "com.google.android.gms:play-services-ads:$play_services_version"
     implementation "com.google.dagger:dagger:$dagger_version"
     kapt "com.google.dagger:dagger-compiler:$dagger_version"
     implementation "android.arch.lifecycle:runtime:$android_arch_version"
@@ -225,6 +226,7 @@ dependencies {
     implementation "net.openid:appauth:$appauth_version"
     implementation "me.zhanghai.android.materialprogressbar:library:$materialprogressbar_version"
     implementation "com.pacioianu.david:ink-page-indicator:$inkpagerindicator_version"
+    implementation 'com.github.imangazalievm:slugify:1.0.0'
     testImplementation "com.google.truth:truth:$truth_version"
     testImplementation "com.squareup.okhttp3:mockwebserver:$okhttp_version"
     testImplementation "junit:junit:$junit_version"

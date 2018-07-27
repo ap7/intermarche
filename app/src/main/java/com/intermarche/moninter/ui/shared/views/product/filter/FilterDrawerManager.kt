@@ -14,7 +14,8 @@ import io.reactivex.disposables.CompositeDisposable
 
 class FilterDrawerManager(private val drawer: DrawerLayout,
                           private val contentView: ViewGroup,
-                          onFiltersSelectionUpdate: (List<UiFilterGroup>) -> Unit) {
+                          onFiltersSelectionUpdate: (List<UiFilterGroup>) -> Unit,
+                          private val onFilterClosed : () -> Unit) {
 
     private val disposable = CompositeDisposable()
 
@@ -38,6 +39,7 @@ class FilterDrawerManager(private val drawer: DrawerLayout,
     fun close() {
         drawer.closeDrawer(Gravity.END)
         disposable.clear()
+        onFilterClosed()
     }
 
     fun isOpen() = drawer.isDrawerOpen(Gravity.END)

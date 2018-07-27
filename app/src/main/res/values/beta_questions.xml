@@ -2,15 +2,15 @@
            tools:locale="fr">
 
 
-    <string name="account_beta_question_BATCH_ACCOUNT_CREATION">Création de compte</string>
-    <string name="account_beta_question_BATCH_ACCOUNT_UPDATE">Edition de mon compte</string>
-    <string name="account_beta_question_BATCH_FID_ASSOC">Ajouter ma carte de fidélité</string>
-    <string name="account_beta_question_BATCH_PDV_CHOICE">Choix de mon magasin</string>
-    <string name="account_beta_question_BATCH_NAVIGATE_UNIVERSES">Navigation dans les rayons</string>
-    <string name="account_beta_question_BATCH_SEARCH">Utilisation de la recherche</string>
-    <string name="account_beta_question_BATCH_ADD_TO_CART">Ajout d\'un produit au panier</string>
-    <string name="account_beta_question_BATCH_FILTERS">Utilisation des filtres produits</string>
-    <string name="account_beta_question_BATCH_NO_ADD_TO_CART">Problème pour trouver un produit</string>
-    <string name="account_beta_question_BATCH_APP_LAUNCH">Page d\'accueil</string>
+    <string name="account_beta_question_ACCOUNT_CREATION">Création de compte</string>
+    <string name="account_beta_question_ACCOUNT_UPDATE">Edition de mon compte</string>
+    <string name="account_beta_question_FID_ASSOC">Ajouter ma carte de fidélité</string>
+    <string name="account_beta_question_PDV_CHOICE">Choix de mon magasin</string>
+    <string name="account_beta_question_NAVIGATE_UNIVERSES">Navigation dans les rayons</string>
+    <string name="account_beta_question_SEARCH">Utilisation de la recherche</string>
+    <string name="account_beta_question_ADD_TO_CART">Ajout d\'un produit au panier</string>
+    <string name="account_beta_question_FILTERS">Utilisation des filtres produits</string>
+    <string name="account_beta_question_NO_ADD_TO_CART">Problème pour trouver un produit</string>
+    <string name="account_beta_question_APP_LAUNCH">Page d\'accueil</string>
 
 </resources>

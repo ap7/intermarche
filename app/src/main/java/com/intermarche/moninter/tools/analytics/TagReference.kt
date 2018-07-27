@@ -55,6 +55,7 @@ enum class TagReference {
      * Store
      * *********************************************/
     CURRENT_ACTIVE_STORE,
+    USER_CHOSE_A_STORE,
     STORE_DETAIL_VIEW,
 
     /* *********************************************
@@ -77,6 +78,7 @@ enum class TagReference {
     UNIVERSE_VISITED,
     USED_QUANTITY_PICKER,
     SEARCH_PRODUCT,
+    FILTER_PRODUCTS,
 
     /* *********************************************
      * Checkout
@@ -97,5 +99,6 @@ enum class TagReference {
     /* *********************************************
      * Other
      * *********************************************/
-    SHOW_PROSPECTUS
+    SHOW_PROSPECTUS,
+    LOYALTY_TERMS_CONFIRMED
 }

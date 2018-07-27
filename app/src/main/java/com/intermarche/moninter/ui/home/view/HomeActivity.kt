@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.home.view
 
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import com.intermarche.moninter.R
@@ -10,6 +11,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendShowProspectus
+import com.intermarche.moninter.tools.analytics.sendUserChoseAStore
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.asSuccess
@@ -39,6 +41,8 @@ import javax.inject.Inject
 class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true) {
 
     companion object {
+        private const val REQUEST_CODE_LOCATOR = 3
+
         fun createIntent(source: Activity) = source.intentFor<HomeActivity>()
     }
 
@@ -110,7 +114,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribe { storeStatus ->
                     when (storeStatus) {
                         is StorePresent -> homeStoreLayout.bindStore(storeStatus.store,
-                                                                     onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this)) },
+                                                                     onChangeStoreClickListener = { goTo(StoreLocatorActivity.createIntent(this), REQUEST_CODE_LOCATOR) },
                                                                      onStoreDetailsClickListener = { goTo(StoreDetailActivity.createIntent(this, storeStatus.store, DRIVE)) },
                                                                      onTimeSlotsClickListener = { goTo(TimeSlotsActivity.createIntent(this)) })
                         else -> handleStoreStatus(storeStatus)
@@ -184,5 +188,12 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private fun showProspectus(uiProspectus: UiProspectus) {
         tagManager.sendShowProspectus(uiProspectus.name)
         openCustomTab(uiProspectus.catalogUrl)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        when (requestCode) {
+            REQUEST_CODE_LOCATOR -> if (resultCode == Activity.RESULT_OK) tagManager.sendUserChoseAStore()
+        }
     }
 }

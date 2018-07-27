@@ -67,9 +67,9 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
                                startDate = viewModel.form.pickedSlot!!.startTime,
                                endDate = viewModel.form.pickedSlot!!.endTime,
                                location = orderSummary.store.fullAddress)
-            viewModel.form.pickedSlot?.let {
-                tagManager.logOrderRecap(it, orderSummary.store, viewModel.hasLoyaltyCard())
-            }
+        }
+        viewModel.form.pickedSlot?.let {
+            tagManager.logOrderRecap(it, orderSummary.store, viewModel.hasLoyaltyCard())
         }
     }
 

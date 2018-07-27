@@ -34,7 +34,7 @@ android {
         targetSdkVersion 26
         multiDexEnabled true
         versionCode generateVersionCode()
-        versionName generateVersionName()
+        versionName generateVersion()
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
 
@@ -77,17 +77,35 @@ android {
         }
     }
 
-    flavorDimensions "channel"
+    flavorDimensions "features", "target"
     productFlavors {
 
-        betaChannel {
-            dimension "channel"
+        // Features dimensions
+
+        beta {
+            dimension "features"
             buildConfigField "boolean", "HAS_BETA_FEATURES", "true"
         }
 
-        prodChannel {
-            dimension "channel"
+        prod {
+            dimension "features"
             buildConfigField "boolean", "HAS_BETA_FEATURES", "false"
+        }
+
+        // Target dimensions
+
+        appaloosaInternal {
+            dimension "target"
+            versionNameSuffix "-i"
+        }
+
+        appaloosaPublic {
+            dimension "target"
+        }
+
+        crashlytics {
+            dimension "target"
+            versionName = generateVersionName()
         }
     }
 
@@ -106,18 +124,6 @@ android {
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "true"
         }
 
-        latest {
-            initWith(buildTypes.debug)
-            applicationIdSuffix = ".latest"
-            versionClassifier = "latest"
-            versionNameSuffix = "-latest"
-            resValue 'string', 'app_name', "Latest-" + generateVersionName()
-
-            buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
-            buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
-            buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "false"
-        }
-
         release {
             signingConfig signingConfigs.debug
 
@@ -133,11 +139,6 @@ android {
 
     lintOptions {
         abortOnError false
-    }
-
-    sourceSets {
-        latest.java.srcDirs += "src/debug/java"
-        latest.res.srcDirs += "src/debug/res"
     }
 
     testOptions {
@@ -232,21 +233,21 @@ appaloosaDeploy{
     apks {
         latest {
             buildName 'latest'
-            apkName  'betaChannel/latest/app-betaChannel-latest.apk'
+            apkName 'betaAppaloosaPublic/debug/app-beta-appaloosaPublic-debug.apk'
             descriptionVersion 'Application pour la validation/recette'
-            groupsName 'red.mobile.dev'
-        }
-        alpha {
-            buildName 'alpha'
-            apkName  'betaChannel/release/app-betaChannel-release.apk'
-            descriptionVersion 'Intermarché Alpha'
             groupsName 'red.mobile.dev'
         }
         beta {
             buildName 'beta'
-            apkName  'betaChannel/release/app-betaChannel-release.apk'
+            apkName 'betaAppaloosaPublic/release/app-beta-appaloosaPublic-release.apk'
             descriptionVersion 'Intermarché Beta'
-            groupsName 'red.mobile.dev'
+            groupsName 'red.mobile.beta'
+        }
+        betai {
+            buildName 'beta-interne'
+            apkName  'betaAppaloosaInternal/release/app-beta-appaloosaInternal-release.apk'
+            descriptionVersion 'Intermarché Beta'
+            groupsName 'red.mobile.beta.internal'
         }
     }
 }

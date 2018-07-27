@@ -1,18 +1,28 @@
 package com.intermarche.moninter.domain.store.user
 
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.Data.partAccount
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.Data.store
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.utils.*
+import com.intermarche.moninter.utils.Optional
+import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.argThat
+import com.intermarche.moninter.utils.empty
+import com.intermarche.moninter.utils.eq
+import com.intermarche.moninter.utils.given
+import com.intermarche.moninter.utils.inOrder
+import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.some
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
+import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,14 +36,10 @@ class UserStoresManagerTest {
 
     private lateinit var userStoreManager: UserStoresManager
 
-    @Mock
-    private lateinit var onlinePreferences: OnlinePreferences
-    @Mock
-    private lateinit var userLocalStoreRepository: UserLocalStoreRepository
-    @Mock
-    private lateinit var storeRepository: StoreRepository
-    @Mock
-    private lateinit var accountService: AccountService
+    @Mock private lateinit var onlinePreferences: OnlinePreferences
+    @Mock private lateinit var userLocalStoreRepository: UserLocalStoreRepository
+    @Mock private lateinit var storeRepository: StoreRepository
+    @Mock private lateinit var accountService: AccountService
 
     @Before
     fun setUp() {
@@ -422,6 +428,28 @@ class UserStoresManagerTest {
 
     }
 
+    @Test
+    fun should_publish_a_new_event_when_localStore_was_updated() {
+        //Given
+        given(userLocalStoreRepository.getLocalStore()).willReturn(store.copy(id = "anotherId"))
+        given(storeRepository.getStoreDetails("driveStoreId")).willReturn(Single.just(store))
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("abcd", "accountId"))
+        given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = "driveStoreId", driveStoreId = "driveStoreId"))
+        given(accountService.updateAccount(eq("accountId"), any())).willReturn(Completable.complete())
+
+        val accountSubject = BehaviorSubject.create<Optional<Account>>()
+        accountSubject.onNext(some(partAccount.copy(storeId = "driveStoreId", driveStoreId = "driveStoreId")))
+        given(onlinePreferences.observeAccount()).willReturn(accountSubject)
+
+        // When
+        val test = userStoreManager.observeStoreStatus().test()
+        test.assertValueCount(1)
+
+        userStoreManager.saveStore(store).test()
+
+        test.assertValueCount(2)
+    }
+
 
     /* ****************************************
      * Save store
@@ -506,6 +534,22 @@ class UserStoresManagerTest {
         given(accountService.updateAccount(eq("accountId"), any())).willReturn(Completable.complete())
         //When
         val driveStore = store.copy(id = "driveStore", eCommerceServices = listOf(mock()))
+        val test = userStoreManager.saveStore(driveStore).test()
+
+        //Then
+        verify(accountService).updateAccount(eq("accountId"), argThat { it.storeId == driveStore.id && it.driveStoreId == driveStore.id })
+        verify(userLocalStoreRepository).saveLocalStore(driveStore)
+        test.assertComplete()
+    }
+
+    @Test
+    fun should_write_store_in_favStore_and_driveStore_in_account_and_favStore_in_local_when_store_is_ecommerce() {
+        //Given
+        given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("abcd", "accountId"))
+        given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = "myStoreId", driveStoreId = "driveStore"))
+        given(accountService.updateAccount(eq("accountId"), any())).willReturn(Completable.complete())
+        //When
+        val driveStore = store.copy(id = "myStoreId", eCommerceServices = listOf(mock()))
         val test = userStoreManager.saveStore(driveStore).test()
 
         //Then

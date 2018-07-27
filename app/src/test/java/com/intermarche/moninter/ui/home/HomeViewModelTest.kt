@@ -15,10 +15,13 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatus
+import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
@@ -26,6 +29,7 @@ import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
+import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -113,7 +117,9 @@ class HomeViewModelTest {
     @Test
     fun should_observe_prospectuses_with_error() {
         // Given
-        given(storesManager.getStoreOrError()).willReturn(Single.just(storeData.domain.store))
+        val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
+        storeStatusSubject.onNext(StorePresent(store))
+        given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
         given(prospectusRepository.getProspectuses(any())).willReturn(Single.create { emitter -> emitter.onError(mock()) })
         // Then
         viewModel.observeProspectuses()
@@ -128,16 +134,46 @@ class HomeViewModelTest {
     @Test
     fun should_observe_prospectuses() {
         // Given
-        given(storesManager.getStoreOrError()).willReturn(Single.just(storeData.domain.store))
-        given(prospectusRepository.getProspectuses(any())).willReturn(Single.create { emitter -> emitter.onSuccess(listOf()) })
+        val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
+        storeStatusSubject.onNext(StorePresent(store))
+        given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
+        given(prospectusRepository.getProspectuses(any())).willReturn(Single.just(emptyList()))
+
         // Then
         viewModel.observeProspectuses()
                 .test()
-                .assertComplete()
                 .assertNoErrors()
                 .assertValueCount(2)
                 .assertValueAt(0) { value -> value.loading == true }
                 .assertValueAt(1) { value -> value.success == true }
+    }
+
+    @Test
+    fun should_retry_automatically_when_a_new_store_is_found() {
+        // Given
+        val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
+        storeStatusSubject.onNext(UserShouldChoose)
+        given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
+        given(prospectusRepository.getProspectuses(any())).willReturn(Single.just(emptyList()))
+
+        val test = viewModel.observeProspectuses()
+                .test()
+
+        test
+                .assertNoErrors()
+                .assertNotComplete()
+                .assertValueCount(1)
+                .assertValueAt(0) { it.error }
+
+        // When
+        storeStatusSubject.onNext(StorePresent(store))
+
+        // Then
+        test.assertNoErrors()
+                .assertValueCount(3)
+                .assertValueAt(1) { it.loading }
+                .assertValueAt(2) { it.success }
+
     }
 
     @Test
@@ -146,7 +182,10 @@ class HomeViewModelTest {
         `when`(prospectusRepository.getProspectuses(any()))
                 .thenReturn(Single.create { emitter -> emitter.onError(Exception()) })
                 .thenReturn(Single.create { emitter -> emitter.onSuccess(listOf()) })
-        given(storesManager.getStoreOrError()).willReturn(Single.just(storeData.domain.store))
+        val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
+        storeStatusSubject.onNext(StorePresent(store))
+        given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
+
         val observable = viewModel.observeProspectuses().test()
         // When
         viewModel.retryProspectusesLoad()
@@ -242,11 +281,11 @@ class HomeViewModelTest {
     @Test
     fun should_observe_shops() {
         // Given
-        given(getHomeShopsUseCase.execute()).willReturn(Single.create { emitter -> emitter.onSuccess(HomeShops(listOf())) })
+        given(getHomeShopsUseCase.execute()).willReturn(Observable.create { emitter -> emitter.onNext(HomeShops(listOf())) })
         // Then
         viewModel.observeShops()
                 .test()
-                .assertComplete()
+                .assertNotComplete()
                 .assertNoErrors()
                 .assertValueCount(2)
                 .assertValueAt(0) { value -> value.loading }
@@ -256,7 +295,7 @@ class HomeViewModelTest {
     @Test
     fun should_observe_shops_with_error() {
         // Given
-        given(getHomeShopsUseCase.execute()).willReturn(Single.create { emitter -> emitter.onError(mock()) })
+        given(getHomeShopsUseCase.execute()).willReturn(Observable.create { emitter -> emitter.onError(mock()) })
         // Then
         viewModel.observeShops()
                 .test()
@@ -271,8 +310,8 @@ class HomeViewModelTest {
     fun should_retry_shops() {
         // Given
         `when`(getHomeShopsUseCase.execute())
-                .thenReturn(Single.error(Exception()))
-                .thenReturn(Single.just(HomeShops(listOf())))
+                .thenReturn(Observable.error(Exception()))
+                .thenReturn(Observable.just(HomeShops(listOf())))
         val observable = viewModel.observeShops().test()
         // When
         viewModel.retryShopsLoad()
@@ -282,6 +321,6 @@ class HomeViewModelTest {
                 .assertValueAt(0) { value -> value.loading }
                 .assertValueAt(1) { value -> value.error }
                 .assertValueAt(2) { value -> value.loading }
-//                .assertValueAt(3) { value -> value.success }
+                .assertValueAt(3) { value -> value.success }
     }
 }

@@ -6,25 +6,30 @@ import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.GetHomeShopsUseCase
 import com.intermarche.moninter.domain.store.shop.HomeShops
+import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
+import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.store.user.toStoreOrException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.mapStateWithRetry
+import com.intermarche.moninter.ui.loading
+import com.intermarche.moninter.ui.mapState
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
-import com.jakewharton.rxrelay2.PublishRelay
+import com.intermarche.moninter.ui.toState
 import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Single
+import io.reactivex.rxkotlin.Observables
+import io.reactivex.subjects.BehaviorSubject
 
 class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val userProfile: UserProfile,
@@ -37,8 +42,8 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val syncAccountInteractor: SyncAccountInteractor,
                     private val androidResources: AndroidResources) {
 
-    private val prospectusesRetry = PublishRelay.create<Unit>()
-    private val shopsRetry = PublishRelay.create<Unit>()
+    private val prospectusesRetry = BehaviorSubject.createDefault(Unit)
+    private val shopsRetry = BehaviorSubject.createDefault(Unit)
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
@@ -46,14 +51,19 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
 
     fun observeStore(): Observable<StoreStatus> = storesManager.observeStoreStatus()
 
-    fun observeProspectuses(): Observable<State<List<UiProspectus>>> = storesManager.getStoreOrError().toObservable()
-            .flatMap { store ->
-                prospectusRepository.getProspectuses(store.id)
-                        .toObservable()
-                        .subscribeOn(ItmSchedulers.io())
-                        .map { list -> list.map { prospectus -> prospectus.toUiProspectus(androidResources) } }
+    fun observeProspectuses(): Observable<State<List<UiProspectus>>> = Observables.combineLatest(storesManager.observeStoreStatus(), prospectusesRetry)
+            .switchMap { (storeStatus, _) ->
+                when (storeStatus) {
+                    is StorePresent -> prospectusRepository.getProspectuses(storeStatus.toStoreOrException().id)
+                            .subscribeOn(ItmSchedulers.io())
+                            .map { list -> list.map { prospectus -> prospectus.toUiProspectus(androidResources) }.toState() }
+                            .toObservable()
+                            .startWith(loading())
+                            .onErrorResumeNext { t: Throwable -> Observable.just(t.toState()) }
+                    else -> Observable.just(State.Error(StoreStatusException(storeStatus)))
+                }
+
             }
-            .mapStateWithRetry(prospectusesRetry)
 
     fun observePendingOrders(): Maybe<UiPendingOrder> {
         return Single.create<Boolean> { emitter -> emitter.onSuccess(userSession.isSignedIn()) }
@@ -77,10 +87,10 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     }
 
     fun observeShops(): Observable<State<HomeShops>> {
-        return getHomeShopsUseCase.execute()
-                .toObservable()
-                .subscribeOn(ItmSchedulers.io())
-                .mapStateWithRetry(shopsRetry)
+        return shopsRetry.flatMap {
+            getHomeShopsUseCase.execute()
+                    .mapState()
+        }.subscribeOn(ItmSchedulers.io())
     }
 
     fun observeStoreNextTimeSlot(): Single<NextTimeSlot> {
@@ -89,7 +99,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
 
     fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
 
-    fun retryProspectusesLoad(): Unit = prospectusesRetry.accept(Unit)
-    fun retryShopsLoad(): Unit = shopsRetry.accept(Unit)
+    fun retryProspectusesLoad(): Unit = prospectusesRetry.onNext(Unit)
+    fun retryShopsLoad(): Unit = shopsRetry.onNext(Unit)
 
 }

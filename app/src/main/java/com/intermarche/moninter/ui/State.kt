@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui
 
 import io.reactivex.Observable
+import io.reactivex.Single
 import timber.log.Timber
 
 sealed class State<T>(val loading: Boolean = false,

@@ -58,7 +58,8 @@ class MemoryShopRepository : ShopRepository {
                                   shelveId = 1,
                                   familyId = 1,
                                   pictograms = emptyList(),
-                                  isAvailableInStore = true)
+                                  isAvailableInStore = true,
+                                  collector = null)
 
 
     private val categoryList = listOf(Shop.Category("-1", "Tous"), Shop.Category("976", "L'épicerie salée"))

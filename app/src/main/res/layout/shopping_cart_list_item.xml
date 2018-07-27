@@ -100,6 +100,7 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette"/>
 
+
     <TextView
         android:id="@+id/cart_item_conditioning"
         style="@style/AppTheme.TextAppearence.Cart.Item.Conditioning"
@@ -109,6 +110,18 @@
         app:layout_constraintStart_toEndOf="@+id/guideline_vertical_description_start"
         app:layout_constraintTop_toBottomOf="@+id/cart_item_description"
         tools:text="La barquette de 100g"/>
+
+    <!-- Collector -->
+
+    <include
+        android:id="@+id/cart_item_collector"
+        layout="@layout/product_collector_view"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/value_24dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="@+id/cart_item_conditioning"
+        app:layout_constraintTop_toBottomOf="@+id/cart_item_conditioning"/>
+
 
     <include
         android:id="@+id/cart_item_benefit"

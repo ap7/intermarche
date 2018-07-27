@@ -40,13 +40,13 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:contentDescription="@null"
+        android:scaleType="center"
         app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
         app:layout_constraintEnd_toEndOf="@+id/search_result_cell_image_ver_guideline"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/search_result_cell_quickview_close"
         app:layout_goneMarginTop="10dp"
-        tools:src="@drawable/ic_product_no_visual"
-        android:scaleType="center"/>
+        tools:src="@drawable/ic_product_no_visual"/>
 
     <!-- Volume -->
     <TextView
@@ -106,33 +106,43 @@
 		app:layout_constraintHorizontal_chainStyle="packed"
 		tools:visibility="visible"/>
 
-	<!-- Picto quality -->
-	<ImageView
-		android:id="@+id/search_result_cell_picto2"
-		android:layout_width="25dp"
-		android:layout_height="25dp"
-		android:contentDescription="@null"
-		tools:src="@drawable/ic_close"
-		app:layout_constraintLeft_toRightOf="@+id/search_result_cell_picto1"
-		app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
-		tools:visibility="visible" />
+    <!-- Collector -->
+    <include
+        android:id="@+id/search_result_cell_collector"
+        layout="@layout/product_collector_view"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/value_24dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"
+        app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"/>
 
-	<!-- Picto quality -->
-	<ImageView
-		android:id="@+id/search_result_cell_picto3"
-		android:layout_width="25dp"
-		android:layout_height="25dp"
-		android:contentDescription="@null"
-		tools:src="@drawable/ic_close"
-		app:layout_constraintLeft_toRightOf="@+id/search_result_cell_picto2"
-		app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
-		android:visibility="gone"
-		tools:visibility="visible"/>
+    <!-- Picto quality -->
+    <ImageView
+        android:id="@+id/search_result_cell_picto2"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_marginRight="@dimen/value_4dp"
+        android:contentDescription="@null"
+        app:layout_constraintLeft_toRightOf="@+id/search_result_cell_picto1"
+        app:layout_constraintTop_toBottomOf="@+id/search_result_cell_collector"
+        tools:src="@drawable/ic_close"
+        tools:visibility="visible"/>
+
+    <!-- Picto quality -->
+    <ImageView
+        android:id="@+id/search_result_cell_picto3"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_marginRight="@dimen/value_4dp"
+        android:contentDescription="@null"
+        android:visibility="gone"
+        app:layout_constraintLeft_toRightOf="@+id/search_result_cell_picto2"
+        app:layout_constraintTop_toBottomOf="@+id/search_result_cell_collector"
+        tools:src="@drawable/ic_close"
+        tools:visibility="visible"/>
 
 
-
-
-	<!-- Voir plus... -->
+    <!-- Voir plus... -->
     <TextView android:id="@+id/search_result_cell_more_details_cta"
               style="@style/AppTheme.TextAppearence.ProductCell.MoreDetails"
               android:layout_width="wrap_content"
@@ -141,7 +151,7 @@
               android:text="@string/search_product_see_details"
               android:visibility="gone"
               app:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
-              app:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"/>
+              app:layout_constraintStart_toStartOf="@+id/search_result_cell_collector"/>
 
     <!-- Promo -->
     <include
@@ -149,7 +159,7 @@
         style="@style/AppTheme.Benefit"
         layout="@layout/benefit_view"
         tools:layout_constraintBottom_toBottomOf="@+id/search_result_cell_image_hor_guideline"
-        tools:layout_constraintStart_toStartOf="@+id/search_result_cell_conditioning"/>
+        tools:layout_constraintStart_toStartOf="@+id/search_result_cell_collector"/>
 
 
     <!-- PRICE -->
@@ -236,7 +246,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="@id/search_result_cell_description"
-        app:layout_constraintTop_toBottomOf="@+id/search_result_cell_conditioning"
+        app:layout_constraintTop_toBottomOf="@+id/search_result_cell_collector"
         app:layout_constraintTop_toTopOf="@+id/search_result_cell_cart_button"
         tools:visibility="gone"/>
 

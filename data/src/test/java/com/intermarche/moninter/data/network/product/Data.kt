@@ -56,7 +56,9 @@ class Data {
                                   pictograms = listOf(qualityPictogram, pictogram),
                                   shelveId = 15,
                                   familyId = 18,
-                                  isAvailableInStore = true)
+                                  isAvailableInStore = true,
+                                  isCollectorPartners = false,
+                                  collectorPoint = 0)
     }
 
     class Domain {
@@ -95,7 +97,8 @@ class Data {
                                 pictograms = listOf(qualityPictogram, pictogram),
                                 shelveId = 15,
                                 familyId = 18,
-                                isAvailableInStore = true)
+                                isAvailableInStore = true,
+                                collector = null)
 
 
         val pviProduct = Product(ean13 = "3571492480010",
@@ -119,7 +122,8 @@ class Data {
                                  shelveId = 15,
                                  familyId = 18,
                                  pictograms = listOf(qualityPictogram, pictogram),
-                                 isAvailableInStore = true)
+                                 isAvailableInStore = true,
+                                 collector = null)
     }
 }
 

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.cart.view
 
 import android.view.View
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -30,6 +31,11 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
     private val unavailableView = view.findViewById<View>(R.id.cart_item_unavailable)
     private val bottomSpacerView = view.findViewById<View>(R.id.bottom)
     private val replaceView = view.findViewById<View>(R.id.cart_item_unavailable_replace)
+    private val collectorContainer = view.findViewById<LinearLayout>(R.id.cart_item_collector)
+    private val collectorIcon = view.findViewById<ImageView>(R.id.product_collector_icon)
+    private val collectorPointNbr = view.findViewById<TextView>(R.id.product_collector_point)
+    private val collectorLabel = view.findViewById<TextView>(R.id.product_collector_label)
+
 
     override fun bindItem(item: UiCartItem) {
         item.apply {
@@ -43,6 +49,18 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                 if (volume == null) hide() else show()
             }
             imageView.apply { imageUrl.let { if (isAvailable) loadUrl(it) else loadUrl(it, ImageOption.disabled()) } }
+
+            collector?.let {
+                collectorContainer.apply {
+                    show()
+                }
+                collectorPointNbr.text = collector.pointNbr
+                collectorLabel.text = collector.label
+                collectorIcon.apply {
+                    collector.url.let { url -> loadUrl(url) }
+                }
+            } ?: collectorContainer.apply { go() }
+
 
             if (isAvailable) {
                 availableView.show()
@@ -77,8 +95,10 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                 }
             }
             replaceView.apply {
-                setOnClickListener {callbacks.onReplaceClick(cartItem)}
+                setOnClickListener { callbacks.onReplaceClick(cartItem) }
             }
+
+
         }
     }
 

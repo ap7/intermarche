@@ -17,6 +17,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.threeten.bp.ZonedDateTime
+import java.util.*
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
@@ -29,6 +30,7 @@ class DeliveryAlertDialogViewModelTest {
 
     @Before
     fun before() {
+        Locale.setDefault(Locale.FRANCE)
         androidResources = AndroidResources(context)
         viewModelFactory = DeliveryAlertDialogViewModelFactory(androidResources, context)
     }

@@ -26,4 +26,10 @@ data class ProductEntity(
         @ColumnInfo(name = "universe_id") val universeId: Int,
         @ColumnInfo(name = "shelve_id") val shelveId: Int,
         @ColumnInfo(name = "family_id") val familyId: Int,
-        @ColumnInfo(name = "is_available_store") val isAvailableInStore: Boolean)
+        @ColumnInfo(name = "is_available_store") val isAvailableInStore: Boolean,
+        @ColumnInfo(name = "is_collector") val isCollector: Boolean,
+        @ColumnInfo(name = "collector_label") val collectorLabel: String?,
+        @ColumnInfo(name = "collector_point") val collectorPoint: Int,
+        @ColumnInfo(name = "collector_icon") val collectorIcon: String?
+)
+

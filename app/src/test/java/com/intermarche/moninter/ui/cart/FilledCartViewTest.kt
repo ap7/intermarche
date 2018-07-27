@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.cart
 
 import android.content.Context
+import android.provider.Contacts.Intents.UI
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -206,7 +207,9 @@ class FilledCartViewTest {
                                                                               volume = null,
                                                                               benefit = null,
                                                                               isAvailable = isAvailable,
-                                                                              isAvailableInStore = isAvailableInStore)
+                                                                              isAvailableInStore = isAvailableInStore,
+                                                                              collector = null
+    )
 
 
 }

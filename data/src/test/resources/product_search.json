@@ -24,6 +24,8 @@
       "conditionnement": "les 18 dosettes de 7 Gr",
       "prix": 1.95,
       "prixBarre": 0.0,
+      "collectorPartenaire": false,
+      "vignetteCollector": 0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/E40EB69A4A04D12619C366068D966ACD.jpg",
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/8E527070109DEF4C54388C4DE1192AB9.jpg"
@@ -44,6 +46,7 @@
       "ac": false,
       "dispoCataloguePdv": true,
       "stock": 999999,
+      "substituable": true,
       "favori": false,
       "precommande": false,
       "collectorPartenaire": false,
@@ -82,6 +85,8 @@
       "conditionnement": "le bocal de 100 g",
       "prix": 3.91,
       "prixBarre": 0.0,
+      "collectorPartenaire": false,
+      "vignetteCollector": 0,
       "images": [
         "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/produit/zoom/EDF81BE719D5A6DC8E56A5DE9694B7F5.jpg"
       ],

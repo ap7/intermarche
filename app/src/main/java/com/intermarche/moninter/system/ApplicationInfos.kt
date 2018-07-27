@@ -2,6 +2,7 @@ package com.intermarche.moninter.system
 
 import android.content.Context
 import android.content.pm.PackageManager
+import com.intermarche.moninter.BuildConfig
 import timber.log.Timber
 
 class ApplicationInfos(context: Context) {
@@ -14,7 +15,7 @@ class ApplicationInfos(context: Context) {
     init {
         try {
             val packageInfo = context.packageManager.getPackageInfo(context.packageName, 0)
-            versionName = packageInfo.versionName
+            versionName = BuildConfig.HEADER_VERSION
             versionCode = packageInfo.versionCode
         } catch (e: PackageManager.NameNotFoundException) {
             Timber.w(e)

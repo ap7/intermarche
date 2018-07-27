@@ -24,12 +24,11 @@
     "prixKg": 2.2300,
     "dispoCataloguePdv": true,
     "stock": 999999,
+    "substituable": true,
     "favori": false,
     "precommande": false,
     "collectorPartenaire": false,
-    "libelleVignette": null,
     "vignetteCollector": 0,
-    "pictoCollector": null,
     "origine": null,
     "grammage": null,
     "pictogrammes": [

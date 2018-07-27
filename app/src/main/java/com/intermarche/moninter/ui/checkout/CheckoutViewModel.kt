@@ -95,8 +95,10 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     var shippingInstructionsSwitch: Boolean = true
 
 
-    var loyaltyBenefitExpirationDate = shoppingCart.getItems().map { item ->
-        item.product.benefits.filter { it is LoyaltyCardBenefit }.map { (it as LoyaltyCardBenefit).expirationDate }.min()
+    var loyaltyBenefitExpirationDate = shoppingCart.getItems().mapNotNull { item ->
+        item.product.benefits.filter { it is LoyaltyCardBenefit }
+                             .map { (it as LoyaltyCardBenefit).expirationDate }
+                             .min()
     }.firstOrNull()
 
     fun loyaltyBenefitExpirationItemList(timeSlotStart: ZonedDateTime) = shoppingCart.getItems().filter {

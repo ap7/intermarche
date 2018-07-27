@@ -17,12 +17,12 @@ node {
             docker.withRegistry('https://' + dockerRegistryUrl, 'docker-registry-credentials') {
                 docker.image(builderImageName).withRun('-i -w /source -v ${WORKSPACE}:/source -v /usr/local/share/configs/docker/ssl:/etc/docker -e DOCKER_TLS_VERIFY="1" -e DOCKER_CERT_PATH=/etc/docker --add-host itm.docker:172.17.0.1 -e DOCKER_HOST=tcp://itm.docker:2376 --entrypoint sh') { c ->
                     stage('Build') {
-                        exec(c, "./gradlew clean testProdChannelDebug assembleProdChannelLatest --info --stacktrace")
+                        exec(c, "./gradlew clean jenkinsTest assembleProdCrashlyticsDebug --info --stacktrace")
                     }
 
                     if (branchName == "develop") {
                         stage('Deploy') {
-                            exec(c, "./gradlew crashlyticsUploadDistributionProdCrashlyticsLatest")
+                            exec(c, "./gradlew crashlyticsUploadDistributionProdCrashlyticsDebug")
                         }
                     }
                 }

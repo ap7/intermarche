@@ -12,12 +12,14 @@ import android.view.View
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.dimen
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
+import com.intermarche.moninter.ui.shared.viewmodel.CollectorViewModel
 import com.intermarche.moninter.ui.shared.views.ImageOption
 import com.intermarche.moninter.ui.shared.views.benefit.BenefitView
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
@@ -52,6 +54,11 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
     val pictogramImage1View by bindView<ImageView>(R.id.search_result_cell_picto1)
     val pictogramImage2View by bindView<ImageView>(R.id.search_result_cell_picto2)
     val pictogramImage3View by bindView<ImageView>(R.id.search_result_cell_picto3)
+    val collectorContainer by bindView<LinearLayout>(R.id.search_result_cell_collector)
+    val collectorIcon by bindView<ImageView>(R.id.product_collector_icon)
+    val collectorPointNbr by bindView<TextView>(R.id.product_collector_point)
+    val collectorLabel by bindView<TextView>(R.id.product_collector_label)
+
 
     private var listener: ProductClickListener? = null
 
@@ -152,6 +159,27 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 }
             }
             setPictogramsView(model)
+            setCollector(model)
+        }
+    }
+
+    private fun setCollector(model: ProductCellLayout.Model) {
+        model.apply {
+            collectorViewModel?.let {
+                if (it.isCollector) {
+                    collectorContainer.apply {
+                        transitionName = transitionName(model, R.string.shared_elt_collector)
+                        show()
+                    }
+                    collectorPointNbr.text = "${resources.getString(R.string.search_product_collector_count, it.pointNumber[0])}"
+                    collectorLabel.text = it.label
+                    collectorIcon.apply {
+                        collectorViewModel.imageUrl.let { url -> loadUrl(url) }
+                    }
+                } else collectorContainer.apply { go() }
+
+            } ?: collectorContainer.apply { go() }
+
         }
 
     }
@@ -287,6 +315,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                      val pricePerUnit: CharSequence,
                      val benefit: UiBenefit?,
                      val benefitDescription: String?,
+                     val collectorViewModel: CollectorViewModel?,
                      val pictogramsToQuickView: List<Product.Pictogram>) {
 
         override fun equals(other: Any?): Boolean {
@@ -300,3 +329,4 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
     }
 }
+

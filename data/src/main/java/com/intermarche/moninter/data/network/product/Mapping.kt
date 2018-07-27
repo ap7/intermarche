@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.Product.Collector
 import com.intermarche.moninter.domain.product.Product.ProductType.PPV
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
 import com.intermarche.moninter.domain.product.Product.ProductType.PUP
@@ -55,8 +56,18 @@ internal fun ProductJson.toProduct(): Product {
                    familyId = familyId,
                    isCumbersome = isDrive24Compatible?.let { !isDrive24Compatible } ?: false,
                    pictograms = pictogram,
-                   isAvailableInStore = isAvailableInStore)
+                   isAvailableInStore = isAvailableInStore,
+                   collector = toCollector(isCollectorPartners, collectorLabel, collectorPoint, collectorIcon))
 
+}
+
+
+fun toCollector(isCollectorPartner: Boolean, collectorLabel: String?, collectorPoint: Int, collectorIcon: String?): Collector? {
+    var collector: Collector? = null
+    if (isCollectorPartner && collectorLabel != null && collectorIcon != null) {
+        collector = Collector(collectorLabel, collectorIcon, collectorPoint)
+    }
+    return collector
 }
 
 internal fun ProductJson.ProductTypeJson.toType() = when (code) {

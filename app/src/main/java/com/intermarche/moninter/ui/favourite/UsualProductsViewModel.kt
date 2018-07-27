@@ -36,6 +36,7 @@ import com.intermarche.moninter.ui.cart.toUiUniverse
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.CollectorViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
@@ -335,6 +336,8 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val urlPicto2 = if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
     val urlPicto3 = if (cellModel.pictogramsToQuickView.size > 2) cellModel.pictogramsToQuickView[2].imageUrl else ""
     var hasPictogramsShown = ObservableBoolean(!urlPicto1.equals("") && isExpanded.get())
+    val hasCollector = cellModel.product.collector != null
+    val collectorViewModel: CollectorViewModel? = cellModel.collectorViewModel
 
     fun onShoppingCartQuantityClick(view: View? = null) {
         listener?.onShoppingCartQuantityClick(cellModel)

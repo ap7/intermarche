@@ -85,7 +85,7 @@
                   android:label="@string/account_credentials_title"
                   android:parentActivityName=".ui.account.management.AccountInfoActivity"
                   android:theme="@style/AppTheme.NavigableActivity"
-                  android:windowSoftInputMode="adjustPan"/>
+                  android:windowSoftInputMode="adjustResize"/>
 
         <activity android:name=".ui.account.management.AccountCredentialsSuccessActivity"
                   android:label="@string/account_credentials_success_title"/>

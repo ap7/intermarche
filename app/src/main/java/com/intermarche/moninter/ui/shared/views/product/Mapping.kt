@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.product.ProspectusBenefit
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.shared.viewmodel.CollectorViewModel
 import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
@@ -73,5 +74,6 @@ fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resourc
                                    pricePerUnit = toPricePerUnitLabel(locale),
                                    benefit = benefit?.toUiBenefit(resources, locale, currency),
                                    benefitDescription = benefit?.toDescription(locale, resources),
-                                   pictogramsToQuickView = pictosToQuickView())
+                                   pictogramsToQuickView = pictosToQuickView(),
+                                    collectorViewModel = CollectorViewModel(collector))
 }

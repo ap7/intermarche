@@ -58,7 +58,9 @@ class Data {
                                                               "Capacité", "http://ecorct1-img1.mousquetaires.com/fr/Ressources/images/publication/14038.png",
                                                               1, "")
                 ),
-                isAvailableInStore = true)
+                isAvailableInStore = true,
+                isCollectorPartners = false,
+                collectorPoint = 0)
 
 
         val benefits = ShopLightJson(shopId = "PROMOTIONS",
@@ -125,7 +127,8 @@ class Data {
                               familyId = 18,
                               universeId = 159,
                               pictograms = listOf(qualityPictogram, pictogram),
-                              isAvailableInStore = true)
+                              isAvailableInStore = true,
+                              collector = null)
 
 
         val benefits = HomeShop(shopId = "PROMOTIONS",

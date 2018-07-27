@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.local.cart
 
+import com.intermarche.moninter.data.network.product.toCollector
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.product.Product
@@ -31,7 +32,8 @@ internal fun ShoppingCartItemDao.ProductWithQuantity.toPair(): Pair<Product, Int
                    shelveId = shelveId,
                    familyId = familyId,
                    pictograms = emptyList(),
-                   isAvailableInStore = isAvailableInStore) to shoppingCartQuantity
+                   isAvailableInStore = isAvailableInStore,
+                   collector = isCollector.let { toCollector(isCollector, collectorLabel, collectorPoint, collectorIcon) }) to shoppingCartQuantity
 }
 
 //TODO test
@@ -58,7 +60,8 @@ internal fun ShoppingCartItemDao.ProductWithQuantity.toCartItem(): ShoppingCart.
                                                       shelveId = shelveId,
                                                       familyId = familyId,
                                                       pictograms = emptyList(),
-                                                      isAvailableInStore = isAvailableInStore),
+                                                      isAvailableInStore = isAvailableInStore,
+                                                      collector = isCollector.let { toCollector(isCollector, collectorLabel, collectorPoint, collectorIcon)}),
                                     units = shoppingCartQuantity,
                                     acceptsSubstitution = acceptsSubstitution)
 }

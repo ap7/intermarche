@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.product
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.Product.Collector
 import org.junit.Before
 import org.junit.Test
 
@@ -207,7 +208,7 @@ class MappingTest {
     }
 
     @Test
-    fun should_not_crash_when_no_pictograms(){
+    fun should_not_crash_when_no_pictograms() {
         //Given
         val json = data.json.product.copy(pictograms = emptyList())
 
@@ -220,7 +221,7 @@ class MappingTest {
     }
 
     @Test
-    fun should_have_a_pictogram(){
+    fun should_have_a_pictogram() {
         //Given
         val json = data.json.product
         val expected = data.domain.puProduct.pictograms
@@ -230,5 +231,68 @@ class MappingTest {
         Truth.assertThat(product.pictograms).isEqualTo(expected)
     }
 
+    @Test
+    fun should_have_a_collector_when_collectorPartners_is_true_and_collectorLabel_collectorIcon_exist() {
+        //Given
+        val collectorLabel = "Craker"
+        val collectorPoint = 10
+        val collectorIcon = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/14623.png"
+        val json = data.json.product.copy(isCollectorPartners = true, collectorLabel = collectorLabel, collectorPoint = collectorPoint, collectorIcon = collectorIcon)
+        val expected = Collector(collectorLabel, collectorIcon, collectorPoint)
+
+        //When
+        val product = json.toProduct()
+
+        //Then
+        Truth.assertThat(product.collector).isEqualTo(expected)
+
+    }
+
+    @Test
+    fun should_have_null_collector_when_collectorPartner_is_false() {
+        //Given
+        val collectorLabel = "Craker"
+        val collectorPoint = 10
+        val collectorIcon = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/14623.png"
+        val json = data.json.product.copy(isCollectorPartners = false, collectorLabel = collectorLabel, collectorPoint = collectorPoint, collectorIcon = collectorIcon)
+
+        //When
+        val product = json.toProduct()
+
+        //Then
+        Truth.assertThat(product.collector).isEqualTo(null)
+    }
+
+    @Test
+    fun should_have_null_collector_when_collectorPartner_is_true_and_collectorLabel_null() {
+        //Given
+        val collectorLabel = null
+        val collectorPoint = 10
+        val collectorIcon = "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/14623.png"
+        val json = data.json.product.copy(isCollectorPartners = true, collectorLabel = collectorLabel, collectorPoint = collectorPoint, collectorIcon = collectorIcon)
+
+        //When
+        val product = json.toProduct()
+
+        //Then
+        Truth.assertThat(product.collector).isEqualTo(null)
+
+    }
+
+    @Test
+    fun should_have_null_collector_when_collectorPartner_is_true_and_collectorIcon_null() {
+        //Given
+        val collectorLabel = "Craker"
+        val collectorPoint = 10
+        val collectorIcon = null
+        val json = data.json.product.copy(isCollectorPartners = true, collectorLabel = collectorLabel, collectorPoint = collectorPoint, collectorIcon = collectorIcon)
+
+        //When
+        val product = json.toProduct()
+
+        //Then
+        Truth.assertThat(product.collector).isEqualTo(null)
+
+    }
 
 }

@@ -3,9 +3,11 @@ package com.intermarche.moninter.app
 import com.batch.android.Batch
 import com.batch.android.BatchActivityLifecycleHelper
 import com.batch.android.Config
+import com.bumptech.glide.request.target.ViewTarget
 import com.crashlytics.android.Crashlytics
 import com.crashlytics.android.core.CrashlyticsCore
 import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.R
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -40,6 +42,7 @@ class MonInterApplication : BuildTypeApplication() {
 
         appInitializer = AppInitializer()
         appInitializer.init()
+        initGlide()
     }
 
     override fun onTerminate() {
@@ -67,4 +70,9 @@ class MonInterApplication : BuildTypeApplication() {
             tagTasks.tearDown()
         }
     }
+
+    private fun initGlide() {
+        ViewTarget.setTagId(R.id.glide_tag)
+    }
+
 }

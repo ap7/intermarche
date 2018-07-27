@@ -3,7 +3,7 @@
 buildscript {
     apply from: 'gradle/itm-nexus.gradle' // Load user (or CI) config for nexus
 
-    ext.kotlin_version = '1.2.41'
+    ext.kotlin_version = '1.2.51'
     repositories {
         google()
         jcenter()
@@ -55,9 +55,9 @@ ext {
     android_arch_version = '1.1.1'
     appauth_version = "0.7.0"
     appcompat_version = "26.1.0"
-    batch_version = '1.12.0'
-    crashlytics_version = "2.6.8"
-    constraint_layout_version = "1.1.0"
+    batch_version = "1.12.0"
+    crashlytics_version = "2.9.4"
+    constraint_layout_version = "1.1.2"
     dagger_version = "2.11"
     databinding_version = "3.0.1"
     glide_version = "4.0.0"
@@ -111,19 +111,19 @@ task clean(type: Delete) {
 }
 
 task jenkinsTest(type: GradleBuild) {
-    tasks = [':app:testProdChannelDebugUnitTest', 'testDebugUnitTest']
+    tasks = [':app:testProdCrashlyticsDebugUnitTest', 'testDebugUnitTest']
 }
 
 // Appaloosa tasks
 
 task deployLatestAppaloosa(type: GradleBuild) {
-    tasks = [':app:assembleBetaAppaloosaPublicDebug', ':app:appaloosaDeployLatest']
+    tasks = [':app:assembleAppaloosaPublic', ':app:appaloosaDeployLatest']
 }
 
 task deployBetaAppaloosa(type: GradleBuild) {
-    tasks = [':app:assembleBetaAppaloosaPublicRelease', ':app:appaloosaDeployBeta']
+    tasks = [':app:assembleBetaAppaloosaPublic', ':app:appaloosaDeployBeta']
 }
 
 task deployBetaInternalAppaloosa(type: GradleBuild) {
-    tasks = [':app:assembleBetaAppaloosaInternalRelease', ':app:appaloosaDeployBetai']
+    tasks = [':app:assembleBetaAppaloosaInternal', ':app:appaloosaDeployBetai']
 }

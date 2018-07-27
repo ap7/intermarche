@@ -49,6 +49,7 @@ class ProductDetailsActivity : BaseActivity(R.layout.product_details_activity), 
                         view.quantityTextView into getString(string.shared_elt_picker_button),
                         view.shoppingCartView into getString(string.shared_elt_cart_button),
                         view.volumeTextView into getString(string.shared_elt_volume),
+                        view.collectorContainer into getString(string.shared_elt_collector),
                         toolbar into getString(string.shared_elt_toolbar)
                 ).filter { it.first.visibility == VISIBLE }
                         .toTypedArray()

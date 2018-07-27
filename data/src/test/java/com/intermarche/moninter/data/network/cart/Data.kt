@@ -50,7 +50,9 @@ class Data {
                             pictograms = listOf(ProductJson.PictogramJson(9443, 6, "", "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg", 1, "produit Bio")),
                             shelveId = 15,
                             familyId = 18,
-                            isAvailableInStore = true),
+                            isAvailableInStore = true,
+                            isCollectorPartners = false,
+                            collectorPoint = 0),
                     quantity = 4,
                     acceptsSubstitution = true
             )
@@ -83,7 +85,9 @@ class Data {
                             pictograms = listOf(ProductJson.PictogramJson(9443, 6, "", "http://ecorct5-img1.mousquetaires.com/fr/Ressources/images/publication/11835.jpg", 1, "produit Bio")),
                             shelveId = 15,
                             familyId = 18,
-                            isAvailableInStore = true),
+                            isAvailableInStore = true,
+                            isCollectorPartners = false,
+                            collectorPoint = 0),
                     quantity = 1,
                     acceptsSubstitution = true)
         }
@@ -96,8 +100,8 @@ class Data {
             LastSynchronizedShoppingCartJson.ItemJson(
                     ItemJson.ProductJson("3410280026190", "{\"nfProductId\": 2302}"),
                     3,
-            //TODO handle substitution
-                    acceptsSubstitution = true)
+                    acceptsSubstitution = true
+            )
         }
 
         val event1 by lazy {

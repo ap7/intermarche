@@ -46,7 +46,8 @@ class GetProductDetailsInteractorTest {
                                   pictograms = emptyList(),
                                   shelveId = 12,
                                   familyId = 13,
-                                  isAvailableInStore = true)
+                                  isAvailableInStore = true,
+                                  collector = null)
 
     @Before
     fun setUp() {

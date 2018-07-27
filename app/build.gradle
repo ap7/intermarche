@@ -4,6 +4,7 @@ apply plugin: 'kotlin-android-extensions'
 apply plugin: 'kotlin-kapt'
 apply plugin: 'io.fabric'
 apply plugin: 'appaloosa-deploy'
+apply plugin: 'com.google.gms.google-services'
 
 apply from: "$rootDir/gradle/jacoco.gradle"
 
@@ -21,7 +22,6 @@ def batch_live_api_key = "5A1EDD91B7CF4C03F63AEE97057CDB"
 
 kapt {
     correctErrorTypes = true
-    generateStubs = true
 }
 
 android {
@@ -228,7 +228,7 @@ dependencies {
     implementation "com.google.zxing:core:$zxing_version"
 }
 
-appaloosaDeploy{
+appaloosaDeploy {
     storeToken 'u6kvsglkezf0d9ohw08qcaklhcr2bpai'
     apks {
         latest {
@@ -268,5 +268,3 @@ private int generateVersionCode() {
     int versionCode = Integer.parseInt(new Date().format("yyyyMMddHHmm").substring(2, 12))
     return versionCode
 }
-
-apply plugin: 'com.google.gms.google-services'

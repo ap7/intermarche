@@ -17,8 +17,6 @@ ext.appName = "Intermarché"
 /* API KEYS */
 def batch_dev_api_key = "DEV5A1EDD91B80E843DB02FADD7E0F"
 def batch_live_api_key = "5A1EDD91B7CF4C03F63AEE97057CDB"
-def batch_dev_api_key_apic = "DEV5B5B3212C62CE2540990C17FB05"
-def batch_live_api_key_apic = "5B5B3212C5EEC9A0E9F5A68AE9A8BD"
 /* ======== */
 
 
@@ -122,7 +120,7 @@ android {
             matchingFallbacks = ['debug']
 
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
-            buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key_apic}\""
+            buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "true"
         }
 
@@ -131,10 +129,10 @@ android {
             applicationIdSuffix = ".latest"
             versionClassifier = "latest"
             versionNameSuffix = "-latest"
-            resValue 'string', 'app_name', "apic-" + "Latest-" + generateVersionName()
+            resValue 'string', 'app_name', "Latest-" + generateVersionName()
 
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
-            buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key_apic}\""
+            buildConfigField "String", "BATCH_API_KEY", "\"${batch_dev_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "false"
         }
 
@@ -146,7 +144,7 @@ android {
 
             resValue 'string', 'app_name', appName
             buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "true"
-            buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key_apic}\""
+            buildConfigField "String", "BATCH_API_KEY", "\"${batch_live_api_key}\""
             buildConfigField "Boolean", "OKHTTP_LOGS_DEFAULT", "false"
         }
     }

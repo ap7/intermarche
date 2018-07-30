@@ -16,13 +16,17 @@
         android:id="@+id/cart_item_available"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:constraint_referenced_ids="cart_item_total_price, cart_item_product_price, cart_item_quantity"/>
+        app:constraint_referenced_ids="cart_item_total_price, cart_item_product_price,
+        cart_item_quantity, cart_item_quantity, cart_item_total_initial_price"/>
 
     <android.support.constraint.Group
         android:id="@+id/cart_item_unavailable"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:constraint_referenced_ids="cart_item_unavailable_message, cart_item_unavailable_delete, cart_item_unavailable_replace"/>
+        android:visibility="gone"
+        tools:visibility="visible"
+        app:constraint_referenced_ids="cart_item_unavailable_replace,
+         cart_item_quantity_unavailable"/>
 
     <!-- Guide Lines -->
     <android.support.constraint.Guideline
@@ -52,12 +56,6 @@
         android:layout_height="0dp"
         android:orientation="horizontal"
         app:layout_constraintGuide_begin="107dp"/>
-
-    <android.support.v4.widget.Space
-        android:id="@+id/bottom"
-        android:layout_width="match_parent"
-        android:layout_height="31dp"
-        app:layout_constraintTop_toBottomOf="@id/guideline_bottom"/>
 
     <!-- Used to position initial price -->
     <Space
@@ -180,33 +178,23 @@
         app:layout_constraintEnd_toEndOf="parent"
         tools:text="10"/>
 
+
     <!-- Unavailable Product -->
     <TextView
-        android:id="@+id/cart_item_unavailable_message"
-        style="@style/AppTheme.TextAppearance.Warning"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/value_4dp"
-        android:layout_marginTop="@dimen/value_4dp"
-        android:text="@string/shopping_cart_list_unavailable_message"
-        app:layout_constraintLeft_toRightOf="@id/guideline_vertical_description_start"
-        app:layout_constraintTop_toBottomOf="@id/cart_item_conditioning"/>
-
-    <Button
-        android:id="@+id/cart_item_unavailable_delete"
-        style="@style/AppTheme.Button.Secondary.Small"
-        android:minWidth="110dp"
-        android:text="@string/shopping_cart_list_unavailable_delete"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintLeft_toRightOf="@id/guideline_vertical_description_start"/>
+        android:id="@+id/cart_item_quantity_unavailable"
+        style="@style/AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly"
+        android:layout_width="44dp"
+        android:layout_height="40dp"
+        app:layout_constraintBottom_toBottomOf="@id/guideline_bottom"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:text="10"/>
 
     <Button
         android:id="@+id/cart_item_unavailable_replace"
         style="@style/AppTheme.Button.Primary.Small"
-        android:layout_marginLeft="@dimen/value_16dp"
         android:minWidth="110dp"
         android:text="@string/shopping_cart_list_unavailable_replace"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintLeft_toRightOf="@id/cart_item_unavailable_delete"/>
+        app:layout_constraintBottom_toBottomOf="@id/guideline_bottom"
+        app:layout_constraintLeft_toRightOf="@id/guideline_vertical_description_start"/>
 
 </android.support.constraint.ConstraintLayout>

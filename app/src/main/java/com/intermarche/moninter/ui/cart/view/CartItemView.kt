@@ -27,9 +27,9 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
     private val totalPriceView = view.findViewById<TextView>(R.id.cart_item_total_price)
     private val totalInitialPriceView = view.findViewById<TextView>(R.id.cart_item_total_initial_price)
     private val quantityView = view.findViewById<TextView>(R.id.cart_item_quantity)
+    private val quantityReadOnlyView = view.findViewById<TextView>(R.id.cart_item_quantity_unavailable)
     private val availableView = view.findViewById<View>(R.id.cart_item_available)
     private val unavailableView = view.findViewById<View>(R.id.cart_item_unavailable)
-    private val bottomSpacerView = view.findViewById<View>(R.id.bottom)
     private val replaceView = view.findViewById<View>(R.id.cart_item_unavailable_replace)
     private val collectorContainer = view.findViewById<LinearLayout>(R.id.cart_item_collector)
     private val collectorIcon = view.findViewById<ImageView>(R.id.product_collector_icon)
@@ -64,7 +64,6 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
 
             if (isAvailable) {
                 availableView.show()
-                bottomSpacerView.go()
                 unavailableView.hide()
 
                 productPriceView.text = productPrice
@@ -74,8 +73,8 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                     setOnClickListener { callbacks.onQuantityClick(cartItem) }
                 }
             } else {
+                quantityReadOnlyView.text = quantity
                 availableView.hide()
-                bottomSpacerView.show()
                 unavailableView.show()
             }
             benefitView.apply {

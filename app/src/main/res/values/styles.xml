@@ -87,6 +87,9 @@
 
     <style name="AppTheme.TextAppearence.ProductCell.Quantity.ReadOnly">
         <item name="android:textColor">@color/black</item>
+        <item name="android:layout_width">@dimen/value_40dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_height">@dimen/value_40dp</item>
         <item name="android:fontFamily">@font/opensans_bold</item>
         <item name="android:background">@drawable/bg_greyed_quantity_cart</item>
     </style>

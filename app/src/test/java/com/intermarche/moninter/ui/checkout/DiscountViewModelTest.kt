@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.discount.InvalidBenefitCodeException
 import com.intermarche.moninter.domain.discount.PaymentBenefit
+import com.intermarche.moninter.domain.discount.Type.PERCENTAGE
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
@@ -15,9 +16,7 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.some
-import com.intermarche.moninter.utils.then
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
@@ -47,10 +46,11 @@ class DiscountViewModelTest {
         MockitoAnnotations.initMocks(this)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accessToken", "accountId"))
         viewModel = DiscountViewModel(userProfile = userProfile,
-                                      discountCodeRepository = discountRepository,
-                                      deliveryType = null,
-                                      resources = AndroidResources(RuntimeEnvironment.application),
-                                      currentBenefitCode = null)
+                discountCodeRepository = discountRepository,
+                resources = AndroidResources(RuntimeEnvironment.application),
+                deliveryType = null,
+                cartAmount = 10.0,
+                currentBenefitCode = null)
     }
 
     @Test
@@ -166,6 +166,23 @@ class DiscountViewModelTest {
     }
 
     @Test
+    fun should_valid_benefit_emit_value_if_immediate_percent_discount() {
+        // Given
+        val validImmediateDiscount = benefits.discountBenefit.copy(discountAmount = 10.0, isImmediate = true, type = PERCENTAGE)
+        given(discountRepository.validateDiscountCode(accountId = eq("accountId"),
+                                                      discountCode = any(),
+                                                      deliveryType = any())).willReturn(Single.just(validImmediateDiscount))
+        viewModel.benefitCodeValue.set("benefitCode")
+        viewModel.validateDiscountCode()
+        // When
+        viewModel.validatedAmount.test()
+                // Then
+                .assertValueAt(0) { it == 1.0 }
+                .assertNotComplete()
+                .assertNoErrors()
+    }
+
+    @Test
     fun should_valid_benefit_not_emit_value_if_discount_not_immediate() {
         // Given
         val validNotImmediateDiscount = benefits.discountBenefit.copy(discountAmount = 7.29, isImmediate = false)
@@ -260,6 +277,21 @@ class DiscountViewModelTest {
                                                       discountCode = any(),
                                                       deliveryType = any())).willReturn(Single.just(validNotImmediateDiscount))
         val expected = "7,29 € de remise immédiate"
+        viewModel.benefitCodeValue.set("benefitCode")
+        // When
+        viewModel.validateDiscountCode()
+        // Then
+        assertThat(viewModel.validBenefitMessage.get()).isEqualTo(expected)
+    }
+
+    @Test
+    fun should_format_valid_immediate_percent_discount_benefit_description() {
+        // Given
+        val validNotImmediateDiscount = benefits.discountBenefit.copy(discountAmount = 10.0, isImmediate = true, type = PERCENTAGE)
+        given(discountRepository.validateDiscountCode(accountId = eq("accountId"),
+                                                      discountCode = any(),
+                                                      deliveryType = any())).willReturn(Single.just(validNotImmediateDiscount))
+        val expected = "10 % de remise immédiate"
         viewModel.benefitCodeValue.set("benefitCode")
         // When
         viewModel.validateDiscountCode()

@@ -52,6 +52,7 @@ class PaymentViewModel(
                                      discountCodeRepository = discountRepository,
                                      currentBenefitCode = checkoutViewModel.currentBenefitCode,
                                      deliveryType = checkoutViewModel.form.pickedDeliveryMethod?.deliveryType,
+                                     cartAmount = checkoutViewModel.cartAmount,
                                      resources = resources)
 
     val paymentDetails = ObservableField<PaymentDetailsViewModel>()

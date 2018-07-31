@@ -10,22 +10,6 @@
     android:padding="@dimen/value_8dp"
     tools:context=".ui.cart.view.ShoppingCartActivity">
 
-    <!-- Guide Lines -->
-    <android.support.constraint.Guideline
-        android:id="@+id/guideline_vertical_image_end"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:orientation="vertical"
-        app:layout_constraintGuide_begin="@dimen/value_96dp"/>
-
-    <android.support.constraint.Guideline
-        android:id="@+id/guideline_vertical_description_end"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:orientation="vertical"
-        app:layout_constraintGuide_end="@dimen/value_48dp"/>
-
-
     <!-- Used to position initial price -->
     <Space
         android:id="@+id/origin_price_space"
@@ -37,11 +21,10 @@
     <!-- Image -->
     <ImageView
         android:id="@+id/order_product_image"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/value_96dp"
         android:layout_height="0dp"
         android:contentDescription="@null"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/guideline_vertical_image_end"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         tools:src="@android:drawable/ic_menu_gallery"/>
@@ -53,7 +36,7 @@
         android:layout_height="wrap_content"
         android:background="@drawable/volume_textview_shape"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@+id/guideline_vertical_image_end"
+        app:layout_constraintEnd_toEndOf="@+id/order_product_image"
         tools:text="6x50cl"/>
 
     <!-- Description -->
@@ -63,8 +46,9 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/value_8dp"
-        app:layout_constraintEnd_toStartOf="@+id/guideline_vertical_description_end"
-        app:layout_constraintStart_toEndOf="@+id/guideline_vertical_image_end"
+        android:layout_marginEnd="@dimen/value_8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/order_product_image"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette"/>
 
@@ -73,9 +57,9 @@
         style="@style/AppTheme.TextAppearence.Cart.Item.Conditioning"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="@+id/guideline_vertical_description_end"
-        app:layout_constraintStart_toStartOf="@+id/order_product_description"
-        app:layout_constraintTop_toBottomOf="@+id/order_product_description"
+        app:layout_constraintEnd_toEndOf="@id/order_product_description"
+        app:layout_constraintStart_toStartOf="@id/order_product_description"
+        app:layout_constraintTop_toBottomOf="@id/order_product_description"
         tools:text="La barquette de 100g"/>
 
     <include android:id="@+id/order_product_benefit"
@@ -102,7 +86,7 @@
         android:layout_marginEnd="@dimen/value_8dp"
         android:layout_marginStart="@dimen/value_8dp"
         app:layout_constraintBottom_toTopOf="@+id/order_product_product_price"
-        app:layout_constraintEnd_toStartOf="@id/guideline_vertical_description_end"
+        app:layout_constraintEnd_toStartOf="@id/order_product_quantity"
         tools:text="33,60 €"/>
 
     <TextView
@@ -110,11 +94,9 @@
         style="@style/AppTheme.TextAppearence.ProductCell.VolumePrice"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/value_8dp"
-        android:layout_marginStart="@dimen/value_8dp"
         android:gravity="end"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@+id/guideline_vertical_description_end"
+        app:layout_constraintEnd_toEndOf="@+id/order_product_total_price"
         tools:text="3,60 €/Kg"/>
 
     <!-- Quantity -->

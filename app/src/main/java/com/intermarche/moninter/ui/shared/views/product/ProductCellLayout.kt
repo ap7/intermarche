@@ -68,12 +68,12 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         }
         when {
             new > old && old == 0 -> {
-                shoppingCartView.go()
+                shoppingCartView.hide()
                 quantityTextView.show()
             }
             new == 0 && old > new -> {
                 shoppingCartView.show()
-                quantityTextView.go()
+                quantityTextView.hide()
             }
         }
     }
@@ -117,6 +117,10 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             originPriceTextView.transitionName = transitionName(model, R.string.shared_elt_origin_price)
 
             priceTextView.setTextColor(context.getColorCompat(if (benefit == null) R.color.text_black else R.color.intermarche_basket_red))
+
+            shoppingCartView.setOnClickListener { listener?.onShoppingCartClick(this@ProductCellLayout, model) }
+            quantityTextView.setOnClickListener { listener?.onShoppingCartQuantityClick(this@ProductCellLayout, model) }
+
             this@ProductCellLayout.isExpanded = isExpanded
             this@ProductCellLayout.quantity = quantity
             val isProductAvailable = product.isAvailable
@@ -134,13 +138,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 listener?.onQuickViewClose(this)
             }
 
-            setOnClickListener {
-                if (!this@ProductCellLayout.isExpanded) {
-                    listener?.onQuickViewOpen(this)
-                } else {
-                    listener?.onShowDetails(this.product)
-                }
-            }
             benefitView.apply {
                 if (benefit == null) {
                     hide()
@@ -171,7 +168,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                         transitionName = transitionName(model, R.string.shared_elt_collector)
                         show()
                     }
-                    collectorPointNbr.text = "${resources.getString(R.string.search_product_collector_count, it.pointNumber[0])}"
+                    collectorPointNbr.text = resources.getString(R.string.search_product_collector_count, it.pointNumber[0])
                     collectorLabel.text = it.label
                     collectorIcon.apply {
                         collectorViewModel.imageUrl.let { url -> loadUrl(url) }
@@ -219,8 +216,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 setGuidelineBegin(R.id.search_result_cell_image_ver_guideline, resources.getDimensionPixelSize(dimen.product_cell_image_expanded_width))
                 setGuidelineBegin(R.id.search_result_cell_image_hor_guideline, resources.getDimensionPixelSize(dimen.product_cell_image_expanded_height))
 
-                connect(R.id.search_result_cell_description, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END)
-
                 clear(R.id.search_result_cell_benefit, ConstraintSet.BOTTOM)
                 connect(R.id.search_result_cell_benefit, ConstraintSet.TOP, R.id.search_result_cell_image, ConstraintSet.BOTTOM, resources.getDimensionPixelSize(dimen.value_16dp))
                 connect(R.id.search_result_cell_benefit, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START, resources.getDimensionPixelSize(dimen.value_8dp))
@@ -230,9 +225,6 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
                 setGuidelineBegin(R.id.search_result_cell_image_ver_guideline, resources.getDimensionPixelSize(R.dimen.product_cell_image_normal_width))
                 setGuidelineBegin(R.id.search_result_cell_image_hor_guideline, resources.getDimensionPixelSize(R.dimen.product_cell_image_normal_height))
-
-                clear(R.id.search_result_cell_description, ConstraintSet.END)
-                connect(R.id.search_result_cell_description, ConstraintSet.END, R.id.search_result_cell_description_guideline, ConstraintSet.START)
 
                 clear(R.id.search_result_cell_benefit, ConstraintSet.END)
                 setMargin(R.id.search_result_cell_benefit, ConstraintSet.TOP, 0)
@@ -251,8 +243,15 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             volumeTextView.setTextColor(Color.BLACK)
             val drawable = volumeTextView.background as GradientDrawable
             drawable.setStroke(1, Color.BLACK)
-            shoppingCartView.setOnClickListener { listener?.onShoppingCartClick(this, model) }
-            quantityTextView.setOnClickListener { listener?.onShoppingCartQuantityClick(this, model) }
+            shoppingCartView.isEnabled = true
+            quantityTextView.isEnabled = true
+            setOnClickListener {
+                if (!this@ProductCellLayout.isExpanded) {
+                    listener?.onQuickViewOpen(model)
+                } else {
+                    listener?.onShowDetails(model.product)
+                }
+            }
         } else {
             unavailableProductTextView.visibility = VISIBLE
             this@ProductCellLayout.isEnabled = false
@@ -261,8 +260,9 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             volumeTextView.setTextColor(context.getColorCompat(R.color.text_light))
             val drawable = volumeTextView.background as GradientDrawable
             drawable.setStroke(1, context.getColorCompat(R.color.text_light))
-            shoppingCartView.setOnClickListener(null)
-            quantityTextView.setOnClickListener(null)
+            shoppingCartView.isEnabled = false
+            quantityTextView.isEnabled = false
+            this.setOnClickListener(null)
             unavailableProductTextView.text = context.getString(R.string.search_product_unavailable)
         }
     }

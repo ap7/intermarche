@@ -164,7 +164,7 @@ class StoreExtensionsTest {
         // When
         val postCodeCity = store.fullStoreName
         // Then
-        Truth.assertThat(postCodeCity).isEqualTo("$modelLablel $tradeNameLabel $townLabel")
+        Truth.assertThat(postCodeCity).isEqualTo("$tradeNameLabel $modelLablel $townLabel")
     }
 
     @Test
@@ -352,28 +352,28 @@ class StoreExtensionsTest {
     }
 
     @Test
-    fun should_apply_color_to_model_in_store_name() {
+    fun should_apply_color_to_town_in_store_name() {
         //given
         val store = data.domain.store
-        val modelLastCharIndex = store.tradeNameLabel.length
+        val townFirstChar = store.tradeNameLabel.length + store.modelLabel.length + 1
         val colorRes = 12345
         //when
         val decorateName = store.decorateStoreNameWithColor(colorRes)
         //then
-        val colorSpans = decorateName.getSpans(0, modelLastCharIndex, ForegroundColorSpan::class.java)
+        val colorSpans = decorateName.getSpans(townFirstChar, store.fullStoreName.length, ForegroundColorSpan::class.java)
         Truth.assertThat(colorSpans[0].foregroundColor).isEqualTo(colorRes)
     }
 
     @Test
-    fun should_not_apply_color_to_store_name_after_model() {
+    fun should_not_apply_color_to_store_name_after_town() {
         //given
         val store = data.domain.store
-        val modelLastCharIndex = store.tradeNameLabel.length
+        val townFirstChar = store.tradeNameLabel.length + store.modelLabel.length + 1
         val colorRes = 12345
         //when
         val decorateName = store.decorateStoreNameWithColor(colorRes)
         //then
-        val colorSpans = decorateName.getSpans(modelLastCharIndex + 1, decorateName.length, ForegroundColorSpan::class.java)
+        val colorSpans = decorateName.getSpans(0, townFirstChar - 1, ForegroundColorSpan::class.java)
         Truth.assertThat(colorSpans.size).isEqualTo(0)
     }
 

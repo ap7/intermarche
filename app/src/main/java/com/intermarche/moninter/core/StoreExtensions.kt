@@ -35,7 +35,7 @@ val Store.fullAddress
 fun fullAddress(longAddress: String?, postCodeCity: String?) = "$longAddress, $postCodeCity"
 
 val Store.fullStoreName
-    get() = fullStoreName(modelLabel, tradeNameLabel, address.townLabel)
+    get() = fullStoreName(tradeNameLabel, modelLabel, address.townLabel)
 
 fun fullStoreName(modelLabel: String, tradeNameLabel: String, town: String?) =
         "$modelLabel $tradeNameLabel ${town ?: ""}"
@@ -56,7 +56,7 @@ fun getTimeSlotsMsg(slots: List<TimeSlot>): String {
 }
 
 fun Store.decorateStoreNameWithColor(colorRes: Int): SpannableString = SpannableString(fullStoreName)
-        .apply { setSpan(ForegroundColorSpan(colorRes), 0, modelLabel.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) }
+        .apply { setSpan(ForegroundColorSpan(colorRes), modelLabel.length + tradeNameLabel.length + 1, fullStoreName.length, Spannable.SPAN_INCLUSIVE_EXCLUSIVE) }
 
 val Store.decorateStoreNameWithBold: Spannable
     get() = SpannableStringBuilder(fullStoreName)

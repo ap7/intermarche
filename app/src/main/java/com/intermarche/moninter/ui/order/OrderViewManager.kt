@@ -89,6 +89,7 @@ class OrderViewManager(private val view: RecyclerView,
 fun OrderPlaced.toUiOrderDetailsRecap(resources: AndroidResources,
                                       locale: Locale = Locale.getDefault()) =
         UiOrderDetailsRecap(recapItem = this,
+                            orderNumber = orderNumber,
                             statusLabel = toStatusLabel(resources),
                             statusColorRes = toStatusColorRes(),
                             pickUpDateTime = toPickUpDateTimeLabel(locale),
@@ -102,6 +103,7 @@ fun OrderPlaced.toUiOrderDetailsRecap(resources: AndroidResources,
                             isCancelable = isCancelable,
                             canHaveEventReminder = canHaveReminder,
                             canDisplayInvoice = canDisplayInvoice,
+                            canDisplayBarcode = canDisplayBarcode,
                             invoiceUrl = invoiceUrl)
 
 fun OrderPlaced.toProductList(locale: Locale = Locale.getDefault(),

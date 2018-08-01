@@ -25,6 +25,7 @@ class OrderViewManagerTest {
     fun should_map_order_details_recap() {
         val order = order.copy(status = OrderPlaced.Status.CONFIRMED)
         val expected = UiOrderDetailsRecap(data.domain.orders[0],
+                                           orderNumber = "orderNumber",
                                            statusLabel = "Validée",
                                            statusColorRes = R.color.order_status_pending,
                                            pickUpDateTime = "Lundi 06/03 à 10:00",
@@ -38,6 +39,7 @@ class OrderViewManagerTest {
                                            isCancelable = false,
                                            canHaveEventReminder = true,
                                            canDisplayInvoice = false,
+                                           canDisplayBarcode = false,
                                            invoiceUrl = null)
 
         Truth.assertThat(order.toUiOrderDetailsRecap(resources, defaultLocale)).isEqualTo(expected)
@@ -241,5 +243,77 @@ class OrderViewManagerTest {
         val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
 
         Truth.assertThat(uiOrder.canDisplayInvoice).isFalse()
+    }
+
+    @Test
+    fun should_not_display_barcode_for_canceled_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.CANCELED)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canDisplayBarcode).isFalse()
+    }
+
+    @Test
+    fun should_not_display_barcode_for_denied_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.DENIED)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canDisplayBarcode).isFalse()
+    }
+
+    @Test
+    fun should_not_display_barcode_for_delivered_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.DELIVERED)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canDisplayBarcode).isFalse()
+    }
+
+    @Test
+    fun should_not_display_barcode_for_pending_validation_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.PENDING_VALIDATION)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canDisplayBarcode).isFalse()
+    }
+
+    @Test
+    fun should_not_display_barcode_for_confirmed_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.CONFIRMED)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canDisplayBarcode).isFalse()
+    }
+
+    @Test
+    fun should_not_display_barcode_for_in_preparation_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.IN_PREPARATION)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canDisplayBarcode).isFalse()
+    }
+
+    @Test
+    fun should_display_barcode_for_ready_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.READY)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canDisplayBarcode).isTrue()
+    }
+
+    @Test
+    fun should_not_display_barcode_for_in_delivery_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.IN_DELIVERY)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canDisplayBarcode).isFalse()
+    }
+
+    @Test
+    fun should_not_display_barcode_for_contact_store_order_status() {
+        val order = order.copy(status = OrderPlaced.Status.CONTACT_STORE)
+        val uiOrder = order.toUiOrderDetailsRecap(resources, defaultLocale)
+
+        Truth.assertThat(uiOrder.canDisplayBarcode).isFalse()
     }
 }

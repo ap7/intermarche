@@ -7,6 +7,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.ui.shared.views.BarcodeView
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.getColorCompat
@@ -32,6 +33,9 @@ class OrderDetailsRecapView(override val view: View,
     private val nonCancellableMsg = view.findViewById<Group>(R.id.order_details_non_cancellable_group)
     private val addReminderButton = view.findViewById<Button>(R.id.order_details_add_reminder_button)
     private val downloadInvoiceButton = view.findViewById<Button>(R.id.order_details_display_invoice)
+    private val barcodeGroup = view.findViewById<Group>(R.id.order_detail_barcode_group)
+    private val barcodeView = view.findViewById<BarcodeView>(R.id.order_detail_barcode)
+    private val codeView = view.findViewById<TextView>(R.id.order_detail_code)
 
     override fun bindItem(item: UiOrderDetailsRecap) {
         pickupDateTimeView.text = item.pickUpDateTime
@@ -41,6 +45,13 @@ class OrderDetailsRecapView(override val view: View,
         storeAddressView.text = item.storeAddress
         paymentLabelView.text = item.paymentLabel
         cartRecapView.text = item.cartDetails
+        if (item.canDisplayBarcode) {
+            barcodeGroup.show()
+            barcodeView.code = item.orderNumber
+            codeView.text = item.orderNumber
+        } else {
+            barcodeGroup.go()
+        }
         statusView.apply {
             compoundDrawablesRelative[0].tint(view.context.getColorCompat(R.color.white))
             setBackgroundResource(item.statusColorRes)

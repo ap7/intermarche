@@ -197,6 +197,10 @@
                   android:launchMode="singleTask"
                   android:theme="@style/AppTheme.NavigableActivity.Home"/>
 
+        <activity android:name=".ui.order.OrderBarcodeActivity"
+                  android:screenOrientation="sensorLandscape"
+                  android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
+
         <activity android:name=".ui.order.OrderDetailActivity"/>
 
         <activity android:name=".ui.product.families.view.ProductFamiliesActivity"

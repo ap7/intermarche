@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:paddingEnd="@dimen/value_8dp"
+    android:paddingStart="@dimen/value_8dp">
+
+    <com.intermarche.moninter.ui.shared.views.BarcodeView
+        android:id="@+id/order_detail_barcode"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/value_96dp"
+        android:layout_marginTop="@dimen/value_24dp"
+        android:contentDescription="@string/loyalty_barcode_content_desc"
+        android:importantForAccessibility="yes"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <!--app:layout_constraintDimensionRatio="4"-->
+
+    <TextView
+        android:id="@+id/order_detail_code"
+        style="@style/AppTheme.TextAppearance.Title.H1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:maxLines="1"
+        tools:text="1234567890"
+        />
+
+</LinearLayout>

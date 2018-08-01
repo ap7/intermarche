@@ -13,6 +13,7 @@ import org.threeten.bp.format.DateTimeFormatter
 import java.util.Locale
 
 data class UiOrderDetailsRecap(val recapItem: OrderPlaced,
+                               val orderNumber: String,
                                val statusLabel: String,
                                val statusColorRes: Int,
                                val pickUpDateTime: String,
@@ -26,6 +27,7 @@ data class UiOrderDetailsRecap(val recapItem: OrderPlaced,
                                val isCancelable: Boolean,
                                val canHaveEventReminder: Boolean,
                                val canDisplayInvoice: Boolean,
+                               val canDisplayBarcode: Boolean,
                                val invoiceUrl: String?) : MixedDelegate.Item {
     override val viewType = R.id.type_order_details_recap_item
 }
@@ -52,3 +54,9 @@ val OrderPlaced.storeLabel: String
 
 val OrderPlaced.storeAddress: String
     get() = fullAddress(store.address, postCodeCity(store.zipCode, store.city))
+
+val OrderPlaced.canDisplayBarcode: Boolean
+    get() = when (status) {
+        OrderPlaced.Status.READY -> true
+        else -> false
+    }

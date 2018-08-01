@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.order
 
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption
 import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption.Method
 import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption.Type
@@ -15,7 +16,7 @@ import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class)
-class UiOrderDetailsRecapTest() {
+class UiOrderDetailsRecapTest {
 
     private val data = Data()
     private val orderPlaced = data.domain.orders[0]
@@ -90,4 +91,72 @@ class UiOrderDetailsRecapTest() {
         Truth.assertThat(order.toCartDetails(resources, Locale.FRANCE)).isEqualTo(expected)
     }
 
+    @Test
+    fun should_display_barcode_when_order_ready(){
+        //given
+        val order = orderPlaced.copy(status = OrderPlaced.Status.READY)
+        //then
+        Truth.assertThat(order.canDisplayBarcode).isTrue()
+    }
+
+    @Test
+    fun should_not_display_barcode_when_order_pending(){
+        //given
+        val order = orderPlaced.copy(status = OrderPlaced.Status.PENDING_VALIDATION)
+        //then
+        Truth.assertThat(order.canDisplayBarcode).isFalse()
+    }
+    @Test
+    fun should_not_display_barcode_when_order_confirmed(){
+        //given
+        val order = orderPlaced.copy(status = OrderPlaced.Status.CONFIRMED)
+        //then
+        Truth.assertThat(order.canDisplayBarcode).isFalse()
+    }
+    @Test
+    fun should_not_display_barcode_when_order_in_preparation(){
+        //given
+        val order = orderPlaced.copy(status = OrderPlaced.Status.IN_PREPARATION)
+        //then
+        Truth.assertThat(order.canDisplayBarcode).isFalse()
+    }
+    @Test
+    fun should_not_display_barcode_when_order_in_delivery(){
+        //given
+        val order = orderPlaced.copy(status = OrderPlaced.Status.IN_DELIVERY)
+        //then
+        Truth.assertThat(order.canDisplayBarcode).isFalse()
+    }
+
+    @Test
+    fun should_not_display_barcode_when_order_delivered(){
+        //given
+        val order = orderPlaced.copy(status = OrderPlaced.Status.DELIVERED)
+        //then
+        Truth.assertThat(order.canDisplayBarcode).isFalse()
+    }
+
+    @Test
+    fun should_not_display_barcode_when_order_denied(){
+        //given
+        val order = orderPlaced.copy(status = OrderPlaced.Status.DENIED)
+        //then
+        Truth.assertThat(order.canDisplayBarcode).isFalse()
+    }
+
+    @Test
+    fun should_not_display_barcode_when_order_canceled(){
+        //given
+        val order = orderPlaced.copy(status = OrderPlaced.Status.CANCELED)
+        //then
+        Truth.assertThat(order.canDisplayBarcode).isFalse()
+    }
+
+    @Test
+    fun should_not_display_barcode_when_order_in_contact_store_state(){
+        //given
+        val order = orderPlaced.copy(status = OrderPlaced.Status.CONTACT_STORE)
+        //then
+        Truth.assertThat(order.canDisplayBarcode).isFalse()
+    }
 }

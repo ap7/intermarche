@@ -6,6 +6,8 @@ import android.os.Bundle
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
@@ -14,8 +16,10 @@ import com.intermarche.moninter.tools.analytics.sendShowProspectus
 import com.intermarche.moninter.tools.analytics.sendUserChoseAStore
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.home.HomeViewModel
+import com.intermarche.moninter.ui.home.UiPendingOrder
 import com.intermarche.moninter.ui.home.UiProspectus
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.OrderDetailActivity
@@ -27,13 +31,16 @@ import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.DRIVE
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
+import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.functions.BiFunction
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -72,6 +79,12 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                          { shop -> goTo(ShopActivity.createIntent(this@HomeActivity, shop.shopId, shop.imageUrl!!)) },
                          { viewModel.retryShopsLoad() }
         )
+    }
+
+    private val loyaltyViewManager by lazy {
+        LoyaltyViewManager(findViewById(R.id.home_loyalty),
+                           findViewById(R.id.home_no_loyalty),
+                           { goTo(LoyaltyActivity.createIntent(this@HomeActivity)) })
     }
 
     private val disposables = CompositeDisposable()
@@ -149,15 +162,30 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                                exceptionReporter.reportException(error)
                            })
 
-        disposables += viewModel.observePendingOrders()
+
+        val pendingOrdersMaybe = viewModel.observePendingOrders()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .doOnComplete { pendingOrderViewManager.hide() }
-                .subscribe({ pendingOrderViewManager.bindOrder(it) },
-                           { error ->
-                               pendingOrderViewManager.hide()
-                               exceptionReporter.reportException(error)
-                           })
+                .onErrorResumeNext {
+                    Timber.e(it)
+                    Single.just(Optional())
+                }
+
+        val loyaltyMaybe = viewModel.observeLoyalty()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .onErrorReturn {
+                    Timber.e(it)
+                    LoyaltyState(null, NOT_CONNECTED)
+                }
+
+        disposables += Single.zip(pendingOrdersMaybe,
+                                  loyaltyMaybe,
+                                  BiFunction { uiPendingOrder: Optional<UiPendingOrder>, loyaltyState: LoyaltyState? ->
+                                      if (uiPendingOrder.isPresent) pendingOrderViewManager.bindOrder(uiPendingOrder.get()) else pendingOrderViewManager.hide()
+                                      loyaltyViewManager.bindLoyalty(viewModel.userFirstName, !uiPendingOrder.isPresent, loyaltyState)
+                                  }
+        ).subscribe()
 
         disposables += viewModel.observeShops()
                 .subscribeOn(ItmSchedulers.io())

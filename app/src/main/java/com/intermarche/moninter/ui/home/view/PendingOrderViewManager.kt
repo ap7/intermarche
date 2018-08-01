@@ -13,11 +13,13 @@ import com.intermarche.moninter.utils.show
 class PendingOrderViewManager(private val view: View,
                               private val onOrderClicked: (OrderPlaced) -> Unit) {
 
+    private val titleView by view.bindView<TextView>(R.id.home_pending_order_title)
     private val pickupTimeView by view.bindView<TextView>(R.id.home_pending_order_time_slot)
     private val orderStatusView by view.bindView<TextView>(R.id.home_pending_order_status)
     private val accessModeImageView by view.bindView<ImageView>(R.id.home_pending_order_image)
 
     fun bindOrder(uiOrder: UiPendingOrder) {
+        titleView.text = uiOrder.title
         pickupTimeView.text = uiOrder.pickUpDateTime
         orderStatusView.apply {
             text = uiOrder.status

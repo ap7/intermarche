@@ -3,11 +3,19 @@ package com.intermarche.moninter.ui.home
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.domain.account.Account.LoyaltyCard
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
+import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
+import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NO_LOYALTY
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
@@ -21,6 +29,8 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.account.Data
+import com.intermarche.moninter.ui.account.Data.loyaltyState
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.any
@@ -59,8 +69,10 @@ class HomeViewModelTest {
     @Mock private lateinit var userSession: UserSession
     @Mock private lateinit var prospectusRepository: ProspectusRepository
     @Mock private lateinit var orderPlacedRepository: OrdersPlacedRepository
+    @Mock private lateinit var loyaltyRepository: LoyaltyRepository
     @Mock private lateinit var getHomeShopsUseCase: GetHomeShopsUseCase
     @Mock private lateinit var storesManager: UserStoresManager
+    @Mock private lateinit var accountService: AccountService
 
     @Before
     fun before() {
@@ -72,9 +84,11 @@ class HomeViewModelTest {
         shoppingCart = MemoryShoppingCart(listOf())
         viewModel = HomeViewModel(shoppingCart,
                                   userProfile,
+                                  accountService,
                                   storesManager,
                                   prospectusRepository,
                                   orderPlacedRepository,
+                                  loyaltyRepository,
                                   sotreNextTimeSlotInteractor,
                                   getHomeShopsUseCase,
                                   userSession,
@@ -322,5 +336,45 @@ class HomeViewModelTest {
                 .assertValueAt(1) { value -> value.error }
                 .assertValueAt(2) { value -> value.loading }
                 .assertValueAt(3) { value -> value.success }
+    }
+
+    @Test
+    fun should_observe_loyalty_status_ok() {
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
+        given(userProfile.containsAuthProfile()).willReturn(true)
+        given(userProfile.hasLoyaltyCard()).willReturn(true)
+
+        given(accountService.getAccount("accountId")).willReturn(Single.just(Data.baseAccount.copy(loyaltyCard = LoyaltyCard("123", "012345"))))
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any())).willReturn(Single.just(LoyaltyState(null, OK)))
+
+        viewModel.observeLoyalty()
+                .test()
+                // Then
+                .assertComplete()
+                .assertValue{ loyaltyState -> loyaltyState.status == OK}
+    }
+
+    @Test
+    fun should_observe_loyalty_status_no_loyalty_without_loyalty_card() {
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
+        given(userProfile.containsAuthProfile()).willReturn(true)
+        given(userProfile.hasLoyaltyCard()).willReturn(false)
+
+        viewModel.observeLoyalty()
+                .test()
+                // Then
+                .assertComplete()
+                .assertValue{ loyaltyState -> loyaltyState.status == NO_LOYALTY}
+    }
+
+    @Test
+    fun should_observe_loyalty_status_not_connected() {
+        given(userProfile.containsAuthProfile()).willReturn(false)
+
+        viewModel.observeLoyalty()
+                .test()
+                // Then
+                .assertComplete()
+                .assertValue{ loyaltyState -> loyaltyState.status == NOT_CONNECTED}
     }
 }

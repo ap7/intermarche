@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout
+    android:id="@+id/home_pending_order"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?selectableItemBackground"
+    android:orientation="vertical"
+    tools:context=".ui.home.view.HomeActivity"
+    tools:visibility="visible">
+
+    <ImageView
+        android:id="@+id/home_loyalty_image"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/value_16dp"
+        android:contentDescription="@null"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:tint="@color/black"
+        app:srcCompat="@drawable/ic_cadis"/>
+
+    <!-- Title -->
+    <TextView android:id="@+id/home_loyalty_title"
+              style="@style/AppTheme.TextAppearance.Title.Bold"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_marginStart="@dimen/value_16dp"
+              android:layout_marginTop="@dimen/value_8dp"
+              app:layout_constraintBottom_toTopOf="@+id/home_loyalty_desc"
+              app:layout_constraintEnd_toStartOf="@+id/home_loyalty_status"
+              app:layout_constraintStart_toEndOf="@+id/home_loyalty_image"
+              tools:text="Bonjour Karine"
+              app:layout_constraintTop_toTopOf="parent"/>
+
+    <TextView android:id="@+id/home_loyalty_desc"
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_marginBottom="@dimen/value_8dp"
+              android:layout_marginTop="@dimen/value_4dp"
+              android:textColor="@color/text_strong_shade"
+              android:layout_marginEnd="@dimen/value_16dp"
+              app:layout_constraintBottom_toBottomOf="parent"
+              app:layout_constraintEnd_toStartOf="@+id/home_loyalty_status"
+              app:layout_constraintStart_toStartOf="@+id/home_loyalty_title"
+              app:layout_constraintTop_toBottomOf="@+id/home_loyalty_title"
+              tools:text="Plus que 3 visites pour bénéficier"/>
+
+    <!-- Status -->
+    <TextView android:id="@+id/home_loyalty_status"
+              android:layout_height="wrap_content"
+              android:layout_width="@dimen/value_96dp"
+              app:layout_constraintBottom_toBottomOf="parent"
+              app:layout_constraintEnd_toEndOf="parent"
+              app:layout_constraintTop_toTopOf="parent"
+              android:background="@color/home_loyalty"
+              android:padding="@dimen/value_8dp"
+              android:gravity="center"
+              android:textSize="32sp"
+              android:textStyle="bold"
+              android:textColor="@color/white"
+              tools:text="10%"/>
+
+</android.support.constraint.ConstraintLayout>

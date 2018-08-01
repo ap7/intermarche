@@ -31,7 +31,7 @@
               android:layout_height="wrap_content"
               android:layout_marginStart="@dimen/value_16dp"
               android:layout_marginTop="@dimen/value_8dp"
-              android:text="@string/home_pending_order_title"
+              android:text="@string/home_hello_title"
               app:layout_constraintBottom_toTopOf="@+id/home_pending_order_time_slot"
               app:layout_constraintEnd_toStartOf="@+id/home_pending_order_status"
               app:layout_constraintStart_toEndOf="@+id/home_pending_order_image"

@@ -56,7 +56,7 @@ class DeliveryAlertDialogFragment : DialogFragment() {
         val selectedSlot: TimeSlot = arguments.getParcelable(SELECTED_SLOT_ARG)
 
         viewModel = viewModelFactory.supply(loyaltyBenefitExpirationItemList, loyaltyBenefitAmountExpired, selectedSlot, object : OnDialogClickListener {
-            override fun onConfirm(timeSlot: TimeSlot) = (activity as OnDialogClickListener).onConfirm(timeSlot)
+            override fun onConfirm(timeSlot: TimeSlot) = (activity as DeliveryMethodsActivity).onConfirm(timeSlot)
             override fun onCancel() = dismiss()
         })
     }

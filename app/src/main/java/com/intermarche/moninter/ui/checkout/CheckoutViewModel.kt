@@ -39,6 +39,7 @@ import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
+import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 import java.util.Locale
@@ -97,9 +98,8 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
 
     var loyaltyBenefitExpirationDate = shoppingCart.getItems().mapNotNull { item ->
         item.product.benefits.filter { it is LoyaltyCardBenefit }
-                             .map { (it as LoyaltyCardBenefit).expirationDate }
-                             .min()
-    }.firstOrNull()
+                            .map { (it as LoyaltyCardBenefit).expirationDate }.min()
+    }.min()
 
     fun loyaltyBenefitExpirationItemList(timeSlotStart: ZonedDateTime) = shoppingCart.getItems().filter {
         it.product.benefits.any { benefit -> benefit is LoyaltyCardBenefit && benefit.expirationDate.isBefore(timeSlotStart) }

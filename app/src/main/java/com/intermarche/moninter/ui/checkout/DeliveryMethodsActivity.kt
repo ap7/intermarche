@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import android.support.v4.app.DialogFragment
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
 import com.intermarche.moninter.utils.goTo
@@ -14,7 +15,9 @@ import javax.inject.Inject
 
 class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_activity),
         DeliverySlotsDrive24Fragment.Callbacks,
-        DeliverySlotsFragment.Callbacks {
+        DeliverySlotsFragment.Callbacks,
+        DeliveryAlertDialogViewModel.OnDialogClickListener{
+
 
     companion object {
         private const val INSTRUCTIONS_REQUEST_CODE = 1601
@@ -78,13 +81,24 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     override fun onTimeSlotPicked(item: UiTimeSlotItem) {
 
         if (!validateBenefitExpiration(item)) return
+        updateTimeSlotAndGoNextStep(item.slot)
 
+    }
+
+    override fun onConfirm(timeSlot: TimeSlot) {
+        updateTimeSlotAndGoNextStep(timeSlot)
+    }
+
+    override fun onCancel() {
+       //NothingToDo
+    }
+
+    private fun updateTimeSlotAndGoNextStep(slot: TimeSlot) {
         val deliveryMethod = viewModel.sortedDeliveryMethodList[viewManager.activeTabIndex]
-        viewModel.updateSlot(deliveryMethod, item.slot)
+        viewModel.updateSlot(deliveryMethod, slot)
 
         goTo(CheckoutRecapActivity.createIntent(this@DeliveryMethodsActivity), INSTRUCTIONS_REQUEST_CODE)
     }
-
 
     private fun validateBenefitExpiration(item: UiTimeSlotItem): Boolean {
         return viewModel.loyaltyBenefitExpirationDate?.let {

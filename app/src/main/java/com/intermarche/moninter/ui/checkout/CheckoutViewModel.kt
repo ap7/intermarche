@@ -98,7 +98,7 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
     var loyaltyBenefitExpirationDate = shoppingCart.getItems().mapNotNull { item ->
         item.product.benefits.filter { it is LoyaltyCardBenefit }
                 .map { (it as LoyaltyCardBenefit).expirationDate }.min()
-    }.min()
+    }.min()//TODO Test unitaire CF PR 694
 
     fun loyaltyBenefitExpirationItemList(timeSlotStart: ZonedDateTime) = shoppingCart.getItems().filter {
         it.product.benefits.any { benefit -> benefit is LoyaltyCardBenefit && benefit.expirationDate.isBefore(timeSlotStart) }

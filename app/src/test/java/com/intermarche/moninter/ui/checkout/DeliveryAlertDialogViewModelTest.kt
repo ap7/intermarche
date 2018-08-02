@@ -59,7 +59,7 @@ class DeliveryAlertDialogViewModelTest {
         viewModel = viewModelFactory.supply(getShoppingCartItems(1), 1.0, timeSlot, onDialogClickListener)
 
         // then
-        assertThat(viewModel.loyaltyWarningMessage.toString()).isEqualTo("Les avantages carte d'un produit (soit 1 €) expireront avant votre créneau du Lundi 01/01 (17h-19h)")
+        assertThat(viewModel.loyaltyWarningMessage.toString()).isEqualTo("Les avantages carte d\\'un produit (soit 1 €) expireront avant votre créneau du Lundi 01/01 (17h-19h)")
     }
 
     @Test

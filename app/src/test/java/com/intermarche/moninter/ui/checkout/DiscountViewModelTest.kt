@@ -49,7 +49,7 @@ class DiscountViewModelTest {
                 discountCodeRepository = discountRepository,
                 resources = AndroidResources(RuntimeEnvironment.application),
                 deliveryType = null,
-                cartAmount = 10.0,
+                cartAmount = 15.95,
                 currentBenefitCode = null)
     }
 
@@ -177,7 +177,24 @@ class DiscountViewModelTest {
         // When
         viewModel.validatedAmount.test()
                 // Then
-                .assertValueAt(0) { it == 1.0 }
+                .assertValueAt(0) { it == 1.59 }
+                .assertNotComplete()
+                .assertNoErrors()
+    }
+
+    @Test
+    fun should_valid_benefit_emit_value_if_immediate_percent_rounded_discount() {
+        // Given
+        val validImmediateDiscount = benefits.discountBenefit.copy(discountAmount = 50.0, isImmediate = true, type = PERCENTAGE)
+        given(discountRepository.validateDiscountCode(accountId = eq("accountId"),
+                                                      discountCode = any(),
+                                                      deliveryType = any())).willReturn(Single.just(validImmediateDiscount))
+        viewModel.benefitCodeValue.set("benefitCode")
+        viewModel.validateDiscountCode()
+        // When
+        viewModel.validatedAmount.test()
+                // Then
+                .assertValueAt(0) { it == 7.97 }
                 .assertNotComplete()
                 .assertNoErrors()
     }
@@ -276,7 +293,7 @@ class DiscountViewModelTest {
         given(discountRepository.validateDiscountCode(accountId = eq("accountId"),
                                                       discountCode = any(),
                                                       deliveryType = any())).willReturn(Single.just(validNotImmediateDiscount))
-        val expected = "7,29 € de remise immédiate"
+        val expected = "Code de réduction valide : 7,29 € de remise immédiate"
         viewModel.benefitCodeValue.set("benefitCode")
         // When
         viewModel.validateDiscountCode()
@@ -291,7 +308,7 @@ class DiscountViewModelTest {
         given(discountRepository.validateDiscountCode(accountId = eq("accountId"),
                                                       discountCode = any(),
                                                       deliveryType = any())).willReturn(Single.just(validNotImmediateDiscount))
-        val expected = "10 % de remise immédiate"
+        val expected = "Code de réduction valide : 10% de remise immédiate"
         viewModel.benefitCodeValue.set("benefitCode")
         // When
         viewModel.validateDiscountCode()
@@ -306,7 +323,7 @@ class DiscountViewModelTest {
         given(discountRepository.validateDiscountCode(accountId = eq("accountId"),
                                                       discountCode = any(),
                                                       deliveryType = any())).willReturn(Single.just(validNotImmediateDiscount))
-        val expected = "7,29 € de réduction sur votre prochaine commande sous forme de bon d'achat"
+        val expected = "Code de réduction valide : 7,29 € de réduction sur votre prochaine commande sous forme de bon d'achat"
         viewModel.benefitCodeValue.set("benefitCode")
         // When
         viewModel.validateDiscountCode()

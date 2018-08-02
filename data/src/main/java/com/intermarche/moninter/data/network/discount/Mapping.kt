@@ -31,7 +31,7 @@ internal fun DiscountCodeResponse.toDiscountCode(): BenefitCode {
                                             termsOfUse = termsOfUse?.toTermsOfUse()
                                                     ?: TermsOfUse(accessMode = TermsOfUse.AccessMode.ALL), //TODO: To delete - Default value due to uncertainty of service interface contract
                                             description = description?.let { it }
-                                                    ?: "Un cadeau offert")
+                                                    ?: "Code de réduction valide : Un cadeau offert")
         else -> throw IllegalArgumentException("Discount code not known $this")
     }
 }

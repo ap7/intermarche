@@ -366,8 +366,8 @@
 
     <!-- Payment -->
     <string name="payment_discount_code_title">Saisir un code</string>
-    <string name="payment_discount_code_immediate_msg">%s de remise immédiate</string>
-    <string name="payment_discount_code_deferred_msg">%s de réduction sur votre prochaine commande sous forme de bon d\'achat</string>
+    <string name="payment_discount_code_immediate_msg">Code de réduction valide : %s de remise immédiate</string>
+    <string name="payment_discount_code_deferred_msg">Code de réduction valide : %s de réduction sur votre prochaine commande sous forme de bon d\'achat</string>
     <string name="payment_fees_shipping">Frais de livraison</string>
     <string name="payment_fees_shipping_free">@string/free</string>
     <string name="payment_fees_liquid">Frais de liquide</string>

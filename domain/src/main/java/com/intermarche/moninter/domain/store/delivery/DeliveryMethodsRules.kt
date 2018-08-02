@@ -27,7 +27,6 @@ val DeliveryMethod.dayWithAvailableSlotsList
 val DeliveryMethods.isSingleMode: Boolean
     get () = deliveryMethods.size == 1
 
-//TODO : test
 fun DeliveryMethods.toSortedList() = mutableListOf<DeliveryMethod>().apply {
     deliveryMethods.apply {
         get(AccessMode.DRIVE)?.let { add(it) }
@@ -36,6 +35,14 @@ fun DeliveryMethods.toSortedList() = mutableListOf<DeliveryMethod>().apply {
         get(AccessMode.SHIPPING)?.let { add(it) }
     }
 }.toList()
+
+/**
+ * Returns the position associated with the [accessMode]
+ * or -1 if [accessMode] not present
+ */
+fun DeliveryMethods.getAccessModePosition(accessMode: AccessMode): Int {
+    return toSortedList().map { it.accessMode }.indexOf(accessMode)
+}
 
 val TimeSlot.formattedSlot
     get() = "${start.format(timeFormatter)} - ${end.format(timeFormatter)}"

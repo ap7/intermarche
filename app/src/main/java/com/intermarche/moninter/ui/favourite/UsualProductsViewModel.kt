@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.hasBenefit
+import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
@@ -318,6 +319,7 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     // Exposed data
     //================================================
 
+    var isAvailable = cellModel.product.isAvailable
     var isProductInCart = ObservableBoolean(cellModel.quantity != 0)
     var quantityLabel: String = cellModel.quantityLabel
     val description: CharSequence = cellModel.description
@@ -348,6 +350,7 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     }
 
     fun onQuickViewOpen(view: View) {
+        if (!isAvailable) return
         val wasExpanded = isExpanded.get()
         if (wasExpanded) {
             listener?.onShowDetails(cellModel.product, view as ProductCellLayout)

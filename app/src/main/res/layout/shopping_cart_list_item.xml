@@ -24,32 +24,11 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:visibility="gone"
-        tools:visibility="visible"
         app:constraint_referenced_ids="cart_item_unavailable_replace,
-         cart_item_quantity_unavailable"/>
+         cart_item_quantity_unavailable"
+        tools:visibility="visible"/>
 
     <!-- Guide Lines -->
-    <android.support.constraint.Guideline
-        android:id="@+id/guideline_vertical_image_end"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:orientation="vertical"
-        app:layout_constraintGuide_begin="@dimen/value_96dp"/>
-
-    <android.support.constraint.Guideline
-        android:id="@+id/guideline_vertical_description_start"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:orientation="vertical"
-        app:layout_constraintGuide_begin="@dimen/value_104dp"/>
-
-    <android.support.constraint.Guideline
-        android:id="@+id/guideline_vertical_description_end"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:orientation="vertical"
-        app:layout_constraintGuide_end="@dimen/value_48dp"/>
-
     <android.support.constraint.Guideline
         android:id="@+id/guideline_bottom"
         android:layout_width="0dp"
@@ -63,16 +42,15 @@
         android:layout_width="60dp"
         android:layout_height="7dp"
         app:layout_constraintStart_toStartOf="@id/cart_item_total_price"
-        app:layout_constraintTop_toTopOf="@+id/cart_item_total_price"/>
+        app:layout_constraintTop_toTopOf="@id/cart_item_total_price"/>
 
     <!-- Image -->
     <ImageView
         android:id="@+id/cart_item_image"
-        android:layout_width="0dp"
+        android:layout_width="@dimen/value_96dp"
         android:layout_height="0dp"
         android:contentDescription="@null"
         app:layout_constraintBottom_toBottomOf="@id/guideline_bottom"
-        app:layout_constraintEnd_toStartOf="@+id/guideline_vertical_image_end"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         tools:background="@android:color/black"/>
@@ -84,7 +62,7 @@
         android:layout_height="wrap_content"
         android:background="@drawable/volume_textview_shape"
         app:layout_constraintBottom_toBottomOf="@id/guideline_bottom"
-        app:layout_constraintEnd_toEndOf="@+id/guideline_vertical_image_end"
+        app:layout_constraintEnd_toEndOf="@id/cart_item_image"
         tools:text="6x50cl"/>
 
     <!-- Description -->
@@ -93,8 +71,10 @@
         style="@style/AppTheme.TextAppearence.Cart.Item.Description"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toStartOf="@+id/guideline_vertical_description_end"
-        app:layout_constraintStart_toEndOf="@+id/guideline_vertical_description_start"
+        android:layout_marginEnd="@dimen/value_8dp"
+        android:layout_marginStart="@dimen/value_8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/cart_item_image"
         app:layout_constraintTop_toTopOf="parent"
         tools:text="Boursin Roulé de jambon fumé échalotte &amp; ciboulette"/>
 
@@ -104,9 +84,9 @@
         style="@style/AppTheme.TextAppearence.Cart.Item.Conditioning"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="@+id/guideline_vertical_description_end"
-        app:layout_constraintStart_toEndOf="@+id/guideline_vertical_description_start"
-        app:layout_constraintTop_toBottomOf="@+id/cart_item_description"
+        app:layout_constraintEnd_toEndOf="@id/cart_item_description"
+        app:layout_constraintStart_toStartOf="@id/cart_item_description"
+        app:layout_constraintTop_toBottomOf="@id/cart_item_description"
         tools:text="La barquette de 100g"/>
 
     <!-- Collector -->
@@ -117,8 +97,8 @@
         android:layout_width="wrap_content"
         android:layout_height="@dimen/value_24dp"
         android:visibility="gone"
-        app:layout_constraintStart_toStartOf="@+id/cart_item_conditioning"
-        app:layout_constraintTop_toBottomOf="@+id/cart_item_conditioning"/>
+        app:layout_constraintStart_toStartOf="@id/cart_item_description"
+        app:layout_constraintTop_toBottomOf="@id/cart_item_conditioning"/>
 
 
     <include
@@ -127,7 +107,7 @@
         layout="@layout/benefit_view"
         android:visibility="invisible"
         app:layout_constraintBottom_toBottomOf="@id/guideline_bottom"
-        app:layout_constraintStart_toEndOf="@+id/guideline_vertical_description_start"/>
+        app:layout_constraintStart_toStartOf="@id/cart_item_description"/>
 
     <!-- Price -->
     <TextView
@@ -135,8 +115,8 @@
         style="@style/AppTheme.TextAppearence.ProductCell.OriginPrice"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="@+id/origin_price_space"
-        app:layout_constraintEnd_toEndOf="@+id/cart_item_total_price"
+        app:layout_constraintBottom_toBottomOf="@id/origin_price_space"
+        app:layout_constraintEnd_toEndOf="@id/cart_item_total_price"
         tools:text="5,45 €"/>
 
     <TextView
@@ -146,8 +126,8 @@
         android:layout_height="wrap_content"
         android:layout_marginEnd="@dimen/value_8dp"
         android:layout_marginStart="@dimen/value_8dp"
-        app:layout_constraintBottom_toTopOf="@+id/cart_item_product_price"
-        app:layout_constraintEnd_toStartOf="@id/guideline_vertical_description_end"
+        app:layout_constraintBottom_toTopOf="@id/cart_item_product_price"
+        app:layout_constraintEnd_toStartOf="@id/cart_item_quantity"
         tools:text="3,60 €"/>
 
     <TextView
@@ -159,7 +139,7 @@
         android:layout_marginStart="@dimen/value_8dp"
         android:gravity="end"
         app:layout_constraintBottom_toBottomOf="@id/guideline_bottom"
-        app:layout_constraintEnd_toEndOf="@+id/guideline_vertical_description_end"
+        app:layout_constraintEnd_toStartOf="@id/cart_item_quantity"
         tools:text="36,00 €/Kg"/>
 
     <!-- Quantity -->
@@ -171,7 +151,7 @@
         android:clickable="true"
         android:drawableEnd="@drawable/ic_up_down"
         android:focusable="true"
-        android:foreground="?attr/selectableItemBackground"
+        android:foreground="?android:attr/selectableItemBackground"
         android:gravity="center"
         android:padding="@dimen/value_4dp"
         app:layout_constraintBottom_toBottomOf="@id/guideline_bottom"
@@ -195,6 +175,6 @@
         android:minWidth="110dp"
         android:text="@string/shopping_cart_list_unavailable_replace"
         app:layout_constraintBottom_toBottomOf="@id/guideline_bottom"
-        app:layout_constraintLeft_toRightOf="@id/guideline_vertical_description_start"/>
+        app:layout_constraintStart_toStartOf="@id/cart_item_description"/>
 
 </android.support.constraint.ConstraintLayout>

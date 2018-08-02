@@ -65,7 +65,8 @@ class PaymentViewModel(
     fun validate(): Boolean = formValidator.validateForm() && cashback.isValid() && paymentDetails.get().isValid
 
     fun showTermsOfSale() {
-        val storeId = userProfile.getAccount()?.storeId ?: return
+        //TODO à modifier quand on pourra enregistrer dans le storeId en prod
+        val storeId = userProfile.getAccount()?.driveStoreId ?: return
         listener?.onRequestTermsOfSale("${BuildConfig.TOS_BASE_URL}/$storeId")
     }
 

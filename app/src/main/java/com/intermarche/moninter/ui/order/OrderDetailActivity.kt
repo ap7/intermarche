@@ -16,8 +16,10 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.addEventToCalendar
 import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.isLandscape
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
@@ -58,6 +60,8 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         }
         toolbar?.setNavigationOnClickListener { finish() }
         viewManager.setData(order)
+
+        if (viewModel.shouldShowFullScreenBarcodeOnCreate(isLandscape)) showFullScreen()
     }
 
     override fun onResume() {
@@ -70,6 +74,10 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         disposables.clear()
         super.onPause()
     }
+
+    //================================================
+    // Private methods
+    //================================================
 
     private fun cancelOrder(orderNumber: String) {
         disposables += viewModel.cancelOrder(orderNumber)
@@ -113,5 +121,15 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
         val browserIntent = Intent(Intent.ACTION_VIEW)
         browserIntent.setDataAndType(Uri.parse(invoiceUrl), "application/pdf")
         startActivity(browserIntent)
+    }
+
+    private fun showFullScreen() = goTo(OrderBarcodeActivity.createIntent(this, order.orderNumber))
+
+    //================================================
+    // BaseActivity
+    //================================================
+
+    override fun shouldLockOrientation(): Boolean {
+        return false
     }
 }

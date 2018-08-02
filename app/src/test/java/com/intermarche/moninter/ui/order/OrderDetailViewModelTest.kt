@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.order
 
+import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.utils.any
@@ -49,4 +50,31 @@ class OrderDetailViewModelTest {
                 .assertError(Throwable::class.java)
                 .assertNotComplete()
     }
+
+    @Test
+    fun should_show_fullscreen_barcode_when_in_landscape() {
+        //given
+        val isLandscape = true
+        //then
+        Truth.assertThat(viewModel.shouldShowFullScreenBarcodeOnCreate(isLandscape)).isTrue()
+    }
+
+
+    @Test
+    fun should_not_show_fullscreen_barcode_when_in_portrait() {
+        //given
+        val isLandscape = false
+        //then
+        Truth.assertThat(viewModel.shouldShowFullScreenBarcodeOnCreate(isLandscape)).isFalse()
+    }
+
+    @Test
+    fun should_not_try_to_show_fullscreen_barcode_when_already_in_landscape() {
+        //given
+        val isLandscape = true
+        viewModel.shouldShowFullScreenBarcodeOnCreate(isLandscape)
+        //then
+        Truth.assertThat(viewModel.shouldShowFullScreenBarcodeOnCreate(isLandscape)).isFalse()
+    }
+
 }

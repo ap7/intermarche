@@ -905,6 +905,24 @@ class CheckoutViewModelTest {
         assertThat(sortedDeliveryMethodList).hasSize(4) // the list that was defined at object initialization did not change
     }
 
+    @Test
+    fun should_not_use_cashback() {
+        // Given
+        viewModel.cashbackAmount = 0.0
+
+        // Assert
+        assertThat(viewModel.useCashback).isFalse()
+    }
+
+    @Test
+    fun should_use_cashback() {
+        // Given
+        viewModel.cashbackAmount = 1.2
+
+        // Assert
+        assertThat(viewModel.useCashback).isTrue()
+    }
+
     private val amountImmediateReduction = ImmediateReduction(AMOUNT, 2.5, 2.5, 3, ZonedDateTime.now())
     private val amountLoyaltyCardBenefit = LoyaltyCardBenefit(AMOUNT, 2.5, 2.5, 3, ZonedDateTime.now())
 

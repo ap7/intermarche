@@ -373,6 +373,9 @@
     <string name="payment_fees_liquid">Frais de liquide</string>
     <string name="payment_fees_floor">Frais d\'étages</string>
     <string name="payment_fees_preparation">Frais de préparation</string>
+    <string name="payment_cashback_alert_title">Information</string>
+    <string name="payment_cashback_alert_message">Le montant que vous voyez ici est une réserve. Il ne comprend pas la réduction après utilisation de votre solde fidélité.
+        \nCependant, le montant qui vous sera réellement débité apparaîtra sur l\'email de récapitulatif, envoyé dès la fin de la préparation de votre commande.</string>
     <string name="payment_footer_action">Finaliser ma commande</string>
     <string name="payment_method_title">Modalités de paiement</string>
     <string name="payment_method_desc">Sélectionner une modalité de paiement</string>

@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.support.v7.app.AlertDialog
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -17,7 +18,9 @@ import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.FAIL
 import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.SUCCESS
 import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.TIMEOUT
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.formatPrice
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -27,11 +30,15 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
 
 
     companion object {
-        fun createIntent(source: Activity, url: String) = source.intentFor<PaymentWebViewActivity>().apply { putExtra(URL_PARAM, url) }
+        fun createIntent(source: Activity, url: String, useCashback: Boolean = false) = source.intentFor<PaymentWebViewActivity>().apply {
+            putExtra(URL_PARAM, url)
+            putExtra(USE_CASHBACK_PARAM, useCashback)
+        }
         const val PAYMENT_STATUS_PARAMETER = "PAYMENT_STATUS_PARAMETER"
     }
 
     private val webView by bindView<WebView>(R.id.payment_webview)
+    private var dialog: AlertDialog? = null
 
     @Inject override lateinit var viewModel: CheckoutViewModel
 
@@ -79,6 +86,17 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
             }
         }
         webView.loadUrl(url)
+        if (intent.getBooleanExtra(USE_CASHBACK_PARAM, false)) displayCashbackAlertDialog()
+    }
+
+    private fun displayCashbackAlertDialog() {
+        dialog = showAlertDialog {
+            setTitle(R.string.payment_cashback_alert_title)
+            setMessage(getString(R.string.payment_cashback_alert_message))
+            setPositiveButton(R.string.ok) { dialog, _ ->
+                dialog.dismiss()
+            }
+        }
     }
 
     private fun Uri.isPaymentUrl() = this.toString().contains(BuildConfig.PAYMENT_SUCCESS_PATH, true)
@@ -101,3 +119,4 @@ enum class PaymentStatus {
 private const val ORDER_ID_QUERY_PARAM = "NumeroCommande"
 
 private const val URL_PARAM = "URL"
+private const val USE_CASHBACK_PARAM = "USE_CASHBACK"

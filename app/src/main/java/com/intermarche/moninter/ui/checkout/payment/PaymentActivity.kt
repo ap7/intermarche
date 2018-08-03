@@ -28,8 +28,10 @@ import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.SUCCESS
 import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.TIMEOUT
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.Listener
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.formatPrice
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -172,7 +174,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
                 .doFinally { footerView?.stopLoading() }
                 .subscribe(
                         {
-                            goTo(PaymentWebViewActivity.createIntent(this, viewModel.orderPaymentRedirection!!.url), ONLINE_PAYMENT_REQUEST_CODE)
+                            goTo(PaymentWebViewActivity.createIntent(this, viewModel.orderPaymentRedirection!!.url, viewModel.useCashback), ONLINE_PAYMENT_REQUEST_CODE)
                         },
                         { throwable ->
                             val message = throwable.toCommonErrorStringRes()

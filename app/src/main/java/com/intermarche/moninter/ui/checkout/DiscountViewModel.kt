@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.discount.InvalidBenefitCodeException
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.discount.Type
+import com.intermarche.moninter.domain.product.round
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.system.AndroidResources
@@ -158,14 +159,14 @@ class DiscountViewModel(private val userProfile: UserProfile,
         R.string.payment_discount_code_deferred_msg
     }
 
-    private fun BenefitCode.DiscountBenefit.amountInCurrency() = when (type) {
+    private fun BenefitCode.DiscountBenefit.amountInCurrency(): Double = when (type) {
         Type.AMOUNT -> discountAmount
-        Type.PERCENTAGE -> discountAmount * cartAmount / 100
+        Type.PERCENTAGE -> Math.floor(discountAmount * cartAmount) / 100
     }
 
     private fun BenefitCode.DiscountBenefit.format() = when (type) {
         Type.AMOUNT -> discountAmount.formatPrice(round = true)
-        Type.PERCENTAGE -> "${discountAmount.toInt()} %"
+        Type.PERCENTAGE -> "${discountAmount.toInt()}%"
     }
 
     /* ****************************************

@@ -9,9 +9,11 @@ import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.ShoppingCartOpening
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCartModel
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
@@ -41,17 +43,25 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
         if (isUserSignedIn()) appLifecycleSyncer.processLifecycleEvent(ShoppingCartOpening())
     }
 
-    fun observeShoppingCart(): Observable<Triple<UiCart, List<UiUniverse>, Boolean>> = Observables.combineLatest(shoppingCart.asObservable(),
-                                                                                                                 productCategoryRepository.observeUniverses(),
-                                                                                                                 observeStoreEcommerceStatus())
-            .map { (shoppingCart, universes, eCommerceStatus) ->
-                Triple(shoppingCart.toUiCart(locale,
-                                             currency,
-                                             androidResources,
-                                             userHasLoyaltyCard = userProfile.containsAccount() && userProfile.hasLoyaltyCard()),
-                       universes.map { it.toUiUniverse() },
-                       eCommerceStatus)
-            }
+    fun observeShoppingCart(): Observable<Triple<UiCart, List<UiUniverse>, Boolean>> {
+
+        return Observables.combineLatest(shoppingCart.asObservable(),
+                                         productCategoryRepository.observeUniverses(),
+                                         observeStoreEcommerceStatus())
+                .map { (shoppingCart, universes, eCommerceStatus) ->
+                    mapToCartUi(shoppingCart, universes, eCommerceStatus)
+                }
+    }
+
+    private fun mapToCartUi(shoppingCart: ShoppingCartModel, universes: List<ProductCategory>, eCommerceStatus: Boolean):
+            Triple<UiCart, List<UiUniverse>, Boolean> {
+        return Triple(shoppingCart.toUiCart(locale,
+                                            currency,
+                                            androidResources,
+                                            userHasLoyaltyCard = userProfile.containsAccount() && userProfile.hasLoyaltyCard()),
+                      universes.map { it.toUiUniverse() },
+                      eCommerceStatus)
+    }
 
     fun deleteFromShoppingCart(product: Product) {
         shoppingCart.delete(product, needsValorization = true)

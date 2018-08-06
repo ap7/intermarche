@@ -5,6 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
         <variable
             name="model"
             type="com.intermarche.moninter.ui.store.StoreAccessModeViewModel"/>
@@ -13,51 +14,53 @@
     <android.support.constraint.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingTop="@dimen/value_8dp"
-        android:paddingBottom="@dimen/value_8dp">
+        android:background="?android:attr/selectableItemBackground"
+        android:onClick="@{() -> model.onAccessModeClick() }"
+        android:paddingBottom="@dimen/value_8dp"
+        android:paddingTop="@dimen/value_8dp">
 
         <ImageView
             android:id="@+id/store_access_mode_cell_icon"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/value_16dp"
             android:layout_marginEnd="@dimen/value_16dp"
-            tools:src="@drawable/ic_drive"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:importantForAccessibility="no"
+            app:imageResource="@{model.accessModeDrawable}"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:imageResource="@{model.accessModeDrawable}"
-            android:importantForAccessibility="no"/>
+            tools:src="@drawable/ic_drive"/>
 
         <TextView
             android:id="@+id/store_access_mode_cell_title"
             style="@style/AppTheme.TextAppearance.Title.H4"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_16dp"
+            android:layout_marginStart="@dimen/value_16dp"
             android:ellipsize="end"
+            android:text="@{model.getAccessModeLabel(context)}"
             app:layout_constraintBottom_toTopOf="@+id/store_access_mode_cell_detail"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_icon"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_chainStyle="packed"
-            android:layout_marginStart="@dimen/value_16dp"
-            android:layout_marginEnd="@dimen/value_16dp"
-            tools:text="Drive Auto"
-            android:text="@{model.getAccessModeLabel(context)}"/>
+            tools:text="Drive Auto"/>
 
         <TextView
             android:id="@+id/store_access_mode_cell_detail"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/value_16dp"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:text="@{model.accessModeSlot}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintStart_toEndOf="@+id/store_access_mode_cell_icon"
             app:layout_constraintTop_toBottomOf="@+id/store_access_mode_cell_title"
-            android:layout_marginStart="@dimen/value_16dp"
-            android:layout_marginEnd="@dimen/value_16dp"
-            tools:text="Lundi 03 Juillet, 09:00 - 18:00"
-            android:text="@{model.accessModeSlot}"/>
+            tools:text="Lundi 03 Juillet, 09:00 - 18:00"/>
 
     </android.support.constraint.ConstraintLayout>
 </layout>

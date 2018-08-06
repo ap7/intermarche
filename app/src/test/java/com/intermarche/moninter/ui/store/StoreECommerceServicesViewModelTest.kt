@@ -4,12 +4,15 @@ import android.content.Context
 import android.content.res.Resources
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.ECommerceService
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.once
 import org.junit.Test
+import org.mockito.Mockito.verify
 
 
 class StoreECommerceServicesViewModelTest {
@@ -44,5 +47,17 @@ class StoreECommerceServicesViewModelTest {
         assertThat(viewModel.accessModes[0].accessModeDrawable).isEqualTo(R.drawable.ic_shipping)
         assertThat(viewModel.accessModes[0].getAccessModeLabel(context)).isEqualTo("shippingLabel")
         assertThat(viewModel.accessModes[0].accessModeSlot).isEqualTo("nextSlot")
+    }
+
+    @Test
+    fun should_on_access_mode_clicked_invoke_listener() {
+        val shipping = ECommerceService(SHIPPING, "nextSlot")
+        val onTimesSlotsRequested = mock<(Store.AccessMode) -> Unit>()
+        val viewModel = StoreECommerceServicesViewModel(listOf(shipping), onTimesSlotsRequested)
+        //when
+        viewModel.accessModes[0].onAccessModeClick()
+
+        //then
+        verify(onTimesSlotsRequested, once()).invoke(SHIPPING)
     }
 }

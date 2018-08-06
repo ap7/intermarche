@@ -2,7 +2,9 @@ package com.intermarche.moninter.ui.store.delivery
 
 import android.content.Context
 import android.os.Bundle
+import android.os.Parcelable
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.plusAssign
 import com.intermarche.moninter.ui.BaseActivity
@@ -10,6 +12,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.rootView
 import io.reactivex.disposables.CompositeDisposable
+import kotlinx.android.parcel.Parcelize
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -17,7 +20,12 @@ import javax.inject.Inject
 class TimeSlotsActivity : BaseActivity(R.layout.time_slots_activity) {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<TimeSlotsActivity>()
+        private const val EXTRA_ACCESS_MODE_PARAM = "EXTRA_ACCESS_MODE_PARAM"
+
+        fun createIntent(source: Context,
+                         params: Params? = null) = source.intentFor<TimeSlotsActivity>().apply {
+            params?.let { putExtra(EXTRA_ACCESS_MODE_PARAM, it) }
+        }
     }
 
     @Inject lateinit var viewModel: TimeSlotsViewModel
@@ -28,13 +36,17 @@ class TimeSlotsActivity : BaseActivity(R.layout.time_slots_activity) {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        disposable += viewModel.observeTimeSlots()
+
+        val defaultTimeSlotsParams: Params? = intent.getParcelableExtra(EXTRA_ACCESS_MODE_PARAM)
+
+        disposable += viewModel.observeTimeSlots(defaultTimeSlotsParams?.storeId)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ checkoutMethods ->
                                TimeSlotsViewManager(rootView,
                                                     supportFragmentManager,
-                                                    checkoutMethods)
+                                                    checkoutMethods,
+                                                    defaultTimeSlotsParams?.accessMode)
                            },
                            { t ->
                                Timber.e(t)
@@ -50,4 +62,7 @@ class TimeSlotsActivity : BaseActivity(R.layout.time_slots_activity) {
     override fun onSupportNavigateUp(): Boolean {
         return finish().let { true }
     }
+
+    @Parcelize
+    data class Params(val storeId: String, val accessMode: Store.AccessMode) : Parcelable
 }

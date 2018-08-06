@@ -8,8 +8,8 @@ import io.reactivex.Single
 class TimeSlotsViewModel(private val storeRepository: StoreRepository,
                          private val storesManager: UserStoresManager) {
 
-    fun observeTimeSlots(): Single<DeliveryMethods> {
-
-        return storesManager.getStoreOrError().flatMap { storeRepository.storeTimeSlots(it.id) }
+    fun observeTimeSlots(storeId: String? = null): Single<DeliveryMethods> {
+        return storeId?.let { storeRepository.storeTimeSlots(it) }
+                ?: storesManager.getStoreOrError().flatMap { storeRepository.storeTimeSlots(it.id) }
     }
 }

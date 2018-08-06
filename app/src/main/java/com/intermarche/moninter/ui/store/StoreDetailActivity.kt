@@ -21,9 +21,11 @@ import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendStoreDetailViewTag
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType
+import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
@@ -140,6 +142,10 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
             else -> displaySnackbar(R.string.error_operation_failed, Snackbar.LENGTH_LONG)
         }
 
+    }
+
+    override fun onTimeSlotsRequested(storeId: String, accessMode: Store.AccessMode) {
+        goTo(TimeSlotsActivity.createIntent(this, TimeSlotsActivity.Params(storeId, accessMode)))
     }
 
     override fun onStoreSaved(store: Store) = onStoreChosen(store)

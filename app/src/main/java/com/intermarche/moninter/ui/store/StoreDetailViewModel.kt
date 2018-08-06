@@ -76,6 +76,7 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
         fun onGoToStore(address: Address, lastKnownLocation: LatLon?)
         fun onStoreChosen(store: Store)
         fun onSaveUserStoreError(error: Throwable)
+        fun onTimeSlotsRequested(storeId: String, accessMode: Store.AccessMode)
     }
 
     /* *********************************************
@@ -104,7 +105,7 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
 
     val openingsViewModel = StoreOpeningViewModel(store.openingDays)
     val servicesViewModel = StoreServicesViewModel(store.services)
-    val eCommerceViewModel = StoreECommerceServicesViewModel(store.eCommerceServices)
+    val eCommerceViewModel = StoreECommerceServicesViewModel(store.eCommerceServices, ::onTimeSlotsRequested)
 
     val isMyFidelityStore = userProfile.getAccount()?.loyaltyCard?.storeId == store.id
 
@@ -161,6 +162,10 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
                             listener?.onGoToStore(store.address, null)
                         }
                 )
+    }
+
+    private fun onTimeSlotsRequested(accessMode: Store.AccessMode) {
+        listener?.onTimeSlotsRequested(store.id, accessMode)
     }
 
     private fun getLastKnownLocation(context: Context): Maybe<LatLon> {

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.cart
 
+import android.text.SpannableString
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
@@ -17,8 +18,10 @@ import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.cart.MemoryShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
+import com.intermarche.moninter.domain.cart.isEqualTo
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
@@ -27,6 +30,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.Address
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel.MinimumOrderAmountNotReachedException
@@ -42,6 +46,7 @@ import com.intermarche.moninter.utils.then
 import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
+import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -71,11 +76,30 @@ class ShoppingCartViewModelTest {
     @Mock private lateinit var storesManager: UserStoresManager
     private lateinit var resources: AndroidResources
 
+    val productData = Data().domain
+
     private fun checkoutMethods(deliveryMethod: Map<AccessMode, DeliveryMethod>) = DeliveryMethods(isDiscountActive = false,
                                                                                                    isLoyaltyActive = false,
                                                                                                    deliveryMethods = deliveryMethod)
 
     private fun product(price: Double) = Data().domain.product.copy(initialPrice = price)
+
+    private val uiCartItem = UiCartItem(ShoppingCart.Item.create(Data().domain.product,
+                                                                 2,
+                                                                 true),
+                                        id = "id",
+                                        conditioning = "La barquette de 4 tranches ",
+                                        description = SpannableString("labeyrie - Saumon fumé BIO"),
+                                        imageUrl = "http://stub-recherche-produits.int.poc.itm-red.digitas.fr/produits/images?image=3571492480009.jpg",
+                                        quantity = "1",
+                                        productPrice = "7,43 €/Kilo",
+                                        totalPrice = SpannableString("7,43 €"),
+                                        totalInitialPrice = null,
+                                        volume = null,
+                                        benefit = null,
+                                        isAvailable = true,
+                                        collector = null
+    )
 
     private val store = Store(id = "storeId",
                               address = Address(address = "",
@@ -358,4 +382,58 @@ class ShoppingCartViewModelTest {
         verify(syncAccInteractor).doSync()
 
     }
+
+    @Test
+    fun should_observe_shopping_cart() {
+        // Given
+        given(storesManager.observeStoreStatus())
+                .willReturn(BehaviorSubject.createDefault(StorePresent(store.copy(eCommerceServices = mock()))))
+        given(universeRepository.observeUniverses())
+                .willReturn(BehaviorSubject.createDefault<List<ProductCategory>>(listOf()))
+
+        val product1 = productData.product.copy(ean13 = "product1")
+        val product2 = productData.product.copy(ean13 = "product2")
+        val product3 = productData.product.copy(ean13 = "product3")
+
+        val uiCart1 = uiCartItem.copy(id = "product1", cartItem = ShoppingCart.Item.create(product1,
+                                                                                           1,
+                                                                                           true))
+        val uiCart2 = uiCartItem.copy(id = "product2", cartItem = ShoppingCart.Item.create(product2,
+                                                                                           1,
+                                                                                           true))
+        val uiCart3 = uiCartItem.copy(id = "product3", cartItem = ShoppingCart.Item.create(product3,
+                                                                                           1,
+                                                                                           true))
+        shoppingCart.add(product1)
+        shoppingCart.add(product2)
+        shoppingCart.add(product3)
+
+        val uiCart = UiCart(price = "22,29 €",
+                            itemCount = "3 articles",
+                            benefits = null,
+                            items = listOf(uiCart1, uiCart2, uiCart3))
+
+        val expected = Triple<UiCart, List<UiUniverse>, Boolean>(uiCart, listOf(), true)
+
+        // When
+        viewModel.observeShoppingCart().test()
+
+                // Then
+                .assertValue { it.first.price == expected.first.price }
+                .assertValue { it.first.itemCount == expected.first.itemCount }
+                .assertValue { it.first.benefits == expected.first.benefits }
+                .assertValue {
+                    val uiCartItem = (it.first.items as List<UiCartItem>)[2]
+                    val uiCartItemExpected = (expected.first.items as List<UiCartItem>)[2]
+                    uiCartItem.cartItem.isEqualTo(uiCartItemExpected.cartItem) &&
+                            uiCartItem.id == uiCartItemExpected.id &&
+                            uiCartItem.quantity == uiCartItemExpected.quantity &&
+                            uiCartItem.productPrice == uiCartItemExpected.productPrice &&
+                            uiCartItem.conditioning == uiCartItemExpected.conditioning &&
+                            uiCartItem.description.toString() == uiCartItemExpected.description.toString()
+                }
+                .assertValue { it.second == expected.second }
+                .assertValue { it.third == it.third }
+    }
+
 }

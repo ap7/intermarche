@@ -56,7 +56,8 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
 
         val (oldItem, newItem) = lock.write {
             val oldItem = removeProduct(product.ean13)
-            val newItem = addOrUpdateProduct(product, units, oldItem?.acceptsSubstitution ?: product.isSubstitutable) //TODO test substitution
+            val newItem = addOrUpdateProduct(product, units, oldItem?.acceptsSubstitution
+                    ?: product.isSubstitutable) //TODO test substitution
             oldItem to newItem
         }
 
@@ -103,9 +104,10 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
             val previousItems = reset()
             hasContentChanged = !previousItems.isEqualTo(items)
 
-            //TODO test
             updateSubstitutionStatus(items)
-            items.forEach { item -> addOrUpdateProduct(item.product, item.quantityIncrementCount, item.acceptsSubstitution) }
+            items.filter { it.product.isAvailableInStore }.forEach { item ->
+                addOrUpdateProduct(item.product, item.quantityIncrementCount, item.acceptsSubstitution)
+            }
             this.totalLoyaltyCardBenefit = totalLoyaltyCardBenefit
             this.totalDiscount = totalDiscount
             listeners.forEach { it.onReset(items) }
@@ -163,7 +165,7 @@ class MemoryShoppingCart(items: Collection<Item>) : ShoppingCart {
     }
 
     private fun updateSubstitutionStatus(items: Collection<Item>) {
-        acceptsSubstitution = items.find { it.acceptsSubstitution }?.let { acceptsSubstitution } ?: false
+        acceptsSubstitution = items.filter { it.product.isSubstitutable }.find { !it.acceptsSubstitution }?.acceptsSubstitution ?: true
     }
 
 }

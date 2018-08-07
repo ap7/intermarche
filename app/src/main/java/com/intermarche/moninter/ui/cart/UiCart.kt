@@ -41,8 +41,7 @@ data class UiCartItem(val cartItem: Item,
                       val volume: String?,
                       val benefit: UiBenefit?,
                       val collector: UiCollector?,
-                      val isAvailable: Boolean,
-                      val isAvailableInStore: Boolean) : MixedDelegate.Item {
+                      val isAvailable: Boolean) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_item
 }
 
@@ -92,7 +91,6 @@ fun Item.toUiCartItem(locale: Locale,
                                                                                volume = product.toVolumeLabel(locale),
                                                                                benefit = product.benefit?.toUiBenefit(resources, locale, currency),
                                                                                isAvailable = isAvailable, //don't have Stock
-                                                                               isAvailableInStore = product.isAvailableInStore,//is not present in pdv
                                                                                collector = product.collector?.toUiCollector(resources)
 )
 

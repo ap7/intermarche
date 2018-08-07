@@ -21,7 +21,9 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.subjects.BehaviorSubject
 import java.util.Locale
 
-class PaymentCouponViewModel(private val interactor: ComputeAvailableCouponsAmountInteractor, private val androidResources: AndroidResources, private val accessMode: AccessMode) : ViewModel() {
+class PaymentCouponViewModel(private val interactor: ComputeAvailableCouponsAmountInteractor,
+                             private val androidResources: AndroidResources,
+                             private val accessMode: AccessMode) : ViewModel() {
     /* ****************************************
      * Exposed values
      * ****************************************/

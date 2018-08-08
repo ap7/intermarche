@@ -3,6 +3,7 @@ def exec(container, cmd) {
 }
 
 node {
+    properties([[$class: 'BuildDiscarderProperty', strategy: [$class: 'LogRotator', daysToKeepStr: '21', numToKeepStr: '30']]]);
     def branchName = "${env.BRANCH_NAME}"
     def projectName = "app-android-moninter"
     def dockerRegistryUrl = 'dockerhub.sandbox.pfex.digitas.fr/'

@@ -3,7 +3,10 @@ package com.intermarche.moninter.di
 import android.app.Application
 import android.arch.persistence.room.Room
 import com.google.gson.Gson
+import com.intermarche.moninter.data.BuildConfig
 import com.intermarche.moninter.data.DataProductCategoryRepository
+import com.intermarche.moninter.data.cache.Cache
+import com.intermarche.moninter.data.cache.LRUPersistentCache
 import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.cart.ReactivePersistedShoppingCartEventRepository
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
@@ -15,6 +18,8 @@ import com.intermarche.moninter.data.local.sqlite.toRoomMigration
 import com.intermarche.moninter.data.local.store.user.SharedPrefUserLocalStoreRepository
 import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeRepository
+import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
+import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
 import com.intermarche.moninter.data.network.order.NetworkOrdersPlacedRepository
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.product.category.NetworkProductCategoryRepository
@@ -29,8 +34,12 @@ import com.intermarche.moninter.data.network.store.prospectus.NetworkProspectusR
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versioning.NetworkAppVersioningRepository
+import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
+import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
+import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -41,8 +50,12 @@ import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
+import com.jakewharton.disklrucache.DiskLruCache
 import dagger.Module
 import dagger.Provides
+import org.threeten.bp.Duration
+import org.threeten.bp.temporal.ChronoUnit
+import java.io.File
 import javax.inject.Singleton
 
 @Module
@@ -54,6 +67,17 @@ class DataModule {
         return Room.databaseBuilder(application, MonInterDatabase::class.java, "MonInterDatabase")
                 .addMigrations(*provideSQLiteMigrations().map { it.toRoomMigration() }.toTypedArray())
                 .build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideDiskLruCache(application: Application): DiskLruCache {
+        return DiskLruCache.open(
+                File("${application.cacheDir.path}/repositories"),
+                BuildConfig.VERSION_CODE,
+                2,
+                1 * 1024 * 1024 // 1Mo maximum (for all persisted data)
+        )
     }
 
     @Provides
@@ -138,6 +162,25 @@ class DataModule {
     @Singleton
     fun provideUserLocalStoreRepository(application: Application, gson: Gson): UserLocalStoreRepository {
         return SharedPrefUserLocalStoreRepository(application, gson)
+    }
+
+    @Provides
+    @Singleton
+    fun provideLoyaltyCache(gson: Gson, diskLruCache: DiskLruCache): Cache<LoyaltyState> {
+        return LRUPersistentCache(gson = gson,
+                                  type = LoyaltyState::class.java,
+                                  diskLruCache = diskLruCache,
+                                  defaultTtl = Duration.of(1, ChronoUnit.DAYS))
+    }
+
+    @Provides
+    @Singleton
+    fun provideLoyaltyRepository(loyaltyApi: LoyaltyApi,
+                                 gson: Gson,
+                                 accountService: AccountService,
+                                 onlinePreferences: OnlinePreferences,
+                                 cache: Cache<LoyaltyState>): LoyaltyRepository {
+        return NetworkLoyaltyRepository(loyaltyApi, gson, accountService, onlinePreferences, cache)
     }
 
 }

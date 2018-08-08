@@ -21,6 +21,7 @@ import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.inflateStub
 import com.intermarche.moninter.utils.removeOnClickListener
+import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
 
 class ProductUniversesViewManager(view: View,
@@ -71,6 +72,13 @@ class ProductUniversesViewManager(view: View,
         loadingView.hide()
         emptyView.hide()
         noStoreView.hide()
+    }
+
+    fun setLoading(isLoading: Boolean) {
+        if (isLoading)
+            loadingView.show()
+        else
+            loadingView.hide()
     }
 
 

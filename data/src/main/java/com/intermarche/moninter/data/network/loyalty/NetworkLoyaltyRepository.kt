@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.loyalty
 
 import com.google.gson.Gson
+import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.ServiceUnavailableException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
@@ -18,10 +19,11 @@ import java.net.HttpURLConnection.HTTP_UNAVAILABLE
 class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                                private val gson: Gson,
                                private val accountService: AccountService,
-                               private val onlinePreferences: OnlinePreferences) : LoyaltyRepository {
+                               private val onlinePreferences: OnlinePreferences,
+                               private val cache: Cache<LoyaltyState>) : LoyaltyRepository {
 
-    override fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, dateTime: ZonedDateTime): Single<LoyaltyState> {
-        return getLoyaltyInfos(loyaltyNumber, firstName, lastName, null, dateTime)
+    override fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, dateTime: ZonedDateTime, forceLoad: Boolean): Single<LoyaltyState> {
+        return getLoyaltyInfos(loyaltyNumber, firstName, lastName, null, dateTime, forceLoad)
     }
 
     override fun deleteLoyaltyCard(accountId: String): Completable {
@@ -33,10 +35,18 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
     }
 
     override fun verifyLoyaltyCard(quadruplet: Quadruplet, dateTime: ZonedDateTime): Completable {
-        return getLoyaltyInfos(quadruplet.cardNumber, quadruplet.firstName, quadruplet.lastName, quadruplet.birthDate, dateTime).toCompletable()
+        return getLoyaltyInfos(quadruplet.cardNumber, quadruplet.firstName, quadruplet.lastName, quadruplet.birthDate, dateTime, true).toCompletable()
     }
 
-    private fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, birthDate: LocalDate?, dateTime: ZonedDateTime): Single<LoyaltyState> {
+    private fun getLoyaltyInfos(loyaltyNumber: String, firstName: String, lastName: String, birthDate: LocalDate?, dateTime: ZonedDateTime, forceLoad: Boolean): Single<LoyaltyState> {
+        val cacheKey = "$loyaltyNumber:$firstName:$lastName"
+
+        if (!forceLoad) {
+            cache.get(cacheKey)?.let {
+                return Single.just(it)
+            }
+        }
+
         return Single.fromCallable { createLoyaltyQuery(loyaltyNumber, firstName, lastName, birthDate, dateTime) }
                 .flatMap(loyaltyApi::getLoyaltyInfos)
                 .map { response ->
@@ -45,6 +55,9 @@ class NetworkLoyaltyRepository(private val loyaltyApi: LoyaltyApi,
                         response.code() == HTTP_UNAVAILABLE -> throw ServiceUnavailableException()
                         else -> throw response.parseError(gson).toException()
                     }
+                }
+                .doOnSuccess {
+                    cache.put(cacheKey, it)
                 }
     }
 }

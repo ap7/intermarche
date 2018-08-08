@@ -46,6 +46,7 @@ import okhttp3.logging.HttpLoggingInterceptor.Level.BODY
 import okhttp3.logging.HttpLoggingInterceptor.Level.NONE
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.io.File
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Singleton
 
@@ -59,8 +60,8 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideHttpCache(application: Application): Cache {
-        val cacheSize = 10 * 1024 * 1024
-        return Cache(application.cacheDir, cacheSize.toLong())
+        val cacheSize = 10 * 1024 * 1024 // i.e. 10Mo
+        return Cache(File("${application.cacheDir}/okhttp"), cacheSize.toLong())
     }
 
     @Provides

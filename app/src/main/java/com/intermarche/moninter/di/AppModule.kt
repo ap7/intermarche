@@ -31,8 +31,6 @@ import com.intermarche.moninter.data.network.cart.ShoppingCartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutApi
 import com.intermarche.moninter.data.network.checkout.NetworkCheckoutRepository
 import com.intermarche.moninter.data.network.coupon.NetworkCouponRepository
-import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
-import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
 import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NetworkInfoSource
@@ -387,9 +385,7 @@ class AppModule(private val application: Application) {
     fun provideItmConnectService(onlinePreferences: OnlinePreferences,
                                  gson: Gson,
                                  accountService: AccountService,
-                                 storeApi: StoreApi,
-                                 authStateManager: AuthStateManager,
-                                 localPreferences: LocalPreferences): SyncAccountService {
+                                 authStateManager: AuthStateManager): SyncAccountService {
 
         return NetworkSyncAccountService(accountService = accountService,
                                          onlinePreferences = onlinePreferences,
@@ -423,15 +419,6 @@ class AppModule(private val application: Application) {
                                         shoppingCart: ShoppingCart,
                                         storesManager: UserStoresManager): ProductFamiliesViewModel {
         return ProductFamiliesViewModel(productCategoryRepository, shoppingCart, storesManager)
-    }
-
-    @Provides
-    @Singleton
-    fun provideLoyaltyRepository(loyaltyApi: LoyaltyApi,
-                                 gson: Gson,
-                                 accountService: AccountService,
-                                 onlinePreferences: OnlinePreferences): LoyaltyRepository {
-        return NetworkLoyaltyRepository(loyaltyApi, gson, accountService, onlinePreferences)
     }
 
     @Provides

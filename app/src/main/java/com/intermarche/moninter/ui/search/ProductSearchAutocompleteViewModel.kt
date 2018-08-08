@@ -68,6 +68,7 @@ class ProductSearchAutocompleteViewModel(private val productSearchRepository: Pr
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun init() {
         compositeDisposable += storesManager.observeStoreStatus()
+                .subscribeOn(ItmSchedulers.io())
                 .filter { it is StorePresent }
                 .cast(StorePresent::class.java)
                 .map { it.store }

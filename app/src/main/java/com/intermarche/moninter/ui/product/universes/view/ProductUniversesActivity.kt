@@ -67,6 +67,8 @@ class ProductUniversesActivity : NavigableActivity(R.layout.product_universes_ac
         disposables += viewModel.observeCategories()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
+                .doOnSubscribe { viewManager.setLoading(true) }
+                .doFinally { viewManager.setLoading(false) }
                 .subscribe(
                         { categories -> viewManager.setData(categories) },
                         { error ->

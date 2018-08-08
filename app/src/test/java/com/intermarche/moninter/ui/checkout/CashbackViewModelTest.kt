@@ -45,7 +45,7 @@ class CashbackViewModelTest {
         // Given
         val account = onlineAccount.copy(storeId = "12345", loyaltyCard = onlineAccount.loyaltyCard!!.copy(storeId = "78912"))
         val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 1250))
-        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
 
         // When
         accountObservable.onNext(account)
@@ -80,7 +80,7 @@ class CashbackViewModelTest {
         // Given
         val account = onlineAccount.copy(storeId = "12345", loyaltyCard = onlineAccount.loyaltyCard!!.copy(storeId = "12345"))
         val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 1250))
-        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
 
         // When
         accountObservable.onNext(account)
@@ -99,7 +99,7 @@ class CashbackViewModelTest {
         // Given
         val account = onlineAccount.copy(storeId = "12345", loyaltyCard = onlineAccount.loyaltyCard!!.copy(storeId = "78912"))
         val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 1250))
-        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
         val loyaltyStore = store.copy(id = "78912")
         given(userProfile.getLoyaltyStore()).willReturn(loyaltyStore)
 
@@ -121,7 +121,7 @@ class CashbackViewModelTest {
         // Given
         val account = onlineAccount.copy(storeId = "12345", loyaltyCard = onlineAccount.loyaltyCard!!.copy(storeId = "12345"))
         val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 0))
-        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
 
         // When
         accountObservable.onNext(account)
@@ -140,7 +140,7 @@ class CashbackViewModelTest {
         // Given
         val account = onlineAccount.copy(storeId = "12345", loyaltyCard = onlineAccount.loyaltyCard!!.copy(storeId = "12345"))
         val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 12345))
-        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
         accountObservable.onNext(account)
 
         val userInput = "12.33"
@@ -161,7 +161,7 @@ class CashbackViewModelTest {
         // Given
         val account = onlineAccount.copy(storeId = "12345", loyaltyCard = onlineAccount.loyaltyCard!!.copy(storeId = "12345"))
         val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 12345))
-        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
         accountObservable.onNext(account)
 
         val userInput = "brol"
@@ -182,7 +182,7 @@ class CashbackViewModelTest {
         // Given
         val account = onlineAccount.copy(storeId = "12345", loyaltyCard = onlineAccount.loyaltyCard!!.copy(storeId = "12345"))
         val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 1200)) // Balance is €12.00
-        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
         accountObservable.onNext(account)
 
         val userInput = "12.01"
@@ -203,7 +203,7 @@ class CashbackViewModelTest {
         // Given
         val account = onlineAccount.copy(storeId = "12345", loyaltyCard = onlineAccount.loyaltyCard!!.copy(storeId = "12345"))
         val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 1200)) // Balance is €12.00
-        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
         accountObservable.onNext(account)
 
         val userInput = "brol"
@@ -224,7 +224,7 @@ class CashbackViewModelTest {
         // Given
         val account = onlineAccount.copy(storeId = "12345", loyaltyCard = onlineAccount.loyaltyCard!!.copy(storeId = "12345"))
         val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 1200)) // Balance is €12.00
-        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
         accountObservable.onNext(account)
 
         val userInput = "5.0"
@@ -246,7 +246,7 @@ class CashbackViewModelTest {
         // Given
         val account = onlineAccount.copy(storeId = "12345", loyaltyCard = onlineAccount.loyaltyCard!!.copy(storeId = "12345"))
         val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 1200)) // Balance is €12.00
-        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
         accountObservable.onNext(account)
         viewModel.maxPrefilledValue = 10.0
 
@@ -262,7 +262,7 @@ class CashbackViewModelTest {
         // Given
         val account = onlineAccount.copy(storeId = "12345", loyaltyCard = onlineAccount.loyaltyCard!!.copy(storeId = "12345"))
         val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 900)) // Balance is €9.00
-        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
         accountObservable.onNext(account)
         viewModel.maxPrefilledValue = 10.0
 
@@ -278,7 +278,7 @@ class CashbackViewModelTest {
         // Given
         val account = onlineAccount.copy(storeId = "12345", loyaltyCard = onlineAccount.loyaltyCard!!.copy(storeId = "12345"))
         val loyaltyState = loyaltyState.copy(infos = loyaltyState.infos!!.copy(balance = 12345))
-        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any())).willReturn(Single.just(loyaltyState))
+        given(loyaltyRepository.getLoyaltyInfos(eq(onlineAccount.loyaltyCard!!.cardNumber), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
         accountObservable.onNext(account)
 
         val userInput = "12.33"

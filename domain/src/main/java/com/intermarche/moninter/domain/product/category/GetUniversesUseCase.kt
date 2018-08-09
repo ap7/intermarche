@@ -18,10 +18,9 @@ class GetUniversesUseCase(private val categoryRepository: ProductCategoryReposit
                 val store = storeStatus.toStoreOrException()
                 if (store.eCommerceIsAvailable()) store.id else throw NotECommerceStoreException
             }
-            .flatMap { storeId ->
+            .flatMapSingle { storeId ->
                 shopRepository.getHomeShops(storeId)
-                        .map { shops -> Pair(storeId, Optional(shops.promotionShop)) }
-                        .toObservable()
+                        .map { shops -> storeId to Optional(shops.promotionShop) }
             }
             .flatMap { (storeId, promotionShop) ->
                 categoryRepository.observeUniverses()

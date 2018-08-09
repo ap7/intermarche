@@ -47,6 +47,8 @@ import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.shop.HomeShops
+import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
@@ -143,8 +145,32 @@ class DataModule {
     }
 
     @Provides
-    fun provideShopRepository(productApi: ProductSearchApi): ShopRepository {
-        return NetworkShopRepository(productApi)
+    @Singleton
+    fun provideHomeShopsCache(gson: Gson, diskLruCache: DiskLruCache): Cache<HomeShops> {
+        return LRUPersistentCache(
+                gson = gson,
+                type = HomeShops::class.java,
+                diskLruCache = diskLruCache,
+                defaultTtl = Duration.ZERO // -> rules of ttl are managed in a per-case basis
+        )
+    }
+
+    @Provides
+    @Singleton
+    fun provideShopCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Shop> {
+        return LRUPersistentCache(
+                gson = gson,
+                type = Shop::class.java,
+                diskLruCache = diskLruCache,
+                defaultTtl = Duration.ZERO // -> rules of ttl are managed in a per-case basis
+        )
+    }
+
+
+    @Provides
+    @Singleton
+    fun provideShopRepository(productApi: ProductSearchApi, homeShopsCache: Cache<HomeShops>, shopCache: Cache<Shop>): ShopRepository {
+        return NetworkShopRepository(productApi, homeShopsCache, shopCache)
     }
 
     @Provides

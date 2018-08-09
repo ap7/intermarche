@@ -7,8 +7,8 @@ import io.reactivex.Single
 
 interface ShopRepository {
 
-    fun getHomeShops(storeId: String): Single<HomeShops>
-    fun getShop(storeId: String, shopId: String, imageUrl: String?): Single<Shop>
+    fun getHomeShops(storeId: String, forceLoad: Boolean = false): Single<HomeShops>
+    fun getShop(storeId: String, shopId: String, imageUrl: String?, forceLoad: Boolean = false): Single<Shop>
     fun getProductsByCategory(storeId: String, query: Query): Single<ProductList>
 
 }

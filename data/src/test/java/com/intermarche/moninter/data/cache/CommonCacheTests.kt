@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.cache
 import com.google.common.truth.Truth
 import org.junit.Test
 import org.threeten.bp.Duration
+import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.temporal.ChronoUnit
 
 abstract class CommonCacheTests {
@@ -23,7 +24,7 @@ abstract class CommonCacheTests {
     @Test
     fun should_retrieve_value_when_it_was_put_with_high_TTL() {
         // Given
-        cache.put("myLong", 153, Duration.of (1, ChronoUnit.MINUTES))
+        cache.put("myLong", 153, ZonedDateTime.now().plus(1, ChronoUnit.MINUTES).toInstant())
 
         // When
         val value = cache.get("myLong")
@@ -35,7 +36,7 @@ abstract class CommonCacheTests {
     @Test
     fun should_retrieve_nothing_when_something_was_stored_with_another_key() {
         // Given
-        cache.put("myLong", 153, Duration.of (1, ChronoUnit.MINUTES))
+        cache.put("myLong", 153, ZonedDateTime.now().plus(1, ChronoUnit.MINUTES).toInstant())
 
         // When
         val value = cache.get("myOtherLong")
@@ -48,7 +49,7 @@ abstract class CommonCacheTests {
     @Test
     fun should_retrieve_nothing_when_TTL_has_expired() {
         // Given
-        cache.put("myLong", 153, Duration.of (1, ChronoUnit.MILLIS))
+        cache.put("myLong", 153, ZonedDateTime.now().plus(1, ChronoUnit.MILLIS).toInstant())
         Thread.sleep(100)
 
         // When

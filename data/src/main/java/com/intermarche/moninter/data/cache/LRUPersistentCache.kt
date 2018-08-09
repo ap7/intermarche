@@ -4,6 +4,7 @@ import com.google.gson.Gson
 import com.jakewharton.disklrucache.DiskLruCache
 import com.jakewharton.disklrucache.DiskLruCache.Snapshot
 import org.threeten.bp.Duration
+import org.threeten.bp.Instant
 import timber.log.Timber
 import java.io.InputStreamReader
 import java.math.BigInteger
@@ -21,37 +22,51 @@ class LRUPersistentCache<T>(private val gson: Gson,
 
     override fun get(key: String): T? {
         val lruKey = key.toLruCacheKey()
-        val snapshot: Snapshot = diskLruCache[lruKey] ?: return null.also { Timber.i("LRU cache not found for key '$lruKey' (mapped from '$key')") }
+        val snapshot: Snapshot = diskLruCache[lruKey]
+                ?: return null.also { Timber.i("LRU cache not found for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key')") }
         val expiration = snapshot.getString(EXPIRATION_INDEX).toLong()
         if (expiration < System.currentTimeMillis()) {
-            Timber.d("LRU cache for key '$lruKey' (mapped from '$key') was removed because ttl was expired ($expiration)")
+            Timber.d("LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key') was removed because ttl was expired ($expiration)")
             diskLruCache.remove(lruKey)
             return null
         }
         val source = snapshot.getInputStream(VALUE_INDEX)
-        return try{
+        return try {
             gson.fromJson(InputStreamReader(source), type).also {
                 Timber.i("LRU cache was found for key '$lruKey' (mapped from '$key')")
             }
         } catch (e: Exception) {
-            Timber.w(e, "LRU cache for key '$lruKey' (mapped from '$key') seems to be corrupted and will be deleted")
+            Timber.w(e, "LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key') seems to be corrupted and will be deleted")
             diskLruCache.remove(lruKey)
             null
         }
     }
 
-    override fun put(key: String, value: T, ttl: Duration) {
+    override fun put(key: String, value: T, expiration: Instant) {
         val lruKey = key.toLruCacheKey()
         diskLruCache.edit(lruKey).apply {
             set(VALUE_INDEX, gson.toJson(value))
-            set(EXPIRATION_INDEX, (System.currentTimeMillis() + ttl.toMillis()).toString())
+            set(EXPIRATION_INDEX, expiration.toEpochMilli().toString())
             commit()
         }
-        Timber.i("LRU cache was written for key '$lruKey' (mapped from '$key')")
+        Timber.i("LRU cache was written for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key')")
     }
-}
 
-private fun String.toLruCacheKey(): String = MessageDigest.getInstance("md5").digest(this.toByteArray())!!.let {
-    BigInteger(1, it).toString(16)
+
+    /**
+     * Several constraints motivate this method :
+     * - LRU key must match [a-z0-9_-]{1,120} => md5 will do
+     * - several [LRUPersistentCache] instances may use the same [DiskLruCache], then keys should be prefixed with the
+     * realm of this cache. The [type] is a good candidate, but if it is not appropriate, one should add a new property
+     * for this class to declare a vault.
+     */
+    private fun String.toLruCacheKey(): String {
+        val keyToHash = "${type.canonicalName}:$this"
+
+        return MessageDigest.getInstance("sha256").digest(keyToHash.toByteArray())!!.let {
+            BigInteger(1, it).toString(16)
+        }
+    }
+
 }
 

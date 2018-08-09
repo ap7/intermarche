@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.cache
 
 import org.threeten.bp.Duration
+import org.threeten.bp.Instant
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -21,8 +22,8 @@ class InMemoryCache<T>(override val defaultTtl: Duration) : Cache<T> {
         return value
     }
 
-    override fun put(key: String, value: T, ttl: Duration) {
-        val expiresAt = ttl.toMillis() + System.currentTimeMillis()
+    override fun put(key: String, value: T, expiration: Instant) {
+        val expiresAt = expiration.toEpochMilli()
         store[key] = value to expiresAt
     }
 }

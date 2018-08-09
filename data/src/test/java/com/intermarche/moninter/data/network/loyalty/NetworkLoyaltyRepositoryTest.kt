@@ -37,6 +37,7 @@ import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
+import org.threeten.bp.Duration
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
@@ -58,6 +59,7 @@ class NetworkLoyaltyRepositoryTest {
     fun before() {
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
         loyaltyApi = HttpApiFactory(mockServer.baseUrl).createHttpAPi()
+        given(cache.defaultTtl).willReturn(Duration.ZERO)
     }
 
     @After

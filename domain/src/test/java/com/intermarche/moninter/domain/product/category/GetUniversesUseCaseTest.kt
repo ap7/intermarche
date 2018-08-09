@@ -42,7 +42,7 @@ class GetUniversesUseCaseTest {
         // Given
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(categoryRepository.observeUniverses()).willReturn(observable)
-        given(shopRepository.getHomeShops(any())).willReturn(Single.just(mock()))
+        given(shopRepository.getHomeShops(any(), any())).willReturn(Single.just(mock()))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
         val observer = useCase.execute().test()
         // When
@@ -59,7 +59,7 @@ class GetUniversesUseCaseTest {
         // Given
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(categoryRepository.observeUniverses()).willReturn(observable)
-        given(shopRepository.getHomeShops(any())).willReturn(Single.just(mock()))
+        given(shopRepository.getHomeShops(any(), any())).willReturn(Single.just(mock()))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
         val observer = useCase.execute().test()
         // When
@@ -75,7 +75,7 @@ class GetUniversesUseCaseTest {
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(categoryRepository.observeUniverses()).willReturn(observable)
         given(categoryRepository.refresh(any())).willReturn(Completable.complete())
-        given(shopRepository.getHomeShops(any())).willReturn(Single.just(mock()))
+        given(shopRepository.getHomeShops(any(), any())).willReturn(Single.just(mock()))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
         val observer = useCase.execute().test()
         // When
@@ -95,7 +95,7 @@ class GetUniversesUseCaseTest {
         val observable = PublishSubject.create<List<ProductCategory>>()
         given(categoryRepository.observeUniverses()).willReturn(observable)
         given(categoryRepository.refresh(any())).willReturn(Completable.error(Exception()))
-        given(shopRepository.getHomeShops(any())).willReturn(Single.just(mock()))
+        given(shopRepository.getHomeShops(any(), any())).willReturn(Single.just(mock()))
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(eCommerceStore)))
         val observer = useCase.execute().test()
         // When
@@ -114,7 +114,7 @@ class GetUniversesUseCaseTest {
         val observableUniverses = Single.just(listOf(category)).toObservable()
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(notECommerceStore)))
         given(categoryRepository.observeUniverses()).willReturn(observableUniverses)
-        given(shopRepository.getHomeShops(any())).willReturn(Single.just(mock()))
+        given(shopRepository.getHomeShops(any(), any())).willReturn(Single.just(mock()))
         // When
         val observer = useCase.execute().test()
         // Then

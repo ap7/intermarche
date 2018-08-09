@@ -61,4 +61,7 @@
     <color name="selected_page_indicator">#d0021b</color>
 
     <color name="payment_discounts">#FF7EAC29</color>
+
+    <!-- Home -->
+    <color name="home_loyalty">#FF1F9849</color>
 </resources>

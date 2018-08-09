@@ -241,10 +241,11 @@
     <string name="favourite_title">Mes produits habituels</string>
 
     <!-- Home -->
+    <string name="home_hello_title">Bonjour %s</string>
     <string name="home_action_search">Rechercher</string>
     <string name="home_change_store">Changer de magasin</string>
     <string name="home_pick_store">Sélectionner un magasin</string>
-    <string name="home_pending_order_title">Votre commande en cours</string>
+    <string name="home_pending_order_info">vous avez une commande à retirer le %s</string>
     <string name="home_prospectus_empty">Il n\'y a pas de prospectus en ce moment dans votre magasin.</string>
     <string name="home_prospectus_error">Nous sommes désolés, les prospectus n\'ont pas pu être affichés.</string>
     <string name="home_prospectus_error_retry">@string/retry</string>
@@ -257,6 +258,20 @@
     <string name="home_shops_error_retry">@string/retry</string>
     <string name="home_next_timeslot">Prochain créneau</string>
 
+    <string name="home_loyalty_title">Plus que %d visites</string>
+
+    <string name="home_loyalty_desc">pour bénéficier de 10\%*</string>
+    <string name="home_loyalty_desc_remaining_visits">plus que %d visites pour bénéficier de 10%%*</string>
+
+    <string name="home_loyalty_desc_remaining_one_visit">à partir de la prochaine visite, bénéficiez des 10\%*</string>
+    <string name="home_loyalty_desc_remaining_one_visit_bravo">Bravo ! à partir de laprochaine visite, bénéficier des 10\%*</string>
+
+    <string name="home_loyalty_title_bravo">Bravo !</string>
+    <string name="home_loyalty_title_completed_with_name">Bravo %s !</string>
+    <string name="home_loyalty_desc_completed">Vous bénéficiez des 10\% jusqu\'à la fin du mois*</string>
+    <string name="home_loyalty_percentage_format">%d%%</string>
+
+    <string name="home_no_loyalty_desc">Profitez tout de suite des avantages fidélité en créant ou renseignant une carte.</string>
 
     <!-- Loyalty -->
     <string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>

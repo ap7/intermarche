@@ -24,10 +24,11 @@ class UiPendingOrderTest {
     fun should_map_pending_order() {
         val order = data.domain.orders[0]
         val expected = UiPendingOrder(order,
-                                      pickUpDateTime = "Lundi 06/03 à 10:00",
+                                      title = "Bonjour Jean Michel",
+                                      pickUpDateTime = "vous avez une commande à retirer le 06/03 à 10:00",
                                       accessModeImageRes = R.drawable.ic_drive,
                                       status = "Validée",
                                       statusColorRes = R.color.order_status_pending)
-        Truth.assertThat(order.toUiPendingOrder(androidResources, Locale.FRANCE)).isEqualTo(expected)
+        Truth.assertThat(order.toUiPendingOrder(androidResources, "Jean Michel", Locale.FRANCE)).isEqualTo(expected)
     }
 }

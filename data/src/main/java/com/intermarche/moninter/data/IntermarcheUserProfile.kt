@@ -12,6 +12,6 @@ class IntermarcheUserProfile(private val localPreferences: LocalPreferences,
     }
 
     override fun hasLoyaltyCard(): Boolean {
-        return getAccount()!!.loyaltyCard != null
+        return getAccount()?.loyaltyCard != null
     }
 }

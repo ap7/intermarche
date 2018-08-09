@@ -2,8 +2,13 @@ package com.intermarche.moninter.ui.home
 
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
+import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NO_LOYALTY
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.nearestPickupTimeOrder
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
@@ -24,18 +29,22 @@ import com.intermarche.moninter.ui.mapState
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.toState
+import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
+import org.threeten.bp.ZonedDateTime
 
 class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val userProfile: UserProfile,
+                    private val accountService: AccountService,
                     private val storesManager: UserStoresManager,
                     private val prospectusRepository: ProspectusRepository,
                     private val orderPlacedRepository: OrdersPlacedRepository,
+                    private val loyaltyRepository: LoyaltyRepository,
                     private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
                     private val getHomeShopsUseCase: GetHomeShopsUseCase,
                     private val userSession: UserSession,
@@ -62,29 +71,29 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                             .onErrorResumeNext { t: Throwable -> Observable.just(t.toState()) }
                     else -> Observable.just(State.Error(StoreStatusException(storeStatus)))
                 }
-
             }
 
-    fun observePendingOrders(): Maybe<UiPendingOrder> {
+    fun observePendingOrders(): Single<Optional<UiPendingOrder>> {
         return Single.create<Boolean> { emitter -> emitter.onSuccess(userSession.isSignedIn()) }
-                .flatMapMaybe { userIsSignedIn ->
+                .flatMap { userIsSignedIn ->
                     when {
                         userIsSignedIn -> orderPlacedRepository.placedOrders(accountId = userProfile.getAuthProfile()!!.accountId,
                                                                              withOnGoing = true,
                                                                              withProductDetails = true,
                                                                              withStoreDetails = true,
                                                                              resultCount = 10)
-                                .flatMapMaybe { orderList ->
+                                .flatMap { orderList ->
                                     orderList.nearestPickupTimeOrder()?.let { order ->
-                                        Maybe.create<UiPendingOrder> {
-                                            it.onSuccess(order.toUiPendingOrder(androidResources))
+                                        Single.create<Optional<UiPendingOrder>> {
+                                            it.onSuccess(Optional(order.toUiPendingOrder(androidResources, userProfile.getAccount()?.firstName)))
                                         }
-                                    } ?: Maybe.create<UiPendingOrder> { it.onComplete() }
+                                    } ?: Single.create<Optional<UiPendingOrder>> { it.onSuccess(Optional()) }
                                 }
-                        else -> Maybe.create<UiPendingOrder> { it.onComplete() }
+                        else -> Single.create<Optional<UiPendingOrder>> { it.onSuccess(Optional()) }
                     }
                 }
     }
+
 
     fun observeShops(): Observable<State<HomeShops>> {
         return shopsRetry.flatMap {
@@ -96,6 +105,31 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun observeStoreNextTimeSlot(): Single<NextTimeSlot> {
         return storeNextTimeSlotInteractor.execute()
     }
+
+    fun observeLoyalty(): Single<LoyaltyState> {
+        return if (!userProfile.containsAuthProfile()) {
+            Single.just(LoyaltyState(null, NOT_CONNECTED))
+        }
+        else if (!userProfile.hasLoyaltyCard()) {
+            Single.just(LoyaltyState(null, NO_LOYALTY))
+        }
+        else {
+            accountService.getAccount(userProfile.getAuthProfile()!!.accountId)
+                    .flatMap { account ->
+                        if (account.loyaltyCard == null) Single.just(LoyaltyState(null, NO_LOYALTY))
+                        else {
+                            loyaltyRepository.getLoyaltyInfos(
+                                    loyaltyNumber = account.loyaltyCard!!.cardNumber,
+                                    firstName = account.firstName!!,
+                                    lastName = account.lastName!!,
+                                    dateTime = ZonedDateTime.now())
+                        }
+                    }
+        }
+    }
+
+    val userFirstName: String?
+            get() = userProfile.getAccount()?.firstName
 
     fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
 

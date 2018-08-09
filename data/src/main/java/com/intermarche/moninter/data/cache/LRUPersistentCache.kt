@@ -3,8 +3,6 @@ package com.intermarche.moninter.data.cache
 import com.google.gson.Gson
 import com.jakewharton.disklrucache.DiskLruCache
 import com.jakewharton.disklrucache.DiskLruCache.Snapshot
-import org.threeten.bp.Duration
-import org.threeten.bp.Instant
 import timber.log.Timber
 import java.io.InputStreamReader
 import java.math.BigInteger
@@ -13,7 +11,7 @@ import java.security.MessageDigest
 class LRUPersistentCache<T>(private val gson: Gson,
                             private val type: Class<T>,
                             private val diskLruCache: DiskLruCache,
-                            override val defaultTtl: Duration) : Cache<T> {
+                            override val defaultTtl: TTL) : Cache<T> {
 
     companion object {
         private const val VALUE_INDEX = 0
@@ -33,7 +31,7 @@ class LRUPersistentCache<T>(private val gson: Gson,
         val source = snapshot.getInputStream(VALUE_INDEX)
         return try {
             gson.fromJson(InputStreamReader(source), type).also {
-                Timber.i("LRU cache was found for key '$lruKey' (mapped from '$key')")
+                Timber.i("LRU cache was found for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key')")
             }
         } catch (e: Exception) {
             Timber.w(e, "LRU cache for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key') seems to be corrupted and will be deleted")
@@ -42,11 +40,11 @@ class LRUPersistentCache<T>(private val gson: Gson,
         }
     }
 
-    override fun put(key: String, value: T, expiration: Instant) {
+    override fun put(key: String, value: T, ttl: TTL) {
         val lruKey = key.toLruCacheKey()
         diskLruCache.edit(lruKey).apply {
             set(VALUE_INDEX, gson.toJson(value))
-            set(EXPIRATION_INDEX, expiration.toEpochMilli().toString())
+            set(EXPIRATION_INDEX, ttl.expirationEpochMillis().toString())
             commit()
         }
         Timber.i("LRU cache was written for type '${type.canonicalName}' and key '$lruKey' (mapped from '$key')")

@@ -1,5 +1,6 @@
-package com.intermarche.moninter.data.network.store;
+package com.intermarche.moninter.data.network.store
 
+import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
 import com.intermarche.moninter.data.network.store.delivery.toNextTimeSlot
@@ -9,7 +10,9 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import io.reactivex.Single
 
-class NetworkStoreRepository(private val storeApi: StoreApi) : StoreRepository {
+class NetworkStoreRepository(private val storeApi: StoreApi,
+                             private val storeDetailsCache: Cache<Store>,
+                             private val nextSlotsCache: Cache<NextTimeSlot>) : StoreRepository {
     override fun searchStores(query: StoreRepository.Query): Single<List<Store>> {
         return storeApi.search(query.zone.northEast.latitude,
                                query.zone.southWest.longitude,
@@ -22,7 +25,17 @@ class NetworkStoreRepository(private val storeApi: StoreApi) : StoreRepository {
         }
     }
 
-    override fun getStoreDetails(id: String): Single<Store> = storeApi.storeDetails(id).map { response -> response.toStore() }
+    override fun getStoreDetails(id: String, forceLoad: Boolean): Single<Store> {
+        if (!forceLoad) {
+            storeDetailsCache.get(id)?.let {
+                return Single.just(it)
+            }
+        }
+
+        return storeApi.storeDetails(id)
+                .map { response -> response.toStore() }
+                .doOnSuccess { storeDetailsCache.put(id, it) }
+    }
 
     override fun checkPassword(storeId: String, accessCode: String): Single<Boolean> =
             storeApi.checkPassword(storeId, accessCode)
@@ -34,8 +47,16 @@ class NetworkStoreRepository(private val storeApi: StoreApi) : StoreRepository {
                         }
                     }
 
-    override fun getNextTimeSlot(storeId: String): Single<NextTimeSlot> {
-        return storeApi.storeNextTimeSlots(storeId).map { it.first().toNextTimeSlot() }
+    override fun getNextTimeSlot(storeId: String, forceLoad: Boolean): Single<NextTimeSlot> {
+        if (!forceLoad) {
+            nextSlotsCache.get(storeId)?.let {
+                return Single.just(it)
+            }
+        }
+
+        return storeApi.storeNextTimeSlots(storeId)
+                .map { it.first().toNextTimeSlot() }
+                .doOnSuccess { nextSlotsCache.put(storeId, it) }
     }
 
     override fun storeTimeSlots(storeId: String): Single<DeliveryMethods> {

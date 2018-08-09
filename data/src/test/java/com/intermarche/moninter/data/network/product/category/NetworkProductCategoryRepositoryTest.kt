@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.product.category
 
+import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.NotModifiedException
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
@@ -14,12 +15,14 @@ import retrofit2.Response
 
 class NetworkProductCategoryRepositoryTest {
     private lateinit var api: ProductCategoryApi
+    private lateinit var cache: Cache<RawProductCategories>
     private lateinit var repository: NetworkProductCategoryRepository
 
     @Before
     fun before() {
         api = mock()
-        repository = NetworkProductCategoryRepository(api)
+        cache = mock()
+        repository = NetworkProductCategoryRepository(api, cache)
     }
 
     @Test

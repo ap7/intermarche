@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.loyalty
 
 import com.google.common.truth.Truth.assertThat
-import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
@@ -59,7 +58,7 @@ class LoyaltyViewModelTest {
 
         val account = mock<Account>()
         given(userProfile.getAccount()).willReturn(account)
-        given(storeRepository.getStoreDetails(any())).willReturn(Single.error(RuntimeException("Test error : mock it yourself !")))
+        given(storeRepository.getStoreDetails(any(), any())).willReturn(Single.error(RuntimeException("Test error : mock it yourself !")))
 
         viewModel = LoyaltyViewModel(loyaltyRepository, userProfile, accountService, storeRepository)
     }
@@ -382,7 +381,7 @@ class LoyaltyViewModelTest {
         )
         given(accountService.getAccount(eq(authProfile.accountId))).willReturn(Single.just(account))
         given(loyaltyRepository.getLoyaltyInfos(eq("12345"), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
-        given(storeRepository.getStoreDetails(eq("storeId"))).willReturn(Single.just(store.copy()))
+        given(storeRepository.getStoreDetails(eq("storeId"), any())).willReturn(Single.just(store.copy()))
 
         // When
         viewModel.refreshData()

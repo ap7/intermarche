@@ -134,7 +134,7 @@ class HomeViewModelTest {
         val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
         storeStatusSubject.onNext(StorePresent(store))
         given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
-        given(prospectusRepository.getProspectuses(any())).willReturn(Single.create { emitter -> emitter.onError(mock()) })
+        given(prospectusRepository.getProspectuses(any(), any())).willReturn(Single.create { emitter -> emitter.onError(mock()) })
         // Then
         viewModel.observeProspectuses()
                 .test()
@@ -151,7 +151,7 @@ class HomeViewModelTest {
         val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
         storeStatusSubject.onNext(StorePresent(store))
         given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
-        given(prospectusRepository.getProspectuses(any())).willReturn(Single.just(emptyList()))
+        given(prospectusRepository.getProspectuses(any(), any())).willReturn(Single.just(emptyList()))
 
         // Then
         viewModel.observeProspectuses()
@@ -168,7 +168,7 @@ class HomeViewModelTest {
         val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
         storeStatusSubject.onNext(UserShouldChoose)
         given(storesManager.observeStoreStatus()).willReturn(storeStatusSubject)
-        given(prospectusRepository.getProspectuses(any())).willReturn(Single.just(emptyList()))
+        given(prospectusRepository.getProspectuses(any(), any())).willReturn(Single.just(emptyList()))
 
         val test = viewModel.observeProspectuses()
                 .test()
@@ -193,7 +193,7 @@ class HomeViewModelTest {
     @Test
     fun should_retry_prospectuses() {
         // Given
-        `when`(prospectusRepository.getProspectuses(any()))
+        `when`(prospectusRepository.getProspectuses(any(), any()))
                 .thenReturn(Single.create { emitter -> emitter.onError(Exception()) })
                 .thenReturn(Single.create { emitter -> emitter.onSuccess(listOf()) })
         val storeStatusSubject = BehaviorSubject.create<StoreStatus>()
@@ -243,7 +243,7 @@ class HomeViewModelTest {
         given(userSession.isSignedIn()).willReturn(true)
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
         given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any()))
-                .willReturn(Single.create<List<OrderPlaced>> { it.onSuccess(orderData.domain.orders) })
+                .willReturn(Single.just(orderData.domain.orders))
         // Then
         viewModel.observePendingOrders()
                 .test()

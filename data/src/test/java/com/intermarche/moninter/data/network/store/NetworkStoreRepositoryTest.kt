@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.store
 
+import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.UnauthorizedException
 import com.intermarche.moninter.data.utils.MockServer
@@ -7,27 +8,36 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository.Query
+import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
+import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
+import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import okhttp3.mockwebserver.MockResponse
 import okio.Buffer
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
+import org.mockito.Mockito.never
+import org.mockito.Mockito.verify
+import org.mockito.Mockito.verifyZeroInteractions
 
 class NetworkStoreRepositoryTest {
+    private val data = Data()
     private lateinit var mockServer: MockServer
     private lateinit var httpApiFactory: HttpApiFactory
     private lateinit var networkStoreRepository: NetworkStoreRepository
+    private val detailsCache = mock<Cache<Store>>()
+    private val nextSlotsCache = mock<Cache<NextTimeSlot>>()
 
     @Before()
     fun before() {
         mockServer = MockServer().apply { start() }
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
-        networkStoreRepository = NetworkStoreRepository(httpApiFactory.createHttpAPi())
+        networkStoreRepository = NetworkStoreRepository(httpApiFactory.createHttpAPi(), detailsCache, nextSlotsCache)
     }
 
     @Test
@@ -64,6 +74,7 @@ class NetworkStoreRepositoryTest {
         val observer = TestObserver<Store>()
         networkStoreRepository.getStoreDetails("06583").subscribe(observer)
         observer.assertNoErrors()
+        verify(detailsCache).put(eq("06583"), any(), any())
     }
 
     @After
@@ -76,7 +87,7 @@ class NetworkStoreRepositoryTest {
     fun should_check_password_fail_when_server_failure() {
         // Given
         val storeApi = mock<StoreApi>()
-        val repository = NetworkStoreRepository(storeApi)
+        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
         given(storeApi.checkPassword(eq("id"), eq("pwd"))).willReturn(Completable.error(RuntimeException("Test error")))
 
         // When
@@ -91,7 +102,7 @@ class NetworkStoreRepositoryTest {
     fun should_check_password_succeed_when_server_OK() {
         // Given
         val storeApi = mock<StoreApi>()
-        val repository = NetworkStoreRepository(storeApi)
+        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
         given(storeApi.checkPassword(eq("id"), eq("pwd"))).willReturn(Completable.complete())
 
         // When
@@ -108,7 +119,7 @@ class NetworkStoreRepositoryTest {
     fun should_check_password_return_false_when_server_has_401() {
         // Given
         val storeApi = mock<StoreApi>()
-        val repository = NetworkStoreRepository(storeApi)
+        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
         given(storeApi.checkPassword(eq("id"), eq("pwd"))).willReturn(Completable.error(UnauthorizedException("", RuntimeException())))
 
         // When
@@ -119,5 +130,91 @@ class NetworkStoreRepositoryTest {
                 .assertValueCount(1)
                 .assertValueAt(0) { it == false }
 
+    }
+
+    @Test
+    fun should_get_cache_for_details_when_it_is_present() {
+        // Given
+        val storeApi = mock<StoreApi>()
+        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
+
+        given(detailsCache.get("storeId")).willReturn(data.domain.store)
+
+        // When
+        val test = repository.getStoreDetails("storeId").test()
+
+        // Then
+        test.assertValueCount(1)
+                .assertValueAt(0) { it === data.domain.store }
+
+        verifyZeroInteractions(storeApi)
+    }
+
+    @Test
+    fun should_not_get_cache_for_details_when_forceLoad_is_true() {
+        // Given
+        val storeApi = mock<StoreApi>()
+        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
+
+        given(storeApi.storeDetails(eq("storeId"))).willReturn(Single.just(data.json.storeJson))
+
+        // When
+        val test = repository.getStoreDetails("storeId", forceLoad = true).test()
+
+        // Then
+        test.assertValueCount(1)
+                .assertValueAt(0) { it == data.domain.store }
+
+        verify(detailsCache, never()).get(any())
+        verify(detailsCache).put(eq("storeId"), eq(data.domain.store), any())
+    }
+
+
+    @Test
+    fun should_get_cache_when_getting_nextSlots_and_cache_has_it() {
+        // Given
+        given(nextSlotsCache.get("storeId")).willReturn(data.domain.nextSlot)
+
+        // When
+        val test = networkStoreRepository.getNextTimeSlot("storeId").test()
+
+        // Then
+        test.assertValueCount(1)
+                .assertValueAt(0) { it == data.domain.nextSlot }
+
+    }
+
+    @Test
+    fun should_put_into_cache_when_storeApi_had_a_result() {
+        // Given
+        val storeApi = mock<StoreApi>()
+        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
+        given(storeApi.storeNextTimeSlots(eq("storeId"))).willReturn(Single.just(listOf(data.json.nextSlotJson)))
+        given(nextSlotsCache.get(any())).willReturn(null)
+
+        // When
+        val test = repository.getNextTimeSlot("storeId").test()
+
+        // Then
+        test.assertValueCount(1)
+
+        verify(nextSlotsCache).put(eq("storeId"), any(), any())
+    }
+
+    @Test
+    fun should_not_read_from_cache_when_forceLoad_is_specified() {
+        // Given
+        val storeApi = mock<StoreApi>()
+        val repository = NetworkStoreRepository(storeApi, detailsCache, nextSlotsCache)
+        given(storeApi.storeNextTimeSlots(eq("storeId"))).willReturn(Single.just(listOf(data.json.nextSlotJson)))
+
+        // When
+        val test = repository.getNextTimeSlot("storeId", forceLoad = true).test()
+
+        // Then
+        test.assertValueCount(1)
+
+        verify(nextSlotsCache, never()).get(any())
+        verify(nextSlotsCache).put(eq("storeId"), any(), any())
     }
 }

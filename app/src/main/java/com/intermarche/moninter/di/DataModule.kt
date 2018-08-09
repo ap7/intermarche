@@ -6,7 +6,9 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.BuildConfig
 import com.intermarche.moninter.data.DataProductCategoryRepository
 import com.intermarche.moninter.data.cache.Cache
+import com.intermarche.moninter.data.cache.InMemoryCache
 import com.intermarche.moninter.data.cache.LRUPersistentCache
+import com.intermarche.moninter.data.cache.TTL
 import com.intermarche.moninter.data.local.MonInterDatabase
 import com.intermarche.moninter.data.local.cart.ReactivePersistedShoppingCartEventRepository
 import com.intermarche.moninter.data.local.config.LocalConfigRepository
@@ -24,6 +26,7 @@ import com.intermarche.moninter.data.network.order.NetworkOrdersPlacedRepository
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.product.category.NetworkProductCategoryRepository
 import com.intermarche.moninter.data.network.product.category.ProductCategoryApi
+import com.intermarche.moninter.data.network.product.category.RawProductCategories
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository
 import com.intermarche.moninter.data.network.product.search.NetworkProductSearchRepository
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
@@ -45,7 +48,10 @@ import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
+import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.Shop
@@ -93,8 +99,15 @@ class DataModule {
     }
 
     @Provides
-    fun provideNetworkProductCategoryRepository(categoryApi: ProductCategoryApi): NetworkProductCategoryRepository {
-        return NetworkProductCategoryRepository(categoryApi)
+    @Singleton
+    fun provideRawProductCategoriesCache(gson: Gson, diskLruCache: DiskLruCache): Cache<RawProductCategories> {
+        return LRUPersistentCache(gson, RawProductCategories::class.java, diskLruCache, TTL.expiringTomorrow())
+    }
+
+    @Provides
+    @Singleton
+    fun provideNetworkProductCategoryRepository(categoryApi: ProductCategoryApi, cache: Cache<RawProductCategories>): NetworkProductCategoryRepository {
+        return NetworkProductCategoryRepository(categoryApi, cache)
     }
 
     @Provides
@@ -117,14 +130,33 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideNetworkProspectusRepository(api: ProspectusApi): ProspectusRepository {
-        return NetworkProspectusRepository(api)
+    fun provideProspectusCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Array<Prospectus>> {
+        return LRUPersistentCache(gson, Array<Prospectus>::class.java, diskLruCache, TTL.expiringTomorrow())
     }
 
     @Provides
     @Singleton
-    fun provideStoreLocatorRepository(api: StoreApi): StoreRepository {
-        return NetworkStoreRepository(api)
+    fun provideNetworkProspectusRepository(api: ProspectusApi, cache: Cache<Array<Prospectus>>): ProspectusRepository {
+        return NetworkProspectusRepository(api, cache)
+    }
+
+    @Provides
+    @Singleton
+    fun provideStoreDetailsCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Store> {
+        return LRUPersistentCache(gson, Store::class.java, diskLruCache, TTL.expiringAfter(Duration.of(7, ChronoUnit.DAYS)))
+    }
+
+    @Provides
+    @Singleton
+    fun provideNextSlotsCache(): Cache<NextTimeSlot> {
+        return InMemoryCache(TTL.expiringOnNextHour())
+    }
+
+
+    @Provides
+    @Singleton
+    fun provideStoreLocatorRepository(api: StoreApi, storeDetailsCache: Cache<Store>, nextTimeslotsCache: Cache<NextTimeSlot>): StoreRepository {
+        return NetworkStoreRepository(api, storeDetailsCache, nextTimeslotsCache)
     }
 
     @Provides
@@ -151,7 +183,7 @@ class DataModule {
                 gson = gson,
                 type = HomeShops::class.java,
                 diskLruCache = diskLruCache,
-                defaultTtl = Duration.ZERO // -> rules of ttl are managed in a per-case basis
+                defaultTtl = TTL.expiringTomorrow()
         )
     }
 
@@ -162,7 +194,7 @@ class DataModule {
                 gson = gson,
                 type = Shop::class.java,
                 diskLruCache = diskLruCache,
-                defaultTtl = Duration.ZERO // -> rules of ttl are managed in a per-case basis
+                defaultTtl = TTL.expiringTomorrow()
         )
     }
 
@@ -196,7 +228,7 @@ class DataModule {
         return LRUPersistentCache(gson = gson,
                                   type = LoyaltyState::class.java,
                                   diskLruCache = diskLruCache,
-                                  defaultTtl = Duration.of(1, ChronoUnit.DAYS))
+                                  defaultTtl = TTL.expiringAfter(Duration.of(1, ChronoUnit.DAYS)))
     }
 
     @Provides

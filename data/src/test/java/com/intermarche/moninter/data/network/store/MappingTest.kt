@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.store
 
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.data.cache.noCache
 import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
 import com.intermarche.moninter.data.network.store.StoreJson.OpeningJson
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
@@ -134,7 +135,7 @@ class MappingTest {
     fun should_observe_time_slots() {
         //given
         val storeApi = mock<StoreApi>()
-        val repository = NetworkStoreRepository(storeApi)
+        val repository = NetworkStoreRepository(storeApi, noCache(), noCache())
         val responseCheckout = DeliveryMethodsData().json.responseCheckout
         given(storeApi.storeTimeSlots(any())).willReturn(Single.just(responseCheckout))
 

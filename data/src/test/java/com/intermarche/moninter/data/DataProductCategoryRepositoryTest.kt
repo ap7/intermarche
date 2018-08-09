@@ -2,6 +2,7 @@ package com.intermarche.moninter.data
 
 import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
 import com.intermarche.moninter.data.network.product.category.NetworkProductCategoryRepository
+import com.intermarche.moninter.data.network.product.category.RawProductCategories
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
@@ -29,7 +30,7 @@ class DataProductCategoryRepositoryTest {
     @Test
     fun should_complete_when_refresh_ok() {
         // Given
-        given(networkRepository.getCategories(any(), any())).willReturn(Single.create { emitter -> emitter.onSuccess(Pair("", listOf())) })
+        given(networkRepository.getCategories(any(), any(), any())).willReturn(Single.create { emitter -> emitter.onSuccess(RawProductCategories("", listOf())) })
         given(localRepository.getLastHash()).willReturn("")
         // Then
         repository.refresh("")
@@ -41,7 +42,7 @@ class DataProductCategoryRepositoryTest {
     @Test
     fun should_error_when_refresh_fails_network() {
         // Given
-        given(networkRepository.getCategories(any(), any())).willReturn(Single.error(Exception()))
+        given(networkRepository.getCategories(any(), any(), any())).willReturn(Single.error(Exception()))
         // Then
         repository.refresh("")
                 .test()
@@ -52,7 +53,7 @@ class DataProductCategoryRepositoryTest {
     @Test
     fun should_error_when_refresh_fails_database() {
         // Given
-        given(networkRepository.getCategories(any(), any())).willReturn(Single.create { emitter -> emitter.onSuccess(mock()) })
+        given(networkRepository.getCategories(any(), any(), any())).willReturn(Single.create { emitter -> emitter.onSuccess(mock()) })
         given(localRepository.saveCategories(any(), any())).willThrow(Exception())
         // Then
         repository.refresh("")

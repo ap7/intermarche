@@ -1,12 +1,10 @@
 package com.intermarche.moninter.data.network.product.shops
 
-import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.Shop
-import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -19,9 +17,6 @@ import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyZeroInteractions
 import org.mockito.junit.MockitoJUnitRunner
-import org.threeten.bp.LocalDate
-import org.threeten.bp.LocalTime
-import org.threeten.bp.ZonedDateTime
 
 @RunWith(MockitoJUnitRunner::class)
 class NetworkShopRepositoryTest {
@@ -140,20 +135,6 @@ class NetworkShopRepositoryTest {
                 .assertValue(data.domain.productList)
                 .assertNoErrors()
                 .assertComplete()
-    }
-
-    @Test
-    fun should_get_tomorrow_at_midnight() {
-        // Given
-
-        // When
-        val instant = repository.untilTomorrow()
-
-        // Then
-        val tomorrow = ZonedDateTime.ofInstant(instant, ZONE_ID_PARIS)
-        assertThat(tomorrow.toLocalDate().minusDays(1)).isEqualTo(LocalDate.now())
-        assertThat(tomorrow.toLocalTime()).isEqualTo(LocalTime.of(0, 0, 0, 0))
-
     }
 
 }

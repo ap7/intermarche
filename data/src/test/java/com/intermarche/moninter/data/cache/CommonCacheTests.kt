@@ -3,7 +3,6 @@ package com.intermarche.moninter.data.cache
 import com.google.common.truth.Truth
 import org.junit.Test
 import org.threeten.bp.Duration
-import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.temporal.ChronoUnit
 
 abstract class CommonCacheTests {
@@ -24,7 +23,7 @@ abstract class CommonCacheTests {
     @Test
     fun should_retrieve_value_when_it_was_put_with_high_TTL() {
         // Given
-        cache.put("myLong", 153, ZonedDateTime.now().plus(1, ChronoUnit.MINUTES).toInstant())
+        cache.put("myLong", 153, TTL.expiringAfter(Duration.of(1, ChronoUnit.MINUTES)))
 
         // When
         val value = cache.get("myLong")
@@ -36,7 +35,7 @@ abstract class CommonCacheTests {
     @Test
     fun should_retrieve_nothing_when_something_was_stored_with_another_key() {
         // Given
-        cache.put("myLong", 153, ZonedDateTime.now().plus(1, ChronoUnit.MINUTES).toInstant())
+        cache.put("myLong", 153, TTL.expiringAfter(Duration.of(1, ChronoUnit.MINUTES)))
 
         // When
         val value = cache.get("myOtherLong")
@@ -49,7 +48,7 @@ abstract class CommonCacheTests {
     @Test
     fun should_retrieve_nothing_when_TTL_has_expired() {
         // Given
-        cache.put("myLong", 153, ZonedDateTime.now().plus(1, ChronoUnit.MILLIS).toInstant())
+        cache.put("myLong", 153, TTL.expiringAfter(Duration.of(1, ChronoUnit.MILLIS)))
         Thread.sleep(100)
 
         // When
@@ -62,7 +61,7 @@ abstract class CommonCacheTests {
     @Test
     fun should_use_default_timeout_when_nothing_is_specified() {
         // Given
-        val cache = InMemoryCache<Long>(defaultTtl = Duration.of(1, ChronoUnit.SECONDS))
+        val cache = InMemoryCache<Long>(defaultTtl = TTL.expiringAfter(Duration.of(1, ChronoUnit.SECONDS)))
         cache.put("myLong", 153)
 
         // When 1

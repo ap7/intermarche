@@ -1,13 +1,11 @@
 package com.intermarche.moninter.data.cache
 
-import org.threeten.bp.Duration
-import org.threeten.bp.Instant
 import java.util.concurrent.ConcurrentHashMap
 
 /**
  * A cache that stores data in-memory. Data is lost when JVM is destroyed.
  */
-class InMemoryCache<T>(override val defaultTtl: Duration) : Cache<T> {
+class InMemoryCache<T>(override val defaultTtl: TTL) : Cache<T> {
 
     private val store = ConcurrentHashMap<String, Pair<T, Long>>()
 
@@ -22,8 +20,7 @@ class InMemoryCache<T>(override val defaultTtl: Duration) : Cache<T> {
         return value
     }
 
-    override fun put(key: String, value: T, expiration: Instant) {
-        val expiresAt = expiration.toEpochMilli()
-        store[key] = value to expiresAt
+    override fun put(key: String, value: T, ttl: TTL) {
+        store[key] = value to ttl.expirationEpochMillis()
     }
 }

@@ -17,7 +17,6 @@ import com.intermarche.moninter.tools.analytics.sendAddToCartFromFavourites
 import com.intermarche.moninter.tools.analytics.sendFavouritesBottomBarNavigationTag
 import com.intermarche.moninter.tools.analytics.sendQuickViewOpenedFromFavourites
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
@@ -25,6 +24,7 @@ import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
+import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
@@ -34,15 +34,14 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.launchSignInActivity
+import com.intermarche.moninter.utils.launchSignInFragment
+import com.intermarche.moninter.utils.retrieveSignInFragment
 import javax.inject.Inject
 
 class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FAVOURITES, true),
-        QuantityPickerDialog.OnDialogInteractionListener {
+        QuantityPickerDialog.OnDialogInteractionListener, SignInDialog.Callbacks {
 
     companion object {
-        private const val AUTH_REQUEST_CODE = 150
-        private const val LEGACY_SIGN_IN_REQUEST_CODE = 250
 
         fun createIntent(source: Activity) = source.intentFor<FavouriteActivity>()
                 .apply { addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT) }
@@ -69,17 +68,6 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
         bindings.model = viewModel
 
         initSearchBar()
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        when (requestCode) {
-            AUTH_REQUEST_CODE ->
-                if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
-                    displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
-                }
-
-            else -> super.onActivityResult(requestCode, resultCode, data)
-        }
     }
 
     override fun onResume() {
@@ -109,6 +97,19 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
         viewModel.updateShoppingCart(product, newQuantity)
     }
 
+    //================================================
+    // SignInFragment Callbacks
+    //================================================
+
+    override fun onSignInSuccess() {
+        retrieveSignInFragment?.dismiss()
+    }
+
+    override fun onSignInFailure() {
+        retrieveSignInFragment?.dismiss()
+        displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+    }
+
     /* *********************************************
      * ViewModel Listeners
      * *********************************************/
@@ -118,7 +119,7 @@ class FavouriteActivity : NavigableActivity(R.layout.favourite_activity, Type.FA
         }
 
         override fun onSignInClick() {
-            launchSignInActivity(AUTH_REQUEST_CODE, LEGACY_SIGN_IN_REQUEST_CODE)
+            launchSignInFragment()
         }
 
         override fun onSignUpClick() {

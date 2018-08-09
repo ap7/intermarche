@@ -5,7 +5,6 @@ import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.data.local.AuthStateManager
 import com.intermarche.moninter.data.local.account.ItmConnectTokenProvider
-import com.intermarche.moninter.data.local.account.OldAuthenticationTokenProvider
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.ItmInterceptor.TokenProvider
 import com.intermarche.moninter.data.network.RxJava2ErrorHandlingCallAdapterFactory
@@ -24,16 +23,13 @@ import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
-import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.GCPPREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.QA
 import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum
 import com.intermarche.moninter.tools.featureflipping.FeatureEnum.OKHTTP_LOGS
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping.isFeatureActivated
 import dagger.Module
 import dagger.Provides
@@ -65,12 +61,17 @@ class NetworkModule {
     }
 
     @Provides
-    fun provideTokenProvider(onlinePreferences: OnlinePreferences, authStateManager: AuthStateManager, authorizationService: AuthorizationService): TokenProvider {
-        return if (LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)) {
+    fun provideTokenProvider(authStateManager: AuthStateManager, authorizationService: AuthorizationService): TokenProvider {
+        return ItmConnectTokenProvider(authStateManager, authorizationService)
+        /**
+         * Turned off legacy sign-in as the service doesn't exist anymore
+         * TODO Remove entry from feature flipping and refactor to clear related files
+         */
+        /*return if (LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)) {
             ItmConnectTokenProvider(authStateManager, authorizationService)
         } else {
             OldAuthenticationTokenProvider(onlinePreferences)
-        }
+        }*/
     }
 
     @Provides

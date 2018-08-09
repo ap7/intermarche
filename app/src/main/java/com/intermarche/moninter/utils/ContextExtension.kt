@@ -12,6 +12,7 @@ import android.provider.CalendarContract
 import android.support.design.widget.Snackbar
 import android.support.v4.app.Fragment
 import android.support.v4.content.ContextCompat
+import android.support.v7.app.AppCompatActivity
 import android.util.DisplayMetrics
 import android.view.LayoutInflater
 import android.view.View
@@ -21,12 +22,10 @@ import android.widget.Toast
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.NetworkInfo
-import com.intermarche.moninter.tools.featureflipping.FeatureEnum
-import com.intermarche.moninter.tools.featureflipping.LocalFeatureFlipping
 import com.intermarche.moninter.ui.RouterActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
-import com.intermarche.moninter.ui.account.signin.LegacySignInActivity
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
+import com.intermarche.moninter.ui.splash.view.SignInDialog
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 
@@ -81,6 +80,10 @@ fun Activity.goTo(intent: Intent) {
 
 fun Activity.goTo(intent: Intent, requestCode: Int) {
     RouterActivity.goTo(this, intent, requestCode)
+}
+
+fun Fragment.goTo(intent: Intent, requestCode: Int) {
+    startActivityForResult(intent, requestCode)
 }
 
 val Activity.injector
@@ -171,12 +174,26 @@ fun Context.showLegalBirthDatePicker(listener: DatePickerDialog.OnDateSetListene
     }
 }
 
-fun Activity.launchSignInActivity(authRequestCode: Int, legacySignInRequestCode: Int) {
-    if (LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)) {
-        goTo(ItmConnectActivity.createIntent(this), authRequestCode)
+fun AppCompatActivity.launchSignInFragment() {
+    return SignInDialog.newInstance().show(this@launchSignInFragment.supportFragmentManager, "SignInDialog")
+}
+
+val AppCompatActivity.retrieveSignInFragment: SignInDialog?
+    get() = (supportFragmentManager.findFragmentByTag("SignInDialog") as? SignInDialog).let { it }
+
+
+fun Fragment.launchSignInActivity(authRequestCode: Int) {
+    goTo(context.intentFor<ItmConnectActivity>(), authRequestCode)
+
+    /**
+     * Turned off legacy sign-in as the service doesn't exist anymore
+     * TODO Remove entry from feature flipping and refactor to clear related files
+     */
+    /*if (LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)) {
+        goTo(context.intentFor<ItmConnectActivity>(), authRequestCode)
     } else {
-        goTo(LegacySignInActivity.createIntent(this), legacySignInRequestCode)
-    }
+        goTo(context.intentFor<LegacySignInActivity>(), legacySignInRequestCode)
+    }*/
 }
 
 val Context.isLandscape

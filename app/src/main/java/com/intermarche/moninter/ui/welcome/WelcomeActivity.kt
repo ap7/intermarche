@@ -6,14 +6,13 @@ import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.widget.Button
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signin.SignInViewModel
 import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
+import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
@@ -21,15 +20,13 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.launchSignInActivity
+import com.intermarche.moninter.utils.launchSignInFragment
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
-class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
+class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Callbacks {
 
     companion object {
-        private const val AUTH_REQUEST_CODE = 150
-        private const val LEGACY_SIGN_IN_REQUEST_CODE = 250
         private const val STORE_LOCATOR_REQUEST_CODE = 350
         fun createIntent(source: Activity) = source.intentFor<WelcomeActivity>()
     }
@@ -43,7 +40,6 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
 
     private val disposable = CompositeDisposable()
 
-    @Inject lateinit var userPreferences: LocalPreferences
     @Inject lateinit var viewModel: SignInViewModel
     @Inject lateinit var userLocalStoreRepository: UserLocalStoreRepository
 
@@ -62,32 +58,19 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
         }
 
         signInButton.setOnClickListener {
-            signInButton.startAnimation()
-            launchSignInActivity(AUTH_REQUEST_CODE, LEGACY_SIGN_IN_REQUEST_CODE)
+            launchSignInFragment()
         }
         startShoppingButton.setOnClickListener { startShopping() }
 
-        if (savedInstanceState == null && viewModel.shouldShowOnboarding()) goTo(OnboardingActivity.createIntent(this@WelcomeActivity))
+        if (savedInstanceState == null && viewModel.shouldShowOnboarding())
+            goTo(OnboardingActivity.createIntent(this@WelcomeActivity))
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        signInButton.revertAnimation()
         when (requestCode) {
-            AUTH_REQUEST_CODE ->
-                if (resultCode == RESULT_OK) {
-                    goTo(HomeActivity.createIntent(this))
-                    finish()
-                } else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
-                    displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
-                }
-            LEGACY_SIGN_IN_REQUEST_CODE ->
-                if (resultCode == RESULT_OK) {
-                    goTo(SignUpCredentialsActivity.createIntent(this))
-                }
             STORE_LOCATOR_REQUEST_CODE ->
                 if (resultCode == RESULT_OK) {
-                    goTo(HomeActivity.createIntent(this))
-                    finish()
+                    goHomeAndFinish()
                 }
             else -> super.onActivityResult(requestCode, resultCode, data)
         }
@@ -117,4 +100,19 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity) {
         }
     }
 
+    private fun goHomeAndFinish() {
+        goTo(HomeActivity.createIntent(this))
+        finish()
+    }
+    //================================================
+    // SignInFragment Callbacks
+    //================================================
+
+    override fun onSignInSuccess() {
+        goHomeAndFinish()
+    }
+
+    override fun onSignInFailure() {
+        displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+    }
 }

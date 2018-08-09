@@ -37,7 +37,6 @@ class SplashScreenActivity : AppCompatActivity(), MandatoryUpdateDialog.Delegate
         const val OPTIONAL_UPDATE_REQUEST_CODE = 7465
     }
 
-
     /* ***************** */
     /*     Life cycle    */
     /* ***************** */
@@ -48,6 +47,7 @@ class SplashScreenActivity : AppCompatActivity(), MandatoryUpdateDialog.Delegate
         if (savedInstanceState == null) {
             checkApplicationStatus()
         }
+        setContentView(R.layout.splash_screen_layout)
         tagManager.sendAppLaunchTag()
     }
 
@@ -110,7 +110,8 @@ class SplashScreenActivity : AppCompatActivity(), MandatoryUpdateDialog.Delegate
         setCancelable(false)
     }.also { dialog = it }
 
-    private fun displayMandatoryUpdateDialog(message: AppVersionInfos.Message, updateUrl: String) = MandatoryUpdateDialog.newInstance(message, updateUrl).show(supportFragmentManager, "MandatoryUpdateDialog")
+    private fun displayMandatoryUpdateDialog(message: AppVersionInfos.Message, updateUrl: String) =
+            MandatoryUpdateDialog.newInstance(message, updateUrl).show(supportFragmentManager, "MandatoryUpdateDialog")
 
     private fun displayBlockedDialog(message: AppVersionInfos.Message) = showAlertDialog {
         setTitle(message.title)
@@ -182,8 +183,8 @@ class MandatoryUpdateDialog : DialogFragment() {
     override fun onResume() {
         super.onResume()
         // Workaround to prevent fragment to be closed when "OK" button is fired
-        (dialog as? AlertDialog)?.let {
-            it.getButton(Dialog.BUTTON_POSITIVE).setOnClickListener { delegate?.onUpdate(updateUrl) }
+        (dialog as? AlertDialog)?.let { dialog ->
+            dialog.getButton(Dialog.BUTTON_POSITIVE).setOnClickListener { delegate?.onUpdate(updateUrl) }
         }
     }
 

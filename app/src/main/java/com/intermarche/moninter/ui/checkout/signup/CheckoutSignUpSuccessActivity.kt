@@ -8,24 +8,22 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.anim
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.sendSignupSuccessFromCheckout
-import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessBaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.launchSignInActivity
+import com.intermarche.moninter.utils.launchSignInFragment
 import javax.inject.Inject
 
 class CheckoutSignUpSuccessActivity : SignUpSuccessBaseActivity(signUpMessageRes = R.string.checkout_sign_up_success_message,
-                                                                actionLabel = R.string.checkout_sign_up_success_action) {
+                                                                actionLabel = R.string.checkout_sign_up_success_action), SignInDialog.Callbacks {
 
     @Inject lateinit var tagManager: TagManager
 
     companion object {
-        private const val AUTH_REQUEST_CODE = 150
-        private const val LEGACY_SIGN_IN_REQUEST_CODE = 250
 
         fun createIntent(source: Activity, email: String): Intent {
             return source.intentFor<CheckoutSignUpSuccessActivity>().putExtra("email", email)
@@ -33,7 +31,7 @@ class CheckoutSignUpSuccessActivity : SignUpSuccessBaseActivity(signUpMessageRes
     }
 
     override val onAction = {
-        launchSignInActivity(AUTH_REQUEST_CODE, LEGACY_SIGN_IN_REQUEST_CODE)
+        launchSignInFragment()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -44,23 +42,6 @@ class CheckoutSignUpSuccessActivity : SignUpSuccessBaseActivity(signUpMessageRes
     override fun onStart() {
         super.onStart()
         tagManager.sendSignupSuccessFromCheckout()
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        button.revertAnimation()
-        when (requestCode) {
-            AUTH_REQUEST_CODE ->
-                if (resultCode == Activity.RESULT_OK) {
-                    finishAfterSuccessfulSignIn()
-                } else if (resultCode == ItmConnectActivity.FAIL_RESULT_CODE) {
-                    button.revertAnimation()
-                    displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
-                }
-            LEGACY_SIGN_IN_REQUEST_CODE -> if (resultCode == Activity.RESULT_OK) {
-                finishAfterSuccessfulSignIn()
-            }
-            else -> super.onActivityResult(requestCode, resultCode, data)
-        }
     }
 
     override fun onBackPressed() {
@@ -78,5 +59,17 @@ class CheckoutSignUpSuccessActivity : SignUpSuccessBaseActivity(signUpMessageRes
     private fun finishAfterSuccessfulSignIn() {
         goBackToShoppingCart()
         finish()
+    }
+
+    //================================================
+    // SignInFragment Callbacks
+    //================================================
+
+    override fun onSignInSuccess() {
+        finishAfterSuccessfulSignIn()
+    }
+
+    override fun onSignInFailure() {
+        displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
     }
 }

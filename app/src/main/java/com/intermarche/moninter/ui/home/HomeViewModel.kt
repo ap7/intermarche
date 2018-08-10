@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.INELIGIBLE
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NO_LOYALTY
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
@@ -31,7 +32,6 @@ import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.toState
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
-import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
@@ -110,15 +110,13 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
         return if (!userProfile.containsAuthProfile()) {
             Single.just(LoyaltyState(null, NOT_CONNECTED))
         }
-        else if (!userProfile.hasLoyaltyCard()) {
-            Single.just(LoyaltyState(null, NO_LOYALTY))
-        }
         else {
             accountService.getAccount(userProfile.getAuthProfile()!!.accountId)
                     .flatMap { account ->
-                        if (account.loyaltyCard == null) Single.just(LoyaltyState(null, NO_LOYALTY))
-                        else {
-                            loyaltyRepository.getLoyaltyInfos(
+                        when {
+                            account.isPro -> Single.just(LoyaltyState(null, INELIGIBLE))
+                            account.loyaltyCard == null -> Single.just(LoyaltyState(null, NO_LOYALTY))
+                            else -> loyaltyRepository.getLoyaltyInfos(
                                     loyaltyNumber = account.loyaltyCard!!.cardNumber,
                                     firstName = account.firstName!!,
                                     lastName = account.lastName!!,

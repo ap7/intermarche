@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.home.view
 
 import android.content.Context
-import android.databinding.generated.callback.OnClickListener
 import android.graphics.Typeface
 import android.text.SpannableString
 import android.text.Spanned
@@ -36,7 +35,7 @@ class LoyaltyViewManager(private val loyaltyView: View,
         when (loyaltyState?.status) {
             OK -> bindLoyaltyView(firstName, shouldShowName, loyaltyState)
             NO_LOYALTY, CANCELED -> bindNoLoyaltyView(firstName, shouldShowName)
-            else -> bindNotConnected()
+            else -> hideLoyaltyViews()
         }
     }
 
@@ -129,7 +128,7 @@ class LoyaltyViewManager(private val loyaltyView: View,
         noLoyaltyView.setOnClickListener { onClickListener() }
     }
 
-    private fun bindNotConnected() {
+    private fun hideLoyaltyViews() {
         noLoyaltyView.go(false)
         loyaltyView.go(false)
     }

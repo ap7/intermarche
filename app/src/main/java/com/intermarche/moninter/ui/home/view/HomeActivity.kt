@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.home.view
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.support.v4.widget.SwipeRefreshLayout
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -41,6 +42,7 @@ import com.intermarche.moninter.utils.show
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
+import kotlinx.android.synthetic.main.home_activity.*
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -57,6 +59,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     override lateinit var tagManager: TagManager
 
     private val shoppingCartView by bindView<ToolbarShoppingCartSummary>(R.id.toolbar_shopping_cart_summary)
+    private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_home)
+
     private val searchView by lazy {
         findViewById<View>(R.id.toolbar_search).apply {
             setOnClickListener { goTo(SearchActivity.createIntent(this@HomeActivity)) }
@@ -98,6 +102,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         injector.appComponent().inject(this)
         setSupportActionBar(findViewById(R.id.home_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
+        swipe_refresh_home.setOnRefreshListener(::onRefreshAll)
     }
 
     override fun onResume() {
@@ -138,12 +143,15 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(
-                        { nextTimeSlot ->
-                            homeStoreLayout.updateNextTimeSlot(nextTimeSlot)
+                        { (nextTimeSlot) ->
+                            if (nextTimeSlot != null) {
+                                homeStoreLayout.updateNextTimeSlot(nextTimeSlot)
+                            } else {
+                                homeStoreLayout.hideNextTImeSlot()
+                            }
                         },
                         {
                             Timber.e(it)
-                            homeStoreLayout.hideNextTImeSlot()
                         }
                 )
 
@@ -223,5 +231,14 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         when (requestCode) {
             REQUEST_CODE_LOCATOR -> if (resultCode == Activity.RESULT_OK) tagManager.sendUserChoseAStore()
         }
+    }
+
+    private fun onRefreshAll() {
+        viewModel.apply {
+            retryProspectusesLoad()
+            retryShopsLoad()
+            retryNextSlots()
+        }
+        swipeRefresh.isRefreshing = false
     }
 }

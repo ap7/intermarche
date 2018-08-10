@@ -33,6 +33,7 @@ import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
@@ -322,7 +323,7 @@ class HomeViewModelTest {
     @Test
     fun should_retry_shops() {
         // Given
-        `when`(getHomeShopsUseCase.execute())
+        `when`(getHomeShopsUseCase.execute(any()))
                 .thenReturn(Observable.error(Exception()))
                 .thenReturn(Observable.just(HomeShops(listOf())))
         val observable = viewModel.observeShops().test()
@@ -335,6 +336,7 @@ class HomeViewModelTest {
                 .assertValueAt(1) { value -> value.error }
                 .assertValueAt(2) { value -> value.loading }
                 .assertValueAt(3) { value -> value.success }
+        verify(getHomeShopsUseCase).execute(eq(true))
     }
 
     @Test

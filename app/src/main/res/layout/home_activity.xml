@@ -1,137 +1,152 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              android:layout_width="match_parent"
-              android:layout_height="match_parent"
-              xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
-              android:animateLayoutChanges="true"
-              android:orientation="vertical">
+<android.support.design.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:animateLayoutChanges="true">
 
     <!-- Toolbar -->
-    <android.support.v7.widget.Toolbar
-        android:id="@+id/home_toolbar"
+    <android.support.design.widget.AppBarLayout
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-		app:navigationIcon="@drawable/ic_logo_intermarche"
-		android:paddingLeft="@dimen/value_16dp">
+        android:layout_height="wrap_content"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <LinearLayout
+        <android.support.v7.widget.Toolbar
+            android:id="@+id/home_toolbar"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center_vertical"
-			android:padding="0dp"
-            android:orientation="horizontal">
+            android:layout_height="?attr/actionBarSize"
+            android:paddingLeft="@dimen/value_16dp"
+            app:navigationIcon="@drawable/ic_logo_intermarche">
 
-            <!-- View (fake one to fill space and push search and shopping cart to right) -->
-            <android.support.v4.widget.Space
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_weight="1.0"/>
-            <!-- Search View -->
-            <include layout="@layout/toolbar_search"/>
-            <!-- Shopping Cart -->
-            <include layout="@layout/toolbar_shopping_cart_summary"/>
-        </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="0dp">
 
-    </android.support.v7.widget.Toolbar>
+                <!-- View (fake one to fill space and push search and shopping cart to right) -->
+                <android.support.v4.widget.Space
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1.0"/>
+                <!-- Search View -->
+                <include layout="@layout/toolbar_search"/>
+                <!-- Shopping Cart -->
+                <include layout="@layout/toolbar_shopping_cart_summary"/>
+            </LinearLayout>
+
+        </android.support.v7.widget.Toolbar>
+    </android.support.design.widget.AppBarLayout>
 
     <!-- Content -->
-    <ScrollView android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1.0">
+    <android.support.v4.widget.SwipeRefreshLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/swipe_refresh_home"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <LinearLayout android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:orientation="vertical"
-                      android:paddingBottom="@dimen/value_4dp"
-                      android:paddingTop="@dimen/value_4dp">
+        <android.support.v4.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
 
-            <!-- Store -->
-            <android.support.v7.widget.CardView
-                style="@style/AppTheme.CardView"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/value_4dp"
-                android:layout_marginEnd="@dimen/value_8dp"
-                android:layout_marginStart="@dimen/value_8dp"
-                android:layout_marginTop="@dimen/value_4dp">
+                android:orientation="vertical"
+                android:paddingBottom="@dimen/value_4dp"
+                android:paddingTop="@dimen/value_4dp">
 
-                <include layout="@layout/home_store"/>
+                <!-- Store -->
+                <android.support.v7.widget.CardView
+                    style="@style/AppTheme.CardView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_4dp"
+                    android:layout_marginEnd="@dimen/value_8dp"
+                    android:layout_marginStart="@dimen/value_8dp"
+                    android:layout_marginTop="@dimen/value_4dp">
+
+                    <include layout="@layout/home_store"/>
 
 
-            </android.support.v7.widget.CardView>
+                </android.support.v7.widget.CardView>
 
-            <!-- Pending order -->
-            <android.support.v7.widget.CardView
-                style="@style/AppTheme.CardView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/value_4dp"
-                android:layout_marginEnd="@dimen/value_8dp"
-                android:layout_marginStart="@dimen/value_8dp"
-                android:layout_marginTop="@dimen/value_4dp">
+                <!-- Pending order -->
+                <android.support.v7.widget.CardView
+                    style="@style/AppTheme.CardView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_4dp"
+                    android:layout_marginEnd="@dimen/value_8dp"
+                    android:layout_marginStart="@dimen/value_8dp"
+                    android:layout_marginTop="@dimen/value_4dp">
 
-                <include layout="@layout/home_pending_order"/>
-            </android.support.v7.widget.CardView>
+                    <include layout="@layout/home_pending_order"/>
+                </android.support.v7.widget.CardView>
 
-            <!-- Loyalty -->
-            <android.support.v7.widget.CardView
-                android:id="@+id/home_loyalty"
-                style="@style/AppTheme.CardView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/value_4dp"
-                android:layout_marginEnd="@dimen/value_8dp"
-                android:layout_marginStart="@dimen/value_8dp"
-                android:layout_marginTop="@dimen/value_4dp"
-                android:visibility="gone"
-                tools:visibility="visible">
+                <!-- Loyalty -->
+                <android.support.v7.widget.CardView
+                    android:id="@+id/home_loyalty"
+                    style="@style/AppTheme.CardView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_4dp"
+                    android:layout_marginEnd="@dimen/value_8dp"
+                    android:layout_marginStart="@dimen/value_8dp"
+                    android:layout_marginTop="@dimen/value_4dp"
+                    android:visibility="gone"
+                    tools:visibility="visible">
 
-                <include layout="@layout/home_loyalty"/>
-            </android.support.v7.widget.CardView>
+                    <include layout="@layout/home_loyalty"/>
+                </android.support.v7.widget.CardView>
 
-            <android.support.v7.widget.CardView
-                android:id="@+id/home_no_loyalty"
-                style="@style/AppTheme.CardView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/value_4dp"
-                android:layout_marginEnd="@dimen/value_8dp"
-                android:layout_marginStart="@dimen/value_8dp"
-                android:layout_marginTop="@dimen/value_4dp"
-                android:visibility="gone"
-                tools:visibility="visible">
+                <android.support.v7.widget.CardView
+                    android:id="@+id/home_no_loyalty"
+                    style="@style/AppTheme.CardView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_4dp"
+                    android:layout_marginEnd="@dimen/value_8dp"
+                    android:layout_marginStart="@dimen/value_8dp"
+                    android:layout_marginTop="@dimen/value_4dp"
+                    android:visibility="gone"
+                    tools:visibility="visible">
 
-                <include layout="@layout/home_no_loyalty"/>
-            </android.support.v7.widget.CardView>
+                    <include layout="@layout/home_no_loyalty"/>
+                </android.support.v7.widget.CardView>
 
-            <!-- Shops -->
-            <android.support.v7.widget.CardView
-                android:id="@+id/home_shops"
-                style="@style/AppTheme.CardView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/value_4dp"
-                android:layout_marginEnd="@dimen/value_8dp"
-                android:layout_marginStart="@dimen/value_8dp"
-                android:layout_marginTop="@dimen/value_4dp">
+                <!-- Shops -->
+                <android.support.v7.widget.CardView
+                    android:id="@+id/home_shops"
+                    style="@style/AppTheme.CardView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_4dp"
+                    android:layout_marginEnd="@dimen/value_8dp"
+                    android:layout_marginStart="@dimen/value_8dp"
+                    android:layout_marginTop="@dimen/value_4dp">
 
-                <include layout="@layout/home_shops"/>
-            </android.support.v7.widget.CardView>
+                    <include layout="@layout/home_shops"/>
+                </android.support.v7.widget.CardView>
 
-            <!-- Prospectus -->
-            <android.support.v7.widget.CardView
-                style="@style/AppTheme.CardView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/value_4dp"
-                android:layout_marginEnd="@dimen/value_8dp"
-                android:layout_marginStart="@dimen/value_8dp"
-                android:layout_marginTop="@dimen/value_4dp">
+                <!-- Prospectus -->
+                <android.support.v7.widget.CardView
+                    style="@style/AppTheme.CardView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_4dp"
+                    android:layout_marginEnd="@dimen/value_8dp"
+                    android:layout_marginStart="@dimen/value_8dp"
+                    android:layout_marginTop="@dimen/value_4dp">
 
-                <include android:id="@+id/home_prospectuses"
-                         layout="@layout/home_prospectus"/>
-            </android.support.v7.widget.CardView>
-        </LinearLayout>
-    </ScrollView>
-
-</LinearLayout>
+                    <include
+                        android:id="@+id/home_prospectuses"
+                        layout="@layout/home_prospectus"/>
+                </android.support.v7.widget.CardView>
+            </LinearLayout>
+        </android.support.v4.widget.NestedScrollView>
+    </android.support.v4.widget.SwipeRefreshLayout>
+</android.support.design.widget.CoordinatorLayout>

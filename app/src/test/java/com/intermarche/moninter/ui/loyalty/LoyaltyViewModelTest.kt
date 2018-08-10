@@ -67,7 +67,7 @@ class LoyaltyViewModelTest {
     @Test
     fun should_get_an_empty_state_when_service_call_failed() {
         // When
-        viewModel.refreshData()
+        viewModel.refresh()
 
         // Then
         val emptyState = viewModel.emptyState.get()
@@ -86,7 +86,7 @@ class LoyaltyViewModelTest {
         given(accountService.getAccount("accountId")).willReturn(Single.just(onlineAccount))
         given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now), any())).willReturn(Single.just(loyaltyState))
 
-        viewModel.refreshData()
+        viewModel.refresh()
 
         assertThat(viewModel.nbVisits.get()).isEqualTo(2)
         assertThat(viewModel.updateDate.get()).isEqualTo("01/03/2017")
@@ -109,7 +109,7 @@ class LoyaltyViewModelTest {
 
 
         /* WHEN */
-        viewModel.refreshData()
+        viewModel.refresh()
 
         /* THEN */
         val reset = viewModel.reset.get()
@@ -130,7 +130,7 @@ class LoyaltyViewModelTest {
         BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), eq(false))).willReturn(Single.just(loyaltyState))
 
         /* WHEN */
-        viewModel.refreshData()
+        viewModel.refresh()
 
         /* THEN */
         assertThat(viewModel.reset.get()).isNull()
@@ -148,7 +148,7 @@ class LoyaltyViewModelTest {
         viewModel.listener = listener
 
         // When
-        viewModel.refreshData()
+        viewModel.refresh()
 
         // Then
         val emptyState = viewModel.emptyState.get()
@@ -165,7 +165,7 @@ class LoyaltyViewModelTest {
         given(userProfile.getAuthProfile()).willReturn(authProfile)
 
         // When
-        viewModel.refreshData()
+        viewModel.refresh()
 
         // Then
         val emptyState = viewModel.emptyState.get()
@@ -185,7 +185,7 @@ class LoyaltyViewModelTest {
         viewModel.listener = listener
 
         // When
-        viewModel.refreshData()
+        viewModel.refresh()
 
         // Then
         val emptyState = viewModel.emptyState.get()
@@ -221,7 +221,7 @@ class LoyaltyViewModelTest {
         viewModel.listener = listener
 
         // When
-        viewModel.refreshData()
+        viewModel.refresh()
 
         // Then
         val storeSummary = viewModel.storeSummary.get()
@@ -260,8 +260,8 @@ class LoyaltyViewModelTest {
         given(loyaltyRepository.getLoyaltyInfos(eq("number2"), any(), any(), any(), any())).willReturn(Single.just(loyaltyState2))
 
         // When 1
-        viewModel.refreshData()
-        viewModel.refreshData()
+        viewModel.refresh()
+        viewModel.refresh()
 
         // Then 2
         assertThat(viewModel.hasData.get()).isTrue()
@@ -367,6 +367,9 @@ class LoyaltyViewModelTest {
         assertThat(should3).isTrue()
     }
 
+    /* ****************************************
+     * Other rules (loyalty store, refresh, ...)
+     * ****************************************/
 
     @Test
     fun should_async_load_loyalty_store_when_not_present_in_local_storage() {
@@ -385,11 +388,28 @@ class LoyaltyViewModelTest {
         given(storeRepository.getStoreDetails(eq("storeId"), any())).willReturn(Single.just(store.copy()))
 
         // When
-        viewModel.refreshData()
+        viewModel.refresh()
         val storeSummary = viewModel.storeSummary.get()
 
         // Then
         assertThat(storeSummary).isNotNull()
+    }
+
+    @Test
+    fun should_forceLoad_when_force_refresh_data() {
+        // Given
+        val account = onlineAccount.copy(loyaltyCard = LoyaltyCard("12345", null))
+        given(userProfile.getAuthProfile()).willReturn(authProfile)
+        given(userProfile.getAccount()).willReturn(account)
+        given(accountService.getAccount(any())).willReturn(Single.just(onlineAccount))
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now()), any())).willReturn(Single.just(createLoyaltyState()))
+
+        // When
+        viewModel.refreshData(force = true)
+
+        // Then
+        verify(loyaltyRepository).getLoyaltyInfos(any(), any(), any(), any(now()), eq(true))
+        assertThat(viewModel.hasData.get()).isTrue()
     }
 
     /* *********************************************

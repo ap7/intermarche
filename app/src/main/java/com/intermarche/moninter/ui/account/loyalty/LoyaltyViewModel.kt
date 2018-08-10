@@ -110,7 +110,9 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
     private val compositeDisposable = CompositeDisposable()
 
     @OnLifecycleEvent(Lifecycle.Event.ON_RESUME)
-    fun refreshData() {
+    fun refresh() = refreshData(force = false)
+
+    fun refreshData(force: Boolean) {
         val localAccount = userProfile.getAccount()
         val accountId = userProfile.getAuthProfile()?.accountId
         if (localAccount == null || accountId == null) {
@@ -118,7 +120,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
             return
         }
 
-        accountService.getAccount(accountId).subscribeOn(ItmSchedulers.io())
+        compositeDisposable += accountService.getAccount(accountId).subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({ account ->
                                val loyaltyCard = account.loyaltyCard
@@ -126,7 +128,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
                                    account.isPro -> managePro()
                                    account.isLoyaltyPending -> manageLoyaltyPending(account)
                                    loyaltyCard == null -> manageNoLoyalty()
-                                   else -> manageLoyalty(account, loyaltyCard)
+                                   else -> manageLoyalty(account, loyaltyCard, force)
                                }
                            },
                            { t -> onError(t) })
@@ -147,14 +149,15 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
      * Base cases
      * *********************************************/
 
-    private fun manageLoyalty(account: Account, loyaltyCard: LoyaltyCard) {
-        if (hasData.get() && cardNumber.get() == loyaltyCard.cardNumber) return
+    private fun manageLoyalty(account: Account, loyaltyCard: LoyaltyCard, force: Boolean) {
+        if (!force && hasData.get() && cardNumber.get() == loyaltyCard.cardNumber) return
 
         compositeDisposable += loyaltyRepository.getLoyaltyInfos(
                 loyaltyNumber = loyaltyCard.cardNumber,
                 firstName = account.firstName!!,
                 lastName = account.lastName!!,
-                dateTime = ZonedDateTime.now()
+                dateTime = ZonedDateTime.now(),
+                forceLoad = force
         )
                 .doOnSubscribe { isLoading.set(true) }
                 .subscribeOn(ItmSchedulers.io())
@@ -217,7 +220,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         isLoading.set(false)
         hasData.set(false)
         emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), actions = listOf(
-                ActionViewModel(actionRes = R.string.retry, onClick = ::refreshData, isPrimary = false)
+                ActionViewModel(actionRes = R.string.retry, onClick = ::refresh, isPrimary = false)
         )))
     }
 

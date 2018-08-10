@@ -58,7 +58,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == DELETE_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            viewModel.refreshData()
+            viewModel.refreshData(force = true)
         }
     }
 

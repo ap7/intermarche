@@ -11,11 +11,11 @@ import timber.log.Timber
 class GetHomeShopsUseCase(private val shopRepository: ShopRepository,
                           private val storesManager: UserStoresManager) {
 
-    fun execute(): Observable<HomeShops> {
+    fun execute(force: Boolean = false): Observable<HomeShops> {
         return storesManager.observeStoreStatus()
                 .switchMapSingle {
                     when {
-                        it is StorePresent && it.store.eCommerceIsAvailable() -> shopRepository.getHomeShops(it.store.id)
+                        it is StorePresent && it.store.eCommerceIsAvailable() -> shopRepository.getHomeShops(it.store.id, forceLoad = force)
                         else -> Single.just(HomeShops(emptyList()))
                     }
                 }

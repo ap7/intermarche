@@ -23,6 +23,7 @@ import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.store.user.toStoreOrException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ext.rx.replayWhen
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.loading
@@ -34,8 +35,8 @@ import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
+import io.reactivex.subjects.PublishSubject
 import org.threeten.bp.ZonedDateTime
 
 class HomeViewModel(private val shoppingCart: ShoppingCart,
@@ -51,8 +52,9 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val syncAccountInteractor: SyncAccountInteractor,
                     private val androidResources: AndroidResources) {
 
-    private val prospectusesRetry = BehaviorSubject.createDefault(Unit)
-    private val shopsRetry = BehaviorSubject.createDefault(Unit)
+    private val prospectusesRetry = PublishSubject.create<Unit>()
+    private val shopsRetry = BehaviorSubject.createDefault(false)
+    private val nextSlotsRetry = PublishSubject.create<Unit>()
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
@@ -60,10 +62,11 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
 
     fun observeStore(): Observable<StoreStatus> = storesManager.observeStoreStatus()
 
-    fun observeProspectuses(): Observable<State<List<UiProspectus>>> = Observables.combineLatest(storesManager.observeStoreStatus(), prospectusesRetry)
-            .switchMap { (storeStatus, _) ->
+    fun observeProspectuses(): Observable<State<List<UiProspectus>>> = storesManager.observeStoreStatus()
+            .replayWhen(prospectusesRetry)
+            .switchMap { (storeStatus, force) ->
                 when (storeStatus) {
-                    is StorePresent -> prospectusRepository.getProspectuses(storeStatus.toStoreOrException().id)
+                    is StorePresent -> prospectusRepository.getProspectuses(storeStatus.toStoreOrException().id, force)
                             .subscribeOn(ItmSchedulers.io())
                             .map { list -> list.map { prospectus -> prospectus.toUiProspectus(androidResources) }.toState() }
                             .toObservable()
@@ -96,21 +99,22 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
 
 
     fun observeShops(): Observable<State<HomeShops>> {
-        return shopsRetry.flatMap {
-            getHomeShopsUseCase.execute()
+        return shopsRetry.flatMap { force ->
+            getHomeShopsUseCase.execute(force)
+                    .subscribeOn(ItmSchedulers.io())
                     .mapState()
-        }.subscribeOn(ItmSchedulers.io())
+        }
     }
 
-    fun observeStoreNextTimeSlot(): Single<NextTimeSlot> {
-        return storeNextTimeSlotInteractor.execute()
+    fun observeStoreNextTimeSlot(): Observable<Optional<NextTimeSlot>> {
+        return storeNextTimeSlotInteractor.execute(nextSlotsRetry)
     }
 
     fun observeLoyalty(): Single<LoyaltyState> {
         return if (!userProfile.containsAuthProfile()) {
             Single.just(LoyaltyState(null, NOT_CONNECTED))
         }
-        else {
+        else  {
             accountService.getAccount(userProfile.getAuthProfile()!!.accountId)
                     .flatMap { account ->
                         when {
@@ -127,11 +131,12 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     }
 
     val userFirstName: String?
-            get() = userProfile.getAccount()?.firstName
+        get() = userProfile.getAccount()?.firstName
 
     fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
 
     fun retryProspectusesLoad(): Unit = prospectusesRetry.onNext(Unit)
-    fun retryShopsLoad(): Unit = shopsRetry.onNext(Unit)
+    fun retryShopsLoad(): Unit = shopsRetry.onNext(true)
+    fun retryNextSlots(): Unit = nextSlotsRetry.onNext(Unit)
 
 }

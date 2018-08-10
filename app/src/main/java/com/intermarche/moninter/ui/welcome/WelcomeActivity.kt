@@ -14,7 +14,6 @@ import com.intermarche.moninter.ui.home.view.HomeActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
-import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -36,7 +35,7 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
     //================================================
 
     private val startShoppingButton by bindView<Button>(R.id.welcome_store_button)
-    private val signInButton by bindView<LoadingButton>(R.id.sign_in_button)
+    private val signInButton by bindView<Button>(R.id.sign_in_button)
 
     private val disposable = CompositeDisposable()
 
@@ -79,11 +78,6 @@ class WelcomeActivity : BaseActivity(R.layout.welcome_activity), SignInDialog.Ca
     override fun onPause() {
         super.onPause()
         disposable.clear()
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        signInButton.dispose()
     }
 
     //================================================

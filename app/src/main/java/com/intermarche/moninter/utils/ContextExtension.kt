@@ -184,16 +184,6 @@ val AppCompatActivity.retrieveSignInFragment: SignInDialog?
 
 fun Fragment.launchSignInActivity(authRequestCode: Int) {
     goTo(context.intentFor<ItmConnectActivity>(), authRequestCode)
-
-    /**
-     * Turned off legacy sign-in as the service doesn't exist anymore
-     * TODO Remove entry from feature flipping and refactor to clear related files
-     */
-    /*if (LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)) {
-        goTo(context.intentFor<ItmConnectActivity>(), authRequestCode)
-    } else {
-        goTo(context.intentFor<LegacySignInActivity>(), legacySignInRequestCode)
-    }*/
 }
 
 val Context.isLandscape

@@ -63,15 +63,6 @@ class NetworkModule {
     @Provides
     fun provideTokenProvider(authStateManager: AuthStateManager, authorizationService: AuthorizationService): TokenProvider {
         return ItmConnectTokenProvider(authStateManager, authorizationService)
-        /**
-         * Turned off legacy sign-in as the service doesn't exist anymore
-         * TODO Remove entry from feature flipping and refactor to clear related files
-         */
-        /*return if (LocalFeatureFlipping.isFeatureActivated(FeatureEnum.ITM_CONNECT)) {
-            ItmConnectTokenProvider(authStateManager, authorizationService)
-        } else {
-            OldAuthenticationTokenProvider(onlinePreferences)
-        }*/
     }
 
     @Provides

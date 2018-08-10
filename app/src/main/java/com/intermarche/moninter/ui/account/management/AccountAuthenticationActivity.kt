@@ -36,7 +36,6 @@ class AccountAuthenticationActivity : NavigableActivity(R.layout.authentication,
     // Fields
     //================================================
 
-    @Inject lateinit var viewModel: AccountAuthenticationViewModel
     @Inject override lateinit var tagManager: TagManager
 
     private val signInButton by bindView<Button>(R.id.sign_in_button)

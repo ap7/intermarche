@@ -35,16 +35,6 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.authentication,
     //TODO no tags are sent from here, useless dependency
     @Inject override lateinit var tagManager: TagManager
 
-    /**
-     * Refactor on [LoyaltyActivity] to handle it's own signed-in/signed-out state
-     * made setting result useless as the activity is not started for result anymore
-     *
-     * TODO Check whether the need to notify store updates is still needed and do it if it's not done elsewhere
-     *
-     * @Inject lateinit var viewModel: AccountAuthenticationViewModel
-     *
-     */
-
 
     private val singInButton by bindView<Button>(R.id.sign_in_button)
     private val registerButton by bindView<Button>(R.id.sign_up_button)
@@ -80,16 +70,6 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.authentication,
     }
 
     private fun notifySuccessfulSignInAndFinish() {
-        /**
-         * Refactor on [LoyaltyActivity] to handle it's own signed-in/signed-out state
-         * made setting result useless as the activity is not started for result anymore
-         *
-         * TODO Check whether the need to notify store updates is still needed and do it if it's not done elsewhere
-         *
-         * setResult(RESULT_OK, Intent().apply { putExtra(NEED_STORE_UPDATED_NOTIFICATION, viewModel.storeUpdated) })
-         *
-         */
-
         goTo(LoyaltyActivity.createIntent(this))
         finish()
     }

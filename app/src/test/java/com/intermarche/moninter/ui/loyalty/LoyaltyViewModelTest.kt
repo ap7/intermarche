@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.loyalty
 
 import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard

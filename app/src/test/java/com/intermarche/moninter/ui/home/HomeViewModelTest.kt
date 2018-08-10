@@ -345,7 +345,7 @@ class HomeViewModelTest {
         given(userProfile.hasLoyaltyCard()).willReturn(true)
 
         given(accountService.getAccount("accountId")).willReturn(Single.just(Data.baseAccount.copy(loyaltyCard = LoyaltyCard("123", "012345"))))
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any())).willReturn(Single.just(LoyaltyState(null, OK)))
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any())).willReturn(Single.just(LoyaltyState(null, OK)))
 
         viewModel.observeLoyalty()
                 .test()

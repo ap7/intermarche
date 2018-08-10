@@ -1,8 +1,7 @@
 package com.intermarche.moninter.ui.account.signup
 
-import android.app.Activity
-import android.content.Intent
 import android.os.Bundle
+import android.support.design.widget.Snackbar
 import android.support.v7.app.AlertDialog
 import android.view.View
 import android.view.ViewGroup
@@ -17,28 +16,30 @@ import com.intermarche.moninter.tools.analytics.sendFirstSignUpCredentialsViewTa
 import com.intermarche.moninter.tools.analytics.sendFirstValidSignUpCredentialsViewTag
 import com.intermarche.moninter.tools.analytics.sendSignUpCredentialsViewTag
 import com.intermarche.moninter.tools.analytics.sendValidSignUpCredentialsViewTag
+import com.intermarche.moninter.ui.home.view.HomeActivity
+import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.shared.views.form.Field.EmailField
 import com.intermarche.moninter.ui.shared.views.form.Field.PasswordField
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
-import com.intermarche.moninter.ui.account.signin.LegacySignInActivity
-import com.intermarche.moninter.ui.home.view.HomeActivity
-import com.intermarche.moninter.ui.shared.views.StoreInfoViewManager
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getColorCompat
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.launchSignInFragment
 import com.intermarche.moninter.utils.rootView
 import com.intermarche.moninter.utils.tint
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 
-abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signup_email_activity) {
+abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signup_email_activity), SignInDialog.Callbacks {
 
     companion object {
         private const val SIGN_IN_REQUEST_CODE = 1001
@@ -103,9 +104,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
             attemptSubmit()
         }
         findViewById<View>(R.id.signup_email_later_button).setOnClickListener {
-            injector.releaseSignUpComponent()
-            goTo(HomeActivity.createIntent(this))
-            finish()
+            goHomeAndFinish()
         }
         storeChange.apply {
             compoundDrawables[1].tint(getColorCompat(R.color.accent))
@@ -121,14 +120,6 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(this::storeObtained)
         tagManager.apply { if (isFirstStartup) sendFirstSignUpCredentialsViewTag() else sendSignUpCredentialsViewTag() }
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (requestCode == SIGN_IN_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            injector.releaseSignUpComponent()
-            goTo(HomeActivity.createIntent(this@SignUpCredentialsBaseActivity))
-            finish()
-        }
     }
 
     override fun onBackPressed() {
@@ -179,6 +170,12 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
         }
     }
 
+    private fun goHomeAndFinish() {
+        injector.releaseSignUpComponent()
+        goTo(HomeActivity.createIntent(this@SignUpCredentialsBaseActivity))
+        finish()
+    }
+
     private fun handleError(t: Throwable) {
         when (t) {
             is EmailAlreadyExistException -> {
@@ -187,7 +184,7 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
                     setMessage(R.string.signup_email_error_dialog_already_exist_message)
                     setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ ->
                         dialog.dismiss()
-                        goTo(LegacySignInActivity.createIntent(this@SignUpCredentialsBaseActivity), SIGN_IN_REQUEST_CODE)
+                        launchSignInFragment()
                     }
                 }
                 if (isFirstStartup) tagManager.sendExistingSignUpCredentialsViewTag()
@@ -215,4 +212,17 @@ abstract class SignUpCredentialsBaseActivity : SignUpFlowActivity(R.layout.signu
             }
         }
     }
+
+    //================================================
+    // SignInFragment Callbacks
+    //================================================
+
+    override fun onSignInSuccess() {
+        goHomeAndFinish()
+    }
+
+    override fun onSignInFailure() {
+        displaySnackbar(R.string.signin_email_error_dialog_unknown_msg, Snackbar.LENGTH_LONG)
+    }
+
 }

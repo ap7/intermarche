@@ -1,30 +1,18 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.app.Activity
-import android.content.Intent
 import android.os.Bundle
-import android.support.design.widget.Snackbar
 import android.view.View
-import android.widget.LinearLayout
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.layout
-import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.analytics.TagManager
-import com.intermarche.moninter.tools.analytics.sendAccountAuthenticationTouchTag
-import com.intermarche.moninter.tools.analytics.sendAccountAuthenticationViewTag
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.signup.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.onboarding.OnboardingActivity
 import com.intermarche.moninter.ui.openCustomTab
-import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.launchSignInActivity
-import com.intermarche.moninter.utils.toast
 import javax.inject.Inject
 
 

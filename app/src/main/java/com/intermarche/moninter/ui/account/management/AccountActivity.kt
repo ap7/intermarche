@@ -69,12 +69,9 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
     private val disposable = CompositeDisposable()
 
-    @Inject
-    lateinit var viewModel: AccountViewModel
-    @Inject
-    override lateinit var tagManager: TagManager
-    @Inject
-    lateinit var authConfig: AppAuthConfiguration
+    @Inject lateinit var viewModel: AccountViewModel
+    @Inject override lateinit var tagManager: TagManager
+    @Inject lateinit var authConfig: AppAuthConfiguration
 
     private lateinit var customTabsLogoutHelper: CustomTabsLogoutHelper
 
@@ -112,7 +109,7 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({},
-                        { Timber.w(it, "Failed to sync account") })
+                           { Timber.w(it, "Failed to sync account") })
 
         disposable += viewModel.observeStoreStatus()
                 .subscribeOn(ItmSchedulers.io())
@@ -161,15 +158,15 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
 
     private fun initCustomTabsForLogout() {
         customTabsLogoutHelper = CustomTabsLogoutHelper(this,
-                viewModel.getEndSessionUrl(),
-                {
-                    goTo(createIntent(this@AccountActivity))
-                },
-                {
-                    goTo(createIntent(this@AccountActivity))
-                    displaySnackbar(R.string.error_ws, Snackbar.LENGTH_LONG)
-                },
-                BrowserSelector.select(this, authConfig.browserMatcher)?.packageName)
+                                                        viewModel.getEndSessionUrl(),
+                                                        {
+                                                            goTo(createIntent(this@AccountActivity))
+                                                        },
+                                                        {
+                                                            goTo(createIntent(this@AccountActivity))
+                                                            displaySnackbar(R.string.error_ws, Snackbar.LENGTH_LONG)
+                                                        },
+                                                        BrowserSelector.select(this, authConfig.browserMatcher)?.packageName)
     }
 
     private fun showSignOutDialog() {
@@ -193,13 +190,13 @@ class AccountActivity : NavigableActivity(R.layout.account_activity, Type.ACCOUN
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                    customTabsLogoutHelper.startCustomTabsForLogout(this)
-                    finish()
-                },
-                        { error ->
-                            Timber.w(error)
-                            finish()
-                        })
+                               customTabsLogoutHelper.startCustomTabsForLogout(this)
+                               finish()
+                           },
+                           { error ->
+                               Timber.w(error)
+                               finish()
+                           })
     }
 }
 

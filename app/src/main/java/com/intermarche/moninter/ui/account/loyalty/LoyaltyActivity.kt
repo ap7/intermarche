@@ -9,7 +9,7 @@ import android.view.Menu
 import android.view.MenuItem
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
-import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
@@ -42,7 +42,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
 
     @Inject override lateinit var tagManager: TagManager
     @Inject lateinit var viewModelFactory: LoyaltyViewModelFactory
-    @Inject lateinit var userProfile: UserProfile
+    @Inject lateinit var userSession: UserSession
     @Inject lateinit var urlEnvConfig: UrlEnvConfig
 
     lateinit var viewModel: LoyaltyViewModel
@@ -82,7 +82,7 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     }
 
     private fun forkWhenNotAuthenticated(): Boolean {
-        if (!userProfile.containsAccount()) {
+        if (!userSession.isSignedIn()) {
             // Route to authentication activity when no account exists
             startActivity(LoyaltyAuthenticationActivity.createIntent(this))
             finish()

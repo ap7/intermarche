@@ -6,10 +6,6 @@
             android:checkable="true"
             android:title="@string/feature_flipping_cart"/>
         <item
-            android:id="@+id/feature_itm_connect"
-            android:checkable="true"
-            android:title="@string/feature_flipping_itm_connect"/>
-        <item
             android:id="@+id/feature_at_debugger"
             android:checkable="true"
             android:title="@string/feature_flipping_at_debugger"/>

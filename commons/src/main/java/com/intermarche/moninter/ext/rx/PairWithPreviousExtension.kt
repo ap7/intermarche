@@ -2,14 +2,13 @@ package com.intermarche.moninter.ext.rx
 
 import io.reactivex.Observable
 
-fun <T> Observable<T>.pairWithPrevious(): Observable<StreamPair<T>> = scan(StreamPair.Initial(),
-                                                                           { oldPair, new ->
-                                                                               when {
-                                                                                   oldPair.isInitial -> StreamPair.First(new)
-                                                                                   oldPair.isFirst -> StreamPair.Valid(oldPair.asFirst().value, new)
-                                                                                   else -> StreamPair.Valid(oldPair.asValid().new, new)
-                                                                               }
-                                                                           })
+fun <T> Observable<T>.pairWithPrevious(): Observable<StreamPair<T>> = scan(StreamPair.Initial()) { oldPair, new ->
+    when {
+        oldPair.isInitial -> StreamPair.First(new)
+        oldPair.isFirst -> StreamPair.Valid(oldPair.asFirst().value, new)
+        else -> StreamPair.Valid(oldPair.asValid().new, new)
+    }
+}
 
 sealed class StreamPair<T>(val isInitial: Boolean = false,
                            val isFirst: Boolean = false,

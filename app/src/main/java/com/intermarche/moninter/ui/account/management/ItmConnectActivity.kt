@@ -83,15 +83,14 @@ class ItmConnectActivity : AppCompatActivity() {
 
         if (authorizationResponse != null) {
             itmConnectProvider.authorizationService.performTokenRequest(
-                    authorizationResponse.createTokenExchangeRequest(),
-                    { tokenResponse, tokenAuthorizationException ->
+                    authorizationResponse.createTokenExchangeRequest()) { tokenResponse, tokenAuthorizationException ->
 
-                        itmConnectProvider.authStateManager.updateAfterTokenResponse(tokenResponse, tokenAuthorizationException)
-                        if (tokenResponse != null) {
-                            itmConnectProvider.authStateManager.replace(itmConnectProvider.authStateManager.currentState)
-                            loadUserInfo()
-                        }
-                    })
+                itmConnectProvider.authStateManager.updateAfterTokenResponse(tokenResponse, tokenAuthorizationException)
+                if (tokenResponse != null) {
+                    itmConnectProvider.authStateManager.replace(itmConnectProvider.authStateManager.currentState)
+                    loadUserInfo()
+                }
+            }
         } else {
             finishWithResult(Activity.RESULT_CANCELED)
         }

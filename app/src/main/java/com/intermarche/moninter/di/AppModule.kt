@@ -90,7 +90,6 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
-import com.intermarche.moninter.ui.account.management.AccountAuthenticationViewModel
 import com.intermarche.moninter.ui.account.management.AccountBetaQuestionsViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountViewModel
@@ -460,11 +459,6 @@ class AppModule(private val application: Application) {
                                   lifeCycleSyncer: AppLifecycleSyncer,
                                   urlEnvConfig: UrlEnvConfig): ItmConnectProvider {
         return ItmConnectProvider(authStateManager, authorizationService, syncAccountService, lifeCycleSyncer, urlEnvConfig)
-    }
-
-    @Provides
-    fun provideAccountAuthenticationViewModel(storesManager: UserStoresManager): AccountAuthenticationViewModel {
-        return AccountAuthenticationViewModel(storesManager)
     }
 
     @Provides

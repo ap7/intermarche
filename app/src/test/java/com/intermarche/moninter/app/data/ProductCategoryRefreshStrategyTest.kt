@@ -1,24 +1,30 @@
 package com.intermarche.moninter.app.data
 
+import com.google.common.truth.Truth.assertThat
+import com.intermarche.moninter.data.network.NotModifiedException
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
+import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.then
 import io.reactivex.Completable
 import io.reactivex.Observable
+import io.reactivex.subjects.BehaviorSubject
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.times
 import org.mockito.junit.MockitoJUnitRunner
+import java.util.concurrent.atomic.AtomicInteger
 
 @RunWith(MockitoJUnitRunner::class)
 class ProductCategoryRefreshStrategyTest {
@@ -47,6 +53,73 @@ class ProductCategoryRefreshStrategyTest {
 
         // Then
         then(repository).should(times(4)).refresh(any())
+    }
+
+    @Test
+    fun should_not_retry_when_error_is_NotModified() {
+        // Given
+        val calls = AtomicInteger(0)
+        val storeStatus = BehaviorSubject.createDefault<StoreStatus>(StorePresent(store))
+        given(storesManager.observeStoreStatus()).willReturn(storeStatus)
+        given(repository.refresh(any()))
+                .willReturn(
+                        Completable.create { emitter ->
+                            calls.incrementAndGet()
+                            emitter.onError(NotModifiedException())
+                        }
+                )
+
+        // When
+        ProductCategoryRefreshStrategy(repository, storesManager).refreshProductCategories()
+
+        // Then
+        then(repository).should(once()).refresh(any())
+        assertThat(calls.get()).isEqualTo(1)
+    }
+
+    @Test
+    fun should_retry_when_error_is_something_else() {
+        // Given
+        val calls = AtomicInteger(0)
+        val storeStatus = BehaviorSubject.createDefault<StoreStatus>(StorePresent(store))
+        given(storesManager.observeStoreStatus()).willReturn(storeStatus)
+        given(repository.refresh(any()))
+                .willReturn(
+                        Completable.create { emitter ->
+                            calls.incrementAndGet()
+                            emitter.onError(RuntimeException("Test error"))
+                        }
+                )
+
+        // When
+        ProductCategoryRefreshStrategy(repository, storesManager).refreshProductCategories()
+
+        // Then
+        assertThat(calls.get()).isEqualTo(4)
+    }
+
+    @Test
+    fun should_stop_retrying_when_call_succeeds_at_last() {
+        // Given
+        val calls = AtomicInteger(0)
+        val storeStatus = BehaviorSubject.createDefault<StoreStatus>(StorePresent(store))
+        given(storesManager.observeStoreStatus()).willReturn(storeStatus)
+        given(repository.refresh(any()))
+                .willReturn(
+                        Completable.create { emitter ->
+                            if (calls.incrementAndGet() > 1) {
+                                emitter.onComplete()
+                            } else {
+                                emitter.onError(RuntimeException("Test error"))
+                            }
+                        }
+                )
+
+        // When
+        ProductCategoryRefreshStrategy(repository, storesManager).refreshProductCategories()
+
+        // Then
+        assertThat(calls.get()).isEqualTo(2)
     }
 }
 

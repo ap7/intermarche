@@ -68,6 +68,7 @@ class MonInterApplication : BuildTypeApplication() {
 
         fun tearDown() {
             tagTasks.tearDown()
+            productCategoryRefreshStrategy.tearDown()
         }
     }
 

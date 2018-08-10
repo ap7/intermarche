@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.home
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -13,6 +12,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.add
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.INELIGIBLE
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NO_LOYALTY
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
@@ -30,7 +30,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.Data
-import com.intermarche.moninter.ui.account.Data.loyaltyState
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.utils.any
@@ -340,6 +339,7 @@ class HomeViewModelTest {
 
     @Test
     fun should_observe_loyalty_status_ok() {
+        // Given
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
         given(userProfile.containsAuthProfile()).willReturn(true)
         given(userProfile.hasLoyaltyCard()).willReturn(true)
@@ -347,6 +347,7 @@ class HomeViewModelTest {
         given(accountService.getAccount("accountId")).willReturn(Single.just(Data.baseAccount.copy(loyaltyCard = LoyaltyCard("123", "012345"))))
         given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any())).willReturn(Single.just(LoyaltyState(null, OK)))
 
+        // When
         viewModel.observeLoyalty()
                 .test()
                 // Then
@@ -356,10 +357,12 @@ class HomeViewModelTest {
 
     @Test
     fun should_observe_loyalty_status_no_loyalty_without_loyalty_card() {
+        // Given
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
         given(userProfile.containsAuthProfile()).willReturn(true)
-        given(userProfile.hasLoyaltyCard()).willReturn(false)
+        given(accountService.getAccount("accountId")).willReturn(Single.just(Data.baseAccount))
 
+        // When
         viewModel.observeLoyalty()
                 .test()
                 // Then
@@ -376,5 +379,21 @@ class HomeViewModelTest {
                 // Then
                 .assertComplete()
                 .assertValue{ loyaltyState -> loyaltyState.status == NOT_CONNECTED}
+    }
+
+    @Test
+    fun should_observe_loyalty_status_ineligible_for_pro() {
+        // Given
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
+        given(userProfile.containsAuthProfile()).willReturn(true)
+
+        given(accountService.getAccount("accountId")).willReturn(Single.just(Data.baseAccount.copy(isPro = true)))
+
+        // When
+        viewModel.observeLoyalty()
+                .test()
+                // Then
+                .assertComplete()
+                .assertValue{ loyaltyState -> loyaltyState.status == INELIGIBLE}
     }
 }

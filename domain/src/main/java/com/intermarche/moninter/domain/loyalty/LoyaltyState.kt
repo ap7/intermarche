@@ -26,7 +26,7 @@ data class LoyaltyState(val infos: Infos?,
     )
 
     enum class Status {
-        OK, CANCELED, NO_LOYALTY, NOT_CONNECTED
+        OK, CANCELED, NO_LOYALTY, NOT_CONNECTED, INELIGIBLE
     }
 }
 

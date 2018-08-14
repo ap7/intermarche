@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.cart.ObservableShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartModel
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.ECommerceService
@@ -215,6 +216,26 @@ class ProductDetailsViewModelTest {
         assertThat(nutritionFacts).isNull()
         assertThat(productInfo).isNull()
 
+    }
+
+    @Test
+    fun should_product_have_collector() {
+        //given
+        val collector = Product.Collector("label", "url", 2)
+
+        val product = product.copy(collector = collector)
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product)
+        //Then
+        assertThat(viewModel.hasCollector).isTrue()
+    }
+
+    @Test
+    fun should_not_have_collector() {
+        //given
+        val product = product.copy(collector = null)
+        val viewModel = ProductDetailsViewModel(storesManager, shoppingCart, productDetailsInteractor, product)
+        //Then
+        assertThat(viewModel.hasCollector).isFalse()
     }
 
     /* ****************************************

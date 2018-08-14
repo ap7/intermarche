@@ -62,6 +62,8 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
 
     private var listener: ProductClickListener? = null
 
+    var hasCollector: Boolean = false
+
     var quantity: Int by Delegates.observable(0) { _, old, new ->
         (tag as Model).apply {
             quantityTextView.text = quantityLabel
@@ -107,6 +109,8 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 }
             } ?: volumeTextView.hide()
             volumeTextView.transitionName = transitionName(model, R.string.shared_elt_volume)
+
+            hasCollector = setCollector(model)
 
             originPriceTextView.apply {
                 priceOrigin?.let {
@@ -156,29 +160,27 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 }
             }
             setPictogramsView(model)
-            setCollector(model)
         }
     }
 
-    private fun setCollector(model: ProductCellLayout.Model) {
-        model.apply {
-            collectorViewModel?.let {
-                if (it.isCollector) {
-                    collectorContainer.apply {
-                        transitionName = transitionName(model, R.string.shared_elt_collector)
-                        show()
-                    }
-                    collectorPointNbr.text = resources.getString(R.string.search_product_collector_count, it.pointNumber[0])
-                    collectorLabel.text = it.label
-                    collectorIcon.apply {
-                        collectorViewModel.imageUrl.let { url -> loadUrl(url) }
-                    }
-                } else collectorContainer.apply { go() }
+    /**
+     * Setup collector view
+     *
+     * @return hasCollector : Whether product has a collector or not
+     */
+    private fun setCollector(model: ProductCellLayout.Model): Boolean {
+        val hasCollector = model.collectorViewModel?.let {
+            collectorContainer.apply {
+                transitionName = transitionName(model, R.string.shared_elt_collector)
+                show()
+            }
+            collectorPointNbr.text = resources.getString(R.string.search_product_collector_count, it.pointNumber[0])
+            collectorLabel.text = it.label
+            collectorIcon.loadUrl(it.imageUrl)
+            true
 
-            } ?: collectorContainer.apply { go() }
-
-        }
-
+        } ?: collectorContainer.go().let { false }
+        return hasCollector
     }
 
     private fun transitionName(model: Model, resId: Int) = "${this.resources.getString(resId)}_${model.product.ean13}"
@@ -189,7 +191,7 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
         descriptionTextView.maxLines = 2
         pictogramsGroupView.go()
         TransitionManager.beginDelayedTransition(this)
-        updateConstraintSet(isExpanded = false).applyTo(this)
+        updateConstraintSet(isExpanded = false, hasCollector = hasCollector).applyTo(this)
     }
 
     private fun expand() {
@@ -206,10 +208,10 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
             show()
         }
         TransitionManager.beginDelayedTransition(this)
-        updateConstraintSet(isExpanded = true).applyTo(this)
+        updateConstraintSet(isExpanded = true, hasCollector = hasCollector).applyTo(this)
     }
 
-    private fun updateConstraintSet(isExpanded: Boolean): ConstraintSet {
+    private fun updateConstraintSet(isExpanded: Boolean, hasCollector: Boolean): ConstraintSet {
         return when (isExpanded) {
             true -> ConstraintSet().apply {
                 clone(this@ProductCellLayout)
@@ -217,8 +219,10 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 setGuidelineBegin(R.id.search_result_cell_image_hor_guideline, resources.getDimensionPixelSize(dimen.product_cell_image_expanded_height))
 
                 clear(R.id.search_result_cell_benefit, ConstraintSet.BOTTOM)
-                connect(R.id.search_result_cell_benefit, ConstraintSet.TOP, R.id.search_result_cell_image, ConstraintSet.BOTTOM, resources.getDimensionPixelSize(dimen.value_16dp))
-                connect(R.id.search_result_cell_benefit, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START, resources.getDimensionPixelSize(dimen.value_8dp))
+                connect(R.id.search_result_cell_benefit, ConstraintSet.TOP, R.id.search_result_cell_image,
+                        ConstraintSet.BOTTOM, resources.getDimensionPixelSize(dimen.value_16dp))
+                connect(R.id.search_result_cell_benefit, ConstraintSet.START, ConstraintSet.PARENT_ID,
+                        ConstraintSet.START, resources.getDimensionPixelSize(dimen.value_8dp))
             }
             false -> ConstraintSet().apply {
                 clone(this@ProductCellLayout)
@@ -226,10 +230,20 @@ class ProductCellLayout(context: Context, attrs: AttributeSet? = null) : Constra
                 setGuidelineBegin(R.id.search_result_cell_image_ver_guideline, resources.getDimensionPixelSize(R.dimen.product_cell_image_normal_width))
                 setGuidelineBegin(R.id.search_result_cell_image_hor_guideline, resources.getDimensionPixelSize(R.dimen.product_cell_image_normal_height))
 
-                clear(R.id.search_result_cell_benefit, ConstraintSet.END)
-                setMargin(R.id.search_result_cell_benefit, ConstraintSet.TOP, 0)
-                connect(R.id.search_result_cell_benefit, ConstraintSet.BOTTOM, R.id.search_result_cell_image_hor_guideline, ConstraintSet.BOTTOM)
+                clear(R.id.search_result_cell_benefit, ConstraintSet.TOP)
                 connect(R.id.search_result_cell_benefit, ConstraintSet.START, R.id.search_result_cell_conditioning, ConstraintSet.START, 0)
+
+                if (hasCollector) {
+                    clear(R.id.search_result_cell_benefit, ConstraintSet.BOTTOM)
+                    connect(R.id.search_result_cell_benefit, ConstraintSet.TOP, R.id.search_result_cell_collector,
+                            ConstraintSet.BOTTOM, resources.getDimensionPixelSize(dimen.value_8dp))
+                    setMargin(R.id.search_result_cell_benefit, ConstraintSet.TOP, resources.getDimensionPixelSize(dimen.value_8dp))
+                } else {
+                    setMargin(R.id.search_result_cell_benefit, ConstraintSet.TOP, 0)
+                    connect(R.id.search_result_cell_benefit, ConstraintSet.BOTTOM, R.id.search_result_cell_image_hor_guideline, ConstraintSet.BOTTOM)
+
+                }
+
             }
         }
     }

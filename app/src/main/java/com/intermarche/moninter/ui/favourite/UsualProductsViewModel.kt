@@ -37,7 +37,6 @@ import com.intermarche.moninter.ui.cart.toUiUniverse
 import com.intermarche.moninter.ui.shared.logic.observeSearchAvailability
 import com.intermarche.moninter.ui.shared.logic.observeShoppingCartForToolbar
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
-import com.intermarche.moninter.ui.shared.viewmodel.CollectorViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
@@ -308,7 +307,6 @@ class UsualProductTutorialViewModel(private val onDismissListener: () -> Unit, o
     fun onDismiss() = onDismissListener()
 }
 
-@Suppress("UNUSED_PARAMETER")
 class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
                             val listener: UsualProductsViewModel.UsualProductsListener?,
                             val isExpanded: ObservableBoolean,
@@ -337,9 +335,8 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
     val urlPicto1 = if (cellModel.pictogramsToQuickView.size > 0) cellModel.pictogramsToQuickView[0].imageUrl else ""
     val urlPicto2 = if (cellModel.pictogramsToQuickView.size > 1) cellModel.pictogramsToQuickView[1].imageUrl else ""
     val urlPicto3 = if (cellModel.pictogramsToQuickView.size > 2) cellModel.pictogramsToQuickView[2].imageUrl else ""
-    var hasPictogramsShown = ObservableBoolean(!urlPicto1.equals("") && isExpanded.get())
-    val hasCollector = cellModel.product.collector != null
-    val collectorViewModel: CollectorViewModel? = cellModel.collectorViewModel
+    var hasPictogramsShown = ObservableBoolean(urlPicto1 != "" && isExpanded.get())
+    val hasCollector = cellModel.collectorViewModel != null
 
     fun onShoppingCartQuantityClick(view: View? = null) {
         listener?.onShoppingCartQuantityClick(cellModel)
@@ -359,7 +356,7 @@ class UsualProductViewModel(val cellModel: ProductCellLayout.Model,
             isExpanded.set(true)
         }
         isBenefitDescriptionVisible.set(!cellModel.benefitDescription.isNullOrBlank())
-        hasPictogramsShown.set(!urlPicto1.equals(""))
+        hasPictogramsShown.set(urlPicto1 != "")
     }
 
 

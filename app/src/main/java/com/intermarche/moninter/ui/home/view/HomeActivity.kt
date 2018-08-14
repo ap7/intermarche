@@ -34,12 +34,13 @@ import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
-import io.reactivex.Single
+import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
 import timber.log.Timber
@@ -173,9 +174,9 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         val pendingOrdersMaybe = viewModel.observePendingOrders()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
-                .onErrorResumeNext {
+                .onErrorReturn {
                     Timber.e(it)
-                    Single.just(Optional())
+                    empty()
                 }
 
         val loyaltyMaybe = viewModel.observeLoyalty()
@@ -186,12 +187,12 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                     LoyaltyState(null, NOT_CONNECTED)
                 }
 
-        disposables += Single.zip(pendingOrdersMaybe,
-                                  loyaltyMaybe,
-                                  BiFunction { uiPendingOrder: Optional<UiPendingOrder>, loyaltyState: LoyaltyState? ->
-                                      if (uiPendingOrder.isPresent) pendingOrderViewManager.bindOrder(uiPendingOrder.get()) else pendingOrderViewManager.hide()
-                                      loyaltyViewManager.bindLoyalty(viewModel.userFirstName, !uiPendingOrder.isPresent, loyaltyState)
-                                  }
+        disposables += Observable.zip(pendingOrdersMaybe,
+                                      loyaltyMaybe,
+                                      BiFunction { uiPendingOrder: Optional<UiPendingOrder>, loyaltyState: LoyaltyState? ->
+                                          if (uiPendingOrder.isPresent) pendingOrderViewManager.bindOrder(uiPendingOrder.get()) else pendingOrderViewManager.hide()
+                                          loyaltyViewManager.bindLoyalty(viewModel.userFirstName, !uiPendingOrder.isPresent, loyaltyState)
+                                      }
         ).subscribe()
 
         disposables += viewModel.observeShops()
@@ -237,6 +238,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
             retryProspectusesLoad()
             retryShopsLoad()
             retryNextSlots()
+            retryLoyalty()
+            retryPendingOrders()
         }
         swipeRefresh.isRefreshing = false
     }

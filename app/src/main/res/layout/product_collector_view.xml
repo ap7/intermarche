@@ -13,27 +13,31 @@
             type="com.intermarche.moninter.ui.shared.viewmodel.CollectorViewModel"/>
 
         <variable
+            name="hasCollector"
+            type="Boolean"/>
+
+        <variable
             name="transitionName"
             type="String"/>
     </data>
 
     <LinearLayout
         android:id="@+id/product_collector"
-        visible="@{model.isCollector}"
+        visible="@{hasCollector}"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/product_collector_height"
         android:background="@drawable/product_collector_shape"
         android:orientation="horizontal"
-        android:transitionName="@{transitionName}"
-        android:transitionGroup="true">
+        android:transitionGroup="true"
+        android:transitionName="@{transitionName}">
 
         <!-- Product Image-->
         <ImageView
             android:id="@+id/product_collector_icon"
             imageUrl="@{model.imageUrl}"
-            android:contentDescription="@{model.label}"
             android:layout_width="@dimen/product_collector_image_width"
             android:layout_height="@dimen/product_collector_image_height"
+            android:contentDescription="@{model.label}"
             tools:src="@drawable/ic_product_no_visual"/>
 
         <!-- Volume -->

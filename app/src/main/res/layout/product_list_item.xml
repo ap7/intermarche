@@ -94,8 +94,8 @@
         android:id="@+id/search_result_cell_collector"
         layout="@layout/product_collector_view"
         android:layout_width="wrap_content"
-        android:layout_marginTop="@dimen/value_8dp"
         android:layout_height="@dimen/value_24dp"
+        android:layout_marginTop="@dimen/value_8dp"
         android:visibility="visible"
         app:layout_constraintStart_toStartOf="@id/search_result_cell_conditioning"
         app:layout_constraintTop_toBottomOf="@id/search_result_cell_conditioning"/>
@@ -112,8 +112,8 @@
         android:id="@+id/search_result_cell_picto1"
         android:layout_width="30dp"
         android:layout_height="30dp"
-        android:contentDescription="@null"
         android:layout_marginTop="@dimen/value_8dp"
+        android:contentDescription="@null"
         app:layout_constraintHorizontal_chainStyle="packed"
         app:layout_constraintStart_toStartOf="@id/search_result_cell_conditioning"
         app:layout_constraintTop_toBottomOf="@id/search_result_cell_collector"
@@ -151,9 +151,10 @@
         style="@style/AppTheme.Benefit"
         layout="@layout/benefit_view"
         android:visibility="gone"
-        tools:visibility="gone"
-        tools:layout_constraintBottom_toBottomOf="@id/search_result_cell_image_hor_guideline"
-        tools:layout_constraintStart_toStartOf="@id/search_result_cell_collector"/>
+        app:layout_constraintStart_toStartOf="@id/search_result_cell_collector"
+        app:layout_constraintTop_toBottomOf="@id/search_result_cell_picto1"
+        tools:layout_marginTop="@dimen/value_8dp"
+        tools:visibility="visible"/>
 
 
     <!-- PRICE -->
@@ -188,7 +189,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="end"
-        app:layout_constraintBottom_toTopOf="@id/search_result_cell_benefit_description"
+        app:layout_constraintBottom_toBottomOf="@id/search_result_cell_cart_button"
         app:layout_constraintEnd_toEndOf="@id/search_result_cell_price"
         tools:text="36,00 €/Kg"/>
 
@@ -220,7 +221,7 @@
         android:gravity="center"
         android:padding="@dimen/value_4dp"
         android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@id/search_result_cell_benefit_description"
+        app:layout_constraintBottom_toBottomOf="@id/search_result_cell_cart_button"
         app:layout_constraintEnd_toEndOf="parent"
         tools:text="10"
         tools:visibility="visible"
@@ -239,7 +240,7 @@
         app:layout_constraintStart_toStartOf="@id/search_result_cell_description"
         app:layout_constraintTop_toBottomOf="@id/search_result_cell_collector"
         app:layout_constraintTop_toTopOf="@id/search_result_cell_cart_button"
-        tools:visibility="visible"/>
+        tools:visibility="gone"/>
 
 
     <!-- PROMO DESCRIPTION -->

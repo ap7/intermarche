@@ -55,6 +55,8 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     private val prospectusesRetry = PublishSubject.create<Unit>()
     private val shopsRetry = BehaviorSubject.create<Boolean>()
     private val nextSlotsRetry = PublishSubject.create<Unit>()
+    private val loyaltyRetry = BehaviorSubject.create<Boolean>()
+    private val pendingOrdersRetry = BehaviorSubject.createDefault(Unit)
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
 
@@ -76,25 +78,27 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                 }
             }
 
-    fun observePendingOrders(): Single<Optional<UiPendingOrder>> {
-        return Single.create<Boolean> { emitter -> emitter.onSuccess(userSession.isSignedIn()) }
-                .flatMap { userIsSignedIn ->
-                    when {
-                        userIsSignedIn -> orderPlacedRepository.placedOrders(accountId = userProfile.getAuthProfile()!!.accountId,
-                                                                             withOnGoing = true,
-                                                                             withProductDetails = true,
-                                                                             withStoreDetails = true,
-                                                                             resultCount = 10)
-                                .flatMap { orderList ->
-                                    orderList.nearestPickupTimeOrder()?.let { order ->
-                                        Single.create<Optional<UiPendingOrder>> {
-                                            it.onSuccess(Optional(order.toUiPendingOrder(androidResources, userProfile.getAccount()?.firstName)))
-                                        }
-                                    } ?: Single.create<Optional<UiPendingOrder>> { it.onSuccess(Optional()) }
+    fun observePendingOrders(): Observable<Optional<UiPendingOrder>> {
+        return pendingOrdersRetry.flatMap {
+            if (userSession.isSignedIn()) {
+                orderPlacedRepository.placedOrders(accountId = userProfile.getAuthProfile()!!.accountId,
+                                                   withOnGoing = true,
+                                                   withProductDetails = true,
+                                                   withStoreDetails = true,
+                                                   resultCount = 10)
+                        .subscribeOn(ItmSchedulers.io())
+                        .flatMap { orderList ->
+                            orderList.nearestPickupTimeOrder()?.let { order ->
+                                Single.create<Optional<UiPendingOrder>> {
+                                    it.onSuccess(Optional(order.toUiPendingOrder(androidResources, userProfile.getAccount()?.firstName)))
                                 }
-                        else -> Single.create<Optional<UiPendingOrder>> { it.onSuccess(Optional()) }
-                    }
-                }
+                            } ?: Single.create<Optional<UiPendingOrder>> { it.onSuccess(Optional()) }
+                        }
+            } else {
+                Single.create<Optional<UiPendingOrder>> { it.onSuccess(Optional()) }
+            }
+                    .toObservable()
+        }
     }
 
 
@@ -110,23 +114,28 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
         return storeNextTimeSlotInteractor.execute(nextSlotsRetry)
     }
 
-    fun observeLoyalty(): Single<LoyaltyState> {
-        return if (!userProfile.containsAuthProfile()) {
-            Single.just(LoyaltyState(null, NOT_CONNECTED))
-        } else {
-            accountService.getAccount(userProfile.getAuthProfile()!!.accountId)
-                    .flatMap { account ->
-                        when {
-                            account.isPro -> Single.just(LoyaltyState(null, INELIGIBLE))
-                            account.loyaltyCard == null -> Single.just(LoyaltyState(null, NO_LOYALTY))
-                            else -> loyaltyRepository.getLoyaltyInfos(
-                                    loyaltyNumber = account.loyaltyCard!!.cardNumber,
-                                    firstName = account.firstName!!,
-                                    lastName = account.lastName!!,
-                                    dateTime = ZonedDateTime.now())
+    fun observeLoyalty(): Observable<LoyaltyState> {
+
+        return loyaltyRetry.flatMap { force ->
+            if (!userProfile.containsAuthProfile()) {
+                Observable.just(LoyaltyState(null, NOT_CONNECTED))
+            } else {
+                accountService.getAccount(userProfile.getAuthProfile()!!.accountId)
+                        .subscribeOn(ItmSchedulers.io())
+                        .flatMapObservable { account ->
+                            when {
+                                account.isPro -> Observable.just(LoyaltyState(null, INELIGIBLE))
+                                account.loyaltyCard == null -> Observable.just(LoyaltyState(null, NO_LOYALTY))
+                                else -> loyaltyRepository.getLoyaltyInfos(
+                                        loyaltyNumber = account.loyaltyCard!!.cardNumber,
+                                        firstName = account.firstName!!,
+                                        lastName = account.lastName!!,
+                                        dateTime = ZonedDateTime.now(),
+                                        forceLoad = force).toObservable()
+                            }
                         }
-                    }
-        }
+            }
+        }.doOnSubscribe { loyaltyRetry.onNext(false) }
     }
 
     val userFirstName: String?
@@ -137,5 +146,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun retryProspectusesLoad(): Unit = prospectusesRetry.onNext(Unit)
     fun retryShopsLoad(): Unit = shopsRetry.onNext(true)
     fun retryNextSlots(): Unit = nextSlotsRetry.onNext(Unit)
+    fun retryLoyalty(): Unit = loyaltyRetry.onNext(true)
+    fun retryPendingOrders(): Unit = pendingOrdersRetry.onNext(Unit)
 
 }

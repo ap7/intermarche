@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.cache
 
 import com.google.gson.Gson
 import com.intermarche.moninter.data.BuildConfig
+import com.intermarche.moninter.utils.ignoreOnWindows
 import com.jakewharton.disklrucache.DiskLruCache
 import org.junit.Before
 import org.junit.runner.RunWith
@@ -13,6 +14,12 @@ class LRUPersistentCacheTest : CommonCacheTests() {
 
     @Before
     fun setUp() {
+        // Disable those tests on windows platform, because JakeWharton's library has known issues on Windows filesystem
+        // https://github.com/JakeWharton/DiskLruCache/issues/94
+        // https://github.com/JakeWharton/DiskLruCache/issues/70
+        ignoreOnWindows()
+
+
         val diskLruCache = DiskLruCache.open(
                 RuntimeEnvironment.application.cacheDir,
                 BuildConfig.VERSION_CODE,

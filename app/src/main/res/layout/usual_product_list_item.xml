@@ -14,6 +14,7 @@
     </data>
 
     <com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
+        setHasCollector="@{model.hasCollector}"
         setExpanded="@{model.isExpanded}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -125,6 +126,7 @@
             android:layout_marginTop="@dimen/value_8dp"
             app:layout_constraintStart_toStartOf="@id/search_result_cell_conditioning"
             app:layout_constraintTop_toBottomOf="@id/search_result_cell_conditioning"
+            bind:hasCollector="@{model.hasCollector}"
             bind:model="@{model.cellModel.collectorViewModel}"
             bind:transitionName="@{model.transitionName(@string/shared_elt_collector)}"/>
 
@@ -135,7 +137,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:constraint_referenced_ids="search_result_cell_picto1,
-            search_result_cell_picto2, search_result_cell_picto1"
+            search_result_cell_picto2, search_result_cell_picto3"
+            tools:visibility="gone"
             />
         <!-- Picto quality -->
         <ImageView
@@ -186,12 +189,13 @@
             style="@style/AppTheme.Benefit"
             layout="@layout/benefit_view"
             android:visibility="gone"
+            app:layout_constraintStart_toStartOf="@id/search_result_cell_collector"
+            app:layout_constraintTop_toBottomOf="@id/search_result_cell_picto1"
             bind:benefitView="@{model.cellModel.benefit}"
             bind:hasBenefit="@{model.hasBenefit}"
             bind:transitionName="@{model.transitionName(@string/shared_elt_benefit)}"
-            tools:layout_constraintBottom_toBottomOf="@id/search_result_cell_image_hor_guideline"
-            tools:layout_constraintStart_toStartOf="@id/search_result_cell_conditioning"
-            tools:visibility="gone"/>
+            tools:layout_marginTop="@dimen/value_8dp"
+            tools:visibility="visible"/>
 
 
         <!-- PRICE -->
@@ -304,7 +308,7 @@
             android:visibility="gone"
             app:layout_constraintTop_toBottomOf="@id/search_result_cell_benefit"
             tools:text="Soit 2,55 euros de remise immédiate jusqu'au 20/04/1982. Le prix affiché tient compte de la réduction."
-            tools:visibility="visible"/>
+            tools:visibility="gone"/>
 
         <!-- SPACES & GUIDELINES -->
 

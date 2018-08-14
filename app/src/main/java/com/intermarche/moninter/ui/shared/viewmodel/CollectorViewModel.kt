@@ -6,12 +6,11 @@ import com.intermarche.moninter.domain.product.Product.Collector
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 
-class CollectorViewModel(val collector: Collector?,
+class CollectorViewModel(val collector: Collector,
                          override val layout: Int = R.layout.product_collector_view,
                          override val variable: Int = BR.model) : AutobindedViewModel {
-    val isCollector = collector != null
-    val label = collector?.collectorLabel
-    val imageUrl = collector?.collectorIcon
-    val pointNumber: Array<Int> = arrayOf(collector?.collectorPoint ?: 0)
+    val label = collector.collectorLabel
+    val imageUrl = collector.collectorIcon
+    val pointNumber: Array<Int> = arrayOf(collector.collectorPoint)
     val resIdPointNumber = R.string.search_product_collector_count
 }

@@ -13,7 +13,6 @@ import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.getQuantityLabel
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
-import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Product
@@ -95,7 +94,9 @@ class ProductDetailsViewModel(private val storesManager: UserStoresManager,
 
     val isLoading = ObservableBoolean()
 
-    val collectorViewModel: CollectorViewModel = CollectorViewModel(product.collector)
+    val hasCollector = product.collector != null
+
+    val collectorViewModel: CollectorViewModel? = product.collector?.let { CollectorViewModel(it) }
 
     /* ****************************************
      * Exposed events (user interactions)

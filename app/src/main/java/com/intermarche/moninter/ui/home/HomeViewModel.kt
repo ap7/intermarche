@@ -53,7 +53,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
                     private val androidResources: AndroidResources) {
 
     private val prospectusesRetry = PublishSubject.create<Unit>()
-    private val shopsRetry = BehaviorSubject.createDefault(false)
+    private val shopsRetry = BehaviorSubject.create<Boolean>()
     private val nextSlotsRetry = PublishSubject.create<Unit>()
 
     fun observeShoppingCart() = observeShoppingCartForToolbar(storesManager, shoppingCart)
@@ -103,7 +103,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
             getHomeShopsUseCase.execute(force)
                     .subscribeOn(ItmSchedulers.io())
                     .mapState()
-        }
+        }.doOnSubscribe { shopsRetry.onNext(false) }
     }
 
     fun observeStoreNextTimeSlot(): Observable<Optional<NextTimeSlot>> {
@@ -113,8 +113,7 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun observeLoyalty(): Single<LoyaltyState> {
         return if (!userProfile.containsAuthProfile()) {
             Single.just(LoyaltyState(null, NOT_CONNECTED))
-        }
-        else  {
+        } else {
             accountService.getAccount(userProfile.getAuthProfile()!!.accountId)
                     .flatMap { account ->
                         when {

@@ -32,6 +32,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.account.Data.store
 import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -248,7 +249,6 @@ class HomeViewModelTest {
         viewModel.observePendingOrders()
                 .test()
                 .assertNoErrors()
-                .assertComplete()
                 .assertValueCount(1)
     }
 
@@ -262,7 +262,7 @@ class HomeViewModelTest {
         viewModel.observePendingOrders()
                 .test()
                 // Then
-                .assertComplete()
+                .assertValue(Optional())
     }
 
     @Test
@@ -275,7 +275,27 @@ class HomeViewModelTest {
         viewModel.observePendingOrders()
                 .test()
                 // Then
-                .assertComplete()
+                .assertValue(Optional())
+    }
+
+    @Test
+    fun should_retry_pending_orders() {
+        // Given
+        given(userSession.isSignedIn()).willReturn(true)
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
+        given(orderPlacedRepository.placedOrders(any(), any(), any(), any(), any(), any(), any()))
+                .willReturn(Single.just(orderData.domain.orders))
+
+        // When
+        val testObserver = viewModel.observePendingOrders().test()
+        viewModel.retryPendingOrders()
+
+        // Then
+
+        testObserver.assertNoErrors()
+                .assertValueCount(2)
+                .assertNoErrors()
+
     }
 
     @Test
@@ -353,8 +373,8 @@ class HomeViewModelTest {
         viewModel.observeLoyalty()
                 .test()
                 // Then
-                .assertComplete()
-                .assertValue{ loyaltyState -> loyaltyState.status == OK}
+                .assertValue { loyaltyState -> loyaltyState.status == OK }
+                .assertNoErrors()
     }
 
     @Test
@@ -368,8 +388,8 @@ class HomeViewModelTest {
         viewModel.observeLoyalty()
                 .test()
                 // Then
-                .assertComplete()
-                .assertValue{ loyaltyState -> loyaltyState.status == NO_LOYALTY}
+                .assertValue { loyaltyState -> loyaltyState.status == NO_LOYALTY }
+                .assertNoErrors()
     }
 
     @Test
@@ -379,8 +399,8 @@ class HomeViewModelTest {
         viewModel.observeLoyalty()
                 .test()
                 // Then
-                .assertComplete()
-                .assertValue{ loyaltyState -> loyaltyState.status == NOT_CONNECTED}
+                .assertValue { loyaltyState -> loyaltyState.status == NOT_CONNECTED }
+                .assertNoErrors()
     }
 
     @Test
@@ -395,7 +415,25 @@ class HomeViewModelTest {
         viewModel.observeLoyalty()
                 .test()
                 // Then
-                .assertComplete()
-                .assertValue{ loyaltyState -> loyaltyState.status == INELIGIBLE}
+                .assertValue { loyaltyState -> loyaltyState.status == INELIGIBLE }
+    }
+
+    @Test
+    fun should_retry_loyalty_status() {
+        // Given
+        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
+        given(userProfile.containsAuthProfile()).willReturn(true)
+        given(userProfile.hasLoyaltyCard()).willReturn(true)
+
+        given(accountService.getAccount("accountId")).willReturn(Single.just(Data.baseAccount.copy(loyaltyCard = LoyaltyCard("123", "012345"))))
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any())).willReturn(Single.just(LoyaltyState(null, OK)))
+
+        // When
+        val testObserver = viewModel.observeLoyalty().test()
+        viewModel.retryLoyalty()
+
+        // Then
+        testObserver.assertNoErrors()
+                    .assertValueCount(2)
     }
 }

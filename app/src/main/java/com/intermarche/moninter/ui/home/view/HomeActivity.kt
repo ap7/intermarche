@@ -42,7 +42,6 @@ import com.intermarche.moninter.utils.show
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.functions.BiFunction
-import kotlinx.android.synthetic.main.home_activity.*
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -102,7 +101,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
         injector.appComponent().inject(this)
         setSupportActionBar(findViewById(R.id.home_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
-        swipe_refresh_home.setOnRefreshListener(::onRefreshAll)
+        swipeRefresh.setOnRefreshListener(::onRefreshAll)
     }
 
     override fun onResume() {

@@ -40,6 +40,7 @@ android {
 
         buildConfigField "String", "PLATFORM_ID", "\"red_app_android\""
         buildConfigField "String", "PLATFORM_TAB_ID", "\"red_app_tablet_android\""
+        buildConfigField "boolean", "DYNATRACE_ENABLED", "${dynatraceEnabled()}"
 
         buildConfigField "String", "PAYMENT_SUCCESS_PATH", "\"/paiement/actionmobile/ok\""
         buildConfigField "String", "PAYMENT_FAIL_PATH", "\"/paiement/actionmobile/ko\""
@@ -226,7 +227,8 @@ dependencies {
     implementation "net.openid:appauth:$appauth_version"
     implementation "me.zhanghai.android.materialprogressbar:library:$materialprogressbar_version"
     implementation "com.pacioianu.david:ink-page-indicator:$inkpagerindicator_version"
-    implementation 'com.github.imangazalievm:slugify:1.0.0'
+    implementation "com.github.imangazalievm:slugify:1.0.0"
+    implementation "com.dynatrace.agent:agent-android:$dynatrace_version@aar"
     testImplementation "com.google.truth:truth:$truth_version"
     testImplementation "com.squareup.okhttp3:mockwebserver:$okhttp_version"
     testImplementation "junit:junit:$junit_version"
@@ -262,7 +264,7 @@ appaloosaDeploy {
         }
         betai {
             buildName 'beta-interne'
-            apkName  'betaAppaloosaInternal/release/app-beta-appaloosaInternal-release.apk'
+            apkName 'betaAppaloosaInternal/release/app-beta-appaloosaInternal-release.apk'
             descriptionVersion 'Intermarché Beta'
             groupsName 'red.mobile.beta.internal'
         }
@@ -284,4 +286,35 @@ private String generateVersion() {
 private int generateVersionCode() {
     int versionCode = Integer.parseInt(new Date().format("yyyyMMddHHmm").substring(2, 12))
     return versionCode
+}
+
+
+private boolean dynatraceEnabled() {
+    /* *************************************************** */
+    /* Set into local.properties or commandLine (priority) */
+    final String dynatraceProperty = 'itm.dynatrace.enabled'
+    /* *************************************************** */
+
+    boolean isDynatraceEnabled
+    if (System.hasProperty(dynatraceProperty)) {
+        isDynatraceEnabled = System.getProperty(dynatraceProperty)
+    } else {
+        def properties = new Properties()
+        try {
+            properties.load(project.file("../local.properties").newDataInputStream())
+        } catch (ignored) {
+        }
+        isDynatraceEnabled = properties.getProperty(dynatraceProperty, "true").toBoolean()
+    }
+    return isDynatraceEnabled
+}
+
+
+if (dynatraceEnabled()) {
+    apply plugin: 'com.dynatrace.tools.android'
+    dynatrace {
+        defaultConfig {
+            agentProperties 'DTXAutoStart': 'false'
+        }
+    }
 }

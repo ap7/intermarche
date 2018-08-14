@@ -16,7 +16,8 @@ class UrlEnvConfig private constructor(
         val itmConnectDiscoveryUrl: String,
         val loyaltyAdvantagesUrl: String,
         val termsOfServiceUrl: String,
-        val couponApiBaseUrl: String) {
+        val couponApiBaseUrl: String
+) {
 
 
     companion object {
@@ -26,7 +27,8 @@ class UrlEnvConfig private constructor(
                           itmConnectDiscoveryUrl = "https://uat-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                           loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
                           termsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/",
-                          loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/env/8/v1/")
+                          loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/env/8/v1/"
+        )
 
         val INTEG = wsConfig(baseUrl = "https://int-api-red.mousquetaires.com",
                              appVersionApiBaseUrl = "https://qa-api-red.mousquetaires.com/",
@@ -68,20 +70,20 @@ class UrlEnvConfig private constructor(
                              loyaltyBasePath: String,
                              loyaltyAdvantagesUrl: String,
                              termsOfServiceUrl: String) = UrlEnvConfig(signInApiBaseUrl = baseUrl,
-                                                                       accountApiBaseUrl = baseUrl,
-                                                                       geolocationApiBaseUrl = baseUrl,
-                                                                       loyaltyApiBaseUrl = baseUrl + loyaltyBasePath,
-                                                                       storeApiBaseUrl = baseUrl,
-                                                                       productApiBaseUrl = baseUrl,
-                                                                       productCategoryApiBaseUrl = baseUrl,
-                                                                       checkoutApiBaseUrl = baseUrl,
-                                                                       shoppingCartApiBaseUrl = baseUrl,
-                                                                       ordersPlacedApiBaseUrl = baseUrl,
-                                                                       appVersionApiBaseUrl = appVersionApiBaseUrl,
-                                                                       appProspectusApiBaseUrl = appProspectusApiBaseUrl,
-                                                                       itmConnectDiscoveryUrl = itmConnectDiscoveryUrl,
-                                                                       loyaltyAdvantagesUrl = loyaltyAdvantagesUrl,
-                                                                       termsOfServiceUrl = termsOfServiceUrl,
-                                                                       couponApiBaseUrl = baseUrl)
+                                                                      accountApiBaseUrl = baseUrl,
+                                                                      geolocationApiBaseUrl = baseUrl,
+                                                                      loyaltyApiBaseUrl = baseUrl + loyaltyBasePath,
+                                                                      storeApiBaseUrl = baseUrl,
+                                                                      productApiBaseUrl = baseUrl,
+                                                                      productCategoryApiBaseUrl = baseUrl,
+                                                                      checkoutApiBaseUrl = baseUrl,
+                                                                      shoppingCartApiBaseUrl = baseUrl,
+                                                                      ordersPlacedApiBaseUrl = baseUrl,
+                                                                      appVersionApiBaseUrl = appVersionApiBaseUrl,
+                                                                      appProspectusApiBaseUrl = appProspectusApiBaseUrl,
+                                                                      itmConnectDiscoveryUrl = itmConnectDiscoveryUrl,
+                                                                      loyaltyAdvantagesUrl = loyaltyAdvantagesUrl,
+                                                                      termsOfServiceUrl = termsOfServiceUrl,
+                                                                      couponApiBaseUrl = baseUrl)
     }
 }

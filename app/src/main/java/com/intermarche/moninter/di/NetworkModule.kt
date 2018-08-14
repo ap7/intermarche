@@ -1,6 +1,7 @@
 package com.intermarche.moninter.di
 
 import android.app.Application
+import android.support.annotation.Nullable
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.data.local.AuthStateManager
@@ -23,6 +24,7 @@ import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
+import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.GCPPREPROD
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.INT
 import com.intermarche.moninter.tools.environmentswitch.EnvironmentEnum.PREPROD
@@ -110,6 +112,19 @@ class NetworkModule {
             else -> UrlEnvConfig.PROD
         }
     }
+
+    @Provides
+    @Nullable
+    fun provideDynatraceConfig(): DynatraceEnvConfig? {
+        return when (LocalEnvironmentSwitch.selectedEnvironment()) {
+            QA -> DynatraceEnvConfig.QA
+            INT -> DynatraceEnvConfig.INTEG
+            PREPROD -> DynatraceEnvConfig.PREPROD
+            GCPPREPROD -> DynatraceEnvConfig.GCPPREPROD
+            else -> DynatraceEnvConfig.PROD
+        }
+    }
+
 
     @Provides
     @Singleton

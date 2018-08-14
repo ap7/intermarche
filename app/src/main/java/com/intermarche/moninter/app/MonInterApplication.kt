@@ -6,6 +6,9 @@ import com.batch.android.Config
 import com.bumptech.glide.request.target.ViewTarget
 import com.crashlytics.android.Crashlytics
 import com.crashlytics.android.core.CrashlyticsCore
+import com.dynatrace.android.agent.Dynatrace
+import com.dynatrace.android.agent.comm.CommunicationProblemListener
+import com.dynatrace.android.agent.conf.DynatraceConfigurationBuilder
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
@@ -13,6 +16,7 @@ import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.analytics.TagTasks
+import com.intermarche.moninter.tools.environmentswitch.DynatraceEnvConfig
 import com.intermarche.moninter.utils.unsafeLazy
 import com.jakewharton.threetenabp.AndroidThreeTen
 import io.fabric.sdk.android.Fabric
@@ -45,6 +49,7 @@ class MonInterApplication : BuildTypeApplication() {
         initGlide()
     }
 
+
     override fun onTerminate() {
         appInitializer.tearDown()
         super.onTerminate()
@@ -54,6 +59,7 @@ class MonInterApplication : BuildTypeApplication() {
         @Inject lateinit var productCategoryRefreshStrategy: ProductCategoryRefreshStrategy
         @Inject lateinit var tagManager: TagManager
         @Inject lateinit var tagTasks: TagTasks
+        @Inject @JvmField var dynatraceEnvConfig: DynatraceEnvConfig? = null
 
         init {
             injector.appComponent().inject(this)
@@ -63,7 +69,32 @@ class MonInterApplication : BuildTypeApplication() {
             productCategoryRefreshStrategy.refreshProductCategories()
             registerActivityLifecycleCallbacks(AppLifecycleTracker(tagManager))
             registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
+            initDynatrace()
             tagTasks.init()
+        }
+
+        @Suppress("ConstantConditionIf")
+        private fun initDynatrace() {
+            if (!BuildConfig.DYNATRACE_ENABLED) return
+
+            dynatraceEnvConfig?.let {
+                Dynatrace.startup(this@MonInterApplication,
+                                  DynatraceConfigurationBuilder(it.dynatraceAppId, it.dynatraceEnvId, it.dynatraceCluster, true)
+                                          .withCommunicationProblemListener(object : CommunicationProblemListener {
+                                              override fun onFailure(p0: Int, p1: String?, p2: String?) {
+                                                  Timber.e("Dynatrace failure : $p0::$p1::$p2")
+                                              }
+
+                                              override fun onError(p0: Throwable?) {
+                                                  Timber.e(p0, "Dynatrace failure")
+                                              }
+                                          })
+                                          .loadDefaultProperties(this@MonInterApplication)
+                                          .withDebugLogging(BuildConfig.DEBUG)
+                                          .buildConfiguration())
+                Timber.d("Dynatrace Started EnvId : ${it.dynatraceEnvId} ")
+            }
+
         }
 
         fun tearDown() {

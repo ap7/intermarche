@@ -1,7 +1,13 @@
 package com.intermarche.moninter.ui.shared.views.product
 
 import com.intermarche.moninter.R
-import com.intermarche.moninter.core.*
+import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.core.decorateLabel
+import com.intermarche.moninter.core.decoratePrice
+import com.intermarche.moninter.core.decoratePriceBeforeDiscount
+import com.intermarche.moninter.core.getQuantityLabel
+import com.intermarche.moninter.core.pictosToQuickView
+import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.asObservable
 import com.intermarche.moninter.domain.product.Benefit
@@ -64,16 +70,17 @@ fun Benefit.toDescription(locale: Locale, resources: AndroidResources): String =
     else -> throw IllegalArgumentException("Unknown Benefit type $this")
 }
 
+//TODO test
 fun Product.toCellModel(item: ShoppingCart.Item? = null, locale: Locale, resources: AndroidResources): ProductCellLayout.Model {
     return ProductCellLayout.Model(this,
                                    quantity = item?.quantityIncrementCount ?: 0,
                                    quantityLabel = item?.getQuantityLabel(locale) ?: "",
                                    description = decorateLabel,
                                    price = decoratePrice(resources, locale),
-                                   priceOrigin = if (hasUnitDiscount)  decoratePriceBeforeDiscount(locale, currency, 1) else null,
+                                   priceOrigin = if (hasUnitDiscount) decoratePriceBeforeDiscount(locale, currency, 1) else null,
                                    pricePerUnit = toPricePerUnitLabel(locale),
                                    benefit = benefit?.toUiBenefit(resources, locale, currency),
                                    benefitDescription = benefit?.toDescription(locale, resources),
                                    pictogramsToQuickView = pictosToQuickView(),
-                                    collectorViewModel = CollectorViewModel(collector))
+                                   collectorViewModel = collector?.let { CollectorViewModel(it) })
 }

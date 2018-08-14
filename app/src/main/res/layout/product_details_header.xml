@@ -49,6 +49,7 @@
             app:layout_constraintBottom_toTopOf="@+id/product_details_volume"
             app:layout_constraintStart_toStartOf="parent"
             bind:model="@{model.collectorViewModel}"
+            bind:hasCollector="@{model.hasCollector}"
             bind:transitionName="@{@string/shared_elt_collector}"
             />
 

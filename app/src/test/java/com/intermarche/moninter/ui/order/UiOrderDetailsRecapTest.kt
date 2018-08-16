@@ -38,7 +38,7 @@ class UiOrderDetailsRecapTest {
         //given
         val order = orderPlaced.copy(store = data.domain.store.copy(tradeName = "Intermarché", model = "Express", city = "Paris"))
         //then
-        Truth.assertThat(order.storeLabel).isEqualTo("Express Intermarché Paris")
+        Truth.assertThat(order.storeLabel).isEqualTo("Intermarché Express Paris")
     }
 
     @Test

@@ -117,24 +117,24 @@ class HomeViewModel(private val shoppingCart: ShoppingCart,
     fun observeLoyalty(): Observable<LoyaltyState> {
 
         return loyaltyRetry.flatMap { force ->
-            if (!userProfile.containsAuthProfile()) {
-                Observable.just(LoyaltyState(null, NOT_CONNECTED))
-            } else {
-                accountService.getAccount(userProfile.getAuthProfile()!!.accountId)
-                        .subscribeOn(ItmSchedulers.io())
-                        .flatMapObservable { account ->
-                            when {
-                                account.isPro -> Observable.just(LoyaltyState(null, INELIGIBLE))
-                                account.loyaltyCard == null -> Observable.just(LoyaltyState(null, NO_LOYALTY))
-                                else -> loyaltyRepository.getLoyaltyInfos(
-                                        loyaltyNumber = account.loyaltyCard!!.cardNumber,
-                                        firstName = account.firstName!!,
-                                        lastName = account.lastName!!,
+
+            userProfile.observeAccount()
+                    .subscribeOn(ItmSchedulers.io())
+                    .flatMap { account ->
+                        when {
+                            !account.isPresent -> Observable.just(LoyaltyState(null, NOT_CONNECTED))
+                            account.get().isPro -> Observable.just(LoyaltyState(null, INELIGIBLE))
+                            account.get().loyaltyCard == null -> Observable.just(LoyaltyState(null, NO_LOYALTY))
+                            else -> account.get().let {
+                                loyaltyRepository.getLoyaltyInfos(
+                                        loyaltyNumber = it.loyaltyCard!!.cardNumber,
+                                        firstName = it.firstName!!,
+                                        lastName = it.lastName!!,
                                         dateTime = ZonedDateTime.now(),
                                         forceLoad = force).toObservable()
                             }
                         }
-            }
+                    }
         }.doOnSubscribe { loyaltyRetry.onNext(false) }
     }
 

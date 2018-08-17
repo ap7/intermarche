@@ -60,12 +60,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         fun createIntent(source: Activity) = source.intentFor<ShoppingCartActivity>()
     }
 
-    @Inject
-    lateinit var viewModel: ShoppingCartViewModel
-    @Inject
-    lateinit var locale: Locale
-    @Inject
-    lateinit var tagManager: TagManager
+    @Inject lateinit var viewModel: ShoppingCartViewModel
+    @Inject lateinit var locale: Locale
+    @Inject lateinit var tagManager: TagManager
 
     private lateinit var androidResources: AndroidResources
     private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_cart)
@@ -351,8 +348,9 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 .doFinally { view.stopLoading() }
                 .subscribe(
                         {
-                            injector.checkoutComponent(it, viewModel.getCartSummary())
-                            goTo(DeliveryMethodsActivity.createIntent(this), CHECKOUT_REQUEST_CODE)
+                            goTo(DeliveryMethodsActivity.createIntent(source = this,
+                                                                      deliveryMethods = it,
+                                                                      cartSummary = viewModel.getCartSummary()), CHECKOUT_REQUEST_CODE)
                         },
                         { throwable -> handleError(throwable) }
                 )

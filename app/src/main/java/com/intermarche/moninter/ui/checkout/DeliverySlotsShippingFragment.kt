@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.checkout
 
 import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.databinding.DataBindingUtil
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -40,18 +40,13 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener {
     @Inject lateinit var viewModel: CheckoutShippingAddressViewModel
     @Inject lateinit var checkoutViewModel: CheckoutViewModel
 
-    private lateinit var bindings : DeliverySlotsShippingFragmentBinding
+    private lateinit var bindings: DeliverySlotsShippingFragmentBinding
 
     private val compositeDisposable = CompositeDisposable()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         bindings = DataBindingUtil.inflate(inflater, R.layout.delivery_slots_shipping_fragment, container, false)
         return bindings.root
-    }
-
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
-        injector.checkoutComponent().inject(this)
     }
 
     override fun onStart() {
@@ -70,22 +65,31 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment(), Listener {
         viewModel.removeListener(this)
     }
 
-    override fun onCreateAddress(templateAddress: UserAddress?) {
-        startActivityForResult(AccountEditShippingAddressActivity.createIntent(context, templateAddress, markAsFavorite = true, restrictToCurrentStore = true), REQUEST_CODE_CREATE_ADDRESS)
-    }
-
-    override fun onChooseAnotherAddress(current: UserAddress?) {
-        startActivityForResult(SelectShippingAddressActivity.createIntent(context, current), REQUEST_CODE_CHOOSE_ADDRESS)
-    }
-
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
         if (resultCode != Activity.RESULT_OK) return
 
-        when(requestCode) {
+        when (requestCode) {
             REQUEST_CODE_CHOOSE_ADDRESS -> viewModel.onMainAddressUpdated()
             REQUEST_CODE_CREATE_ADDRESS -> viewModel.refreshData()
         }
+    }
+
+    override fun inject() {
+        Log.d(DeliverySlotsShippingFragment::class.java.canonicalName, "INJECTING INTO ${DeliverySlotsShippingFragment::class.java.canonicalName}")
+        activity.injector.checkoutComponent().inject(this)
+    }
+
+    override fun onCreateAddress(templateAddress: UserAddress?) {
+        startActivityForResult(AccountEditShippingAddressActivity.createIntent(context,
+                                                                               templateAddress,
+                                                                               markAsFavorite = true,
+                                                                               restrictToCurrentStore = true),
+                               REQUEST_CODE_CREATE_ADDRESS)
+    }
+
+    override fun onChooseAnotherAddress(current: UserAddress?) {
+        startActivityForResult(SelectShippingAddressActivity.createIntent(context, current), REQUEST_CODE_CHOOSE_ADDRESS)
     }
 }

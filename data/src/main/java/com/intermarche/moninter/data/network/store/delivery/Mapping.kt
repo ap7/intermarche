@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.store.delivery
 
 import com.intermarche.moninter.data.network.order.toAccessMode
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SynchronizedItems
+import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
@@ -27,7 +28,7 @@ fun StoreDeliveryJson.toCheckoutMethods(cartSnapshot: SynchronizedItems = Synchr
                 drive24?.let { put(DRIVE24, it.toDeliveryMethod(DRIVE24)) }
                 pickup?.let { put(PICKUP, it.toDeliveryMethod(PICKUP)) }
             }.toMap(),
-            cartSnapshot = cartSnapshot
+            cartItems = (cartSnapshot as? FilledSynchronizedItems)?.items ?: listOf()
     )
 }
 

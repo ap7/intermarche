@@ -34,10 +34,10 @@ interface CheckoutComponent {
     @dagger.Subcomponent.Builder
     interface Builder {
         @BindsInstance
-        fun checkoutMethods(deliveryMethods: DeliveryMethods): Builder
+        fun setCheckoutMethods(deliveryMethods: DeliveryMethods): Builder
 
         @BindsInstance
-        fun cartSummary(cartSummary: ShoppingCartSummary): Builder
+        fun setCartSummary(cartSummary: ShoppingCartSummary): Builder
 
         fun checkoutModule(module: CheckoutModule): Builder
         fun build(): CheckoutComponent

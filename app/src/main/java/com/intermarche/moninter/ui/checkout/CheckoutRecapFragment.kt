@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.checkout
 
 import android.os.Bundle
-import android.support.v4.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,7 +15,7 @@ import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
-open class CheckoutRecapFragment : Fragment(), OnValidationListener {
+open class CheckoutRecapFragment : CheckoutFlowFragment(), OnValidationListener {
 
     @Inject lateinit var viewModel: CheckoutViewModel
     @Inject lateinit var tagManager: TagManager
@@ -35,11 +34,6 @@ open class CheckoutRecapFragment : Fragment(), OnValidationListener {
     /* ******************* */
     /*      Lifecycle      */
     /* ******************* */
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        activity.injector.checkoutComponent().inject(this)
-    }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.checkout_recap_fragment, container, false)
@@ -76,6 +70,10 @@ open class CheckoutRecapFragment : Fragment(), OnValidationListener {
     override fun onStop() {
         disposable.clear()
         super.onStop()
+    }
+
+    override fun inject() {
+        activity.injector.checkoutComponent().inject(this)
     }
 
     /* ******************* */

@@ -28,10 +28,8 @@ import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.SUCCESS
 import com.intermarche.moninter.ui.checkout.payment.PaymentStatus.TIMEOUT
 import com.intermarche.moninter.ui.checkout.payment.PaymentViewModel.Listener
 import com.intermarche.moninter.ui.openCustomTab
-import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.formatPrice
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -49,9 +47,9 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         private const val ONLINE_PAYMENT_REQUEST_CODE = 2
     }
 
-    //================================================
-    // Fields
-    //================================================
+    /* ****************** */
+    /*       Fileds       */
+    /* ****************** */
 
     @Inject lateinit var tagManager: TagManager
     @Inject override lateinit var viewModel: CheckoutViewModel
@@ -62,16 +60,16 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     private val disposables = CompositeDisposable()
     private var dialog: AlertDialog? = null
 
-    //================================================
-    // Lifecycle
-    //================================================
+    /* ******************* */
+    /*      Lifecycle      */
+    /* ******************* */
 
-    override fun onCreate(savedInstanceState: Bundle?) {
+    override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
-        super.onCreate(savedInstanceState)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
         initCheckoutFooter(actionNameResource = R.string.payment_footer_action,
                            isDisplayingCartSummary = false) { validate() }
+
         viewManager = PaymentViewManager(view = rootView,
                                          model = viewModel.paymentSummary(),
                                          defaultPaymentOption = viewModel.form.paymentMethod,
@@ -134,9 +132,9 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
         return super.onCreateOptionsMenu(menu)
     }
 
-    //================================================
-    // Private methods
-    //================================================
+    /* ***************** */
+    /*      Private      */
+    /* ***************** */
 
     private fun validate() {
         if (!paymentViewModel.validate()) return

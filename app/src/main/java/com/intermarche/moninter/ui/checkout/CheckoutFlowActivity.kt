@@ -2,10 +2,11 @@ package com.intermarche.moninter.ui.checkout
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.MenuItem
 import android.view.ViewGroup
 import com.intermarche.moninter.R
-import com.intermarche.moninter.di.DaggerInjectionException
+import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.shared.views.FooterCartView
@@ -32,14 +33,14 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         try {
-            if (viewModel.shouldResetCheckoutFlow) {
-                goTo(ShoppingCartActivity.createIntent(this))
-                finish()
-            }
-        } catch (e: UninitializedPropertyAccessException) {
-            throw DaggerInjectionException("You must make injection before calling super.onCreate()").initCause(e)
+            injectAndInit(savedInstanceState)
+            supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        } catch (e: DaggerComponentInjector.UninitializedComponent) {
+            Log.e(this::class.java.canonicalName, e.msg, e)
+            goTo(ShoppingCartActivity.createIntent(this))
+            finish()
+            return
         }
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
 
     override fun onResume() {
@@ -59,6 +60,8 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
         }
         return super.onOptionsItemSelected(item)
     }
+
+    abstract fun injectAndInit(savedInstanceState: Bundle?)
 
     protected fun leaveFlow(resultCode: Int = RESULT_CANCELED) {
         viewModel.tearDown()

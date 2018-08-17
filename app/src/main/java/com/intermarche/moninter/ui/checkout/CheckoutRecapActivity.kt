@@ -39,11 +39,8 @@ class CheckoutRecapActivity : CheckoutFlowActivity(R.layout.checkout_recap_activ
     /*      Lifecycle      */
     /* ******************* */
 
-    override fun onCreate(savedInstanceState: Bundle?) {
+    override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
-        super.onCreate(savedInstanceState)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
-
         initCheckoutFooter(actionNameResource = R.string.delivery_cart_footer_next_action,
                            isDisplayingCartSummary = true,
                            footerAction = ::validateDeliveryMethod)

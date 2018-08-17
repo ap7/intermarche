@@ -10,7 +10,6 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.cart.ShoppingCartSyncer.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.checkout.OrderPaymentRedirection
 import com.intermarche.moninter.domain.checkout.OrderPlacement
@@ -51,25 +50,23 @@ class CheckoutViewModel(private var checkoutMethods: DeliveryMethods,
                         val shoppingCartSummary: ShoppingCartSummary,
                         private val shoppingCart: ShoppingCart,
                         private val userProfile: UserProfile,
-                        val form: CheckoutFormModel,
                         private val storesManager: UserStoresManager,
-                        var shouldResetCheckoutFlow: Boolean,
-                        private val androidResources: AndroidResources
-) {
+                        private val androidResources: AndroidResources,
+                        country: Account.Country) {
 
+    val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
+                                 country = country)
+
+    /**
+     * Need to be a calculated val because [checkoutMethods]
+     * can change after delivery address change
+     */
     val sortedDeliveryMethodList: List<DeliveryMethod>
         get() = checkoutMethods.toSortedList()
 
     val productCount: Int = shoppingCartSummary.itemCount
 
-    val cumbersomeProducts: List<ShoppingCart.Item>
-        get() = checkoutMethods.cartSnapshot.let {
-            when (it) {
-                is SynchronizedItems.Empty -> emptyList()
-                is SynchronizedItems.FilledSynchronizedItems -> it.items.extractCumbersome()
-            }
-        }
-
+    val cumbersomeProducts = checkoutMethods.cartItems.extractCumbersome()
 
     val cartAmount = shoppingCartSummary.price
 

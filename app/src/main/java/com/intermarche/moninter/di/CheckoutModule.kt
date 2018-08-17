@@ -14,7 +14,6 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.CheckoutViewModel
-import com.intermarche.moninter.ui.checkout.CheckoutViewModel.CheckoutFormModel
 import com.intermarche.moninter.ui.checkout.DeliveryAlertDialogViewModelFactory
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.ui.checkout.shipping.CheckoutShippingAddressViewModel
@@ -37,20 +36,18 @@ class CheckoutModule {
                                  storesManager: UserStoresManager,
                                  countries: List<Account.Country>,
                                  androidResources: AndroidResources): CheckoutViewModel {
-        val form = CheckoutFormModel(orderPhoneNumber = userProfile.getAccount()!!.cellPhone,
-                                     country = countries.france)
+
         return CheckoutViewModel(checkoutMethods = deliveryMethods,
                                  checkoutRepository = checkoutRepository,
                                  couponRepository = couponRepository,
-                                 storeRepository = storeRepository,
                                  upsertShippingAddressInteractor = upsertShippingAddressInteractor,
+                                 storeRepository = storeRepository,
                                  shoppingCartSummary = shoppingCartSummary,
                                  shoppingCart = shoppingCart,
                                  userProfile = userProfile,
-                                 form = form,
                                  storesManager = storesManager,
-                                 shouldResetCheckoutFlow = true,
-                                 androidResources = androidResources)
+                                 androidResources = androidResources,
+                                 country = countries.france)
     }
 
     @Provides

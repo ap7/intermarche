@@ -80,7 +80,8 @@ class ShoppingCartViewModelTest {
 
     private fun checkoutMethods(deliveryMethod: Map<AccessMode, DeliveryMethod>) = DeliveryMethods(isDiscountActive = false,
                                                                                                    isLoyaltyActive = false,
-                                                                                                   deliveryMethods = deliveryMethod)
+                                                                                                   deliveryMethods = deliveryMethod,
+                                                                                                   cartItems = emptyList())
 
     private fun product(price: Double) = Data().domain.product.copy(initialPrice = price)
 

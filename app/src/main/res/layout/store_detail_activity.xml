@@ -65,6 +65,10 @@
                     layout="@layout/store_detail_services"
                     bind:services="@{model.servicesViewModel}"/>
 
+                <include
+                    layout="@layout/store_detail_feedback"
+                    bind:feedback="@{model.feedbackViewModel}"/>
+
             </LinearLayout>
 
         </ScrollView>

@@ -297,6 +297,8 @@
             </intent-filter>
         </activity>
 
+        <activity android:name="com.CritizrSDK.CritizrActivity"/>
+
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyDXSrqo9hMpOu0H6X5yHxkq0dZib0lzh0A"/>

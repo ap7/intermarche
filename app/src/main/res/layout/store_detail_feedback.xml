@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+
+        <variable
+            name="feedback"
+            type="com.intermarche.moninter.ui.store.StoreFeedbackViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="@drawable/divider_grey"
+        android:orientation="vertical"
+        android:showDividers="middle">
+
+        <TextView
+            style="@style/AppTheme.TextAppearance.Title.Divider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/off_white"
+            android:padding="@dimen/value_12dp"/>
+
+        <Button
+            android:id="@+id/store_feedback"
+            style="@style/AppTheme.Button.Borderless"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?selectableItemBackground"
+            android:onClick="@{feedback::onFeedbackClick}"
+            android:text="Je donne mon avis"/>
+
+    </LinearLayout>
+</layout>

@@ -35,11 +35,15 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                             private val userStoresManager: UserStoresManager,
                             private val locale: Locale,
                             private val syncAccountInteractor: SyncAccountInteractor,
-                            appLifecycleSyncer: AppLifecycleSyncer,
+                            private val appLifecycleSyncer: AppLifecycleSyncer,
                             private val productCategoryRepository: ProductCategoryRepository,
                             private val androidResources: AndroidResources) {
 
     init {
+        syncCart()
+    }
+
+    fun syncCart() {
         if (isUserSignedIn()) appLifecycleSyncer.processLifecycleEvent(ShoppingCartOpening())
     }
 

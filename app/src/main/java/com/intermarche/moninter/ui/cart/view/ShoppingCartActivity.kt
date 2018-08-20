@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import android.support.v4.widget.SwipeRefreshLayout
 import android.support.v7.app.AlertDialog
 import android.view.Menu
 import android.view.MenuItem
@@ -35,6 +36,7 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
+import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -66,6 +68,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     lateinit var tagManager: TagManager
 
     private lateinit var androidResources: AndroidResources
+    private val swipeRefresh by bindView<SwipeRefreshLayout>(R.id.swipe_refresh_cart)
 
     private val view by unsafeLazy {
         rootView.let {
@@ -98,6 +101,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
         injector.appComponent().inject(this)
         toolbar?.setNavigationOnClickListener { finish() }
         androidResources = AndroidResources(this)
+
+        swipeRefresh.setOnRefreshListener(::refreshData)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -144,6 +149,16 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
     override fun onResume() {
         super.onResume()
+        disposables += viewModel.requestAccountSync()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({}, { Timber.w(it, "Account sync failed") })
+
+        disposables += viewModel.observeStore()
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribeOn(ItmSchedulers.io())
+                .subscribe { handleStoreStatus(it) }
+
 
         disposables += viewModel.observeShoppingCart()
                 .subscribeOn(ItmSchedulers.io())
@@ -155,16 +170,17 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
 
                     if (shoppingCart.items.isEmpty()) tagManager.sendEmptyCartViewTag()
                 }
-        disposables += viewModel.requestAccountSync()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe({}, { Timber.w(it, "Account sync failed") })
 
-        disposables += viewModel.observeStore()
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribeOn(ItmSchedulers.io())
-                .subscribe { handleStoreStatus(it) }
+
     }
+
+    private fun refreshData() {
+
+        viewModel.syncCart()
+        swipeRefresh.isRefreshing = false
+
+    }
+
 
     override fun onPause() {
         dialog?.dismiss()

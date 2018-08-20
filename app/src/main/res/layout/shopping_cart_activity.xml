@@ -10,17 +10,25 @@
     <!-- TOOLBAR -->
     <include layout="@layout/toolbar"/>
 
-    <!-- LIST VIEW -->
-    <android.support.v7.widget.RecyclerView
-        android:id="@+id/filled_view"
+    <android.support.v4.widget.SwipeRefreshLayout
+        android:id="@+id/swipe_refresh_cart"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:visibility="invisible"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
         app:layout_constraintBottom_toTopOf="@+id/shopping_cart_footer"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar"/>
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
 
+        <!-- LIST VIEW -->
+        <android.support.v7.widget.RecyclerView
+            android:id="@+id/filled_view"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="invisible"
+            />
+
+    </android.support.v4.widget.SwipeRefreshLayout>
     <!-- EMPTY VIEW -->
     <include layout="@layout/shopping_cart_empty"/>
 

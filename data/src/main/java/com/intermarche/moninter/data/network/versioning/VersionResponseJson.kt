@@ -4,8 +4,8 @@ import com.google.gson.annotations.SerializedName
 
 data class VersionResponseJson(@SerializedName("application") val application: ApplicationJson) {
 
-    data class ApplicationJson(@SerializedName("applicationName") val name: String,
-                               @SerializedName("lastAvailableVersion") val lastAvailableVersion: String,
+    data class ApplicationJson(@SerializedName("applicationName") val name: String?,
+                               @SerializedName("lastAvailableVersion") val lastAvailableVersion: String?,
                                @SerializedName("lastAvailableVersionUrl") val lastAvailableVersionUrl: String,
                                @SerializedName("status") val status: String,
                                @SerializedName("version") val installedVersion: String?,

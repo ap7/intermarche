@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
 import android.os.Bundle
-import android.support.v4.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -17,7 +16,7 @@ import com.intermarche.moninter.utils.injector
 import org.threeten.bp.ZonedDateTime
 import javax.inject.Inject
 
-open class DeliverySlotsFragment : Fragment() {
+open class DeliverySlotsFragment : CheckoutFlowFragment() {
 
     interface Callbacks {
         fun onTimeSlotPicked(item: UiTimeSlotItem)
@@ -45,7 +44,10 @@ open class DeliverySlotsFragment : Fragment() {
             return DeliverySlotsFragment().apply { arguments = bundle }
         }
 
-        fun createBundle(deliveryMethod: DeliveryMethod, isInSingleMode: Boolean, cartSummary: ShoppingCartSummary, benefitExpirationDate: ZonedDateTime?): Bundle {
+        fun createBundle(deliveryMethod: DeliveryMethod,
+                         isInSingleMode: Boolean,
+                         cartSummary: ShoppingCartSummary,
+                         benefitExpirationDate: ZonedDateTime?): Bundle {
             return Bundle().apply {
                 putParcelable(DELIVERY_METHOD_ARG, deliveryMethod)
                 putBoolean(IS_SINGLE_ARG, isInSingleMode)
@@ -57,7 +59,6 @@ open class DeliverySlotsFragment : Fragment() {
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        activity.injector.checkoutComponent().inject(this)
         if (context is Callbacks) callbacks = context
     }
 
@@ -97,6 +98,10 @@ open class DeliverySlotsFragment : Fragment() {
     override fun onDetach() {
         callbacks = null
         super.onDetach()
+    }
+
+    override fun inject() {
+        activity.injector.checkoutComponent().inject(this)
     }
 
 }

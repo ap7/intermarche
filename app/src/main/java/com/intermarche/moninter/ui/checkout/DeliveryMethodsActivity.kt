@@ -3,8 +3,10 @@ package com.intermarche.moninter.ui.checkout
 import android.content.Context
 import android.os.Bundle
 import android.support.v4.app.DialogFragment
+import android.util.Log
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.ui.checkout.drive24.DeliverySlotsDrive24Fragment
 import com.intermarche.moninter.ui.store.delivery.UiTimeSlotItem
 import com.intermarche.moninter.utils.goTo
@@ -16,13 +18,21 @@ import javax.inject.Inject
 class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_activity),
         DeliverySlotsDrive24Fragment.Callbacks,
         DeliverySlotsFragment.Callbacks,
-        DeliveryAlertDialogViewModel.OnDialogClickListener{
+        DeliveryAlertDialogViewModel.OnDialogClickListener {
 
 
     companion object {
         private const val INSTRUCTIONS_REQUEST_CODE = 1601
         const val CUMBERSOME_DELETION_RESULT_CODE = 600
-        fun createIntent(source: Context) = source.intentFor<DeliveryMethodsActivity>()
+        private const val DELIVERY_METHODS_PARAM = "DELIVERY_METHODS_PARAM"
+        private const val CART_SUMMARY_PARAM = "CART_SUMMARY_PARAM"
+
+        fun createIntent(source: Context,
+                         deliveryMethods: DeliveryMethods,
+                         cartSummary: ShoppingCartSummary) = source.intentFor<DeliveryMethodsActivity>().apply {
+            putExtra(DELIVERY_METHODS_PARAM, deliveryMethods)
+            putExtra(CART_SUMMARY_PARAM, cartSummary)
+        }
     }
 
     @Inject override lateinit var viewModel: CheckoutViewModel
@@ -35,12 +45,11 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     /*      Lifecycle      */
     /* ******************* */
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        injector.checkoutComponent().inject(this)
-        viewModel.shouldResetCheckoutFlow = false
-        super.onCreate(savedInstanceState)
+    override fun injectAndInit(savedInstanceState: Bundle?) {
+        val checkoutResponse = intent.extras.getParcelable<DeliveryMethods>(DELIVERY_METHODS_PARAM)
+        val cartSummary = intent.extras.getParcelable<ShoppingCartSummary>(CART_SUMMARY_PARAM)
 
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        injector.initializeCheckoutComponent(checkoutResponse, cartSummary).inject(this)
 
         viewManager = DeliveryMethodsViewManager(view = rootView,
                                                  supportFragmentManager = supportFragmentManager,
@@ -49,7 +58,6 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
                                                  cartSummary = viewModel.shoppingCartSummary,
                                                  benefitExpirationDate = viewModel.loyaltyBenefitExpirationDate,
                                                  cumbersome = viewModel.cumbersomeProducts)
-
     }
 
     override fun onPause() {
@@ -90,7 +98,7 @@ class DeliveryMethodsActivity : CheckoutFlowActivity(R.layout.delivery_methods_a
     }
 
     override fun onCancel() {
-       //NothingToDo
+        //NothingToDo
     }
 
     private fun updateTimeSlotAndGoNextStep(slot: TimeSlot) {

@@ -18,7 +18,7 @@ interface ShoppingCartSyncer {
 
         data class FilledSynchronizedItems(
                 val lastSynchronizedDateTime: LocalDateTime,
-                val items: Collection<ShoppingCart.Item>,
+                val items: List<ShoppingCart.Item>,
                 val totalLoyaltyCardBenefit: Double?,
                 val totalDiscount: Double?) : SynchronizedItems()
     }

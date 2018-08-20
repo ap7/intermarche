@@ -1,8 +1,10 @@
 package com.intermarche.moninter.ui.checkout
 
+import android.content.Context
 import android.databinding.DataBindingUtil
 import android.os.Bundle
 import android.support.v4.app.DialogFragment
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,7 +12,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.DeliveryBenefitWarningDialogBinding
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.DeliveryAlertDialogViewModel.OnDialogClickListener
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.toJavaArrayList
 import javax.inject.Inject
@@ -39,17 +43,24 @@ class DeliveryAlertDialogFragment : DialogFragment() {
     private lateinit var binding: DeliveryBenefitWarningDialogBinding
     private lateinit var viewModel: DeliveryAlertDialogViewModel
 
-    @Inject
-    lateinit var viewModelFactory: DeliveryAlertDialogViewModelFactory
+    @Inject lateinit var viewModelFactory: DeliveryAlertDialogViewModelFactory
 
     //================================================
     // Lifecycle
     //================================================
 
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        try {
+            activity.injector.checkoutComponent().inject(this)
+        } catch (e: UninitializedPropertyAccessException) {
+            Log.e(DeliveryAlertDialogFragment::class.java.canonicalName, "CheckoutComponent should be initialized before accession")
+            activity.goTo(ShoppingCartActivity.createIntent(activity))
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        activity.injector.checkoutComponent().inject(this)
 
         val loyaltyBenefitExpirationItemList: List<ShoppingCart.Item> = arguments.getParcelableArrayList(ITEM_LIST_ARG)
         val loyaltyBenefitAmountExpired = arguments.getDouble(BENEFIT_AMOUNT_ARG)
@@ -61,8 +72,12 @@ class DeliveryAlertDialogFragment : DialogFragment() {
         })
     }
 
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        binding = DataBindingUtil.inflate<DeliveryBenefitWarningDialogBinding>(inflater, R.layout.delivery_benefit_warning_dialog, container, false).apply {
+        binding = DataBindingUtil.inflate<DeliveryBenefitWarningDialogBinding>(inflater,
+                                                                               R.layout.delivery_benefit_warning_dialog,
+                                                                               container,
+                                                                               false).apply {
             viewModel = this@DeliveryAlertDialogFragment.viewModel
         }
         return binding.root

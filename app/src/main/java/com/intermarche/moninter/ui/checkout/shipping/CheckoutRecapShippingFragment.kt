@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.checkout.shipping
 
 import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.databinding.DataBindingUtil
 import android.os.Bundle
@@ -35,11 +34,6 @@ class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
     /*      Lifecycle      */
     /* ******************* */
 
-    override fun onAttach(context: Context?) {
-        super.onAttach(context)
-        activity.injector.checkoutComponent().inject(this)
-    }
-
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         bindings = DataBindingUtil.inflate(inflater, R.layout.checkout_recap_fragment, container, false)
         return bindings.root
@@ -70,6 +64,9 @@ class CheckoutRecapShippingFragment : CheckoutRecapFragment() {
         }
     }
 
+    override fun inject() {
+        activity.injector.checkoutComponent().inject(this)
+    }
     /* ******************* */
     /*       Methods       */
     /* ******************* */

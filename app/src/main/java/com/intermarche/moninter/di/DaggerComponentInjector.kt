@@ -28,17 +28,24 @@ class DaggerComponentInjector(private val application: MonInterApplication) {
                 .build()
     }
 
-    fun checkoutComponent(deliveryMethods: DeliveryMethods? = null,
-                          cartSummary: ShoppingCartSummary? = null): CheckoutComponent {
-        return checkoutComponent ?: application.component.checkoutComponentBuilder()
+    fun checkoutComponent(): CheckoutComponent {
+        return checkoutComponent?.let { it }
+                ?: throw UninitializedComponent("Checkout component need to be initialized, use initializeCheckoutComponent()")
+    }
+
+    fun initializeCheckoutComponent(deliveryMethods: DeliveryMethods,
+                                    cartSummary: ShoppingCartSummary): CheckoutComponent {
+        return application.component.checkoutComponentBuilder()
                 .checkoutModule(CheckoutModule())
-                .apply { deliveryMethods?.let { checkoutMethods(it) } }
-                .apply { cartSummary?.let { cartSummary(it) } }
+                .setCheckoutMethods(deliveryMethods)
+                .setCartSummary(cartSummary)
                 .build().apply { checkoutComponent = this }
     }
 
     fun releaseCheckoutComponent() {
         checkoutComponent = null
     }
+
+    data class UninitializedComponent(val msg: String) : Exception(msg)
 
 }

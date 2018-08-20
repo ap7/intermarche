@@ -38,19 +38,25 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
     private val paymentMethodView by bindView<TextView>(R.id.order_recap_payment)
     private val addReminderButton by bindView<Button>(R.id.order_recap_add_reminder_button)
 
+    /* ******************* */
+    /*      Lifecycle      */
+    /* ******************* */
 
-    override fun onCreate(savedInstanceState: Bundle?) {
+    override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
-        super.onCreate(savedInstanceState)
-        supportActionBar?.apply {
-            setDisplayHomeAsUpEnabled(true)
-            setDisplayShowTitleEnabled(false)
-        }
+        supportActionBar?.setDisplayShowTitleEnabled(false)
         viewModel.orderSummary()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe(::initViews)
     }
+
+    override fun onSupportNavigateUp(): Boolean {
+        gotToHomeActivity()
+        return true
+    }
+
+    override fun onBackPressed() = gotToHomeActivity()
 
     private fun initViews(orderSummary: UiOrderSummary) {
         orderNumberView.text = orderSummary.orderNumber
@@ -72,13 +78,6 @@ class OrderRecapActivity : CheckoutFlowActivity(R.layout.order_recap_activity) {
             tagManager.logOrderRecap(it, orderSummary.store, viewModel.hasLoyaltyCard())
         }
     }
-
-    override fun onSupportNavigateUp(): Boolean {
-        gotToHomeActivity()
-        return true
-    }
-
-    override fun onBackPressed() = gotToHomeActivity()
 
     private fun gotToHomeActivity() {
         viewModel.tearDown()

@@ -28,7 +28,6 @@ import javax.inject.Inject
 
 class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_activity) {
 
-
     companion object {
         fun createIntent(source: Activity, url: String, useCashback: Boolean = false) = source.intentFor<PaymentWebViewActivity>().apply {
             putExtra(URL_PARAM, url)
@@ -42,10 +41,8 @@ class PaymentWebViewActivity : CheckoutFlowActivity(R.layout.payment_webview_act
 
     @Inject override lateinit var viewModel: CheckoutViewModel
 
-    override fun onCreate(savedInstanceState: Bundle?) {
+    override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
-
-        super.onCreate(savedInstanceState)
 
         val url = intent.getStringExtra(URL_PARAM)
 

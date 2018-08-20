@@ -18,7 +18,7 @@ class Data {
     class Domain {
         private val date1 = LocalDate.parse("2017-11-22", DateTimeFormatter.ISO_LOCAL_DATE)
         private val date2 = LocalDate.parse("2017-11-23", DateTimeFormatter.ISO_LOCAL_DATE)
-        private val payment = DeliveryMethod.PaymentOption(
+        val payment = DeliveryMethod.PaymentOption(
                 method = DeliveryMethod.PaymentOption.Method.CARD,
                 type = DeliveryMethod.PaymentOption.Type.ONLINE,
                 isBlockingOrderAmount = false,
@@ -41,7 +41,7 @@ class Data {
                                timeSlots = mutableListOf(slot21, slot22, slot23))
         }
 
-        private val slot11 by lazy {
+        val slot11 by lazy {
             DeliveryMethod.TimeSlot(start = ZonedDateTime.of(date1, LocalTime.of(8, 30), ZONE_ID_PARIS),
                                     end = ZonedDateTime.of(date1, LocalTime.of(10, 30), ZONE_ID_PARIS),
                                     id = 40010,
@@ -244,5 +244,4 @@ class Data {
                                             orderTypeId = "COMMANDE",
                                             paymentType = DeliveryMethod.PaymentOption.Type.TERMINAL)
     }
-
 }

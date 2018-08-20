@@ -25,10 +25,10 @@
         <ImageView
             android:id="@+id/product_details_image"
             imageUrl="@{model.imageUrl}"
-            onError="@{@drawable/ic_product_no_visual}"
-            placeholder="@{@drawable/bg_product_placeholder}"
+            onError="@{@drawable/ic_product_detail_no_visual}"
+            placeholder="@{@drawable/ic_product_detail_no_visual}"
             android:layout_width="0dp"
-            android:layout_height="@dimen/value_240dp"
+            android:layout_height="@dimen/value_168dp"
             android:contentDescription="@{model.description}"
             android:transitionName="@string/shared_elt_product_image"
             app:layout_constraintEnd_toEndOf="parent"
@@ -48,14 +48,15 @@
             app:layout_constraintBottom_toBottomOf="@+id/product_details_image"
             app:layout_constraintBottom_toTopOf="@+id/product_details_volume"
             app:layout_constraintStart_toStartOf="parent"
-            bind:model="@{model.collectorViewModel}"
             bind:hasCollector="@{model.hasCollector}"
+            bind:model="@{model.collectorViewModel}"
             bind:transitionName="@{@string/shared_elt_collector}"
             />
 
         <TextView
             android:id="@+id/product_details_volume"
             style="@style/AppTheme.TextAppearence.ProductCell.Volume"
+            visible="@{model.volume.empty}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_16dp"

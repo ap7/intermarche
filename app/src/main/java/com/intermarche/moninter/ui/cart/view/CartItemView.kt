@@ -48,7 +48,14 @@ class CartItemView(override val view: View, private val callbacks: Callbacks) : 
                 text = volume
                 if (volume == null) hide() else show()
             }
-            imageView.apply { imageUrl.let { if (isAvailable) loadUrl(it) else loadUrl(it, ImageOption.disabled()) } }
+            imageView.apply {
+                imageUrl.let {
+                    if (isAvailable)
+                        loadUrl(it, ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_no_visual))
+                    else
+                        loadUrl(it, ImageOption.disabled(), ImageOption.placeholder(R.drawable.bg_product_placeholder), ImageOption.error(R.drawable.ic_product_no_visual))
+                }
+            }
 
             collector?.let {
                 collectorContainer.apply {

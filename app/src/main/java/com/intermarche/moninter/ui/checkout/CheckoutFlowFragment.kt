@@ -2,11 +2,11 @@ package com.intermarche.moninter.ui.checkout
 
 import android.content.Context
 import android.support.v4.app.Fragment
-import android.util.Log
 import com.intermarche.moninter.di.DaggerComponentInjector
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.startActivity
+import timber.log.Timber
 
 abstract class CheckoutFlowFragment : Fragment() {
 
@@ -15,10 +15,11 @@ abstract class CheckoutFlowFragment : Fragment() {
         try {
             inject()
         } catch (e: DaggerComponentInjector.UninitializedComponent) {
-            Log.e(this::class.java.canonicalName, e.msg, e)
-            activity?.goTo(ShoppingCartActivity.createIntent(activity))
-                    ?: context.startActivity<ShoppingCartActivity>()
-            activity?.finish()
+            Timber.e(e, "Checkout component must be initialized first")
+            activity?.let {
+                it.goTo(ShoppingCartActivity.createIntent(it))
+                it.finish()
+            } ?: context.startActivity<ShoppingCartActivity>()
             return
         }
     }

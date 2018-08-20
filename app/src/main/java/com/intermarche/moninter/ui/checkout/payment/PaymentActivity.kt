@@ -48,7 +48,7 @@ class PaymentActivity : CheckoutFlowActivity(R.layout.payment_activity) {
     }
 
     /* ****************** */
-    /*       Fileds       */
+    /*       Fields       */
     /* ****************** */
 
     @Inject lateinit var tagManager: TagManager

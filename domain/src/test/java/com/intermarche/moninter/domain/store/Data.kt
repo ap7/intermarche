@@ -215,5 +215,6 @@ object Data {
                                           deliveryMethods = mapOf(Store.AccessMode.DRIVE24 to drive24Option,
                                                                   Store.AccessMode.SHIPPING to shippingOption,
                                                                   Store.AccessMode.DRIVE to shippingOption.copy(accessMode = Store.AccessMode.DRIVE),
-                                                                  Store.AccessMode.PICKUP to shippingOption.copy(accessMode = Store.AccessMode.PICKUP)))
+                                                                  Store.AccessMode.PICKUP to shippingOption.copy(accessMode = Store.AccessMode.PICKUP)),
+                                          cartItems = emptyList())
 }

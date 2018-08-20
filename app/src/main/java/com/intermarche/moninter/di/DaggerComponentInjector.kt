@@ -37,8 +37,8 @@ class DaggerComponentInjector(private val application: MonInterApplication) {
                                     cartSummary: ShoppingCartSummary): CheckoutComponent {
         return application.component.checkoutComponentBuilder()
                 .checkoutModule(CheckoutModule())
-                .apply { setCheckoutMethods(deliveryMethods) }
-                .apply { setCartSummary(cartSummary) }
+                .setCheckoutMethods(deliveryMethods)
+                .setCartSummary(cartSummary)
                 .build().apply { checkoutComponent = this }
     }
 

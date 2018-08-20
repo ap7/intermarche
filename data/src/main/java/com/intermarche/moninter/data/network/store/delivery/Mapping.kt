@@ -28,7 +28,7 @@ fun StoreDeliveryJson.toCheckoutMethods(cartSnapshot: SynchronizedItems = Synchr
                 drive24?.let { put(DRIVE24, it.toDeliveryMethod(DRIVE24)) }
                 pickup?.let { put(PICKUP, it.toDeliveryMethod(PICKUP)) }
             }.toMap(),
-            cartItems = (cartSnapshot as? FilledSynchronizedItems)?.items ?: listOf()
+            cartItems = (cartSnapshot as? FilledSynchronizedItems)?.items ?: emptyList()
     )
 }
 

@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.checkout
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.MenuItem
 import android.view.ViewGroup
 import com.intermarche.moninter.R
@@ -12,6 +11,7 @@ import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
+import timber.log.Timber
 
 abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
 
@@ -36,7 +36,7 @@ abstract class CheckoutFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
             injectAndInit(savedInstanceState)
             supportActionBar?.setDisplayHomeAsUpEnabled(true)
         } catch (e: DaggerComponentInjector.UninitializedComponent) {
-            Log.e(this::class.java.canonicalName, e.msg, e)
+            Timber.e(e, "Checkout component must be initialized first")
             goTo(ShoppingCartActivity.createIntent(this))
             finish()
             return

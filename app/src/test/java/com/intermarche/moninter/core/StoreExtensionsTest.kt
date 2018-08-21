@@ -172,7 +172,7 @@ class StoreExtensionsTest {
         // When
         val postCodeCity = fullStoreName("Express", "Intermarché", "Paris")
         // Then
-        Truth.assertThat(postCodeCity).isEqualTo("Express Intermarché Paris")
+        Truth.assertThat(postCodeCity).isEqualTo("Intermarché Express Paris")
     }
 
     @Test

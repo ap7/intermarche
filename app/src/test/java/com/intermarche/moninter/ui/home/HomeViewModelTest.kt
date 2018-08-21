@@ -362,11 +362,8 @@ class HomeViewModelTest {
     @Test
     fun should_observe_loyalty_status_ok() {
         // Given
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
-        given(userProfile.containsAuthProfile()).willReturn(true)
-        given(userProfile.hasLoyaltyCard()).willReturn(true)
+        given(userProfile.observeAccount()).willReturn(Observable.just(Optional(Data.baseAccount.copy(loyaltyCard = LoyaltyCard("123", "012345")))))
 
-        given(accountService.getAccount("accountId")).willReturn(Single.just(Data.baseAccount.copy(loyaltyCard = LoyaltyCard("123", "012345"))))
         given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any())).willReturn(Single.just(LoyaltyState(null, OK)))
 
         // When
@@ -380,9 +377,8 @@ class HomeViewModelTest {
     @Test
     fun should_observe_loyalty_status_no_loyalty_without_loyalty_card() {
         // Given
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
-        given(userProfile.containsAuthProfile()).willReturn(true)
-        given(accountService.getAccount("accountId")).willReturn(Single.just(Data.baseAccount))
+        given(userProfile.observeAccount()).willReturn(Observable.just(Optional(Data.baseAccount)))
+
 
         // When
         viewModel.observeLoyalty()
@@ -394,7 +390,7 @@ class HomeViewModelTest {
 
     @Test
     fun should_observe_loyalty_status_not_connected() {
-        given(userProfile.containsAuthProfile()).willReturn(false)
+        given(userProfile.observeAccount()).willReturn(Observable.just(Optional()))
 
         viewModel.observeLoyalty()
                 .test()
@@ -406,10 +402,7 @@ class HomeViewModelTest {
     @Test
     fun should_observe_loyalty_status_ineligible_for_pro() {
         // Given
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
-        given(userProfile.containsAuthProfile()).willReturn(true)
-
-        given(accountService.getAccount("accountId")).willReturn(Single.just(Data.baseAccount.copy(isPro = true)))
+        given(userProfile.observeAccount()).willReturn(Observable.just(Optional(Data.baseAccount.copy(isPro = true))))
 
         // When
         viewModel.observeLoyalty()
@@ -421,11 +414,7 @@ class HomeViewModelTest {
     @Test
     fun should_retry_loyalty_status() {
         // Given
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("token", "accountId"))
-        given(userProfile.containsAuthProfile()).willReturn(true)
-        given(userProfile.hasLoyaltyCard()).willReturn(true)
-
-        given(accountService.getAccount("accountId")).willReturn(Single.just(Data.baseAccount.copy(loyaltyCard = LoyaltyCard("123", "012345"))))
+        given(userProfile.observeAccount()).willReturn(Observable.just(Optional(Data.baseAccount)))
         given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any())).willReturn(Single.just(LoyaltyState(null, OK)))
 
         // When

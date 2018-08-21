@@ -6,7 +6,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
-import java.util.concurrent.TimeUnit
 
 class ReactivePersistedShoppingCartEventRepository(private val dao: ShoppingCartEventDao) : ShoppingCartEventRepository {
 
@@ -32,7 +31,8 @@ class ReactivePersistedShoppingCartEventRepository(private val dao: ShoppingCart
         return eventsStream.startWith(Single.create<List<Event>> {
             if (!it.isDisposed) it.onSuccess(dao.getEvents().map { it.toEvent() })
         }.toObservable().subscribeOn(ItmSchedulers.io()))
-                .debounce(1000, TimeUnit.MILLISECONDS)
+        //Rollback after bug detected in cart sync : https://tools.publicis.sapient.com/jira/browse/ITMRED-10577
+        /*.debounce(1000, TimeUnit.MILLISECONDS)*/
 
     }
 }

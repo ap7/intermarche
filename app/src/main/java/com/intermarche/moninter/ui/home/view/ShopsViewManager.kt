@@ -16,7 +16,8 @@ import com.intermarche.moninter.utils.show
 
 class ShopsViewManager(private val view: View,
                        private val onShopSelected: (HomeShop) -> Unit,
-                       private val onRetrySelected: () -> Unit) {
+                       private val onRetrySelected: () -> Unit,
+                       private val onRetryFailed: () -> Unit) {
 
     private val listContainer by view.bindView<ViewGroup>(R.id.home_shop_list_container)
     private val listView by view.bindView<ViewGroup>(R.id.home_shop_list)
@@ -31,6 +32,7 @@ class ShopsViewManager(private val view: View,
     fun bindShops(homeShops: HomeShops) {
         reset()
         if (homeShops.promotionShop != null) {
+            if (homeShops.failedToRefresh) onRetryFailed()
             shopPromotion.setOnClickListener { onShopSelected(homeShops.promotionShop!!) }
             shopPromotion.show(animated = true)
             view.show(animated = true)

@@ -21,7 +21,7 @@ class GetHomeShopsUseCase(private val shopRepository: ShopRepository,
                 }
                 .onErrorReturn {
                     Timber.w(it)
-                    HomeShops(emptyList())
+                    HomeShops(emptyList(), true)
                 }
     }
 }

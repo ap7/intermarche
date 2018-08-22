@@ -120,7 +120,7 @@ val Activity.rootView
 
 fun Activity.displaySnackbar(messageResId: Int,
                              actionResId: Int,
-                             duration: Int,
+                             duration: Int = Snackbar.LENGTH_SHORT,
                              snackbarType: SnackbarType = SnackbarType.NORMAL,
                              view: View = rootView,
                              action: (Snackbar) -> Unit): Snackbar {
@@ -132,11 +132,11 @@ fun Activity.displaySnackbar(messageResId: Int,
             }
 }
 
-fun Activity.displaySnackbar(messageResId: Int, duration: Int, view: View = rootView): Snackbar {
+fun Activity.displaySnackbar(messageResId: Int, duration: Int = Snackbar.LENGTH_SHORT, view: View = rootView): Snackbar {
     return makeSnackbar(messageResId, duration, view).apply { show() }
 }
 
-fun Activity.makeSnackbar(messageResId: Int, duration: Int, view: View = rootView): Snackbar {
+fun Activity.makeSnackbar(messageResId: Int, duration: Int = Snackbar.LENGTH_SHORT, view: View = rootView): Snackbar {
     return Snackbar.make(view, getString(messageResId).withFont(this, FontProvider.FontType.OPENSANS), duration)
 }
 

@@ -34,6 +34,7 @@ import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.empty
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
@@ -81,7 +82,8 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
     private val shopsViewManager by lazy {
         ShopsViewManager(findViewById<View>(R.id.home_shops),
                          { shop -> goTo(ShopActivity.createIntent(this@HomeActivity, shop.shopId, shop.imageUrl!!)) },
-                         { viewModel.retryShopsLoad() }
+                         { viewModel.retryShopsLoad() },
+                         { displaySnackbar(messageResId = R.string.home_refresh_data_failed) }
         )
     }
 

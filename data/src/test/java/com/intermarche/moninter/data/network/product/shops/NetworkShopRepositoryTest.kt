@@ -9,6 +9,7 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.never
+import com.intermarche.moninter.utils.once
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
@@ -79,6 +80,21 @@ class NetworkShopRepositoryTest {
         verify(homeShopsCache, never()).get(any())
     }
 
+
+    @Test
+    fun should_get_homeShops_cache_when_forceLoad_failed() {
+        // Given
+        given(api.shopsLight("storeId")).willReturn(Single.error(Throwable()))
+        given(homeShopsCache.get("storeId")).willReturn(data.json.shopsLightResponse.toHomeShops())
+
+        // When
+        val test = repository.getHomeShops("storeId", forceLoad = true).test()
+
+        // Then
+        test.assertValue(data.domain.homeShops)
+                .assertComplete()
+        verify(homeShopsCache, once()).get("storeId")
+    }
 
     @Test
     fun should_get_shop() {

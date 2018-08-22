@@ -24,6 +24,7 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
         return productApi.shopsLight(storeId)
                 .map { it.toHomeShops() }
                 .doOnSuccess { homeShopsCache.put(storeId, it) }
+                .onErrorReturn { homeShopsCache.get(storeId) ?: HomeShops(emptyList()) }
     }
 
     override fun getShop(storeId: String, shopId: String, imageUrl: String?, forceLoad: Boolean): Single<Shop> {

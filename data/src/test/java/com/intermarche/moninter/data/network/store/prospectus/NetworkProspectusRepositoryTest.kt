@@ -2,12 +2,14 @@ package com.intermarche.moninter.data.network.store.prospectus
 
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.BusinessException
+import com.intermarche.moninter.data.network.product.shops.toHomeShops
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
+import com.intermarche.moninter.utils.twice
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
@@ -46,16 +48,15 @@ class NetworkProspectusRepositoryTest {
     }
 
     @Test
-    fun should_get_error() {
+    fun should_get_empty_prospectus() {
         // Given
         given(api.getProspectuses(any())).willReturn(Single.create<ProspectusResponseJson> { emitter -> emitter.onSuccess(ProspectusResponseJson(300, "message", listOf())) })
+
         // Then
         repository.getProspectuses("2")
                 .test()
-                .assertError(BusinessException::class.java)
-                .assertNotComplete()
-                .assertNoValues()
-        verify(cache, never()).put(any(), any(), any())
+                .assertValue(emptyList())
+        verify(cache, twice()).get(any())
     }
 
     @Test
@@ -89,5 +90,23 @@ class NetworkProspectusRepositoryTest {
 
         verify(cache, never()).get(any())
         verify(cache, once()).put(eq("12345"), eq(arrayOf(data.domain.prospectus1, data.domain.prospectus2, data.domain.prospectus3)), any())
+    }
+
+    @Test
+    fun should_get_data_from_cache_when_forceLoad_failed() {
+        // Given
+        given(api.getProspectuses(any())).willReturn(Single.error((Throwable())))
+        given(cache.get(eq("12345"))).willReturn(arrayOf(data.domain.prospectus1, data.domain.prospectus2, data.domain.prospectus3))
+
+        // When
+        val test = repository.getProspectuses("12345", forceLoad = true).test()
+
+        // Then
+        test.assertNoErrors()
+                .assertComplete()
+                .assertValue(listOf(data.domain.prospectus1, data.domain.prospectus2, data.domain.prospectus3))
+
+        verify(cache, once()).get(any())
+        verify(api, once()).getProspectuses(any())
     }
 }

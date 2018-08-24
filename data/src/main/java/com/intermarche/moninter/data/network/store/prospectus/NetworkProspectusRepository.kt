@@ -22,5 +22,6 @@ class NetworkProspectusRepository(private val prospectusApi: ProspectusApi, priv
                     else Single.error(BusinessException())
                 }
                 .doOnSuccess { cache.put(storeId, it.toTypedArray()) }
+                .onErrorReturn { cache.get(storeId)?.let { it.toList() } ?: emptyList() }
     }
 }

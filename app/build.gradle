@@ -53,6 +53,8 @@ android {
 
         buildConfigField "String", "FEEDBACK_URL", "\"https://fr.surveymonkey.com/r\""
 
+        buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
+
         buildConfigField "String", "HEADER_VERSION", "\"${generateVersion()}\""
 
         ext.betaDistributionGroupAliases = "RED"
@@ -189,6 +191,7 @@ dependencies {
         exclude group: "org.threeten", module: 'threetenbp'
     }
     implementation(name: 'Tracker', ext: 'aar')
+    implementation(name: 'critizr', ext: 'aar')
     implementation "com.android.support:support-core-utils:$appcompat_version"
     implementation "com.android.support:appcompat-v7:$appcompat_version"
     implementation "com.android.support:cardview-v7:$appcompat_version"

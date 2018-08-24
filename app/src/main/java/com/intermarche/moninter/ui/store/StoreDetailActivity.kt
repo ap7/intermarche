@@ -7,6 +7,8 @@ import android.databinding.DataBindingUtil
 import android.net.Uri
 import android.os.Bundle
 import android.support.design.widget.Snackbar
+import com.CritizrSDK.CritizrSDK
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.core.fullStoreName
@@ -29,6 +31,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
+import org.json.JSONObject
 import java.util.Locale
 import javax.inject.Inject
 
@@ -54,6 +57,7 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
     private val compositeDisposable = CompositeDisposable()
 
     @Inject lateinit var storeDetailViewModelFactory: StoreDetailViewModelFactory
+    lateinit var storeDetailViewModel: StoreDetailViewModel
 
     @Inject lateinit var tagManager: TagManager
 
@@ -74,13 +78,13 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
         store = intent.getParcelableExtra(EXTRA_STORE)
         val storeType = StoreType.fromInt(intent.getIntExtra(StoreLocatorActivity.EXTRA_STORE_TYPE, StoreType.DRIVE.value))!!
 
-        val viewModel: StoreDetailViewModel = getViewModel {
+        storeDetailViewModel = getViewModel {
             storeDetailViewModelFactory.supply(store, storeType)
         }
-        viewModel.listener = this
+        storeDetailViewModel.listener = this
 
         DataBindingUtil.bind<StoreDetailActivityBinding>(findViewById(R.id.store_details)).apply {
-            model = viewModel
+            model = storeDetailViewModel
         }
 
         manageMap()
@@ -149,6 +153,11 @@ class StoreDetailActivity : BaseActivity(R.layout.store_detail_activity), Privat
     }
 
     override fun onStoreSaved(store: Store) = onStoreChosen(store)
+
+    override fun onFeedbackClick() {
+        val critizrSDK = CritizrSDK.getInstance(BuildConfig.CRITIZR_KEY)
+        critizrSDK.openFeedbackActivity(this, null, storeDetailViewModel.critizrPdvId, storeDetailViewModel.critizrJsonParams)
+    }
 
     /* *********************************************
      * Map

@@ -12,6 +12,7 @@ import android.databinding.ObservableInt
 import android.support.annotation.DrawableRes
 import android.support.annotation.StringRes
 import android.support.v4.content.ContextCompat
+import android.util.Base64
 import android.view.View
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.fullStoreName
@@ -39,6 +40,7 @@ import com.intermarche.moninter.ui.store.UIStoreType.PHYSICAL
 import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.disposables.CompositeDisposable
+import org.json.JSONObject
 import timber.log.Timber
 import java.util.concurrent.TimeUnit
 
@@ -77,6 +79,7 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
         fun onStoreChosen(store: Store)
         fun onSaveUserStoreError(error: Throwable)
         fun onTimeSlotsRequested(storeId: String, accessMode: Store.AccessMode)
+        fun onFeedbackClick()
     }
 
     /* *********************************************
@@ -106,8 +109,18 @@ class StoreDetailViewModel(private val locationSource: LocationSource,
     val openingsViewModel = StoreOpeningViewModel(store.openingDays)
     val servicesViewModel = StoreServicesViewModel(store.services)
     val eCommerceViewModel = StoreECommerceServicesViewModel(store.eCommerceServices, ::onTimeSlotsRequested)
+    val feedbackViewModel = StoreFeedbackViewModel() { listener?.onFeedbackClick() }
 
     val isMyFidelityStore = userProfile.getAccount()?.loyaltyCard?.storeId == store.id
+
+    private val critizrUserInfo = userProfile.getAccount()?.let {
+        Base64.encodeToString("${it.firstName}|${it.lastName}|${it.email}|${it.cellPhone}|".toByteArray(), Base64.NO_WRAP)
+    }
+    val critizrJsonParams = JSONObject().apply {
+        put("mode", "send_feedback")
+        critizrUserInfo?.let { put("user", it) }
+    }
+    val critizrPdvId = "pdv${store.id}"
 
     val saveInProgress = ObservableBoolean(false)
 

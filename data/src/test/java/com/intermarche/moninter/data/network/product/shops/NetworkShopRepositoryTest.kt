@@ -143,14 +143,96 @@ class NetworkShopRepositoryTest {
     @Test
     fun should_get_products_by_category() {
         // Given
-        given(api.shopProductsByCategory("storeId", "PROMOTIONS", "2875", 0, 20))
-                .willReturn(Single.create<ShopJson.CategoryJson> { emitter -> emitter.onSuccess(data.json.shopProductsByCategory) })
+        given(api.shopProductsByCategory("storeId", "PROMOTIONS", "2875", 1, 20))
+                .willReturn(Single.just(data.json.shopProductsByCategory))
+
         // Then
-        repository.getProductsByCategory("storeId", Query(shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
+        repository.getProductsByCategory("storeId", 0, Query(pageIndex = 1, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
                 .test()
                 .assertValue(data.domain.productList)
                 .assertNoErrors()
                 .assertComplete()
     }
+
+    @Test
+    fun should_get_products_by_category_with_totalCountProduct_equals_sizePlus1_when_first_page_and_size_equals_page_size() {
+        //Given
+        val previousSize = 0 //first page
+        val pageSize = 2
+        val pageIndex = 1
+        val expectedSize = 3
+        val shopProductReturn = data.json.shopProductsByCategory.copy(products = listOf(data.json.product, data.json.product))
+        given(api.shopProductsByCategory("storeId", "PROMOTIONS", "2875", pageIndex, pageSize))
+                .willReturn(Single.create<ShopJson.CategoryJson> { emitter -> emitter.onSuccess(shopProductReturn) })
+
+        val expected = data.domain.productList.copy(totalCount = expectedSize, lastPageIndex = pageIndex, products = listOf(data.domain.product, data.domain.product))
+        //When
+        val expectedValue = repository.getProductsByCategory("storeId", previousSize, Query(pageSize = pageSize, pageIndex = pageIndex, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
+                .test()
+
+        //Then
+        expectedValue.assertValue(expected)
+    }
+
+    @Test
+    fun should_get_products_by_category_with_totalCountProduct_equals_size_when_first_page_and_size_superior_page_size() {
+        //Given
+        val previousSize = 0 //first page
+        val pageSize = 2
+        val pageIndex = 1
+        val expectedSize = 1
+        val shopProductReturn = data.json.shopProductsByCategory.copy(products = listOf(data.json.product))
+        given(api.shopProductsByCategory("storeId", "PROMOTIONS", "2875", pageIndex, pageSize))
+                .willReturn(Single.create<ShopJson.CategoryJson> { emitter -> emitter.onSuccess(shopProductReturn) })
+
+        val expected = data.domain.productList.copy(totalCount = expectedSize, lastPageIndex = pageIndex, products = listOf(data.domain.product))
+        //When
+        val expectedValue = repository.getProductsByCategory("storeId", previousSize, Query(pageSize = pageSize, pageIndex = pageIndex, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
+                .test()
+
+        //Then
+        expectedValue.assertValue(expected)
+    }
+
+    @Test
+    fun should_get_products_by_category_with_totalCountProduct_equals_previousSizePlusSizePlus1_when_next_page_and_size_equals_page_size() {
+        //Given
+        val previousSize = 3 //SecondPage of a page of 2
+        val pageSize = 2
+        val pageIndex = 2
+        val expectedSize = 5
+        val shopProductReturn = data.json.shopProductsByCategory.copy(products = listOf(data.json.product, data.json.product))
+        given(api.shopProductsByCategory("storeId", "PROMOTIONS", "2875", pageIndex, pageSize))
+                .willReturn(Single.create<ShopJson.CategoryJson> { emitter -> emitter.onSuccess(shopProductReturn) })
+
+        val expected = data.domain.productList.copy(totalCount = expectedSize, lastPageIndex = pageIndex, products = listOf(data.domain.product, data.domain.product))
+        //When
+        val expectedValue = repository.getProductsByCategory("storeId", previousSize, Query(pageSize = pageSize, pageIndex = pageIndex, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
+                .test()
+
+        //Then
+        expectedValue.assertValue(expected)
+    }
+
+    @Test
+    fun should_get_products_by_category_with_totalCountProduct_equals_previousSizePlusSize_when_next_page_and_size_superior_page_size() {
+        //Given
+        val previousSize = 3 //SecondPage of a page of 2
+        val pageSize = 2
+        val pageIndex = 2
+        val expectedSize = 3
+        val shopProductReturn = data.json.shopProductsByCategory.copy(products = listOf(data.json.product))
+        given(api.shopProductsByCategory("storeId", "PROMOTIONS", "2875", pageIndex, pageSize))
+                .willReturn(Single.create<ShopJson.CategoryJson> { emitter -> emitter.onSuccess(shopProductReturn) })
+
+        val expected = data.domain.productList.copy(totalCount = expectedSize, lastPageIndex = pageIndex, products = listOf(data.domain.product))
+        //When
+        val expectedValue = repository.getProductsByCategory("storeId", previousSize, Query(pageSize = pageSize, pageIndex = pageIndex, shopCategory = Query.ShopCategory("PROMOTIONS", "2875")))
+                .test()
+
+        //Then
+        expectedValue.assertValue(expected)
+    }
+
 
 }

@@ -1,10 +1,11 @@
 package com.intermarche.moninter.domain.product.search
 
+const val DEFAULT_PAGE_SIZE = 20
 data class Query(val text: String? = null,
                  val categoryId: Int? = null,
                  val shopCategory: ShopCategory? = null,
                  val pageIndex: Int = 0,
-                 val pageSize: Int = 20,
+                 val pageSize: Int = DEFAULT_PAGE_SIZE,
                  val sortCriteria: SortCriteria = SortCriteria.RELEVANCE,
                  val sortOrder: SortOrder = SortOrder.ASCENDING,
                  val filters: List<Filter> = listOf()) {

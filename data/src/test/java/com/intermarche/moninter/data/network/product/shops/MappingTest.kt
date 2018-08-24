@@ -40,7 +40,7 @@ class MappingTest {
     fun should_map_shop_products_by_category() {
         val shopProductsByCategoryResponse = data.json.shopProductsByCategory
         val expected = data.domain.productList
-        Truth.assertThat(shopProductsByCategoryResponse.toProductList()).isEqualTo(expected)
+        Truth.assertThat(shopProductsByCategoryResponse.toProductList(1, 1)).isEqualTo(expected)
     }
 
 }

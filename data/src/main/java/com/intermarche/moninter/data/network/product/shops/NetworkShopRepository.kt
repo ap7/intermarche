@@ -41,13 +41,25 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
                 .doOnSuccess { shopCache.put(cacheKey, it) }
     }
 
-    override fun getProductsByCategory(storeId: String, query: Query): Single<ProductList> {
+    override fun getProductsByCategory(storeId: String, lastTotalCountProduct: Int, query: Query): Single<ProductList> {
         return productApi.shopProductsByCategory(storeId = storeId,
                                                  shopId = query.shopCategory!!.shopId,
                                                  categoryId = query.shopCategory!!.categoryId,
                                                  pageIndex = query.pageIndex,
                                                  pageSize = query.pageSize)
-                .map { it.toProductList() }
+                .map {
+                    //Pagination inside app (The WS do not return the number of total products)
+                    var newTotalCountProduct: Int
+                    when {
+                        (lastTotalCountProduct == 0 && it.products.size >= query.pageSize) -> newTotalCountProduct = it.products.size + 1
+                        (lastTotalCountProduct == 0 && it.products.size < query.pageSize) -> newTotalCountProduct = it.products.size
+                        (lastTotalCountProduct > 0 && it.products.size >= query.pageSize) -> newTotalCountProduct = lastTotalCountProduct + it.products.size
+                        (lastTotalCountProduct > 0 && it.products.size < query.pageSize) -> newTotalCountProduct = lastTotalCountProduct + it.products.size - 1
+                        else -> newTotalCountProduct = it.products.size
+                    }
+
+                    it.toProductList(newTotalCountProduct, query.pageIndex)
+                }
     }
 
 

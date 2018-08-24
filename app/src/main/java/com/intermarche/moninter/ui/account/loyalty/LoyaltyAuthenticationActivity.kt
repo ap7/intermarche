@@ -4,6 +4,7 @@ import android.app.Activity
 import android.os.Bundle
 import android.support.design.widget.Snackbar
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.analytics.TagManager
@@ -35,7 +36,7 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.authentication,
     //TODO no tags are sent from here, useless dependency
     @Inject override lateinit var tagManager: TagManager
 
-
+    private val signUpImage by bindView<ImageView>(R.id.sign_up_image)
     private val singInButton by bindView<Button>(R.id.sign_in_button)
     private val registerButton by bindView<Button>(R.id.sign_up_button)
     private val signUpDescText by bindView<TextView>(R.id.sign_up_description)
@@ -58,6 +59,7 @@ class LoyaltyAuthenticationActivity : NavigableActivity(R.layout.authentication,
     //================================================
 
     private fun initViews() {
+        signUpImage.setImageDrawable(getDrawable(R.drawable.img_loyalty))
         signUpDescText.text = getString(R.string.loyalty_signup_desc)
         signInDescText.text = getString(R.string.loyalty_signin_desc)
         singInButton.setOnClickListener {

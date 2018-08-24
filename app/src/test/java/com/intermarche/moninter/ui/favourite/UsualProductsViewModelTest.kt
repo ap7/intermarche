@@ -155,7 +155,7 @@ class UsualProductsViewModelTest {
         //then
         assertThat(viewModel.productsViewModel).hasSize(0)
         assertThat(viewModel.emptyStateViewModel.get().titleRes).isEqualTo(R.string.error_unexpected)
-        assertThat(viewModel.emptyStateViewModel.get().imageRes).isEqualTo(R.drawable.img_warning)
+        assertThat(viewModel.emptyStateViewModel.get().imageRes).isEqualTo(R.drawable.img_warning_connect)
         assertThat(viewModel.emptyStateViewModel.get().actions.size).isEqualTo(1)
         assertThat(viewModel.emptyStateViewModel.get().actions[0].actionRes).isEqualTo(R.string.retry)
     }

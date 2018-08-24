@@ -83,7 +83,7 @@ class AccountOrdersViewModel(val resources: AndroidResources, context: Context, 
                                if (orders.isEmpty()) {
                                    listener?.onDisplayEmptyState()
                                    emptyStateViewModel.set(EmptyStateViewModel(R.string.account_orders_no_history_main_text,
-                                                                               R.drawable.ic_cart_empty,
+                                                                               R.drawable.img_cart,
                                                                                R.string.account_orders_no_history_secondary_text))
                                } else {
                                    listener?.onDisplayOrders()

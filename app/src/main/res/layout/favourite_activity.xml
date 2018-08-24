@@ -22,17 +22,17 @@
         <android.support.design.widget.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"
-            android:transitionGroup="false">
+            android:transitionGroup="false"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
             <android.support.v7.widget.Toolbar
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
-                android:transitionName="@string/shared_elt_toolbar"
+                android:paddingLeft="@dimen/value_16dp"
                 android:transitionGroup="true"
-				app:navigationIcon="@drawable/ic_logo_intermarche"
-				android:paddingLeft="@dimen/value_16dp">
+                android:transitionName="@string/shared_elt_toolbar"
+                app:navigationIcon="@drawable/ic_logo_intermarche">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -47,8 +47,8 @@
                         android:layout_weight="1.0"/>
                     <!-- Search View -->
                     <include layout="@layout/toolbar_search"
-                             android:layout_height="wrap_content"
                              android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
                              bind:visible="@{model.isSearchAvailable}"/>
                     <!-- Shopping Cart -->
                     <include layout="@layout/toolbar_shopping_cart_summary"
@@ -61,7 +61,7 @@
         <include
             layout="@layout/commons_scrollable_empty_state"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_gravity="center"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
             bind:model="@{model.emptyStateViewModel}"/>
@@ -70,9 +70,9 @@
             style="@style/AppTheme.Progress.Horizontal"
             visible="@{model.isLoading}"
             android:indeterminate="true"
+            android:transitionGroup="false"
             app:layout_anchor="@+id/toolbar"
-            app:layout_anchorGravity="bottom"
-            android:transitionGroup="false"/>
+            app:layout_anchorGravity="bottom"/>
 
         <android.support.v7.widget.RecyclerView
             android:id="@+id/usual_products_lists"
@@ -81,10 +81,10 @@
             visible="@{!model.isLoading}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior"
-            tools:listitem="@layout/usual_product_list_item"
             android:clipChildren="false"
-            android:transitionGroup="false"/>
+            android:transitionGroup="false"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            tools:listitem="@layout/usual_product_list_item"/>
 
     </android.support.design.widget.CoordinatorLayout>
 </layout>

@@ -219,7 +219,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         Timber.e(throwable)
         isLoading.set(false)
         hasData.set(false)
-        emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), actions = listOf(
+        emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
                 ActionViewModel(actionRes = R.string.retry, onClick = ::refresh, isPrimary = false)
         )))
     }
@@ -274,7 +274,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         emptyState.set(EmptyStateViewModel(
                 titleRes = R.string.loyalty_pro_not_available,
                 infoRes = R.string.loyalty_pro_not_available_explanation,
-                imageRes = R.drawable.img_pro_account_no_loyalty
+                imageRes = R.drawable.img_loyalty
         ))
         isLoading.set(false)
         hasData.set(false)

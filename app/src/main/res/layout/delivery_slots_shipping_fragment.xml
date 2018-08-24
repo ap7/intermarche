@@ -22,8 +22,8 @@
 
         <me.zhanghai.android.materialprogressbar.MaterialProgressBar
             style="@style/AppTheme.Progress.Horizontal"
-            app:layout_constraintTop_toTopOf="parent"
             visible="@{viewModel.isLoading}"
+            app:layout_constraintTop_toTopOf="parent"
             />
 
         <!-- Filled programmatically by parent fragment -->
@@ -36,7 +36,7 @@
         <include
             layout="@layout/commons_empty_state"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             bind:model="@{viewModel.emptyState}"/>

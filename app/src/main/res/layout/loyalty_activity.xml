@@ -23,9 +23,9 @@
         </android.support.design.widget.AppBarLayout>
 
         <android.support.v4.widget.SwipeRefreshLayout
-            visible="@{model.hasData}"
-            refreshing="@{model.isLoading}"
             onRefreshListener="@{() -> model.refreshData(true)}"
+            refreshing="@{model.isLoading}"
+            visible="@{model.hasData}"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             bind:layout_behavior="@string/appbar_scrolling_view_behavior">
@@ -71,7 +71,7 @@
             android:id="@+id/loyalty_empty_state"
             layout="@layout/commons_empty_state"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_gravity="center"
             android:layout_marginTop="@dimen/value_48dp"
             bind:model="@{model.emptyState}"

@@ -91,7 +91,7 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
             if (isEmpty()) {
                 listOf(EmptyStateViewModel(
                         titleRes = string.account_addresses_no_delivery_address_title,
-                        imageRes = drawable.img_address,
+                        imageRes = drawable.img_shipping,
                         infoRes = string.account_addresses_no_delivery_address_desc
                 ))
             } else {

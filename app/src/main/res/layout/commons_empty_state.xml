@@ -12,7 +12,7 @@
     <LinearLayout
         visible="@{model != null}"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:orientation="vertical"
         android:padding="@dimen/value_24dp">
 
@@ -21,18 +21,21 @@
             textRes="@{model.titleRes}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_16dp"
             android:drawablePadding="@dimen/value_24dp"
+            android:textAlignment="center"
             android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
-            tools:drawableTop="@drawable/img_warning"
+            tools:drawableTop="@drawable/img_warning_connect"
             tools:text="État vide : pas de données"/>
 
         <TextView
+            textArgs="@{model.infoArgs}"
             textRes="@{model.infoRes}"
-			textArgs="@{model.infoArgs}"
             visible="@{model.infoRes != null}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_8dp"
+            android:textAlignment="center"
             tools:text="Il n'y a pas de données pour le moment."/>
 
         <LinearLayout

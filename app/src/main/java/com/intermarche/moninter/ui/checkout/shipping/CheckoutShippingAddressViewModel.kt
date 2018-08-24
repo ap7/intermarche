@@ -166,7 +166,7 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
     private fun showNoAddress() {
         deliveryAddressSubject.onNext(empty())
         emptyState.set(EmptyStateViewModel(titleRes = R.string.delivery_shipping_address_no_address_state,
-                                           imageRes = R.drawable.img_shipping_address_empty_state,
+                                           imageRes = R.drawable.img_shipping,
                                            actions = listOf(
                                                    ActionViewModel(
                                                            actionRes = R.string.delivery_shipping_address_add_address,
@@ -178,7 +178,7 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
     private fun showNoAvailableAddress() {
         deliveryAddressSubject.onNext(empty())
         emptyState.set(EmptyStateViewModel(titleRes = R.string.delivery_shipping_address_no_delivered_address_state,
-                                           imageRes = R.drawable.img_shipping_address_empty_state,
+                                           imageRes = R.drawable.img_shipping,
                                            actions = listOf(
                                                    ActionViewModel(
                                                            actionRes = R.string.delivery_shipping_address_add_address,
@@ -190,7 +190,7 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
     private fun showConvertBillingAddress(shippableBillingAddress: BillingAddress) {
         deliveryAddressSubject.onNext(empty())
         emptyState.set(EmptyStateViewModel(titleRes = R.string.delivery_shipping_address_convert_billing_address_title,
-                                           imageRes = R.drawable.img_shipping_address_empty_state,
+                                           imageRes = R.drawable.img_shipping,
                                            infoRes = R.string.delivery_shipping_address_convert_billing_address_body,
                                            actions = listOf(
                                                    ActionViewModel(
@@ -223,7 +223,7 @@ class CheckoutShippingAddressViewModel(private val userAddressesRepository: User
     private fun showSelectOtherAddress() {
         deliveryAddressSubject.onNext(empty())
         emptyState.set(EmptyStateViewModel(titleRes = R.string.delivery_shipping_address_principal_not_served,
-                                           imageRes = R.drawable.img_shipping_address_empty_state,
+                                           imageRes = R.drawable.img_shipping,
                                            actions = listOf(
                                                    ActionViewModel(
                                                            actionRes = R.string.delivery_shipping_address_choose_other,

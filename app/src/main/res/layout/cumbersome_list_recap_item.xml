@@ -30,6 +30,7 @@
               android:layout_marginTop="@dimen/value_16dp"
               android:text="@string/delivery_drive24_cumbersome_recap_description"
               android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+              android:textAlignment="center"
               app:layout_constraintEnd_toEndOf="parent"
               app:layout_constraintStart_toStartOf="parent"
               app:layout_constraintTop_toBottomOf="@id/cumbersome_recap_img"/>

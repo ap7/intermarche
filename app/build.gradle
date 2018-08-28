@@ -10,7 +10,7 @@ apply from: "$rootDir/gradle/jacoco.gradle"
 
 ext.versionMajor = 0
 ext.versionMinor = 2
-ext.versionPatch = 2
+ext.versionPatch = 3
 ext.versionClassifier = ""
 ext.appName = "Intermarché"
 

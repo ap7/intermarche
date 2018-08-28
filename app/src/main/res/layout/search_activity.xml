@@ -114,6 +114,8 @@
                 android:drawableTop="@drawable/img_search_empty"
                 android:gravity="center_horizontal"
                 android:text="@string/search_zero_results"
+                android:layout_marginRight="@dimen/value_24dp"
+                android:layout_marginLeft="@dimen/value_24dp"
                 android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
                 android:visibility="gone"/>
 

@@ -21,7 +21,7 @@ class AppVersioningApiTest {
     @Before
     fun before() {
         data = Data()
-        httpApiFactory = HttpApiFactory(mockServer.baseUrl)
+        httpApiFactory = HttpApiFactory(mockServer.appversioningBaseUrl)
         api = httpApiFactory.createHttpAPi()
     }
 
@@ -44,7 +44,7 @@ class AppVersioningApiTest {
     }
 
     private fun dispatchSynchronize(request: RecordedRequest, fileName: String) = when {
-        request.path.startsWith("/mobileversions/") -> {
+        request.path.contains("/mobileversions/") -> {
             AppVersioningApiTest::class.java.classLoader.getResourceAsStream(fileName).use { stream ->
                 MockResponse().setResponseCode(200).setBody(Buffer().readFrom(stream))
             }

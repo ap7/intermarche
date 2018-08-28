@@ -91,7 +91,7 @@ class NetworkShopRepositoryTest {
         val test = repository.getHomeShops("storeId", forceLoad = true).test()
 
         // Then
-        test.assertValue(data.domain.homeShops)
+        test.assertValue(data.domain.homeShops.copy(failedToRefresh = true))
                 .assertComplete()
         verify(homeShopsCache, once()).get("storeId")
     }

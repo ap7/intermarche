@@ -36,7 +36,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
                              private val tagManager: TagManager,
                              filterEnabled: Boolean = true,
                              sortOrderEnabled: Boolean = true,
-                             isReplacementMode: Boolean = false) : ProductListAdapter.OnItemClickListener, RefreshCallbacks {
+                             private val headerEnabled: Boolean = true) : ProductListAdapter.OnItemClickListener, RefreshCallbacks {
 
     companion object {
         private const val STATE_RECYCLER_VIEW = "ProductListViewManager-recycler.view"
@@ -81,7 +81,7 @@ class ProductListViewManager(private val recyclerView: RecyclerView,
             headerViewManager.hide()
             emptyView.show(true)
         } else {
-            headerViewManager.bind(totalItemCount, filterCount, selectedFilters)
+            if (headerEnabled) headerViewManager.bind(totalItemCount, filterCount, selectedFilters)
             emptyView.go()
         }
     }

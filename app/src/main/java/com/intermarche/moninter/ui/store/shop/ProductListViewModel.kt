@@ -8,6 +8,7 @@ import com.intermarche.moninter.core.product.toSelectedFilters
 import com.intermarche.moninter.core.update
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.search.DEFAULT_PAGE_SIZE
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.removeFilter
@@ -46,7 +47,7 @@ class ProductListViewModel(private val productsByCategoryUseCase: GetProductsByC
         it.filter { it.isValid }
                 .map { Pair(it, it.toQuery()) }
                 .switchMap { (queryParams, query) ->
-                    productsByCategoryUseCase.execute(queryParams.shop!!, query)
+                    productsByCategoryUseCase.execute(queryParams.shop!!, lastProductList.totalCount, query)
                             .toObservable()
                             .subscribeOn(ItmSchedulers.io())
                             .map { lastProductList.addPage(it, exceptionReporter) }

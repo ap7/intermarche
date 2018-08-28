@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product.shops
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.data.network.product.search.ProductsSearchResponseJson
 import org.junit.Test
 
 class MappingTest {
@@ -37,10 +38,24 @@ class MappingTest {
     }
 
     @Test
-    fun should_map_shop_products_by_category() {
-        val shopProductsByCategoryResponse = data.json.shopProductsByCategory
-        val expected = data.domain.productList
-        Truth.assertThat(shopProductsByCategoryResponse.toProductList()).isEqualTo(expected)
+    fun should_map_shop_products_by_category_and_return_metaData_when_metaData_exist() {
+        val shopProductsByCategoryResponse = data.json.shopProductsByCategory.copy(metadata = ProductsSearchResponseJson.MetadataJson(totalProductCount = 21, resultsPerPage = 20, currentPage = 2, totalPages = 2))
+        val expected = data.domain.productList.copy(totalCount = 21, lastPageIndex = 2, totalPageCount = 2)
+        Truth.assertThat(shopProductsByCategoryResponse.toProductList(1, 1)).isEqualTo(expected)
     }
 
+
+    @Test
+    fun should_return_newTotalProductCount_and_currentPage_when_meta_data_not_exist() {
+        //Given
+        val shopProductsByCategoryResponse = data.json.shopProductsByCategory
+        val newTotalCountPage = 2
+        val currentPage = 2
+        val expected = data.domain.productList.copy(totalCount = newTotalCountPage, lastPageIndex = currentPage, totalPageCount = 1)
+        //When
+        val test = shopProductsByCategoryResponse.toProductList(newTotalCountPage, currentPage)
+
+        //Then
+        Truth.assertThat(test).isEqualTo(expected)
+    }
 }

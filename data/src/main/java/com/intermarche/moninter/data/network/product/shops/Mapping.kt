@@ -22,8 +22,8 @@ fun ShopJson.toShop(imageUrl: String?) = Shop(shopId = shopId,
 
 fun ShopJson.CategoryLightJson.toCategory() = Shop.Category(id = id, title = title)
 
-fun ShopJson.CategoryJson.toProductList() = ProductList(totalCount = metadata?.totalProductCount ?: products.size,
-                                                        lastPageIndex = metadata?.currentPage ?: 1,
-                                                        totalPageCount = metadata?.totalPages ?: 1,
-                                                        products = products.map { it.toProduct() },
-                                                        filters = emptyList())
+fun ShopJson.CategoryJson.toProductList(newTotalCountProduct: Int, currentPage: Int) = ProductList(totalCount = metadata?.totalProductCount?: newTotalCountProduct,
+                                                                                                   lastPageIndex = metadata?.currentPage?: currentPage,
+                                                                                                   totalPageCount = metadata?.totalPages?: 1,
+                                                                                                   products = products.map { it.toProduct() },
+                                                                                                   filters = emptyList())

@@ -1019,5 +1019,29 @@ VOTRE CARTE</item>
     <string name="product_replace_cta_no_replacement">Ne pas remplacer</string>
     <string name="product_replace_success">Votre produit a été remplacé. Nous vous invitons à vérifier votre panier.</string>
     <string name="universe_unclassified">Autres</string>
-
+    <string name="vouchers_activity">Mes offres personnalisées</string>
+    <string name="voucher_available_offers">Offres disponibles</string>
+    <string name="voucher_loaded_offers">Offres chargées</string>
+    <string name="voucher_none_available_title">Aucune offre disponible pour le moment</string>
+    <string name="voucher_count_available_offers">%1$d offres disponibles</string>
+    <string name="voucher_in_card_advantages">en avantage carte</string>
+    <string name="voucher_none_remaining">Vous ne pouvez plus ajouter d\'avantage jusqu\'à la fin du mois de %2$s.</string>
+    <string name="voucher_loadable_remaining">Vous pouvez ajouter %1$d avantages d\'ici la fin du mois de %2$s.</string>
+    <string name="voucher_loaded_none">Il semblerait que ce soit vide !</string>
+    <string name="voucher_loaded_none_desc">Vous n\'avez téléchargé aucune offre ce mois-ci</string>
+    <plurals name="voucher_do_preload">
+        <item quantity="one">Charger %1$d offre</item>
+        <item quantity="other">Charger %1$d offres</item>
+    </plurals>
+    <plurals name="voucher_loaded_count">
+        <item quantity="one">%1$d offre</item>
+        <item quantity="other">%1$d offres</item>
+    </plurals>
+    <string name="voucher_max_loaded_reached_title">Félicitations !</string>
+    <string name="voucher_max_loaded_reached_desc">Chaque mois, profitez de 80 offres personnalisées à cagnotter sur votre carte de fidélité !\nRendez-vous le mois prochain.</string>
+    <string name="voucher_loaded_offers_amount_info">Soit %1$s au minimum sur votre cagnotte fidélité.</string>
+    <plurals name="voucher_loaded_offers_count">
+        <item quantity="one">%1$d offre téléchargée</item>
+        <item quantity="other">%1$d offres téléchargées</item>
+    </plurals>
 </resources>

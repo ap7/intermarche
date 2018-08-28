@@ -297,6 +297,10 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".ui.account.loyalty.voucher.DownloadableVouchersActivity"
+                  android:label="@string/vouchers_activity"
+                  android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"/>
+
         <activity android:name="com.CritizrSDK.CritizrActivity"/>
 
         <meta-data

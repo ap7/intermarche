@@ -8,6 +8,7 @@ import android.support.annotation.LayoutRes
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.RecyclerView
 import android.support.v7.widget.RecyclerView.ItemDecoration
+import android.support.v7.widget.RecyclerView.LayoutManager
 import android.support.v7.widget.RecyclerView.VERTICAL
 import android.support.v7.widget.RecyclerView.ViewHolder
 import android.view.LayoutInflater
@@ -32,10 +33,10 @@ fun setViewAndModels(recycler: RecyclerView, @LayoutRes contentViewLayout: Int, 
     }
 }
 
-@BindingAdapter("autobind")
-fun autobind(recycler: RecyclerView, autobindedViewModels: List<AutobindedViewModel>?) {
+@BindingAdapter("autobind", "layoutManager", requireAll = false)
+fun autobind(recycler: RecyclerView, autobindedViewModels: List<AutobindedViewModel>?, layoutManager: LayoutManager?) {
     if (recycler.layoutManager == null) {
-        recycler.layoutManager = LinearLayoutManager(recycler.context, VERTICAL, false)
+        recycler.layoutManager = layoutManager ?: LinearLayoutManager(recycler.context, VERTICAL, false)
     }
     if (recycler.adapter == null || recycler.adapter !is AutobindedViewModelAdapter) {
         recycler.adapter = AutobindedViewModelAdapter(recycler.context)

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.loyalty.voucher.VoucherAvailableItemViewModel"/>
+    </data>
+
+    <android.support.constraint.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/value_4dp"
+        android:background="@drawable/bg_voucher_item"
+        android:foreground="?android:attr/selectableItemBackground"
+        android:padding="@dimen/value_8dp">
+
+        <ImageView
+            android:id="@+id/voucher_item_image"
+            imageUrl="@{model.imageUrl}"
+            android:layout_width="0dp"
+            android:layout_height="100dp"
+            android:importantForAccessibility="no"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_product_no_visual"
+            />
+
+        <TextView
+            android:id="@+id/voucher_item_label"
+            style="@style/AppTheme.TextAppearance.Black.Bold"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="2"
+            android:lines="2"
+            android:text="@{model.name}"
+            app:layout_constraintTop_toBottomOf="@+id/voucher_item_image"
+            tools:text="Père Dodu crousty Croc'fromage"/>
+
+        <ToggleButton
+            android:id="@+id/voucher_select_toggler"
+            style="@style/AppTheme.VoucherToggler"
+            visible="@{model.canBeAdded}"
+            android:layout_marginTop="@dimen/value_4dp"
+            android:checked="@={model.selected}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/voucher_item_label"
+            />
+
+        <TextView
+            android:id="@+id/voucher_price"
+            style="@style/AppTheme.TextAppearance.price"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@{model.price}"
+            app:layout_constraintEnd_toStartOf="@+id/voucher_select_toggler"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/voucher_select_toggler"
+            app:layout_constraintVertical_chainStyle="packed"
+            tools:text="1,20€"
+            />
+
+        <TextView
+            style="@style/TextAppearance.AppCompat.Caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/voucher_in_card_advantages"
+            app:layout_constraintBottom_toBottomOf="@+id/voucher_select_toggler"
+            app:layout_constraintEnd_toStartOf="@+id/voucher_select_toggler"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/voucher_price"
+            />
+
+    </android.support.constraint.ConstraintLayout>
+
+</layout>

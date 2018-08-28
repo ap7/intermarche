@@ -60,6 +60,7 @@ import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInter
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
+import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
@@ -90,6 +91,7 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.log.RemoteLogger
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
+import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountBetaQuestionsViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountViewModel
@@ -658,5 +660,11 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideTagTasks(storesManager: UserStoresManager, tagManager: TagManager): TagTasks {
         return TagTasks(storesManager, tagManager)
+    }
+
+    @Provides
+    @Singleton
+    fun provideVouchersViewModelFactory(getUserVouchersInteractor: GetUserVouchersInteractor): UserVouchersViewModelFactory {
+        return UserVouchersViewModelFactory(getUserVouchersInteractor)
     }
 }

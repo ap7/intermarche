@@ -83,7 +83,7 @@ class LoyaltyViewModelTest {
                                               dateTime = ZonedDateTime.of(2017, 3, 1, 11, 59, 0, 0, ZoneId.systemDefault()),
                                               balance = 5010)
         given(userProfile.getAuthProfile()).willReturn(authProfile)
-        given(accountService.getAccount("accountId")).willReturn(Single.just(onlineAccount))
+        given(userProfile.getAccount()).willReturn(onlineAccount)
         given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now), any())).willReturn(Single.just(loyaltyState))
 
         viewModel.refresh()
@@ -102,11 +102,10 @@ class LoyaltyViewModelTest {
         /* GIVEN */
         val loyaltyState = createLoyaltyState(reset = BalanceReset(1250, LocalDate.of(2018, 1, 5), LocalDate.of(2018, 1, 7)))
         given(userProfile.getAuthProfile()).willReturn(authProfile)
-        given(accountService.getAccount("accountId")).willReturn(Single.just(onlineAccount))
+        given(userProfile.getAccount()).willReturn(onlineAccount)
         given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), eq(false))).willReturn(Single.just(loyaltyState))
         val listener = mock<Listener>()
         viewModel.listener = listener
-
 
         /* WHEN */
         viewModel.refresh()
@@ -126,7 +125,7 @@ class LoyaltyViewModelTest {
         /* GIVEN */
         val loyaltyState = createLoyaltyState(reset = null)
         given(userProfile.getAuthProfile()).willReturn(authProfile)
-        given(accountService.getAccount("accountId")).willReturn(Single.just(onlineAccount))
+        given(userProfile.getAccount()).willReturn(onlineAccount)
         BDDMockito.given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), eq(false))).willReturn(Single.just(loyaltyState))
 
         /* WHEN */
@@ -141,7 +140,6 @@ class LoyaltyViewModelTest {
     fun should_show_pro_empty_state_when_account_is_pro() {
         // Given
         given(userProfile.getAccount()).willReturn(onlineAccount.copy(isPro = true))
-        given(accountService.getAccount("accountId")).willReturn(Single.just(onlineAccount.copy(isPro = true)))
         given(userProfile.getAuthProfile()).willReturn(authProfile)
 
         val listener = mock<Listener>()
@@ -160,8 +158,8 @@ class LoyaltyViewModelTest {
     @Test
     fun should_show_fidInProgress_empty_state_when_fidelity_is_pending() {
         // Given
-        given(accountService.getAccount(any())).willReturn(Single.just(onlineAccount.copy(isLoyaltyPending = true)))
         given(userProfile.getAccount()).willReturn(onlineAccount.copy(isLoyaltyPending = true))
+        given(accountService.getAccount(any())).willReturn(Single.just(onlineAccount.copy(isLoyaltyPending = true)))
         given(userProfile.getAuthProfile()).willReturn(authProfile)
 
         // When
@@ -180,7 +178,6 @@ class LoyaltyViewModelTest {
         // Given
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(onlineAccount.copy(loyaltyCard = null))
-        given(accountService.getAccount("accountId")).willReturn(Single.just(onlineAccount.copy(loyaltyCard = null)))
         val listener = mock<Listener>()
         viewModel.listener = listener
 
@@ -216,7 +213,7 @@ class LoyaltyViewModelTest {
                                               balance = 5010)
         given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now()), eq(false))).willReturn(Single.just(loyaltyState))
         given(userProfile.getAuthProfile()).willReturn(authProfile)
-        given(accountService.getAccount("accountId")).willReturn(Single.just(onlineAccount))
+        given(userProfile.getAccount()).willReturn(onlineAccount)
         val listener = mock<Listener>()
         viewModel.listener = listener
 
@@ -248,9 +245,6 @@ class LoyaltyViewModelTest {
         val loyaltyState1 = createLoyaltyState(loyaltyNumber = "number1")
         val loyaltyState2 = createLoyaltyState(loyaltyNumber = "number2")
 
-        given(accountService.getAccount("accountId")).willReturn(Single.just(account1),
-                                                                 Single.just(account2)
-        )
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(
                 account1, // First call
@@ -383,7 +377,6 @@ class LoyaltyViewModelTest {
                 LoyaltyState.Infos("12345", 2, 4, 1200, "storeId", now()),
                 Status.OK
         )
-        given(accountService.getAccount(eq(authProfile.accountId))).willReturn(Single.just(account))
         given(loyaltyRepository.getLoyaltyInfos(eq("12345"), any(), any(), any(), any())).willReturn(Single.just(loyaltyState))
         given(storeRepository.getStoreDetails(eq("storeId"), any())).willReturn(Single.just(store.copy()))
 
@@ -401,7 +394,6 @@ class LoyaltyViewModelTest {
         val account = onlineAccount.copy(loyaltyCard = LoyaltyCard("12345", null))
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(userProfile.getAccount()).willReturn(account)
-        given(accountService.getAccount(any())).willReturn(Single.just(onlineAccount))
         given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(now()), any())).willReturn(Single.just(createLoyaltyState()))
 
         // When
@@ -410,6 +402,24 @@ class LoyaltyViewModelTest {
         // Then
         verify(loyaltyRepository).getLoyaltyInfos(any(), any(), any(), any(now()), eq(true))
         assertThat(viewModel.hasData.get()).isTrue()
+    }
+
+    @Test
+    fun should_reload_fresh_account_when_loyalty_is_pending() {
+        // Given
+        val account = onlineAccount.copy(loyaltyCard = null, isLoyaltyPending = true)
+        given(userProfile.getAuthProfile()).willReturn(authProfile)
+        given(userProfile.getAccount()).willReturn(account)
+        given(accountService.getAccount(eq(authProfile.accountId))).willReturn(Single.just(account))
+
+        // When
+        viewModel.refreshData(force = false)
+
+        // Then
+        val emptyState = viewModel.emptyState.get()
+        assertThat(emptyState).isNotNull()
+        assertThat(emptyState.titleRes).isEqualTo(R.string.loyalty_pending_title)
+        verify(accountService).getAccount(eq(authProfile.accountId)) // To make sure that data did not change meanwhile
     }
 
     /* *********************************************

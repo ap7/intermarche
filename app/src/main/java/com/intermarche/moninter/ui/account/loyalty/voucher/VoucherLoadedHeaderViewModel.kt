@@ -1,0 +1,30 @@
+package com.intermarche.moninter.ui.account.loyalty.voucher
+
+import android.databinding.BaseObservable
+import android.databinding.Bindable
+import com.intermarche.moninter.BR
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.utils.PriceFormatter
+import java.util.Locale
+
+class VoucherLoadedHeaderViewModel(override val layout: Int = R.layout.voucher_loaded_amount, override val variable: Int = BR.model) : AutobindedViewModel, BaseObservable() {
+
+    var loaded: List<DownloadableVoucher> = emptyList()
+        set(value) {
+            field = value
+            notifyChange()
+        }
+
+    val countOffers: Int
+        @Bindable
+        get() = loaded.size
+
+    val totalAmount: Double
+        get() = loaded.sumByDouble { it.amount }
+
+    val displayedAmount: String
+        @Bindable
+        get() = PriceFormatter.format(Locale.getDefault(), totalAmount)
+}

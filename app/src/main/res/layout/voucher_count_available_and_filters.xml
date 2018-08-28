@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.loyalty.voucher.VoucherCountAvailableAndFiltersViewModel"/>
+    </data>
+
+    <TextView
+        visible="@{model.visible}"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="@style/AppTheme.TextAppearance.Black"
+        android:paddingTop="@dimen/value_8dp"
+        android:paddingBottom="@dimen/value_8dp"
+        android:paddingStart="@dimen/value_16dp"
+        android:paddingEnd="@dimen/value_16dp"
+        tools:text="80 avantages disponibles"
+        android:text="@{@string/voucher_count_available_offers(model.availableCount)}"
+        android:background="@drawable/bg_product_list_header"
+        />
+</layout>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:bind="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModel"/>
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        visible="{model.hasAvailableContents}"
+        >
+
+        <include
+            layout="@layout/voucher_count_loaded"
+            bind:model="@{model.loadedCountViewModel}"/>
+
+        <include
+            layout="@layout/voucher_count_available_and_filters"
+            bind:model="@{model.availableAndFiltersViewModel}"/>
+
+        <android.support.v7.widget.RecyclerView
+            autobind="@{model.availableContents}"
+            layoutManager="@{model.getAvailableLayoutManager(context)}"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            />
+    </LinearLayout>
+
+</layout>

@@ -28,6 +28,8 @@
     <!-- Benefits -->
     <color name="benefit_immediate_reduction">#e30613</color>
     <color name="benefit_loyalty_card">#56a559</color>
+    <color name="benefit_voucher">#1F9849</color>
+    <color name="benefit_voucher_transparent">#881F9849</color>
     <color name="benefit_bundle_discount">#7a0d9b</color>
     <color name="benefit_bundle_discount_highlight_text">#fff35f</color>
     <color name="benefit_prospectus">#fff371</color>

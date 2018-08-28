@@ -22,6 +22,10 @@ import com.intermarche.moninter.data.network.discount.DiscountCodeApi
 import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeRepository
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
+import com.intermarche.moninter.data.network.loyalty.voucher.CatalinaEncrypter
+import com.intermarche.moninter.data.network.loyalty.voucher.NetworkVoucherRepository
+import com.intermarche.moninter.data.network.loyalty.voucher.UserVouchersStatus
+import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
 import com.intermarche.moninter.data.network.order.NetworkOrdersPlacedRepository
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.product.category.NetworkProductCategoryRepository
@@ -43,6 +47,8 @@ import com.intermarche.moninter.domain.cart.ShoppingCartEventRepository
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
+import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
+import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.ProductLocalPreferences
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -58,6 +64,7 @@ import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
+import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.jakewharton.disklrucache.DiskLruCache
 import dagger.Module
 import dagger.Provides
@@ -241,4 +248,30 @@ class DataModule {
         return NetworkLoyaltyRepository(loyaltyApi, gson, accountService, onlinePreferences, cache)
     }
 
+    @Provides
+    @Singleton
+    fun provideVoucherCache(gson: Gson, diskLruCache: DiskLruCache): Cache<Array<DownloadableVoucher>> {
+        return LRUPersistentCache(gson, Array<DownloadableVoucher>::class.java, diskLruCache, TTL.expiringTomorrow())
+    }
+
+    @Provides
+    @Singleton
+    fun provideVoucherStatusCache(gson: Gson, diskLruCache: DiskLruCache): Cache<UserVouchersStatus> {
+        return LRUPersistentCache(gson, UserVouchersStatus::class.java, diskLruCache, TTL.expiringTomorrow())
+    }
+
+    @Provides
+    @Singleton
+    fun provideCatalinaEncrypter(urlEnvConfig: UrlEnvConfig) : CatalinaEncrypter {
+        return CatalinaEncrypter(urlEnvConfig.catalinaKey)
+    }
+
+    @Provides
+    @Singleton
+    fun provideVoucherRepository(voucherApi: VoucherApi,
+                                 voucherCache: Cache<Array<DownloadableVoucher>>,
+                                 voucherStatusCache: Cache<UserVouchersStatus>,
+                                 catalinaEncrypter: CatalinaEncrypter): VoucherRepository {
+        return NetworkVoucherRepository(voucherApi, voucherCache, voucherStatusCache, catalinaEncrypter)
+    }
 }

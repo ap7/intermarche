@@ -15,6 +15,8 @@ import com.intermarche.moninter.domain.cart.AppLifecycleSyncer
 import com.intermarche.moninter.domain.coupon.ComputeAvailableCouponsAmountInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
+import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
+import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.product.category.GetUniversesUseCase
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
@@ -155,5 +157,11 @@ class DomainModule {
     @Singleton
     fun provideStoresManager(userLocalStoreRepository: UserLocalStoreRepository, storeRepository: StoreRepository, onlinePreferences: OnlinePreferences, accountService: AccountService): UserStoresManager {
         return UserStoresManager(userLocalStoreRepository, storeRepository, onlinePreferences, accountService)
+    }
+
+    @Provides
+    @Singleton
+    fun provideGetUserVouchersInteractor(voucherRepository: VoucherRepository, userProfile: UserProfile): GetUserVouchersInteractor {
+        return GetUserVouchersInteractor(voucherRepository, userProfile)
     }
 }

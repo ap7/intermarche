@@ -29,6 +29,7 @@ import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.TimeFormatter
 import io.reactivex.Maybe
+import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
@@ -69,6 +70,8 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     val storeSummary = ObservableField<LoyaltyStoreSummaryViewModel>()
 
+    val downloadableVouchers = ObservableField<LoyaltyDownloadableVouchersViewModel>()
+
     private var fullScreenWasShown = false
 
     fun onShowAdvantages() {
@@ -90,6 +93,7 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         fun onGotoStoreSummary(store: Store)
         fun onShowFullScreenCard()
         fun onDataChanged(hasData: Boolean)
+        fun onGotoVouchers(storeId: String, loyaltyCardId: String)
     }
 
     /* *********************************************
@@ -120,8 +124,15 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
             return
         }
 
-        compositeDisposable += accountService.getAccount(accountId).subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
+        val getAccount = if (localAccount.isLoyaltyPending) {
+            accountService.getAccount(accountId)
+                    .doOnSubscribe { isLoading.set(true) }
+                    .subscribeOn(ItmSchedulers.io())
+        } else {
+            Single.just(localAccount)
+        }
+
+        compositeDisposable += getAccount
                 .subscribe({ account ->
                                val loyaltyCard = account.loyaltyCard
                                when {
@@ -151,6 +162,8 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
 
     private fun manageLoyalty(account: Account, loyaltyCard: LoyaltyCard, force: Boolean) {
         if (!force && hasData.get() && cardNumber.get() == loyaltyCard.cardNumber) return
+
+        loadVouchers(loyaltyCard)
 
         compositeDisposable += loyaltyRepository.getLoyaltyInfos(
                 loyaltyNumber = loyaltyCard.cardNumber,
@@ -222,6 +235,18 @@ class LoyaltyViewModel(private val loyaltyRepository: LoyaltyRepository,
         emptyState.set(EmptyStateViewModel(titleRes = throwable.toCommonErrorStringRes(), imageRes = R.drawable.img_warning_connect, actions = listOf(
                 ActionViewModel(actionRes = R.string.retry, onClick = ::refresh, isPrimary = false)
         )))
+    }
+
+    /* *********************************************
+     * Vouchers
+     * *********************************************/
+    private fun loadVouchers(loyaltyCard: LoyaltyCard) {
+        // TODO implement correctly
+        loyaltyCard.storeId?.let { storeId ->
+            downloadableVouchers.set(
+                    LoyaltyDownloadableVouchersViewModel { listener?.onGotoVouchers(storeId, loyaltyCard.cardNumber) }
+            )
+        } ?: downloadableVouchers.set(null)
     }
 
 

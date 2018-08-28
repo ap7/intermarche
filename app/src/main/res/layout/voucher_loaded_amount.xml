@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.account.loyalty.voucher.VoucherLoadedHeaderViewModel"/>
+    </data>
+
+    <android.support.constraint.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/background_grey"
+        android:paddingBottom="@dimen/value_8dp"
+        android:paddingEnd="@dimen/value_16dp"
+        android:paddingStart="@dimen/value_16dp"
+        android:paddingTop="@dimen/value_8dp"
+        >
+
+        <TextView
+            android:id="@+id/voucher_loaded_total_amount"
+            style="@style/AppTheme.TextAppearance.VoucherBenefit.Badge"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:gravity="center"
+            android:padding="@dimen/value_8dp"
+            android:text="@{model.displayedAmount}"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:text="4,15€"
+            />
+
+        <TextView
+            android:id="@+id/voucher_loaded_count"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/voucher_loaded_total_amount"
+            app:layout_constraintEnd_toEndOf="parent"
+            style="@style/AppTheme.TextAppearance.Title.H4"
+            tools:text="12 offres téléchargées"
+            android:layout_marginStart="@dimen/value_16dp"
+            android:text="@{@plurals/voucher_loaded_offers_count(model.countOffers, model.countOffers)}"
+            />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@+id/voucher_loaded_count"
+            app:layout_constraintStart_toStartOf="@+id/voucher_loaded_count"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintVertical_chainStyle="packed"
+            app:layout_constraintBottom_toBottomOf="parent"
+            tools:text="Soit 4,15€ au minimum sur votre cagnotte fidélité"
+            android:text="@{@string/voucher_loaded_offers_amount_info(model.displayedAmount)}"
+            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+            />
+
+    </android.support.constraint.ConstraintLayout>
+</layout>

@@ -15,6 +15,7 @@ import com.intermarche.moninter.tools.analytics.TagManager
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.Listener
+import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.store.StoreDetailActivity
 import com.intermarche.moninter.ui.store.StoreLocatorViewModel.StoreType.LOYALTY
@@ -143,6 +144,8 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
     override fun onShowFullScreenCard() = showFullScreen()
 
     override fun onDataChanged(hasData: Boolean) = invalidateOptionsMenu()
+
+    override fun onGotoVouchers(storeId: String, loyaltyCardId: String) = goTo(DownloadableVouchersActivity.createIntent(this))
 
     //================================================
     // BaseActivity

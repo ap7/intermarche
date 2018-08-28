@@ -1,0 +1,30 @@
+package com.intermarche.moninter.ui.account.loyalty.voucher
+
+import android.databinding.Bindable
+import com.intermarche.moninter.BR
+import com.intermarche.moninter.R
+import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.utils.ObservableViewModel
+import com.intermarche.moninter.utils.PriceFormatter
+import java.util.Locale
+
+class VoucherAvailableItemViewModel(val item: DownloadableVoucher,
+                                    val canBeAdded: Boolean,
+                                    private val onItemSelectionChange: ((DownloadableVoucher, Boolean) -> Unit)? = null,
+                                    override val layout: Int = R.layout.voucher_available_item,
+                                    override val variable: Int = BR.model) : AutobindedViewModel, ObservableViewModel() {
+    val imageUrl = item.thumbnailUrl
+    val name = item.label
+    val headline = item.headline
+    val price = PriceFormatter.format(Locale.getDefault(), currency, item.amount, true)
+
+    var selected: Boolean = false
+        @Bindable get
+
+        set(value) {
+            field = value
+            onItemSelectionChange?.invoke(item, value)
+        }
+}

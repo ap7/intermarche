@@ -49,13 +49,12 @@ class NetworkShopRepository(private val productApi: ProductSearchApi,
                                                  pageSize = query.pageSize)
                 .map {
                     //Pagination inside app (The WS do not return the number of total products)
-                    var newTotalCountProduct: Int
-                    when {
-                        (lastTotalCountProduct == 0 && it.products.size >= query.pageSize) -> newTotalCountProduct = it.products.size + 1
-                        (lastTotalCountProduct == 0 && it.products.size < query.pageSize) -> newTotalCountProduct = it.products.size
-                        (lastTotalCountProduct > 0 && it.products.size >= query.pageSize) -> newTotalCountProduct = lastTotalCountProduct + it.products.size
-                        (lastTotalCountProduct > 0 && it.products.size < query.pageSize) -> newTotalCountProduct = lastTotalCountProduct + it.products.size - 1
-                        else -> newTotalCountProduct = it.products.size
+                    var newTotalCountProduct = when {
+                        (lastTotalCountProduct == 0 && it.products.size >= query.pageSize) -> it.products.size + 1
+                        (lastTotalCountProduct == 0 && it.products.size < query.pageSize) -> it.products.size
+                        (lastTotalCountProduct > 0 && it.products.size >= query.pageSize) -> lastTotalCountProduct + it.products.size
+                        (lastTotalCountProduct > 0 && it.products.size < query.pageSize) -> lastTotalCountProduct + it.products.size - 1
+                        else -> it.products.size
                     }
 
                     it.toProductList(newTotalCountProduct, query.pageIndex)

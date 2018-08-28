@@ -4,7 +4,7 @@ import android.os.Parcelable
 import kotlinx.android.parcel.Parcelize
 
 data class AppVersionInfos(val status: Status,
-                           val lastAppVersion: String,
+                           val lastAppVersion: String?,
                            val lastAppUrl: String,
                            val message: Message?) {
 

@@ -15,6 +15,9 @@ class MockServer : ExternalResource() {
     val baseUrl: String
         get() = server.url("/").toString()
 
+    val appversioningBaseUrl: String
+        get() = server.url("/mobileversions/develop/").toString()
+
     fun start() {
         server.start()
     }

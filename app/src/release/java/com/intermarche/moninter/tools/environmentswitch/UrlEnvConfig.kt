@@ -37,7 +37,7 @@ class UrlEnvConfig private constructor(
         val GCPPREPROD = EMPTY
 
         val PROD = wsConfig(baseUrl = "https://api-red.mousquetaires.com",
-                            appVersionApiBaseUrl = "https://api-mobile-versions.red.mousquetaires.com/",
+                            appVersionApiBaseUrl = "https://api-red.mousquetaires.com/mobileversions/",
                             appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                             itmConnectDiscoveryUrl = "https://itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                             loyaltyAdvantagesUrl = "https://www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",

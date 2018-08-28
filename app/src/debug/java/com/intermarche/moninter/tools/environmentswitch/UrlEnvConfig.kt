@@ -22,7 +22,7 @@ class UrlEnvConfig private constructor(
 
     companion object {
         val QA = wsConfig(baseUrl = "https://qa-api-red.mousquetaires.com",
-                          appVersionApiBaseUrl = "https://qa-api-red.mousquetaires.com/",
+                          appVersionApiBaseUrl = "https://api-mobile-versions.int.red.mousquetaires.com/mobileversions/develop/",
                           appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                           itmConnectDiscoveryUrl = "https://uat-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                           loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
@@ -31,7 +31,7 @@ class UrlEnvConfig private constructor(
         )
 
         val INTEG = wsConfig(baseUrl = "https://int-api-red.mousquetaires.com",
-                             appVersionApiBaseUrl = "https://qa-api-red.mousquetaires.com/",
+                             appVersionApiBaseUrl = "https://api-mobile-versions.int.red.mousquetaires.com/mobileversions/develop/",
                              appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                              itmConnectDiscoveryUrl = "https://int2-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                              loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
@@ -39,7 +39,7 @@ class UrlEnvConfig private constructor(
                              loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/env/7/v1/")
 
         val PREPROD = wsConfig(baseUrl = "https://pp-api-red.mousquetaires.com",
-                               appVersionApiBaseUrl = "https://qa-api-red.mousquetaires.com/",
+                               appVersionApiBaseUrl = "https://pp-api-red.mousquetaires.com/mobileversions/",
                                appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                                itmConnectDiscoveryUrl = "https://ppr-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                                loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
@@ -48,7 +48,7 @@ class UrlEnvConfig private constructor(
 
 
         val PROD = wsConfig(baseUrl = "https://api-red.mousquetaires.com",
-                            appVersionApiBaseUrl = "https://api-red.mousquetaires.com/",
+                            appVersionApiBaseUrl = "https://api-red.mousquetaires.com/mobileversions/",
                             appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                             itmConnectDiscoveryUrl = "https://itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                             loyaltyAdvantagesUrl = "https://www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",
@@ -56,7 +56,7 @@ class UrlEnvConfig private constructor(
                             loyaltyBasePath = "/cartefidelite/ReferentielMetaService/card/v1/")
 
         val GCPPREPROD = wsConfig(baseUrl = "https://pp-gcp-api-red.mousquetaires.com",
-                                  appVersionApiBaseUrl = "https://pp-api-mobile-versions.red.mousquetaires.com/",
+                                  appVersionApiBaseUrl = "https://pp-api-red.mousquetaires.com/mobileversions/",
                                   appProspectusApiBaseUrl = "https://intermarche.webalogues.fr/",
                                   itmConnectDiscoveryUrl = "https://ppr-itmconnect.mousquetaires.com/auth/realms/red-mobile/.well-known/openid-configuration",
                                   loyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html",

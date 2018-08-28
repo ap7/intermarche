@@ -154,6 +154,7 @@ class HomeActivity : NavigableActivity(R.layout.home_activity, Type.STORE, true)
                         },
                         {
                             Timber.e(it)
+                            homeStoreLayout.hideNextTImeSlot()
                         }
                 )
 

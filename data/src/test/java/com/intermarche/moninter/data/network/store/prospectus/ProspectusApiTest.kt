@@ -34,13 +34,13 @@ class ProspectusApiTest {
     fun should_parse_response() {
         // Given
         mockServer.setDispatcher { request -> dispatchSynchronize(request, "prospectus_list_response.json") }
-        val observer = TestObserver<ProspectusResponseJson>()
+        val observer = TestObserver<HomeProspectusResponseJson>()
         // When
         api.getProspectuses(2).subscribe(observer)
         // Then
         observer.assertValueCount(1)
                 .assertValue { response ->
-                    response == ProspectusResponseJson(
+                    response == HomeProspectusResponseJson(
                             200,
                             "API_KEY_OK",
                             listOf(data.json.prospectus1, data.json.prospectus2, data.json.prospectus3))

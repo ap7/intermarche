@@ -1,9 +1,7 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
 import com.intermarche.moninter.data.cache.Cache
-import com.intermarche.moninter.data.network.BusinessException
-import com.intermarche.moninter.data.network.product.shops.toHomeShops
-import com.intermarche.moninter.domain.store.prospectus.Prospectus
+import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -23,7 +21,7 @@ import org.mockito.junit.MockitoJUnitRunner
 class NetworkProspectusRepositoryTest {
 
     @Mock private lateinit var api: ProspectusApi
-    @Mock private lateinit var cache: Cache<Array<Prospectus>>
+    @Mock private lateinit var cache: Cache<Array<HomeProspectus>>
 
     private val data = Data()
 
@@ -37,9 +35,9 @@ class NetworkProspectusRepositoryTest {
     @Test
     fun should_get_prospectuses() {
         // Given
-        given(api.getProspectuses(any())).willReturn(Single.create<ProspectusResponseJson> { emitter -> emitter.onSuccess(ProspectusResponseJson(200, "message", listOf(data.json.prospectus1, data.json.prospectus2, data.json.prospectus3))) })
+        given(api.getProspectuses(any())).willReturn(Single.create<HomeProspectusResponseJson> { emitter -> emitter.onSuccess(HomeProspectusResponseJson(200, "message", listOf(data.json.prospectus1, data.json.prospectus2, data.json.prospectus3))) })
         // Then
-        repository.getProspectuses("2")
+        repository.getHomeProspectuses("2")
                 .test()
                 .assertNoErrors()
                 .assertComplete()
@@ -50,10 +48,10 @@ class NetworkProspectusRepositoryTest {
     @Test
     fun should_get_empty_prospectus() {
         // Given
-        given(api.getProspectuses(any())).willReturn(Single.create<ProspectusResponseJson> { emitter -> emitter.onSuccess(ProspectusResponseJson(300, "message", listOf())) })
+        given(api.getProspectuses(any())).willReturn(Single.create<HomeProspectusResponseJson> { emitter -> emitter.onSuccess(HomeProspectusResponseJson(300, "message", listOf())) })
 
         // Then
-        repository.getProspectuses("2")
+        repository.getHomeProspectuses("2")
                 .test()
                 .assertValue(emptyList())
         verify(cache, twice()).get(any())
@@ -65,7 +63,7 @@ class NetworkProspectusRepositoryTest {
         given(cache.get(eq("12345"))).willReturn(arrayOf(data.domain.prospectus1, data.domain.prospectus2, data.domain.prospectus3))
 
         // When
-        val test = repository.getProspectuses("12345").test()
+        val test = repository.getHomeProspectuses("12345").test()
 
         // Then
         test.assertNoErrors()
@@ -78,10 +76,10 @@ class NetworkProspectusRepositoryTest {
     @Test
     fun should_not_get_data_from_cache_when_forceLoad_is_specified() {
         // Given
-        given(api.getProspectuses(any())).willReturn(Single.create<ProspectusResponseJson> { emitter -> emitter.onSuccess(ProspectusResponseJson(200, "message", listOf(data.json.prospectus1, data.json.prospectus2, data.json.prospectus3))) })
+        given(api.getProspectuses(any())).willReturn(Single.create<HomeProspectusResponseJson> { emitter -> emitter.onSuccess(HomeProspectusResponseJson(200, "message", listOf(data.json.prospectus1, data.json.prospectus2, data.json.prospectus3))) })
 
         // When
-        val test = repository.getProspectuses("12345", forceLoad = true).test()
+        val test = repository.getHomeProspectuses("12345", forceLoad = true).test()
 
         // Then
         test.assertNoErrors()
@@ -99,7 +97,7 @@ class NetworkProspectusRepositoryTest {
         given(cache.get(eq("12345"))).willReturn(arrayOf(data.domain.prospectus1, data.domain.prospectus2, data.domain.prospectus3))
 
         // When
-        val test = repository.getProspectuses("12345", forceLoad = true).test()
+        val test = repository.getHomeProspectuses("12345", forceLoad = true).test()
 
         // Then
         test.assertNoErrors()
@@ -108,5 +106,17 @@ class NetworkProspectusRepositoryTest {
 
         verify(cache, once()).get(any())
         verify(api, once()).getProspectuses(any())
+    }
+
+    @Test
+    fun should_get_prospectus_detail() {
+        // Given
+        given(api.getProspectus(17)).willReturn(Single.create<ProspectusResponseJson> { emitter -> emitter.onSuccess(ProspectusResponseJson("message", data.json.prospectusDetail)) })
+        // Then
+        repository.getProspectus(17)
+                .test()
+                .assertNoErrors()
+                .assertComplete()
+                .assertValue(data.domain.prospectusDetail)
     }
 }

@@ -48,4 +48,6 @@
     <dimen name="swipe_dismiss_trash_icon_height">29dp</dimen>
     <dimen name="swipe_dismiss_trash_icon_width">23dp</dimen>
     <dimen name="swipe_dismiss_trash_icon_hmargins">28dp</dimen>
+
+    <dimen name="zero">0dp</dimen>
 </resources>

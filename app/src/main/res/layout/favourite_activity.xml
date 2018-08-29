@@ -84,7 +84,7 @@
             android:clipChildren="false"
             android:transitionGroup="false"
             app:layout_behavior="@string/appbar_scrolling_view_behavior"
-            tools:listitem="@layout/usual_product_list_item"/>
+            tools:listitem="@layout/binded_product_list_item"/>
 
     </android.support.design.widget.CoordinatorLayout>
 </layout>

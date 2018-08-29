@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:tools="http://schemas.android.com/tools"
-        tools:showIn="@layout/usual_product_list_item">
+        tools:showIn="@layout/binded_product_list_item">
     <!---
         This layout is a duplicate of product_collector_view_without_binding, product_collector_view use databinding while the other don't.
     When using databinding, there was a conflict due to the "tag" of the imageView while loading the view URL  -->

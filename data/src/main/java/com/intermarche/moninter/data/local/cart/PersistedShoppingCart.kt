@@ -80,17 +80,7 @@ class PersistedShoppingCart(private val shoppingCart: ShoppingCart,
         }
     }
 
-    //TODO Useful later to update each cart element
-    /*override fun onProductSubstitutionStatusUpdate(product: Product, acceptsSubstitution: Boolean) {
-        executor.execute {
-            val item = get(product.ean13)!!
-            productDao.insertOrUpdate(product.toProductEntity())
-            shoppingCartItemDao.insert(ShoppingCartItemEntity(item.product.ean13, item.quantityIncrementCount, acceptsSubstitution))
-        }
-    }
-    */
-
-    override fun onCartSubstitutionStatusUpdate(items: Collection<Item>, acceptsSubstitution: Boolean) {
+    override fun onSubstitutionStatusUpdate(items: Collection<Item>) {
         executor.execute {
             shoppingCartItemDao.insert(items.map { it.toShoppingCartItemEntity() })
         }

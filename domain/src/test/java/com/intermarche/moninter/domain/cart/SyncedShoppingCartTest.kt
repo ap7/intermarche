@@ -44,7 +44,8 @@ class SyncedShoppingCartTest {
         val synchronizedItems = FilledSynchronizedItems(lastSynchronizedDateTime = LocalDateTime.now(),
                                                         items = mockedItems,
                                                         totalLoyaltyCardBenefit = 2.02,
-                                                        totalDiscount = 1.01)
+                                                        totalDiscount = 1.01,
+                                                        isSubstitutable = true)
         networkBehavior = BehaviorSubject.createDefault(NetworkInfo(isConnected = true))
         given(networkInfoStream.observeNetworkInfo()).willAnswer { networkBehavior }
         given(syncer.observeSynchronizedItems()).willAnswer { BehaviorSubject.createDefault(synchronizedItems) }
@@ -200,21 +201,24 @@ class SyncedShoppingCartTest {
                                    ShoppingCart.Item(product3, 4.0, 3, product3.isSubstitutable) to ShoppingCart.Item(product3, 8.0, 6, product3.isSubstitutable))
         val date = LocalDateTime.now()
         val expected = listOf(
-                ShoppingCartSyncer.ShoppingCartEvent(ShoppingCartEventRepository.Event(productId = product1.ean13,
-                                                                                       productPrivateData = product1.privateData,
-                                                                                       quantityDiff = +1,
-                                                                                       needsValorization = false,
-                                                                                       date = date)),
-                ShoppingCartSyncer.ShoppingCartEvent(ShoppingCartEventRepository.Event(productId = product2.ean13,
-                                                                                       productPrivateData = product2.privateData,
-                                                                                       quantityDiff = -3,
-                                                                                       needsValorization = false,
-                                                                                       date = date)),
-                ShoppingCartSyncer.ShoppingCartEvent(ShoppingCartEventRepository.Event(productId = product3.ean13,
-                                                                                       productPrivateData = product3.privateData,
-                                                                                       quantityDiff = +3,
-                                                                                       needsValorization = false,
-                                                                                       date = date))
+                ShoppingCartSyncer.ShoppingCartEvent(ShoppingCartEventRepository.Event.CartEvent(productId = product1.ean13,
+                                                                                                 productPrivateData = product1.privateData,
+                                                                                                 quantityDiff = +1,
+                                                                                                 needsValorization = false,
+                                                                                                 date = date,
+                                                                                                 acceptsSubstitution = true)),
+                ShoppingCartSyncer.ShoppingCartEvent(ShoppingCartEventRepository.Event.CartEvent(productId = product2.ean13,
+                                                                                                 productPrivateData = product2.privateData,
+                                                                                                 quantityDiff = -3,
+                                                                                                 needsValorization = false,
+                                                                                                 date = date,
+                                                                                                 acceptsSubstitution = true)),
+                ShoppingCartSyncer.ShoppingCartEvent(ShoppingCartEventRepository.Event.CartEvent(productId = product3.ean13,
+                                                                                                 productPrivateData = product3.privateData,
+                                                                                                 quantityDiff = +3,
+                                                                                                 needsValorization = false,
+                                                                                                 date = date,
+                                                                                                 acceptsSubstitution = true))
         )
         syncedShoppingCart = SyncedShoppingCart(shoppingCart,
                                                 networkInfoStream,

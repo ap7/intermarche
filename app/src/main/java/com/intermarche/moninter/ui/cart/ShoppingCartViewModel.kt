@@ -86,10 +86,6 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
                 .map { validateCart(it) }
     }
 
-    fun updateSubstitution(acceptsSubstitution: Boolean) {
-        shoppingCart.updateCartSubstitutionStatus(acceptsSubstitution = acceptsSubstitution)
-    }
-
     val isUserSignedIn: Boolean
         get() = userSession.isSignedIn()
 
@@ -120,8 +116,6 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
     fun observeAccount(): Observable<Account> {
         return Observable.create<Account> { emitter -> emitter.onNext(userProfile.getAccount()!!) }
     }
-
-    fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
 
     fun observeStore() = userStoresManager.observeStoreStatus()
 

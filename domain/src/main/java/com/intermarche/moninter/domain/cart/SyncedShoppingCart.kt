@@ -85,12 +85,8 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
         syncEvents(oldToNewItems, date)
     }
 
-    /*override fun onProductSubstitutionStatusUpdate(product: Product, acceptsSubstitution: Boolean) {
-        //TODO Useful later to update each cart element
-    }*/
-
-    override fun onCartSubstitutionStatusUpdate(items: Collection<Item>, acceptsSubstitution: Boolean) {
-        syncCartSubstitutionEvent(items, acceptsSubstitution)
+    override fun onSubstitutionStatusUpdate(items: Collection<Item>) {
+        syncSubstitutionEvents(items)
     }
 
     //================================================
@@ -121,18 +117,12 @@ class SyncedShoppingCart(private val shoppingCart: ShoppingCart,
         syncer.newShoppingCartEvents(items)
     }
 
-    /* private fun syncCartSubstitutionEvent(acceptsSubstitution: Boolean) {
-         val event = Event.CartSubstitutionEvent(acceptsSubstitution)
-         needsValorization = false
-         syncer.newShoppingCartEvent(ShoppingCartEvent(event))
-     }*/
-
-    private fun syncCartSubstitutionEvent(items: Collection<Item>, acceptsSubstitution: Boolean) {
+    private fun syncSubstitutionEvents(items: Collection<Item>) {
         syncer.newShoppingCartEvents(items.map {
             ShoppingCartEvent(Event.SubstitutionEvent(productId = it.product.ean13,
                                                       needsValorization = true,
                                                       productPrivateData = it.product.privateData,
-                                                      acceptsSubstitution = acceptsSubstitution))
+                                                      acceptsSubstitution = it.acceptsSubstitution))
         })
     }
 }

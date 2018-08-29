@@ -35,6 +35,7 @@ import com.intermarche.moninter.ui.shared.views.FooterCartView
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.handleStoreStatus
+import com.intermarche.moninter.ui.substitution.SubstitutionActivity
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
@@ -352,7 +353,8 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
     }
 
     private fun onSubstitutionClicked(acceptsSubstitution: Boolean) {
-        viewModel.updateSubstitution(acceptsSubstitution)
+//        viewModel.updateSubstitution(acceptsSubstitution)
+        goTo(SubstitutionActivity.createIntent(this))
     }
 
     private fun startAccountCompletionFlow() {

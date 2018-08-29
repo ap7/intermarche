@@ -372,19 +372,6 @@ class ShoppingCartViewModelTest {
     }
 
     @Test
-    fun should_trigger_account_sync_when_requestAccountSync() {
-        // Given
-        given(syncAccInteractor.doSync()).willReturn(Completable.complete())
-
-        // When
-        viewModel.requestAccountSync().test()
-
-        // Then
-        verify(syncAccInteractor).doSync()
-
-    }
-
-    @Test
     fun should_observe_shopping_cart() {
         // Given
         given(storesManager.observeStoreStatus())
@@ -412,7 +399,8 @@ class ShoppingCartViewModelTest {
         val uiCart = UiCart(price = "22,29 €",
                             itemCount = "3 articles",
                             benefits = null,
-                            items = listOf(uiCart1, uiCart2, uiCart3))
+                            items = listOf(uiCart1, uiCart2, uiCart3),
+                            uiSubstitution = UiSubstitution(isAccepted = true, products = ))
 
         val expected = Triple<UiCart, List<UiUniverse>, Boolean>(uiCart, listOf(), true)
 

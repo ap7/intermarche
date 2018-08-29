@@ -14,8 +14,8 @@
     </data>
 
     <com.intermarche.moninter.ui.shared.views.product.ProductCellLayout
-        setHasCollector="@{model.hasCollector}"
         setExpanded="@{model.isExpanded}"
+        setHasCollector="@{model.hasCollector}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:clipChildren="false"

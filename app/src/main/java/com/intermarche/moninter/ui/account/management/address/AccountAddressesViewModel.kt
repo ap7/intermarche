@@ -81,7 +81,7 @@ class AccountAddressesViewModel(private val addressesRepository: UserAddressesRe
     private fun Throwable.toErrorViewModels(): List<AutobindedViewModel> =
             listOf(EmptyStateViewModel(
                     titleRes = toCommonErrorStringRes(),
-                    imageRes = drawable.img_retry,
+                    imageRes = drawable.img_warning_connect,
                     actions = listOf(
                             ActionViewModel(actionRes = R.string.retry, onClick = { fetchData() }, isPrimary = false)
                     )

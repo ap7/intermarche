@@ -43,7 +43,6 @@
             visible="{!model.actions.isEmpty()}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_40dp"
             android:orientation="vertical"/>
 
     </LinearLayout>

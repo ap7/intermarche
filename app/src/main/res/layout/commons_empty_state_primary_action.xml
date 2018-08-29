@@ -16,5 +16,6 @@
         android:layout_height="wrap_content"
         android:onClick="@{() -> model.onClick.invoke()}"
         tools:text="Action primaire"
+        android:layout_marginTop="@dimen/value_24dp"
         />
 </layout>

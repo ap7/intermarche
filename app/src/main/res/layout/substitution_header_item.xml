@@ -22,7 +22,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:checked="@{model.substituteAll}"
-            android:onCheckedChanged="@{(compoundButton, checked) -> model.onSubstitutionClick(checked)}"
+            android:onClickListener="@{(checked) -> model.onSubstitutionClick(checked)}"
             android:text="@string/substitution_header_action_label"/>
 
         <TextView

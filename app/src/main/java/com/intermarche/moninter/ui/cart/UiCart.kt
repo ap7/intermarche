@@ -11,6 +11,7 @@ import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.ShoppingCartModel
+import com.intermarche.moninter.domain.cart.substitutables
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.isAvailable
@@ -57,7 +58,7 @@ data class UiBenefits(val totalLoyaltyCardBenefit: String?,
     override val viewType = R.id.type_shopping_cart_benefits
 }
 
-data class UiSubstitution(val isAccepted: Boolean, val products: Collection<Item>) : MixedDelegate.Item {
+data class UiSubstitution(val isAccepted: Boolean, val substitutableCount: Int) : MixedDelegate.Item {
     override val viewType = R.id.type_shopping_cart_substitution
 }
 
@@ -74,7 +75,8 @@ fun ShoppingCartModel.toUiCart(locale: Locale,
                                                                       resources.getPluralString(R.plurals.shopping_cart_item_count, itemCount, itemCount),
                                                                       products.map { it.toUiCartItem(locale, currency, resources) },
                                                                       toUiBenefits(locale, currency, userHasLoyaltyCard),
-                                                                      UiSubstitution(acceptsSubstitution, products)
+                                                                      UiSubstitution(acceptsSubstitution,
+                                                                                     products.substitutables.count { it.acceptsSubstitution })
 
 )
 

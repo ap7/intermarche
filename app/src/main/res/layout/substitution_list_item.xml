@@ -27,6 +27,7 @@
         <android.support.v7.widget.AppCompatCheckBox
             android:id="@+id/cart_item_substitution_check"
             visible="@{model.isSubstitutable}"
+            whenNotVisible='@{"invisible"}'
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_8dp"
@@ -54,7 +55,6 @@
             placeholder="@{@drawable/bg_product_placeholder}"
             android:layout_width="@dimen/value_96dp"
             android:layout_height="@dimen/value_112dp"
-            android:layout_marginStart="@dimen/value_24dp"
             android:contentDescription="@null"
             android:scaleType="center"
             app:layout_constraintStart_toEndOf="@id/cart_item_substitution_check"

@@ -400,7 +400,7 @@ class ShoppingCartViewModelTest {
                             itemCount = "3 articles",
                             benefits = null,
                             items = listOf(uiCart1, uiCart2, uiCart3),
-                            uiSubstitution = UiSubstitution(isAccepted = true, products = ))
+                            uiSubstitution = UiSubstitution(isAccepted = true, substitutableCount = 2))
 
         val expected = Triple<UiCart, List<UiUniverse>, Boolean>(uiCart, listOf(), true)
 

@@ -35,7 +35,7 @@ class FilledCartView(private val view: RecyclerView,
                      deleteItem: (ShoppingCart.Item) -> Unit,
                      showLoyaltyDialog: () -> Unit,
                      replaceItem: (ShoppingCart.Item) -> Unit,
-                     onSubstitutionClicked: (Boolean) -> Unit) {
+                     onSubstitutionClicked: () -> Unit) {
 
     private val cartAdapter by unsafeLazy {
         val itemViewCallbacks = object : CartItemView.Callbacks {
@@ -108,10 +108,6 @@ class FilledCartView(private val view: RecyclerView,
             deferredScrollTo = ean13
         }
     }
-}
-
-fun onSubstitutionClicked(isAccepted: Boolean) {
-//    viewModel.updateSubstitution(products, isAccepted)
 }
 
 internal fun processList(shoppingCart: UiCart,
@@ -188,19 +184,19 @@ private class DiffUtilCallback(private val oldItems: List<Item>,
 /* ********************* */
 
 class SubstitutionView(override val view: View,
-                       private val onSubstitutionClicked: (Boolean) -> Unit) : ViewHolderDelegate<UiSubstitution> {
+                       private val onUpdateRequested: () -> Unit) : ViewHolderDelegate<UiSubstitution> {
 
     private val labelView = view.findViewById<TextView>(R.id.shopping_cart_list_substitution_label)
     private val updateButton = view.findViewById<Button>(R.id.shopping_cart_list_substitution_update_button)
 
     override fun bindItem(item: UiSubstitution) {
         if (item.isAccepted) {
-            labelView.text = view.context.getString(R.string.shopping_cart_list_accepts_substitution, 2)
+            labelView.text = view.context.getString(R.string.shopping_cart_list_accepts_substitution, item.substitutableCount)
         } else {
             labelView.text = view.context.getString(R.string.shopping_cart_list_refuses_substitution)
         }
         updateButton.setOnClickListener {
-            onSubstitutionClicked(!item.isAccepted)
+            onUpdateRequested()
         }
     }
 

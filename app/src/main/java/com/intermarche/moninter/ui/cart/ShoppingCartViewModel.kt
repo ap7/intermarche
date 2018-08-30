@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.cart.AppLifecycleSyncer.Event.ShoppingCar
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartModel
 import com.intermarche.moninter.domain.cart.asObservable
+import com.intermarche.moninter.domain.cart.substitutables
 import com.intermarche.moninter.domain.checkout.CheckoutRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -22,7 +23,6 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.ShoppingCartSummary
 import com.intermarche.moninter.utils.PriceFormatter
-import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
@@ -62,8 +62,10 @@ class ShoppingCartViewModel(private val shoppingCart: ShoppingCart,
         return Triple(shoppingCart.toUiCart(locale,
                                             currency,
                                             androidResources,
-                                            userHasLoyaltyCard = isUserSignedIn && userProfile.hasLoyaltyCard(),
-                                            acceptsSubstitution = isUserSignedIn && shoppingCart.acceptsSubstitution),
+                                            userHasLoyaltyCard = isUserSignedIn &&
+                                                    userProfile.hasLoyaltyCard(),
+                                            acceptsSubstitution = isUserSignedIn &&
+                                                    shoppingCart.products.substitutables.any { it.acceptsSubstitution }),
                       universes.map { it.toUiUniverse() },
                       eCommerceStatus)
     }

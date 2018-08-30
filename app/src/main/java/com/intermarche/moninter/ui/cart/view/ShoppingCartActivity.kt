@@ -352,8 +352,7 @@ class ShoppingCartActivity : BaseActivity(R.layout.shopping_cart_activity), OnDi
                 )
     }
 
-    private fun onSubstitutionClicked(acceptsSubstitution: Boolean) {
-//        viewModel.updateSubstitution(acceptsSubstitution)
+    private fun onSubstitutionClicked() {
         goTo(SubstitutionActivity.createIntent(this))
     }
 

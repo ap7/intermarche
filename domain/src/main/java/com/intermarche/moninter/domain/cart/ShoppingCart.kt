@@ -103,6 +103,7 @@ fun Collection<Item>.isEqualTo(other: Collection<Item>): Boolean {
 //TODO test
 val Collection<ShoppingCart.Item>.substitutables: List<ShoppingCart.Item>
     get() = filter { it.product.isSubstitutable }
+
 //TODO test
 val ShoppingCart.isSubstitutable: Boolean
     get() = !getItems().substitutables.any { !it.acceptsSubstitution }
